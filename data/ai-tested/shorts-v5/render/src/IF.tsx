@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import { loadFont } from "@remotion/google-fonts/InterTight";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "700", "800"], subsets: ["latin"] });
@@ -17,7 +17,7 @@ type Word = { w: string; t: number; sz?: number; wt?: number; pill?: boolean; in
 type Line = { y: number; words: Word[]; sz?: number; wt?: number; align?: "center" | "left"; x?: number };
 export type El =
   | { k: "lines"; lines: Line[] }
-  | { k: "card"; img: string; y: number; w: number; h: number; t: number; pos?: string }
+  | { k: "card"; img: string; x?: number; y: number; w: number; h: number; t: number; pos?: string }
   | { k: "bullets"; y: number; gap: number; sz?: number; items: { words: Word[] }[] }
   | { k: "chip"; img: string; label: string; y: number; t: number }
   | { k: "props"; t: number; a: string; b: string; bWide?: boolean }
@@ -25,7 +25,11 @@ export type El =
   | { k: "cut"; img: string; x?: number; y: number; w: number; h: number; t: number; rot?: number; disc?: boolean; slash?: boolean; shadow?: boolean }
   | { k: "count"; y: number; t: number; to: number; dur: number; sz?: number; suffix?: string }
   | { k: "code"; y: number; w: number; t: number; dur: number; lines: string[]; sz?: number }
-  | { k: "comment"; y: number; w: number; t: number; text: string; sz?: number };
+  | { k: "comment"; y: number; w: number; t: number; text: string; sz?: number }
+  // A real screen recording (AI Tested first Short, 2026-12-25: the asciinema recording of the test run), shown in a terminal-coloured
+  // frame that settles from a slight tilt (terminal-inserts: controlled perspective, neutral shadow, no glow). `rate` speeds the
+  // recording up; `from` skips seconds at its start. The video is muted: the recording has no sound.
+  | { k: "clip"; src: string; y: number; w: number; h: number; t: number; rate?: number; from?: number; fit?: "cover" | "contain"; pos?: string };
 export type Scene = { t0: number; t1: number; grid?: boolean; els: El[] };
 export type IFProps = { plan: { loop?: boolean; scenes: Scene[]; sfx: { t: number; src: string; vol: number; dur: number }[]; watermark: string }; audioSrc: string; audioDurationSec: number };
 
@@ -232,6 +236,22 @@ const CommentBox: React.FC<{ el: Extract<El, { k: "comment" }>; time: number }> 
   );
 };
 
+
+const Clip: React.FC<{ el: Extract<El, { k: "clip" }>; time: number }> = ({ el, time }) => {
+  const { fps } = useVideoConfig();
+  const a = clamp((time - el.t) / 0.6), e = easeOut(a);
+  const tilt = (1 - e) * 16;
+  return (
+    <div style={{ position: "absolute", left: (W - el.w) / 2, top: el.y - el.h / 2 + (1 - e) * 50, width: el.w, height: el.h, opacity: clamp(a / 0.3), transform: `perspective(1400px) rotateX(${tilt}deg) scale(${0.94 + 0.06 * e})`, transformOrigin: "50% 100%", borderRadius: 16, background: "#101214", padding: 6, boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.34), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(255,255,255,0.06)" }}>
+      <div style={{ width: "100%", height: "100%", borderRadius: 11, overflow: "hidden", position: "relative", background: "#101214" }}>
+        <Sequence from={Math.round(el.t * fps)} layout="none">
+          <OffthreadVideo src={asset(el.src)} muted playbackRate={el.rate ?? 1} startFrom={Math.round((el.from ?? 0) * fps)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: el.fit ?? "contain", objectPosition: el.pos ?? "50% 0%" }} />
+        </Sequence>
+      </div>
+    </div>
+  );
+};
+
 const SceneView: React.FC<{ scene: Scene; time: number }> = ({ scene, time }) => (
   <>
     {scene.grid ? <Grid /> : null}
@@ -245,6 +265,7 @@ const SceneView: React.FC<{ scene: Scene; time: number }> = ({ scene, time }) =>
       if (el.k === "count") return <Count key={i} el={el} time={time} />;
       if (el.k === "code") return <Code key={i} el={el} time={time} />;
       if (el.k === "comment") return <CommentBox key={i} el={el} time={time} />;
+      if (el.k === "clip") return <Clip key={i} el={el} time={time} />;
       return <Mark key={i} el={el} time={time} />;
     })}
   </>

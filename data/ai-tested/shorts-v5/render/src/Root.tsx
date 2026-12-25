@@ -6,7 +6,7 @@ const calcIF: CalculateMetadataFunction<any> = async ({ props }) => ({ durationI
 
 // landscape long-forms: the same design canvas, drawn at its native size in the middle of a 1920x1080 frame
 const LONG_IDS = ["L1", "L2"];
-const IDS = ["25", "22", "24", "31", "32", "33", "40", "41", "42", "43", "50", "51", "52", "53"];
+const IDS = ["25", "22", "24", "31", "32", "33", "40", "41", "42", "43", "50", "51", "52", "53", "54"];
 
 export const RemotionRoot: React.FC = () => (
   <>

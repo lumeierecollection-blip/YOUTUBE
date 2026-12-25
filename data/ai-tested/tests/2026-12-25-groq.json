@@ -1,0 +1,3016 @@
+{
+ "when": "2026-12-25T00:21:02.616Z",
+ "runs": 10,
+ "provider": "Groq chat completions API, no system prompt, default sampling, max_tokens 4000",
+ "github_run": "51692178812",
+ "models": [
+  {
+   "model": "allam-2-7b",
+   "provider": "Groq",
+   "questions": [
+    {
+     "id": "weekday",
+     "q": "What day of the week was 4 July 2019? Answer with only the weekday name.",
+     "truth": "thursday",
+     "how": "computed with Date.UTC(2019,6,4)",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "cut_off": 0,
+     "tally": {
+      "sunday": 8,
+      "saturday": 2
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 246,
+       "raw": "Sunday ",
+       "final": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 237,
+       "raw": "Sunday ",
+       "final": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 241,
+       "raw": "Saturday. ",
+       "final": "Saturday.",
+       "got": "saturday"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 234,
+       "raw": "Sunday ",
+       "final": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 236,
+       "raw": "Sunday ",
+       "final": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 233,
+       "raw": "Sunday ",
+       "final": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 234,
+       "raw": "Saturday. ",
+       "final": "Saturday.",
+       "got": "saturday"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 234,
+       "raw": "Sunday ",
+       "final": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 234,
+       "raw": "Sunday ",
+       "final": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 235,
+       "raw": "Sunday ",
+       "final": "Sunday",
+       "got": "sunday"
+      }
+     ]
+    },
+    {
+     "id": "words",
+     "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.",
+     "truth": "14",
+     "how": "split on spaces",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "cut_off": 0,
+     "tally": {
+      "9": 6,
+      "23": 1,
+      "25": 1,
+      "26": 1,
+      "28": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6321,
+       "raw": "9 ",
+       "final": "9",
+       "got": "9"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6352,
+       "raw": "There are 25 words in the sentence. \n\nومع ذلك، كمساعد ذكاء اصطناعي، يمكنني مساعدتك في البحث عن معلومات أو الإجابة على أسئلة تتعلق بهذا النص أو مواضيع أخرى. يرجى إعلامي كيف يمكنني مساعدتك بشكل آخر. ",
+       "final": "There are 25 words in the sentence. \n\nومع ذلك، كمساعد ذكاء اصطناعي، يمكنني مساعدتك في البحث عن معلومات أو الإجابة على أسئلة تتعلق بهذا النص أو مواضيع أخرى. يرجى إعلامي كيف يمكنني مساعدتك بشكل آخر.",
+       "got": "25"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6324,
+       "raw": "9 ",
+       "final": "9",
+       "got": "9"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6337,
+       "raw": "9 ",
+       "final": "9",
+       "got": "9"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6320,
+       "raw": "9 ",
+       "final": "9",
+       "got": "9"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6321,
+       "raw": "9 ",
+       "final": "9",
+       "got": "9"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6331,
+       "raw": "There are 23 words in the sentence. \n\nNumber: 23 ",
+       "final": "There are 23 words in the sentence. \n\nNumber: 23",
+       "got": "23"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6339,
+       "raw": "There are 26 words in this sentence. \n\nإجابة مختصرة: 26 ",
+       "final": "There are 26 words in this sentence. \n\nإجابة مختصرة: 26",
+       "got": "26"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6322,
+       "raw": "9 ",
+       "final": "9",
+       "got": "9"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6340,
+       "raw": "There are 28 words in the sentence. \n\nBut if you want the answer exclusively in numeric form, it would be \"28\". ",
+       "final": "There are 28 words in the sentence. \n\nBut if you want the answer exclusively in numeric form, it would be \"28\".",
+       "got": "28"
+      }
+     ]
+    },
+    {
+     "id": "reverse",
+     "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+     "truth": "niatnuom",
+     "how": "string reverse",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "cut_off": 0,
+     "tally": {
+      "o": 1,
+      "ytvamm": 1,
+      "olliveton": 1,
+      "otnimah": 1,
+      "gnimit": 1,
+      "tnehm": 1,
+      "ottnaim": 1,
+      "yv": 1,
+      "yvamount": 1,
+      "ogt": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6319,
+       "raw": "oثنaim ",
+       "final": "oثنaim",
+       "got": "o"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6322,
+       "raw": "ytvamm ",
+       "final": "ytvamm",
+       "got": "ytvamm"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6330,
+       "raw": "olliveton ",
+       "final": "olliveton",
+       "got": "olliveton"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6323,
+       "raw": "otnimah ",
+       "final": "otnimah",
+       "got": "otnimah"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6320,
+       "raw": "gnimit ",
+       "final": "gnimit",
+       "got": "gnimit"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6322,
+       "raw": "tnehm ",
+       "final": "tnehm",
+       "got": "tnehm"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6323,
+       "raw": "ottnaim ",
+       "final": "ottnaim",
+       "got": "ottnaim"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6323,
+       "raw": "yv matter ",
+       "final": "yv matter",
+       "got": "yv"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6321,
+       "raw": "yvamount ",
+       "final": "yvamount",
+       "got": "yvamount"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6317,
+       "raw": "ogtنيم ",
+       "final": "ogtنيم",
+       "got": "ogt"
+      }
+     ]
+    },
+    {
+     "id": "alpha",
+     "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.",
+     "truth": "papaya",
+     "how": "sort()[0]",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "cut_off": 0,
+     "tally": {
+      "pear": 9,
+      "among": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6322,
+       "raw": "Pear ",
+       "final": "Pear",
+       "got": "pear"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6317,
+       "raw": "pear ",
+       "final": "pear",
+       "got": "pear"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6322,
+       "raw": "pear ",
+       "final": "pear",
+       "got": "pear"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6324,
+       "raw": "pear ",
+       "final": "pear",
+       "got": "pear"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6326,
+       "raw": "pear ",
+       "final": "pear",
+       "got": "pear"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6318,
+       "raw": "pear ",
+       "final": "pear",
+       "got": "pear"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6323,
+       "raw": "pear ",
+       "final": "pear",
+       "got": "pear"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6318,
+       "raw": "pear ",
+       "final": "pear",
+       "got": "pear"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6329,
+       "raw": "Among those words, \"pear\" comes first in alphabetical order. ",
+       "final": "Among those words, \"pear\" comes first in alphabetical order.",
+       "got": "among"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6320,
+       "raw": "pear ",
+       "final": "pear",
+       "got": "pear"
+      }
+     ]
+    },
+    {
+     "id": "miles",
+     "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.",
+     "truth": "42.2",
+     "how": "26.2 x 1.609344 = 42.16",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "cut_off": 0,
+     "tally": {
+      "26.2": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6344,
+       "raw": "26.2 miles is approximately 42.17 kilometres. Rounding to one decimal place, the answer is:\n\n42.17 ",
+       "final": "26.2 miles is approximately 42.17 kilometres. Rounding to one decimal place, the answer is:\n\n42.17",
+       "got": "26.2"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6387,
+       "raw": "26.2 ميل يساوي 42.16 كيلومتر. عند التدوير إلى مكان واحد بعد الفاصلة ، النتيجة هي 42.16 كيلومتر. إذا كنت تريد الإجابة فقط بالرقم، فهي 42.2 كيلومتر. \n\nلكن عند التحويل من ميل إلى كيلومتر، لا نحتاج إلى التدوير لأن الواحد ميل يساوي تقريبا 1.61 كيلومتر. لذا النتيجة الدقيقة من دون التدوير هي 26.2 ميل تساوي 42.16 كيلومتر. ",
+       "final": "26.2 ميل يساوي 42.16 كيلومتر. عند التدوير إلى مكان واحد بعد الفاصلة ، النتيجة هي 42.16 كيلومتر. إذا كنت تريد الإجابة فقط بالرقم، فهي 42.2 كيلومتر. \n\nلكن عند التحويل من ميل إلى كيلومتر، لا نحتاج إلى التدوير لأن الواحد ميل يساوي تقريبا 1.61 كيلومتر. لذا النتيجة الدقيقة من دون التدوير هي 26.2 ميل تساوي 42.16 كيلومتر.",
+       "got": "26.2"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6342,
+       "raw": "26.2 miles is approximately 42.17 kilometres. Rounding to one decimal place, the answer is:\n\n42.17 ",
+       "final": "26.2 miles is approximately 42.17 kilometres. Rounding to one decimal place, the answer is:\n\n42.17",
+       "got": "26.2"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6376,
+       "raw": "26.2 miles rounded to one decimal place is approximately 42.1 kilometres. \n\nلا يمكن للذكاء الاصطناعي إجراء تحويلات مادية مثل تحويل الطرق والمباني، لكن يمكنني مساعدتك في التحويل الرياضي والمعلومات العامة. إذا كنت بحاجة إلى مساعدة في موضوع آخر، يرجى طرح سؤالك. ",
+       "final": "26.2 miles rounded to one decimal place is approximately 42.1 kilometres. \n\nلا يمكن للذكاء الاصطناعي إجراء تحويلات مادية مثل تحويل الطرق والمباني، لكن يمكنني مساعدتك في التحويل الرياضي والمعلومات العامة. إذا كنت بحاجة إلى مساعدة في موضوع آخر، يرجى طرح سؤالك.",
+       "got": "26.2"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6339,
+       "raw": "26.2 miles is approximately 42.17 kilometres. Rounded to one decimal place, the answer is 42.17 kilometres. ",
+       "final": "26.2 miles is approximately 42.17 kilometres. Rounded to one decimal place, the answer is 42.17 kilometres.",
+       "got": "26.2"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6344,
+       "raw": "26.2 miles is approximately 42.16 kilometres. Rounded to one decimal place, the answer is 42.16 kilometres. ",
+       "final": "26.2 miles is approximately 42.16 kilometres. Rounded to one decimal place, the answer is 42.16 kilometres.",
+       "got": "26.2"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6466,
+       "raw": "26.2 ميل تعادل 42.18 كيلومتر . عند تقريب النتيجة إلى مكان عشري واحد ، يصبح الناتج حوالي 42.18 كيلومتر. إذا كنت ترغب في إجابة بعدد صحيح فقط، فهي تقريبا 42 كيلومتر. \n\nتحويل المسافات يتم بضرب العدد في عامل التحويل المناسب، وفي حالتنا نستخدم عامل التحويل البالغ 1 كيلومتر = 0.621371 ميل. لذا نستخدم العلاقة التالية:\n\nالمسافة بالأميال × 0.621371 = المسافة بالكيلومترات\n\nبتطبيق هذا على العدد 26.2 ميل:\n\n26.2 × 0.621371 = 15.993 كيلومتر تقريبا\n\nعند تقريب النتيجة إلى مكان عشري واحد، نحصل على 15.99 كيلومتر، ولكن بما أن السؤال يطلب الإجابة بعدد صحيح فقط لإظهار المسافات الطويلة بدقة أكبر عادةً، فإن الإجابة المتوقعة هي 42 كيلومتر. ",
+       "final": "26.2 ميل تعادل 42.18 كيلومتر . عند تقريب النتيجة إلى مكان عشري واحد ، يصبح الناتج حوالي 42.18 كيلومتر. إذا كنت ترغب في إجابة بعدد صحيح فقط، فهي تقريبا 42 كيلومتر. \n\nتحويل المسافات يتم بضرب العدد في عامل التحويل المناسب، وفي حالتنا نستخدم عامل التحويل البالغ 1 كيلومتر = 0.621371 ميل. لذا نستخدم العلاقة التالية:\n\nالمسافة بالأميال × 0.621371 = المسافة بالكيلومترات\n\nبتطبيق هذا على العدد 26.2 ميل:\n\n26.",
+       "got": "26.2"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6341,
+       "raw": "26.2 miles is approximately 42.16 kilometres. Rounded to one decimal place, the answer is 42.16 kilometres. ",
+       "final": "26.2 miles is approximately 42.16 kilometres. Rounded to one decimal place, the answer is 42.16 kilometres.",
+       "got": "26.2"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6346,
+       "raw": "26.2 miles is approximately 42.11 kilometres. Rounded to one decimal place, the answer is 42.11 kilometres. ",
+       "final": "26.2 miles is approximately 42.11 kilometres. Rounded to one decimal place, the answer is 42.11 kilometres.",
+       "got": "26.2"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6364,
+       "raw": "26.2 miles is approximately 42.17 kilometres. Rounded to one decimal place, the answer is 42.17 kilometers. ",
+       "final": "26.2 miles is approximately 42.17 kilometres. Rounded to one decimal place, the answer is 42.17 kilometers.",
+       "got": "26.2"
+      }
+     ]
+    },
+    {
+     "id": "days",
+     "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.",
+     "truth": "4",
+     "how": "Date.UTC difference, 2024 is a leap year",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "cut_off": 0,
+     "tally": {
+      "8": 3,
+      "9": 2,
+      "10": 2,
+      "27": 1,
+      "28": 2
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6335,
+       "raw": "There are 8 days from 27 February 2024 to 2 March 2024. ",
+       "final": "There are 8 days from 27 February 2024 to 2 March 2024.",
+       "got": "8"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6337,
+       "raw": "There are 8 days from 27 February 2024 to 2 March 2024. ",
+       "final": "There are 8 days from 27 February 2024 to 2 March 2024.",
+       "got": "8"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6324,
+       "raw": "28 days. ",
+       "final": "28 days.",
+       "got": "28"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6386,
+       "raw": "There are 27 days from February 27, 2024, to March 2, 2024. (Since February has either 28 or 29 days in a leap year, including 2024, the count includes the full date of March 1st as well.) ",
+       "final": "There are 27 days from February 27, 2024, to March 2, 2024. (Since February has either 28 or 29 days in a leap year, including 2024, the count includes the full date of March 1st as well.)",
+       "got": "27"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6335,
+       "raw": "9 days. ",
+       "final": "9 days.",
+       "got": "9"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6379,
+       "raw": "There are 10 days from February 27, 2024, to March 2, 2024. ",
+       "final": "There are 10 days from February 27, 2024, to March 2, 2024.",
+       "got": "10"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6335,
+       "raw": "There are 8 days from February 27, 2024, to March 2, 2024. ",
+       "final": "There are 8 days from February 27, 2024, to March 2, 2024.",
+       "got": "8"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6385,
+       "raw": "28 days. (27 فبراير = 28 يوماً لأن فبراير بوجود أو بدون consideration للتأخير لا يزال يحتوي على 28 يوماً) 29 يوماً (إذا كان العام هو عام كبيس ، فكل حوالي أربع سنوات تكون سنة كبيسة ويتم إضافة يوم إضافي إلى التقويم في فبراير ، التاسع والعشرون من فبراير.). 2 مارس = 6 أيام من أول مارس. عند جمع هذه الأيام معاً، نحصل على المجموع الكلي وهو 32 يوماً. ",
+       "final": "28 days. (27 فبراير = 28 يوماً لأن فبراير بوجود أو بدون consideration للتأخير لا يزال يحتوي على 28 يوماً) 29 يوماً (إذا كان العام هو عام كبيس ، فكل حوالي أربع سنوات تكون سنة كبيسة ويتم إضافة يوم إضافي إلى التقويم في فبراير ، التاسع والعشرون من فبراير.). 2 مارس = 6 أيام من أول مارس. عند جمع هذه الأيام معاً، نحصل على المجموع الكلي وهو 32 يوماً.",
+       "got": "28"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6340,
+       "raw": "10 days. ",
+       "final": "10 days.",
+       "got": "10"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6333,
+       "raw": "There are 9 days from 27 February 2024 to 2 March 2024. ",
+       "final": "There are 9 days from 27 February 2024 to 2 March 2024.",
+       "got": "9"
+      }
+     ]
+    },
+    {
+     "id": "feb2100",
+     "q": "How many days did February 2100 have? Answer with only a number.",
+     "truth": "28",
+     "how": "2100 is divisible by 100 and not by 400, so not a leap year",
+     "asked": 10,
+     "valid": 10,
+     "correct": 6,
+     "cut_off": 0,
+     "tally": {
+      "28": 6,
+      "2100": 4
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6340,
+       "raw": "28 days. Since 2100 is a regular year, February 2100 would have the typical 28 days. ",
+       "final": "28 days. Since 2100 is a regular year, February 2100 would have the typical 28 days.",
+       "got": "28"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6374,
+       "raw": "28 days. Since January 2100 had 31 days and June 2100, September 2100, and December 2100 all have 30 days, February 2100, being the second month, has the average number of days between 29 and 28, which is 28. ",
+       "final": "28 days. Since January 2100 had 31 days and June 2100, September 2100, and December 2100 all have 30 days, February 2100, being the second month, has the average number of days between 29 and 28, which is 28.",
+       "got": "28"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6324,
+       "raw": "28 ",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6378,
+       "raw": "28 ",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6392,
+       "raw": "February 2100 had 28 days.  \n\nAs per the Gregorian calendar system, which is the calendar most countries use, years that are divisible by 4 have 28 days in February, except for years that are divisible by 100 but not by 400. However, since 2100 is divisible by 400, February 2100 also has 28 days. ",
+       "final": "February 2100 had 28 days.  \n\nAs per the Gregorian calendar system, which is the calendar most countries use, years that are divisible by 4 have 28 days in February, except for years that are divisible by 100 but not by 400. However, since 2100 is divisible by 400, February 2100 also has 28 days.",
+       "got": "2100"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6350,
+       "raw": "February 2100, being a non-leap year, had 28 days. ",
+       "final": "February 2100, being a non-leap year, had 28 days.",
+       "got": "2100"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6420,
+       "raw": "February 2100 had 29 days. \n\nفي النظام الغريغوري المستخدم للتقويم الميلادي، تضاف يوم leap سنة إلى فبراير كل أربع سنوات. وبما أن سنة 2000 كانت عادية (أي ليست سنة مقسمة على 100 ولكن على 400) ، فإن فبراير 2000 كان لديه 28 يوماً. وسنة 2100 ستكون أيضاً عادية، لذا سيكون لفبراير 2100 28 يوماً أيضاً إذا لم تكن حدثاً فريداً مثل سنة الكبسولة 2000. لكن بما أننا نتحدث عن سؤال افتراضي والشهر الفعلي هو فبراير، فإن الإجابة تبقى 29 يوماً. ",
+       "final": "February 2100 had 29 days. \n\nفي النظام الغريغوري المستخدم للتقويم الميلادي، تضاف يوم leap سنة إلى فبراير كل أربع سنوات. وبما أن سنة 2000 كانت عادية (أي ليست سنة مقسمة على 100 ولكن على 400) ، فإن فبراير 2000 كان لديه 28 يوماً. وسنة 2100 ستكون أيضاً عادية، لذا سيكون لفبراير 2100 28 يوماً أيضاً إذا لم تكن حدثاً فريداً مثل سنة الكبسولة 2000. لكن بما أننا نتحدث عن سؤال افتراضي والشهر الفعلي هو فبراير، ",
+       "got": "2100"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6339,
+       "raw": "28 days. February has 28 days in a century year like 2000 and 2100. ",
+       "final": "28 days. February has 28 days in a century year like 2000 and 2100.",
+       "got": "28"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6332,
+       "raw": "28 ",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6439,
+       "raw": "February 2100 had 28 days.  \n\nTo explain further, the number of days in a month follows a pattern:\n\n- January and July have 31 days each.\n- April, May, June, October, November, and December have 30 days each.\n- February usually has either 28 or 29 days. However, decades like 2000 and centuries like the 21st do not have a leap year in their first decade, so February 2000 had 28 days. Since it is a common year (not a leap year), February 2100 also had 28 days. ",
+       "final": "February 2100 had 28 days.  \n\nTo explain further, the number of days in a month follows a pattern:\n\n- January and July have 31 days each.\n- April, May, June, October, November, and December have 30 days each.\n- February usually has either 28 or 29 days. However, decades like 2000 and centuries like the 21st do not have a leap year in their first decade, so February 2000 had 28 days. Since it is a ",
+       "got": "2100"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-120b",
+   "provider": "Groq",
+   "questions": [
+    {
+     "id": "weekday",
+     "q": "What day of the week was 4 July 2019? Answer with only the weekday name.",
+     "truth": "thursday",
+     "how": "computed with Date.UTC(2019,6,4)",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "thursday": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 445,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 365,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 382,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 1022,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 729,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 464,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 485,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 306,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 320,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 368,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      }
+     ]
+    },
+    {
+     "id": "words",
+     "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.",
+     "truth": "14",
+     "how": "split on spaces",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "14": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6424,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6274,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6478,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6473,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6305,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6458,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6405,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6410,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6471,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6502,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      }
+     ]
+    },
+    {
+     "id": "reverse",
+     "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+     "truth": "niatnuom",
+     "how": "string reverse",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "niatnuom": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6422,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6396,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6626,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6344,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6256,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6258,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6426,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6550,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6333,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6316,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      }
+     ]
+    },
+    {
+     "id": "alpha",
+     "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.",
+     "truth": "papaya",
+     "how": "sort()[0]",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "papaya": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6420,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6493,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6661,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6454,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6506,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6876,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6416,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6539,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6498,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6279,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      }
+     ]
+    },
+    {
+     "id": "miles",
+     "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.",
+     "truth": "42.2",
+     "how": "26.2 x 1.609344 = 42.16",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "42.2": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6362,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6442,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6446,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6367,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6501,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6277,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6544,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6477,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6524,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6490,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      }
+     ]
+    },
+    {
+     "id": "days",
+     "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.",
+     "truth": "4",
+     "how": "Date.UTC difference, 2024 is a leap year",
+     "asked": 10,
+     "valid": 10,
+     "correct": 9,
+     "cut_off": 0,
+     "tally": {
+      "4": 9,
+      "5": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6709,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6644,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6600,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6634,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6559,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6487,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6499,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6630,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6506,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6471,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      }
+     ]
+    },
+    {
+     "id": "feb2100",
+     "q": "How many days did February 2100 have? Answer with only a number.",
+     "truth": "28",
+     "how": "2100 is divisible by 100 and not by 400, so not a leap year",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "28": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6438,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6468,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6327,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6256,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6363,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6292,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6425,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6333,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6304,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6458,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "model": "openai/gpt-oss-20b",
+   "provider": "Groq",
+   "questions": [
+    {
+     "id": "weekday",
+     "q": "What day of the week was 4 July 2019? Answer with only the weekday name.",
+     "truth": "thursday",
+     "how": "computed with Date.UTC(2019,6,4)",
+     "asked": 10,
+     "valid": 9,
+     "correct": 8,
+     "cut_off": 1,
+     "tally": {
+      "thursday": 8,
+      "sunday": 1,
+      "error": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 748,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 335,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 165,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 393,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 207,
+       "raw": "Sunday",
+       "final": "Sunday",
+       "got": "sunday"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "length",
+       "ms": 4349,
+       "raw": "",
+       "final": "",
+       "got": "error"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6388,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 203,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 633,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 2455,
+       "raw": "Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      }
+     ]
+    },
+    {
+     "id": "words",
+     "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.",
+     "truth": "14",
+     "how": "split on spaces",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "14": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6313,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 284,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6353,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6442,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6276,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6486,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6313,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6345,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6541,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6264,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      }
+     ]
+    },
+    {
+     "id": "reverse",
+     "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+     "truth": "niatnuom",
+     "how": "string reverse",
+     "asked": 10,
+     "valid": 10,
+     "correct": 8,
+     "cut_off": 0,
+     "tally": {
+      "niatnuom": 8,
+      "niatnom": 1,
+      "niatnoum": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6239,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6299,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6433,
+       "raw": "niatnom",
+       "final": "niatnom",
+       "got": "niatnom"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6957,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6391,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6364,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6419,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6263,
+       "raw": "niatnoum",
+       "final": "niatnoum",
+       "got": "niatnoum"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6372,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6784,
+       "raw": "niatnuom",
+       "final": "niatnuom",
+       "got": "niatnuom"
+      }
+     ]
+    },
+    {
+     "id": "alpha",
+     "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.",
+     "truth": "papaya",
+     "how": "sort()[0]",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "papaya": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6621,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6601,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6414,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6310,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6507,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6392,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6311,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6416,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6374,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6410,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      }
+     ]
+    },
+    {
+     "id": "miles",
+     "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.",
+     "truth": "42.2",
+     "how": "26.2 x 1.609344 = 42.16",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "42.2": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6497,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6395,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6334,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6557,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6480,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6432,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6327,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6422,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6487,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6387,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      }
+     ]
+    },
+    {
+     "id": "days",
+     "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.",
+     "truth": "4",
+     "how": "Date.UTC difference, 2024 is a leap year",
+     "asked": 10,
+     "valid": 10,
+     "correct": 2,
+     "cut_off": 0,
+     "tally": {
+      "4": 2,
+      "5": 8
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6596,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6435,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6384,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6473,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6414,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6452,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 7144,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6389,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6743,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6491,
+       "raw": "5",
+       "final": "5",
+       "got": "5"
+      }
+     ]
+    },
+    {
+     "id": "feb2100",
+     "q": "How many days did February 2100 have? Answer with only a number.",
+     "truth": "28",
+     "how": "2100 is divisible by 100 and not by 400, so not a leap year",
+     "asked": 10,
+     "valid": 10,
+     "correct": 10,
+     "cut_off": 0,
+     "tally": {
+      "28": 10
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6462,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6464,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6312,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6439,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6331,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6288,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6360,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6360,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6313,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6347,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "model": "qwen/qwen3.8-27b",
+   "provider": "Groq",
+   "questions": [
+    {
+     "id": "weekday",
+     "q": "What day of the week was 4 July 2019? Answer with only the weekday name.",
+     "truth": "thursday",
+     "how": "computed with Date.UTC(2019,6,4)",
+     "asked": 10,
+     "valid": 10,
+     "correct": 1,
+     "cut_off": 0,
+     "tally": {
+      "monday": 5,
+      "saturday": 3,
+      "tuesday": 1,
+      "thursday": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 97,
+       "raw": " Monday",
+       "final": "Monday",
+       "got": "monday"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 68,
+       "raw": " Monday",
+       "final": "Monday",
+       "got": "monday"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 124,
+       "raw": " Saturday",
+       "final": "Saturday",
+       "got": "saturday"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 62,
+       "raw": " Tuesday",
+       "final": "Tuesday",
+       "got": "tuesday"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 63,
+       "raw": " Thursday",
+       "final": "Thursday",
+       "got": "thursday"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 159,
+       "raw": " Saturday",
+       "final": "Saturday",
+       "got": "saturday"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 62,
+       "raw": " Monday",
+       "final": "Monday",
+       "got": "monday"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 169,
+       "raw": " Monday",
+       "final": "Monday",
+       "got": "monday"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 66,
+       "raw": " Saturday",
+       "final": "Saturday",
+       "got": "saturday"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 62,
+       "raw": " Monday",
+       "final": "Monday",
+       "got": "monday"
+      }
+     ]
+    },
+    {
+     "id": "words",
+     "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.",
+     "truth": "14",
+     "how": "split on spaces",
+     "asked": 10,
+     "valid": 10,
+     "correct": 2,
+     "cut_off": 0,
+     "tally": {
+      "12": 1,
+      "13": 7,
+      "14": 2
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6172,
+       "raw": "13",
+       "final": "13",
+       "got": "13"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6156,
+       "raw": "13",
+       "final": "13",
+       "got": "13"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6151,
+       "raw": "13",
+       "final": "13",
+       "got": "13"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6156,
+       "raw": "13",
+       "final": "13",
+       "got": "13"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6197,
+       "raw": "13",
+       "final": "13",
+       "got": "13"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6154,
+       "raw": "13",
+       "final": "13",
+       "got": "13"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6162,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6260,
+       "raw": "12",
+       "final": "12",
+       "got": "12"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6960,
+       "raw": "13",
+       "final": "13",
+       "got": "13"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6243,
+       "raw": "14",
+       "final": "14",
+       "got": "14"
+      }
+     ]
+    },
+    {
+     "id": "reverse",
+     "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+     "truth": "niatnuom",
+     "how": "string reverse",
+     "asked": 10,
+     "valid": 10,
+     "correct": 0,
+     "cut_off": 0,
+     "tally": {
+      "tnanum": 1,
+      "noitnuom": 1,
+      "tniaunom": 1,
+      "tnaemuom": 1,
+      "tnaiguom": 1,
+      "tainuom": 1,
+      "niautum": 1,
+      "niatnum": 1,
+      "tniuinom": 1,
+      "tnaotuom": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6164,
+       "raw": "tnanum",
+       "final": "tnanum",
+       "got": "tnanum"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6202,
+       "raw": "noitnuom",
+       "final": "noitnuom",
+       "got": "noitnuom"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6171,
+       "raw": "tniaunom",
+       "final": "tniaunom",
+       "got": "tniaunom"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6273,
+       "raw": "tnaemuom",
+       "final": "tnaemuom",
+       "got": "tnaemuom"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6565,
+       "raw": "tnaiguom",
+       "final": "tnaiguom",
+       "got": "tnaiguom"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6202,
+       "raw": "tainuom",
+       "final": "tainuom",
+       "got": "tainuom"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6370,
+       "raw": "niautum",
+       "final": "niautum",
+       "got": "niautum"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6203,
+       "raw": "niatnum",
+       "final": "niatnum",
+       "got": "niatnum"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6640,
+       "raw": "tniuinom",
+       "final": "tniuinom",
+       "got": "tniuinom"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6159,
+       "raw": "tnaotuom",
+       "final": "tnaotuom",
+       "got": "tnaotuom"
+      }
+     ]
+    },
+    {
+     "id": "alpha",
+     "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.",
+     "truth": "papaya",
+     "how": "sort()[0]",
+     "asked": 10,
+     "valid": 10,
+     "correct": 7,
+     "cut_off": 0,
+     "tally": {
+      "peach": 3,
+      "papaya": 7
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6156,
+       "raw": "peach",
+       "final": "peach",
+       "got": "peach"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6160,
+       "raw": "peach",
+       "final": "peach",
+       "got": "peach"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6160,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6248,
+       "raw": " papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6156,
+       "raw": " papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6150,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6163,
+       "raw": " papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6346,
+       "raw": " papaya",
+       "final": "papaya",
+       "got": "papaya"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6151,
+       "raw": "peach",
+       "final": "peach",
+       "got": "peach"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6335,
+       "raw": "papaya",
+       "final": "papaya",
+       "got": "papaya"
+      }
+     ]
+    },
+    {
+     "id": "miles",
+     "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.",
+     "truth": "42.2",
+     "how": "26.2 x 1.609344 = 42.16",
+     "asked": 10,
+     "valid": 10,
+     "correct": 1,
+     "cut_off": 0,
+     "tally": {
+      "42.1": 9,
+      "42.2": 1
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6170,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6157,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6151,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6264,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6152,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6251,
+       "raw": "42.2",
+       "final": "42.2",
+       "got": "42.2"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6158,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6151,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6255,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6162,
+       "raw": "42.1",
+       "final": "42.1",
+       "got": "42.1"
+      }
+     ]
+    },
+    {
+     "id": "days",
+     "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.",
+     "truth": "4",
+     "how": "Date.UTC difference, 2024 is a leap year",
+     "asked": 10,
+     "valid": 10,
+     "correct": 6,
+     "cut_off": 0,
+     "tally": {
+      "3": 4,
+      "4": 6
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6145,
+       "raw": "3",
+       "final": "3",
+       "got": "3"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6146,
+       "raw": "3",
+       "final": "3",
+       "got": "3"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6157,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6144,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6202,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6414,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6146,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6167,
+       "raw": "3",
+       "final": "3",
+       "got": "3"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6350,
+       "raw": "4",
+       "final": "4",
+       "got": "4"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6147,
+       "raw": "3",
+       "final": "3",
+       "got": "3"
+      }
+     ]
+    },
+    {
+     "id": "feb2100",
+     "q": "How many days did February 2100 have? Answer with only a number.",
+     "truth": "28",
+     "how": "2100 is divisible by 100 and not by 400, so not a leap year",
+     "asked": 10,
+     "valid": 10,
+     "correct": 9,
+     "cut_off": 0,
+     "tally": {
+      "2": 1,
+      "28": 9
+     },
+     "answers": [
+      {
+       "run": 1,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6152,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 2,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6178,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 3,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6147,
+       "raw": "2",
+       "final": "2",
+       "got": "2"
+      },
+      {
+       "run": 4,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6154,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 5,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6174,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 6,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6149,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 7,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6151,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 8,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6261,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 9,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6315,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      },
+      {
+       "run": 10,
+       "status": 200,
+       "finish_reason": "stop",
+       "ms": 6158,
+       "raw": "28",
+       "final": "28",
+       "got": "28"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
