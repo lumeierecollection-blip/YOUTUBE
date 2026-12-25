@@ -2,10 +2,11 @@
   "channel": "hidden-past",
   "production_run": "run-51735690247-1",
   "agent": "agent-hidden-past",
-  "stage": "started",
-  "status": "running",
-  "timestamp": "2026-12-25T05:59:03.692Z",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-25T05:59:54.197Z",
   "branch": "preview/hidden-past-arbez-us",
   "commit": "2e79e2044a82445c5575c7dce4e4167a89d796f5",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51735690247#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51735690247#artifacts",
+  "error": "https://www.huffingtonpost.com/entry/hotel-arbeze-sleep-in-two-countries-at-once_us_57991e3be4b0d3568f85cc20 -> 406"
 }
