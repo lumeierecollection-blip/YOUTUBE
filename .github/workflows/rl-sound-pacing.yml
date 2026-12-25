@@ -78,7 +78,8 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgles2
           pip install --quiet mediapipe rembg onnxruntime opencv-contrib-python-headless pillow numpy
-          python $PILOT/tools/prep_players.py $PILOT/players.json /tmp/assets
+          for i in 1 2 3 4; do python $PILOT/tools/prep_players.py $PILOT/players.json /tmp/assets && break; echo "prep failed (attempt $i), retrying"; sleep $((i*45)); done
+          test -f /tmp/assets/salah/C-cutout.png
           for p in salah giggs ronaldo; do find /tmp/assets/$p -mindepth 1 -maxdepth 1 ! -name C-cutout.png ! -name landmarks.json -exec rm -rf {} +; done
           rm -rf /tmp/assets/_models; ls -R /tmp/assets | head
       - uses: actions/upload-artifact@v4
