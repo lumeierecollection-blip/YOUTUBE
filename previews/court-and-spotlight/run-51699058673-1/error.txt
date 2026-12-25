@@ -1,0 +1,18 @@
+Error: Command failed: ffmpeg -y -v error -ss 4.767 -i /home/runner/work/YOUTUBE/YOUTUBE/output/previews/court-and-spotlight/run-51699058673-1/preview.mp4 -frames:v 16 -vf scale=240:-1,tile=8x2:padding=4:color=0x222222 -q:v 4 /home/runner/work/YOUTUBE/YOUTUBE/output/previews/court-and-spotlight/run-51699058673-1/review/transition-1-2.jpg
+[image2 @ 0x5573cbec9100] Cannot write more than one file with the same name. Are you missing the -update option or a sequence pattern?
+[vost#0:0/mjpeg @ 0x5573cbec0c40] Error submitting a packet to the muxer: Invalid argument
+    Last message repeated 1 times
+[out#0/image2 @ 0x5573cbfbeec0] Error muxing a packet
+[out#0/image2 @ 0x5573cbfbeec0] Task finished with error code: -22 (Invalid argument)
+[out#0/image2 @ 0x5573cbfbeec0] Terminating thread with return code -22 (Invalid argument)
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:1010:11)
+    at execFileSync (node:child_process:1046:15)
+    at ff (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/court-and-spotlight/render-review.mjs:9:22)
+    at file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/court-and-spotlight/render-review.mjs:18:5
+    at Array.forEach (<anonymous>)
+    at reviewFrames (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/court-and-spotlight/render-review.mjs:16:28)
+    at Module.preview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/court-and-spotlight/lastclause-preview.mjs:72:17)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3
