@@ -1,0 +1,103 @@
+{
+ "when": "2026-12-25T00:26:34.425Z",
+ "model": "openai/gpt-oss-120b",
+ "question": {
+  "id": "reverse",
+  "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+  "kind": "tok",
+  "truth": "niatnuom",
+  "how": "string reverse"
+ },
+ "runs": [
+  {
+   "run": 1,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 2,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 3,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 4,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 5,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 6,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 7,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 8,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 9,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  },
+  {
+   "run": 10,
+   "status": 200,
+   "text": "niatnuom",
+   "finish_reason": "stop",
+   "final": "niatnuom",
+   "shown": "niatnuom",
+   "correct": true
+  }
+ ]
+}
