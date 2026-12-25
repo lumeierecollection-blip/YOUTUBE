@@ -10,7 +10,9 @@ const cfg = JSON.parse(fs.readFileSync(playersPath, "utf8"));
 const repo = path.resolve(import.meta.dirname, "../../../../..");
 fs.mkdirSync(path.join(pub, "sfx"), { recursive: true });
 fs.copyFileSync(path.join(audioDir, "narration.mp3"), path.join(pub, "narration.mp3"));
-const hasMusic = fs.existsSync(path.join(audioDir, "music.mp3"));
+// NARRATION_ONLY=1 renders with the narration alone (no music, no effects), for pacing comparisons.
+const narrationOnly = process.env.NARRATION_ONLY === "1";
+const hasMusic = !narrationOnly && fs.existsSync(path.join(audioDir, "music.mp3"));
 if (hasMusic) fs.copyFileSync(path.join(audioDir, "music.mp3"), path.join(pub, "music.mp3"));
 for (const n of ["SFX_WHOOSH.mp3", "SFX_IMPACT.mp3", "SFX_RISER.mp3", "SFX_SHUTTER.mp3"]) fs.copyFileSync(path.join(repo, "platform/longform/v2/audio/sfx", n), path.join(pub, "sfx", n));
 
@@ -40,7 +42,7 @@ const cue = (b, w, nth = 1, dt = 0) => {
   return +((hits[nth - 1]?.t0 ?? bb.t0) + dt).toFixed(3);
 };
 const bt = (b) => tl.beats.find((x) => x.id === b).t0;
-const sfx = [
+const sfx = narrationOnly ? [] : [
   { src: "sfx/SFX_WHOOSH.mp3", t: 0.0, vol: 0.28 },
   { src: "sfx/SFX_IMPACT.mp3", t: cue("hook", "193", 1, 0.2), vol: 0.45 },
   { src: "sfx/SFX_WHOOSH.mp3", t: bt("goals") - 0.1, vol: 0.3 },

@@ -1,0 +1,13 @@
+{
+  "_about": "Delivery direction for the approved Salah script: the role of each sentence (see channels/rival-lines/audio/pacing-profile.json). Sentences are the script's own, split at . ? ! ; the text is not changed. 'pause_before' asks for a held beat before a sentence.",
+  "beats": {
+    "hook":    [{ "role": "hook" }, { "role": "question" }],
+    "goals":   [{ "role": "list" }, { "role": "list" }],
+    "boots":   [{ "role": "list" }, { "role": "conclusion" }, { "role": "statement" }],
+    "peak":    [{ "role": "list" }, { "role": "list" }, { "role": "dense", "pause_before": "before_conclusion" }],
+    "giggs":   [{ "role": "dense" }, { "role": "conclusion" }],
+    "verdict": [{ "role": "conclusion" }, { "role": "conclusion" }, { "role": "conclusion" }],
+    "close":   [{ "role": "question" }]
+  },
+  "beat_pause_before": { "giggs": "before_conclusion", "verdict": "before_conclusion" }
+}

@@ -1,0 +1,137 @@
+name: Rival Lines sound design and voice pacing
+
+# Issues #28-#32. Driven by channels/rival-lines/shorts/salah-winger-pilot/sound-pacing/run-request.json on claude/rl-sound-pacing.
+# Nothing here uploads, publishes or touches YouTube. The repo is public: Sonniss audio never leaves a runner unsealed (licence: no
+# redistribution as sound effects), and the unreleased video and narration are sealed with the owner's RSA key before publishing to
+# the orphan branch rl-sound-pacing-data. Plain there: reports and Sonniss file names only.
+on:
+  push:
+    branches: ["claude/rl-sound-pacing"]
+    paths: ["channels/rival-lines/shorts/salah-winger-pilot/sound-pacing/run-request.json"]
+permissions:
+  contents: write
+concurrency: { group: rl-sound-pacing, cancel-in-progress: false }
+env:
+  PILOT: channels/rival-lines/shorts/salah-winger-pilot
+  SP: channels/rival-lines/shorts/salah-winger-pilot/sound-pacing
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { steps: "${{ steps.m.outputs.steps }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "channels/rival-lines/shorts/salah-winger-pilot/sound-pacing/run-request.json" }
+      - id: m
+        run: echo "steps=$(jq -c .steps $SP/run-request.json)" >> "$GITHUB_OUTPUT"
+
+  # ---------- Task A: Sonniss index (names and offsets only) ----------
+  index:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.steps), 'index')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/idx
+          node channels/rival-lines/audio/sonniss/index-sonniss.mjs /tmp/idx/sonniss-index.json $(jq -r '.index_bundles // ["2026","2024"] | join(" ")' $SP/run-request.json)
+          bash $SP/tools/publish.sh /tmp/idx "sonniss-index" "sonniss index ${{ github.run_id }}"
+
+  # ---------- Task D: narrations (existing vs paced) + pacing report ----------
+  voice:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.steps), 'voice')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet edge-tts num2words faster-whisper
+          for v in existing fit natural; do mkdir -p /tmp/voice/$v; cp $PILOT/script.json /tmp/voice/$v/; done
+          # existing = the pilot's own settings, unchanged script and tool
+          TTS_RATE=+35% TTS_BEAT_GAP=0.12 python3 channels/rival-lines/scripts/tts-beats.py /tmp/voice/existing en-GB-RyanNeural
+          python3 channels/rival-lines/scripts/tts-paced.py /tmp/voice/fit $SP/pacing.json fit
+          python3 channels/rival-lines/scripts/tts-paced.py /tmp/voice/natural $SP/pacing.json natural
+          for v in existing fit natural; do
+            node $PILOT/tools/resolve-timeline.mjs /tmp/voice/$v/audio/timing.json $PILOT/performance.json /tmp/voice/$v/audio/timeline.json
+          done
+          python3 channels/rival-lines/scripts/pacing-report.py $PILOT/script.json /tmp/voice/report existing=/tmp/voice/existing/audio fit=/tmp/voice/fit/audio natural=/tmp/voice/natural/audio
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: /tmp/voice, retention-days: 1 }
+
+  assets:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.steps), 'render')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgles2
+          pip install --quiet mediapipe rembg onnxruntime opencv-contrib-python-headless pillow numpy
+          python $PILOT/tools/prep_players.py $PILOT/players.json /tmp/assets
+          for p in salah giggs ronaldo; do find /tmp/assets/$p -mindepth 1 -maxdepth 1 ! -name C-cutout.png ! -name landmarks.json -exec rm -rf {} +; done
+          rm -rf /tmp/assets/_models; ls -R /tmp/assets | head
+      - uses: actions/upload-artifact@v4
+        with: { name: assets, path: /tmp/assets, retention-days: 1 }
+
+  # ---------- version C renders: narration-only per pacing variant ----------
+  render:
+    needs: [plan, voice, assets]
+    if: contains(fromJSON(needs.plan.outputs.steps), 'render')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { variant: [existing, fit, natural] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: /tmp/voice }
+      - uses: actions/download-artifact@v4
+        with: { name: assets, path: /tmp/assets }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq fonts-dejavu-core
+          cd channels/rival-lines/render && (npm install --no-audit --no-fund || npm install --no-audit --no-fund) && cd -
+          A=/tmp/voice/${{ matrix.variant }}/audio
+          NARRATION_ONLY=1 node $PILOT/tools/build-props.mjs C $A/timeline.json $A /tmp/assets $PILOT/players.json /tmp/pub /tmp/props.json
+          cd channels/rival-lines/render && MODE=full CONCURRENCY=3 node render-short.mjs /tmp/pub /tmp/props.json /tmp/out && cd -
+          O=/tmp/review/${{ matrix.variant }}; mkdir -p $O; cp /tmp/out/short.mp4 $O/narration-only-${{ matrix.variant }}.mp4
+          bash $PILOT/tools/qa.sh $O/narration-only-${{ matrix.variant }}.mp4 $O ${{ matrix.variant }} || true
+      - uses: actions/upload-artifact@v4
+        with: { name: "render-${{ matrix.variant }}", path: /tmp/review, retention-days: 1 }
+
+  publish:
+    needs: [plan, voice, render]
+    if: always() && needs.voice.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: /tmp/voice }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { pattern: "render-*", path: /tmp/review, merge-multiple: true }
+      - env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq fonts-dejavu-core
+          mkdir -p /tmp/plain /tmp/media
+          cp -r /tmp/voice/report /tmp/plain/
+          for v in existing fit natural; do cp /tmp/voice/$v/audio/timing.json /tmp/plain/timing-$v.json; cp /tmp/voice/$v/audio/narration.mp3 /tmp/media/narration-$v.mp3; done
+          if [ -f /tmp/review/existing/narration-only-existing.mp4 ]; then
+            cp -r /tmp/review /tmp/media/review
+            d() { jq -r .duration /tmp/voice/$1/audio/timing.json; }
+            L1=$(printf '1  EXISTING PACING\n+35%% throughout, 0.12 s gaps\n%s s' "$(d existing)")
+            L2=$(printf '2  NEW PACING, FITS 35 S\nrate and pauses by sentence\n%s s' "$(d fit)")
+            L3=$(printf '3  NEW PACING, NATURAL\nslower, longer pauses\n%s s' "$(d natural)")
+            args=("$L1|/tmp/review/existing/narration-only-existing.mp4" "$L2|/tmp/review/fit/narration-only-fit.mp4" "$L3|/tmp/review/natural/narration-only-natural.mp4")
+            bash $SP/tools/compare.sh /tmp/media/narration-comparison.mp4 "${args[@]}"
+            for v in existing fit natural; do cp /tmp/review/$v/qa.json /tmp/plain/qa-$v.json 2>/dev/null || true; done
+          fi
+          bash $PILOT/tools/seal.sh /tmp/media /tmp/plain/sealed narration
+          bash $SP/tools/publish.sh /tmp/plain "narration-${{ github.run_id }}" "narration comparison ${{ github.run_id }}"
