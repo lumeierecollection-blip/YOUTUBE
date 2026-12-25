@@ -101,7 +101,7 @@ jobs:
           # one frame at each key spoken word, captioned with the word, to check that every reveal lands on its word
           node -e '
             const fs=require("fs");const c=fs.readFileSync(process.argv[1],"utf8").replace(/\r/g,"").split(/\n\n+/).map(b=>b.split("\n")).filter(l=>l.some(x=>x.includes("-->")));
-            const keys=["mountain","eight","ten","different","never","prompt","groq","qwen","zero","g","right","ten","earlier","split","missed","once"];
+            const keys=["mountain","eight","ten","different","never","prompt","groq","qwen","zero","g","right","ten","separate","split","missed","once"];
             let k=0,out=[];for(const l of c){const i=l.findIndex(x=>x.includes("-->"));const w=l.slice(i+1).join(" ").toLowerCase().replace(/[^a-z]/g,"");const t=l[i].split("-->")[1].trim();if(k<keys.length&&w.startsWith(keys[k])){out.push(w+" "+t);k++;}}
             fs.writeFileSync("/tmp/keys.txt",out.join("\n"));' $o/54.vtt
           n=0; while read w ts; do n=$((n+1)); s=$(node -e 'const [h,m,x]=process.argv[1].split(":");console.log((+h*3600+ +m*60+ +x+0.25).toFixed(2))' "$ts"); ffmpeg -nostdin -v error -y -ss $s -i $v -frames:v 1 -vf "scale=270:-1" /tmp/k$(printf %02d $n).png; convert /tmp/k$(printf %02d $n).png -gravity south -background white -splice 0x26 -pointsize 18 -annotate +0+3 "$w @${s}s" /tmp/k$(printf %02d $n).png; done < /tmp/keys.txt
