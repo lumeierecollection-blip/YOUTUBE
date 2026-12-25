@@ -1,0 +1,13 @@
+{
+  "_about": "CC0 stand-in palette (see sfx-rules.json 'standin-cc0'). Source files already used by this repo; provenance from config/longform-audio-library.json and scripts/sfx-cc0.mjs (Remotion SFX pages).",
+  "sounds": {
+    "lf-whoosh":     { "from": "platform/longform/v2/audio/sfx/SFX_WHOOSH.mp3", "title": "Deep Whoosh #1", "licence": "CC0 1.0" },
+    "lf-impact":     { "from": "platform/longform/v2/audio/sfx/SFX_IMPACT.mp3", "title": "Low impact.wav", "licence": "CC0 1.0" },
+    "lf-riser":      { "from": "platform/longform/v2/audio/sfx/SFX_RISER.mp3", "title": "rise-crash.wav", "licence": "CC0 1.0" },
+    "lf-click":      { "from": "platform/longform/v2/audio/sfx/SFX_MOUSE_CLICK.mp3", "title": "Mouse click sounds", "licence": "CC0 1.0" },
+    "cc0-whoosh":    { "from": "cc0:whoosh.wav", "title": "Woosh (1bob, Freesound 831936)", "licence": "CC0 1.0" },
+    "cc0-whip":      { "from": "cc0:whip.wav", "title": "SWSH Badminton Racquet (JW_Audio, Freesound 838766)", "licence": "CC0 1.0" },
+    "cc0-switch":    { "from": "cc0:switch.wav", "title": "UI Audio - Switch 35 (Kenney)", "licence": "CC0 1.0" },
+    "cc0-drawknife": { "from": "cc0:draw-knife.wav", "title": "Draw Knife 1 (Kenney)", "licence": "CC0 1.0" }
+  }
+}

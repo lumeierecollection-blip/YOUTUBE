@@ -106,6 +106,66 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "render-${{ matrix.variant }}", path: /tmp/review, retention-days: 1 }
 
+  # ---------- Tasks B, C, E: event-synced effects + full mix on version C (fit narration) ----------
+  sync:
+    needs: [plan, voice, assets]
+    if: contains(fromJSON(needs.plan.outputs.steps), 'sync')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: /tmp/voice }
+      - uses: actions/download-artifact@v4
+        with: { name: assets, path: /tmp/assets }
+      - name: Sounds, measurements, plan
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq fonts-dejavu-core
+          pip3 install --quiet numpy matplotlib
+          V=$(jq -r '.sync_voice // "fit"' $SP/run-request.json); echo "V=$V" >> $GITHUB_ENV
+          PAL=$(jq -r '.palette // "standin-cc0"' $SP/run-request.json); echo "PAL=$PAL" >> $GITHUB_ENV
+          bash $SP/tools/standin-sounds.sh /tmp/snd
+          python3 channels/rival-lines/audio/sonniss/measure.py /tmp/snd /tmp/sync/measurements.json /tmp/sync/spectrograms
+          A=/tmp/voice/$V/audio
+          SFX_PALETTE=$PAL node channels/rival-lines/scripts/sfx-plan.mjs $A/timeline.json channels/rival-lines/audio/sfx-rules.json /tmp/sync/measurements.json /tmp/sync/sfx-plan.json
+          node -e '
+            const fs=require("fs"); const r=JSON.parse(fs.readFileSync("channels/rival-lines/audio/sfx-rules.json")); const p=JSON.parse(fs.readFileSync("channels/rival-lines/audio/standin-palette.json"));
+            const pal=r.palettes[process.env.PAL]; const lab={}; let o=0;
+            for (const [role, ids] of Object.entries(pal)) if (Array.isArray(ids)) for (const id of ids) if (!lab[id]) lab[id]={role: role + " · " + id, title: p.sounds[id]?.title || id, source: "stand-in, " + (p.sounds[id]?.licence || ""), order: o++};
+            fs.writeFileSync("/tmp/sync/labels.json", JSON.stringify(lab, null, 1));'
+      - name: Render version C (visuals; the soundtrack is mixed from the same event table)
+        run: |
+          cd channels/rival-lines/render && (npm install --no-audit --no-fund || npm install --no-audit --no-fund) && cd -
+          A=/tmp/voice/$V/audio
+          curl -sSL -A "Mozilla/5.0" -o /tmp/music.mp3 "https://prod-1.storage.jamendo.com/?trackid=1199522&format=mp32"
+          NARRATION_ONLY=1 node $PILOT/tools/build-props.mjs C $A/timeline.json $A /tmp/assets $PILOT/players.json /tmp/pub /tmp/props0.json
+          jq '.audioMode="external" | .sfx=[]' /tmp/props0.json > /tmp/props.json
+          cd channels/rival-lines/render && MODE=full CONCURRENCY=3 node render-short.mjs /tmp/pub /tmp/props.json /tmp/out && cd -
+      - name: Mix, mux, sync report, QA
+        run: |
+          A=/tmp/voice/$V/audio; D=$(jq .durationSec /tmp/props.json); M=/tmp/sync/mix
+          node channels/rival-lines/scripts/mix-short.mjs $A/narration.mp3 /tmp/music.mp3 /tmp/sync/sfx-plan.json /tmp/snd $D $M
+          R=/tmp/review; mkdir -p $R
+          ffmpeg -v error -y -i /tmp/out/short.mp4 -i $M/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest $R/final-mix.mp4
+          # narration + effects only (no music), to hear the effects against the picture
+          ffmpeg -v error -y -i $M/voice.wav -i $M/sfx.wav -filter_complex "amix=inputs=2:normalize=0" -ar 48000 $M/voice-sfx.wav
+          ffmpeg -v error -y -i /tmp/out/short.mp4 -i $M/voice-sfx.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest /tmp/vs.mp4
+          a=$(jq -r '.beats[]|select(.id=="boots").t0 - 0.6' $A/timeline.json); b=$(jq -r '.beats[]|select(.id=="verdict").t0 + 0.3' $A/timeline.json)
+          ffmpeg -v error -y -ss $a -to $b -i /tmp/vs.mp4 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k $R/sync-preview-section.mp4
+          python3 channels/rival-lines/scripts/sync-report.py $R/final-mix.mp4 $M/sfx.wav /tmp/sync/sfx-plan.json /tmp/snd /tmp/sync/report || echo "SYNC GATE FAILED (see report)"
+          bash $PILOT/tools/qa.sh $R/final-mix.mp4 $R/qa final || true
+          bash $SP/tools/audition-reel.sh /tmp/snd /tmp/sync/labels.json $R/sfx-audition-reel.mp4
+          cp $M/mix-report.json /tmp/sync/; cp $M/mix.wav $R/final-mix.wav
+      - name: Seal and publish
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/plain && cp -r /tmp/sync/report /tmp/sync/sfx-plan.json /tmp/sync/mix-report.json /tmp/sync/measurements.json /tmp/sync/labels.json /tmp/plain/ && cp /tmp/review/qa/qa.json /tmp/plain/qa-final.json || true
+          cp -r /tmp/sync/spectrograms /tmp/review/ 2>/dev/null || true
+          bash $PILOT/tools/seal.sh /tmp/review /tmp/plain/sealed sync
+          bash $SP/tools/publish.sh /tmp/plain "sync-${{ github.run_id }}" "sync preview ${{ github.run_id }}"
+
   publish:
     needs: [plan, voice, render]
     if: always() && needs.voice.result == 'success'

@@ -1,1 +1,1 @@
-{ "steps": ["voice", "render"], "index_bundles": ["2026", "2024", "2023"], "attempt": 3, "note": "fit variant under 35 s, ASR decode fix (issue #31)" }
+{ "steps": ["voice", "sync"], "sync_voice": "fit", "palette": "standin-cc0", "attempt": 4, "note": "event-synced effects + full mix with the CC0 stand-in palette (issues #29, #30, #32)" }
