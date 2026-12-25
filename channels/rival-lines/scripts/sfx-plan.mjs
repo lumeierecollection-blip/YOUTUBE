@@ -76,7 +76,7 @@ for (const e of kept) {
     sounds.push({
       event: e.id, scene: e.scene, role: e.role, n: k, sound: sid, file: m.file, anchor_s: a, anchor_frame: Math.round(a * fps), align: role.align,
       file_anchor_s: +fileAnchor.toFixed(4), start_s: +start.toFixed(5), trim_s: +trim.toFixed(4), fade_in_s: +fadeIn.toFixed(3), fade_at_s: +fadeAt.toFixed(3), fade_s: rules.fade_s,
-      gain_db: +(role.peak_dbfs - m.peak_dbfs).toFixed(2), motion: { t: e.t, dur: e.dur, end: e.end, ease: e.ease, anchor: e.anchor, box: e.box },
+      gain_db: +(role.peak_dbfs - m.peak_dbfs).toFixed(2), motion: { t: +(e.t + (e.seq ? e.seq[k] : 0)).toFixed(3), dur: e.dur, end: e.seq ? +(e.t + e.seq[k] + e.dur).toFixed(3) : e.end, ease: e.ease, anchor: e.anchor, kind: e.kind, box: e.boxes ? e.boxes[k] : e.box, appear_frac: e.appear_frac || 0 },
     });
   }
 }

@@ -159,6 +159,7 @@ jobs:
           bash $PILOT/tools/qa.sh $R/final-mix.mp4 $R/qa final || true
           bash $SP/tools/audition-reel.sh /tmp/snd /tmp/sync/labels.json $R/sfx-audition-reel.mp4
           cp $M/mix-report.json /tmp/sync/; cp $M/mix.wav $R/final-mix.wav
+          mkdir -p $R/stems $R/sounds && cp $M/voice.wav $M/sfx.wav $R/stems/ && cp $M/music.wav $R/stems/ 2>/dev/null || true; cp /tmp/snd/* $R/sounds/
       - name: Seal and publish
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |

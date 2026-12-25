@@ -33,8 +33,9 @@ def motion(box):
 
 def locate(s):
     src = dec_audio(os.path.join(sounds_dir, s["file"]))
-    a0 = int(s["trim_s"] * SR); ref = src[a0:a0 + int(0.35 * SR)] * (10 ** (s["gain_db"] / 20))
-    lo = max(0, int((s["start_s"] - 0.15) * SR)); seg = stem_a[lo:lo + int(0.65 * SR) + len(ref)]
+    played = max(0.03, min(0.3, s["fade_at_s"] - s["start_s"]))
+    a0 = int(s["trim_s"] * SR); ref = src[a0:a0 + int(played * SR)] * (10 ** (s["gain_db"] / 20))
+    lo = max(0, int((s["start_s"] - 0.1) * SR)); seg = stem_a[lo:lo + int(0.2 * SR) + len(ref)]
     if len(seg) < len(ref) or not np.any(ref):
         return None, 0.0
     n = 1 << int(np.ceil(np.log2(len(seg) + len(ref))))
@@ -44,36 +45,44 @@ def locate(s):
     return (lo + k) / SR, float(c[k] / norm)
 
 
+def visual_offset(m, event, win, f0):
+    """Frames between the planned first visible frame of the animation and the first frame the box actually changes.
+    The box is quiet before an animation starts (paper background), so the first frame above a small threshold is exact."""
+    t_vis = m["t"] + m.get("appear_frac", 0) * m["dur"]
+    expect = int(np.floor(t_vis * fps + 1e-9)) + 1
+    k0 = expect - f0
+    base = win[max(0, k0 - 9):max(1, k0 - 2)]
+    baseline = float(np.median(base)) if len(base) else 0.0
+    thr = max(1.0, 4 * baseline + 0.5)
+    for k in range(max(0, k0 - 4), len(win)):
+        if win[k] >= thr and (k == 0 or win[k - 1] < thr):
+            return float(f0 + k - expect), round(baseline, 2)
+    return None, round(baseline, 2)
+
+
 rows = []
 for s in plan["sounds"]:
     real_start, corr = locate(s)
     real_anchor = None if real_start is None else real_start + s["file_anchor_s"] - s["trim_s"]
     m = s["motion"]; mc = motion(m["box"])
-    f0 = max(0, int(round(m["t"] * fps)) - 6); f1 = min(len(mc) - 1, int(round(m["end"] * fps)) + 6)
+    f0 = max(1, int(np.floor((m["t"] - 0.4) * fps))); f1 = min(len(mc) - 1, int(np.ceil((m["end"] + 0.4) * fps)))
     win = mc[f0:f1 + 1]
     peak = float(win.max()) if len(win) else 0.0
-    thr = max(0.6, 0.15 * peak)
-    idx = np.where(win > thr)[0]
-    mstart = f0 + int(idx[0]) if len(idx) else None
-    mend = f0 + int(idx[-1]) if len(idx) else None
-    mpeak = f0 + int(np.argmax(win)) if len(win) else None
-    seq_off = s["anchor_s"] - m["t"]  # where in the animation the anchor sits (includes stagger)
-    vis_anchor = None if mstart is None else (mpeak if (m["anchor"] == "fastest" and m["ease"] == "easeInOut" and s["n"] == 0) else mstart + seq_off * fps)
+    vo, vcorr = visual_offset(m, s["event"], win, f0)
     plan_f = s["anchor_s"] * fps
     a_f = None if real_anchor is None else real_anchor * fps
     r = {"event": s["event"], "n": s["n"], "role": s["role"], "sound": s["sound"], "align": s["align"], "planned_frame": round(plan_f, 2),
          "audio_anchor_frame": None if a_f is None else round(a_f, 2), "audio_vs_plan_frames": None if a_f is None else round(a_f - plan_f, 2), "match_corr": round(corr, 3),
-         "motion_start_frame": mstart, "motion_end_frame": mend, "motion_peak_frame": mpeak, "motion_strength": round(peak, 2),
-         "visual_anchor_frame": None if vis_anchor is None else round(float(vis_anchor), 2),
-         "audio_vs_visual_frames": None if (a_f is None or vis_anchor is None) else round(a_f - float(vis_anchor), 2)}
-    onset_f = None if real_start is None else (real_start + 0.0) * fps
+         "picture_vs_plan_frames": None if vo is None else round(vo, 2), "box_baseline": vcorr, "motion_strength": round(peak, 2),
+         "visual_anchor_frame": None if vo is None else round(plan_f + vo, 2),
+         "audio_vs_visual_frames": None if (a_f is None or vo is None) else round(a_f - (plan_f + vo), 2)}
     fails = []
     if r["audio_vs_plan_frames"] is None or abs(r["audio_vs_plan_frames"]) > 1: fails.append("audio not within 1 frame of plan")
-    if peak < 1.0 or mstart is None: fails.append("no motion in the event's box (sound on a static scene?)")
-    elif r["audio_vs_visual_frames"] is None or abs(r["audio_vs_visual_frames"]) > 2: fails.append("audio more than 2 frames from the visual moment")
-    if s["align"] == "onset" and mstart is not None and real_anchor is not None and real_anchor * fps < mstart - 1: fails.append("sound before its graphic moves")
-    if s.get("role") in ("move", "enter", "reveal", "draw") and mend is not None and s["fade_at_s"] > mend / fps + 0.3: fails.append("sound continues after the movement ends")
-    r["pass"] = not fails; r["fails"] = fails
+    if peak < 1.0: fails.append("no motion in the event's box (sound on a static scene?)")
+    elif vo is None or r["audio_vs_visual_frames"] is None or abs(r["audio_vs_visual_frames"]) > 2: fails.append("audio more than 2 frames from the picture")
+    if s["align"] == "onset" and vo is not None and a_f is not None and a_f < m["t"] * fps + vo - 1.5 and s["motion"]["anchor"] == "start": fails.append("sound before its graphic appears")
+    if s.get("role") in ("move", "enter", "reveal", "draw") and vo is not None and s["fade_at_s"] > m["end"] + vo / fps + 0.3: fails.append("sound continues after the movement ends")
+    r["pass"] = not fails; r["fails"] = fails; r["shape_note"] = "box was not quiet before the event (other elements moving)" if vcorr > 1.0 else ""
     rows.append(r)
 
 ok = all(r["pass"] for r in rows)
@@ -84,9 +93,9 @@ rep = {"video": os.path.basename(video), "fps": fps, "pass": ok, "sounds": rows,
 json.dump(rep, open(os.path.join(out, "sync-report.json"), "w"), indent=1)
 L = ["# Sync report", "", f"Video `{rep['video']}` at {fps} fps. Overall: **{'PASS' if ok else 'FAIL'}**. "
      f"Largest audio-vs-plan offset {rep['max_abs_audio_vs_plan_frames']} frames; largest audio-vs-picture offset {rep['max_abs_audio_vs_visual_frames']} frames (1 frame = {1000 / fps:.0f} ms).", "",
-     "| Event | Sound role | Planned frame | Audio anchor | Picture moment | Audio vs picture (frames) | Result |", "|---|---|---|---|---|---|---|"]
+     "| Event | Sound role | Planned frame | Audio vs plan | Picture vs plan | Audio vs picture (frames) | Result |", "|---|---|---|---|---|---|---|"]
 for r in rows:
-    L.append(f"| {r['event']}{' #' + str(r['n'] + 1) if r['n'] else ''} | {r['role']} ({r['align']}) | {r['planned_frame']} | {r['audio_anchor_frame']} | {r['visual_anchor_frame']} | {r['audio_vs_visual_frames']} | {'pass' if r['pass'] else 'FAIL: ' + '; '.join(r['fails'])} |")
+    L.append(f"| {r['event']}{' #' + str(r['n'] + 1) if r['n'] else ''} | {r['role']} ({r['align']}) | {r['planned_frame']} | {r['audio_vs_plan_frames']} | {r['picture_vs_plan_frames']} | {r['audio_vs_visual_frames']} | {('pass' if r['pass'] else 'FAIL: ' + '; '.join(r['fails'])) + (' (' + r['shape_note'] + ')' if r['shape_note'] else '')} |")
 L += ["", "## Deliberate silences", ""] + [f"- {d['id']}: {d['decision']}{' into ' + d['into'] if d.get('into') else ''}, {d.get('reason', '')}" for d in silent]
 open(os.path.join(out, "sync-report.md"), "w").write("\n".join(L) + "\n")
 try:
