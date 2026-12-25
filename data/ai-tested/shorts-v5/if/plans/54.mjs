@@ -45,9 +45,9 @@ export default function build(T) {
       { k: "lines", lines: [
         { y: 125, ...XL, words: [w(0, "Mountain", XL)] },
         { y: 210, ...N, words: span(1, ["has", "eight", "letters."]) },
-        { y: 420, sz: 70, wt: 800, words: "MOUNTAIN".split("").map((c, k) => ({ w: c, t: at(2, 0.05 * k) })) },
-        { y: 540, sz: 26, wt: 500, words: [{ w: "backwards", t: at(3, 0.25), ink: GREY }] },
-        { y: 610, sz: 70, wt: 800, words: "NIATNUOM".split("").map((c, k) => ({ w: c, t: at(3, 0.3 + 0.05 * k), ink: BLUE })) },
+        { y: 420, sz: 70, wt: 800, words: "MOUNTAIN".split("").map((c, k) => ({ w: c, t: 0.12 + 0.04 * k })) },
+        { y: 540, sz: 26, wt: 500, words: [{ w: "backwards", t: at(2, -0.05), ink: GREY }] },
+        { y: 610, sz: 70, wt: 800, words: "NIATNUOM".split("").map((c, k) => ({ w: c, t: at(2, 0.04 * k), ink: BLUE })) },
       ] },
     ] },
     // 2-3. the claim, over the evidence: the ten answers qwen gave on camera (the card stays put across both scenes)
@@ -81,7 +81,7 @@ export default function build(T) {
         { y: 168, ...N, words: [w(iZero, "zero", { ink: ORANGE, wt: 700 }), w(iZero + 1, "right", { ink: ORANGE, wt: 700 })] },
         { y: 220, sz: 22, wt: 500, words: [{ w: "recorded run, sped up", t: sc(iQwen), ink: GREY }] },
       ] },
-      { k: "clip", src: CLIP.qwen.src, y: 575, w: 460, h: 620, t: sc(iQwen), rate: rateTo(CLIP.qwen, iQwen, at(iZero, 0.15)), fit: "cover", pos: "50% 0%" },
+      { k: "clip", src: CLIP.qwen.src, y: 580, w: 440, h: 626, t: sc(iQwen), rate: rateTo(CLIP.qwen, iQwen, at(iZero, 0.15)), fit: "cover", pos: "50% 0%" },
     ] },
     // 6. the same prompt, the bigger model; same window position, so dark cuts to dark
     { i: iG, els: [
@@ -90,7 +90,7 @@ export default function build(T) {
         { y: 168, ...N, words: [w(iRight, "right,", { ink: BLUE, wt: 700 }), ...span(iTenOut, ["ten", "out", "of", "ten."], { ink: BLUE, wt: 700 })] },
         { y: 220, sz: 22, wt: 500, words: [{ w: "recorded run, sped up", t: sc(iG), ink: GREY }] },
       ] },
-      { k: "clip", src: CLIP.gpt.src, y: 575, w: 460, h: 620, t: sc(iG), rate: rateTo(CLIP.gpt, iG, at(iTenOut + 3, 0.1)), fit: "cover", pos: "50% 0%" },
+      { k: "clip", src: CLIP.gpt.src, y: 580, w: 440, h: 626, t: sc(iG), rate: rateTo(CLIP.gpt, iG, at(iTenOut + 3, 0.1)), fit: "cover", pos: "50% 0%" },
     ] },
     // 7. not a one-off: the earlier full run, every Groq chat model
     { i: iAn, grid: true, els: [
