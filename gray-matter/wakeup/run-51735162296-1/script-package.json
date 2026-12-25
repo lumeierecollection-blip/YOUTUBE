@@ -1,0 +1,343 @@
+{
+  "provisional": "hand-planned sample, not from the script engine",
+  "channel": "gray-matter",
+  "topic": "Why you say you're up and fall back asleep (sleep inertia)",
+  "format": "short",
+  "target_seconds": 28,
+  "blueprint": {
+    "central_question": "Why do you say you're up and then fall back asleep?",
+    "thesis": "Waking happens in stages: deep regions come back first, the front of the brain about 15 minutes later, and until then you are groggy, more so after deep sleep; it usually fades within 30 minutes.",
+    "why_it_matters": "Almost everyone has said 'I'm coming' and gone back to sleep.",
+    "viewer_start": "Thinks waking up is like a switch.",
+    "viewer_end": "Knows the order the brain wakes in, why the first minutes are foggy, and how long it usually lasts.",
+    "key_evidence": [
+      "W3",
+      "W4",
+      "W5",
+      "W7",
+      "W9"
+    ],
+    "beats": [
+      {
+        "beat_id": "b1",
+        "role": "opening",
+        "purpose": "0-2 s hook: states the surprise on frame one.",
+        "claim_ids": [
+          "W1",
+          "W2"
+        ],
+        "link_from_previous": "none"
+      },
+      {
+        "beat_id": "b2",
+        "role": "context",
+        "purpose": "2-5 s confirmation: shows it.",
+        "claim_ids": [
+          "W3"
+        ],
+        "link_from_previous": "explanation"
+      },
+      {
+        "beat_id": "b3",
+        "role": "development",
+        "purpose": "Payoff step 1.",
+        "claim_ids": [
+          "W4"
+        ],
+        "link_from_previous": "explanation"
+      },
+      {
+        "beat_id": "b4",
+        "role": "development",
+        "purpose": "Payoff step 2: what it means for you.",
+        "claim_ids": [
+          "W5",
+          "W6"
+        ],
+        "link_from_previous": "cause"
+      },
+      {
+        "beat_id": "b5",
+        "role": "payoff",
+        "purpose": "Payoff step 3.",
+        "claim_ids": [
+          "W7",
+          "W8"
+        ],
+        "link_from_previous": "evidence"
+      },
+      {
+        "beat_id": "b6",
+        "role": "ending",
+        "purpose": "Usable ending.",
+        "claim_ids": [
+          "W9"
+        ],
+        "link_from_previous": "contradiction"
+      }
+    ],
+    "questions_raised": [
+      {
+        "question": "Which part wakes first?",
+        "raised_in": "b1",
+        "answered_in": "b2"
+      },
+      {
+        "question": "How long does the fog last?",
+        "raised_in": "b4",
+        "answered_in": "b6"
+      }
+    ],
+    "conclusion": "The brain wakes bottom-up and front-last; grogginess usually clears within half an hour."
+  },
+  "hook_options": [
+    {
+      "text": "Your brain doesn't wake up all at once.",
+      "family": "plain consequence",
+      "honest": true
+    },
+    {
+      "text": "This is why you can never get up in the morning.",
+      "family": "direct claim",
+      "honest": false,
+      "note": "Rejected: promises a cause for every viewer that the evidence does not give."
+    }
+  ],
+  "selected_hook": "Your brain doesn't wake up all at once.",
+  "sentences": [
+    {
+      "sentence_id": "s1",
+      "beat_id": "b1",
+      "text": "Your brain doesn't wake up all at once.",
+      "role": "0-2 s hook: states the surprise on frame one.",
+      "claim_ids": [
+        "W1",
+        "W2"
+      ],
+      "link_from_previous": "none",
+      "on_screen_text": "I'm up!"
+    },
+    {
+      "sentence_id": "s2",
+      "beat_id": "b2",
+      "text": "The brainstem and thalamus switch on first.",
+      "role": "2-5 s confirmation: shows it.",
+      "claim_ids": [
+        "W3"
+      ],
+      "link_from_previous": "explanation",
+      "on_screen_text": "Brainstem / Thalamus"
+    },
+    {
+      "sentence_id": "s3",
+      "beat_id": "b3",
+      "text": "The front of your brain takes about fifteen more minutes.",
+      "role": "Payoff step 1.",
+      "claim_ids": [
+        "W4"
+      ],
+      "link_from_previous": "explanation",
+      "on_screen_text": "15 min"
+    },
+    {
+      "sentence_id": "s4",
+      "beat_id": "b4",
+      "text": "Until then, you're groggy and worse at tasks.",
+      "role": "Payoff step 2: what it means for you.",
+      "claim_ids": [
+        "W5",
+        "W6"
+      ],
+      "link_from_previous": "cause",
+      "on_screen_text": "5 min vs 25 min"
+    },
+    {
+      "sentence_id": "s5",
+      "beat_id": "b5",
+      "text": "It's worse if you wake from deep sleep.",
+      "role": "Payoff step 3.",
+      "claim_ids": [
+        "W7",
+        "W8"
+      ],
+      "link_from_previous": "evidence",
+      "on_screen_text": "Deep sleep"
+    },
+    {
+      "sentence_id": "s6",
+      "beat_id": "b6",
+      "text": "It usually fades within half an hour.",
+      "role": "Usable ending.",
+      "claim_ids": [
+        "W9"
+      ],
+      "link_from_previous": "contradiction",
+      "on_screen_text": "Under 30 min"
+    }
+  ],
+  "payoff": "The front of your brain takes about fifteen more minutes.",
+  "ending": "It usually fades within half an hour.",
+  "cta": null,
+  "sources": [
+    {
+      "source_id": "balkin2002",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core",
+      "published": "2002",
+      "doi": "10.1093/brain/awf228",
+      "title": "The process of awakening: a PET study of regional brain activity patterns mediating the re-establishment of alertness and consciousness",
+      "journal": "Brain",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "trotti2017",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Waking%20up%20is%20the%20hardest%20thing%20I%20do%20all%20day%22&format=json&resultType=core",
+      "published": "2017",
+      "doi": "10.1016/j.smrv.2016.08.005",
+      "title": "Waking up is the hardest thing I do all day: Sleep inertia and sleep drunkenness",
+      "journal": "Sleep Medicine Reviews",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "hilditch2019",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia:%20current%20insights%22&format=json&resultType=core",
+      "published": "2019",
+      "doi": "10.2147/NSS.S188911",
+      "title": "Sleep inertia: current insights",
+      "journal": "Nature and Science of Sleep",
+      "licence": "CC BY-NC"
+    },
+    {
+      "source_id": "vallat2019",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core",
+      "published": "2019",
+      "doi": "10.1016/j.neuroimage.2018.09.033",
+      "title": "Hard to wake up? The cerebral correlates of sleep inertia assessed using combined behavioral, EEG and fMRI measures",
+      "journal": "NeuroImage",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "tassi2000",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core",
+      "published": "2000",
+      "doi": "10.1053/smrv.2000.0098",
+      "title": "Sleep inertia",
+      "journal": "Sleep Medicine Reviews",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "W1",
+      "claim": "Waking up brings back consciousness quickly, but alertness returns more slowly, 20 to 30 minutes later.",
+      "source_id": "balkin2002",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core",
+      "published": "2002",
+      "excerpt": "Awakening from sleep entails rapid re-establishment of consciousness followed by the relatively slow (20-30 min later) re-establishment of alertness",
+      "confidence": "medium",
+      "context": "One PET study, awakenings from stage 2 sleep.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "W2",
+      "claim": "Some features of sleep persist after the point of awakening.",
+      "source_id": "trotti2017",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Waking%20up%20is%20the%20hardest%20thing%20I%20do%20all%20day%22&format=json&resultType=core",
+      "published": "2017",
+      "excerpt": "Although the precise substrate of sleep inertia is unknown, electroencephalographic, evoked potential, and neuroimaging studies suggest the persistence of some features of sleep beyond the point of awakening.",
+      "confidence": "medium",
+      "context": "Review.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "W3",
+      "claim": "On waking, blood flow returned first in deep central regions such as the brainstem and thalamus.",
+      "source_id": "balkin2002",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core",
+      "published": "2002",
+      "excerpt": "Cerebral blood flow (CBF) was most rapidly re-established in centrencephalic regions (e.g. brainstem and thalamus), suggesting that the reactivation of these regions underlies the re-establishment of conscious awareness.",
+      "confidence": "medium",
+      "context": "One PET study. Region outlines on screen are approximate.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "W4",
+      "claim": "Over the next 15 minutes awake, blood flow rose mainly in the front of the cortex.",
+      "source_id": "balkin2002",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core",
+      "published": "2002",
+      "excerpt": "Across the ensuing 15 min of wakefulness, further increases in CBF were evident primarily in anterior cortical regions, suggesting that the dissipation of sleep inertia effects (post-awakening performance and alertness deficits) is effected by reactivation of these regions.",
+      "confidence": "medium",
+      "context": "One PET study.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "W5",
+      "claim": "Sleep inertia, the grogginess on waking, comes with significant drops in cognitive performance that fade with time awake.",
+      "source_id": "hilditch2019",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia:%20current%20insights%22&format=json&resultType=core",
+      "published": "2019",
+      "excerpt": "Sleep inertia, or the grogginess felt upon awakening, is associated with significant cognitive performance decrements that dissipate as time awake increases.",
+      "confidence": "high",
+      "context": "Review of laboratory and real-world studies.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "W6",
+      "claim": "Five minutes after waking from a nap, people did worse on a subtraction task.",
+      "source_id": "vallat2019",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core",
+      "published": "2019",
+      "excerpt": "Our results showed impaired performance at the DST at awakening and an intrusion of sleep-specific features (spectral power and functional connectivity) into wakefulness brain activity",
+      "confidence": "medium",
+      "context": "34 participants; descending subtraction task 5 and 25 minutes after a 45-minute nap.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "W7",
+      "claim": "Waking abruptly from slow-wave (deep) sleep produces more sleep inertia than waking from lighter sleep.",
+      "source_id": "tassi2000",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core",
+      "published": "2000",
+      "excerpt": "Abrupt awakening during a slow wave sleep (SWS) episode produces more sleep inertia than awakening in stage 1 or 2, REM sleep being intermediate.",
+      "confidence": "high",
+      "context": "Review.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "W8",
+      "claim": "Waking from deep (N3) sleep caused the strongest brain changes.",
+      "source_id": "vallat2019",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core",
+      "published": "2019",
+      "excerpt": "Awakening in N3 (deep) sleep induced the most robust changes and was characterized by a global loss of brain functional segregation between task-positive (dorsal attention, salience, sensorimotor) and task-negative (default mode) networks.",
+      "confidence": "medium",
+      "context": "One study.",
+      "contradictory_evidence": [],
+      "editorial_status": "correlation"
+    },
+    {
+      "claim_id": "W9",
+      "claim": "Without major sleep loss, sleep inertia rarely lasts more than 30 minutes, though studies range from 1 minute to 4 hours.",
+      "source_id": "tassi2000",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core",
+      "published": "2000",
+      "excerpt": "Depending on the studies, it can last from 1 min to 4 h. However, in the absence of major sleep deprivation, the duration of sleep inertia rarely exceeds 30 min.",
+      "confidence": "high",
+      "context": "Review.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    }
+  ],
+  "quality_report": {
+    "provisional": "hand-planned sample, not from the script engine",
+    "checks": "Every sentence carries claim_ids. Every claim excerpt is checked against its fetched file in sources/round2 before rendering."
+  },
+  "duration_estimate_s": 23.837167
+}
