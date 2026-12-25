@@ -36,7 +36,7 @@ const fmtClock = (sec) => {
 /* ---------------- shared 2D pieces ---------------- */
 
 /** Word-by-word captions from the measured voice (absolute seconds). Up to four words on screen; the spoken word is red. */
-function WordCaptions({ words, hideBeforeS = 0, top = 1360 }) {
+export function WordCaptions({ words, hideBeforeS = 0, top = 1360 }) {
   const f = useCurrentFrame();
   const t = f / 30;
   if (!words || !words.length || t < hideBeforeS) return null;

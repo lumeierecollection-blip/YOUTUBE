@@ -34,7 +34,7 @@ async function voiceAll(outDir) {
 
 export default async function preview({ key, runId, tools }) {
   // A batch of new Shorts (batch2/batch.json) replaces the single Saturn sample when present.
-  if (existsSync(join(here, "batch2", "batch.json"))) return batch2({ key, runId, tools });
+  if (existsSync(join(here, "daily", "batch.json")) || existsSync(join(here, "batch2", "batch.json"))) return batch2({ key, runId, tools });
   tools.write("story-outline.md", `# ${sample.topic}\n\n${sample.blueprint.central_question}\n\n${sample.blueprint.thesis}\n\n${sample.blueprint.beats.map((b) => `- ${b.beat_id} (${b.role}): ${b.purpose}`).join("\n")}\n\nConclusion: ${sample.blueprint.conclusion}\n`);
   tools.stage("research_complete", "ok", { sources: sample.sources.length });
   tools.stage("blueprint_complete", "ok");

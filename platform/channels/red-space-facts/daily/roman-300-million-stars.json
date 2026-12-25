@@ -1,0 +1,396 @@
+{
+  "slug": "roman-300-million-stars",
+  "composition": "RedSpaceStills",
+  "date": "2026-12-25",
+  "topic": "NASA Roman Space Telescope's first images",
+  "format": "short",
+  "target_seconds": 27,
+  "narration_provisional": true,
+  "topic_research": {
+    "searched": "YouTube search 'space news this week', 2026-12-25 02:10 UTC, cloud browser",
+    "hottest": "SpaceX Starship's first full recovery (both halves caught): Shorts at 416K and 328K views in 1-2 days.",
+    "chosen": "NASA Roman Space Telescope first images (released 2026-12-07): long videos at 1.9M, 1.6M and 353K views in 1-2 weeks.",
+    "why_not_starship": "The only footage is SpaceX's own, which this repo has no licence to use; Roman's images are NASA's and free to use with credit, and fit a space-facts channel."
+  },
+  "review_of_last_posts": {
+    "checked": "2026-12-25 02:08 UTC, public channel page",
+    "results": {
+      "The Sunlight on Your Face Is 8 Minutes Old": "955 views, 13 likes, 0 comments",
+      "A Day on Venus Is Longer Than Its Year": "622 views, 8 likes, 0 comments",
+      "What Happens If You Fall Into Jupiter?": "not posted"
+    },
+    "channel_older_range": "408 to 2.8K views; best: How Long Your Sun Lasts 2.8K, Earth stopped spinning 1.7K",
+    "lessons": [
+      "Lead with a big, simple number or a question on frame one, readable muted (yt-hook-scripter Y10)",
+      "Real, striking pictures beat diagrams: the older winners used cinematic images",
+      "Cut small on-screen labels and chips: one big line per beat",
+      "Titles without hashtags; hashtags go in the description",
+      "End on a line that loops into the first and gives a reason to comment"
+    ]
+  },
+  "skills_used": [
+    ".claude/skills/yt-hook-scripter (Y10 Shorts 3-second hook, loop line)",
+    ".claude/skills/short-video-scripter (0-2 s hook, 2-5 s confirmation, payoff, loop)"
+  ],
+  "title": "This One Picture Holds 300 Million Stars",
+  "description": "These are the first images from NASA's new Nancy Grace Roman Space Telescope, released December 7, 2026. Its picture of the core of our galaxy holds about 300 million stars.\n\nWhich one should I zoom into next? Tell me in the comments.\n\nSources: NASA, Roman's First Images (science.nasa.gov/mission/roman-space-telescope/first-images).\nImages: NASA, STScI, Caltech/IPAC. Voice is AI-generated. Not reviewed or endorsed by NASA.\n\n#space #nasa #astronomy #milkyway #shorts",
+  "images": [
+    {
+      "id": "galactic",
+      "url": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg",
+      "source": "https://science.nasa.gov/asset/roman/galactic-center/",
+      "credit": "NASA, STScI, Caltech/IPAC",
+      "crop": [
+        0.205,
+        0.03,
+        0.59,
+        0.94
+      ],
+      "out": [
+        2136,
+        3800
+      ]
+    },
+    {
+      "id": "fornax",
+      "url": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M90ZZTSTZEH4SZN6SVCJZVN4.jpg",
+      "source": "https://science.nasa.gov/asset/roman/fornax-a/",
+      "credit": "NASA, STScI, Caltech/IPAC",
+      "crop": [
+        0.322,
+        0.03,
+        0.316,
+        0.85
+      ],
+      "out": [
+        1620,
+        2880
+      ]
+    },
+    {
+      "id": "abell",
+      "url": "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M8YEM6DKGDVYNZAXYC0F3DBX.jpg",
+      "source": "https://science.nasa.gov/asset/roman/abell-3128/",
+      "credit": "NASA, Caltech/IPAC, STScI",
+      "crop": [
+        0.321,
+        0.08,
+        0.297,
+        0.78
+      ],
+      "out": [
+        1620,
+        2880
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "nasa-roman-first-images",
+      "url": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+      "read": "2026-12-25",
+      "published": "2026-12-07"
+    },
+    {
+      "source_id": "nasa-roman-galactic-center",
+      "url": "https://science.nasa.gov/asset/roman/galactic-center/",
+      "read": "2026-12-25",
+      "published": "2026-12-07"
+    },
+    {
+      "source_id": "nasa-roman-fornax-a",
+      "url": "https://science.nasa.gov/asset/roman/fornax-a/",
+      "read": "2026-12-25",
+      "published": "2026-12-07"
+    },
+    {
+      "source_id": "nasa-roman-abell-3128",
+      "url": "https://science.nasa.gov/asset/roman/abell-3128/",
+      "read": "2026-12-25",
+      "published": "2026-12-07"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "r01",
+      "claim": "Roman's Milky Way core mosaic contains about 300 million stars, stitched from 28 fields of view.",
+      "source_id": "nasa-roman-galactic-center",
+      "source_url": "https://science.nasa.gov/asset/roman/galactic-center/",
+      "excerpt": "This mosaic from NASA's Nancy Grace Roman Space Telescope contains a staggering 300 million stars. It stitches together 28 Roman fields of view",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "It is a mosaic: narration says 'one picture', the on-screen note says it is stitched from 28 views."
+    },
+    {
+      "claim_id": "r02",
+      "claim": "These are among the first images from NASA's Roman Space Telescope, released 7 December 2026.",
+      "source_id": "nasa-roman-first-images",
+      "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+      "excerpt": "NASA has released seven images from the agency's Nancy Grace Roman Space Telescope",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Release date December 7, 2026 from the asset pages."
+    },
+    {
+      "claim_id": "r03",
+      "claim": "Roman captured Fornax A in 9 hours in a single frame; other telescopes would need over a hundred images across more than a month.",
+      "source_id": "nasa-roman-fornax-a",
+      "source_url": "https://science.nasa.gov/asset/roman/fornax-a/",
+      "excerpt": "Other telescopes would have to stitch together over a hundred images across more than a month of observations to cover what Roman captured in just 9 hours in a single frame with similar resolution.",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "r04",
+      "claim": "Hundreds of thousands of galaxies are strewn through the background of the Abell 3128 image.",
+      "source_id": "nasa-roman-abell-3128",
+      "source_url": "https://science.nasa.gov/asset/roman/abell-3128/",
+      "excerpt": "photobomb hundreds of thousands of galaxies strewn throughout the background",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "r05",
+      "claim": "The orange region in the galactic-center mosaic is the heart of our galaxy.",
+      "source_id": "nasa-roman-galactic-center",
+      "source_url": "https://science.nasa.gov/asset/roman/galactic-center/",
+      "excerpt": "Zooming into an area left of center reveals a fiery orange region: the heart of our galaxy.",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "From NASA's image description on the asset page."
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This one picture holds 300 million stars.",
+      "treatment": "hook-number",
+      "visual_objective": "Frame one: the whole galactic-core mosaic with 300 MILLION STARS in huge type.",
+      "claim_ids": [
+        "r01"
+      ],
+      "visual": {
+        "image": "galactic",
+        "from": [
+          1.0,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.12,
+          0.5,
+          0.52
+        ],
+        "title": [
+          {
+            "t": "300 MILLION",
+            "red": true
+          },
+          {
+            "t": "STARS"
+          }
+        ],
+        "sub": "in one picture",
+        "instant": true
+      }
+    },
+    {
+      "scene_id": "s2",
+      "narration": "It's one of the first images from NASA's new Roman Space Telescope.",
+      "treatment": "confirm",
+      "visual_objective": "Slow push into the mosaic; one line names the telescope.",
+      "claim_ids": [
+        "r02"
+      ],
+      "visual": {
+        "image": "galactic",
+        "from": [
+          1.12,
+          0.5,
+          0.52
+        ],
+        "to": [
+          1.35,
+          0.44,
+          0.58
+        ],
+        "title": [
+          {
+            "t": "NASA ROMAN"
+          },
+          {
+            "t": "FIRST IMAGES",
+            "red": true
+          }
+        ],
+        "sub": "released December 7, 2026"
+      }
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It shot this galaxy in nine hours, in a single frame.",
+      "treatment": "fornax-speed",
+      "visual_objective": "Fornax A fills the frame; a 9 HOURS counter.",
+      "claim_ids": [
+        "r03"
+      ],
+      "visual": {
+        "image": "fornax",
+        "from": [
+          1.25,
+          0.5,
+          0.47
+        ],
+        "to": [
+          1.05,
+          0.5,
+          0.47
+        ],
+        "counter": {
+          "from": 0,
+          "to": 9,
+          "suffix": " HOURS"
+        },
+        "sub": "one single frame"
+      }
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Other telescopes would need over a hundred images and over a month.",
+      "treatment": "tile-grid",
+      "visual_objective": "Over a hundred small tiles fill the frame one by one, the way other telescopes would have to build it.",
+      "claim_ids": [
+        "r03"
+      ],
+      "visual": {
+        "image": "fornax",
+        "from": [
+          1.05,
+          0.5,
+          0.47
+        ],
+        "to": [
+          1.0,
+          0.5,
+          0.47
+        ],
+        "grid": {
+          "cols": 10,
+          "rows": 12
+        },
+        "title": [
+          {
+            "t": "100+ IMAGES"
+          },
+          {
+            "t": "1+ MONTH",
+            "red": true
+          }
+        ],
+        "sub": "for other telescopes"
+      }
+    },
+    {
+      "scene_id": "s5",
+      "narration": "And behind this galaxy cluster sit hundreds of thousands of galaxies.",
+      "treatment": "abell-drift",
+      "visual_objective": "Abell 3128 drifts by; every smudge is a galaxy.",
+      "claim_ids": [
+        "r04"
+      ],
+      "visual": {
+        "image": "abell",
+        "from": [
+          1.0,
+          0.45,
+          0.5
+        ],
+        "to": [
+          1.3,
+          0.55,
+          0.48
+        ],
+        "title": [
+          {
+            "t": "HUNDREDS OF"
+          },
+          {
+            "t": "THOUSANDS",
+            "red": true
+          },
+          {
+            "t": "OF GALAXIES"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s6",
+      "narration": "That orange glow is the heart of our own galaxy.",
+      "treatment": "core-zoom",
+      "visual_objective": "Back to the first picture, zooming into the orange core with a ring on it.",
+      "claim_ids": [
+        "r05"
+      ],
+      "visual": {
+        "image": "galactic",
+        "from": [
+          1.35,
+          0.44,
+          0.58
+        ],
+        "to": [
+          2.6,
+          0.36,
+          0.66
+        ],
+        "ring": [
+          0.36,
+          0.66
+        ],
+        "title": [
+          {
+            "t": "THE HEART OF"
+          },
+          {
+            "t": "OUR GALAXY",
+            "red": true
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Around it sit 300 million stars, all in this one picture.",
+      "treatment": "loop-pullback",
+      "visual_objective": "Pull back to the whole mosaic: the same frame as the opening, for the loop.",
+      "claim_ids": [
+        "r01"
+      ],
+      "visual": {
+        "image": "galactic",
+        "from": [
+          2.6,
+          0.36,
+          0.66
+        ],
+        "to": [
+          1.0,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "300 MILLION",
+            "red": true
+          },
+          {
+            "t": "STARS"
+          }
+        ],
+        "sub": "stitched from 28 Roman views",
+        "credit": true
+      }
+    }
+  ]
+}

@@ -14,6 +14,8 @@ const ROOT = join(here, "../../..");
 const PUBLIC = join(ROOT, "src/skills/remotion-render/public");
 const channel = JSON.parse(readFileSync(join(here, "channel.json"), "utf8"));
 const FPS = 30, MAX_S = 30, TAIL_S = 0.6;
+// The daily run (daily/batch.json) takes precedence over the Dec 23 batch (batch2/batch.json) when both exist.
+const BATCH = existsSync(join(here, "daily", "batch.json")) ? "daily" : "batch2";
 const STYLE = "Gripping, curious and confident, like a top science Shorts narrator. A touch quicker than conversational, clear articulation, a small lift on the question and on each number.";
 
 // Solar System Scope textures (CC BY 4.0, https://www.solarsystemscope.com/textures/), fetched per run so no binary
@@ -25,6 +27,21 @@ const DRONE = { url: "https://cdn.freesound.org/previews/20/20705_53896-hq.mp3",
 function fetchTo(url, file) {
   execFileSync("curl", ["-fsSL", "--retry", "4", "--retry-delay", "5", "-o", file, url], { stdio: "inherit" });
   if (!existsSync(file) || statSync(file).size < 10000) throw new Error(`download too small or missing: ${url}`);
+}
+
+/** Real pictures for RedSpaceStills: download the listed NASA file, crop to the given fractions, scale to `out`. */
+function prepareImages(sample, outDir) {
+  const dir = join(PUBLIC, "rsf", "daily");
+  mkdirSync(dir, { recursive: true });
+  const dims = {};
+  for (const im of sample.images || []) {
+    const raw = join(outDir, `.${im.id}.src`);
+    fetchTo(im.url, raw);
+    const [x, y, w, h] = im.crop, [ow, oh] = im.out;
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", raw, "-vf", `crop=iw*${w}:ih*${h}:iw*${x}:ih*${y},scale=${ow}:${oh}:flags=lanczos`, "-q:v", "2", join(dir, `${im.id}.jpg`)]);
+    dims[im.id] = { w: ow, h: oh };
+  }
+  return dims;
 }
 
 function prepareAssets(tools) {
@@ -60,7 +77,7 @@ async function voice(sample, outDir) {
 }
 
 async function one({ tools, slug, drone }) {
-  const sample = JSON.parse(readFileSync(join(here, "batch2", `${slug}.json`), "utf8"));
+  const sample = JSON.parse(readFileSync(join(here, BATCH, `${slug}.json`), "utf8"));
   const sub = join(tools.outDir, slug);
   mkdirSync(sub, { recursive: true });
   const w = (name, c) => tools.write(`${slug}/${name}`, c);
@@ -77,18 +94,19 @@ async function one({ tools, slug, drone }) {
   const audio = join(sub, "voice-and-bed.mp3");
   mixBed(narr.mp3, drone, totalS, audio);
   w("script.md", `# ${sample.title}\n\n${sample.style_basis}\n\nVoice: ${narr.engine}, natural pace ${narr.wpm} wpm, playback speed 1. Narration is PROVISIONAL (hand-written, not from the script engine).\n\n${sample.scenes.map((s) => `**${s.scene_id}** (${s.treatment}): ${s.narration}`).join("\n\n")}\n`);
-  w("upload.json", { channel: "Red Space Facts", handle: "@RedFACTS.I", youtube_channel_id: "UCfqnJ0Ssp8XMbFbpxsSR-JA", title: sample.title, description: sample.description, privacy_when_uploaded_by_repo: "private", audio_credit: DRONE.credit });
+  w("upload.json", { channel: "Red Space Facts", handle: "@RedFACTS.I", youtube_channel_id: "UCfqnJ0Ssp8XMbFbpxsSR-JA", title: sample.title, description: sample.description, privacy_when_uploaded_by_repo: "private", audio_credit: DRONE.credit, topic_research: sample.topic_research || null, review_of_last_posts: sample.review_of_last_posts || null });
   w("claims.json", sample.claims);
   w("scene-plan.json", { slug, composition: sample.composition, scenes: sample.scenes.map((s, i) => ({ ...s, start_s: timing[i].start_s, end_s: timing[i].end_s })) });
 
-  const video = tools.renderComposition({ id: sample.composition, props: { scenes, words }, output: `${slug}/${slug}.mp4`, audio, durationInFrames: frames });
+  const extra = sample.images ? { visuals: sample.scenes.map((s) => s.visual), images: prepareImages(sample, sub) } : {};
+  const video = tools.renderComposition({ id: sample.composition, props: { scenes, words, ...extra }, output: `${slug}/${slug}.mp4`, audio, durationInFrames: frames });
   await tools.contactSheet({ video, output: `${slug}/contact-sheet.jpg`, scenes: timing.map((t, i) => ({ id: t.id, start_s: t.start_s, end_s: t.end_s, treatment: sample.scenes[i].treatment, objective: sample.scenes[i].visual_objective })) });
   const qa = await runQa({ tools: sub_tools, video, timing, sample, rate: 0, maxRate: 0, maxSeconds: MAX_S, expectedFrames: frames });
   return { slug, title: sample.title, passed: qa.passed, failures: qa.failures, duration_s: qa.duration_s, voice: narr.engine };
 }
 
 export default async function batch2({ tools }) {
-  const { order } = JSON.parse(readFileSync(join(here, "batch2", "batch.json"), "utf8"));
+  const { order } = JSON.parse(readFileSync(join(here, BATCH, "batch.json"), "utf8"));
   tools.stage("research_complete", "ok", { shorts: order.length });
   const { drone } = prepareAssets(tools);
   tools.stage("script_complete", "ok");
