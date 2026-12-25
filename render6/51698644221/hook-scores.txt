@@ -1,0 +1,58 @@
+
+  Before you trust an AI with spelling, watch one try to spell mountain backwards 10 times.
+  ------------------------------------------------------------------------
+    SPECIFICITY   62  ############
+    ADDRESS       76  ###############
+    STAKES        62  ############
+    CURIOSITY     41  ########
+    BREVITY      100  ####################
+    VERDICT       57  WORKABLE
+    formula      The Warning  (1 pattern matched)
+    weakest      CURIOSITY - cut the half of the sentence that answers itself
+
+  Mountain has 8 letters. One AI model tried to spell it backwards 10 times, gave 10 different answers, but never got it right.
+  ------------------------------------------------------------------------
+    SPECIFICITY  100  ####################
+    ADDRESS       26  #####
+    STAKES        62  ############
+    CURIOSITY     41  ########
+    BREVITY      100  ####################
+    VERDICT       50  WEAK
+    formula      The Impossible Claim  (1 pattern matched)
+    weakest      ADDRESS - say 'you' in the first six words
+
+  Two AI models, one easy question, 10 tries each. One went 10 for 10. The other never got it once.
+  ------------------------------------------------------------------------
+    SPECIFICITY  100  ####################
+    ADDRESS       26  #####
+    STAKES        62  ############
+    CURIOSITY     24  ####
+    BREVITY      100  ####################
+    VERDICT       47  WEAK
+    formula      The Impossible Claim  (1 pattern matched)
+    weakest      CURIOSITY - cut the half of the sentence that answers itself
+
+  10 tries, 10 different answers, and not one was right. We asked an AI model to spell mountain backwards.
+  ------------------------------------------------------------------------
+    SPECIFICITY   90  ##################
+    ADDRESS       26  #####
+    STAKES        36  #######
+    CURIOSITY     24  ####
+    BREVITY      100  ####################
+    VERDICT       43  WEAK
+    formula      The List  (1 pattern matched)
+    weakest      CURIOSITY - cut the half of the sentence that answers itself
+
+  Can an AI spell mountain backwards? We asked one model 10 times and got 10 different answers, none of them right.
+  ------------------------------------------------------------------------
+    SPECIFICITY   90  ##################
+    ADDRESS       26  #####
+    STAKES        36  #######
+    CURIOSITY     24  ####
+    BREVITY      100  ####################
+    VERDICT       43  WEAK
+    formula      The Question  (1 pattern matched)
+    weakest      CURIOSITY - cut the half of the sentence that answers itself
+
+  winner: Before you trust an AI with spelling, watch one try to spell mountain backwards 10 times.  (57, WORKABLE)
+

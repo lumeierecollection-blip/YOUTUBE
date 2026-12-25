@@ -1,0 +1,64 @@
+Input #0, mp3, from '/tmp/res/render/54.mp3':
+  Metadata:
+    encoder         : Lavf62.3.100
+  Duration: 00:00:27.34, start: 0.025057, bitrate: 128 kb/s
+  Stream #0:0: Audio: mp3 (mp3float), 44100 Hz, mono, fltp, 128 kb/s, start 0.025057
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf62.3.100
+  Stream #0:0: Audio: pcm_s16le, 44100 Hz, mono, s16, 705 kb/s
+    Metadata:
+      encoder         : Lavc62.11.100 pcm_s16le
+[silencedetect @ 0x7f54040021c0] silence_start: 0
+[silencedetect @ 0x7f54040021c0] silence_end: 0.178345 | silence_duration: 0.178345
+[silencedetect @ 0x7f54040021c0] silence_start: 1.174671
+[silencedetect @ 0x7f54040021c0] silence_end: 1.708662 | silence_duration: 0.533991
+[silencedetect @ 0x7f54040021c0] silence_start: 4.237483
+[silencedetect @ 0x7f54040021c0] silence_end: 4.535646 | silence_duration: 0.298163
+[silencedetect @ 0x7f54040021c0] silence_start: 4.701927
+[silencedetect @ 0x7f54040021c0] silence_end: 4.778458 | silence_duration: 0.0765306
+[silencedetect @ 0x7f54040021c0] silence_start: 5.63898
+[silencedetect @ 0x7f54040021c0] silence_end: 5.872789 | silence_duration: 0.23381
+[silencedetect @ 0x7f54040021c0] silence_start: 6.696508
+[silencedetect @ 0x7f54040021c0] silence_end: 7.257415 | silence_duration: 0.560907
+[silencedetect @ 0x7f54040021c0] silence_start: 8.062404
+[silencedetect @ 0x7f54040021c0] silence_end: 8.122472 | silence_duration: 0.060068
+[silencedetect @ 0x7f54040021c0] silence_start: 9.482834
+[silencedetect @ 0x7f54040021c0] silence_end: 9.700227 | silence_duration: 0.217392
+[silencedetect @ 0x7f54040021c0] silence_start: 10.650068
+[silencedetect @ 0x7f54040021c0] silence_end: 11.209365 | silence_duration: 0.559297
+[silencedetect @ 0x7f54040021c0] silence_start: 12.071995
+[silencedetect @ 0x7f54040021c0] silence_end: 12.4561 | silence_duration: 0.384104
+[silencedetect @ 0x7f54040021c0] silence_start: 13.027029
+[silencedetect @ 0x7f54040021c0] silence_end: 13.330272 | silence_duration: 0.303243
+[silencedetect @ 0x7f54040021c0] silence_start: 14.275442
+[silencedetect @ 0x7f54040021c0] silence_end: 14.3939 | silence_duration: 0.118458
+[silencedetect @ 0x7f54040021c0] silence_start: 14.968005
+[silencedetect @ 0x7f54040021c0] silence_end: 15.535374 | silence_duration: 0.56737
+[silencedetect @ 0x7f54040021c0] silence_start: 16.168526
+[silencedetect @ 0x7f54040021c0] silence_end: 16.26907 | silence_duration: 0.100544
+[silencedetect @ 0x7f54040021c0] silence_start: 17.384649
+[silencedetect @ 0x7f54040021c0] silence_end: 17.752018 | silence_duration: 0.36737
+[silencedetect @ 0x7f54040021c0] silence_start: 17.968027
+[silencedetect @ 0x7f54040021c0] silence_end: 18.309206 | silence_duration: 0.341179
+[silencedetect @ 0x7f54040021c0] silence_start: 18.640839
+[silencedetect @ 0x7f54040021c0] silence_end: 18.699252 | silence_duration: 0.0584127
+[silencedetect @ 0x7f54040021c0] silence_start: 18.955306
+[silencedetect @ 0x7f54040021c0] silence_end: 19.482472 | silence_duration: 0.527166
+[silencedetect @ 0x7f54040021c0] silence_start: 21.199705
+[silencedetect @ 0x7f54040021c0] silence_end: 21.725896 | silence_duration: 0.52619
+[silencedetect @ 0x7f54040021c0] silence_start: 22.321224
+[silencedetect @ 0x7f54040021c0] silence_end: 22.576032 | silence_duration: 0.254807
+[silencedetect @ 0x7f54040021c0] silence_start: 23.326395
+[silencedetect @ 0x7f54040021c0] silence_end: 23.478209 | silence_duration: 0.151814
+[silencedetect @ 0x7f54040021c0] silence_start: 24.020522
+[silencedetect @ 0x7f54040021c0] silence_end: 24.576349 | silence_duration: 0.555828
+[silencedetect @ 0x7f54040021c0] silence_start: 25.605896
+[silencedetect @ 0x7f54040021c0] silence_end: 26.162449 | silence_duration: 0.556553
+[silencedetect @ 0x7f54040021c0] silence_start: 27.262789
+[silencedetect @ 0x7f54040021c0] silence_end: 27.343016 | silence_duration: 0.0802268
+[out#0/null @ 0x55d877c15d00] video:0KiB audio:2355KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:27.34 bitrate=N/A speed=1.99e+03x elapsed=0:00:00.01    
