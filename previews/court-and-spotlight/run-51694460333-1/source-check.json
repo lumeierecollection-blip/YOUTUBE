@@ -1,0 +1,106 @@
+{
+  "checked": [
+    {
+      "source_id": "lyv-10q",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "fetched_at": "2026-12-25T00:33:27.327Z",
+      "status": "verified on the runner",
+      "http": 200,
+      "bytes": 1691154,
+      "excerpts": [
+        {
+          "claim_id": "L1",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L5",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L7",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L8",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L9",
+          "found": true,
+          "match": "exact"
+        }
+      ],
+      "kind": "html"
+    },
+    {
+      "source_id": "doj-termsheet",
+      "url": "https://www.justice.gov/atr/media/1443801/dl",
+      "fetched_at": "2026-12-25T00:33:27.561Z",
+      "status": "FETCHED BUT AN EXCERPT IS MISSING",
+      "http": 200,
+      "bytes": 447690,
+      "excerpts": [
+        {
+          "claim_id": "L3",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L4",
+          "found": false,
+          "match": "none"
+        }
+      ],
+      "kind": "pdf",
+      "page_text_chars": [
+        784,
+        3331,
+        2492,
+        3031,
+        3462,
+        777,
+        262,
+        591
+      ],
+      "page_text": [
+        "Case 1:24-cv-03973-AS     Document 1171     Filed 03/09/26     Page 1 of 1\n \n U.S. Department of Justice \n \nAntitrust Division \n \n950 Pennsylvania Ave, NW \nWashington, DC 20530 \n \n \n \nVia ECF \n \n        March 9, 2026 \n \nThe Honorable Arun Subramanian \nDaniel Patrick Moynihan U.S. Courthouse \n500 Pearl St., Courtroom 15A \nNew York, NY 10007 \n \nRe: United States et al. v. Live Nation Entertainment, Inc., et al., No. 1:24-cv-3973-AS \n \nDear Judge Subramanian: \n \nOn behalf of the United States, attached is the settlement term sheet signed by the United \nStates and by Defendants that was discussed in court today. I look forward to appearing before \nthe Court tomorrow morning.  \n \nRespectfully submitted, \n \n/s/ Omeed A. Assefi \nOMEED A. ASSEFI \n \nActing Assistant Attorney General \n \n \n ",
+        "Case 1:24-cv-03973-AS     Document 1171-1     Filed 03/09/26     Page 1 of 7\nLive Term Sheet for Resolution of United States et al. v. Nation Entertainment Inc., \nNo. 1:24-cv-03973-AS (S.D.N.Y.) \nmaterial This term sheet (''Term Sheet\") sets forth the terms of the agr (the \"Division\") and Live principle between the U.S. Department of Justice Antitrust Division filed by the Nation Entertainment Inc. (\"Live Nation\") in connection with the civil litigation Term United States and its co-plaintiffs, No. 1 :24-cv-03973-AS (S.D.N.Y.). This Sheet State litigation. To constitutes resolution of Live Nation's civil liabilities arising out of the Division's \nfacilitate the resolution of the Division's litigation, the Division and Live Nation would agree to \nthe following, which pertains to Major Concert Venues unless otherwise specified: \n1. Primary Ticketing Distribution Enablement. \na. Ticketmaster will develop and implement a standardized API or other measures \ndelivery of primary tickets that will for the listing, verification, authentication and \nprovide the option to distribute primary tickets using any third-party primary \nmarketplaces chosen by the venue, which will be made available to any venue, at \nthe election of the venue, that utilizes Ticketmaster's back-office system ofrecord \n(\"TM Back-end\"). Ticketmaster will not use any contracting, pricing, technology \ntechnological, or other means to restrict venue choice of primary ticketing \nmarketplaces. Ticketmaster will also facilitate the automated transfer of ticket tickets/ticket barcodes for all primary tickets sold using third-party primary \nexchanges without the imposition of additional fees ( above those comparable to of ticket similar open ticketing arrangements) or additional steps on the part \npurchasers. For avoidance of doubt, the transfer process for any ticket \nappropriately resold on a secondary marketplace after initially being sold in \nanother primary ticket marketplace shall be handled the same as any other transfer \ntake place fully within the ecosystem (website, app) of the primary - i.e., it shall \nticket issuer. Ticketmaster shall have this functionality fully in place within 9 \nmonths of the entry of the decree. \nforward-looking exclusivity prohibitions set forth below, to b. In addition to the \nensure the measures described above can be used by venues under any existing \ncontracts that remain in effect, Ticketmaster will provide venues the option to \nloosen exclusivity provisions in existing primary ticketing contracts that have \nyears remaining as of the date of the entry of the decree. Upon more than four \nentry of the decree, and on each one-year anniversary of the entry of the decree \n(until such point less than four years remain on any existing agreement), \nTicketmaster will provide all such venues an option to exempt from any \nand for the remainder of the contract term up to 20% of exclusivity commitments \nprimary tickets, provided the venue agrees to a pro rata adjustment to economic \narrangements Ticketmaster has agreed to make under an assumption of \nexclusivity. \neement1 in \n1 final judgment signed by all parties and the No agreement can be final until it has been reduced to a proposed \nrequirements under the Antitrust Civil Procedures and Penalties Act (the \"Tunney Act\" ) are satisfied. \n1 ",
+        "Case 1:24-cv-03973-AS     Document 1171-1     Filed 03/09/26     Page 2 of 7\nnew c. enues to Ticketmaster will allow all v under existing contracts evaluate the \ndescribed above, including by waiving exclusivity and distribution capabilities \nallowing the venue to try other primary marketplaces for an event each year \ntheir contract, with such events chosen by the venue. remaining in \n2. Primary Ticketing Contracts. \na. Ticketmaster must offer TM Back-end as a standalone product and must allow \nvenues to use multiple back-end systems if the venue chooses. \nb. With respect to its marketplace as it pertains to Major Concert Venues, \nenter, a Ticketmaster shall offer Major Concert Venues the option to choose, and \nfully exclusive agreement for a maximum term of four years. Ticketmaster must \nalso offer Major Concert Venues the option to choose, and enter, a nonexclusive \nagreement whereby a certain portion of primary tickets (at the venue's election) \nvity agreements are not exclusive. For avoidance of doubt, such partial exclusi\nthe venue's tickets not exclusive) will not be subject to the (with at least 20% of \nfour-year maximum term applicable to 100% exclusive agreements, to the extent \nexpresses a desire for a longer contract term, and/or that the Major Concert Venue \na competitor submits a longer term offer. Major Concert Venues must be informed \nthat the exclusive and non-exclusive options exist. \nc. With respect to Ticketmaster's marketplace as it pertains to Amphitheaters that \nowns, operates or controls, Live Nation will permit any promoter to Live Nation \ndistribute up to 50% of all primary tickets for that event through any primary \nticketing marketplace. \nNation owns, d. Ticketmaster will cap its service fees in Amphitheaters that Live \noperates or controls at 15%. \nTicketmaster will not use any user information collected in connection with the e. \ntransfer of a ticket on third-party primary marketplaces. \nf. Ticketmaster may not initiate early renewal contract negotiations with a venue. the venue's agreement to Nor may Ticketmaster condition any financial terms on \nforgo an RFP process. Ticketmaster may not include auto-renewal provisions in terms in existing any new ticketing contracts and must waive any auto-renewal \nticketing contracts. \nVenues. Nation will divest ownership and/or control of the concert 3. Divestiture of Live \nvenues identified in Appendix A. Upon divestiture, these concert venues will conduct a \nnew ticketing RFP. \n2 ",
+        "Case 1:24-cv-03973-AS     Document 1171-1     Filed 03/09/26     Page 3 of 7\nownership 4. No Reacquisition. Live Nation shall not reacquire or control of divested \nassets during the term of the decree. \n5. Artist Access to Amphitheaters. Live Nation will allow artists to rent amphitheaters \nowned, operated, or controlled by Live Nation regardless of whether the artist also retains \nNation to provide promotional services. Live Nation must offer rental terms to Live \nartists using a third-party promoter that are at least as favorable as those offered to Live \nFor the avoidance of doubt, Live Nation may not refuse artists Nation-promoted artists. \nwhere the artist has engaged a promoter other than Live access to its amphitheaters \nNation to secure access to a Live Nation amphitheater. \n6. Artist Access to Other Venues. Live Nation will not enter into any booking agreement \nor co-promotion agreement with a Major Concert Venue that provides Live Nation with \nexclusive or preferred access to the venue. Live Nation will waive any exclusivity or \npreferred access rights of any existing booking or co-promotion agreement with a Major \nany agreement with a Major Concert Venue. Live Nation likewise will not enter into \nConcert Venue that requires the venue or another promoter to co-promote non-Live \nNation promoted concerts with Live Nation. Live Nation will waive any such rights \nunder existing agreements with Major Concert Venues. For clarity, any non-Live Nation \nhall be entitled to comparable rental terms as Live Nation, including promoted events s\nproportional costs associated with any one time or ongoing fixed expenses. \n7. Termination of Agreement with Oak View Group. \nLive Nation shall terminate its ticketing services agreement with Oak View Group a. \ndated July 1, 2022, within 30 days. \nOak View Group-managed venue that entered into a b. Additionally, for any \nTicketmaster contract since July I, 2022, Live Nation shall: I) disclose to the \nGroup contract and all payments it made to Oak View Group venue its Oak View \nassociated with the ticketing services agreement, including the $20 million \nRFP process for payment of July 2022; and 2) allow the venue to conduct a new \nprimary ticketing services, at the election of the venue, without penalty. Live \nby the United Nation shall propose a form of such disclosure, subject to approval \nStates in its sole discretion. \nNation shall not enter into a similar agreement with Oak View Group or any c. Live \nagreement with a venue's agent that rewards the agent for converting any \nticketing contracts to Ticketmaster. \ndecree will be revised to further 8. Content Steering and Retaliation. The language of the \nclarify that Live Nation is prohibited from steering content based on the identity of the \nticketer or the revenue that Live Nation receives by virtue of being the primary primary \na venue. Likewise, Live Nation is prohibited from retaliating in any way ticketer of \nagainst a venue that selects a primary ticketer other than Ticketmaster. \n3 ",
+        "Case 1:24-cv-03973-AS     Document 1171-1     Filed 03/09/26     Page 4 of 7\n9. Artist Transparency. \na. At an artist's request, Live Nation will provide the artist with all information \n(subject to standard privacy protection) on ticket purchasers for shows performed \nby that artist. Artists must be informed that this option exists. \nb. All information will be subject to a non-disclosure agreement, subject to approval \nby the DOJ in its sole discretion, that enables artists to use data related to its past \nshows while reasonably protecting any competitively sensitive information, which \nincludes not directly sharing such information with Live Nation competitors. \n10. Notification of Acquisitions. Unless a transaction is otherwise subject to the reporting \nand waiting period requirements of the Hart-Scott-Rodino Antitrust Improvements Act of \n1976, as amended, 15 U.S.C. §18a (the \"HSR Act\"),Live Nation and Ticketmaster will \nprovide a notification ( comparable to the notifications provided under the HSR Act) to \nthe United States and the State Executive Committee2 prior to directly or indirectly \nacquiring any assets of, control of, or any interest, including any financial, security, loan, \nequity or management interest, in any person3 during the term of the decree, if such \nacquisition relates to the acquisition of ticketing, promotion service providers, or venues. \nFilings under the HSR Act for acquisitions of ticketing, promotion service providers, \nand/or venues will be provided to the State Executive Committee. \n11. Monitor. The parties will endeavor to retain the current monitor. A monitor shall be in \nplace for the duration of the decree. The monitor will have the power to retain a staff, \nsubpoena documents, take depositions, and conduct interviews. The monitor will report \nto the Court, DOJ, and the State Executive Committee. The Monitor will send reports to \nthe DOJ and the State Executive Committee on a quarterly basis and as requested. \n12. Term of Decree. The decree will remain in force for eight years. \n13. Enforcement and Penalties. Live Nation will agree to robust provisions to facilitate \nenforcement of the decree, such as anti-retaliation, non-interference, non-circumvention, \nand a divestiture trustee. Defendants agree to a penalty of $5 million for a violation of the \nconsent decree. In the event of repeated violations of the consent decree that indicate the \nconsent decree has failed to restore competition, Plaintiffs retain the ability to petition the \ncourt for additional relief. \nIn consideration of the releases and dismissals set forth in this Term Sheet, Live Nation \nagrees to establish a Settlement Fund in the amount of $280,388,297 to settle claims for \nmonetary relief and/or civil penalties brought by certain states, including but not limited \nto claims brought in their parens patriae capacities on behalf of natural persons in their \nrespective states. The Settlement Fund is being paid, in part, as compensatory restitution \nin order to settle the damages claims of consumers in such states. Notice and claims \n2 Composition of this State Executive Committee is to be determined. \n3 ''The word 'person' or 'persons' wherever used ... shall be deemed to include corporations and \nassociations existing under or authorized by the laws of either the United States, the laws of any of the \nTerritories, the laws of any State, or the laws of any foreign country.\" 15 U.S.C. § 12(a). \n4 ",
+        "Case 1:24-cv-03973-AS     Document 1171-1     Filed 03/09/26     Page 5 of 7\nor administration costs, taxes, any award of attorneys' fees and expenses to such states, \nother payments authorized by the Court directly related to consumer redress in such \nstates, shall be paid from the Settlement Fund. \nIn consideration of the monetary provisions and commitments contained in this Term \nSheet, and as of the Effective Date, to the extent allowable by law, each state advancing a \nclaim for monetary remedies will be deemed to have fully, finally, and forever released \nLive Nation from all claims that were or could have been asserted in this action or that \nrelate to the facts and conduct alleged in the action, including claims of natural persons \nresiding in such states. \n5 ",
+        "Case 1:24-cv-03973-AS     Document 1171-1     Filed 03/09/26     Page 6 of 7\n6 \nMarch 5, 2026 \nMichael Rapeno \nPresident an \nLive Nation Entertainment, Inc. \nOmee . ssefi \nActing Assistant Attorney General \nAntitrust Division \nUnited States Department of Justice ",
+        "Case 1:24-cv-03973-AS     Document 1171-1     Filed 03/09/26     Page 7 of 7\nAppendix A \nCity State Venue \nSyracuse NY Empower FCU\nBangor ME Maine Savings Amphitheatre \nWI Milwaukee BMO Pavilion \nMilwaukee WI American Family Insurance \nAmphitheatre \nBethel NY Bethel Woods Center for the Arts \nTX Germania Insurance Amphitheater Austin \nCincinnati OH Riverbend Music Center \nBrandon MS Brandon Amphitheatre \nWoodlands TX Cynthia Woods Mitchell Pavilion \nID Ford Idaho Center Nampa \nMI Pine Knob Music Theatre Clarkston \nAR Rogers Walmart Amphitheatre \nOrange Beach AL Wharf Amphitheatre \nA-1 "
+      ]
+    },
+    {
+      "source_id": "nyag",
+      "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-and-coalition-states-win-trial-against-live-nation-and",
+      "fetched_at": "2026-12-25T00:33:28.007Z",
+      "status": "verified on the runner",
+      "http": 200,
+      "bytes": 48038,
+      "excerpts": [
+        {
+          "claim_id": "L2",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L6",
+          "found": true,
+          "match": "exact"
+        }
+      ],
+      "kind": "html"
+    }
+  ],
+  "missing": [
+    "doj-termsheet:L4"
+  ],
+  "verified_all": false
+}
