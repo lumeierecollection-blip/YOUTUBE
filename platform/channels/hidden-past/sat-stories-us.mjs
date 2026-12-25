@@ -323,6 +323,57 @@ const PL_META = {
   tags: ["Poland", "1945", "Yalta", "Potsdam", "Curzon Line", "Oder-Neisse", "Lwów", "Wrocław", "borders", "history", "Hidden Past"],
 };
 
+
+// ---------------------------------------------------------------- Hotel Arbez, La Cure (France / Switzerland). Daily Short, 2026-12-25.
+// Picked from the most-watched niche Shorts of the last 7 days (YouTube search, US, run 51706653660): "This Hotel Is in Two Countries", about 530,000 views in 3 days.
+// Built for the channel's measured weak spot: on every Short with data the steepest loss is seconds 3 to 8, so second 3 shows the proof (bed and bathroom) and the history waits.
+const GEO_AR = J("hp-geo-arbez.json");
+const AR_SRC = {
+  mf: { id: "mental-floss-hotel-arbez", url: "https://www.mentalfloss.com/article/83390/stay-two-countries-simultaneously-franco-suisse-hotel", name: "Mental Floss, Stay in Two Countries Simultaneously at This Franco-Suisse Hotel" },
+  fr: { id: "frommers-hotel-arbez", url: "https://www.frommers.com/blogs/passportable/this-hotel-is-in-two-countries-at-once/", name: "Frommer's, This Hotel Is in Two Countries at Once" },
+  wi: { id: "wiki-hotel-arbez", url: "https://en.wikipedia.org/wiki/Hotel_Arbez", api: "Hotel Arbez" },
+};
+const ar = mk(AR_SRC);
+const AR_CLAIMS = [
+  ar("H1", "The bed in the hotel's honeymoon suite is split by the France-Switzerland border.", ["fr", "bed in the honeymoon suite is bisected by an international border"], ["wi", "is bisected by the border, with half in France and half in Switzerland"]),
+  ar("H2", "In another room you sleep in Switzerland but go to France to use the bathroom.", ["fr", "you sleep in Switzerland but have to go to France to use the bathroom"]),
+  ar("H3", "In 1862 the Swiss agreed to hand land back to France, and the border village of La Cure ended up partly in each country.", ["mf", "Eventually in 1862, the Swiss agreed to hand the land back over"], ["mf", "Just north of Geneva sits a small border village called La Cure"], ["wi", "At the time of the signing of the treaty in December 1862"]),
+  ar("H4", "The treaty left alone any building already standing across the new border, so Ponthus quickly built a store and pub on the coming border line.", ["mf", "any pre-existing building divided by the new frontier was to be left alone"], ["mf", "Ponthus quickly built a three-story grocery store and pub on the soon-to-be Franco-Suisse border"], ["wi", "any already existing structure bisected by the border was to be left undisturbed"]),
+  ar("H5", "In World War II German soldiers could not reach the top floors, because the only staircase crossed into Switzerland halfway up.", ["mf", "The hotel's only staircase crossed into Switzerland halfway up"], ["mf", "German soldiers couldn't reach the top floors"], ["wi", "the Germans were not permitted to access any of the upper rooms"]),
+  ar("H6", "Members of the French Resistance stayed safe in the upper rooms, plotting above the heads of the occupiers.", ["mf", "members of the French Resistance to stay safe"], ["fr", "literally plotted above the heads of Nazi occupiers"]),
+];
+const AR_H = GEO_AR.coords["Hotel Arbez"], AR_FR = [AR_H[0] - 0.016, AR_H[1] + 0.003], AR_CH = [AR_H[0] + 0.017, AR_H[1] - 0.003], GVA = GEO_AR.coords.Geneva;
+const AR_BORDER = { k: "line", geo: "arbezBorder", color: C.zone, width: 7, d: 1.2, t: 0.2, keep: true, casing: false };
+const AR_PIN = (t = 0.4) => ({ k: "point", at: AR_H, color: C.route, r: 13, pulse: true, t });
+const AR_SLOTS = [
+  { id: "hook", scene: 0, variants: [V("This hotel sits in two countries, and the border runs right through the honeymoon bed.", ["H1"]), V("This hotel is in two countries, and the border splits the honeymoon bed.", ["H1"])] },
+  { id: "proof", scene: 1, variants: [V("In another room, you sleep in Switzerland but walk to France to use the bathroom.", ["H2"]), V("In one room, you sleep in Switzerland and use the bathroom in France.", ["H2"])] },
+  { id: "why", scene: 2, variants: [V("In 1862, the Swiss handed land back to France, and this village ended up split between them.", ["H3"]), V("In 1862, a land swap split this village in two.", ["H3"])] },
+  { id: "rush", scene: 3, variants: [V("Buildings already standing would be left alone, so a local trader rushed to put up a store right on the line.", ["H4"]), V("Buildings already standing were left alone, so a trader rushed to build on the line.", ["H4"])] },
+  { id: "war", scene: 4, variants: [V("In World War Two, German soldiers couldn't reach the top floors, because the stairs crossed into Switzerland.", ["H5"]), V("In World War Two, the stairs to the top floors crossed into Switzerland, so German soldiers couldn't go up.", ["H5"])] },
+  { id: "end", scene: 5, optional: true, variants: [V("So the French Resistance stayed upstairs, right above their heads.", ["H6"])] },
+];
+const AR_SCENES = [
+  { kind: "hook", objective: "Close on La Cure: the border line drawn through the village, the hotel pinned, France and Switzerland either side", background: "satellite imagery", cam: { at: AR_H, z: 13.2 },
+    overlays: [AR_BORDER, AR_PIN(0.3), L(AR_H, "Hotel Arbez", "zone", 0.5, -70), K(L(AR_FR, "France", "country", 1.0), "two"), K(L(AR_CH, "Switzerland", "country", 1.3), "countries"), K(L(AR_H, "Border through the bed", "place", 1.6, 70), "bed")] },
+  { kind: "proof", objective: "Slide along the border at the hotel: sleep on the Swiss side, bathroom on the French side", background: "satellite imagery", cam: { at: [AR_H[0] + 0.003, AR_H[1] - 0.002], z: 13.2 },
+    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_CH, "Sleep: Switzerland", "place", 0.4, 60), "sleep"), K(L(AR_FR, "Bathroom: France", "place", 1.0, -60), "bathroom")] },
+  { kind: "why", objective: "Pull out over the Jura and Lake Geneva: the border, La Cure pinned, Geneva for scale", background: "satellite imagery", cam: { at: [6.15, 46.38], z: 10.2 },
+    overlays: [{ k: "line", geo: "arbezNeBorder", color: C.zone, width: 6, d: 1.4, t: 0.2, casing: false }, AR_PIN(0.3), K(L(AR_H, "La Cure, 1862", "zone", 0.6, -60), "1862"), L(GVA, "Geneva", "place", 0.8, 40), L([5.95, 46.30], "France", "country", 1.0), L([6.35, 46.47], "Switzerland", "country", 1.2), K(L(AR_H, "Village split in two", "place", 1.6, 60), "split")] },
+  { kind: "rush", objective: "Back down to the hotel on the line", background: "satellite imagery", cam: { at: AR_H, z: 13.2 },
+    overlays: [AR_BORDER, AR_PIN(0.2), K(L(AR_H, "Old buildings left alone", "place", 0.4, 70), "alone"), K(L(AR_H, "Store built on the line", "zone", 1.2, -70), "store")] },
+  { kind: "war", objective: "Hold on the hotel: the upper floors on the Swiss side", background: "satellite imagery", cam: { at: [AR_H[0] - 0.003, AR_H[1] + 0.002], z: 13.2 },
+    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "World War Two", "zone", 0.3, -70), "War"), K(L(AR_CH, "Stairs into Switzerland", "place", 1.0, 60), "stairs"), K(L(AR_FR, "German soldiers", "place", 1.4, -60), "German")] },
+  { kind: "end", objective: "Slow pull back over the village and the border", background: "satellite imagery", cam: { at: [AR_H[0], AR_H[1] - 0.004], z: 12.6 },
+    overlays: [AR_BORDER, AR_PIN(0.1), K(L(AR_H, "Resistance upstairs", "zone", 0.4, -70), "Resistance"), L(AR_FR, "France", "country", 0.2), L(AR_CH, "Switzerland", "country", 0.2)] },
+];
+const AR_META = {
+  title: "The Hotel Where the Border Runs Through the Bed",
+  description: "Hotel Arbez in La Cure sits on the border between France and Switzerland: the honeymoon bed is split between the two countries. A land swap in 1862 put the border through the village, buildings already standing were left alone, and in World War II German soldiers couldn't reach the upper floors because the stairs crossed into Switzerland."
+    + credits([AR_SRC.mf.url, AR_SRC.fr.url, AR_SRC.wi.url]) + "\nBoundaries: © OpenStreetMap contributors (ODbL); wide shot: Natural Earth (public domain).\n\n#Shorts #geography #maps #France #Switzerland #HiddenPast",
+  tags: ["Hotel Arbez", "La Cure", "France", "Switzerland", "border", "World War II", "French Resistance", "geography", "maps", "Hidden Past"],
+};
+
 const base = { us: true, edgeVoice: VOICE, voiceStyle: STYLE };
 const tag = (S) => `Sources: ${Object.values(S).filter((s) => !s.api).map((s) => s.name).join("; ")}.`;
 const capZoom = (scenes) => scenes.map((sc) => ({ ...sc, cam: { ...sc.cam, z: Math.min(sc.cam.z, 13.2) } }));
@@ -332,5 +383,6 @@ export const US_STORIES = {
   baarle: { ...base, voiceStyle: STYLE.replace("about 185 words a minute", "about 155 words a minute"), topic: "Baarle: 22 pieces of Belgium inside the Netherlands", sources: BA_SRC, claims: BA_CLAIMS, slots: BA_SLOTS, scenes: capZoom(BA_SCENES), meta: BA_META, locator: STORIES.baarle.locator, sourceTag: tag(BA_SRC) },
   campione: { ...base, voiceStyle: STYLE.replace("about 185 words a minute", "about 165 words a minute"), topic: "Campione d'Italia: the Italian town surrounded by Switzerland", sources: CA_SRC, claims: CA_CLAIMS, slots: CA_SLOTS, scenes: capZoom(CA_SCENES), meta: CA_META, locator: STORIES.campione.locator, sourceTag: tag(CA_SRC) },
   kleinwalsertal: { ...base, topic: "Kleinwalsertal: the Austrian valley with no road to Austria", sources: KW_SRC, claims: KW_CLAIMS, slots: KW_SLOTS, scenes: capZoom(KW_SCENES), meta: KW_META, locator: STORIES.kleinwalsertal.locator, sourceTag: tag(KW_SRC) },
+  arbez: { ...base, voiceStyle: STYLE.replace("about 185 words a minute", "about 165 words a minute"), geo: { arbezBorder: GEO_AR.border, arbezNeBorder: GEO_AR.neBorder }, topic: "Hotel Arbez: the hotel where the France-Switzerland border runs through the bed", sources: AR_SRC, claims: AR_CLAIMS, slots: AR_SLOTS, scenes: capZoom(AR_SCENES), meta: AR_META, locator: STORIES.campione.locator, sourceTag: tag(AR_SRC) },
   "poland-moved": { ...base, voiceStyle: STYLE.replace("about 185 words a minute", "about 165 words a minute"), geo: { polandGained: GEO_PLG.gained }, topic: "How the Allies moved Poland west in 1945", sources: PL_SRC, claims: PL_CLAIMS, slots: PL_SLOTS, scenes: capZoom(PL_SCENES), meta: PL_META, locator: STORIES["poland-moved"].locator, sourceTag: tag(PL_SRC) },
 };
