@@ -1,0 +1,13 @@
+[ThemeManager:::preloadIconMetadata] STARTED with path: ":/icons"
+PulseAudioService: pa_context_connect() failed
+PulseAudioService: pa_context_connect() failed
+plugin search directory:/home/runner/.config/OpenToonz/stuff/plugins
+walkDirectory_: /home/runner/.config/OpenToonz/stuff/plugins
+===== PluginLoadController::finished() =====
+script: start
+script: level Raster level (pose, 3 frames)
+script: frames 36, columns 1
+create context:0x7f5af803c8f0 [thread:0x77fff640]
+script: saved scene
+script: done
+exit 1
