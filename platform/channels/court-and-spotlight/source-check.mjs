@@ -36,11 +36,16 @@ export async function checkSources({ sources, claims, readByHand = "2026-12-25" 
       if (pages) row.page_text_chars = pages.map((p) => p.trim().length);
       const tight = text.replace(/\s/g, ""); // tags and line breaks can split words either way, so compare with all whitespace removed
       for (const c of mine) {
-        const found = tight.includes(normText(c.excerpt).replace(/\s/g, ""));
+        const alnum = (x) => x.replace(/[^a-z0-9$%]/g, "");
+        // First an exact match (whitespace aside); then the same words and numbers with punctuation ignored, which absorbs OCR punctuation on scanned pages
+        // ("and/ or", lost full stops). The second is reported separately so nobody reads it as an exact match.
+        const exact = tight.includes(normText(c.excerpt).replace(/\s/g, "")), words = !exact && alnum(tight).includes(alnum(normText(c.excerpt)));
+        const found = exact || words;
         // A scanned page has no text layer to compare against. Only then, and only for a claim that names its scanned PDF page, the excerpt counts as
         // read from the page image (the repository's capture of that same page) and is reported as such, never as machine-verified.
         const scan = !found && pages && c.scanned_page && (pages[c.scanned_page - 1] || "").trim().length < 200;
-        row.excerpts.push({ claim_id: c.claim_id, found: found ? true : scan ? "image-only page" : false, ...(scan ? { note: `PDF page ${c.scanned_page} is a scan with ${(pages[c.scanned_page - 1] || "").trim().length} characters of text layer; the excerpt was read from the page image (${c.page_capture || "page capture"}).` } : {}) });
+        if (!found && pages) row.page_text = pages.map((p) => p.slice(0, 6000)); // so a miss can be read and fixed, not guessed at
+        row.excerpts.push({ claim_id: c.claim_id, found: found ? true : scan ? "image-only page" : false, match: exact ? "exact" : words ? "same words, punctuation ignored" : scan ? "image only" : "none", ...(scan ? { note: `PDF page ${c.scanned_page} is a scan with ${(pages[c.scanned_page - 1] || "").trim().length} characters of text layer; the excerpt was read from the page image (${c.page_capture || "page capture"}).` } : {}) });
       }
       row.status = row.excerpts.every((e) => e.found === true) ? "verified on the runner" : row.excerpts.every((e) => e.found) ? "verified on the runner, except image-only pages read by eye" : "FETCHED BUT AN EXCERPT IS MISSING";
     } catch (e) {
