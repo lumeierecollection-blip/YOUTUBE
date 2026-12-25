@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-25T06:57:55.720Z",
+  "rebuilt_at": "2026-12-25T07:19:21.173Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "finished",
-      "status": "ok",
-      "at": "2026-12-25T06:57:55.264Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-25T07:18:32.813Z",
       "branch": "preview/hidden-past-arbez-us",
-      "commit": "34b260fd",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51741643974#artifacts)",
-      "sheet": "[contact-sheet.jpg](hidden-past/run-51741643974-1/contact-sheet.jpg)",
-      "scenes": "[scene-s1.jpg](hidden-past/run-51741643974-1/scene-s1.jpg) [scene-s2.jpg](hidden-past/run-51741643974-1/scene-s2.jpg) [scene-s3.jpg](hidden-past/run-51741643974-1/scene-s3.jpg) [scene-s4.jpg](hidden-past/run-51741643974-1/scene-s4.jpg)",
+      "commit": "44975b79",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51745921791#artifacts)",
+      "sheet": "",
+      "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](hidden-past/run-51741643974-1/scene-plan.json)",
-      "qa": "[qa-report.json](hidden-past/run-51741643974-1/qa-report.json)",
+      "plan": "",
+      "qa": "",
       "blocker": "",
       "lastOk": "2026-12-25T06:57:55.264Z",
-      "run": "run-51741643974-1"
+      "run": "run-51745921791-1"
     },
     {
       "key": "red-space-facts",
