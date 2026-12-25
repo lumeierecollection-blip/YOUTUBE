@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-25T00:36:46.737Z",
+  "rebuilt_at": "2026-12-25T00:39:38.797Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,21 +61,21 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-25T00:36:45.951Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-25T00:39:15.253Z",
       "branch": "preview/court-and-spotlight-lastclause-live-nation-deal",
-      "commit": "c562d7b9",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51694861711#artifacts)",
+      "commit": "1692f318",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51695295290#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
-      "plan": "[scene-plan.json](court-and-spotlight/run-51694861711-1/scene-plan.json)",
+      "plan": "",
       "qa": "",
-      "blocker": "sound effect \"number-roll.mp3\" has no recorded licence",
+      "blocker": "",
       "lastOk": "2026-12-18T13:25:18.722Z",
-      "run": "run-51694861711-1"
+      "run": "run-51695295290-1"
     },
     {
       "key": "dopamine-loop",
