@@ -603,7 +603,7 @@ function AlarmWake({ data, dur, c, type }) {
         <g transform={`translate(800 380) rotate(${ring})`}>
           <rect x={-60} y={-110} width={120} height={220} rx={22} fill={c.ink} />
           <rect x={-48} y={-94} width={96} height={170} rx={10} fill={t < 0.35 ? c.transmitter : "#5A6470"} />
-          <T x={0} y={-6} text={data.clock} c={c} type={type} size={34} anchor="middle" color="#fff" />
+          <text x={0} y={6} textAnchor="middle" style={{ fontFamily: type.display.family, fontWeight: 700, fontSize: 40, fill: "#fff" }}>{data.clock}</text>
           {t < 0.35 ? [0, 1, 2].map((k) => <path key={k} d={`M ${80 + k * 22} ${-40 - k * 6} q 14 40 0 80`} fill="none" stroke={c.transmitter} strokeWidth={5} opacity={0.6 + 0.4 * Math.sin(f / 2 + k)} />) : null}
         </g>
         <g opacity={bubble}>
@@ -707,11 +707,12 @@ function SleepDepth({ data, dur, c, type }) {
   const draw = ramp(t, 0.05, 0.5);
   const n = Math.max(2, Math.ceil(draw * levels.length));
   const path = levels.slice(0, n).map((v, i) => `${i ? "L" : "M"} ${X(i)} ${Y(v)}${i < n - 1 ? ` L ${X(i + 1)} ${Y(v)}` : ""}`).join(" ");
-  const mark = (i, label, col, delay) => (
+  // Labels sit on two rows, each on the side away from the other marker, so they never overlap.
+  const mark = (i, label, col, delay, row, anchor) => (
     <g opacity={ramp(t, delay, delay + 0.08)}>
-      <line x1={X(i)} y1={Y(levels[i])} x2={X(i)} y2={70} stroke={col} strokeWidth={4} strokeDasharray="8 6" />
+      <line x1={X(i)} y1={Y(levels[i])} x2={X(i)} y2={row - 30} stroke={col} strokeWidth={4} strokeDasharray="8 6" />
       <circle cx={X(i)} cy={Y(levels[i])} r={16} fill={col} />
-      <T x={X(i)} y={56} text={label} c={c} type={type} size={28} anchor="middle" color={col} />
+      <T x={X(i) + (anchor === "end" ? 12 : -12)} y={row - 40} text={label} c={c} type={type} size={30} anchor={anchor} color={col} />
     </g>
   );
   return (
@@ -719,8 +720,8 @@ function SleepDepth({ data, dur, c, type }) {
       <Board>
         {["Awake", "Light", "Light", "Deep"].map((l, v) => <T key={v} x={96} y={Y(v) + 10} text={v === 1 || v === 3 ? l : v === 0 ? l : ""} c={c} type={type} size={26} anchor="end" color={c.muted} />)}
         <path d={path} fill="none" stroke={c.ink} strokeWidth={6} strokeLinejoin="round" />
-        {mark(data.lightAt, "Woken from light sleep", c.region, 0.5)}
-        {mark(data.deepAt, "Woken from deep sleep", c.loss, 0.6)}
+        {mark(data.lightAt, "Woken from light sleep", c.region, 0.5, 70, data.lightAt > data.deepAt ? "start" : "end")}
+        {mark(data.deepAt, "Woken from deep sleep", c.loss, 0.6, 20, data.lightAt > data.deepAt ? "end" : "start")}
       </Board>
       {[{ label: "Light sleep", v: 0.35, col: c.region }, { label: "Deep sleep", v: 0.9, col: c.loss }].map((g, i) => (
         <div key={g.label} style={{ position: "absolute", left: 60, top: 620 + i * 110, width: 960, opacity: ramp(t, 0.65 + i * 0.08, 0.75 + i * 0.08) }}>
@@ -743,7 +744,6 @@ function FadeClock({ data, dur, c, type }) {
         <g transform="translate(540 380)">
           <circle r={260} fill="#fff" stroke={c.rule} strokeWidth={22} />
           <path d={`M 0 -260 A 260 260 0 ${k > 0.5 ? 1 : 0} 1 ${260 * Math.sin(k * 2 * Math.PI * 0.999)} ${-260 * Math.cos(k * 2 * Math.PI * 0.999)}`} fill="none" stroke={c.region} strokeWidth={22} strokeLinecap="round" />
-          {[0, 1, 2, 3].map((q) => <T key={q} x={Math.sin((q * Math.PI) / 2) * 205} y={-Math.cos((q * Math.PI) / 2) * 205 + 12} text={`${q * 7.5 === 0 ? 0 : q * 7.5}`} c={c} type={type} size={30} anchor="middle" color={c.muted} />)}
           <circle r={150} fill={c.anatomyMid} opacity={0.25 * fog} />
           <T x={0} y={-10} text={`${Math.round(k * 30)} min`} c={c} type={type} size={84} anchor="middle" mono={false} />
           <T x={0} y={50} text={fog > 0.5 ? "Groggy" : "Clearer"} c={c} type={type} size={40} anchor="middle" color={fog > 0.5 ? c.loss : c.status.established_fact} mono={false} />
