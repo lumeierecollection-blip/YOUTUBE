@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-25T05:55:00.418Z",
+  "rebuilt_at": "2026-12-25T05:55:02.558Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -99,16 +99,16 @@
     {
       "key": "gray-matter",
       "agent": "agent-gray-matter",
-      "stage": "started",
+      "stage": "research_complete",
       "status": "running",
-      "at": "2026-12-25T05:54:30.547Z",
+      "at": "2026-12-25T05:55:01.798Z",
       "branch": "claude/preview-gray-matter-wakeup",
       "commit": "848388a3",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51735162296#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
-      "script": "",
+      "script": "[script-draft.md](gray-matter/run-51735162296-1/script-draft.md)",
       "plan": "",
       "qa": "",
       "blocker": "",
