@@ -1,0 +1,251 @@
+{
+  "slug": "roman-300-million-stars",
+  "composition": "RedSpaceStills",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "This one picture holds 300 million stars.",
+      "treatment": "hook-number",
+      "visual_objective": "Frame one: the whole galactic-core mosaic with 300 MILLION STARS in huge type.",
+      "claim_ids": [
+        "r01"
+      ],
+      "visual": {
+        "image": "galactic",
+        "from": [
+          1,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.12,
+          0.5,
+          0.52
+        ],
+        "title": [
+          {
+            "t": "300 MILLION",
+            "red": true
+          },
+          {
+            "t": "STARS"
+          }
+        ],
+        "sub": "in one picture",
+        "instant": true
+      },
+      "start_s": 0,
+      "end_s": 4.32
+    },
+    {
+      "scene_id": "s2",
+      "narration": "It's one of the first images from NASA's new Roman Space Telescope.",
+      "treatment": "confirm",
+      "visual_objective": "Slow push into the mosaic; one line names the telescope.",
+      "claim_ids": [
+        "r02"
+      ],
+      "visual": {
+        "image": "galactic",
+        "from": [
+          1.12,
+          0.5,
+          0.52
+        ],
+        "to": [
+          1.35,
+          0.44,
+          0.58
+        ],
+        "title": [
+          {
+            "t": "NASA ROMAN"
+          },
+          {
+            "t": "FIRST IMAGES",
+            "red": true
+          }
+        ],
+        "sub": "released December 7, 2026"
+      },
+      "start_s": 4.32,
+      "end_s": 8.08
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It shot this galaxy in nine hours, in a single frame.",
+      "treatment": "fornax-speed",
+      "visual_objective": "Fornax A fills the frame; a 9 HOURS counter.",
+      "claim_ids": [
+        "r03"
+      ],
+      "visual": {
+        "image": "fornax",
+        "from": [
+          1.25,
+          0.5,
+          0.47
+        ],
+        "to": [
+          1.05,
+          0.5,
+          0.47
+        ],
+        "counter": {
+          "from": 0,
+          "to": 9,
+          "suffix": " HOURS"
+        },
+        "sub": "one single frame"
+      },
+      "start_s": 8.08,
+      "end_s": 11.86
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Other telescopes would need over a hundred images and over a month.",
+      "treatment": "tile-grid",
+      "visual_objective": "Over a hundred small tiles fill the frame one by one, the way other telescopes would have to build it.",
+      "claim_ids": [
+        "r03"
+      ],
+      "visual": {
+        "image": "fornax",
+        "from": [
+          1.05,
+          0.5,
+          0.47
+        ],
+        "to": [
+          1,
+          0.5,
+          0.47
+        ],
+        "grid": {
+          "cols": 10,
+          "rows": 12
+        },
+        "title": [
+          {
+            "t": "100+ IMAGES"
+          },
+          {
+            "t": "1+ MONTH",
+            "red": true
+          }
+        ],
+        "sub": "for other telescopes"
+      },
+      "start_s": 11.86,
+      "end_s": 15.92
+    },
+    {
+      "scene_id": "s5",
+      "narration": "And behind this galaxy cluster sit hundreds of thousands of galaxies.",
+      "treatment": "abell-drift",
+      "visual_objective": "Abell 3128 drifts by; every smudge is a galaxy.",
+      "claim_ids": [
+        "r04"
+      ],
+      "visual": {
+        "image": "abell",
+        "from": [
+          1,
+          0.45,
+          0.5
+        ],
+        "to": [
+          1.3,
+          0.55,
+          0.48
+        ],
+        "title": [
+          {
+            "t": "HUNDREDS OF"
+          },
+          {
+            "t": "THOUSANDS",
+            "red": true
+          },
+          {
+            "t": "OF GALAXIES"
+          }
+        ]
+      },
+      "start_s": 15.92,
+      "end_s": 20.32
+    },
+    {
+      "scene_id": "s6",
+      "narration": "That orange glow is the heart of our own galaxy.",
+      "treatment": "core-zoom",
+      "visual_objective": "Back to the first picture, zooming into the orange core with a ring on it.",
+      "claim_ids": [
+        "r05"
+      ],
+      "visual": {
+        "image": "galactic",
+        "from": [
+          1.35,
+          0.44,
+          0.58
+        ],
+        "to": [
+          2.6,
+          0.36,
+          0.66
+        ],
+        "ring": [
+          0.36,
+          0.66
+        ],
+        "title": [
+          {
+            "t": "THE HEART OF"
+          },
+          {
+            "t": "OUR GALAXY",
+            "red": true
+          }
+        ]
+      },
+      "start_s": 20.32,
+      "end_s": 23.4
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Around it sit 300 million stars, all in this one picture.",
+      "treatment": "loop-pullback",
+      "visual_objective": "Pull back to the whole mosaic: the same frame as the opening, for the loop.",
+      "claim_ids": [
+        "r01"
+      ],
+      "visual": {
+        "image": "galactic",
+        "from": [
+          2.6,
+          0.36,
+          0.66
+        ],
+        "to": [
+          1,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "300 MILLION",
+            "red": true
+          },
+          {
+            "t": "STARS"
+          }
+        ],
+        "sub": "stitched from 28 Roman views",
+        "credit": true
+      },
+      "start_s": 23.4,
+      "end_s": 28.933333333333334
+    }
+  ]
+}
