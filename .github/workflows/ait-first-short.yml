@@ -55,7 +55,7 @@ jobs:
           done
 
       - name: "render: system and render dependencies"
-        if: steps.m.outputs.mode == 'render'
+        if: startsWith(steps.m.outputs.mode, 'render')
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -64,7 +64,7 @@ jobs:
           cd data/ai-tested/shorts-v5/render && npm install --no-audit --no-fund && npx remotion browser ensure
 
       - name: "render: score the five hooks and lint the titles with the scriptwriting skill's own tools (youtube-agent-skill @a2feb21)"
-        if: steps.m.outputs.mode == 'render'
+        if: startsWith(steps.m.outputs.mode, 'render')
         run: |
           set -euo pipefail
           mkdir -p /tmp/res/render /tmp/skill
@@ -74,12 +74,12 @@ jobs:
           python3 -I /tmp/skill/skills/yt-package/title.py $D/titles.txt | tee /tmp/res/render/title-lint.txt
 
       - name: "render: cards from the committed results, voice (en-US-AndrewNeural, word-timed), render, mix"
-        if: steps.m.outputs.mode == 'render'
+        if: startsWith(steps.m.outputs.mode, 'render')
         working-directory: data/ai-tested/shorts-v5
         env: { IF_ID: "54", NO_MUSIC: "1" }
         run: |
           set -euo pipefail
-          python3 -I ../tests/make-cards-54.py ../tests/2026-12-25-groq.json ../tests/raw/ask-qwen3.8-27b-2026-12-25.json assets/v7/54
+          python3 ../tests/make-cards-54.py ../tests/2026-12-25-groq.json ../tests/raw/ask-qwen3.8-27b-2026-12-25.json assets/v7/54
           for try in 1 2 3 4 5; do TTS_RATE="+12%" python3 tts-words.py en-US-AndrewNeural if/54.txt if/audio/54.mp3 if/audio/54.vtt && break; echo "tts attempt $try failed"; sleep $((try * 20)); done
           [ -f if/audio/54.mp3 ]
           node if/render-if.mjs
@@ -87,7 +87,7 @@ jobs:
           cp if/audio/54.mp3 if/audio/54.vtt if/54.txt assets/v7/54/*.png $o/; cp if/out/if54.props.json $o/
 
       - name: "render: technical QA (duration cap, first word, loudness, black and frozen frames) and review sheets"
-        if: steps.m.outputs.mode == 'render'
+        if: startsWith(steps.m.outputs.mode, 'render')
         run: |
           set -euo pipefail
           o=/tmp/res/render; v=$o/ai-tested-54.mp4
@@ -122,4 +122,6 @@ jobs:
       - name: Copy results to claude/ait-first-short-out
         if: always()
         env: { GITHUB_TOKEN: "${{ github.token }}" }
-        run: bash $D/push-out.sh "${{ steps.m.outputs.mode }}/${{ github.run_id }}" /tmp/res/${{ steps.m.outputs.mode }}/.
+        run: |
+          m="${{ steps.m.outputs.mode }}"; src=/tmp/res/$m; [ -d "$src" ] || src=/tmp/res/${m%%[0-9]*}
+          bash $D/push-out.sh "$m/${{ github.run_id }}" "$src/."
