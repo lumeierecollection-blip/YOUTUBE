@@ -6,7 +6,7 @@ OT=${OT:-/opt/opentoonz}; W=/tmp/ottest; HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p $W/{drawings,scene,out-script,out-tcomposer,out-fx,report}
 REP=$W/report/report.md; : > $REP
 log(){ echo "$*" | tee -a $REP; }
-step(){ local name=$1; shift; local t0=$(date +%s); log ""; log "### $name"; log '```'; timeout 900 "$@" > $W/report/$name.log 2>&1; local rc=$?; tail -40 $W/report/$name.log | tee -a $REP; log '```'; log "exit $rc, $(( $(date +%s) - t0 )) s"; return $rc; }
+step(){ local name=$1; shift; local t0=$(date +%s); log ""; log "### $name"; log '```'; timeout 240 "$@" > $W/report/$name.log 2>&1; local rc=$?; tail -40 $W/report/$name.log | tee -a $REP; log '```'; log "exit $rc, $(( $(date +%s) - t0 )) s"; return $rc; }
 
 # Stuff folder, as the project's Linux build notes require.
 mkdir -p $HOME/.config/OpenToonz
@@ -29,7 +29,16 @@ log "drawings: $(ls $W/drawings | tr '\n' ' ')"
 export LD_LIBRARY_PATH="$(find $OT -name "*.so*" -printf "%h\n" | sort -u | tr "\n" ":")${LD_LIBRARY_PATH:-}"
 log "library dirs: $LD_LIBRARY_PATH"
 export QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1
-step script xvfb-run -a -s "-screen 0 1920x1080x24" $OT/bin/OpenToonz $HOME/.config/OpenToonz/stuff/sandbox/scripts/test.toonzscript
+# Run the script on a display we can photograph, so a dialog that waits for a click shows up in the report.
+Xvfb :99 -screen 0 1920x1080x24 >/dev/null 2>&1 & XV=$!; sleep 2; export DISPLAY=:99
+t0=$(date +%s); ( $OT/bin/OpenToonz -TOONZROOT $HOME/.config/OpenToonz/stuff $HOME/.config/OpenToonz/stuff/sandbox/scripts/test.toonzscript > $W/report/script.log 2>&1; echo "exit $?" >> $W/report/script.log ) & OTP=$!
+for i in $(seq 1 12); do sleep 15; import -window root $W/report/screen-$(printf %02d $i).png 2>/dev/null
+  xdotool search --onlyvisible --name . getwindowname %@ 2>/dev/null | sed "s/^/[$((i*15))s] window: /" >> $W/report/windows.log
+  kill -0 $OTP 2>/dev/null || break; done
+kill $OTP 2>/dev/null; sleep 1; pkill -f bin/OpenToonz 2>/dev/null
+log ""; log "### script (display photographed every 15 s)"; log '```'; tail -40 $W/report/script.log | tee -a $REP; log '```'; log "ran $(( $(date +%s) - t0 )) s"
+log "visible windows:"; sort -u $W/report/windows.log | tail -20 | tee -a $REP
+ls $W/report/screen-*.png >/dev/null 2>&1 && montage $W/report/screen-*.png -tile 4x -geometry 480x270+4+4 $W/report/screens.jpg
 log "script frames: $(ls $W/out-script 2>/dev/null | wc -l)"
 log "scene saved: $(ls -la $W/scene 2>/dev/null | tail -n +2 | tr '\n' ' ')"
 
