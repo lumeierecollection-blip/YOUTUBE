@@ -29,3 +29,14 @@ Model names are the ids the Groq models endpoint returned on 25 Dec 2026. The vi
 | Font | Inter Tight | Google Fonts via @remotion/google-fonts | Rasmus Andersson et al. | SIL OFL 1.1 | none required | all | |
 
 No logos, no third-party screenshots, no stock footage, no generated images.
+
+## Notes on the recordings
+
+- The terminal clips are shown sped up (about 2x) so each fits its sentence; the screen says "recorded run, sped up".
+- The first line (`~ $ node ask.mjs qwen 10`) is echoed by the wrapper `demo.sh`, character by character, before it runs that
+  exact command. Everything below that line is the program's live output as the replies arrived.
+- "Every Groq chat model" on the scoreboard: the full run asked every id the Groq models endpoint returned, minus speech,
+  guard and tool models (filter in `consistency.mjs`); the list it used is the first line of `raw/2026-12-25-groq-log.txt`.
+- "Two runs" in the verdict means the full run and the on-camera run. A third valid run (51693988570, rerecorded only because
+  the typed command lost its spaces) gave the same result: qwen 0/10 with ten different spellings, gpt-oss-120b 10/10.
+  The discarded first recording (51693339049) had one qwen reply that corrected itself to the right answer; see SCRIPT.md.

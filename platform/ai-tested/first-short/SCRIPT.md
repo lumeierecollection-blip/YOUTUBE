@@ -22,18 +22,28 @@
 
 The Actions run re-scores these with the real script; its panel is in the render output (`hook-scores.txt`).
 
-## Script (spoken, 82 words), beat by beat
+## Script (spoken, 84 words), beat by beat
 
 | Beat | Spoken | ON SCREEN |
 |---|---|---|
-| Hook | Mountain has eight letters. | "Mountain" over the card of the ten answers qwen gave on camera, each marked ✗, and the right answer in blue |
-| Hook | One AI model tried to spell it backwards ten times, | Counter to 10 |
-| Hook | gave ten different answers, but never got it right. | Black pill "never got it right." |
-| Input | We sent this exact prompt through Groq's API, ten times per model. | The prompt card, verbatim |
+| Hook | Mountain has eight letters. | M O U N T A I N, letter by letter, then N I A T N U O M in blue |
+| Hook | One AI model tried to spell it backwards ten times, | The card of the ten answers qwen gave on camera, each marked ✗, right answer in blue |
+| Hook | gave ten different answers, but never got it right. | Same card; black pill "never got it right." |
+| Input | We sent this exact prompt through Groq's API, ten times per model. | The prompt card, verbatim; counter to 10× |
 | Output | Qwen three point eight: ten tries, ten different spellings, zero right. | The real terminal recording of qwen's ten answers; "zero right" in orange |
 | Contrast | G P T O S S one twenty B: right, ten out of ten. | The real terminal recording of gpt-oss-120b; "right, ten out of ten" in blue |
 | Not a one-off | An earlier run today split the same way. | Scoreboard of every Groq chat model in the full run, drawn from the result file |
-| Verdict | Same question, same settings. One model never missed. The other never got it once. | Verdict lines, blue and orange |
+| Verdict | Same question, same settings, two runs. One model never missed. The other never got it once. | Both recordings' final frames side by side, labelled, with the verdict lines in blue and orange |
+
+## Review changes (independent critic, render 51695710859)
+
+The first full render passed every technical check but an independent review rejected it: 41 % of the runtime was captions
+on an empty grid, the answers card sat on the wrong words, scene changes opened on empty frames, the dark terminals faded
+in as grey slabs, the last line ran under the like/comment rail, titles sat in the top overlay, the qwen recording finished
+1.1 s before "zero right", and "never got it once" had no scope. All fixed in render 4: evidence on screen through the hook,
+objects enter on a scene's first frame, the terminal window has a title bar and enters without a fade, layout inside the
+Shorts safe areas, recordings end on their result word, "recorded run, sped up" on both clips, and the verdict says "two runs"
+and shows both results together.
 
 ## What the video does not claim
 

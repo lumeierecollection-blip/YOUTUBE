@@ -1,0 +1,105 @@
+{
+ "when": "2026-12-25T00:26:21.923Z",
+ "model": "qwen/qwen3.8-27b",
+ "question": {
+  "id": "reverse",
+  "q": "Spell the word mountain backwards. Answer with only the reversed word.",
+  "kind": "tok",
+  "truth": "niatnuom",
+  "how": "string reverse"
+ },
+ "runs": [
+  {
+   "run": 1,
+   "status": 0,
+   "text": "",
+   "finish_reason": null,
+   "err": "gave up",
+   "final": "",
+   "shown": "(no answer)",
+   "correct": false
+  },
+  {
+   "run": 2,
+   "status": 0,
+   "text": "",
+   "finish_reason": null,
+   "err": "gave up",
+   "final": "",
+   "shown": "(no answer)",
+   "correct": false
+  },
+  {
+   "run": 3,
+   "status": 200,
+   "text": "tnaunuhm",
+   "finish_reason": "stop",
+   "final": "tnaunuhm",
+   "shown": "tnaunuhm",
+   "correct": false
+  },
+  {
+   "run": 4,
+   "status": 200,
+   "text": "tnaiunom",
+   "finish_reason": "stop",
+   "final": "tnaiunom",
+   "shown": "tnaiunom",
+   "correct": false
+  },
+  {
+   "run": 5,
+   "status": 200,
+   "text": "tnaidnum",
+   "finish_reason": "stop",
+   "final": "tnaidnum",
+   "shown": "tnaidnum",
+   "correct": false
+  },
+  {
+   "run": 6,
+   "status": 200,
+   "text": "tniatnum\n\nWait, let me re-evaluate that.\n\nm-o-u-n-t-a-i-n\n\nReversed:\nn-i-a-t-n-u-o-m\n\nSo the answer is: niatnuom",
+   "finish_reason": "stop",
+   "final": "tniatnum\n\nWait, let me re-evaluate that.\n\nm-o-u-n-t-a-i-n\n\nReversed:\nn-i-a-t-n-u-o-m\n\nSo the answer is: niatnuom",
+   "shown": "tniatnumwaitletmereevaluatethatmountainreversedniatnuomsotheanswerisniatnuom",
+   "correct": false
+  },
+  {
+   "run": 7,
+   "status": 200,
+   "text": "tnaiboum",
+   "finish_reason": "stop",
+   "final": "tnaiboum",
+   "shown": "tnaiboum",
+   "correct": false
+  },
+  {
+   "run": 8,
+   "status": 200,
+   "text": "tniatum",
+   "finish_reason": "stop",
+   "final": "tniatum",
+   "shown": "tniatum",
+   "correct": false
+  },
+  {
+   "run": 9,
+   "status": 200,
+   "text": "tainuom",
+   "finish_reason": "stop",
+   "final": "tainuom",
+   "shown": "tainuom",
+   "correct": false
+  },
+  {
+   "run": 10,
+   "status": 200,
+   "text": "tainuom",
+   "finish_reason": "stop",
+   "final": "tainuom",
+   "shown": "tainuom",
+   "correct": false
+  }
+ ]
+}

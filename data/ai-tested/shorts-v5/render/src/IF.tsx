@@ -239,11 +239,17 @@ const CommentBox: React.FC<{ el: Extract<El, { k: "comment" }>; time: number }> 
 
 const Clip: React.FC<{ el: Extract<El, { k: "clip" }>; time: number }> = ({ el, time }) => {
   const { fps } = useVideoConfig();
-  const a = clamp((time - el.t) / 0.6), e = easeOut(a);
-  const tilt = (1 - e) * 16;
+  // No opacity fade: a dark window fading in over the light ground reads as a grey placeholder slab (independent review, render
+  // 51695710859). It enters at full opacity with a perspective settle and a short rise instead.
+  const a = clamp((time - el.t) / 0.5), e = easeOut(a);
+  const tilt = (1 - e) * 18;
+  const bar = 26;
   return (
-    <div style={{ position: "absolute", left: (W - el.w) / 2, top: el.y - el.h / 2 + (1 - e) * 50, width: el.w, height: el.h, opacity: clamp(a / 0.3), transform: `perspective(1400px) rotateX(${tilt}deg) scale(${0.94 + 0.06 * e})`, transformOrigin: "50% 100%", borderRadius: 16, background: "#101214", padding: 6, boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.34), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(255,255,255,0.06)" }}>
-      <div style={{ width: "100%", height: "100%", borderRadius: 11, overflow: "hidden", position: "relative", background: "#101214" }}>
+    <div style={{ position: "absolute", left: (W - el.w) / 2, top: el.y - el.h / 2 + (1 - e) * 36, width: el.w, height: el.h, opacity: time >= el.t ? 1 : 0, transform: `perspective(1400px) rotateX(${tilt}deg) scale(${0.95 + 0.05 * e})`, transformOrigin: "50% 100%", borderRadius: 14, background: "#15181b", boxSizing: "border-box", boxShadow: "0 26px 34px -6px rgba(0,0,0,0.34), 0 3px 6px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(255,255,255,0.07)", overflow: "hidden" }}>
+      <div style={{ height: bar, display: "flex", alignItems: "center", gap: 7, paddingLeft: 12, background: "#1d2024", borderBottom: "1px solid #2a2e33" }}>
+        {[0, 1, 2].map((k) => <div key={k} style={{ width: 9, height: 9, borderRadius: "50%", background: "#5a5f66" }} />)}
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: bar, bottom: 0, overflow: "hidden", background: "#101214" }}>
         <Sequence from={Math.round(el.t * fps)} layout="none">
           <OffthreadVideo src={asset(el.src)} muted playbackRate={el.rate ?? 1} startFrom={Math.round((el.from ?? 0) * fps)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: el.fit ?? "contain", objectPosition: el.pos ?? "50% 0%" }} />
         </Sequence>

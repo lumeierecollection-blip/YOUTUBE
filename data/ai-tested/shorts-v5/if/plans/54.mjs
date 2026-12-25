@@ -32,80 +32,92 @@ export default function build(T) {
   const t = (i) => T[i];
   const rateFor = (clip, i0, i1, from = 0) => Math.max(1, (clip.dur - from) / Math.max(1, t(i1) - t(i0) - 0.6));
 
+  const GREY = "#8d8d8d";
+  const at = (i, d = 0) => T[i] + d;
+  const sc = (i) => Math.max(0, T[i] - 0.15); // a scene's first frame (see _h.mjs finish): objects that open a scene enter here, so no scene opens on an empty frame
+  // the two recordings end on the word that states their result, not before (review: qwen's finished 1.1 s early)
+  const rateTo = (clip, i0, tEnd) => Math.max(1, clip.dur / Math.max(1, tEnd - sc(i0)));
+  // Layout keeps clear of the Shorts overlays: nothing above y 60 (top bar), nothing important below y 900, and in the lower half
+  // nothing right of x 535 (like and comment rail). Canvas is 608x1080.
   const scenes = [
-    // 1. the evidence first: the ten answers the on-camera run got, and the right one
+    // 1. the subject: the eight letters, and what they are backwards
     { i: 0, grid: true, els: [
       { k: "lines", lines: [
-        { y: 78, ...XL, words: [w(0, "Mountain", XL)] },
-        { y: 168, ...N, words: span(1, ["has", "eight", "letters."]) },
+        { y: 125, ...XL, words: [w(0, "Mountain", XL)] },
+        { y: 210, ...N, words: span(1, ["has", "eight", "letters."]) },
+        { y: 420, sz: 70, wt: 800, words: "MOUNTAIN".split("").map((c, k) => ({ w: c, t: at(2, 0.05 * k) })) },
+        { y: 540, sz: 26, wt: 500, words: [{ w: "backwards", t: at(3, 0.25), ink: GREY }] },
+        { y: 610, sz: 70, wt: 800, words: "NIATNUOM".split("").map((c, k) => ({ w: c, t: at(3, 0.3 + 0.05 * k), ink: BLUE })) },
       ] },
-      { k: "card", img: R + "answers.png", y: 572, w: 500, h: 564, t: T[0] + 0.15 },
     ] },
-    // 2. the claim, in numbers
+    // 2-3. the claim, over the evidence: the ten answers qwen gave on camera (the card stays put across both scenes)
     { i: iOne, els: [
       { k: "lines", lines: [
-        { y: 150, ...BO, words: span(iOne, ["One", "AI", "model"]) },
-        { y: 232, ...N, words: span(iOne + 3, ["tried", "to", "spell", "it", "backwards"]) },
+        { y: 110, ...BO, words: span(iOne, ["One", "AI", "model"]) },
+        { y: 178, sz: 38, wt: 500, words: span(iOne + 3, ["tried", "to", "spell", "it", "backwards"]) },
+        { y: 232, sz: 38, wt: 500, words: span(iOne + 8, ["ten", "times,"]) },
       ] },
-      { k: "count", y: 470, t: T[iOne + 8], to: 10, dur: 0.5, sz: 190, suffix: "" },
-      { k: "lines", lines: [{ y: 610, ...BO, words: span(iOne + 9, ["times,"]) }] },
+      { k: "card", img: R + "answers.png", y: 590, w: 450, h: 508, t: sc(iOne) },
     ] },
-    { i: iGave, grid: true, els: [
+    { i: iGave, els: [
       { k: "lines", lines: [
-        { y: 170, ...BO, words: span(iGave, ["gave", "ten", "different"]) },
-        { y: 250, ...BO, words: span(iGave + 3, ["answers,"]) },
-        { y: 470, ...N, words: span(iBut, ["but"]) },
-        { y: 570, ...XL, words: span(iBut + 1, ["never", "got", "it", "right."], { sz: 62, wt: 800, pill: true }) },
+        { y: 110, sz: 44, wt: 600, words: span(iGave, ["gave", "ten", "different", "answers,"]) },
+        { y: 196, words: span(iBut + 1, ["never", "got", "it", "right."], { sz: 54, wt: 800, pill: true }) },
       ] },
+      { k: "card", img: R + "answers.png", y: 590, w: 450, h: 508, t: sc(iOne) },
     ] },
-    // 3. input: the prompt exactly as sent, and where it went
+    // 4. input: the prompt exactly as sent, where, and how many times
     { i: iWe, els: [
-      { k: "lines", lines: [{ y: 150, ...N, words: span(iWe, ["We", "sent", "this", "exact", "prompt"]) }] },
-      { k: "card", img: R + "prompt.png", y: 400, w: 540, h: 216, t: T[iWe + 3] },
-      { k: "lines", lines: [
-        { y: 640, ...BO, words: span(iThrough, ["through", "Groq's", "API,"]) },
-        { y: 720, ...N, words: span(iTen2, ["ten", "times", "per", "model."]) },
-      ] },
+      { k: "lines", lines: [{ y: 120, ...N, words: span(iWe, ["We", "sent", "this", "exact", "prompt"]) }] },
+      { k: "card", img: R + "prompt.png", y: 330, w: 540, h: 216, t: sc(iWe) },
+      { k: "lines", lines: [{ y: 555, ...BO, words: span(iThrough, ["through", "Groq's", "API,"]) }] },
+      { k: "count", y: 690, t: at(iTen2), to: 10, dur: 0.6, sz: 128, suffix: "×" },
+      { k: "lines", lines: [{ y: 805, ...N, words: span(iTen2 + 1, ["times", "per", "model."]) }] },
     ] },
-    // 4. process and output: the real recording of qwen's ten answers
+    // 5. process and output: the real recording of qwen's ten answers, finishing on "zero right"
     { i: iQwen, els: [
       { k: "lines", lines: [
-        { y: 70, ...BO, words: [w(iQwen, "qwen3.8-27b", { sz: 52, wt: 700 })] },
-        { y: 140, ...N, words: [w(iZero, "zero", { ink: ORANGE, wt: 700 }), w(iZero + 1, "right", { ink: ORANGE, wt: 700 })] },
+        { y: 105, ...BO, words: [w(iQwen, "qwen3.8-27b", { sz: 52, wt: 700 })] },
+        { y: 168, ...N, words: [w(iZero, "zero", { ink: ORANGE, wt: 700 }), w(iZero + 1, "right", { ink: ORANGE, wt: 700 })] },
+        { y: 220, sz: 22, wt: 500, words: [{ w: "recorded run, sped up", t: sc(iQwen), ink: GREY }] },
       ] },
-      { k: "clip", src: CLIP.qwen.src, y: 548, w: 480, h: 650, t: T[iQwen], rate: rateFor(CLIP.qwen, iQwen, iG), fit: "cover", pos: "50% 0%" },
+      { k: "clip", src: CLIP.qwen.src, y: 575, w: 460, h: 620, t: sc(iQwen), rate: rateTo(CLIP.qwen, iQwen, at(iZero, 0.15)), fit: "cover", pos: "50% 0%" },
     ] },
-    // 5. the same prompt, the bigger model, the same recording tool
+    // 6. the same prompt, the bigger model; same window position, so dark cuts to dark
     { i: iG, els: [
       { k: "lines", lines: [
-        { y: 70, ...BO, words: [w(iG, "gpt-oss-120b", { sz: 52, wt: 700 })] },
-        { y: 140, ...N, words: [w(iRight, "right,", { ink: BLUE, wt: 700 }), ...span(iTenOut, ["ten", "out", "of", "ten."], { ink: BLUE, wt: 700 })] },
+        { y: 105, ...BO, words: [w(iG, "gpt-oss-120b", { sz: 52, wt: 700 })] },
+        { y: 168, ...N, words: [w(iRight, "right,", { ink: BLUE, wt: 700 }), ...span(iTenOut, ["ten", "out", "of", "ten."], { ink: BLUE, wt: 700 })] },
+        { y: 220, sz: 22, wt: 500, words: [{ w: "recorded run, sped up", t: sc(iG), ink: GREY }] },
       ] },
-      { k: "clip", src: CLIP.gpt.src, y: 548, w: 480, h: 650, t: T[iG], rate: rateFor(CLIP.gpt, iG, iAn), fit: "cover", pos: "50% 0%" },
+      { k: "clip", src: CLIP.gpt.src, y: 575, w: 460, h: 620, t: sc(iG), rate: rateTo(CLIP.gpt, iG, at(iTenOut + 3, 0.1)), fit: "cover", pos: "50% 0%" },
     ] },
-    // 6. not a one-off: the earlier full run, every Groq chat model
+    // 7. not a one-off: the earlier full run, every Groq chat model
     { i: iAn, grid: true, els: [
       { k: "lines", lines: [
-        { y: 150, ...N, words: span(iAn, ["An", "earlier", "run", "today"]) },
-        { y: 230, ...BO, words: span(iSplit, ["split", "the", "same", "way."]) },
+        { y: 120, ...N, words: span(iAn, ["An", "earlier", "run", "today"]) },
+        { y: 192, ...BO, words: span(iSplit, ["split", "the", "same", "way."]) },
       ] },
-      { k: "card", img: R + "scoreboard.png", y: 520, w: 540, h: 383, t: T[iAn + 1] },
+      { k: "card", img: R + "scoreboard.png", y: 500, w: 470, h: 333, t: sc(iAn) },
     ] },
-    // 7. verdict
+    // 8. verdict, with both models' results on screen together
     { i: iSame, grid: true, els: [
       { k: "lines", lines: [
-        { y: 160, ...N, words: span(iSame, ["Same", "question,", "same", "settings."]) },
-        { y: 370, ...BO, words: span(iOneM, ["One", "model"]) },
-        { y: 450, ...XL, words: span(iNever1, ["never", "missed."], { sz: 80, wt: 800, ink: BLUE }) },
-        { y: 610, ...BO, words: span(iOther - 1, ["The", "other"]) },
-        { y: 690, ...XL, words: span(iNever2, ["never", "got", "it", "once."], { sz: 72, wt: 800, ink: ORANGE }) },
+        { y: 100, sz: 36, wt: 500, words: span(iSame, ["Same", "question,", "same", "settings,"]) },
+        { y: 150, sz: 36, wt: 500, words: span(iSame + 4, ["two", "runs."]) },
+        { y: 228, sz: 40, wt: 700, words: [...span(iOneM, ["One", "model"]), ...span(iNever1, ["never", "missed."], { ink: BLUE, wt: 800 })] },
+        { y: 288, sz: 40, wt: 700, words: [...span(iOther - 1, ["The", "other"]), ...span(iNever2, ["never", "got", "it", "once."], { ink: ORANGE, wt: 800 })] },
+        { y: 765, sz: 24, wt: 700, align: "left", x: 62, words: [{ w: "gpt-oss-120b", t: at(iOneM), ink: BLUE }] },
+        { y: 765, sz: 24, wt: 700, align: "left", x: 310, words: [{ w: "qwen3.8-27b", t: at(iOther - 1), ink: ORANGE }] },
       ] },
+      { k: "card", img: R + "gpt-oss-last.png", x: 55, y: 560, w: 225, h: 308, t: at(iOneM) },
+      { k: "card", img: R + "qwen-last.png", x: 303, y: 560, w: 225, h: 308, t: at(iOther - 1) },
     ] },
   ];
   const sfx = [
     sfxAt(0.06, "sfx2/boom_hit.mp3", 0.28, 1.2),
     ...[iOne, iGave, iWe, iQwen, iG, iAn, iSame].map((i) => whoosh(i)),
-    click(iWe + 3), click(iQwen), click(iG), click(iAn + 1),
+    click(iWe), click(iQwen), click(iG), click(iAn), click(iOneM), click(iOther - 1),
     sfxAt(T[iBut + 1] - 0.05, "sfx2/error_beep.mp3", 0.08, 0.5),
   ];
   if (iOnce !== iEnd) console.warn(`54: last spoken word is "${words[iEnd]}", expected "once"`);
