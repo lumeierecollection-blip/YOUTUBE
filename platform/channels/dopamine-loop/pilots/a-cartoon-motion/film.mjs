@@ -159,6 +159,7 @@ let TL = null; const CACHE = {};
 export async function init(tl) { TL = tl; }
 function prep(shot) {
   if (CACHE[shot.id]) return CACHE[shot.id];
+  for (const k of Object.keys(CACHE)) if (!k.startsWith("strip:")) delete CACHE[k]; // keep memory to one shot per worker
   const B = build(shot), set = B.set; let bg = null, strip = null, fx = null, light, front = () => "";
   if (set.kind === "strip") {
     const s = SETS.streetStrip(set.time), near = SETS.streetNear(set.time);

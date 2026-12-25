@@ -20,7 +20,7 @@ export const EPISODE = {
     "This video does not diagnose anyone. If replaying is wearing you down, talking to someone you trust or a professional can help."],
   voice_style: "Read this like a calm, warm friend speaking quietly late at night: intimate and natural, an easy conversational pace (not slow, not bright), no sing-song, a small real pause before the last line:",
   sound: { bed: "pad", bed_rel_db: -25 },
-  gap: 0.2, lead: 0.2, tail: 1.1,
+  gap: 0.14, lead: 0.12, tail: 0.85,
   beats: [
     // 1. the feeling first: awake at 1 a.m.
     { id: "P1", src: [], vo: "It's one a.m., and you're still replaying one joke.",

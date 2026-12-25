@@ -60,8 +60,8 @@ function stats(buf, f, actors) {
 }
 const workers = [], pending = new Map(); let next = f0, written = f0; const t0 = Date.now();
 await new Promise((done, fail) => {
-  const pump = (w) => { if (next < f1) w.postMessage({ f: next++ }); };
-  const flush = async () => { while (pending.has(written)) { const r = pending.get(written); pending.delete(written); stats(r.rgba, written, r.actors); await write(r.rgba); if (written % 150 === 0) console.log(`frame ${written}/${N} (${((Date.now() - t0) / 1000).toFixed(0)} s)`); written++; } if (written >= f1) done(); };
+  const idle = []; const pump = (w) => { if (next < f1 && next < written + 6 * NW) w.postMessage({ f: next++ }); else if (next < f1) idle.push(w); };
+  const flush = async () => { while (pending.has(written)) { const r = pending.get(written); pending.delete(written); stats(r.rgba, written, r.actors); await write(r.rgba); if (written % 150 === 0) console.log(`frame ${written}/${N} (${((Date.now() - t0) / 1000).toFixed(0)} s)`); written++; while (idle.length && next < written + 6 * NW && next < f1) idle.shift().postMessage({ f: next++ }); } if (written >= f1) done(); };
   let chain = Promise.resolve();
   for (let i = 0; i < NW; i++) {
     const w = new Worker(join(HERE, "worker.mjs"), { workerData: { film: FILM, timeline: tl } }); workers.push(w);
