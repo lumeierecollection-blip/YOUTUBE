@@ -6,6 +6,7 @@ s = open(src).read()
 col = re.search(r"<Toonz_columnFx id='(\d+)'>", s).group(1)
 ids = [int(x) for x in re.findall(r"id='(\d+)'", s)]; bid = max(ids) + 1
 blur = f"""<internal>
+        <fxnode>
         <STD_blurFx id='{bid}'>
           <params>
             <value>
@@ -35,6 +36,7 @@ blur = f"""<internal>
             0
           </opened>
         </STD_blurFx>
+        </fxnode>
         </internal>
       <terminal>"""
 s = s.replace("<terminal>", blur, 1)
