@@ -82,7 +82,7 @@ export function sfxFor(tl) {
     ev(S[4].from - LEAD, "whoosh.mp3", 0.7, "S4 to S5: whip back to the rail", 2),
     ev(c.s4.jury, "impact.mp3", 0.55, "S5: brake on 15 April"),
     ev(c.s4.found, "interface-kenney/select_001.wav", 0.6, "S5: marker on the verdict line", -3),
-    ev(c.s5.fifty, "number-roll.mp3", 0.7, "S6: odometer rolls to 450"),
+    ev(c.s5.fifty, "number-count.mp3", 0.7, "S6: odometer rolls to 450"),
     ev(c.s5.dollars, "impact.mp3", 0.6, "S6: digits lock", -2),
     ev(c.s5.verdict, "whoosh.mp3", 0.4, "S6: the filing rises", -6),
     ev(c.s5.legally, "interface-kenney/select_001.wav", 0.6, "S6: marker on 'legally infirm'", -3),

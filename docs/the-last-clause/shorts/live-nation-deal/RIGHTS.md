@@ -7,7 +7,7 @@
 | `dojts-p3.jpg` | Settlement term sheet page 2, Doc. 1171-1 | justice.gov | US Department of Justice and the parties | Court filing on the public record | Source line | 3 | The divestiture term itself |
 | `nyag-p1.jpg` | NY Attorney General release, 15 April 2026, top of page (includes the office's seal as part of the page) | ag.ny.gov | Office of the New York Attorney General | State government press release; short quotation with attribution | Source line | 4 | Names the coalition: New York and 33 other attorneys general |
 | Diagram, rail, venue tiles, counters, captions, quote type | Drawn by the composition | n/a | Original to this repository | Original | none | all | Visualise the documents' content; no text that is not in a claim excerpt is presented as a quotation |
-| Sound effects | `pop`, `impact`, `whoosh`, `number-count`, `number-roll`, Kenney interface | `public/sfx/CREDITS.md` | as credited | CC0 (checked by the mixer, which refuses unlicensed files) | none required | all | Placed on the frame of the move they accompany (`sfx-manifest.json`) |
+| Sound effects | `pop`, `impact`, `whoosh`, `number-count`, Kenney interface | `public/sfx/CREDITS.md` | as credited | CC0 (checked by the mixer, which refuses unlicensed files) | none required | all | Placed on the frame of the move they accompany (`sfx-manifest.json`) |
 | Music | Repository's original suspense bed | `platform/production/music.py` | Original | Original | none | all | Low bed under the voice |
 | Voice | Synthetic narration (engine recorded in `narration.json`) | n/a | n/a | Service terms | none | all | |
 
