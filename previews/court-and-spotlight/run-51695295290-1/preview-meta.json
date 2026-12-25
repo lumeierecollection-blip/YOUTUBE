@@ -2,10 +2,11 @@
   "channel": "court-and-spotlight",
   "production_run": "run-51695295290-1",
   "agent": "agent-court-and-spotlight",
-  "stage": "script_complete",
-  "status": "ok",
-  "timestamp": "2026-12-25T00:39:44.706Z",
+  "stage": "script_approved",
+  "status": "pending",
+  "timestamp": "2026-12-25T00:39:46.276Z",
   "branch": "preview/court-and-spotlight-lastclause-live-nation-deal",
   "commit": "1692f318de7e58c1e9e22bb9588d72fc30d45676",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51695295290#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51695295290#artifacts",
+  "note": "not reviewed by the engine critic"
 }
