@@ -39,7 +39,7 @@ export const EXPR = {
 };
 export const face = (name, look) => ({ face: { ...EXPR[name], ...(look ? { look } : {}) } });
 // one change spread over the body with overlap: face first, head 0.05 s later, body 0.1 s, arms 0.14 s, each over d
-export function act(t, d, p, e = "io") {
+export function act(t, d, p, e = "sine") {
   const groups = [[0, ["face"]], [0.05, ["head", "neckBend"]], [0.1, ["bend", "pelvisRot", "turn", "pelvis", "dx", "dy", "lie"]], [0.14, ["armN", "armF"]], [0.06, ["legN", "legF"]]];
   const keys = [];
   for (const [o, names] of groups) { const q = {}; for (const n of names) if (p[n] !== undefined) q[n] = p[n]; if (Object.keys(q).length) keys.push({ t: t + o, d: d * (o >= 0.14 ? 1.1 : 1), p: q, e }); }
@@ -79,7 +79,7 @@ export function walkPose(W, t, base, k, legLen) {
 export function evalActor(A, t) {
   let pose = merge(POSE0(), A.base || {});
   const keys = [...(A.keys || [])].sort((a, b) => a.t - b.t);
-  for (const K of keys) { if (t <= K.t) continue; const e = K.e === "spring" ? spring((t - K.t) / Math.max(0.01, K.d), 0.62, 1.2) : EASE[K.e || "io"](clamp((t - K.t) / Math.max(0.001, K.d))); pose = tweenTo(pose, K.p, e); }
+  for (const K of keys) { if (t <= K.t) continue; const e = K.e === "spring" ? spring((t - K.t) / Math.max(0.01, K.d), 0.62, 1.2) : EASE[K.e || "sine"](clamp((t - K.t) / Math.max(0.001, K.d))); pose = tweenTo(pose, K.p, e); }
   // procedural layers
   const seed = A.seed ?? 1, br = Math.sin((t / 3.7) * 2 * Math.PI + seed);
   pose.bend += br * 0.006 * (A.breathe ?? 1); pose.neckBend -= br * 0.004 * (A.breathe ?? 1);

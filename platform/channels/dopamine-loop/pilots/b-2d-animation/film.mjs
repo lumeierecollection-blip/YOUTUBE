@@ -31,13 +31,13 @@ function build(shot) {
         actors: [{ id: "maya", look: dress("maya", "night"), place: { x: 520, y: 360 + 712 * 2.7, s: 2.7, facing: 1 }, seed: 3, sway: 0.15, breathe: 1.6, blinks: [0.35],
           base: { view: -1, head: { tilt: 0.03 }, armN: { w: [-80, -366], bend: 1 }, armF: { w: [80, -366], bend: -1 }, face: F("tired", [0, 0]) },
           keys: [...raw(0.55, 0.3, { face: { look: [0.85, -0.2] } }), ...raw(0.65, 0.65, { head: { view: 0.42, tilt: 0.06 } }), ...raw(roll - 0.05, 0.25, { face: { look: [0, 0] } }),
-            ...raw(roll, 0.7, { head: { view: 0, tilt: 0.02 }, face: F("worry", [0, 0]) }), ...key(hand - 0.55, 0.6, { armN: { w: [-30, -560], bend: 1, hr: 0.6 } }), ...key(hand + 0.05, 0.7, { armN: { w: [26, -748], bend: 1, hr: 1.3 }, face: { ...FACE.worry, lid: 0.62 } }), ...raw(hand + 1.0, 0.6, { face: { lid: 0.35 } })] }] }; }
+            ...raw(roll, 0.7, { head: { view: 0, tilt: 0.02 }, face: F("worry", [0, 0]) }), ...key(hand - 0.75, 0.75, { armN: { w: [-30, -560], bend: 1, hr: 0.6 } }), ...key(hand + 0.0, 0.8, { armN: { w: [26, -748], bend: 1, hr: 1.3 }, face: { ...FACE.worry, lid: 0.62 } }), ...raw(hand + 1.0, 0.6, { face: { lid: 0.35 } })] }] }; }
     case "cafe-two": { const laugh = c("laugh", 1.3);
       return { scene: "cafe", table: 1390, two: true, light: CAFE.lightCafe, s: 1.7, framing: "cafe: two-shot at the window table",
         actors: [
           { id: "maya", look: dress("maya", "day"), place: { x: 290, y: 1390 + 365 * 1.7, s: 1.7, facing: 1 }, seed: 11, hold: { F: "mug" },
             base: { pelvis: [0, -232], lean: 0.12, armN: { w: [118, -372], hr: -0.3 }, armF: { w: [150, -470], hand: "hold" }, legN: { a: [120, -30] }, legF: { a: [150, -30] }, face: F("soft", [0.7, 0]) },
-            keys: [...raw(0.15, 0.55, { armF: { w: [152, -380], hand: "hold" } }), ...key(laugh, 0.35, { face: F("laugh"), head: { tilt: -0.13, nod: -0.2 }, lean: 0.02, armN: { w: [92, -520], hr: 0.9 } }, "out"),
+            keys: [...raw(0.15, 0.55, { armF: { w: [152, -380], hand: "hold" } }), ...key(laugh - 0.05, 0.5, { face: F("laugh"), head: { tilt: -0.13, nod: -0.2 }, lean: 0.02, armN: { w: [92, -520], hr: 0.9 } }),
               ...raw(laugh + 0.1, 0.5, { pelvis: [0, -236] }, "sine"), ...raw(laugh + 0.6, 0.5, { pelvis: [0, -232] }, "sine"),
               ...key(laugh + 0.95, 0.7, { face: F("warm", [0.7, 0.05]), head: { tilt: 0, nod: 0 }, lean: 0.1, armN: { w: [118, -372], hr: -0.3 } })] },
           { id: "theo", look: dress("theo", "day"), place: { x: 800, y: 1390 + 365 * 1.7, s: 1.7, facing: -1 }, seed: 23, talk: [[0, laugh - 0.15]],
@@ -45,12 +45,12 @@ function build(shot) {
             keys: [...key(0.1, 0.5, { armN: { w: [150, -405], hand: "open", hr: -0.9 }, head: { tilt: 0.04 } }), ...key(laugh - 0.35, 0.5, { armN: { w: [120, -372], hand: "relaxed", hr: -0.3 } }),
               ...key(laugh + 0.08, 0.35, { face: { ...F("smile"), mouth: { open: 0.25, smile: 0.75, asym: 0 }, sq: 0.55 }, head: { tilt: 0.06, nod: 0.1 } }, "out"), ...key(laugh + 1.0, 0.6, { face: F("warm", [0.7, 0]), head: { tilt: 0, nod: 0 } })] }] }; }
     case "street-bye": { const wave = c("wave", 0.4), ox = 220;
-      const wv = (t0, n) => { const ks = [...raw(t0 - 0.2, 0.3, { armN: { w: [-70, -560], hand: "open", hr: -0.6, bend: -1 } }), ...raw(t0 + 0.08, 0.36, { armN: { w: [-96, -775], hand: "open", hr: -0.2, bend: -1 } }, "out")]; for (let i = 0; i < n; i++) ks.push(...raw(t0 + 0.38 + i * 0.4, 0.2, { armN: { w: [-72, -782], bend: -1, hand: "open" } }, "sine"), ...raw(t0 + 0.58 + i * 0.4, 0.2, { armN: { w: [-114, -766], bend: -1, hand: "open" } }, "sine")); return ks; };
+      const wv = (t0, n) => { t0 = Math.max(0.45, t0); const ks = [...raw(t0 - 0.45, 0.5, { armN: { w: [-70, -560], hand: "open", hr: -0.6, bend: -1 } }), ...raw(t0 + 0.05, 0.45, { armN: { w: [-96, -775], hand: "open", hr: -0.2, bend: -1 } }, "out")]; for (let i = 0; i < n; i++) ks.push(...raw(t0 + 0.5 + i * 0.44, 0.22, { armN: { w: [-78, -780], bend: -1, hand: "open" } }, "sine"), ...raw(t0 + 0.72 + i * 0.44, 0.22, { armN: { w: [-108, -768], bend: -1, hand: "open" } }, "sine")); return ks; };
       return { scene: "street", time: "afternoon", camX: ox, light: ST.lightStreet("afternoon"), s: 1.2, framing: "street: café front, wide",
         actors: [
-          { id: "maya", look: dress("maya", "day"), place: { x: 700 + ox, y: 1600, s: 1.2, facing: -1 }, seed: 12, shadow: true, base: { view: 0.15, face: F("warm", [0.8, 0]) }, keys: [...wv(Math.max(0.05, wave - 0.4), 3), ...raw(Ln - 0.5, 0.45, { armN: { w: [-48, -364], hand: "relaxed", bend: 1 } })] },
+          { id: "maya", look: dress("maya", "day"), place: { x: 700 + ox, y: 1600, s: 1.2, facing: -1 }, seed: 12, shadow: true, base: { view: 0.15, face: F("warm", [0.8, 0]) }, keys: [...wv(Math.max(0.05, wave - 0.4), 3), ...raw(Ln - 0.75, 0.65, { armN: { w: [-48, -364], hand: "relaxed", bend: 1 } })] },
           { id: "theo", look: dress("theo", "day"), place: { x: 360 + ox, y: 1660, s: 1.24, facing: -1 }, seed: 24, shadow: true, legLen: 380, walk: { L: 150, v: 240, s0: 70, hold: "N" },
-            base: { view: 0.9, head: { flip: true, view: -0.9 }, face: F("warm", [0.6, 0]) }, keys: [...wv(Math.max(0.05, wave - 0.3), 2), ...raw(Ln - 0.6, 0.5, { armN: { w: [-30, -392], hand: "relaxed", bend: 1 } })] }] }; }
+            base: { view: 0.9, head: { flip: true, view: -0.9 }, face: F("warm", [0.6, 0]) }, keys: [...wv(Math.max(0.05, wave - 0.3), 2), ...raw(Ln - 0.8, 0.7, { armN: { w: [-30, -392], hand: "relaxed", bend: 1 } })] }] }; }
     case "cafe-maya": { const joke = c("joke", 0.3);
       return { scene: "cafe", table: 2250 - 365 * 2.4, light: CAFE.lightCafe, s: 2.4, framing: "cafe: medium close-up on Maya",
         actors: [{ id: "maya", look: dress("maya", "day"), place: { x: 400, y: 2250, s: 2.4, facing: 1 }, seed: 13, talk: [[0.05, Math.min(Ln - 0.35, joke + 0.75)]],
@@ -68,9 +68,9 @@ function build(shot) {
           base: { pelvis: [0, -270], lean: 0.3, view: 0.05, head: { nod: 0.35 }, ...down, legN: { a: [118, -30] }, legF: { a: [150, -30] }, face: F("tired", [0.3, 0.5]) },
           keys: [...key(t1 - 0.1, 0.45, { head: { nod: 0, view: 0.05 }, face: F("thinking", [0.6, -0.1]), armN: { w: [160, -430], hand: "open", hr: -0.6 }, lean: 0.22 }),
             ...raw(t1 + 0.55, 0.22, { head: { view: -0.16 } }, "sine"), ...raw(t1 + 0.77, 0.22, { head: { view: 0.12 } }, "sine"), ...raw(t1 + 0.99, 0.2, { head: { view: 0 } }, "sine"), ...key(t1 + 0.7, 0.45, { armN: down.armN }),
-            ...key(t2 - 0.1, 0.45, { armF: { w: [70, -470], hand: "open", hr: 0.4 }, lean: 0.14, face: F("expect", [0.5, -0.3]), head: { nod: -0.1 } }), ...key(t2 + 0.6, 0.35, { face: F("wince"), head: { nod: 0.15 }, armF: down.armF }),
-            ...key(t3 - 0.35, 0.35, { armN: { w: [120, -430], hand: "open", hr: 0.8 }, armF: { w: [140, -430], hand: "open", hr: -0.4 } }), ...key(t3, 0.5, { armN: { w: [72, -585], hand: "open", hr: 2.2 }, armF: { w: [96, -590], hand: "open", hr: -1.8 }, lean: 0.36, head: { nod: 0.45 }, face: { ...FACE.tired, lid: 0.9 } }),
-            ...key(Math.min(Ln - 1.2, t3 + 0.85), 0.45, { armN: { w: [120, -430], hand: "relaxed", hr: 0.6 }, armF: { w: [140, -430], hand: "relaxed", hr: 0 } }), ...key(Math.min(Ln - 0.8, t3 + 1.25), 0.6, { ...down, lean: 0.12, head: { nod: -0.45 }, face: F("tired", [0.4, -0.8]) })] }] }; }
+            ...key(t2 - 0.3, 0.75, { armF: { w: [70, -470], hand: "open", hr: 0.4 }, lean: 0.14, face: F("expect", [0.5, -0.3]), head: { nod: -0.1 } }), ...key(t2 + 0.6, 0.35, { face: F("wince"), head: { nod: 0.15 } }),
+            ...key(t3 - 0.5, 0.45, { armN: { w: [120, -430], hand: "open", hr: 0.8 }, armF: { w: [140, -430], hand: "open", hr: -0.4 } }), ...key(t3 - 0.05, 0.6, { armN: { w: [72, -585], hand: "open", hr: 2.2 }, armF: { w: [96, -590], hand: "open", hr: -1.8 }, lean: 0.36, head: { nod: 0.45 }, face: { ...FACE.tired, lid: 0.9 } }),
+            ...raw(t3 + 0.75, 0.5, { armN: { w: [76, -595] }, armF: { w: [92, -598] }, chest: 0.04 }), ...raw(t3 + 1.25, 0.5, { armN: { w: [72, -585] }, armF: { w: [96, -590] }, chest: 0 })] }] }; }
     case "street-walk": { const stop = c("slow", 3.6), W0 = { L: 150, v: 235, s0: 0, stopAt: stop, hold: "N" }, total = dist(W0, Ln + 1), startX = 3290 - total * 1.15;
       return { scene: "street", time: "morning", cam: (t) => startX + dist(W0, t) * 1.15 - 430, light: ST.lightStreet("morning"), s: 1.15, framing: "street: tracking walk, full figure",
         actors: [
