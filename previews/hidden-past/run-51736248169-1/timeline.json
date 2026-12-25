@@ -1,0 +1,944 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "hook",
+      "objective": "Close on La Cure: the border line drawn through the village, the hotel pinned, France and Switzerland either side",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          6.073,
+          46.4643
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "arbezBorder",
+          "color": "#E5484D",
+          "width": 7,
+          "d": 1.2,
+          "t": 0.2,
+          "keep": true,
+          "casing": false
+        },
+        {
+          "k": "point",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "Hotel Arbez",
+          "kind": "zone",
+          "t": 0.5,
+          "dy": -70,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            6.057,
+            46.4673
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "two"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.090000000000001,
+            46.4613
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 1.3,
+          "dy": 0,
+          "dx": 0,
+          "keep": false,
+          "w": "countries"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "Border across the beds",
+          "kind": "place",
+          "t": 1.6,
+          "dy": 70,
+          "dx": 0,
+          "keep": false,
+          "w": "bed"
+        }
+      ],
+      "from": 0,
+      "to": 144,
+      "start_s": 0,
+      "end_s": 4.8
+    },
+    {
+      "id": "s2",
+      "kind": "proof",
+      "objective": "Slide along the border at the hotel: sleep on the Swiss side, bathroom on the French side",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          6.0760000000000005,
+          46.4623
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "arbezBorder",
+          "color": "#E5484D",
+          "width": 7,
+          "d": 1.2,
+          "t": 0.2,
+          "keep": true,
+          "casing": false
+        },
+        {
+          "k": "point",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            6.090000000000001,
+            46.4613
+          ],
+          "text": "Bed: Switzerland",
+          "kind": "place",
+          "t": 0.4,
+          "dy": 60,
+          "dx": 0,
+          "keep": false,
+          "w": "asleep"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.057,
+            46.4673
+          ],
+          "text": "Toilet: other side",
+          "kind": "place",
+          "t": 1,
+          "dy": -60,
+          "dx": 0,
+          "keep": false,
+          "w": "toilet"
+        }
+      ],
+      "from": 144,
+      "to": 244,
+      "start_s": 4.8,
+      "end_s": 8.133333333333333
+    },
+    {
+      "id": "s3",
+      "kind": "why",
+      "objective": "Pull out over the Jura and Lake Geneva: the border, La Cure pinned, Geneva for scale",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          6.15,
+          46.38
+        ],
+        "z": 10.2
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "arbezNeBorder",
+          "color": "#E5484D",
+          "width": 6,
+          "d": 1.4,
+          "t": 0.2,
+          "casing": false
+        },
+        {
+          "k": "point",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 0.3
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "La Cure, 1860s",
+          "kind": "zone",
+          "t": 0.6,
+          "dy": -60,
+          "dx": 0,
+          "keep": false,
+          "w": "1860s"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.14694444,
+            46.20166667
+          ],
+          "text": "Geneva",
+          "kind": "place",
+          "t": 0.8,
+          "dy": 40,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            5.95,
+            46.3
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 1,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            6.35,
+            46.47
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 1.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "Border redrawn",
+          "kind": "place",
+          "t": 1.6,
+          "dy": 60,
+          "dx": 0,
+          "keep": false,
+          "w": "redraw"
+        }
+      ],
+      "from": 244,
+      "to": 371,
+      "start_s": 8.133333333333333,
+      "end_s": 12.366666666666667
+    },
+    {
+      "id": "s4",
+      "kind": "rush",
+      "objective": "Back down to the hotel on the line",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          6.073,
+          46.4643
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "arbezBorder",
+          "color": "#E5484D",
+          "width": 7,
+          "d": 1.2,
+          "t": 0.2,
+          "keep": true,
+          "casing": false
+        },
+        {
+          "k": "point",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 0.2
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "Standing houses stay",
+          "kind": "place",
+          "t": 0.4,
+          "dy": 70,
+          "dx": 0,
+          "keep": false,
+          "w": "house"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "Built on the line, 1863",
+          "kind": "zone",
+          "t": 1.2,
+          "dy": -70,
+          "dx": 0,
+          "keep": false,
+          "w": "built"
+        }
+      ],
+      "from": 371,
+      "to": 514,
+      "start_s": 12.366666666666667,
+      "end_s": 17.133333333333333
+    },
+    {
+      "id": "s5",
+      "kind": "war",
+      "objective": "Hold on the hotel: the upper floors on the Swiss side",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          6.07,
+          46.466300000000004
+        ],
+        "z": 13.2
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "arbezBorder",
+          "color": "#E5484D",
+          "width": 7,
+          "d": 1.2,
+          "t": 0.2,
+          "keep": true,
+          "casing": false
+        },
+        {
+          "k": "point",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "World War Two",
+          "kind": "zone",
+          "t": 0.3,
+          "dy": -70,
+          "dx": 0,
+          "keep": false,
+          "w": "War"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.057,
+            46.4673
+          ],
+          "text": "Bottom of stairs: France",
+          "kind": "place",
+          "t": 1,
+          "dy": -60,
+          "dx": 0,
+          "keep": false,
+          "w": "bottom"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.090000000000001,
+            46.4613
+          ],
+          "text": "Upstairs: no Germans",
+          "kind": "place",
+          "t": 1.4,
+          "dy": 60,
+          "dx": 0,
+          "keep": false,
+          "w": "upstairs"
+        }
+      ],
+      "from": 514,
+      "to": 605,
+      "start_s": 17.133333333333333,
+      "end_s": 20.166666666666668
+    },
+    {
+      "id": "s6",
+      "kind": "end",
+      "objective": "Slow pull back over the village and the border",
+      "background": "satellite imagery",
+      "cam": {
+        "at": [
+          6.073,
+          46.460300000000004
+        ],
+        "z": 12.6
+      },
+      "overlays": [
+        {
+          "k": "line",
+          "geo": "arbezBorder",
+          "color": "#E5484D",
+          "width": 7,
+          "d": 1.2,
+          "t": 0.2,
+          "keep": true,
+          "casing": false
+        },
+        {
+          "k": "point",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "color": "#FFD23F",
+          "r": 13,
+          "pulse": true,
+          "t": 0.1
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "Resistance hideout",
+          "kind": "zone",
+          "t": 0.4,
+          "dy": -70,
+          "dx": 0,
+          "keep": false,
+          "w": "Resistance"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.073,
+            46.4643
+          ],
+          "text": "Jewish families escaped",
+          "kind": "place",
+          "t": 1.2,
+          "dy": 70,
+          "dx": 0,
+          "keep": false,
+          "w": "Jewish"
+        },
+        {
+          "k": "label",
+          "at": [
+            6.057,
+            46.4673
+          ],
+          "text": "France",
+          "kind": "country",
+          "t": 0.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        },
+        {
+          "k": "label",
+          "at": [
+            6.090000000000001,
+            46.4613
+          ],
+          "text": "Switzerland",
+          "kind": "country",
+          "t": 0.2,
+          "dy": 0,
+          "dx": 0,
+          "keep": false
+        }
+      ],
+      "from": 605,
+      "to": 747,
+      "start_s": 20.166666666666668,
+      "end_s": 24.9
+    }
+  ],
+  "captions": [
+    {
+      "text": "This hotel is in two",
+      "from": 0,
+      "to": 45,
+      "words": [
+        {
+          "text": "This",
+          "from": 0
+        },
+        {
+          "text": "hotel",
+          "from": 14
+        },
+        {
+          "text": "is",
+          "from": 21
+        },
+        {
+          "text": "in",
+          "from": 34
+        },
+        {
+          "text": "two",
+          "from": 38
+        }
+      ]
+    },
+    {
+      "text": "countries and the border runs",
+      "from": 45,
+      "to": 95,
+      "words": [
+        {
+          "text": "countries",
+          "from": 45
+        },
+        {
+          "text": "and",
+          "from": 63
+        },
+        {
+          "text": "the",
+          "from": 76
+        },
+        {
+          "text": "border",
+          "from": 79
+        },
+        {
+          "text": "runs",
+          "from": 87
+        }
+      ]
+    },
+    {
+      "text": "right across the beds",
+      "from": 95,
+      "to": 130,
+      "words": [
+        {
+          "text": "right",
+          "from": 95
+        },
+        {
+          "text": "across",
+          "from": 106
+        },
+        {
+          "text": "the",
+          "from": 115
+        },
+        {
+          "text": "beds",
+          "from": 121
+        }
+      ]
+    },
+    {
+      "text": "In some rooms the toilet",
+      "from": 144,
+      "to": 178,
+      "words": [
+        {
+          "text": "In",
+          "from": 144
+        },
+        {
+          "text": "some",
+          "from": 148
+        },
+        {
+          "text": "rooms",
+          "from": 153
+        },
+        {
+          "text": "the",
+          "from": 166
+        },
+        {
+          "text": "toilet",
+          "from": 169
+        }
+      ]
+    },
+    {
+      "text": "is on the other side",
+      "from": 178,
+      "to": 212,
+      "words": [
+        {
+          "text": "is",
+          "from": 178
+        },
+        {
+          "text": "on",
+          "from": 189
+        },
+        {
+          "text": "the",
+          "from": 193
+        },
+        {
+          "text": "other",
+          "from": 196
+        },
+        {
+          "text": "side",
+          "from": 203
+        }
+      ]
+    },
+    {
+      "text": "of the border",
+      "from": 212,
+      "to": 227,
+      "words": [
+        {
+          "text": "of",
+          "from": 212
+        },
+        {
+          "text": "the",
+          "from": 214
+        },
+        {
+          "text": "border",
+          "from": 216
+        }
+      ]
+    },
+    {
+      "text": "In the 1860s the two",
+      "from": 244,
+      "to": 281,
+      "words": [
+        {
+          "text": "In",
+          "from": 244
+        },
+        {
+          "text": "the",
+          "from": 247
+        },
+        {
+          "text": "1860s",
+          "from": 249
+        },
+        {
+          "text": "the",
+          "from": 275
+        },
+        {
+          "text": "two",
+          "from": 275
+        }
+      ]
+    },
+    {
+      "text": "countries agreed to redraw the",
+      "from": 281,
+      "to": 337,
+      "words": [
+        {
+          "text": "countries",
+          "from": 281
+        },
+        {
+          "text": "agreed",
+          "from": 292
+        },
+        {
+          "text": "to",
+          "from": 303
+        },
+        {
+          "text": "redraw",
+          "from": 311
+        },
+        {
+          "text": "the",
+          "from": 332
+        }
+      ]
+    },
+    {
+      "text": "border here",
+      "from": 337,
+      "to": 356,
+      "words": [
+        {
+          "text": "border",
+          "from": 337
+        },
+        {
+          "text": "here",
+          "from": 344
+        }
+      ]
+    },
+    {
+      "text": "Standing houses couldn't be torn",
+      "from": 371,
+      "to": 407,
+      "words": [
+        {
+          "text": "Standing",
+          "from": 371
+        },
+        {
+          "text": "houses",
+          "from": 371
+        },
+        {
+          "text": "couldn't",
+          "from": 383
+        },
+        {
+          "text": "be",
+          "from": 398
+        },
+        {
+          "text": "torn",
+          "from": 402
+        }
+      ]
+    },
+    {
+      "text": "down so a landowner built",
+      "from": 407,
+      "to": 456,
+      "words": [
+        {
+          "text": "down",
+          "from": 407
+        },
+        {
+          "text": "so",
+          "from": 428
+        },
+        {
+          "text": "a",
+          "from": 433
+        },
+        {
+          "text": "landowner",
+          "from": 435
+        },
+        {
+          "text": "built",
+          "from": 447
+        }
+      ]
+    },
+    {
+      "text": "one right on the line",
+      "from": 456,
+      "to": 499,
+      "words": [
+        {
+          "text": "one",
+          "from": 456
+        },
+        {
+          "text": "right",
+          "from": 463
+        },
+        {
+          "text": "on",
+          "from": 475
+        },
+        {
+          "text": "the",
+          "from": 482
+        },
+        {
+          "text": "line",
+          "from": 486
+        }
+      ]
+    },
+    {
+      "text": "In World War Two German",
+      "from": 514,
+      "to": 550,
+      "words": [
+        {
+          "text": "In",
+          "from": 514
+        },
+        {
+          "text": "World",
+          "from": 518
+        },
+        {
+          "text": "War",
+          "from": 523
+        },
+        {
+          "text": "Two",
+          "from": 528
+        },
+        {
+          "text": "German",
+          "from": 536
+        }
+      ]
+    },
+    {
+      "text": "troops couldn't go upstairs",
+      "from": 550,
+      "to": 587,
+      "words": [
+        {
+          "text": "troops",
+          "from": 550
+        },
+        {
+          "text": "couldn't",
+          "from": 559
+        },
+        {
+          "text": "go",
+          "from": 574
+        },
+        {
+          "text": "upstairs",
+          "from": 578
+        }
+      ]
+    },
+    {
+      "text": "So it became a hideout",
+      "from": 605,
+      "to": 634,
+      "words": [
+        {
+          "text": "So",
+          "from": 605
+        },
+        {
+          "text": "it",
+          "from": 608
+        },
+        {
+          "text": "became",
+          "from": 608
+        },
+        {
+          "text": "a",
+          "from": 616
+        },
+        {
+          "text": "hideout",
+          "from": 620
+        }
+      ]
+    },
+    {
+      "text": "for the Resistance and helped",
+      "from": 634,
+      "to": 671,
+      "words": [
+        {
+          "text": "for",
+          "from": 634
+        },
+        {
+          "text": "the",
+          "from": 638
+        },
+        {
+          "text": "Resistance",
+          "from": 641
+        },
+        {
+          "text": "and",
+          "from": 650
+        },
+        {
+          "text": "helped",
+          "from": 667
+        }
+      ]
+    },
+    {
+      "text": "Jewish families escape",
+      "from": 671,
+      "to": 713,
+      "words": [
+        {
+          "text": "Jewish",
+          "from": 671
+        },
+        {
+          "text": "families",
+          "from": 680
+        },
+        {
+          "text": "escape",
+          "from": 693
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 747,
+  "duration_s": 24.9
+}
