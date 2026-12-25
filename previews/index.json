@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-25T00:25:46.769Z",
+  "rebuilt_at": "2026-12-25T00:30:14.674Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -61,21 +61,21 @@
     {
       "key": "court-and-spotlight",
       "agent": "agent-court-and-spotlight",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-25T00:25:46.441Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-25T00:29:41.198Z",
       "branch": "preview/court-and-spotlight-lastclause-live-nation-deal",
-      "commit": "b6644d9f",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51693482249#artifacts)",
+      "commit": "ea98e2bd",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51694005987#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "a fetched source does not contain its claim excerpt: doj-termsheet:L4",
+      "blocker": "",
       "lastOk": "2026-12-18T13:25:18.722Z",
-      "run": "run-51693482249-1"
+      "run": "run-51694005987-1"
     },
     {
       "key": "dopamine-loop",
