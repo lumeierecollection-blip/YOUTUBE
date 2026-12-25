@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-25T06:03:09.721Z",
+  "rebuilt_at": "2026-12-25T06:04:07.355Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,21 +118,21 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-25T05:59:54.197Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-25T06:03:36.243Z",
       "branch": "preview/hidden-past-arbez-us",
-      "commit": "2e79e204",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51735690247#artifacts)",
+      "commit": "bb7edbe0",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51736248169#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "https://www.huffingtonpost.com/entry/hotel-arbeze-sleep-in-two-countries-at-once_us_57991e3be4b0d3568f85cc20 -> 406",
+      "blocker": "",
       "lastOk": "2026-12-23T15:22:04.669Z",
-      "run": "run-51735690247-1"
+      "run": "run-51736248169-1"
     },
     {
       "key": "red-space-facts",
