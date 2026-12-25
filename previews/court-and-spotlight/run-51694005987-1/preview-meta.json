@@ -2,10 +2,11 @@
   "channel": "court-and-spotlight",
   "production_run": "run-51694005987-1",
   "agent": "agent-court-and-spotlight",
-  "stage": "started",
-  "status": "running",
-  "timestamp": "2026-12-25T00:29:41.198Z",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-25T00:30:17.265Z",
   "branch": "preview/court-and-spotlight-lastclause-live-nation-deal",
   "commit": "ea98e2bd5c70bdda0f297ee8ee14b0c87071c881",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51694005987#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51694005987#artifacts",
+  "error": "a fetched source does not contain its claim excerpt: doj-termsheet:L4"
 }
