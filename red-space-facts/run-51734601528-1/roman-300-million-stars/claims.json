@@ -1,0 +1,50 @@
+[
+  {
+    "claim_id": "r01",
+    "claim": "Roman's Milky Way core mosaic contains about 300 million stars, stitched from 28 fields of view.",
+    "source_id": "nasa-roman-galactic-center",
+    "source_url": "https://science.nasa.gov/asset/roman/galactic-center/",
+    "excerpt": "This mosaic from NASA's Nancy Grace Roman Space Telescope contains a staggering 300 million stars. It stitches together 28 Roman fields of view",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "It is a mosaic: narration says 'one picture', the on-screen note says it is stitched from 28 views."
+  },
+  {
+    "claim_id": "r02",
+    "claim": "These are among the first images from NASA's Roman Space Telescope, released 7 December 2026.",
+    "source_id": "nasa-roman-first-images",
+    "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+    "excerpt": "NASA has released seven images from the agency's Nancy Grace Roman Space Telescope",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "Release date December 7, 2026 from the asset pages."
+  },
+  {
+    "claim_id": "r03",
+    "claim": "Roman captured Fornax A in 9 hours in a single frame; other telescopes would need over a hundred images across more than a month.",
+    "source_id": "nasa-roman-fornax-a",
+    "source_url": "https://science.nasa.gov/asset/roman/fornax-a/",
+    "excerpt": "Other telescopes would have to stitch together over a hundred images across more than a month of observations to cover what Roman captured in just 9 hours in a single frame with similar resolution.",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "r04",
+    "claim": "Hundreds of thousands of galaxies are strewn through the background of the Abell 3128 image.",
+    "source_id": "nasa-roman-abell-3128",
+    "source_url": "https://science.nasa.gov/asset/roman/abell-3128/",
+    "excerpt": "photobomb hundreds of thousands of galaxies strewn throughout the background",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "r05",
+    "claim": "The orange region in the galactic-center mosaic is the heart of our galaxy.",
+    "source_id": "nasa-roman-galactic-center",
+    "source_url": "https://science.nasa.gov/asset/roman/galactic-center/",
+    "excerpt": "Zooming into an area left of center reveals a fiery orange region: the heart of our galaxy.",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "From NASA's image description on the asset page."
+  }
+]
