@@ -26,6 +26,8 @@ for i in 1 2 3; do
 done
 log "drawings: $(ls $W/drawings | tr '\n' ' ')"
 
+export LD_LIBRARY_PATH="$(find $OT -name "*.so*" -printf "%h\n" | sort -u | tr "\n" ":")${LD_LIBRARY_PATH:-}"
+log "library dirs: $LD_LIBRARY_PATH"
 export QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1
 step script xvfb-run -a -s "-screen 0 1920x1080x24" $OT/bin/OpenToonz $HOME/.config/OpenToonz/stuff/sandbox/scripts/test.toonzscript
 log "script frames: $(ls $W/out-script 2>/dev/null | wc -l)"
