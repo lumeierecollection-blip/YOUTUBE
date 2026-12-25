@@ -1,0 +1,719 @@
+{
+ "fps": 30,
+ "duration_s": 42.603,
+ "rules": "channels/rival-lines/audio/sfx-rules.json",
+ "palette": "standin-cc0",
+ "decisions": [
+  {
+   "id": "hook.salah",
+   "decision": "silent",
+   "reason": "on screen from frame 0, small settle under the first word: silent"
+  },
+  {
+   "id": "hook.193",
+   "decision": "sound",
+   "role": "accent"
+  },
+  {
+   "id": "hook.left",
+   "decision": "silent",
+   "reason": "ordinary label"
+  },
+  {
+   "id": "hook.band",
+   "decision": "sound",
+   "role": "impact"
+  },
+  {
+   "id": "goals.regroup",
+   "decision": "sound",
+   "role": "move"
+  },
+  {
+   "id": "goals.ronaldo",
+   "decision": "sound",
+   "role": "enter"
+  },
+  {
+   "id": "boots.regroup",
+   "decision": "silent",
+   "reason": "the boot drops start straight after; one sound per moment"
+  },
+  {
+   "id": "boots.drops",
+   "decision": "sound",
+   "role": "tick"
+  },
+  {
+   "id": "boots.rank",
+   "decision": "silent",
+   "reason": "ordinary card; the boots carried this beat"
+  },
+  {
+   "id": "peak.regroup",
+   "decision": "sound",
+   "role": "move"
+  },
+  {
+   "id": "peak.31",
+   "decision": "silent",
+   "reason": "the comparison lands on 32"
+  },
+  {
+   "id": "peak.32",
+   "decision": "sound",
+   "role": "accent"
+  },
+  {
+   "id": "peak.47",
+   "decision": "sound",
+   "role": "reveal"
+  },
+  {
+   "id": "peak.record",
+   "decision": "sound",
+   "role": "impact"
+  },
+  {
+   "id": "giggs.regroup",
+   "decision": "dropped",
+   "reason": "within 0.35 s of giggs.162, which outranks it"
+  },
+  {
+   "id": "giggs.162",
+   "decision": "sound",
+   "role": "accent"
+  },
+  {
+   "id": "giggs.bars",
+   "decision": "sound",
+   "role": "draw"
+  },
+  {
+   "id": "giggs.titles",
+   "decision": "silent",
+   "reason": "13 small pips: a sound each would be noise"
+  },
+  {
+   "id": "verdict.regroup",
+   "decision": "silent",
+   "reason": "the three verdict cards carry this beat, one click each"
+  },
+  {
+   "id": "verdict.giggs",
+   "decision": "sound",
+   "role": "click"
+  },
+  {
+   "id": "verdict.ronaldo",
+   "decision": "sound",
+   "role": "click"
+  },
+  {
+   "id": "verdict.salah",
+   "decision": "sound",
+   "role": "click"
+  },
+  {
+   "id": "close.band",
+   "decision": "sound",
+   "role": "riser"
+  }
+ ],
+ "sounds": [
+  {
+   "event": "hook.193",
+   "scene": "hook",
+   "role": "accent",
+   "n": 0,
+   "sound": "cc0-switch",
+   "file": "cc0-switch.wav",
+   "anchor_s": 1.4,
+   "anchor_frame": 42,
+   "align": "onset",
+   "file_anchor_s": 0.1,
+   "start_s": 1.3,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 1.63,
+   "fade_s": 0.18,
+   "gain_db": -17.7,
+   "motion": {
+    "t": 1.39,
+    "dur": 0.6,
+    "end": 1.99,
+    "ease": "easeOut",
+    "anchor": "start",
+    "kind": "stat",
+    "box": [
+     500,
+     400,
+     520,
+     260
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "hook.band",
+   "scene": "hook",
+   "role": "impact",
+   "n": 0,
+   "sound": "lf-impact",
+   "file": "lf-impact.mp3",
+   "anchor_s": 4.7333,
+   "anchor_frame": 142,
+   "align": "onset",
+   "file_anchor_s": 0.005,
+   "start_s": 4.7283,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 5.928,
+   "fade_s": 0.18,
+   "gain_db": -16.4,
+   "motion": {
+    "t": 4.513,
+    "dur": 0.4,
+    "end": 4.913,
+    "ease": "easeOut",
+    "anchor": "land",
+    "kind": "title",
+    "box": [
+     0,
+     1110,
+     1080,
+     150
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "goals.regroup",
+   "scene": "goals",
+   "role": "move",
+   "n": 0,
+   "sound": "lf-whoosh",
+   "file": "lf-whoosh.mp3",
+   "anchor_s": 6.6,
+   "anchor_frame": 198,
+   "align": "peak",
+   "file_anchor_s": 0.645,
+   "start_s": 6.15,
+   "trim_s": 0.195,
+   "fade_in_s": 0,
+   "fade_at_s": 6.954,
+   "fade_s": 0.18,
+   "gain_db": -16.9,
+   "motion": {
+    "t": 6.334,
+    "dur": 0.5,
+    "end": 6.834,
+    "ease": "easeInOut",
+    "anchor": "fastest",
+    "kind": "layout",
+    "box": [
+     0,
+     300,
+     1080,
+     1000
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "goals.ronaldo",
+   "scene": "goals",
+   "role": "enter",
+   "n": 0,
+   "sound": "cc0-whoosh",
+   "file": "cc0-whoosh.wav",
+   "anchor_s": 8.3667,
+   "anchor_frame": 251,
+   "align": "peak",
+   "file_anchor_s": 0.075,
+   "start_s": 8.2917,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 8.446,
+   "fade_s": 0.18,
+   "gain_db": -17.9,
+   "motion": {
+    "t": 8.111,
+    "dur": 0.5,
+    "end": 8.611,
+    "ease": "easeInOut",
+    "anchor": "fastest",
+    "kind": "cutout-enter",
+    "box": [
+     560,
+     360,
+     520,
+     640
+    ],
+    "appear_frac": 0.364
+   }
+  },
+  {
+   "event": "boots.drops",
+   "scene": "boots",
+   "role": "tick",
+   "n": 0,
+   "sound": "lf-click",
+   "file": "lf-click.mp3",
+   "anchor_s": 10.8333,
+   "anchor_frame": 325,
+   "align": "onset",
+   "file_anchor_s": 0.115,
+   "start_s": 10.7183,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 10.968,
+   "fade_s": 0.18,
+   "gain_db": -29.6,
+   "motion": {
+    "t": 10.713,
+    "dur": 0.3,
+    "end": 11.013,
+    "ease": "backOut",
+    "anchor": "land",
+    "kind": "icons",
+    "box": [
+     600,
+     355,
+     200,
+     195
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "boots.drops",
+   "scene": "boots",
+   "role": "tick",
+   "n": 1,
+   "sound": "lf-click",
+   "file": "lf-click.mp3",
+   "anchor_s": 11,
+   "anchor_frame": 330,
+   "align": "onset",
+   "file_anchor_s": 0.115,
+   "start_s": 10.885,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 11.135,
+   "fade_s": 0.18,
+   "gain_db": -29.6,
+   "motion": {
+    "t": 10.853,
+    "dur": 0.3,
+    "end": 11.153,
+    "ease": "backOut",
+    "anchor": "land",
+    "kind": "icons",
+    "box": [
+     815,
+     355,
+     200,
+     195
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "boots.drops",
+   "scene": "boots",
+   "role": "tick",
+   "n": 2,
+   "sound": "lf-click",
+   "file": "lf-click.mp3",
+   "anchor_s": 11.1333,
+   "anchor_frame": 334,
+   "align": "onset",
+   "file_anchor_s": 0.115,
+   "start_s": 11.0183,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 11.268,
+   "fade_s": 0.18,
+   "gain_db": -29.6,
+   "motion": {
+    "t": 10.993,
+    "dur": 0.3,
+    "end": 11.293,
+    "ease": "backOut",
+    "anchor": "land",
+    "kind": "icons",
+    "box": [
+     600,
+     552,
+     200,
+     178
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "boots.drops",
+   "scene": "boots",
+   "role": "tick",
+   "n": 3,
+   "sound": "lf-click",
+   "file": "lf-click.mp3",
+   "anchor_s": 11.2667,
+   "anchor_frame": 338,
+   "align": "onset",
+   "file_anchor_s": 0.115,
+   "start_s": 11.1517,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 11.402,
+   "fade_s": 0.18,
+   "gain_db": -29.6,
+   "motion": {
+    "t": 11.133,
+    "dur": 0.3,
+    "end": 11.433,
+    "ease": "backOut",
+    "anchor": "land",
+    "kind": "icons",
+    "box": [
+     815,
+     552,
+     200,
+     178
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "peak.regroup",
+   "scene": "peak",
+   "role": "move",
+   "n": 0,
+   "sound": "lf-whoosh",
+   "file": "lf-whoosh.mp3",
+   "anchor_s": 17.2333,
+   "anchor_frame": 517,
+   "align": "peak",
+   "file_anchor_s": 0.645,
+   "start_s": 16.7833,
+   "trim_s": 0.195,
+   "fade_in_s": 0,
+   "fade_at_s": 17.596,
+   "fade_s": 0.18,
+   "gain_db": -16.9,
+   "motion": {
+    "t": 16.976,
+    "dur": 0.5,
+    "end": 17.476,
+    "ease": "easeInOut",
+    "anchor": "fastest",
+    "kind": "layout",
+    "box": [
+     0,
+     300,
+     1080,
+     820
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "peak.32",
+   "scene": "peak",
+   "role": "accent",
+   "n": 0,
+   "sound": "cc0-switch",
+   "file": "cc0-switch.wav",
+   "anchor_s": 20.4333,
+   "anchor_frame": 613,
+   "align": "onset",
+   "file_anchor_s": 0.1,
+   "start_s": 20.3333,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 20.663,
+   "fade_s": 0.18,
+   "gain_db": -17.7,
+   "motion": {
+    "t": 20.419,
+    "dur": 0.35,
+    "end": 20.769,
+    "ease": "backOut",
+    "anchor": "start",
+    "kind": "stat",
+    "box": [
+     85,
+     1110,
+     400,
+     180
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "peak.47",
+   "scene": "peak",
+   "role": "reveal",
+   "n": 0,
+   "sound": "cc0-whip",
+   "file": "cc0-whip.wav",
+   "anchor_s": 22,
+   "anchor_frame": 660,
+   "align": "peak",
+   "file_anchor_s": 0.025,
+   "start_s": 21.975,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 22.148,
+   "fade_s": 0.18,
+   "gain_db": -21.6,
+   "motion": {
+    "t": 21.929,
+    "dur": 0.4,
+    "end": 22.329,
+    "ease": "easeOut",
+    "anchor": "fastest",
+    "kind": "card",
+    "box": [
+     40,
+     860,
+     1000,
+     420
+    ],
+    "appear_frac": 0.1264
+   }
+  },
+  {
+   "event": "peak.record",
+   "scene": "peak",
+   "role": "impact",
+   "n": 0,
+   "sound": "lf-impact",
+   "file": "lf-impact.mp3",
+   "anchor_s": 25.9,
+   "anchor_frame": 777,
+   "align": "onset",
+   "file_anchor_s": 0.005,
+   "start_s": 25.895,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 27.095,
+   "fade_s": 0.18,
+   "gain_db": -16.4,
+   "motion": {
+    "t": 25.742,
+    "dur": 0.35,
+    "end": 26.092,
+    "ease": "backOut",
+    "anchor": "land",
+    "kind": "conclusion",
+    "box": [
+     560,
+     770,
+     470,
+     112
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "giggs.162",
+   "scene": "giggs",
+   "role": "accent",
+   "n": 0,
+   "sound": "cc0-switch",
+   "file": "cc0-switch.wav",
+   "anchor_s": 27.6,
+   "anchor_frame": 828,
+   "align": "onset",
+   "file_anchor_s": 0.1,
+   "start_s": 27.5,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 27.83,
+   "fade_s": 0.18,
+   "gain_db": -17.7,
+   "motion": {
+    "t": 27.596,
+    "dur": 0.6,
+    "end": 28.196,
+    "ease": "easeOut",
+    "anchor": "start",
+    "kind": "stat",
+    "box": [
+     50,
+     380,
+     300,
+     220
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "giggs.bars",
+   "scene": "giggs",
+   "role": "draw",
+   "n": 0,
+   "sound": "cc0-drawknife",
+   "file": "cc0-drawknife.wav",
+   "anchor_s": 30.1667,
+   "anchor_frame": 905,
+   "align": "onset",
+   "file_anchor_s": 0.065,
+   "start_s": 30.1017,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 30.502,
+   "fade_s": 0.18,
+   "gain_db": -24.2,
+   "motion": {
+    "t": 30.144,
+    "dur": 0.65,
+    "end": 30.794,
+    "ease": "easeOut",
+    "anchor": "start",
+    "kind": "draw",
+    "box": [
+     136,
+     714,
+     420,
+     122
+    ],
+    "appear_frac": 0.027
+   }
+  },
+  {
+   "event": "verdict.giggs",
+   "scene": "verdict",
+   "role": "click",
+   "n": 0,
+   "sound": "cc0-switch",
+   "file": "cc0-switch.wav",
+   "anchor_s": 34.5667,
+   "anchor_frame": 1037,
+   "align": "onset",
+   "file_anchor_s": 0.1,
+   "start_s": 34.4667,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 34.767,
+   "fade_s": 0.18,
+   "gain_db": -21.7,
+   "motion": {
+    "t": 34.401,
+    "dur": 0.35,
+    "end": 34.751,
+    "ease": "backOut",
+    "anchor": "land",
+    "kind": "card",
+    "box": [
+     382,
+     272,
+     316,
+     112
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "verdict.ronaldo",
+   "scene": "verdict",
+   "role": "click",
+   "n": 0,
+   "sound": "cc0-switch",
+   "file": "cc0-switch.wav",
+   "anchor_s": 36.2667,
+   "anchor_frame": 1088,
+   "align": "onset",
+   "file_anchor_s": 0.1,
+   "start_s": 36.1667,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 36.467,
+   "fade_s": 0.18,
+   "gain_db": -21.7,
+   "motion": {
+    "t": 36.13,
+    "dur": 0.35,
+    "end": 36.48,
+    "ease": "backOut",
+    "anchor": "land",
+    "kind": "card",
+    "box": [
+     717,
+     272,
+     316,
+     112
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "verdict.salah",
+   "scene": "verdict",
+   "role": "click",
+   "n": 0,
+   "sound": "cc0-switch",
+   "file": "cc0-switch.wav",
+   "anchor_s": 38.2667,
+   "anchor_frame": 1148,
+   "align": "onset",
+   "file_anchor_s": 0.1,
+   "start_s": 38.1667,
+   "trim_s": 0,
+   "fade_in_s": 0,
+   "fade_at_s": 38.467,
+   "fade_s": 0.18,
+   "gain_db": -21.7,
+   "motion": {
+    "t": 38.099,
+    "dur": 0.35,
+    "end": 38.449,
+    "ease": "backOut",
+    "anchor": "land",
+    "kind": "card",
+    "box": [
+     47,
+     272,
+     316,
+     112
+    ],
+    "appear_frac": 0
+   }
+  },
+  {
+   "event": "close.band",
+   "scene": "close",
+   "role": "riser",
+   "n": 0,
+   "sound": "lf-riser",
+   "file": "lf-riser.mp3",
+   "anchor_s": 40.3,
+   "anchor_frame": 1209,
+   "align": "peak",
+   "file_anchor_s": 3.975,
+   "start_s": 39.2,
+   "trim_s": 2.875,
+   "fade_in_s": 0.15,
+   "fade_at_s": 41,
+   "fade_s": 0.18,
+   "gain_db": -15.5,
+   "motion": {
+    "t": 40.219,
+    "dur": 0.4,
+    "end": 40.619,
+    "ease": "easeOut",
+    "anchor": "land",
+    "kind": "title",
+    "box": [
+     0,
+     1090,
+     1080,
+     190
+    ],
+    "appear_frac": 0.1264
+   }
+  }
+ ]
+}
