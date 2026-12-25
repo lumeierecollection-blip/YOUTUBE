@@ -8,7 +8,7 @@ xs, levels_dir, tpl, out = sys.argv[1:5]
 X = json.load(open(xs)); N = X["frames"]
 SOFT = {"window-reflection", "phone-down"}
 soft_rows = set(); [soft_rows.update(range(s["start"], s["end"])) for s in X["shots"] if s["id"] in SOFT]
-cols = [("bg-sharp", "bg", lambda r: r not in soft_rows, None), ("bg-soft", "bg", lambda r: r in soft_rows, 3),
+cols = [("bgSharp", "bg", lambda r: r not in soft_rows, None), ("bgSoft", "bg", lambda r: r in soft_rows, 3),
         ("back", "back", lambda r: True, 2), ("char", "char", lambda r: True, None), ("light", "light", lambda r: True, None), ("grain", "grain", lambda r: True, None)]
 nid = [0]
 def new(): nid[0] += 1; return nid[0]
