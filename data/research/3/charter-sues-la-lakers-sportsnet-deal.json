@@ -1,0 +1,83 @@
+{
+  "topic_slug": "charter-sues-la-lakers-sportsnet-deal",
+  "strongest_angle": "Charter Communications and Spectrum SportsNet filed a lawsuit against the Los Angeles Lakers in the U.S. District Court for the Central District of California seeking a declaratory judgment to avoid liability under their $200 million annual local TV contract after planning to wind down network operations.",
+  "key_facts": [
+    {
+      "fact": "Charter Communications and Spectrum SportsNet filed a lawsuit in the U.S. District Court for the Central District of California Western Division under Case No. 2:26-cv-14963 against The Los Angeles Lakers, Inc.",
+      "source_url": "https://variety.com/wp-content/uploads/2026/12/Charter-v-Lakers-Complaint.pdf",
+      "source_name": "Variety",
+      "confidence": "high"
+    },
+    {
+      "fact": "Charter informed the Los Angeles Lakers that it planned to wind down Spectrum SportsNet operations and halt media rights installment payments through the 2031-32 season.",
+      "source_url": "https://deadline.com/2026/12/los-angeles-lakers-charter-spectrum-sportsnet-lawsuit-bob-iger-1237258086",
+      "source_name": "Deadline",
+      "confidence": "high"
+    },
+    {
+      "fact": "The local television broadcasting agreement between the Los Angeles Lakers and Charter is valued at approximately $200 million per season.",
+      "source_url": "https://variety.com/2026/tv/news/charter-sues-la-lakers-sportsnet-tv-deal-1236984269",
+      "source_name": "Variety",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Los Angeles Lakers currently pay Charter $2.6 million per regular-season broadcast game, with postseason amounts rising to nearly $3.5 million.",
+      "source_url": "https://www.usatoday.com/story/sports/nba/lakers/2026/12/24/lakers-lawsuit-spectrum-sportsnet-charter/93371350007",
+      "source_name": "USA Today",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Annual TV contract value",
+      "value": 200,
+      "unit": "million dollars",
+      "source_url": "https://variety.com/2026/tv/news/charter-sues-la-lakers-sportsnet-tv-deal-1236984269"
+    },
+    {
+      "label": "Regular season game broadcast amount paid by Lakers to Charter",
+      "value": 2.6,
+      "unit": "million dollars",
+      "source_url": "https://www.usatoday.com/story/sports/nba/lakers/2026/12/24/lakers-lawsuit-spectrum-sportsnet-charter/93371350007"
+    },
+    {
+      "label": "Postseason game broadcast amount",
+      "value": 3.5,
+      "unit": "million dollars",
+      "source_url": "https://www.usatoday.com/story/sports/nba/lakers/2026/12/24/lakers-lawsuit-spectrum-sportsnet-charter/93371350007"
+    },
+    {
+      "label": "Case number federal court filing",
+      "value": 26,
+      "unit": "cv-14963",
+      "source_url": "https://variety.com/wp-content/uploads/2026/12/Charter-v-Lakers-Complaint.pdf"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Charter Communications, Inc.",
+      "kind": "organization"
+    },
+    {
+      "name": "Charter Communications Operating, LLC",
+      "kind": "organization"
+    },
+    {
+      "name": "Spectrum SN, LLC",
+      "kind": "organization"
+    },
+    {
+      "name": "Spectrum SportsNet, LLC",
+      "kind": "organization"
+    },
+    {
+      "name": "The Los Angeles Lakers, Inc.",
+      "kind": "organization"
+    },
+    {
+      "name": "U.S. District Court for the Central District of California Western Division",
+      "kind": "place"
+    }
+  ]
+}

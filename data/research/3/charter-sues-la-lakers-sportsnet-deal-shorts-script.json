@@ -1,0 +1,67 @@
+{
+  "channel_id": "3",
+  "topic_slug": "charter-sues-la-lakers-sportsnet-deal",
+  "format": "shorts",
+  "hook": "Charter's $200 million TV contract with the Lakers just entered federal court.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Charter's $200 million TV contract with the Lakers just entered federal court.",
+      "b_roll": [
+        "Federal court legal complaint document titled Charter v Lakers",
+        "Los Angeles Lakers basketball arena broadcast cameras"
+      ],
+      "text_overlay": {
+        "text": "$200M TV Deal Sued"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In California federal court, Charter sued The Los Angeles Lakers under Case 2:26-cv-14963. Who covers the missing $2.6 million per broadcast?",
+      "b_roll": [
+        "U.S. District Court Central District of California building exterior",
+        "Spectrum SportsNet broadcasting control room studio",
+        "Graphics showing $2.6 million regular season cost per game"
+      ],
+      "text_overlay": {
+        "text": "Case 2:26-cv-14963"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, postseason broadcast games rise to nearly $3.5 million for the Los Angeles Lakers.",
+      "b_roll": [
+        "NBA playoff game scoreboard graphic showing high stakes broadcast counter"
+      ],
+      "text_overlay": {
+        "text": "$3.5M Per Postseason Game"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Charter seeks a declaratory judgment to avoid liability for halting installment payments. Official filings show Spectrum SportsNet is winding down operations. The dispute leaves a $200 million annual TV contract unresolved.",
+      "b_roll": [
+        "Declaratory judgment legal motion highlight",
+        "Television screen shutting off with signal pattern"
+      ],
+      "text_overlay": {
+        "text": "Declaratory Judgment Requested"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Now Charter is halting media rights payments to the Los Angeles Lakers through 2031-32.",
+      "b_roll": [
+        "Gavel sitting on wooden bench inside U.S. District Court courtroom"
+      ],
+      "text_overlay": {
+        "text": "$200M Contract Unresolved"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://variety.com/2026/tv/news/charter-sues-la-lakers-sportsnet-tv-deal-1236984269",
+    "https://www.usatoday.com/story/sports/nba/lakers/2026/12/24/lakers-lawsuit-spectrum-sportsnet-charter/93371350007",
+    "https://variety.com/wp-content/uploads/2026/12/Charter-v-Lakers-Complaint.pdf"
+  ]
+}
