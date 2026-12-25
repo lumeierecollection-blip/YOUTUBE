@@ -1,0 +1,87 @@
+{
+  "channel_id": "21",
+  "topic_slug": "mit-media-lab-seaweed-walls-construction",
+  "format": "shorts",
+  "hook": "The construction industry accounts for 37 percent of global emissions.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "The construction industry accounts for 37 percent of global emissions.",
+      "visual_cue": "Macro architectural shot of construction cranes over industrial concrete skyline with data overlays.",
+      "sfx_cue": "Low bass drone rumble",
+      "b_roll": [
+        "Heavy industrial construction machinery",
+        "Smokestacks and concrete manufacturing facility"
+      ],
+      "transition_out": "Fast cut",
+      "text_overlay": {
+        "text": "37% Global Emissions"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:20",
+      "voiceover": "The MIT Media Lab's Critical Matter group doesn't waste algae, spinning it into nanofiber membranes. Can these algae-derived nanofibers replace the construction industry's massive consumption of raw materials?",
+      "visual_cue": "Lab footage at MIT Media Lab showing researchers examining raw ocean seaweed harvested from coastal waters.",
+      "sfx_cue": "Subtle metallic whirring",
+      "b_roll": [
+        "MIT Media Lab research facility interior",
+        "Behnaz Farahi inspecting algae biopolymer samples in laboratory"
+      ],
+      "transition_out": "Dissolve transition",
+      "text_overlay": {
+        "text": "MIT Media Lab"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:20-0:27",
+      "voiceover": "But the construction industry consumes nearly half of all raw materials, worsening that 37 percent.",
+      "visual_cue": "Close-up of precision robotic armature spinning translucent biopolymer fibers around bent aluminum frame.",
+      "sfx_cue": "High-frequency electrical hum",
+      "b_roll": [
+        "Robotic end-effector extruding nanofiber strands",
+        "Bent aluminum rod electric field setup"
+      ],
+      "transition_out": "Wipe transition",
+      "text_overlay": {
+        "text": "Robotic Electrospinning"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:27-0:42",
+      "voiceover": "Farahi uses this Electrospun Architecture system to replace raw materials, directly addressing 37 percent global emissions.",
+      "visual_cue": "Wide interior panning shot of the completed Electrospun Pavilion featuring paper-thin woven dome walls.",
+      "sfx_cue": "Ambient acoustic resonant swell",
+      "b_roll": [
+        "Full view of Electrospun Pavilion architectural dome",
+        "Detailed macro shot of translucent algae membrane lattice"
+      ],
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "Electrospun Pavilion"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:42-0:48",
+      "voiceover": "The Critical Matter group doesn't stop, building membranes over reusable bent aluminum rods.",
+      "visual_cue": "Exterior shot of MIT Media Lab campus building with architectural membrane render model overlay.",
+      "sfx_cue": "Soft resolved chime",
+      "b_roll": [
+        "MIT Media Lab exterior view",
+        "Sustainable building membrane installation mockup"
+      ],
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "Algae Architecture"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.media.mit.edu/articles/mit-s-new-method-turns-beach-clogging-seaweed-into-lightweight-building-materials",
+    "https://news.mit.edu/2026/waste-walls-growing-buildings-out-seaweed-1217"
+  ]
+}

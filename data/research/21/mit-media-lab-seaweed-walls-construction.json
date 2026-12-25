@@ -1,0 +1,61 @@
+{
+  "topic_slug": "mit-media-lab-seaweed-walls-construction",
+  "strongest_angle": "Researchers at the MIT Media Lab Critical Matter group use robotic electrospinning to transform algae-derived nanofibers into ultralight building membranes for sustainable architecture.",
+  "key_facts": [
+    {
+      "fact": "The construction industry consumes nearly half of the planet's extracted raw materials and accounts for 37 percent of global emissions, as noted by researchers at MIT Media Lab.",
+      "source_url": "https://www.media.mit.edu/articles/mit-s-new-method-turns-beach-clogging-seaweed-into-lightweight-building-materials",
+      "source_name": "MIT Media Lab",
+      "confidence": "high"
+    },
+    {
+      "fact": "Assistant Professor Behnaz Farahi leads the Critical Matter group at the MIT Media Lab, which turns excess algae into paper-thin architectural membranes called Electrospun Architecture.",
+      "source_url": "https://interestingengineering.com/innovation/seaweed-turned-into-ultralight-building-domes",
+      "source_name": "Interesting Engineering",
+      "confidence": "high"
+    },
+    {
+      "fact": "The walls of the Electrospun Pavilion consist of ultralight, algae-derived nanofiber membranes deposited over a reusable bent-aluminum structure by MIT Media Lab researchers.",
+      "source_url": "https://news.mit.edu/2026/waste-walls-growing-buildings-out-seaweed-1217",
+      "source_name": "MIT News",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Electrospun Architecture system uses a reusable kit of bent aluminum rods as electric field intensifiers to grow ultra-light, algae-derived nanofiber membranes.",
+      "source_url": "https://www.media.mit.edu/projects/electrospun-architecture/overview",
+      "source_name": "MIT Media Lab",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "global emissions percentage",
+      "value": 37,
+      "unit": "percent",
+      "source_url": "https://www.media.mit.edu/articles/mit-s-new-method-turns-beach-clogging-seaweed-into-lightweight-building-materials"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "MIT Media Lab",
+      "kind": "organization"
+    },
+    {
+      "name": "Behnaz Farahi",
+      "kind": "person"
+    },
+    {
+      "name": "Critical Matter group",
+      "kind": "organization"
+    },
+    {
+      "name": "Electrospun Architecture",
+      "kind": "object"
+    },
+    {
+      "name": "Electrospun Pavilion",
+      "kind": "object"
+    }
+  ]
+}
