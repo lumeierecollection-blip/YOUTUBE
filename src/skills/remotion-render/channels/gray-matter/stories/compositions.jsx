@@ -712,7 +712,7 @@ function SleepDepth({ data, dur, c, type }) {
     <g opacity={ramp(t, delay, delay + 0.08)}>
       <line x1={X(i)} y1={Y(levels[i])} x2={X(i)} y2={row - 30} stroke={col} strokeWidth={4} strokeDasharray="8 6" />
       <circle cx={X(i)} cy={Y(levels[i])} r={16} fill={col} />
-      <T x={X(i) + (anchor === "end" ? 12 : -12)} y={row - 40} text={label} c={c} type={type} size={30} anchor={anchor} color={col} />
+      <T x={Math.min(Math.max(X(i), 230), 850)} y={row - 40} text={label} c={c} type={type} size={28} anchor={anchor} color={col} />
     </g>
   );
   return (
@@ -720,8 +720,8 @@ function SleepDepth({ data, dur, c, type }) {
       <Board>
         {["Awake", "Light", "Light", "Deep"].map((l, v) => <T key={v} x={96} y={Y(v) + 10} text={v === 1 || v === 3 ? l : v === 0 ? l : ""} c={c} type={type} size={26} anchor="end" color={c.muted} />)}
         <path d={path} fill="none" stroke={c.ink} strokeWidth={6} strokeLinejoin="round" />
-        {mark(data.lightAt, "Woken from light sleep", c.region, 0.5, 70, data.lightAt > data.deepAt ? "start" : "end")}
-        {mark(data.deepAt, "Woken from deep sleep", c.loss, 0.6, 20, data.lightAt > data.deepAt ? "end" : "start")}
+        {mark(data.lightAt, "Woke from light sleep", c.region, 0.5, 70, "middle")}
+        {mark(data.deepAt, "Woke from deep sleep", c.loss, 0.6, 20, "middle")}
       </Board>
       {[{ label: "Light sleep", v: 0.35, col: c.region }, { label: "Deep sleep", v: 0.9, col: c.loss }].map((g, i) => (
         <div key={g.label} style={{ position: "absolute", left: 60, top: 620 + i * 110, width: 960, opacity: ramp(t, 0.65 + i * 0.08, 0.75 + i * 0.08) }}>
