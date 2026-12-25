@@ -1,0 +1,78 @@
+{
+  "topic_slug": "esa-bepicolombo-mercury-mission-sunshield-snag",
+  "strongest_angle": "The BepiColombo mission faces a critical technical hurdle as the MOSIF sunshield failed to jettison on December 16, 2026, threatening the scientific output of the 2 billion dollar joint European and Japanese project.",
+  "key_facts": [
+    {
+      "fact": "The European Space Agency's BepiColombo spacecraft failed to jettison the Magnetospheric Orbiter Sunshield and Interface (MOSIF) after arriving in orbit around Mercury on December 16, 2026.",
+      "source_url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury",
+      "source_name": "Ars Technica",
+      "confidence": "high"
+    },
+    {
+      "fact": "The BepiColombo mission is a joint project between the European Space Agency and the Japanese Aerospace Exploration Agency, with additional support from NASA, carrying a total cost of 2 billion dollars.",
+      "source_url": "https://aviationweek.com/space/space-exploration/esa-assessing-bepicolombo-sunshield-release-failure",
+      "source_name": "Aviation Week",
+      "confidence": "high"
+    },
+    {
+      "fact": "Airbus Defense and Space manufactured the MOSIF sunshield, which was designed to protect the Japanese Mio probe during the cruise phase of the mission.",
+      "source_url": "https://aviationweek.com/space/space-exploration/esa-assessing-bepicolombo-sunshield-release-failure",
+      "source_name": "Aviation Week",
+      "confidence": "high"
+    },
+    {
+      "fact": "Mission Control Team members initially received telemetry confirming successful separation on December 16, 2026, before later concluding the shield remained attached based on indirect observables.",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+      "source_name": "ESA Operations, Engineering & Space Safety",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total mission cost",
+      "value": 2,
+      "unit": "billion dollars",
+      "source_url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury"
+    },
+    {
+      "label": "Date of failed separation",
+      "value": 16,
+      "unit": "December 2026",
+      "source_url": "https://aviationweek.com/space/space-exploration/esa-assessing-bepicolombo-sunshield-release-failure"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "European Space Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "BepiColombo",
+      "kind": "object"
+    },
+    {
+      "name": "Mercury",
+      "kind": "place"
+    },
+    {
+      "name": "Magnetospheric Orbiter Sunshield and Interface",
+      "kind": "object"
+    },
+    {
+      "name": "Mio",
+      "kind": "object"
+    },
+    {
+      "name": "Airbus Defense and Space",
+      "kind": "organization"
+    },
+    {
+      "name": "Japanese Aerospace Exploration Agency",
+      "kind": "organization"
+    },
+    {
+      "name": "NASA",
+      "kind": "organization"
+    }
+  ]
+}

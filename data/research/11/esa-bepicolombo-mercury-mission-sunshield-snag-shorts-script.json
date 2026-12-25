@@ -1,0 +1,52 @@
+{
+  "channel_id": "11",
+  "topic_slug": "esa-bepicolombo-mercury-mission-sunshield-snag",
+  "format": "shorts",
+  "hook": "The 2 billion dollar BepiColombo mission to Mercury is currently trapped by its own shield.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "The 2 billion dollar BepiColombo mission to Mercury is currently trapped by its own shield.",
+      "visual_cue": "Close-up of the BepiColombo spacecraft in deep space with Mercury in the background.",
+      "text_overlay": {
+        "text": "2 Billion Dollar Mission Snag"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 16, 2026, the European Space Agency's BepiColombo spacecraft reached orbit around Mercury. Why did the Magnetospheric Orbiter Sunshield and Interface fail to jettison after reaching Mercury?",
+      "visual_cue": "Animation showing the BepiColombo spacecraft orbiting Mercury with the sunshield still attached.",
+      "text_overlay": {
+        "text": "Mercury Orbit Arrival: Dec 16, 2026"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Mission Control Team members initially confirmed separation, but the MOSIF shield remains stuck on BepiColombo.",
+      "visual_cue": "Data visualization showing telemetry signal spikes followed by the discovery of the stuck shield.",
+      "text_overlay": {
+        "text": "Telemetry False Positive"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "This stuck MOSIF hardware prevents the Japanese Mio probe from starting its critical scientific mission.",
+      "visual_cue": "Technical diagram highlighting the connection between the Mio probe and the sunshield.",
+      "text_overlay": {
+        "text": "Scientific Mission at Risk"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The MOSIF shield remains anchored to BepiColombo, blocking research on December 16, 2026.",
+      "visual_cue": "Wide cinematic shot of the spacecraft silhouetted against the bright surface of Mercury.",
+      "text_overlay": {
+        "text": "Mercury Exploration Halted"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury",
+    "https://aviationweek.com/space/space-exploration/esa-assessing-bepicolombo-sunshield-release-failure"
+  ]
+}
