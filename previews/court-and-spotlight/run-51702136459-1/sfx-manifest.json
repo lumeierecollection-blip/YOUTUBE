@@ -1,0 +1,187 @@
+{
+  "file": "voice-music-sfx.mp3",
+  "base": "voice-and-music.mp3",
+  "count": 20,
+  "events": [
+    {
+      "t_s": 2.667,
+      "file": "interface-kenney/select_001.wav",
+      "gain": 0.7,
+      "why": "S1: marker starts on the complaint line",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 2.8,
+      "file": "whoosh.mp3",
+      "gain": 0.4,
+      "why": "S1: cut line drawn through the Live Nation and Ticketmaster link",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 4.467,
+      "file": "whoosh.mp3",
+      "gain": 0.8,
+      "why": "S1 to S2: whip onto the timeline",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 4.967,
+      "file": "whoosh.mp3",
+      "gain": 0.45,
+      "why": "S2: camera travels along the rail from 2 March",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 6.267,
+      "file": "impact.mp3",
+      "gain": 0.6,
+      "why": "S2: brake on 9 March, the letter lands",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Impact Sounds 1.0 (impactSoft_heavy_000, trimmed)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 6.833,
+      "file": "interface-kenney/select_001.wav",
+      "gain": 0.6,
+      "why": "S2: marker on the letter",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 8.533,
+      "file": "interface-kenney/select_001.wav",
+      "gain": 0.6,
+      "why": "S3: marker on the divestiture term",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 9.667,
+      "file": "pop.mp3",
+      "gain": 0.6,
+      "why": "S3: venue tiles split from Live Nation",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (drop_001)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 10.167,
+      "file": "interface-kenney/confirmation_002.wav",
+      "gain": 0.55,
+      "why": "S3: the cut line retracts, Ticketmaster link restored",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 10.967,
+      "file": "interface-kenney/maximize_006.wav",
+      "gain": 0.7,
+      "why": "S3 to S4: iris opens",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 11.967,
+      "file": "number-count.mp3",
+      "gain": 0.7,
+      "why": "S4: the 33 markers count in",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (tick_004)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 13.667,
+      "file": "impact.mp3",
+      "gain": 0.8,
+      "why": "S4: strike through the deal box",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Impact Sounds 1.0 (impactSoft_heavy_000, trimmed)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 15.133,
+      "file": "whoosh.mp3",
+      "gain": 0.4,
+      "why": "S4: the markers move past the deal",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 15.967,
+      "file": "whoosh.mp3",
+      "gain": 0.7,
+      "why": "S4 to S5: whip back to the rail",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 17,
+      "file": "impact.mp3",
+      "gain": 0.55,
+      "why": "S5: brake on 15 April",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Impact Sounds 1.0 (impactSoft_heavy_000, trimmed)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 17.067,
+      "file": "interface-kenney/select_001.wav",
+      "gain": 0.6,
+      "why": "S5: marker on the verdict line",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    },
+    {
+      "t_s": 21.033,
+      "file": "number-count.mp3",
+      "gain": 0.7,
+      "why": "S6: odometer rolls to 450",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds (tick_004)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 22.733,
+      "file": "impact.mp3",
+      "gain": 0.6,
+      "why": "S6: digits lock",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Impact Sounds 1.0 (impactSoft_heavy_000, trimmed)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 23.567,
+      "file": "whoosh.mp3",
+      "gain": 0.4,
+      "why": "S6: the filing rises",
+      "licence": "CC0 1.0",
+      "author": "Swishes Sound Pack (swish-9)",
+      "proof": "public/sfx/CREDITS.md"
+    },
+    {
+      "t_s": 24.967,
+      "file": "interface-kenney/select_001.wav",
+      "gain": 0.6,
+      "why": "S6: marker on 'legally infirm'",
+      "licence": "CC0 1.0",
+      "author": "Kenney, Interface Sounds 1.0",
+      "proof": "public/sfx/interface-kenney/LICENSE.txt"
+    }
+  ]
+}
