@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "failures": [],
+  "notes": [
+    "hypothetical claims:  (shown only in s5/s6 under HYPOTHETICAL labels)",
+    "Narration is provisional (hand-planned, not from the script engine). Voice is generated speech, not a human recording.",
+    "Checks here are mechanical. A person must still look at the frames: label overlaps, orbit proportions and texture look are not machine-verified."
+  ],
+  "duration_s": 28.842,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames_expected": 864,
+  "has_audio": true,
+  "voice": {
+    "engine": "Gemini TTS, natural pace",
+    "playback_speed": 1,
+    "mean_volume_db": -17.5,
+    "provisional_narration": true
+  },
+  "sources_fetched": [
+    "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+    "https://science.nasa.gov/asset/roman/galactic-center/",
+    "https://science.nasa.gov/asset/roman/fornax-a/",
+    "https://science.nasa.gov/asset/roman/abell-3128/"
+  ],
+  "claims": [
+    {
+      "claim_id": "r01",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/asset/roman/galactic-center/"
+    },
+    {
+      "claim_id": "r02",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/mission/roman-space-telescope/first-images/"
+    },
+    {
+      "claim_id": "r03",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/asset/roman/fornax-a/"
+    },
+    {
+      "claim_id": "r04",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/asset/roman/abell-3128/"
+    },
+    {
+      "claim_id": "r05",
+      "editorial_status": "observation",
+      "source_url": "https://science.nasa.gov/asset/roman/galactic-center/"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0,
+      "end_s": 4.16,
+      "voice_s": 3.54,
+      "frame_mean": 72.1,
+      "frame_std": 33.1,
+      "motion_diff_0p4s": 3.02,
+      "jpg": "scene-s1.jpg"
+    },
+    {
+      "id": "s2",
+      "start_s": 4.16,
+      "end_s": 7.96,
+      "voice_s": 3.22,
+      "frame_mean": 69.8,
+      "frame_std": 35.5,
+      "motion_diff_0p4s": 5.92,
+      "jpg": "scene-s2.jpg"
+    },
+    {
+      "id": "s3",
+      "start_s": 7.96,
+      "end_s": 11.98,
+      "voice_s": 3.38,
+      "frame_mean": 56.4,
+      "frame_std": 44.6,
+      "motion_diff_0p4s": 3,
+      "jpg": "scene-s3.jpg"
+    },
+    {
+      "id": "s4",
+      "start_s": 11.98,
+      "end_s": 15.8,
+      "voice_s": 3.3,
+      "frame_mean": 54.4,
+      "frame_std": 46.2,
+      "motion_diff_0p4s": 5.08,
+      "jpg": "scene-s4.jpg"
+    },
+    {
+      "id": "s5",
+      "start_s": 15.8,
+      "end_s": 20.12,
+      "voice_s": 3.6,
+      "frame_mean": 29.9,
+      "frame_std": 46.6,
+      "motion_diff_0p4s": 9.39,
+      "jpg": "scene-s5.jpg"
+    },
+    {
+      "id": "s6",
+      "start_s": 20.12,
+      "end_s": 23.12,
+      "voice_s": 2.12,
+      "frame_mean": 61.9,
+      "frame_std": 40.1,
+      "motion_diff_0p4s": 10.23,
+      "jpg": "scene-s6.jpg"
+    },
+    {
+      "id": "s7",
+      "start_s": 23.12,
+      "end_s": 28.8,
+      "voice_s": 4.4,
+      "frame_mean": 69.7,
+      "frame_std": 33.7,
+      "motion_diff_0p4s": 8.05,
+      "jpg": "scene-s7.jpg"
+    }
+  ]
+}
