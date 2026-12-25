@@ -1,0 +1,56 @@
+// Shared timing for both animation pilots: beat and shot times come from the narration take (make-voice.mjs writes <beat>.mp3 and
+// <beat>.words.json). Each beat lasts as long as its line (the take's silence trimmed off) plus a short gap; shots start at word cues and
+// carry named cues in seconds from the shot's start. Both pilots draw from this one timeline, so their timing is identical.
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+
+const run = (c, a) => spawnSync(c, a, { encoding: "utf8", maxBuffer: 1 << 28 });
+const dur = (f) => Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).stdout.trim());
+const tok = (s) => s.match(/\S+/g) || [];
+export const clean = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+
+// align the script's words to the recogniser's words (they can differ: "one" vs "1"); unmatched words are interpolated
+function align(words, wd) {
+  const rec = wd.map((x) => ({ w: clean(String(x.word ?? x.text ?? "")), start: x.start, end: x.end })), out = []; let j = 0;
+  for (const w of words) { const c = clean(w); let hit = -1; for (let k = j; k < Math.min(rec.length, j + 4); k++) if (rec[k].w === c) { hit = k; break; }
+    if (hit >= 0) { out.push({ text: w, start: rec[hit].start, end: rec[hit].end }); j = hit + 1; } else out.push({ text: w, start: null, end: null }); }
+  const total = rec.length ? rec[rec.length - 1].end : 1;
+  for (let i = 0; i < out.length; i++) if (out[i].start == null) { let a = i - 1, b = i + 1; while (b < out.length && out[b].start == null) b++;
+    const t0 = a >= 0 ? out[a].end : 0, t1 = b < out.length ? out[b].start : total, n = b - a - 1, k = i - a;
+    out[i].start = t0 + ((t1 - t0) * (k - 1)) / n + 0.01; out[i].end = t0 + ((t1 - t0) * k) / n; }
+  return out;
+}
+
+export function buildTimeline(ep, { voiceDir, preview = false, trimDir = null }) {
+  const beats = ep.beats.map((b) => ({ ...b }));
+  let t = ep.lead ?? 0.15;
+  for (const [i, b] of beats.entries()) {
+    const mp3 = join(voiceDir, `${b.id}.mp3`), wj = join(voiceDir, `${b.id}.words.json`), words = tok(b.vo);
+    if (!preview && existsSync(mp3)) {
+      b._voice = mp3; b._vdur = dur(mp3); const wd = existsSync(wj) ? JSON.parse(readFileSync(wj, "utf8")).words : null;
+      b._words = wd && wd.length ? align(words, wd) : null;
+      if (wd && wd.length && trimDir) { // trim the take's own silence so the pacing between lines is ours (gap)
+        const s0 = Math.max(0, wd[0].start - 0.08), s1 = Math.min(b._vdur, wd[wd.length - 1].end + 0.16);
+        if (s0 > 0.05 || b._vdur - s1 > 0.05) { mkdirSync(trimDir, { recursive: true }); const tf = join(trimDir, `${b.id}.wav`);
+          const r = run("ffmpeg", ["-y", "-v", "error", "-i", mp3, "-af", `atrim=${s0.toFixed(3)}:${s1.toFixed(3)},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${Math.max(0, s1 - s0 - 0.05).toFixed(3)}:d=0.05`, "-ar", "48000", tf]);
+          if (r.status === 0) { b._voice = tf; b._vdur = s1 - s0; b._words = b._words.map((w) => ({ ...w, start: Math.max(0, w.start - s0), end: Math.max(0.02, w.end - s0) })); b._trim = [+s0.toFixed(3), +s1.toFixed(3)]; } } }
+    }
+    if (!b._words) { // estimate (preview without a voice take): about 2.6 words a second, longer at punctuation
+      let tt = 0.05; b._words = words.map((w) => { const len = 0.13 + w.replace(/[^a-z]/gi, "").length * 0.045; const o = { text: w, start: tt, end: tt + len }; tt += len + (/[.,!?]$/.test(w) ? 0.26 : 0.03); return o; });
+      b._vdur = tt + 0.1; }
+    b._start = t; b._len = b._vdur + (i === beats.length - 1 ? ep.tail ?? 0.9 : ep.gap ?? 0.2); t += b._len;
+  }
+  const total = t;
+  const wordTime = (b, cue) => { const want = clean(cue.w); let n = cue.n ?? 0; for (const w of b._words) if (clean(w.text) === want) { if (n-- === 0) return w.start + (cue.o ?? 0); } throw new Error(`${b.id}: word cue "${cue.w}" not in "${b.vo}"`); };
+  const at = (b, v) => (v == null ? 0 : typeof v === "number" ? v : wordTime(b, v));
+  const shots = [];
+  for (const b of beats) b.shots.forEach((s, k) => {
+    const from = at(b, s.from), next = b.shots[k + 1], to = next ? at(b, next.from) : b._len;
+    const cues = Object.fromEntries(Object.entries(s.cues || {}).map(([name, c]) => [name, +(at(b, c) - from).toFixed(3)]));
+    shots.push({ id: s.id, beat: b.id, set: s.set, start: +(b._start + from).toFixed(4), end: +(b._start + to).toFixed(4), len: +(to - from).toFixed(4), cues,
+      words: b._words.map((w) => ({ text: w.text, start: +(w.start - from).toFixed(3), end: +(w.end - from).toFixed(3) })) });
+  });
+  return { total: +total.toFixed(4), shots, beats: beats.map((b) => ({ id: b.id, vo: b.vo, start: +b._start.toFixed(4), len: +b._len.toFixed(4), voice: b._voice || null, voice_trim: b._trim || null, sound: b.sound || null, words: b._words })), bed_rel_db: ep.sound?.bed_rel_db ?? -24 };
+}
+export const shotAt = (tl, time) => tl.shots.find((s) => time >= s.start && time < s.end) || tl.shots[tl.shots.length - 1];
