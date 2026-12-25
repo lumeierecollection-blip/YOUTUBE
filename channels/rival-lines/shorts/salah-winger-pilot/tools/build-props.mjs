@@ -54,7 +54,7 @@ const sfx = [
 ];
 const short = (a) => { const n = a.replace(/ \(.*\)/, "").split(" "); return `${n[0][0]}. ${n.slice(1).join(" ")}`; };
 const credits = Object.values(cfg.players).map((p) => `${short(p.author)} (${p.licence})`).join(", ");
-const credit = treatment === "C" ? `Photos: ${credits}, via Wikimedia Commons` : `Illustrations adapted from photos by ${credits}, via Wikimedia Commons`;
+const credit = treatment === "C" ? `Photos: ${credits}, via Wikimedia Commons` : `Art from photos: ${credits}, Wikimedia Commons`;
 // colour comes from config/channels.json (Rival Lines is id 4), never from this script (CHECK-REGISTER SCR-13)
 const chs = JSON.parse(fs.readFileSync(path.join(repo, "config/channels.json"), "utf8"));
 const list = Array.isArray(chs) ? chs : chs.channels ? (Array.isArray(chs.channels) ? chs.channels : Object.values(chs.channels)) : Object.values(chs);

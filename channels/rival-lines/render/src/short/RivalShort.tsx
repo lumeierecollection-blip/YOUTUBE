@@ -214,13 +214,16 @@ const Captions: React.FC = () => {
   if (gi < 0) return null;
   const g = groups[gi];
   const u = clamp((t - g[0].t0 + 0.05) / 0.12);
+  // one line always: shrink the type when a group is long (Inter Tight Black caps run ~0.64 em a letter)
+  const chars = g.reduce((n, w) => n + w.w.replace(/[.,:!]$/, "").length, 0);
+  const fs = Math.min(74, Math.floor(900 / (chars * 0.64 + g.length * 0.5)));
   return (
-    <div style={{ position: "absolute", left: 90, width: 900, top: 1338, textAlign: "center", zIndex: 50, transform: `scale(${lerp(0.94, 1, easeOut(u))})`, opacity: easeOut(u) }}>
+    <div style={{ position: "absolute", left: 60, width: 960, top: 1338 + (74 - fs) * 0.5, textAlign: "center", whiteSpace: "nowrap", zIndex: 50, transform: `scale(${lerp(0.94, 1, easeOut(u))})`, opacity: easeOut(u) }}>
       {g.map((w, i) => {
         const num = /\d/.test(w.w);
         const spoken = t >= w.t0 - 0.02;
         return (
-          <span key={i} style={{ fontFamily: sans, fontWeight: 900, fontSize: 74, lineHeight: 1.05, textTransform: "uppercase", color: num ? p.theme.accent : "#ffffff", WebkitTextStroke: `${num ? 12 : 12}px ${num ? "#ffffff" : p.theme.ink}`, paintOrder: "stroke fill", marginRight: 18, opacity: spoken ? 1 : 0.55 }}>
+          <span key={i} style={{ fontFamily: sans, fontWeight: 900, fontSize: fs, lineHeight: 1.05, textTransform: "uppercase", color: num ? p.theme.accent : "#ffffff", WebkitTextStroke: `${Math.round(fs / 6.2)}px ${num ? "#ffffff" : p.theme.ink}`, paintOrder: "stroke fill", marginRight: Math.round(fs / 4), opacity: spoken ? 1 : 0.55 }}>
             {w.w.replace(/[.,:!]$/, "")}
           </span>
         );
@@ -251,12 +254,12 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
   // where each player stands, scene by scene (identical for every treatment)
   const lay: Record<string, LayoutKey[]> = {
     salah: [
-      { t: -1, dur: 0.01, v: { x: -420, by: 1300, s: 1060, o: 1 } },
-      { t: 0, dur: 0.5, v: { x: 255, by: 1300, s: 1060, o: 1 } },
+      { t: -1, dur: 0.01, v: { x: 150, by: 1300, s: 1060, o: 1 } },
+      { t: 0, dur: 0.45, v: { x: 255, by: 1300, s: 1060, o: 1 } },
       { t: G - 0.05, dur: 0.5, v: { x: 205, by: 975, s: 600, o: 1 } },
       { t: B - 0.05, dur: 0.5, v: { x: 250, by: 1300, s: 1060, o: 1 } },
-      { t: P - 0.05, dur: 0.5, v: { x: 285, by: 1110, s: 780, o: 1 } },
-      { t: GG - 0.05, dur: 0.45, v: { x: -420, by: 1110, s: 780, o: 1 } },
+      { t: P - 0.05, dur: 0.5, v: { x: 275, by: 1110, s: 740, o: 1 } },
+      { t: GG - 0.05, dur: 0.45, v: { x: -420, by: 1110, s: 740, o: 1 } },
       { t: V - 0.1, dur: 0.5, v: { x: 205, by: 975, s: 600, o: 1 } },
     ],
     giggs: [
@@ -271,9 +274,9 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
       { t: -1, dur: 0.01, v: { x: 1500, by: 975, s: 600, o: 1 } },
       { t: cue("goals", "Ronaldo", 1, -0.25), dur: 0.5, v: { x: 875, by: 975, s: 600, o: 1 } },
       { t: B - 0.05, dur: 0.45, v: { x: 1500, by: 975, s: 600, o: 1 } },
-      { t: P - 0.4, dur: 0.01, v: { x: 1500, by: 1110, s: 780, o: 1 } },
-      { t: P - 0.05, dur: 0.5, v: { x: 795, by: 1110, s: 780, o: 1 } },
-      { t: GG - 0.05, dur: 0.45, v: { x: 1560, by: 1110, s: 780, o: 1 } },
+      { t: P - 0.4, dur: 0.01, v: { x: 1500, by: 1110, s: 740, o: 1 } },
+      { t: P - 0.05, dur: 0.5, v: { x: 735, by: 1110, s: 740, o: 1 } },
+      { t: GG - 0.05, dur: 0.45, v: { x: 1560, by: 1110, s: 740, o: 1 } },
       { t: V - 0.4, dur: 0.01, v: { x: 1500, by: 975, s: 600, o: 1 } },
       { t: V - 0.1, dur: 0.5, v: { x: 875, by: 975, s: 600, o: 1 } },
     ],
@@ -296,7 +299,7 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
         {/* header: the question stays on screen once asked */}
         <Wipe at={0.05}><Chip x={60} y={150} text="Premier League only" size={26} bg={th.accent} /></Wipe>
         <Wipe at={G - 0.1}><Txt x={60} y={204} size={40} weight={900}>Greatest PL winger?</Txt></Wipe>
-        <Txt x={60} y={252} size={16} weight={500} color={th.muted} w={980}>{p.credit}</Txt>
+        <Txt x={60} y={252} size={15} weight={500} color={th.muted} w={980}><span style={{ whiteSpace: "nowrap" }}>{p.credit}</span></Txt>
 
         {/* ===== HOOK ===== */}
         {t < G + 0.3 && <>
@@ -307,8 +310,8 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
           <Wipe at={cue("hook", "best", 1, -0.1)} out={G - 0.1}>
             <Box x={0} y={1110} w={W} h={150} bg={th.ink} r={0} />
             <Box x={0} y={1110} w={150} h={150} bg={th.accent} r={0} />
-            <Txt x={30} y={1148} size={30} color={th.paper} w={100} align="center">The<br />debate</Txt>
-            <Txt x={190} y={1140} size={78} weight={900} color={th.paper} w={860}>Greatest PL winger?</Txt>
+            <Txt x={75} y={1150} size={25} color={th.paper} w={140} align="center">The<br />debate</Txt>
+            <Txt x={185} y={1148} size={64} weight={900} color={th.paper} w={870}><span style={{ whiteSpace: "nowrap" }}>Greatest PL winger?</span></Txt>
           </Wipe>
         </>}
 
@@ -363,9 +366,9 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
         {t >= P - 0.2 && t < GG + 0.35 && <>
           {(() => { const u = easeOut((t - P) / 0.45), out = easeOut((t - GG + 0.15) / 0.3); return <Box x={538} y={360} w={4} h={746 * u} bg={th.ink} r={0} />; })()}
           <Wipe at={P + 0.05} out={GG - 0.15}><Chip x={540} y={292} text="Best PL season · goals" size={32} align="center" /></Wipe>
-          <Pop at={cue("peak", "31", 1, -0.2)} out={cue("peak", "47", 1, -0.25)} ox={795} oy={1150}>
-            <Txt x={795} y={1112} size={130} weight={900} align="center" w={400} ls={-4}>31</Txt>
-            <Txt x={795} y={1242} size={28} align="center" w={400} color={th.accent2}>Ronaldo · 2007–08</Txt>
+          <Pop at={cue("peak", "31", 1, -0.2)} out={cue("peak", "47", 1, -0.25)} ox={735} oy={1150}>
+            <Txt x={735} y={1112} size={130} weight={900} align="center" w={400} ls={-4}>31</Txt>
+            <Txt x={735} y={1242} size={28} align="center" w={400} color={th.accent2}>Ronaldo · 2007–08</Txt>
           </Pop>
           <Pop at={cue("peak", "32", 1, -0.2)} out={cue("peak", "47", 1, -0.25)} ox={285} oy={1150}>
             <Txt x={285} y={1112} size={130} weight={900} align="center" w={400} ls={-4} color={th.accent}>32</Txt>

@@ -1,1 +1,5 @@
-{ "mode": "render", "attempt": 1, "note": "full pilot: voice, assets, Live2D frames, versions A B C, QA, sealed" }
+{
+  "mode": "render",
+  "attempt": 2,
+  "note": "fix pass after review of render 51700963075"
+}
