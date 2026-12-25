@@ -1,0 +1,92 @@
+{
+  "channel_id": "7",
+  "topic_slug": "fantasy-worldbuilding-ancient-lore-without-whole-histories",
+  "format": "shorts",
+  "hook": "Building Middle-Earth did not require 50,000 years of written records.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00 - 0:05",
+      "voiceover": "Building Middle-Earth did not require 50,000 years of written records.",
+      "visual_cue": "Cinematic shot of ancient weathered parchment and maps lying on a dark wooden table.",
+      "sfx_cue": "Low atmospheric cinematic pad",
+      "b_roll": [
+        "Parchment maps detail shot",
+        "Ancient tome resting on desk"
+      ],
+      "animation_cue": "Slow push in on vintage manuscript",
+      "transition_out": "Quick cut",
+      "text_overlay": {
+        "text": "Middle-Earth Lore"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05 - 0:21",
+      "voiceover": "A 2007 Mythlore study by Deborah Sabo traced literary ruins to Beowulf. How did Tolkien make Middle-Earth feel older without full maps?",
+      "visual_cue": "Historical illustration of an old stone tomb mound beneath overcast skies.",
+      "sfx_cue": "Subtle wind ambiance with soft string swelling",
+      "b_roll": [
+        "Ancient stone ruin illustration",
+        "Old English manuscript pages"
+      ],
+      "animation_cue": "Pan across ancient stone structure",
+      "transition_out": "Wipe left",
+      "text_overlay": {
+        "text": "Beowulf & Ancient Ruins"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:21 - 0:26",
+      "voiceover": "Except in 2014, critic Tom Shippey showed Tolkien relied on fragments.",
+      "visual_cue": "Dramatic shot of isolated ruins standing against a vast mountain horizon.",
+      "sfx_cue": "Dramatic low bass drop",
+      "b_roll": [
+        "Mountain ruins wide view",
+        "Faded historical manuscript close-up"
+      ],
+      "animation_cue": "Rapid zoom to ancient stone marker",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "Tom Shippey Analysis"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:26 - 0:42",
+      "voiceover": "Tolkien built Middle-Earth by hinting at unwritten stories behind the text. In Reactor, Berlatsky explained that worldbuilding succeeds when meaning maps onto metaphor, not maps.",
+      "visual_cue": "Close-up on detailed calligraphic handwriting on aged paper beside a compass.",
+      "sfx_cue": "Rising cinematic orchestra swelling to a peak",
+      "b_roll": [
+        "Handwriting calligraphic script",
+        "Ancient world map overview"
+      ],
+      "animation_cue": "Slow tilt upward revealing glowing horizon",
+      "transition_out": "Cross dissolve",
+      "text_overlay": {
+        "text": "Metaphor Over Mapping"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:42 - 0:47",
+      "voiceover": "Re-read Middle-Earth today to spot how unwritten fragments create ancient depth without full records.",
+      "visual_cue": "Final epic view of crumbling stone arches overlooking an expansive landscape.",
+      "sfx_cue": "Warm lingering cello note resolution",
+      "b_roll": [
+        "Crumbling stone archway landscape"
+      ],
+      "animation_cue": "Slow pull back to frame wide horizon",
+      "transition_out": "Fade out",
+      "text_overlay": {
+        "text": "The Power of Fragments"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://dc.swosu.edu/cgi/viewcontent.cgi?article=1225&context=mythlore",
+    "https://doi.org/10.1353/tks.2014.0008",
+    "https://reactormag.com/not-all-worldbuilding-needs-to-be-meticulous-to-be-effective"
+  ]
+}
