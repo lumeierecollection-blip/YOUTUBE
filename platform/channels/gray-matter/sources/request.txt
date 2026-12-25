@@ -1,12 +1,8 @@
-# Round 2c: plate images
-plate-Gray677 https://upload.wikimedia.org/wikipedia/commons/f/fc/Gray677.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray678 https://upload.wikimedia.org/wikipedia/commons/d/d8/Gray678.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray704 https://upload.wikimedia.org/wikipedia/commons/9/97/Gray704.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray707 https://upload.wikimedia.org/wikipedia/commons/2/23/Gray707.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray715 https://upload.wikimedia.org/wikipedia/commons/d/d7/Gray715.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray717 https://upload.wikimedia.org/wikipedia/commons/2/20/Gray717.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray720 https://upload.wikimedia.org/wikipedia/commons/2/22/Gray720.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray721 https://upload.wikimedia.org/wikipedia/commons/f/fa/Gray721.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray727 https://upload.wikimedia.org/wikipedia/commons/9/9b/Gray727.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray728 https://upload.wikimedia.org/wikipedia/commons/4/44/Gray728.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-plate-Gray729 https://upload.wikimedia.org/wikipedia/commons/b/b4/Gray729.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+# Dec 25 topic: sleep inertia (why you say "I'm coming" and fall back asleep). Searched by exact title.
+inertia-wertz2006 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Effects%20of%20sleep%20inertia%20on%20cognition%22&format=json&resultType=core
+inertia-balkin2002 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core
+inertia-hilditch2019 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia:%20current%20insights%22&format=json&resultType=core
+inertia-tassi2000 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core
+inertia-trotti2017 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Waking%20up%20is%20the%20hardest%20thing%20I%20do%20all%20day%22&format=json&resultType=core
+inertia-vallat2019 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core
+inertia-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22sleep%20inertia%22%20AND%20ABSTRACT:%22prefrontal%22%20AND%20OPEN_ACCESS:y&format=json&resultType=core&pageSize=8
