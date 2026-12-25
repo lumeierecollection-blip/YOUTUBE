@@ -1,0 +1,36 @@
+{
+ "duration_s": 34.87,
+ "sounds": 18,
+ "palette": "standin-cc0",
+ "voice": {
+  "lufs": -16.2,
+  "true_peak_dbtp": -5,
+  "max_momentary_lufs": -12.7,
+  "sample_peak_db": -5
+ },
+ "music": {
+  "lufs": -46.5,
+  "true_peak_dbtp": -25.8,
+  "max_momentary_lufs": -38.1,
+  "sample_peak_db": -25.8
+ },
+ "sfx": {
+  "lufs": -29.9,
+  "true_peak_dbtp": -16.7,
+  "max_momentary_lufs": -24.6,
+  "sample_peak_db": -16.7
+ },
+ "mix": {
+  "lufs": -14,
+  "true_peak_dbtp": -1.9,
+  "max_momentary_lufs": -10.3,
+  "sample_peak_db": -1.9
+ },
+ "master_gain_db": 2.28,
+ "checks": {
+  "mix_lufs_ok": true,
+  "mix_true_peak_ok": true,
+  "sfx_peak_6db_under_voice": true,
+  "sfx_momentary_under_voice": true
+ }
+}

@@ -1,0 +1,421 @@
+{
+ "video": "final-mix.mp4",
+ "fps": 30,
+ "pass": false,
+ "sounds": [
+  {
+   "event": "hook.193",
+   "n": 0,
+   "role": "accent",
+   "sound": "cc0-switch",
+   "align": "onset",
+   "planned_frame": 31.0,
+   "audio_anchor_frame": 31.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 32,
+   "motion_end_frame": 47,
+   "motion_peak_frame": 46,
+   "motion_strength": 48.99,
+   "visual_anchor_frame": 31.83,
+   "audio_vs_visual_frames": -0.83,
+   "pass": false,
+   "fails": [
+    "sound before its graphic moves"
+   ]
+  },
+  {
+   "event": "hook.band",
+   "n": 0,
+   "role": "impact",
+   "sound": "lf-impact",
+   "align": "onset",
+   "planned_frame": 114.0,
+   "audio_anchor_frame": 114.0,
+   "audio_vs_plan_frames": 0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 108,
+   "motion_end_frame": 117,
+   "motion_peak_frame": 111,
+   "motion_strength": 21.79,
+   "visual_anchor_frame": 114.21,
+   "audio_vs_visual_frames": -0.21,
+   "pass": true,
+   "fails": []
+  },
+  {
+   "event": "goals.regroup",
+   "n": 0,
+   "role": "move",
+   "sound": "lf-whoosh",
+   "align": "peak",
+   "planned_frame": 159.0,
+   "audio_anchor_frame": 159.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 0.667,
+   "motion_start_frame": 151,
+   "motion_end_frame": 165,
+   "motion_peak_frame": 161,
+   "motion_strength": 35.04,
+   "visual_anchor_frame": 161.0,
+   "audio_vs_visual_frames": -2.0,
+   "pass": true,
+   "fails": []
+  },
+  {
+   "event": "goals.ronaldo",
+   "n": 0,
+   "role": "enter",
+   "sound": "cc0-whoosh",
+   "align": "peak",
+   "planned_frame": 201.0,
+   "audio_anchor_frame": 201.0,
+   "audio_vs_plan_frames": 0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 202,
+   "motion_end_frame": 208,
+   "motion_peak_frame": 204,
+   "motion_strength": 33.66,
+   "visual_anchor_frame": 204.0,
+   "audio_vs_visual_frames": -3.0,
+   "pass": false,
+   "fails": [
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "boots.drops",
+   "n": 0,
+   "role": "tick",
+   "sound": "lf-click",
+   "align": "onset",
+   "planned_frame": 260.0,
+   "audio_anchor_frame": 269.0,
+   "audio_vs_plan_frames": 9.0,
+   "match_corr": 0.698,
+   "motion_start_frame": 257,
+   "motion_end_frame": 270,
+   "motion_peak_frame": 262,
+   "motion_strength": 86.95,
+   "visual_anchor_frame": 260.26,
+   "audio_vs_visual_frames": 8.74,
+   "pass": false,
+   "fails": [
+    "audio not within 1 frame of plan",
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "boots.drops",
+   "n": 1,
+   "role": "tick",
+   "sound": "lf-click",
+   "align": "onset",
+   "planned_frame": 264.0,
+   "audio_anchor_frame": 269.0,
+   "audio_vs_plan_frames": 5.0,
+   "match_corr": 0.698,
+   "motion_start_frame": 257,
+   "motion_end_frame": 270,
+   "motion_peak_frame": 262,
+   "motion_strength": 86.95,
+   "visual_anchor_frame": 264.26,
+   "audio_vs_visual_frames": 4.74,
+   "pass": false,
+   "fails": [
+    "audio not within 1 frame of plan",
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "boots.drops",
+   "n": 2,
+   "role": "tick",
+   "sound": "lf-click",
+   "align": "onset",
+   "planned_frame": 269.0,
+   "audio_anchor_frame": 269.0,
+   "audio_vs_plan_frames": 0.0,
+   "match_corr": 0.698,
+   "motion_start_frame": 257,
+   "motion_end_frame": 270,
+   "motion_peak_frame": 262,
+   "motion_strength": 86.95,
+   "visual_anchor_frame": 269.26,
+   "audio_vs_visual_frames": -0.26,
+   "pass": true,
+   "fails": []
+  },
+  {
+   "event": "boots.drops",
+   "n": 3,
+   "role": "tick",
+   "sound": "lf-click",
+   "align": "onset",
+   "planned_frame": 273.0,
+   "audio_anchor_frame": 269.0,
+   "audio_vs_plan_frames": -4.0,
+   "match_corr": 0.698,
+   "motion_start_frame": 257,
+   "motion_end_frame": 270,
+   "motion_peak_frame": 262,
+   "motion_strength": 86.95,
+   "visual_anchor_frame": 273.26,
+   "audio_vs_visual_frames": -4.26,
+   "pass": false,
+   "fails": [
+    "audio not within 1 frame of plan",
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "peak.regroup",
+   "n": 0,
+   "role": "move",
+   "sound": "lf-whoosh",
+   "align": "peak",
+   "planned_frame": 415.0,
+   "audio_anchor_frame": 415.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 405,
+   "motion_end_frame": 421,
+   "motion_peak_frame": 416,
+   "motion_strength": 31.3,
+   "visual_anchor_frame": 416.0,
+   "audio_vs_visual_frames": -1.0,
+   "pass": true,
+   "fails": []
+  },
+  {
+   "event": "peak.32",
+   "n": 0,
+   "role": "accent",
+   "sound": "cc0-switch",
+   "align": "onset",
+   "planned_frame": 494.0,
+   "audio_anchor_frame": 494.0,
+   "audio_vs_plan_frames": 0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 490,
+   "motion_end_frame": 499,
+   "motion_peak_frame": 492,
+   "motion_strength": 6.85,
+   "visual_anchor_frame": 494.46,
+   "audio_vs_visual_frames": -0.46,
+   "pass": true,
+   "fails": []
+  },
+  {
+   "event": "peak.47",
+   "n": 0,
+   "role": "reveal",
+   "sound": "cc0-whip",
+   "align": "peak",
+   "planned_frame": 526.0,
+   "audio_anchor_frame": 526.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 527,
+   "motion_end_frame": 528,
+   "motion_peak_frame": 527,
+   "motion_strength": 66.46,
+   "visual_anchor_frame": 528.57,
+   "audio_vs_visual_frames": -2.57,
+   "pass": false,
+   "fails": [
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "peak.record",
+   "n": 0,
+   "role": "impact",
+   "sound": "lf-impact",
+   "align": "onset",
+   "planned_frame": 619.0,
+   "audio_anchor_frame": 619.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 616,
+   "motion_end_frame": 624,
+   "motion_peak_frame": 618,
+   "motion_strength": 35.66,
+   "visual_anchor_frame": 620.24,
+   "audio_vs_visual_frames": -1.24,
+   "pass": true,
+   "fails": []
+  },
+  {
+   "event": "giggs.162",
+   "n": 0,
+   "role": "accent",
+   "sound": "cc0-switch",
+   "align": "onset",
+   "planned_frame": 658.0,
+   "audio_anchor_frame": 658.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 0.367,
+   "motion_start_frame": 652,
+   "motion_end_frame": 674,
+   "motion_peak_frame": 654,
+   "motion_strength": 54.44,
+   "visual_anchor_frame": 652.22,
+   "audio_vs_visual_frames": 5.78,
+   "pass": false,
+   "fails": [
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "giggs.bars",
+   "n": 0,
+   "role": "draw",
+   "sound": "cc0-drawknife",
+   "align": "onset",
+   "planned_frame": 720,
+   "audio_anchor_frame": 720.0,
+   "audio_vs_plan_frames": 0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 722,
+   "motion_end_frame": 733,
+   "motion_peak_frame": 722,
+   "motion_strength": 12.45,
+   "visual_anchor_frame": 721.52,
+   "audio_vs_visual_frames": -1.52,
+   "pass": false,
+   "fails": [
+    "sound before its graphic moves"
+   ]
+  },
+  {
+   "event": "verdict.giggs",
+   "n": 0,
+   "role": "click",
+   "sound": "cc0-switch",
+   "align": "onset",
+   "planned_frame": 823.0,
+   "audio_anchor_frame": 823.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 822,
+   "motion_end_frame": 825,
+   "motion_peak_frame": 823,
+   "motion_strength": 113.6,
+   "visual_anchor_frame": 825.55,
+   "audio_vs_visual_frames": -2.55,
+   "pass": false,
+   "fails": [
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "verdict.ronaldo",
+   "n": 0,
+   "role": "click",
+   "sound": "cc0-switch",
+   "align": "onset",
+   "planned_frame": 866.0,
+   "audio_anchor_frame": 866.0,
+   "audio_vs_plan_frames": 0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 865,
+   "motion_end_frame": 867,
+   "motion_peak_frame": 867,
+   "motion_strength": 166.14,
+   "visual_anchor_frame": 869.49,
+   "audio_vs_visual_frames": -3.49,
+   "pass": false,
+   "fails": [
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "verdict.salah",
+   "n": 0,
+   "role": "click",
+   "sound": "cc0-switch",
+   "align": "onset",
+   "planned_frame": 913.0,
+   "audio_anchor_frame": 913.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 1.0,
+   "motion_start_frame": 912,
+   "motion_end_frame": 915,
+   "motion_peak_frame": 914,
+   "motion_strength": 141.26,
+   "visual_anchor_frame": 915.58,
+   "audio_vs_visual_frames": -2.58,
+   "pass": false,
+   "fails": [
+    "audio more than 2 frames from the visual moment"
+   ]
+  },
+  {
+   "event": "close.band",
+   "n": 0,
+   "role": "riser",
+   "sound": "lf-riser",
+   "align": "peak",
+   "planned_frame": 967.0,
+   "audio_anchor_frame": 967.0,
+   "audio_vs_plan_frames": -0.0,
+   "match_corr": 0.952,
+   "motion_start_frame": 963,
+   "motion_end_frame": 963,
+   "motion_peak_frame": 963,
+   "motion_strength": 171.12,
+   "visual_anchor_frame": 969.16,
+   "audio_vs_visual_frames": -2.16,
+   "pass": false,
+   "fails": [
+    "audio more than 2 frames from the visual moment"
+   ]
+  }
+ ],
+ "deliberate_silences": [
+  {
+   "id": "hook.salah",
+   "decision": "silent",
+   "reason": "on screen from frame 0, small settle under the first word: silent"
+  },
+  {
+   "id": "hook.left",
+   "decision": "silent",
+   "reason": "ordinary label"
+  },
+  {
+   "id": "boots.regroup",
+   "decision": "silent",
+   "reason": "the boot drops start straight after; one sound per moment"
+  },
+  {
+   "id": "boots.rank",
+   "decision": "silent",
+   "reason": "ordinary card; the boots carried this beat"
+  },
+  {
+   "id": "peak.31",
+   "decision": "silent",
+   "reason": "the comparison lands on 32"
+  },
+  {
+   "id": "giggs.regroup",
+   "decision": "merged",
+   "into": "giggs.162",
+   "reason": "moves together with it: one coordinated sound"
+  },
+  {
+   "id": "giggs.titles",
+   "decision": "silent",
+   "reason": "13 small pips: a sound each would be noise"
+  },
+  {
+   "id": "verdict.regroup",
+   "decision": "silent",
+   "reason": "the three verdict cards carry this beat, one click each"
+  }
+ ],
+ "max_abs_audio_vs_plan_frames": 9.0,
+ "max_abs_audio_vs_visual_frames": 8.74
+}
