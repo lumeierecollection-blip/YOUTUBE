@@ -9,7 +9,10 @@
 //   differs from its last), the line is marked with * and the legend says so.
 import fs from "node:fs";
 import path from "node:path";
-const [model, times = "10", qid = "reverse"] = process.argv.slice(2);
+// Short aliases keep the typed command on one line of the 30-column recording; the full model id is printed on the next lines.
+const ALIAS = { qwen: "qwen/qwen3.8-27b", "gpt-oss": "openai/gpt-oss-120b" };
+const [arg, times = "10", qid = "reverse"] = process.argv.slice(2);
+const model = ALIAS[arg] || arg;
 const q = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "questions-2026-12.json"), "utf8")).find((x) => x.id === qid);
 const KEY = process.env.GROQ_API_KEY;
 const wrap = (s, n) => { const out = []; let line = ""; for (const w of s.split(" ")) { if ((line + " " + w).trim().length > n) { out.push(line); line = w; } else line = (line + " " + w).trim(); } out.push(line); return out; };

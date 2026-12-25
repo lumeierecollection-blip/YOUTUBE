@@ -45,8 +45,8 @@ jobs:
           { asciinema --version; /tmp/agg --version; } | tee $OUT_DIR/tools.txt
           # terminal-inserts palette: charcoal ground, warm white text, muted green and red (no neon)
           THEME=101214,e8e4dc,101214,c8574d,4f8f6d,b59a4f,5b7fa6,8a6fa6,5f9ea0,e8e4dc,6e6a64,c8574d,4f8f6d,b59a4f,5b7fa6,8a6fa6,5f9ea0,ffffff
-          for m in qwen/qwen3.8-27b openai/gpt-oss-120b; do
-            n=$(echo "$m" | sed 's#.*/##')
+          for m in qwen gpt-oss; do
+            n=$m
             asciinema rec --overwrite --cols 30 --rows 22 -c "bash $D/demo.sh $m" $OUT_DIR/$n.cast
             /tmp/agg --font-family "DejaVu Sans Mono" --font-size 36 --line-height 1.3 --theme $THEME --idle-time-limit 2 --last-frame-duration 2 $OUT_DIR/$n.cast /tmp/$n.gif
             ffmpeg -nostdin -loglevel error -y -i /tmp/$n.gif -vf "fps=30,scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p" -c:v libx264 -crf 16 -movflags +faststart $OUT_DIR/$n.mp4
