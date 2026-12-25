@@ -1,0 +1,32 @@
+name: Rival Lines Salah pilot
+
+# Three-version pilot of one Rival Lines Short (Salah, greatest Premier League winger?). Driven by
+# channels/rival-lines/shorts/salah-winger-pilot/run-request.json on the branch claude/rl-salah-pilot.
+# Nothing here uploads, publishes or touches YouTube. Research output (public data) is committed plainly to the orphan
+# branch rl-salah-pilot-data; anything that shows the unreleased video is sealed first (tools/seal.sh, owner's RSA key).
+on:
+  push:
+    branches: ["claude/rl-salah-pilot"]
+    paths: ["channels/rival-lines/shorts/salah-winger-pilot/run-request.json"]
+permissions:
+  contents: write
+concurrency: { group: rl-salah-pilot, cancel-in-progress: false }
+env:
+  PILOT: channels/rival-lines/shorts/salah-winger-pilot
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Mode
+        id: m
+        run: echo "mode=$(jq -r .mode $PILOT/run-request.json)" >> "$GITHUB_OUTPUT"
+      - name: Research fetch
+        if: steps.m.outputs.mode == 'research'
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          node $PILOT/tools/research-fetch.mjs /tmp/research
+          bash $PILOT/tools/publish-data.sh /tmp/research "research-${{ github.run_id }}" "research fetch ${{ github.run_id }}"
