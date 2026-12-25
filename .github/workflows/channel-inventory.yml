@@ -26,6 +26,12 @@ jobs:
           CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
           CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
         run: node platform/production/hp-video-list.mjs "$RUNNER_TEMP/inventory.json"
+      - name: Most-watched Shorts in the niche, last 7 days (read-only search)
+        env:
+          CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+        run: node platform/production/hp-niche-trends.mjs "$RUNNER_TEMP/trends.json" 7
       - name: Commit the list to hp-shorts-out
         if: always()
         env:
@@ -37,5 +43,6 @@ jobs:
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if git fetch -q --depth 1 origin hp-shorts-out; then git checkout -q -b out FETCH_HEAD; else git checkout -q --orphan out; fi
           mkdir -p inventory; cp "$RUNNER_TEMP/inventory.json" "inventory/hp-videos-${GITHUB_RUN_ID}.json"
+          [ -f "$RUNNER_TEMP/trends.json" ] && cp "$RUNNER_TEMP/trends.json" "inventory/hp-trends-${GITHUB_RUN_ID}.json" || true
           git add -A; git commit -q -m "Hidden Past upload list, run ${GITHUB_RUN_ID}"
           for i in 1 2 3; do git push -q origin HEAD:hp-shorts-out && break; git fetch -q --depth 1 origin hp-shorts-out && git rebase -q FETCH_HEAD || true; sleep 5; done
