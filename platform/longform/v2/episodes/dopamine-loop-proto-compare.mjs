@@ -17,7 +17,7 @@ export const EPISODE = {
     "This video does not diagnose anyone. If comparing is wearing you down, talking to someone you trust or a professional can help."],
   voice_style: "Read this quietly and closely, like someone talking to a friend in a dark room late at night: warm, unhurried but natural, a little tired, no drama, no sing-song. Leave a real pause before the last two sentences:",
   sound: { bed: "pad", bed_rel_db: -26 },
-  gap: 0.16, lead: 0.2, tail: 1.1, max_s: 33.5,
+  gap: 0.5, lead: 0.3, tail: 1.4, max_s: 33.5,
   beats: [
     { id: "C1", src: [], vo: "Someone got the job. Someone bought the house.",
       sound: { amb: "snd.amb.night", amb_db: -31 },
@@ -29,7 +29,7 @@ export const EPISODE = {
       sound: { amb: "snd.amb.night", amb_db: -32 },
       shots: [{ id: "silhouettes", from: 0, set: "bedroom", cues: { rise: { w: "every", o: 0 }, small: { w: "smaller", o: -0.2 } } }] },
     { id: "C4", src: ["MIDG21"], vo: "In studies of people scrolling social media, comparing upward brought an immediate drop in how they saw themselves.",
-      claims: [C("MIDG21", "more extreme upward comparisons resulted in immediate declines in self-evaluations", "correlation", "four studies of real social media use; 'immediate declines in self-evaluations' is the abstract's wording")],
+      claims: [C("MIDG21", "more extreme upward comparisons resulted in immediate declines in self-evaluations", "correlation", "Study 1 real-time browsing, Study 2 experimenter-generated comparisons; 'immediate declines in self-evaluations' is the abstract's wording")],
       sound: { amb: "snd.amb.room_tone", amb_db: -32 },
       shots: [{ id: "shadow", from: 0, set: "bedroom", cues: { grow: { w: "upward", o: 0 }, fill: { w: "themselves", o: -0.3 } } }] },
     { id: "C5", src: [], editorial: "observation about feeds, no research claim", vo: "But a feed is everyone's best moment, side by side.",
