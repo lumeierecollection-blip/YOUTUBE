@@ -27,7 +27,7 @@ export default function build(T) {
 
   const iOne = find("one"), iGave = find("gave", iOne), iBut = find("but", iGave), iWe = find("we", iBut), iThrough = find("through", iWe), iTen2 = find("ten", iThrough);
   const iQwen = find("qwen", iTen2), iZero = find("zero", iQwen), iG = find("g", iZero), iRight = find("right", iG), iTenOut = find("ten", iRight);
-  const iAn = find("an", iTenOut), iSplit = find("split", iAn), iSame = find("same", iSplit), iOneM = find("one", iSame), iNever1 = find("never", iOneM), iOther = find("other", iNever1), iNever2 = find("never", iOther), iOnce = find("once", iNever2);
+  const iAn = find("an", iTenOut), iSplit = find("split", iAn), iSame = find("question", iSplit) - 1, iOneM = find("one", iSame), iNever1 = find("never", iOneM), iOther = find("other", iNever1), iNever2 = find("never", iOther), iOnce = find("once", iNever2);
   const iEnd = words.length - 1;
   const t = (i) => T[i];
   const rateFor = (clip, i0, i1, from = 0) => Math.max(1, (clip.dur - from) / Math.max(1, t(i1) - t(i0) - 0.6));
@@ -73,7 +73,7 @@ export default function build(T) {
         { y: 70, ...BO, words: [w(iQwen, "qwen3.8-27b", { sz: 52, wt: 700 })] },
         { y: 140, ...N, words: [w(iZero, "zero", { ink: ORANGE, wt: 700 }), w(iZero + 1, "right", { ink: ORANGE, wt: 700 })] },
       ] },
-      { k: "clip", src: CLIP.qwen.src, y: 540, w: 410, h: 636, t: T[iQwen], rate: rateFor(CLIP.qwen, iQwen, iG) },
+      { k: "clip", src: CLIP.qwen.src, y: 548, w: 480, h: 650, t: T[iQwen], rate: rateFor(CLIP.qwen, iQwen, iG), fit: "cover", pos: "50% 0%" },
     ] },
     // 5. the same prompt, the bigger model, the same recording tool
     { i: iG, els: [
@@ -81,7 +81,7 @@ export default function build(T) {
         { y: 70, ...BO, words: [w(iG, "gpt-oss-120b", { sz: 52, wt: 700 })] },
         { y: 140, ...N, words: [w(iRight, "right,", { ink: BLUE, wt: 700 }), ...span(iTenOut, ["ten", "out", "of", "ten."], { ink: BLUE, wt: 700 })] },
       ] },
-      { k: "clip", src: CLIP.gpt.src, y: 540, w: 410, h: 636, t: T[iG], rate: rateFor(CLIP.gpt, iG, iAn) },
+      { k: "clip", src: CLIP.gpt.src, y: 548, w: 480, h: 650, t: T[iG], rate: rateFor(CLIP.gpt, iG, iAn), fit: "cover", pos: "50% 0%" },
     ] },
     // 6. not a one-off: the earlier full run, every Groq chat model
     { i: iAn, grid: true, els: [
