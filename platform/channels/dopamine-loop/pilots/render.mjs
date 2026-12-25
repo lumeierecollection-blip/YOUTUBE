@@ -13,6 +13,9 @@ import { createHash } from "node:crypto";
 import { cpus } from "node:os";
 import { buildTimeline, shotAt } from "./timeline.mjs";
 import { mix } from "./sound.mjs";
+import v8 from "node:v8";
+import vm from "node:vm";
+v8.setFlagsFromString("--expose_gc"); const gc = vm.runInNewContext("gc");
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = resolve(HERE, "../../../..");
 const args = process.argv.slice(2), which = args[0], opt = (k, d) => { const i = args.indexOf(k); return i > 0 ? args[i + 1] : d; };
@@ -61,7 +64,7 @@ function stats(buf, f, actors) {
 const workers = [], pending = new Map(); let next = f0, written = f0; const t0 = Date.now();
 await new Promise((done, fail) => {
   const idle = []; const pump = (w) => { if (next < f1 && next < written + 6 * NW) w.postMessage({ f: next++ }); else if (next < f1) idle.push(w); };
-  const flush = async () => { while (pending.has(written)) { const r = pending.get(written); pending.delete(written); stats(r.rgba, written, r.actors); await write(r.rgba); if (written % 150 === 0) console.log(`frame ${written}/${N} (${((Date.now() - t0) / 1000).toFixed(0)} s)`); written++; while (idle.length && next < written + 6 * NW && next < f1) idle.shift().postMessage({ f: next++ }); } if (written >= f1) done(); };
+  const flush = async () => { while (pending.has(written)) { const r = pending.get(written); pending.delete(written); stats(r.rgba, written, r.actors); await write(r.rgba); if (written % 150 === 0) console.log(`frame ${written}/${N} (${((Date.now() - t0) / 1000).toFixed(0)} s)`); written++; if (written % 20 === 0) { gc(); if (process.env.MEMDBG) console.log("mem", written, next, pending.size, idle.length, Math.round(process.memoryUsage().rss / 1e6), Math.round(process.memoryUsage().external / 1e6), Math.round(process.memoryUsage().arrayBuffers / 1e6)); } while (idle.length && next < written + 6 * NW && next < f1) idle.shift().postMessage({ f: next++ }); } if (written >= f1) done(); };
   let chain = Promise.resolve();
   for (let i = 0; i < NW; i++) {
     const w = new Worker(join(HERE, "worker.mjs"), { workerData: { film: FILM, timeline: tl } }); workers.push(w);
