@@ -577,9 +577,188 @@ function DebateScale({ data, dur, c, type }) {
   );
 }
 
+
+/* ---------------- Waking up (sleep inertia) ---------------- */
+
+const BRAINSTEM = [[283, 282], [325, 285], [330, 330], [318, 400], [325, 450], [285, 455], [275, 405], [250, 390], [245, 330], [262, 300]];
+const FRONT = [[12, 200], [40, 140], [110, 95], [190, 72], [262, 70], [262, 140], [200, 170], [150, 210], [135, 260], [150, 300], [170, 330], [140, 350], [90, 345], [40, 320], [15, 270]];
+const pts = (a) => a.map((q) => q.join(",")).join(" ");
+
+function AlarmWake({ data, dur, c, type }) {
+  const f = useCurrentFrame(), t = f / dur;
+  const ring = t < 0.35 ? Math.sin(f * 1.6) * 8 : 0;
+  const bubble = ramp(t, 0.3, 0.42) * (1 - ramp(t, 0.72, 0.82));
+  const lids = ramp(t, 0.55, 0.85);
+  const zz = ramp(t, 0.78, 0.9);
+  return (
+    <Fig>
+      {data.hookText ? <div style={{ position: "absolute", left: 60, right: 60, top: 0, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 64, lineHeight: 1.08, color: c.ink }}>{data.hookText}</div> : null}
+      <Board>
+        <rect x={110} y={640} width={860} height={60} rx={20} fill={c.soft} stroke={c.rule} strokeWidth={4} />
+        <rect x={140} y={540} width={260} height={110} rx={40} fill="#fff" stroke={c.ink} strokeWidth={5} />
+        <path d="M 360 660 C 520 560 760 560 940 640 L 940 700 L 380 700 Z" fill="#DCEFF2" stroke={c.ink} strokeWidth={5} />
+        <circle cx={300} cy={520} r={88} fill="#FFF4EC" stroke={c.ink} strokeWidth={6} />
+        <path d={`M 252 ${508 + lids * 2} Q 270 ${500 + lids * 14} 288 ${508 + lids * 2}`} fill="none" stroke={c.ink} strokeWidth={6} strokeLinecap="round" />
+        <path d={`M 312 ${508 + lids * 2} Q 330 ${500 + lids * 14} 348 ${508 + lids * 2}`} fill="none" stroke={c.ink} strokeWidth={6} strokeLinecap="round" />
+        <g transform={`translate(800 380) rotate(${ring})`}>
+          <rect x={-60} y={-110} width={120} height={220} rx={22} fill={c.ink} />
+          <rect x={-48} y={-94} width={96} height={170} rx={10} fill={t < 0.35 ? c.transmitter : "#5A6470"} />
+          <T x={0} y={-6} text={data.clock} c={c} type={type} size={34} anchor="middle" color="#fff" />
+          {t < 0.35 ? [0, 1, 2].map((k) => <path key={k} d={`M ${80 + k * 22} ${-40 - k * 6} q 14 40 0 80`} fill="none" stroke={c.transmitter} strokeWidth={5} opacity={0.6 + 0.4 * Math.sin(f / 2 + k)} />) : null}
+        </g>
+        <g opacity={bubble}>
+          <path d="M 420 300 L 660 300 Q 690 300 690 330 L 690 400 Q 690 430 660 430 L 470 430 L 420 470 L 435 430 Q 420 430 420 400 Z" fill="#fff" stroke={c.ink} strokeWidth={5} />
+          <T x={555} y={385} text={data.saying} c={c} type={type} size={44} anchor="middle" mono={false} />
+        </g>
+        <g opacity={zz}>
+          <T x={420} y={420} text="z" c={c} type={type} size={46} color={c.regionText} />
+          <T x={460} y={370} text="z" c={c} type={type} size={58} color={c.regionText} />
+          <T x={510} y={310} text="Z" c={c} type={type} size={72} color={c.regionText} />
+        </g>
+      </Board>
+      <Note text={data.note} c={c} type={type} top={800} o={ramp(t, 0.5, 0.6)} />
+    </Fig>
+  );
+}
+
+function WakeOrder({ data, dur, c, type, plates }) {
+  const f = useCurrentFrame(), t = f / dur;
+  const p = plates[data.plate];
+  const deep = ramp(t, 0.12, 0.4);
+  const [tx, ty, trx, tr_y] = data.thalamus;
+  const pulse = 0.75 + 0.25 * Math.sin(f / 4);
+  return (
+    <Fig>
+      <Plate plate={p} x={110} y={0} width={860} scale={interpolate(t, [0, 1], [1, 1.06])} origin={[300 / p.w, 330 / p.h]}>
+        <rect x={0} y={0} width={p.w} height={p.h} fill="#fff" opacity={0.6} />
+        <polygon points={pts(BRAINSTEM)} fill={c.transmitter} opacity={deep * 0.7 * pulse} stroke={c.ink} strokeWidth={1.5} />
+        <ellipse cx={tx} cy={ty} rx={trx} ry={tr_y} fill={c.transmitter} opacity={deep * 0.75 * pulse} stroke={c.ink} strokeWidth={1.5} />
+      </Plate>
+      <svg viewBox={`0 0 ${W} ${FIG_H}`} width={W} height={FIG_H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        <g opacity={ramp(t, 0.3, 0.42)}>
+          <line x1={530} y1={345} x2={700} y2={150} stroke={c.ink} strokeWidth={3} />
+          <T x={710} y={140} text="Thalamus" c={c} type={type} size={40} color={c.transmitter} />
+          <line x1={500} y1={600} x2={390} y2={772} stroke={c.ink} strokeWidth={3} />
+          <T x={390} y={815} text="Brainstem" c={c} type={type} size={40} anchor="middle" color={c.transmitter} />
+        </g>
+      </svg>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 860, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 46, color: c.ink, opacity: ramp(t, 0.45, 0.58) }}>{data.punch}</div>
+      <Note text={data.note} c={c} type={type} top={985} o={ramp(t, 0.55, 0.65)} />
+    </Fig>
+  );
+}
+
+function FrontTimer({ data, dur, c, type, plates }) {
+  const f = useCurrentFrame(), t = f / dur;
+  const p = plates[data.plate];
+  const k = ramp(t, 0.12, 0.92);
+  const minutes = Math.round(k * data.minutes);
+  return (
+    <Fig>
+      <Plate plate={p} x={130} y={40} width={820}>
+        <rect x={0} y={0} width={p.w} height={p.h} fill="#fff" opacity={0.6} />
+        <polygon points={pts(BRAINSTEM)} fill={c.transmitter} opacity={0.6} />
+        <polygon points={pts(FRONT)} fill={c.region} opacity={0.08 + 0.62 * k} stroke={c.regionText} strokeWidth={2} strokeDasharray="6 4" />
+      </Plate>
+      <svg viewBox={`0 0 ${W} ${FIG_H}`} width={W} height={FIG_H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        <T x={60} y={30} text="Front of the brain" c={c} type={type} size={40} color={c.regionText} o={ramp(t, 0.05, 0.15)} />
+        <g transform="translate(880 870)">
+          <circle r={100} fill="#fff" stroke={c.rule} strokeWidth={16} />
+          <path d={`M 0 -100 A 100 100 0 ${k > 0.5 ? 1 : 0} 1 ${100 * Math.sin(k * 2 * Math.PI * 0.999)} ${-100 * Math.cos(k * 2 * Math.PI * 0.999)}`} fill="none" stroke={c.region} strokeWidth={16} strokeLinecap="round" />
+          <T x={0} y={18} text={`${minutes} min`} c={c} type={type} size={48} anchor="middle" mono={false} />
+        </g>
+      </svg>
+      <div style={{ position: "absolute", left: 60, width: 640, top: 800, fontFamily: type.display.family, fontWeight: 700, fontSize: 44, lineHeight: 1.12, color: c.ink, opacity: ramp(t, 0.2, 0.32) }}>{data.punch}</div>
+      <Note text={data.note} c={c} type={type} top={1000} o={ramp(t, 0.5, 0.6)} />
+    </Fig>
+  );
+}
+
+function GroggyTest({ data, dur, c, type }) {
+  const f = useCurrentFrame(), t = f / dur;
+  return (
+    <Fig>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 0, textAlign: "center", fontFamily: type.label.family, fontWeight: 700, fontSize: 40, color: c.muted }}>{data.task}</div>
+      {data.rows.map((row, i) => {
+        const a = ramp(t, 0.05 + i * 0.2, 0.15 + i * 0.2);
+        const shown = Math.floor(ramp(t, 0.1 + i * 0.2, 0.55 + i * 0.2) * row.steps.length + 0.0001);
+        return (
+          <div key={row.label} style={{ position: "absolute", left: 40, top: 90 + i * 420, width: 1000, height: 380, borderRadius: 22, border: `4px solid ${row.slow ? c.loss : c.region}`, background: "#fff", opacity: a }}>
+            <div style={{ position: "absolute", left: 28, top: 20, fontFamily: type.display.family, fontWeight: 700, fontSize: 46, color: c.ink }}>{row.label}</div>
+            <div style={{ position: "absolute", left: 28, right: 28, top: 110, display: "flex", gap: 22, flexWrap: "wrap" }}>
+              {row.steps.slice(0, shown).map((st, k) => (
+                <div key={k} style={{ fontFamily: type.label.family, fontWeight: 700, fontSize: 64, color: st.wrong ? c.loss : c.ink, textDecoration: st.wrong ? "line-through" : "none" }}>{st.v}</div>
+              ))}
+              {shown < row.steps.length ? <div style={{ fontFamily: type.label.family, fontWeight: 700, fontSize: 64, color: c.rule, opacity: Math.floor(f / 8) % 2 }}>_</div> : null}
+            </div>
+            <div style={{ position: "absolute", right: 28, bottom: 20, fontFamily: type.display.family, fontWeight: 700, fontSize: 40, color: row.slow ? c.loss : c.status.established_fact, opacity: ramp(t, 0.6, 0.7) }}>{row.verdict}</div>
+          </div>
+        );
+      })}
+      <Note text={data.note} c={c} type={type} top={960} o={ramp(t, 0.5, 0.6)} />
+    </Fig>
+  );
+}
+
+function SleepDepth({ data, dur, c, type }) {
+  const f = useCurrentFrame(), t = f / dur;
+  const levels = data.stages; // y levels: 0 wake .. 3 deep
+  const X = (i) => 110 + (i / (levels.length - 1)) * 860, Y = (v) => 140 + v * 130;
+  const draw = ramp(t, 0.05, 0.5);
+  const n = Math.max(2, Math.ceil(draw * levels.length));
+  const path = levels.slice(0, n).map((v, i) => `${i ? "L" : "M"} ${X(i)} ${Y(v)}${i < n - 1 ? ` L ${X(i + 1)} ${Y(v)}` : ""}`).join(" ");
+  const mark = (i, label, col, delay) => (
+    <g opacity={ramp(t, delay, delay + 0.08)}>
+      <line x1={X(i)} y1={Y(levels[i])} x2={X(i)} y2={70} stroke={col} strokeWidth={4} strokeDasharray="8 6" />
+      <circle cx={X(i)} cy={Y(levels[i])} r={16} fill={col} />
+      <T x={X(i)} y={56} text={label} c={c} type={type} size={28} anchor="middle" color={col} />
+    </g>
+  );
+  return (
+    <Fig>
+      <Board>
+        {["Awake", "Light", "Light", "Deep"].map((l, v) => <T key={v} x={96} y={Y(v) + 10} text={v === 1 || v === 3 ? l : v === 0 ? l : ""} c={c} type={type} size={26} anchor="end" color={c.muted} />)}
+        <path d={path} fill="none" stroke={c.ink} strokeWidth={6} strokeLinejoin="round" />
+        {mark(data.lightAt, "Woken from light sleep", c.region, 0.5)}
+        {mark(data.deepAt, "Woken from deep sleep", c.loss, 0.6)}
+      </Board>
+      {[{ label: "Light sleep", v: 0.35, col: c.region }, { label: "Deep sleep", v: 0.9, col: c.loss }].map((g, i) => (
+        <div key={g.label} style={{ position: "absolute", left: 60, top: 620 + i * 110, width: 960, opacity: ramp(t, 0.65 + i * 0.08, 0.75 + i * 0.08) }}>
+          <div style={{ fontFamily: type.display.family, fontWeight: 700, fontSize: 36, color: c.ink }}>{g.label}: grogginess</div>
+          <div style={{ marginTop: 8, height: 34, background: c.soft, borderRadius: 17 }}><div style={{ height: 34, width: `${g.v * 100 * ramp(t, 0.65 + i * 0.08, 0.9)}%`, background: g.col, borderRadius: 17 }} /></div>
+        </div>
+      ))}
+      <Note text={data.note} c={c} type={type} top={880} o={ramp(t, 0.7, 0.8)} />
+    </Fig>
+  );
+}
+
+function FadeClock({ data, dur, c, type }) {
+  const f = useCurrentFrame(), t = f / dur;
+  const k = ramp(t, 0.08, 0.85);
+  const fog = 1 - k;
+  return (
+    <Fig>
+      <Board>
+        <g transform="translate(540 380)">
+          <circle r={260} fill="#fff" stroke={c.rule} strokeWidth={22} />
+          <path d={`M 0 -260 A 260 260 0 ${k > 0.5 ? 1 : 0} 1 ${260 * Math.sin(k * 2 * Math.PI * 0.999)} ${-260 * Math.cos(k * 2 * Math.PI * 0.999)}`} fill="none" stroke={c.region} strokeWidth={22} strokeLinecap="round" />
+          {[0, 1, 2, 3].map((q) => <T key={q} x={Math.sin((q * Math.PI) / 2) * 205} y={-Math.cos((q * Math.PI) / 2) * 205 + 12} text={`${q * 7.5 === 0 ? 0 : q * 7.5}`} c={c} type={type} size={30} anchor="middle" color={c.muted} />)}
+          <circle r={150} fill={c.anatomyMid} opacity={0.25 * fog} />
+          <T x={0} y={-10} text={`${Math.round(k * 30)} min`} c={c} type={type} size={84} anchor="middle" mono={false} />
+          <T x={0} y={50} text={fog > 0.5 ? "Groggy" : "Clearer"} c={c} type={type} size={40} anchor="middle" color={fog > 0.5 ? c.loss : c.status.established_fact} mono={false} />
+        </g>
+      </Board>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 720, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 50, color: c.ink, opacity: ramp(t, 0.3, 0.42) }}>{data.punch}</div>
+      <Note text={data.note} c={c} type={type} top={820} o={ramp(t, 0.5, 0.6)} />
+    </Fig>
+  );
+}
+
 const TREATMENTS = {
   "touch-compare": TouchCompare, "prediction-loop": PredictionLoop, "robot-delay": RobotDelay, "brain-touch-areas": BrainTouchAreas, "cerebellum-tracks": CerebellumTracks, "model-verdict": ModelVerdict,
   "juggle-arc": JuggleArc, "skill-bars": SkillBars, "lobe-locate": LobeLocate, "hippocampus-grow": HippocampusGrow, "both-sides": BothSides, "grey-timeline": GreyTimeline,
+  "alarm-wake": AlarmWake, "wake-order": WakeOrder, "front-timer": FrontTimer, "groggy-test": GroggyTest, "sleep-depth": SleepDepth, "fade-clock": FadeClock,
   "referred-touch": ReferredTouch, "touch-map": TouchMap, "pain-scatter": PainScatter, "mirror-box": MirrorBox, "study-clash": StudyClash, "debate-scale": DebateScale,
 };
 export const STORY_TREATMENTS = Object.keys(TREATMENTS);
