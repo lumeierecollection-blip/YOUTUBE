@@ -60,6 +60,8 @@ export function poseAt(A, t) {
   let pose = A.R.base; for (const K of A.R.keys) { if (t <= K.t) continue; pose = tween(pose, K.p, EASE[K.e || "io"](clamp((t - K.t) / Math.max(0.001, K.d)))); }
   const sd = A.seed ?? 1, br = Math.sin((t / 3.6) * Math.PI * 2 + sd); pose = { ...pose, chest: pose.chest + br * 0.007 * (A.breathe ?? 1), neck: pose.neck - br * 0.004 };
   pose.pelvis = [pose.pelvis[0] + noise1(t * 0.35, sd) * 3 * (A.sway ?? 1), pose.pelvis[1]];
+  // a living hold: the head never stops completely (small drift in tilt and nod), so a still beat does not read as a frozen frame
+  pose.head = { ...pose.head, tilt: pose.head.tilt + noise1(t * 0.55, sd + 3) * 0.025, nod: (pose.head.nod || 0) + noise1(t * 0.4, sd + 9) * 0.06 };
   const r = rngFor("blink" + sd); let bt = 0.5 + r() * 1.4, bl = 0; while (bt < t + 1) { const d = t - bt; if (d > 0 && d < 0.16) bl = Math.max(bl, Math.sin((d / 0.16) * Math.PI)); bt += 2.6 + r() * 2.4; }
   for (const fb of A.blinks || []) { const d = t - fb; if (d > 0 && d < 0.18) bl = Math.max(bl, Math.sin((d / 0.18) * Math.PI)); }
   pose._blink = bl;
