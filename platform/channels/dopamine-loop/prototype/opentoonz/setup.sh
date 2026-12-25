@@ -19,5 +19,13 @@ TOONZFXPRESETS="$S/fxs"
 TOONZSTUDIOPALETTE="$S/studiopalette"
 TOONZCACHEROOT="$S/cache"
 INI
+LIBS="$(find $OT -name '*.so*' -printf '%h\n' | sort -u | tr '\n' ':')"
+# OpenToonz creates its default "sandbox" project the first time the app starts; tcomposer needs a scene inside a project.
+# Start the app once under a virtual display with a one-line script, which creates the sandbox and exits.
+if ! ls "$S"/sandbox/sandbox_*.xml >/dev/null 2>&1; then
+  mkdir -p "$S/sandbox/scripts"; echo 'print("sandbox ready");' > "$S/sandbox/scripts/init.toonzscript"
+  LD_LIBRARY_PATH="$LIBS" timeout 180 xvfb-run -a -s "-screen 0 1920x1080x24" $OT/bin/OpenToonz "$S/sandbox/scripts/init.toonzscript" >&2 || true
+fi
+ls "$S"/sandbox/sandbox_*.xml >&2
 mkdir -p "$S/sandbox/scenes"
-echo "$(find $OT -name '*.so*' -printf '%h\n' | sort -u | tr '\n' ':')"
+echo "$LIBS"

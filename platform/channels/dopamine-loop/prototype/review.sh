@@ -3,6 +3,7 @@
 # with consecutive-frame strips, character sheet, loudness, black and freeze reports. Usage: review.sh <timeline.json> <out-dir> <sheets-dir>
 set -uo pipefail
 TL=$1; O=$2; SH=$3; V=$O/dopamine-loop-compare-prototype.mp4; R=$O/review; T=$(mktemp -d); mkdir -p "${R:?}/strips"
+[ -f "$V" ] || { echo "no MP4, nothing to review"; exit 0; }
 ffmpeg -nostdin -v error -y -i $V -vf "fps=1,scale=270:-1" $T/c%03d.jpg && montage $T/c*.jpg -tile 6x -geometry +3+3 -background '#111' $R/contact-sheet.jpg
 python3 -I - "$TL" > $T/shots.txt <<'PY'
 import json,sys
