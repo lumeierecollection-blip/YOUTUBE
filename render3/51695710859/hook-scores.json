@@ -1,0 +1,67 @@
+[
+ {
+  "hook": "Before you trust an AI with spelling, watch one try to spell mountain backwards 10 times.",
+  "properties": {
+   "SPECIFICITY": 62,
+   "ADDRESS": 76,
+   "STAKES": 62,
+   "CURIOSITY": 41,
+   "BREVITY": 100
+  },
+  "verdict": 57,
+  "band": "WORKABLE",
+  "formula": "The Warning"
+ },
+ {
+  "hook": "Mountain has 8 letters. One AI model tried to spell it backwards 10 times, gave 10 different answers, but never got it right.",
+  "properties": {
+   "SPECIFICITY": 100,
+   "ADDRESS": 26,
+   "STAKES": 62,
+   "CURIOSITY": 41,
+   "BREVITY": 100
+  },
+  "verdict": 50,
+  "band": "WEAK",
+  "formula": "The Impossible Claim"
+ },
+ {
+  "hook": "Two AI models, one easy question, 10 tries each. One went 10 for 10. The other never got it once.",
+  "properties": {
+   "SPECIFICITY": 100,
+   "ADDRESS": 26,
+   "STAKES": 62,
+   "CURIOSITY": 24,
+   "BREVITY": 100
+  },
+  "verdict": 47,
+  "band": "WEAK",
+  "formula": "The Impossible Claim"
+ },
+ {
+  "hook": "10 tries, 10 different answers, and not one was right. We asked an AI model to spell mountain backwards.",
+  "properties": {
+   "SPECIFICITY": 90,
+   "ADDRESS": 26,
+   "STAKES": 36,
+   "CURIOSITY": 24,
+   "BREVITY": 100
+  },
+  "verdict": 43,
+  "band": "WEAK",
+  "formula": "The List"
+ },
+ {
+  "hook": "Can an AI spell mountain backwards? We asked one model 10 times and got 10 different answers, none of them right.",
+  "properties": {
+   "SPECIFICITY": 90,
+   "ADDRESS": 26,
+   "STAKES": 36,
+   "CURIOSITY": 24,
+   "BREVITY": 100
+  },
+  "verdict": 43,
+  "band": "WEAK",
+  "formula": "The Question"
+ }
+]
