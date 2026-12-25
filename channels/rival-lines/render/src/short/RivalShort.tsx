@@ -103,7 +103,7 @@ const FigureArt: React.FC<{ id: keyof RivalShortProps["players"]; size: number }
     const fr = pl.B.frames;
     let best = fr[0];
     for (const f of fr) { if (f <= frame) best = f; else break; }
-    return <Img src={staticFile(`${pl.B.dir}/f${String(best).padStart(5, "0")}.png`)} style={{ width: size, height: size, display: "block" }} />;
+    return <Img src={staticFile(`${pl.B.dir}/f${String(best).padStart(5, "0")}.webp`)} style={{ width: size, height: size, display: "block" }} />;
   }
   // C: the photo cut-out. It cannot act, so it breathes and leans with the same performance keys, kept small.
   const k = perfAt(p.timeline.performance[id], t);

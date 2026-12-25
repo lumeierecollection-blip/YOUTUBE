@@ -29,7 +29,7 @@ for (const [id, p] of Object.entries(cfg.players)) {
   if (treatment === "B") {
     const fd = path.join(d, "B-frames"), meta = JSON.parse(fs.readFileSync(path.join(fd, "frames.json"), "utf8"));
     fs.mkdirSync(path.join(o, "B"), { recursive: true });
-    for (const f of meta.frames) { const n = `f${String(f).padStart(5, "0")}.png`; fs.copyFileSync(path.join(fd, n), path.join(o, "B", n)); }
+    for (const f of meta.frames) { const n = `f${String(f).padStart(5, "0")}.webp`; fs.copyFileSync(path.join(fd, n), path.join(o, "B", n)); }
     entry.B = { dir: `players/${id}/B`, frames: meta.frames.sort((a, b) => a - b) };
   }
   players[id] = entry;

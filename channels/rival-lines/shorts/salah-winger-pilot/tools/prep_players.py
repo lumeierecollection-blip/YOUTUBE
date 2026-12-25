@@ -297,6 +297,10 @@ for pid, p in CFG["players"].items():
     head[int(neck_cut):, :] = 0
     head = cv2.morphologyEx(head, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
     head = cv2.dilate(head, np.ones((5, 5), np.uint8)) & (alpha > 30).astype(np.uint8) * 255
+    n_, lab_, st_, _ = cv2.connectedComponentsWithStats((head > 0).astype(np.uint8))
+    if n_ > 2:  # stray specks of "hair" elsewhere would float when the head turns
+        big = 1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))
+        head = np.where(lab_ == big, head, 0).astype(np.uint8)
     hx = float(np.mean(np.where(head > 0)[1])) if head.any() else N / 2
     info.update({"head_centre_x": hx, "head_top": top_y, "neck_cut": neck_cut, "eyes_usable": eyes})
 

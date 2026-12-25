@@ -160,6 +160,9 @@ def eye_at(t):
 
 total = int(math.ceil((timeline["duration"] + 1.2) * fps))
 todo = [f for f in range(total) if any(a - 0.5 <= f / fps <= b + 0.5 for a, b in win)]
+if os.environ.get("ONLY_T"):  # local preview: just the frames for these seconds
+    want = {round(float(x) * fps) for x in os.environ["ONLY_T"].split(",")}
+    todo = [f for f in todo if f in want]
 
 
 def one(f):
@@ -167,7 +170,8 @@ def one(f):
     p = perf_at(t)
     s = settings(yaw=p["yaw"], pitch=p["pitch"], roll=p["roll"] + 0.6 * math.sin(t * 2 * math.pi / 4.2 + seed),
                  smile=p["smile"], eye=eye_at(t), breath=0.5 + 0.5 * math.sin(t * 2 * math.pi / 3.6 + seed))
-    frame(s).save(os.path.join(out, f"f{f:05d}.png"), compress_level=2)
+    # WebP with alpha at 1040 px: the puppet is never shown larger than ~1060 px, and 2,500 PNGs would be ~1.5 GB
+    frame(s).resize((1040, 1040), Image.LANCZOS).save(os.path.join(out, f"f{f:05d}.webp"), quality=90, method=4)
     return f
 
 

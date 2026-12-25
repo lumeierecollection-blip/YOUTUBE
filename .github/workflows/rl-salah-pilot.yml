@@ -14,7 +14,17 @@ concurrency: { group: rl-salah-pilot, cancel-in-progress: false }
 env:
   PILOT: channels/rival-lines/shorts/salah-winger-pilot
 jobs:
+  mode:
+    runs-on: ubuntu-latest
+    outputs: { mode: "${{ steps.m.outputs.mode }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "channels/rival-lines/shorts/salah-winger-pilot/run-request.json" }
+      - id: m
+        run: echo "mode=$(jq -r .mode $PILOT/run-request.json)" >> "$GITHUB_OUTPUT"
   run:
+    needs: mode
+    if: needs.mode.outputs.mode != 'render'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -58,3 +68,121 @@ jobs:
           bash $PILOT/tools/seal.sh $W/audio /tmp/sealed voice
           cp $W/audio/timing.json $W/audio/timeline.json /tmp/sealed/
           bash $PILOT/tools/publish-data.sh /tmp/sealed "voice-${{ github.run_id }}" "voice ${{ github.run_id }}"
+
+  # ===================== full pilot render: voice -> assets -> Live2D frames -> three versions -> QA -> sealed =====================
+  voice:
+    needs: mode
+    if: needs.mode.outputs.mode == 'render'
+    runs-on: ubuntu-latest
+    env: { TTS_RATE: "+35%", TTS_BEAT_GAP: "0.12" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip3 install --quiet edge-tts
+          W=/tmp/voice; mkdir -p $W; cp $PILOT/script.json $W/
+          python3 channels/rival-lines/scripts/tts-beats.py $W en-GB-RyanNeural
+          node $PILOT/tools/resolve-timeline.mjs $W/audio/timing.json $PILOT/performance.json $W/audio/timeline.json
+          curl -sSL -A "Mozilla/5.0" -o $W/audio/music.mp3 "https://prod-1.storage.jamendo.com/?trackid=1199522&format=mp32"
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: /tmp/voice/audio, retention-days: 2 }
+
+  assets:
+    needs: voice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: /tmp/audio }
+      - name: Install (MediaPipe, rembg, OpenCV, image2live2d pinned, animeStudio)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgles2 ffmpeg
+          pip install --quiet mediapipe rembg onnxruntime opencv-contrib-python-headless pillow numpy pydantic psd-tools triangle
+          git clone -q https://github.com/Wzhang3912/image2live2d /tmp/i2l && git -C /tmp/i2l checkout -q 714e7cc9191f1ef6c9a1732c80e8b566ec127d6b
+          pip install --quiet --no-deps -e /tmp/i2l
+          cd channels/rival-lines/render && (npm install --no-audit --no-fund || npm install --no-audit --no-fund)
+      - name: Prepare players (C cutout, A art + rig, B layers)
+        run: |
+          python $PILOT/tools/prep_players.py $PILOT/players.json /tmp/assets
+          cp $PILOT/tools/toon-build.mjs channels/rival-lines/render/
+          for p in salah giggs ronaldo; do (cd channels/rival-lines/render && node toon-build.mjs /tmp/assets $p /tmp/audio/timeline.json); done
+          for p in salah giggs ronaldo; do python $PILOT/tools/live2d_frames.py poses /tmp/assets $p /tmp/assets/$p/B-poses; done
+          rm -rf /tmp/assets/_models
+      - uses: actions/upload-artifact@v4
+        with: { name: assets, path: /tmp/assets, retention-days: 2 }
+
+  live2d:
+    needs: [voice, assets]
+    runs-on: ubuntu-latest
+    strategy: { matrix: { player: [salah, giggs, ronaldo] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: /tmp/audio }
+      - uses: actions/download-artifact@v4
+        with: { name: assets, path: /tmp/assets }
+      - run: |
+          pip install --quiet opencv-contrib-python-headless pillow numpy pydantic psd-tools triangle
+          git clone -q https://github.com/Wzhang3912/image2live2d /tmp/i2l && git -C /tmp/i2l checkout -q 714e7cc9191f1ef6c9a1732c80e8b566ec127d6b
+          pip install --quiet --no-deps -e /tmp/i2l
+          python $PILOT/tools/live2d_frames.py frames /tmp/assets ${{ matrix.player }} /tmp/audio/timeline.json /tmp/bf/${{ matrix.player }}/B-frames 30
+      - uses: actions/upload-artifact@v4
+        with: { name: "bframes-${{ matrix.player }}", path: /tmp/bf, retention-days: 2 }
+
+  render:
+    needs: [voice, assets, live2d]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { treatment: [A, B, C] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: /tmp/audio }
+      - uses: actions/download-artifact@v4
+        with: { name: assets, path: /tmp/assets }
+      - uses: actions/download-artifact@v4
+        if: matrix.treatment == 'B'
+        with: { pattern: "bframes-*", path: /tmp/assets, merge-multiple: true }
+      - name: Render version ${{ matrix.treatment }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq fonts-dejavu-core
+          cd channels/rival-lines/render && (npm install --no-audit --no-fund || npm install --no-audit --no-fund) && cd -
+          node $PILOT/tools/build-props.mjs ${{ matrix.treatment }} /tmp/audio/timeline.json /tmp/audio /tmp/assets $PILOT/players.json /tmp/pub /tmp/props.json
+          cd channels/rival-lines/render && MODE=full CONCURRENCY=3 node render-short.mjs /tmp/pub /tmp/props.json /tmp/out && cd -
+          O=/tmp/review/${{ matrix.treatment }}; mkdir -p $O
+          cp /tmp/out/short.mp4 $O/version-${{ matrix.treatment }}.mp4
+          bash $PILOT/tools/qa.sh $O/version-${{ matrix.treatment }}.mp4 $O ${{ matrix.treatment }}
+      - name: Seal (the video is unreleased; the repo is public)
+        run: bash $PILOT/tools/seal.sh /tmp/review/${{ matrix.treatment }} /tmp/sealed version-${{ matrix.treatment }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "sealed-${{ matrix.treatment }}", path: /tmp/sealed, retention-days: 2 }
+
+  publish:
+    needs: [assets, render]
+    if: always() && needs.assets.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "sealed-*", path: /tmp/sealed, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: assets, path: /tmp/assets }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: /tmp/audio }
+      - name: Seal the shared assets, publish everything to rl-salah-pilot-data
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/shared && cp -r /tmp/assets /tmp/shared/assets && cp -r /tmp/audio /tmp/shared/audio
+          bash $PILOT/tools/seal.sh /tmp/shared /tmp/sealed shared
+          ls -la /tmp/sealed
+          bash $PILOT/tools/publish-data.sh /tmp/sealed "render-${{ github.run_id }}" "pilot render ${{ github.run_id }}"
