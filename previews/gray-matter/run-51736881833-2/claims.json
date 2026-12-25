@@ -1,0 +1,110 @@
+[
+  {
+    "claim_id": "W1",
+    "claim": "Waking up brings back consciousness quickly, but alertness returns more slowly, 20 to 30 minutes later.",
+    "source_id": "balkin2002",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core",
+    "published": "2002",
+    "excerpt": "Awakening from sleep entails rapid re-establishment of consciousness followed by the relatively slow (20-30 min later) re-establishment of alertness",
+    "confidence": "medium",
+    "context": "One PET study, awakenings from stage 2 sleep.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "W2",
+    "claim": "Some features of sleep persist after the point of awakening.",
+    "source_id": "trotti2017",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Waking%20up%20is%20the%20hardest%20thing%20I%20do%20all%20day%22&format=json&resultType=core",
+    "published": "2017",
+    "excerpt": "Although the precise substrate of sleep inertia is unknown, electroencephalographic, evoked potential, and neuroimaging studies suggest the persistence of some features of sleep beyond the point of awakening.",
+    "confidence": "medium",
+    "context": "Review.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "W3",
+    "claim": "On waking, blood flow returned first in deep central regions such as the brainstem and thalamus.",
+    "source_id": "balkin2002",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core",
+    "published": "2002",
+    "excerpt": "Cerebral blood flow (CBF) was most rapidly re-established in centrencephalic regions (e.g. brainstem and thalamus), suggesting that the reactivation of these regions underlies the re-establishment of conscious awareness.",
+    "confidence": "medium",
+    "context": "One PET study. Region outlines on screen are approximate.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "W4",
+    "claim": "Over the next 15 minutes awake, blood flow rose mainly in the front of the cortex.",
+    "source_id": "balkin2002",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core",
+    "published": "2002",
+    "excerpt": "Across the ensuing 15 min of wakefulness, further increases in CBF were evident primarily in anterior cortical regions, suggesting that the dissipation of sleep inertia effects (post-awakening performance and alertness deficits) is effected by reactivation of these regions.",
+    "confidence": "medium",
+    "context": "One PET study.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "W5",
+    "claim": "Sleep inertia, the grogginess on waking, comes with significant drops in cognitive performance that fade with time awake.",
+    "source_id": "hilditch2019",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia:%20current%20insights%22&format=json&resultType=core",
+    "published": "2019",
+    "excerpt": "Sleep inertia, or the grogginess felt upon awakening, is associated with significant cognitive performance decrements that dissipate as time awake increases.",
+    "confidence": "high",
+    "context": "Review of laboratory and real-world studies.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "W6",
+    "claim": "Five minutes after waking from a nap, people did worse on a subtraction task.",
+    "source_id": "vallat2019",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core",
+    "published": "2019",
+    "excerpt": "Our results showed impaired performance at the DST at awakening and an intrusion of sleep-specific features (spectral power and functional connectivity) into wakefulness brain activity",
+    "confidence": "medium",
+    "context": "34 participants; descending subtraction task 5 and 25 minutes after a 45-minute nap.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "W7",
+    "claim": "Waking abruptly from slow-wave (deep) sleep produces more sleep inertia than waking from lighter sleep.",
+    "source_id": "tassi2000",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core",
+    "published": "2000",
+    "excerpt": "Abrupt awakening during a slow wave sleep (SWS) episode produces more sleep inertia than awakening in stage 1 or 2, REM sleep being intermediate.",
+    "confidence": "high",
+    "context": "Review.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "W8",
+    "claim": "Waking from deep (N3) sleep caused the strongest brain changes.",
+    "source_id": "vallat2019",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core",
+    "published": "2019",
+    "excerpt": "Awakening in N3 (deep) sleep induced the most robust changes and was characterized by a global loss of brain functional segregation between task-positive (dorsal attention, salience, sensorimotor) and task-negative (default mode) networks.",
+    "confidence": "medium",
+    "context": "One study.",
+    "contradictory_evidence": [],
+    "editorial_status": "correlation"
+  },
+  {
+    "claim_id": "W9",
+    "claim": "Without major sleep loss, sleep inertia rarely lasts more than 30 minutes, though studies range from 1 minute to 4 hours.",
+    "source_id": "tassi2000",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core",
+    "published": "2000",
+    "excerpt": "Depending on the studies, it can last from 1 min to 4 h. However, in the absence of major sleep deprivation, the duration of sleep inertia rarely exceeds 30 min.",
+    "confidence": "high",
+    "context": "Review.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  }
+]
