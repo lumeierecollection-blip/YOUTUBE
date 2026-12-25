@@ -17,12 +17,14 @@ env:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: { steps: "${{ steps.m.outputs.steps }}" }
+    outputs: { steps: "${{ steps.m.outputs.steps }}", variants: "${{ steps.m.outputs.variants }}" }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "channels/rival-lines/shorts/salah-winger-pilot/sound-pacing/run-request.json" }
       - id: m
-        run: echo "steps=$(jq -c .steps $SP/run-request.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "steps=$(jq -c .steps $SP/run-request.json)" >> "$GITHUB_OUTPUT"
+          echo "variants=$(jq -c '.variants // ["existing","fit","natural"]' $SP/run-request.json)" >> "$GITHUB_OUTPUT"
 
   # ---------- Task A: Sonniss index (names and offsets only) ----------
   index:
@@ -51,15 +53,17 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip3 install --quiet edge-tts num2words faster-whisper
-          for v in existing fit natural; do mkdir -p /tmp/voice/$v; cp $PILOT/script.json /tmp/voice/$v/; done
-          # existing = the pilot's own settings, unchanged script and tool
-          TTS_RATE=+35% TTS_BEAT_GAP=0.12 python3 channels/rival-lines/scripts/tts-beats.py /tmp/voice/existing en-GB-RyanNeural
-          python3 channels/rival-lines/scripts/tts-paced.py /tmp/voice/fit $SP/pacing.json fit
-          python3 channels/rival-lines/scripts/tts-paced.py /tmp/voice/natural $SP/pacing.json natural
-          for v in existing fit natural; do
+          VARS=$(jq -r '(.variants // ["existing","fit","natural"]) + [.sync_voice // "fit"] | unique | join(" ")' $SP/run-request.json)
+          args=()
+          for v in $VARS; do
+            mkdir -p /tmp/voice/$v; cp $PILOT/script.json /tmp/voice/$v/
+            # existing = the pilot's own settings, unchanged script and tool
+            if [ "$v" = existing ]; then TTS_RATE=+35% TTS_BEAT_GAP=0.12 python3 channels/rival-lines/scripts/tts-beats.py /tmp/voice/existing en-GB-RyanNeural
+            else python3 channels/rival-lines/scripts/tts-paced.py /tmp/voice/$v $SP/pacing.json $v; fi
             node $PILOT/tools/resolve-timeline.mjs /tmp/voice/$v/audio/timing.json $PILOT/performance.json /tmp/voice/$v/audio/timeline.json
+            args+=("$v=/tmp/voice/$v/audio")
           done
-          python3 channels/rival-lines/scripts/pacing-report.py $PILOT/script.json /tmp/voice/report existing=/tmp/voice/existing/audio fit=/tmp/voice/fit/audio natural=/tmp/voice/natural/audio
+          python3 channels/rival-lines/scripts/pacing-report.py $PILOT/script.json /tmp/voice/report "${args[@]}"
       - uses: actions/upload-artifact@v4
         with: { name: voice, path: /tmp/voice, retention-days: 1 }
 
@@ -86,7 +90,7 @@ jobs:
     if: contains(fromJSON(needs.plan.outputs.steps), 'render')
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { variant: [existing, fit, natural] } }
+    strategy: { fail-fast: false, matrix: { variant: "${{ fromJSON(needs.plan.outputs.variants) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -184,16 +188,18 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq fonts-dejavu-core
           mkdir -p /tmp/plain /tmp/media
           cp -r /tmp/voice/report /tmp/plain/
-          for v in existing fit natural; do cp /tmp/voice/$v/audio/timing.json /tmp/plain/timing-$v.json; cp /tmp/voice/$v/audio/narration.mp3 /tmp/media/narration-$v.mp3; done
-          if [ -f /tmp/review/existing/narration-only-existing.mp4 ]; then
+          for d in /tmp/voice/*/audio; do v=$(basename $(dirname $d)); cp $d/timing.json /tmp/plain/timing-$v.json; cp $d/narration.mp3 /tmp/media/narration-$v.mp3; done
+          if ls /tmp/review/*/narration-only-*.mp4 >/dev/null 2>&1; then
             cp -r /tmp/review /tmp/media/review
-            d() { jq -r .duration /tmp/voice/$1/audio/timing.json; }
-            L1=$(printf '1  EXISTING PACING\n+35%% throughout, 0.12 s gaps\n%s s' "$(d existing)")
-            L2=$(printf '2  NEW PACING, FITS 35 S\nrate and pauses by sentence\n%s s' "$(d fit)")
-            L3=$(printf '3  NEW PACING, NATURAL\nslower, longer pauses\n%s s' "$(d natural)")
-            args=("$L1|/tmp/review/existing/narration-only-existing.mp4" "$L2|/tmp/review/fit/narration-only-fit.mp4" "$L3|/tmp/review/natural/narration-only-natural.mp4")
+            declare -A T=([existing]="EXISTING PACING|+35% throughout, 0.12 s gaps" [fit]="NEW PACING, FITS 35 S|rate and pauses set per sentence" [natural]="NEW PACING, NATURAL|slower, longer pauses" [british]="NATURAL BRITISH PACE|unhurried documentary read")
+            args=(); i=1
+            for v in $(jq -r '.variants // ["existing","fit","natural"] | .[]' $SP/run-request.json); do
+              f=/tmp/review/$v/narration-only-$v.mp4; [ -f "$f" ] || continue
+              len=$(jq -r '.duration_s|tonumber|.*10|round/10' /tmp/review/$v/qa.json 2>/dev/null || echo "?")
+              t="${T[$v]:-$v|}"; args+=("$(printf '%s  %s\n%s\n%s s' "$i" "${t%%|*}" "${t#*|}" "$len")|$f"); i=$((i+1))
+              cp /tmp/review/$v/qa.json /tmp/plain/qa-$v.json 2>/dev/null || true
+            done
             bash $SP/tools/compare.sh /tmp/media/narration-comparison.mp4 "${args[@]}"
-            for v in existing fit natural; do cp /tmp/review/$v/qa.json /tmp/plain/qa-$v.json 2>/dev/null || true; done
           fi
           bash $PILOT/tools/seal.sh /tmp/media /tmp/plain/sealed narration
           bash $SP/tools/publish.sh /tmp/plain "narration-${{ github.run_id }}" "narration comparison ${{ github.run_id }}"

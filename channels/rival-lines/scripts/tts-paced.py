@@ -1,5 +1,5 @@
 """Paced narration for Rival Lines: one TTS call per sentence, rate and pitch by the sentence's role, pauses by what follows.
-usage: python tts-paced.py <episode_dir> <pacing.json> <fit|natural> [profile.json]
+usage: python tts-paced.py <episode_dir> <pacing.json> <fit|natural|british> [profile.json]
 Reads <episode_dir>/script.json (the approved text, never changed here), writes <episode_dir>/audio/narration.mp3 and
 audio/timing.json in the same format as tts-beats.py (beats with t0/t1 and word times relative to the beat), plus a
 'sentences' list (role, rate, pause after) for the pacing report. Graphics and captions are cued from those word times, so they
@@ -18,7 +18,7 @@ profile = json.load(open(sys.argv[4] if len(sys.argv) > 4 else os.path.join(here
 pacing = json.load(open(pacing_path))
 script = json.load(open(os.path.join(ep, "script.json"), encoding="utf8"))
 voice = os.environ.get("TTS_VOICE", profile["voice"])
-P = profile["pauses_s"]; scale = P["natural_scale"] if variant == "natural" else 1.0
+P = profile["pauses_s"]; scale = P.get(f"{variant}_scale", 1.0)
 out_dir = os.path.join(ep, "audio"); os.makedirs(out_dir, exist_ok=True)
 
 
