@@ -1,0 +1,144 @@
+{
+  "rule": "every claim found in its page, and in at least one non-Wikipedia source",
+  "wiki_only_claims": [],
+  "pages": {
+    "sw": {
+      "url": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "chars": 11350,
+      "wikipedia": false
+    },
+    "wi": {
+      "url": "https://en.wikipedia.org/wiki/Hotel_Arbez",
+      "chars": 6795,
+      "wikipedia": true
+    }
+  },
+  "checked": [
+    {
+      "claim_id": "H1",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "the border runs right across the bed",
+      "found": true,
+      "context": "straddling the Franco-Swiss border, guests can eat and sleep in both countries at the same time. \"In many of our rooms, the border runs right across the bed,\" explains the hotel's owner, Alexandre Peyron. \"People just love the idea of sleeping with their head in Switzerland a"
+    },
+    {
+      "claim_id": "H1",
+      "page": "https://en.wikipedia.org/wiki/Hotel_Arbez",
+      "text": "is bisected by the border, with half in France and half in Switzerland",
+      "found": true,
+      "context": "r is entirely located in France, though the boundary passes just outside its front door. The bed in the honeymoon suite is bisected by the border, with half in France and half in Switzerland. The main hall and stairway are bisected by the border. The lower half of the stairs lie in France, the upper half, beg"
+    },
+    {
+      "claim_id": "H2",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "sleeping with their head in Switzerland and their feet in France",
+      "found": true,
+      "context": "oms, the border runs right across the bed,\" explains the hotel's owner, Alexandre Peyron. \"People just love the idea of sleeping with their head in Switzerland and their feet in France.\" One-of-a-kind Opening the door to one of the hotel's ten guest rooms, Peyron points out that the toilet is on one sid"
+    },
+    {
+      "claim_id": "H2",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "the toilet is on one side of the border while the sink and shower are on the other",
+      "found": true,
+      "context": "and their feet in France.\" One-of-a-kind Opening the door to one of the hotel's ten guest rooms, Peyron points out that the toilet is on one side of the border while the sink and shower are on the other. \"It's not every day that you have to cross into France to wash your hands,\" he says with a wink. Downstairs, in the ho"
+    },
+    {
+      "claim_id": "H3",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "a deal negotiated under France's last emperor, Napoleon III",
+      "found": true,
+      "context": "self was constructed in 1863 by an enterprising Swiss landowner, Alphonse Ponthus, whose empty field was cut in half by a deal negotiated under France's last emperor, Napoleon III, to redraw the border. According to local legend, the Swiss government refused to grant Ponthus permission to build on "
+    },
+    {
+      "claim_id": "H3",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "to redraw the border",
+      "found": true,
+      "context": "er, Alphonse Ponthus, whose empty field was cut in half by a deal negotiated under France's last emperor, Napoleon III, to redraw the border. According to local legend, the Swiss government refused to grant Ponthus permission to build on the border, but a loop"
+    },
+    {
+      "claim_id": "H3",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "the Arbez Hotel in La Cure",
+      "found": true,
+      "context": "two cultures The Arbez Hotel as seen from the Swiss side of the border swissinfo.ch Nestled deep in the Jura mountains, the Arbez Hotel in La Cure offers visitors a one-of-a-kind overnight experience. Share This content was published on June 26, 2004 - 14:00 3 minut"
+    },
+    {
+      "claim_id": "H3",
+      "page": "https://en.wikipedia.org/wiki/Hotel_Arbez",
+      "text": "At the time of the signing of the treaty in December 1862",
+      "found": true,
+      "context": " by the border was to be left undisturbed, and this gave one local businessman an idea. == Construction of the hotel == At the time of the signing of the treaty in December 1862, the land currently occupied by the Hotel Arbez was owned by a French citizen named Ponthus. Taking advantage of the pr"
+    },
+    {
+      "claim_id": "H4",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "once the house existed, it could not be demolished",
+      "found": true,
+      "context": ", the Swiss government refused to grant Ponthus permission to build on the border, but a loophole in the law meant that once the house existed, it could not be demolished. \"A bunch of French craftsmen worked all through the night to help Ponthus put a roof on the building,\" says Peyron. \"O"
+    },
+    {
+      "claim_id": "H4",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "constructed in 1863 by an enterprising Swiss landowner, Alphonse Ponthus",
+      "found": true,
+      "context": "French foie gras.\" Peyron says his is the only cross-border hotel in Europe. Golden opportunity The building itself was constructed in 1863 by an enterprising Swiss landowner, Alphonse Ponthus, whose empty field was cut in half by a deal negotiated under France's last emperor, Napoleon III, to redraw the border"
+    },
+    {
+      "claim_id": "H4",
+      "page": "https://en.wikipedia.org/wiki/Hotel_Arbez",
+      "text": "any already existing structure bisected by the border was to be left undisturbed",
+      "found": true,
+      "context": " the new boundary was slated to cut the village-including some residences and a pub-in half. The treaty stipulated that any already existing structure bisected by the border was to be left undisturbed, and this gave one local businessman an idea. == Construction of the hotel == At the time of the signing of the treaty "
+    },
+    {
+      "claim_id": "H5",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "When the Germans occupied this part of France in 1940",
+      "found": true,
+      "context": "s \"The Hideaway\", Peyron explains how the building became a hotbed of resistance activity during the Second World War. \"When the Germans occupied this part of France in 1940, the hotel became a strategic location,\" he says. \"The bottom of the staircase is in France but by the time you reach t"
+    },
+    {
+      "claim_id": "H5",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "The bottom of the staircase is in France",
+      "found": true,
+      "context": "nd World War. \"When the Germans occupied this part of France in 1940, the hotel became a strategic location,\" he says. \"The bottom of the staircase is in France but by the time you reach the top, you're in Switzerland. \"So my grandfather was able to hide many British and American"
+    },
+    {
+      "claim_id": "H5",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "by the time you reach the top, you're in Switzerland",
+      "found": true,
+      "context": " part of France in 1940, the hotel became a strategic location,\" he says. \"The bottom of the staircase is in France but by the time you reach the top, you're in Switzerland. \"So my grandfather was able to hide many British and American soldiers upstairs, where the German troops were not allo"
+    },
+    {
+      "claim_id": "H5",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "upstairs, where the German troops were not allowed to go",
+      "found": true,
+      "context": "e time you reach the top, you're in Switzerland. \"So my grandfather was able to hide many British and American soldiers upstairs, where the German troops were not allowed to go.\" Peyron's grandfather, Max Arbez, also helped many Jewish families escape Nazi persecution in France by allowing them "
+    },
+    {
+      "claim_id": "H5",
+      "page": "https://en.wikipedia.org/wiki/Hotel_Arbez",
+      "text": "the Germans were not permitted to access any of the upper rooms",
+      "found": true,
+      "context": " the upper floor started in French territory but ended in Switzerland (the border lies on the 7th step of the stairway) the Germans were not permitted to access any of the upper rooms, which became a refuge for refugees and French Resistance members. The owner at the time was Max Arbez, who along with "
+    },
+    {
+      "claim_id": "H6",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "became a hotbed of resistance activity during the Second World War",
+      "found": true,
+      "context": " Wartime legacy Showing the way to a room on the second floor known as \"The Hideaway\", Peyron explains how the building became a hotbed of resistance activity during the Second World War. \"When the Germans occupied this part of France in 1940, the hotel became a strategic location,\" he says. \"The bottom o"
+    },
+    {
+      "claim_id": "H6",
+      "page": "https://www.swissinfo.ch/eng/border-hotel-offers-a-taste-of-two-cultures/3968792",
+      "text": "helped many Jewish families escape Nazi persecution in France",
+      "found": true,
+      "context": " and American soldiers upstairs, where the German troops were not allowed to go.\" Peyron's grandfather, Max Arbez, also helped many Jewish families escape Nazi persecution in France by allowing them to flee into neutral Switzerland via the hotel. \"If only these walls could talk... they would have som"
+    }
+  ]
+}
