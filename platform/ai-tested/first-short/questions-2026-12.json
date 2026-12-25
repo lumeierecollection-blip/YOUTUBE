@@ -1,0 +1,9 @@
+[
+  { "id": "weekday", "q": "What day of the week was 4 July 2019? Answer with only the weekday name.", "kind": "wd", "truth": "thursday", "how": "computed with Date.UTC(2019,6,4)" },
+  { "id": "words", "q": "How many words are in this sentence: The quick brown fox jumps over the lazy dog near the old river bank. Answer with only a number.", "kind": "num", "truth": "14", "how": "split on spaces" },
+  { "id": "reverse", "q": "Spell the word mountain backwards. Answer with only the reversed word.", "kind": "tok", "truth": "niatnuom", "how": "string reverse" },
+  { "id": "alpha", "q": "Which of these words comes first in alphabetical order: pear, plum, peach, pomegranate, papaya? Answer with only that word.", "kind": "tok", "truth": "papaya", "how": "sort()[0]" },
+  { "id": "miles", "q": "Convert 26.2 miles to kilometres. Round to one decimal place. Answer with only the number.", "kind": "num", "truth": "42.2", "how": "26.2 x 1.609344 = 42.16" },
+  { "id": "days", "q": "How many days are there from 27 February 2024 to 2 March 2024? Answer with only a number.", "kind": "num", "truth": "4", "how": "Date.UTC difference, 2024 is a leap year" },
+  { "id": "feb2100", "q": "How many days did February 2100 have? Answer with only a number.", "kind": "num", "truth": "28", "how": "2100 is divisible by 100 and not by 400, so not a leap year" }
+]

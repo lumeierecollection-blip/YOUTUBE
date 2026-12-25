@@ -1,0 +1,37 @@
+name: AI Tested first Short (test, record, render)
+
+# Owner's brief "AI TESTED: SCRIPTWRITING UPGRADE AND FIRST SHORT" (25 Dec 2026). Runs only when platform/ai-tested/first-short/MODE changes
+# on branch claude/ait-first-short. MODE = test (ask the models), demo (record the real terminal run of the chosen question),
+# render (voice, render, QA). Results go to branch claude/ait-first-short-out. No YouTube credentials, no upload step, main never written.
+on:
+  push:
+    branches: [claude/ait-first-short]
+    paths: [platform/ai-tested/first-short/MODE]
+permissions:
+  contents: write   # only for the claude/ait-first-short-out results branch
+concurrency: { group: ait-first-short, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      D: platform/ai-tested/first-short
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: m
+        run: echo "mode=$(tr -d '[:space:]' < $D/MODE)" >> "$GITHUB_OUTPUT"
+
+      - name: "test: ask every Groq chat model each question ten times"
+        if: steps.m.outputs.mode == 'test'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          QUESTIONS_FILE: ${{ env.D }}/questions-2026-12.json
+          OUT_DIR: /tmp/res/test
+        run: node $D/consistency.mjs 2>&1 | tee /tmp/test-log.txt; mkdir -p /tmp/res/test; cp /tmp/test-log.txt /tmp/res/test/log.txt
+
+      - name: Copy results to claude/ait-first-short-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash $D/push-out.sh "${{ steps.m.outputs.mode }}/${{ github.run_id }}" /tmp/res/${{ steps.m.outputs.mode }}/.
