@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-25T05:55:32.841Z",
+  "rebuilt_at": "2026-12-25T05:55:53.130Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -118,9 +118,9 @@
     {
       "key": "hidden-past",
       "agent": "agent-hidden-past",
-      "stage": "started",
-      "status": "running",
-      "at": "2026-12-25T05:55:00.835Z",
+      "stage": "failed",
+      "status": "failed",
+      "at": "2026-12-25T05:55:52.846Z",
       "branch": "preview/hidden-past-arbez-us",
       "commit": "339ed6bd",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51735166662#artifacts)",
@@ -130,7 +130,7 @@
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "",
+      "blocker": "https://www.amusingplanet.com/2012/03/hotel-arbez-franco-suisse-located-half.html -> 403",
       "lastOk": "2026-12-23T15:22:04.669Z",
       "run": "run-51735166662-1"
     },
