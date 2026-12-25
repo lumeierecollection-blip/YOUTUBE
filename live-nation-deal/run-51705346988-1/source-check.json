@@ -1,0 +1,94 @@
+{
+  "checked": [
+    {
+      "source_id": "lyv-10q",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "fetched_at": "2026-12-25T01:57:48.788Z",
+      "status": "verified on the runner",
+      "http": 200,
+      "bytes": 1691154,
+      "excerpts": [
+        {
+          "claim_id": "L1",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L5",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L7",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L8",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L9",
+          "found": true,
+          "match": "exact"
+        }
+      ],
+      "kind": "html"
+    },
+    {
+      "source_id": "doj-termsheet",
+      "url": "https://www.justice.gov/atr/media/1443801/dl",
+      "fetched_at": "2026-12-25T01:57:49.512Z",
+      "status": "verified on the runner, except image-only pages read by eye",
+      "http": 200,
+      "bytes": 447690,
+      "excerpts": [
+        {
+          "claim_id": "L3",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L4",
+          "found": "scanned page, OCR order scrambled",
+          "match": "every word present on PDF page 3; its OCR layer scrambles the line order, so the excerpt was read from the page image (dojts-p3.jpg)"
+        }
+      ],
+      "kind": "pdf",
+      "page_text_chars": [
+        784,
+        3331,
+        2492,
+        3031,
+        3462,
+        777,
+        262,
+        591
+      ]
+    },
+    {
+      "source_id": "nyag",
+      "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-and-coalition-states-win-trial-against-live-nation-and",
+      "fetched_at": "2026-12-25T01:57:50.012Z",
+      "status": "verified on the runner",
+      "http": 200,
+      "bytes": 48038,
+      "excerpts": [
+        {
+          "claim_id": "L2",
+          "found": true,
+          "match": "exact"
+        },
+        {
+          "claim_id": "L6",
+          "found": true,
+          "match": "exact"
+        }
+      ],
+      "kind": "html"
+    }
+  ],
+  "missing": [],
+  "verified_all": true
+}
