@@ -15,10 +15,10 @@ export function reviewFrames({ video, timeline, outDir, cueFrames = {} }) {
   // every frame from 8 before to 8 after each scene boundary
   timeline.scenes.slice(1).forEach((s, i) => {
     const t0 = Math.max(0, s.start_s - 8 / 30);
-    ff(["-ss", t0.toFixed(3), "-i", video, "-frames:v", "16", "-vf", "scale=240:-1,tile=8x2:padding=4:color=0x222222", "-q:v", "4", join(dir, `transition-${i + 1}-${i + 2}.jpg`)]);
+    ff(["-ss", t0.toFixed(3), "-i", video, "-vf", "trim=end_frame=16,scale=240:-1,tile=8x2:padding=4:color=0x222222", "-frames:v", "1", "-update", "1", "-q:v", "4", join(dir, `transition-${i + 1}-${i + 2}.jpg`)]);
   });
-  for (const [name, frame] of Object.entries(cueFrames)) ff(["-ss", (frame / 30).toFixed(3), "-i", video, "-frames:v", "1", "-q:v", "3", "-vf", "scale=540:-1", join(dir, `cue-${name}.jpg`)]);
-  ff(["-ss", "0", "-i", video, "-frames:v", "1", "-q:v", "2", join(dir, "frame-one.jpg")]);
+  for (const [name, frame] of Object.entries(cueFrames)) ff(["-ss", (frame / 30).toFixed(3), "-i", video, "-frames:v", "1", "-update", "1", "-q:v", "3", "-vf", "scale=540:-1", join(dir, `cue-${name}.jpg`)]);
+  ff(["-ss", "0", "-i", video, "-frames:v", "1", "-update", "1", "-q:v", "2", join(dir, "frame-one.jpg")]);
   return dir;
 }
 

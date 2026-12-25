@@ -42,14 +42,14 @@ function Party({ t, cx, cy, label, border, appear = -10, dx = 0, rot = 0, childr
   return <div style={abs(cx - BOX.w / 2 + dx, cy - BOX.h / 2, BOX.w, BOX.h, { opacity: a, transform: `scale(${mix(0.9, 1, a)}) rotate(${rot}deg)`, boxSizing: "border-box", border: `3px solid ${border || t.rule}`, borderRadius: 14, background: t.bg2, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: COND, fontWeight: 700, fontSize: 56, letterSpacing: "0.02em", color: t.ink })}>{label}{children}</div>;
 }
 /** cut: frame the cut line starts drawing; undo: frame it retracts; shift: 0..1 how far the second party has moved away; venues: frame the venue tiles split off. */
-function Diagram({ t, y, cut, undo, shift = 0, venues, left = "LIVE NATION", right = "TICKETMASTER", rightNote }) {
+function Diagram({ t, y, cut, undo, shift = 0, venues, left = "LIVE NATION", right = "TICKETMASTER", rightNote, litL, litR }) {
   const f = useCurrentFrame(), lx = 290, rx = 790, back = undo === undefined ? 0 : prog(f, undo, undo + 14, E.inOut), sh = shift * (1 - back);
   const cutOn = cut !== undefined && f >= cut, cutO = 1 - back;
   const linkC = back > 0.5 ? t.ink : t.dim;
   return (<>
     <div style={abs(lx + BOX.w / 2 - 6, y - 3, rx - lx - BOX.w + 12 + 36 * sh, 6, { background: linkC, opacity: 0.9 })} />
-    <Party t={t} cx={lx} cy={y} label={left} border={venues !== undefined && f >= venues ? t.mark : t.rule} />
-    <Party t={t} cx={rx} cy={y} label={right} dx={36 * sh} rot={2 * sh} border={sh > 0.05 ? t.accent : back > 0.5 ? t.ink : t.rule} />
+    <Party t={t} cx={lx} cy={y} label={left} border={(venues !== undefined && f >= venues) || (litL !== undefined && f >= litL) ? t.mark : t.rule} />
+    <Party t={t} cx={rx} cy={y} label={right} dx={36 * sh} rot={2 * sh} border={sh > 0.05 ? t.accent : back > 0.5 ? t.ink : litR !== undefined && f >= litR ? t.mark : t.rule} />
     {cutOn && <DrawPath d={`M ${540 + 18 * sh} ${y - 120} L ${540 + 18 * sh} ${y + 120}`} from={cut} to={cut + 10} color={t.accent} width={8} dash="18 12" opacity={cutO} w={W} h={H} />}
     {rightNote && <Mono x={rx - 210} y={y + 84} w={420} size={20} color={t.ink} style={{ textAlign: "center", opacity: prog(f, rightNote.at, rightNote.at + 10, E.out) }}>{rightNote.text}</Mono>}
     {venues !== undefined && <Venues t={t} x={lx} y={y} at={venues} />}
@@ -62,11 +62,11 @@ function Venues({ t, x, y, at }) {
     <DrawPath d={`M ${x} ${y + 68} L ${x} ${y + 120}`} from={at} to={at + 6} color={t.mark} width={4} w={W} h={H} />
     {[-160, 0, 160].map((dx, i) => {
       const p = prog(f, at + 3 + i * 3, at + 17 + i * 3, E.out);
-      return <div key={i} style={abs(x + dx * p - 66, y + mix(0, 150, p) - 34, 132, 76, { opacity: p, boxSizing: "border-box", border: `3px solid ${t.mark}`, borderRadius: 10, background: t.bg2, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: 10 })}>
+      return <div key={i} style={abs(x + dx * p - 66, y + mix(0, 140, p) - 34, 132, 76, { opacity: p, boxSizing: "border-box", border: `3px solid ${t.mark}`, borderRadius: 10, background: t.bg2, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: 10 })}>
         <div style={{ width: 70, height: 34, borderRadius: "36px 36px 4px 4px", border: `3px solid ${t.mark}`, borderBottom: "none", boxSizing: "border-box" }} />
       </div>;
     })}
-    <Mono x={x - 260} y={y + 200} w={520} size={20} color={t.mark} style={{ textAlign: "center", opacity: prog(f, at + 14, at + 24, E.out) }}>Concert venues · Appendix A</Mono>
+    <Mono x={x - 260} y={y + 186} w={520} size={20} color={t.mark} style={{ textAlign: "center", opacity: prog(f, at + 14, at + 24, E.out) }}>Concert venues · Appendix A</Mono>
   </>);
 }
 
@@ -111,7 +111,7 @@ function Odometer({ t, digits, s0, x, y }) {
 function S0({ t, g0, cue, dur, d, images }) {
   const f = useCurrentFrame(), T = (g) => g - g0, c = cue.s0, img = images[d.page];
   const dv = T(c.divest), tmE = T(c.tmEnd), tm = T(c.tm);
-  const cam = camAt(f, [[0, still(1.0)], [Math.max(1, dv - 4), still(1.0)], [dv + 12, still(1.04), E.out], [dur, still(1.06), E.soft]], W, H);
+  const cam = camAt(f, [[0, still(1.0)], [Math.max(1, dv - 4), still(1.025), E.soft], [dv + 12, still(1.05), E.out], [dur, still(1.07), E.soft]], W, H);
   return (<>
     <Stage cam={cam}>
       <PageBack img={img} />
@@ -120,7 +120,7 @@ function S0({ t, g0, cue, dur, d, images }) {
       <Layer p={1.12}><Lift t={t} words={d.quote} x={70} y={780} w={940} size={58} a={dv} b={tmE} /></Layer>
       <Layer p={1}>
         <Mono x={70} y={985} w={940} size={20} color={t.dim} style={{ opacity: prog(f, 2, 12, E.out) }}>What the government's lawsuit asked for</Mono>
-        <Diagram t={t} y={1130} cut={dv + 2} shift={prog(f, tm, tm + 14, E.out)} />
+        <Diagram t={t} y={1130} cut={dv + 2} shift={prog(f, tm, tm + 14, E.out)} litL={T(c.live)} litR={tm} />
       </Layer>
     </Stage>
     <Kicker t={t}>United States v. Live Nation</Kicker>
@@ -165,8 +165,8 @@ function S2({ t, g0, cue, dur, d, images }) {
       <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={50} y={380} w={980} rot={1} spot={{ rects: d.rects, a: dv - 6 }} marks={[{ rects: d.rects, a: dv, b: Math.max(dv + 10, insE) }]} edge={t.rule} /></Layer>
       <Layer p={1.12}><Lift t={t} words={d.quote} x={70} y={730} w={940} size={46} a={dv} b={Math.max(dv + 12, insE)} /></Layer>
       <Layer p={1}>
-        <Mono x={70} y={985} w={940} size={20} color={t.dim}>What the settlement divests</Mono>
-        <Diagram t={t} y={1100} cut={-30} undo={ins} shift={1} venues={ve} rightNote={{ text: "Not divested", at: ins + 6 }} />
+        <Mono x={70} y={940} w={940} size={20} color={t.dim}>What the settlement divests</Mono>
+        <Diagram t={t} y={1050} cut={-30} undo={ins} shift={1} venues={ve} rightNote={{ text: "Not divested", at: ins + 6 }} />
       </Layer>
     </Stage>
     <Kicker t={t}>United States v. Live Nation</Kicker>
@@ -193,14 +193,14 @@ function S3({ t, g0, cue, dur, d, images }) {
         </div>
       </Layer>
       <Layer p={1}>
-        <div style={abs(0, 0, W, H, { transform: `translateX(${go * 110}px)` })}>
+        <div style={abs(0, 0, W, H, { transform: `translateX(${go * 36}px)` })}>
           <div style={abs(80, 1146 - 44, 88, 88, { borderRadius: 44, background: t.mark, opacity: prog(f, yk, yk + 8, E.out), transform: `scale(${mix(0.4, 1, prog(f, yk, yk + 8, E.back))})`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: COND, fontWeight: 700, fontSize: 38, color: t.bg })}>NY</div>
           {Array.from({ length: 33 }, (_, i) => { const col = i % 11, row = Math.floor(i / 11), at = n33 - 3 + i * 0.6, p = prog(f, at, at + 8, E.back), lit = prog(f, ge, ge + 10, E.out);
             return <div key={i} style={abs(196 + col * 54 - 17, 1070 + row * 76 - 17, 34, 34, { borderRadius: 17, background: mix(0, 1, lit) > 0.5 ? t.ink : t.dim, opacity: Math.min(1, p * 1.2), transform: `scale(${mix(0.2, 1, p)})` })} />; })}
           <Mono x={80} y={1262} w={700} size={20} color={t.dim} style={{ opacity: prog(f, n33 + 18, n33 + 28, E.out) }}>New York + 33 other attorneys general</Mono>
         </div>
-        <div style={abs(800, 1040, 190, 210, { opacity: 1 - 0.6 * go, transform: `translateX(${go * 20}px)`, boxSizing: "border-box", border: `4px ${struck ? "solid" : "dashed"} ${struck ? t.accent : t.dim}`, borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: COND, fontWeight: 700, fontSize: 50, lineHeight: 1.02, color: struck ? t.ink : t.dim, background: t.bg2 })}><div>DOJ</div><div>DEAL</div></div>
-        {struck && <DrawPath d="M 812 1236 L 978 1052" from={rj} to={rj + 8} color={t.accent} width={12} ease={E.out} opacity={1 - 0.6 * go} w={W} h={H} />}
+        <div style={abs(820, 1040, 190, 210, { opacity: 1 - 0.75 * go, transform: `translateY(${go * 50}px) rotate(${go * 6}deg)`, boxSizing: "border-box", border: `4px ${struck ? "solid" : "dashed"} ${struck ? t.accent : t.dim}`, borderRadius: 14, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: COND, fontWeight: 700, fontSize: 50, lineHeight: 1.02, color: struck ? t.ink : t.dim, background: t.bg2 })}><div>DOJ</div><div>DEAL</div></div>
+        {struck && <div style={abs(0, 0, W, H, { transform: `translateY(${go * 50}px)` })}><DrawPath d="M 832 1236 L 998 1052" from={rj} to={rj + 8} color={t.accent} width={12} ease={E.out} opacity={1 - 0.75 * go} w={W} h={H} /></div>}
       </Layer>
     </Stage>
     <Kicker t={t}>United States v. Live Nation</Kicker>
@@ -254,7 +254,7 @@ function S5({ t, g0, cue, dur, d, images }) {
     </Stage>
     <Kicker t={t}>United States v. Live Nation</Kicker>
     <Chip t={t} label="Live Nation's own filing" color={t.mark} />
-    <Chip t={t} label="Its position · it intends to appeal" color={t.accent} at={lg} y={1290} />
+    <div style={abs(70, 1262, 940, 50, { opacity: prog(f, inf - 4, inf + 8, E.out), display: "flex", alignItems: "center", gap: 14, fontFamily: MONO, fontWeight: 700, fontSize: 27, letterSpacing: "0.08em", textTransform: "uppercase", color: t.ink })}><span style={{ width: 16, height: 16, borderRadius: 3, background: t.accent }} />Its position · it intends to appeal</div>
     <Source t={t}>{d.source}</Source>
   </>);
 }
