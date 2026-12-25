@@ -1,0 +1,1101 @@
+{
+ "total": 29.7,
+ "shots": [
+  {
+   "id": "bed-night",
+   "beat": "P1",
+   "set": "bedroom",
+   "start": 0.12,
+   "end": 4.5745,
+   "len": 4.4545,
+   "cues": {
+    "roll": 1.98,
+    "hand": 3.49
+   },
+   "words": [
+    {
+     "text": "It's",
+     "start": 0,
+     "end": 0.616
+    },
+    {
+     "text": "one",
+     "start": 0.616,
+     "end": 0.783
+    },
+    {
+     "text": "a.m.,",
+     "start": 0.783,
+     "end": 0.951
+    },
+    {
+     "text": "and",
+     "start": 1.117,
+     "end": 1.849
+    },
+    {
+     "text": "you're",
+     "start": 1.849,
+     "end": 2.08
+    },
+    {
+     "text": "still",
+     "start": 2.08,
+     "end": 2.427
+    },
+    {
+     "text": "replaying",
+     "start": 2.427,
+     "end": 3.236
+    },
+    {
+     "text": "one",
+     "start": 3.236,
+     "end": 3.64
+    },
+    {
+     "text": "joke.",
+     "start": 3.64,
+     "end": 4.16
+    }
+   ]
+  },
+  {
+   "id": "cafe-two",
+   "beat": "P2",
+   "set": "cafe",
+   "start": 4.5745,
+   "end": 7.3022,
+   "len": 2.7277,
+   "cues": {
+    "laugh": 1.63
+   },
+   "words": [
+    {
+     "text": "Coffee",
+     "start": 0.077,
+     "end": 0.501
+    },
+    {
+     "text": "went",
+     "start": 0.501,
+     "end": 0.713
+    },
+    {
+     "text": "fine.",
+     "start": 0.713,
+     "end": 1.079
+    },
+    {
+     "text": "Easy",
+     "start": 1.56,
+     "end": 1.83
+    },
+    {
+     "text": "laughs,",
+     "start": 1.83,
+     "end": 2.176
+    },
+    {
+     "text": "a",
+     "start": 2.754,
+     "end": 2.928
+    },
+    {
+     "text": "warm",
+     "start": 2.928,
+     "end": 3.14
+    },
+    {
+     "text": "goodbye.",
+     "start": 3.14,
+     "end": 3.39
+    }
+   ]
+  },
+  {
+   "id": "street-bye",
+   "beat": "P2",
+   "set": "street",
+   "start": 7.3022,
+   "end": 8.2585,
+   "len": 0.9564,
+   "cues": {
+    "wave": 0.262
+   },
+   "words": [
+    {
+     "text": "Coffee",
+     "start": -2.651,
+     "end": -2.227
+    },
+    {
+     "text": "went",
+     "start": -2.227,
+     "end": -2.015
+    },
+    {
+     "text": "fine.",
+     "start": -2.015,
+     "end": -1.649
+    },
+    {
+     "text": "Easy",
+     "start": -1.168,
+     "end": -0.898
+    },
+    {
+     "text": "laughs,",
+     "start": -0.898,
+     "end": -0.551
+    },
+    {
+     "text": "a",
+     "start": 0.027,
+     "end": 0.2
+    },
+    {
+     "text": "warm",
+     "start": 0.2,
+     "end": 0.412
+    },
+    {
+     "text": "goodbye.",
+     "start": 0.412,
+     "end": 0.662
+    }
+   ]
+  },
+  {
+   "id": "cafe-maya",
+   "beat": "P3",
+   "set": "cafe",
+   "start": 8.2585,
+   "end": 9.506,
+   "len": 1.2475,
+   "cues": {
+    "joke": 0.516
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": 0.077,
+     "end": 0.25
+    },
+    {
+     "text": "one",
+     "start": 0.25,
+     "end": 0.616
+    },
+    {
+     "text": "joke",
+     "start": 0.616,
+     "end": 0.963
+    },
+    {
+     "text": "landed",
+     "start": 0.963,
+     "end": 1.368
+    },
+    {
+     "text": "half",
+     "start": 1.368,
+     "end": 1.926
+    },
+    {
+     "text": "a",
+     "start": 1.926,
+     "end": 2.331
+    },
+    {
+     "text": "second",
+     "start": 2.331,
+     "end": 2.658
+    },
+    {
+     "text": "late.",
+     "start": 2.658,
+     "end": 2.928
+    }
+   ]
+  },
+  {
+   "id": "cafe-theo",
+   "beat": "P3",
+   "set": "cafe",
+   "start": 9.506,
+   "end": 11.4803,
+   "len": 1.9742,
+   "cues": {
+    "smile": 1.49
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": -1.17,
+     "end": -0.997
+    },
+    {
+     "text": "one",
+     "start": -0.997,
+     "end": -0.631
+    },
+    {
+     "text": "joke",
+     "start": -0.631,
+     "end": -0.284
+    },
+    {
+     "text": "landed",
+     "start": -0.284,
+     "end": 0.12
+    },
+    {
+     "text": "half",
+     "start": 0.12,
+     "end": 0.679
+    },
+    {
+     "text": "a",
+     "start": 0.679,
+     "end": 1.083
+    },
+    {
+     "text": "second",
+     "start": 1.083,
+     "end": 1.41
+    },
+    {
+     "text": "late.",
+     "start": 1.41,
+     "end": 1.68
+    }
+   ]
+  },
+  {
+   "id": "bed-edge",
+   "beat": "P4",
+   "set": "bedroom",
+   "start": 11.4803,
+   "end": 14.9717,
+   "len": 3.4914,
+   "cues": {
+    "try1": 0.343,
+    "try2": 1.487,
+    "try3": 2.758
+   },
+   "words": [
+    {
+     "text": "So",
+     "start": 0.077,
+     "end": 0.308
+    },
+    {
+     "text": "you",
+     "start": 0.308,
+     "end": 0.443
+    },
+    {
+     "text": "rewrite",
+     "start": 0.443,
+     "end": 0.732
+    },
+    {
+     "text": "it.",
+     "start": 0.732,
+     "end": 1.002
+    },
+    {
+     "text": "A",
+     "start": 1.618,
+     "end": 1.666
+    },
+    {
+     "text": "better",
+     "start": 1.637,
+     "end": 1.888
+    },
+    {
+     "text": "line.",
+     "start": 1.888,
+     "end": 2.234
+    },
+    {
+     "text": "Then",
+     "start": 2.889,
+     "end": 2.937
+    },
+    {
+     "text": "another.",
+     "start": 2.908,
+     "end": 3.197
+    }
+   ]
+  },
+  {
+   "id": "street-walk",
+   "beat": "P5",
+   "set": "street",
+   "start": 14.9717,
+   "end": 20.8515,
+   "len": 5.8798,
+   "cues": {
+    "slow": 4.931
+   },
+   "words": [
+    {
+     "text": "Psychologists",
+     "start": 0.077,
+     "end": 0.52
+    },
+    {
+     "text": "call",
+     "start": 0.52,
+     "end": 0.925
+    },
+    {
+     "text": "this",
+     "start": 0.925,
+     "end": 1.175
+    },
+    {
+     "text": "post-event",
+     "start": 1.175,
+     "end": 1.647
+    },
+    {
+     "text": "processing.",
+     "start": 2.119,
+     "end": 2.716
+    },
+    {
+     "text": "It's",
+     "start": 3.525,
+     "end": 3.717
+    },
+    {
+     "text": "common",
+     "start": 3.717,
+     "end": 4.006
+    },
+    {
+     "text": "after",
+     "start": 4.006,
+     "end": 4.314
+    },
+    {
+     "text": "moments",
+     "start": 4.314,
+     "end": 4.68
+    },
+    {
+     "text": "that",
+     "start": 4.68,
+     "end": 4.931
+    },
+    {
+     "text": "felt",
+     "start": 4.931,
+     "end": 5.162
+    },
+    {
+     "text": "awkward.",
+     "start": 5.162,
+     "end": 5.586
+    }
+   ]
+  },
+  {
+   "id": "kitchen-theo",
+   "beat": "P6",
+   "set": "kitchen",
+   "start": 20.8515,
+   "end": 22.8502,
+   "len": 1.9987,
+   "cues": {
+    "type": 1.04
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": 0.077,
+     "end": 0.289
+    },
+    {
+     "text": "in",
+     "start": 0.289,
+     "end": 0.404
+    },
+    {
+     "text": "studies",
+     "start": 0.404,
+     "end": 0.77
+    },
+    {
+     "text": "of",
+     "start": 0.77,
+     "end": 1.04
+    },
+    {
+     "text": "real",
+     "start": 1.04,
+     "end": 1.329
+    },
+    {
+     "text": "conversations,",
+     "start": 1.329,
+     "end": 1.888
+    },
+    {
+     "text": "people",
+     "start": 2.119,
+     "end": 3.217
+    },
+    {
+     "text": "were",
+     "start": 3.217,
+     "end": 3.428
+    },
+    {
+     "text": "liked",
+     "start": 3.428,
+     "end": 3.66
+    },
+    {
+     "text": "more",
+     "start": 3.66,
+     "end": 4.103
+    },
+    {
+     "text": "than",
+     "start": 4.103,
+     "end": 4.43
+    },
+    {
+     "text": "they",
+     "start": 4.43,
+     "end": 4.546
+    },
+    {
+     "text": "guessed.",
+     "start": 4.546,
+     "end": 4.815
+    }
+   ]
+  },
+  {
+   "id": "street-phone",
+   "beat": "P6",
+   "set": "street",
+   "start": 22.8502,
+   "end": 25.8068,
+   "len": 2.9565,
+   "cues": {
+    "read": 1.33,
+    "smile": 2.347
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": -1.922,
+     "end": -1.71
+    },
+    {
+     "text": "in",
+     "start": -1.71,
+     "end": -1.594
+    },
+    {
+     "text": "studies",
+     "start": -1.594,
+     "end": -1.228
+    },
+    {
+     "text": "of",
+     "start": -1.228,
+     "end": -0.959
+    },
+    {
+     "text": "real",
+     "start": -0.959,
+     "end": -0.67
+    },
+    {
+     "text": "conversations,",
+     "start": -0.67,
+     "end": -0.111
+    },
+    {
+     "text": "people",
+     "start": 0.12,
+     "end": 1.218
+    },
+    {
+     "text": "were",
+     "start": 1.218,
+     "end": 1.43
+    },
+    {
+     "text": "liked",
+     "start": 1.43,
+     "end": 1.661
+    },
+    {
+     "text": "more",
+     "start": 1.661,
+     "end": 2.104
+    },
+    {
+     "text": "than",
+     "start": 2.104,
+     "end": 2.431
+    },
+    {
+     "text": "they",
+     "start": 2.431,
+     "end": 2.547
+    },
+    {
+     "text": "guessed.",
+     "start": 2.547,
+     "end": 2.817
+    }
+   ]
+  },
+  {
+   "id": "street-end",
+   "beat": "P7",
+   "set": "street",
+   "start": 25.8068,
+   "end": 29.7,
+   "len": 3.8932,
+   "cues": {
+    "exhale": 0.69,
+    "go": 2.746
+   },
+   "words": [
+    {
+     "text": "The",
+     "start": 0,
+     "end": 0.79
+    },
+    {
+     "text": "replay",
+     "start": 0.79,
+     "end": 1.117
+    },
+    {
+     "text": "only",
+     "start": 1.117,
+     "end": 1.926
+    },
+    {
+     "text": "shows",
+     "start": 1.926,
+     "end": 2.176
+    },
+    {
+     "text": "your",
+     "start": 2.176,
+     "end": 2.446
+    },
+    {
+     "text": "side.",
+     "start": 2.446,
+     "end": 2.889
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "P1",
+   "vo": "It's one a.m., and you're still replaying one joke.",
+   "start": 0.12,
+   "len": 4.4545,
+   "voice": "/tmp/out/voice-trim/P1.wav",
+   "voice_trim": [
+    0,
+    4.48
+   ],
+   "sound": {
+    "amb": "snd.amb.night",
+    "amb_db": -30,
+    "sfx": [
+     {
+      "id": "snd.trailer.clock_tick_loop",
+      "t": 0,
+      "db": -34,
+      "len": 3.6
+     },
+     {
+      "id": "snd.cloth.swish",
+      "w": "still",
+      "db": -23
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "It's",
+     "start": 0,
+     "end": 0.616353591160221
+    },
+    {
+     "text": "one",
+     "start": 0.616353591160221,
+     "end": 0.7829616712707181
+    },
+    {
+     "text": "a.m.,",
+     "start": 0.7829616712707181,
+     "end": 0.9505328038674032
+    },
+    {
+     "text": "and",
+     "start": 1.1171408839779005,
+     "end": 1.8490607734806628
+    },
+    {
+     "text": "you're",
+     "start": 1.8490607734806628,
+     "end": 2.080193370165746
+    },
+    {
+     "text": "still",
+     "start": 2.080193370165746,
+     "end": 2.42689226519337
+    },
+    {
+     "text": "replaying",
+     "start": 2.42689226519337,
+     "end": 3.23585635359116
+    },
+    {
+     "text": "one",
+     "start": 3.23585635359116,
+     "end": 3.640338397790055
+    },
+    {
+     "text": "joke.",
+     "start": 3.640338397790055,
+     "end": 4.160386740331492
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "vo": "Coffee went fine. Easy laughs, a warm goodbye.",
+   "start": 4.5745,
+   "len": 3.684,
+   "voice": "/tmp/out/voice-trim/P2.wav",
+   "voice_trim": [
+    0.29,
+    3.97
+   ],
+   "sound": {
+    "amb": "snd.amb.crowd_murmur",
+    "amb_db": -30,
+    "sfx": [
+     {
+      "id": "snd.foley.cup_set_down",
+      "w": "fine",
+      "db": -24
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "Coffee",
+     "start": 0.07704419889502764,
+     "end": 0.5007872928176795
+    },
+    {
+     "text": "went",
+     "start": 0.5007872928176795,
+     "end": 0.7126588397790055
+    },
+    {
+     "text": "fine.",
+     "start": 0.7126588397790055,
+     "end": 1.0786187845303865
+    },
+    {
+     "text": "Easy",
+     "start": 1.5601450276243092,
+     "end": 1.829799723756906
+    },
+    {
+     "text": "laughs,",
+     "start": 1.829799723756906,
+     "end": 2.1764986187845303
+    },
+    {
+     "text": "a",
+     "start": 2.7543301104972375,
+     "end": 2.9276795580110497
+    },
+    {
+     "text": "warm",
+     "start": 2.9276795580110497,
+     "end": 3.139551104972375
+    },
+    {
+     "text": "goodbye.",
+     "start": 3.139551104972375,
+     "end": 3.3899447513812153
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "vo": "But one joke landed half a second late.",
+   "start": 8.2585,
+   "len": 3.2218,
+   "voice": "/tmp/out/voice-trim/P3.wav",
+   "voice_trim": [
+    0.47,
+    3.67
+   ],
+   "sound": {
+    "amb": "snd.amb.crowd_murmur",
+    "amb_db": -33,
+    "sfx": [
+     {
+      "id": "snd.hit.soft",
+      "w": "late",
+      "db": -26
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": 0.07704419889502764,
+     "end": 0.2503936464088397
+    },
+    {
+     "text": "one",
+     "start": 0.2503936464088397,
+     "end": 0.6163535911602211
+    },
+    {
+     "text": "joke",
+     "start": 0.6163535911602211,
+     "end": 0.9630524861878452
+    },
+    {
+     "text": "landed",
+     "start": 0.9630524861878452,
+     "end": 1.3675345303867403
+    },
+    {
+     "text": "half",
+     "start": 1.3675345303867403,
+     "end": 1.9261049723756904
+    },
+    {
+     "text": "a",
+     "start": 1.9261049723756904,
+     "end": 2.3305870165745857
+    },
+    {
+     "text": "second",
+     "start": 2.3305870165745857,
+     "end": 2.6580248618784528
+    },
+    {
+     "text": "late.",
+     "start": 2.6580248618784528,
+     "end": 2.9276795580110493
+    }
+   ]
+  },
+  {
+   "id": "P4",
+   "vo": "So you rewrite it. A better line. Then another.",
+   "start": 11.4803,
+   "len": 3.4914,
+   "voice": "/tmp/out/voice-trim/P4.wav",
+   "voice_trim": [
+    0.23,
+    3.71
+   ],
+   "sound": {
+    "amb": "snd.amb.night",
+    "amb_db": -31,
+    "sfx": [
+     {
+      "id": "snd.foley.chair_creak",
+      "t": 0.05,
+      "db": -28
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "So",
+     "start": 0.07704419889502764,
+     "end": 0.3081767955801106
+    },
+    {
+     "text": "you",
+     "start": 0.3081767955801106,
+     "end": 0.4430041436464088
+    },
+    {
+     "text": "rewrite",
+     "start": 0.4430041436464088,
+     "end": 0.7319198895027624
+    },
+    {
+     "text": "it.",
+     "start": 0.7319198895027624,
+     "end": 1.001574585635359
+    },
+    {
+     "text": "A",
+     "start": 1.61792817679558,
+     "end": 1.6660808011049724
+    },
+    {
+     "text": "better",
+     "start": 1.6371892265193368,
+     "end": 1.8875828729281767
+    },
+    {
+     "text": "line.",
+     "start": 1.8875828729281767,
+     "end": 2.234281767955801
+    },
+    {
+     "text": "Then",
+     "start": 2.889157458563536,
+     "end": 2.9373100828729277
+    },
+    {
+     "text": "another.",
+     "start": 2.908418508287293,
+     "end": 3.1973342541436462
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "vo": "Psychologists call this post-event processing. It's common after moments that felt awkward.",
+   "start": 14.9717,
+   "len": 5.8798,
+   "voice": "/tmp/out/voice-trim/P5.wav",
+   "voice_trim": [
+    0.33,
+    6.29
+   ],
+   "sound": {
+    "amb": "snd.amb.birds_morning",
+    "amb_db": -30,
+    "footsteps": "maya"
+   },
+   "words": [
+    {
+     "text": "Psychologists",
+     "start": 0.07704419889502764,
+     "end": 0.5200483425414365
+    },
+    {
+     "text": "call",
+     "start": 0.5200483425414365,
+     "end": 0.9245303867403315
+    },
+    {
+     "text": "this",
+     "start": 0.9245303867403315,
+     "end": 1.1749240331491715
+    },
+    {
+     "text": "post-event",
+     "start": 1.1749240331491715,
+     "end": 1.6468197513812153
+    },
+    {
+     "text": "processing.",
+     "start": 2.1187154696132593,
+     "end": 2.7158080110497234
+    },
+    {
+     "text": "It's",
+     "start": 3.524772099447514,
+     "end": 3.717382596685083
+    },
+    {
+     "text": "common",
+     "start": 3.717382596685083,
+     "end": 4.006298342541436
+    },
+    {
+     "text": "after",
+     "start": 4.006298342541436,
+     "end": 4.314475138121546
+    },
+    {
+     "text": "moments",
+     "start": 4.314475138121546,
+     "end": 4.680435082872928
+    },
+    {
+     "text": "that",
+     "start": 4.680435082872928,
+     "end": 4.930828729281768
+    },
+    {
+     "text": "felt",
+     "start": 4.930828729281768,
+     "end": 5.161961325966851
+    },
+    {
+     "text": "awkward.",
+     "start": 5.161961325966851,
+     "end": 5.5857044198895025
+    }
+   ]
+  },
+  {
+   "id": "P6",
+   "vo": "But in studies of real conversations, people were liked more than they guessed.",
+   "start": 20.8515,
+   "len": 4.9553,
+   "voice": "/tmp/out/voice-trim/P6.wav",
+   "voice_trim": [
+    0.37,
+    5.37
+   ],
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -33,
+    "sfx": [
+     {
+      "id": "snd.ui.notify",
+      "w": "people",
+      "o": 0.05,
+      "db": -22
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": 0.07704419889502764,
+     "end": 0.2889157458563536
+    },
+    {
+     "text": "in",
+     "start": 0.2889157458563536,
+     "end": 0.40448204419889505
+    },
+    {
+     "text": "studies",
+     "start": 0.40448204419889505,
+     "end": 0.7704419889502762
+    },
+    {
+     "text": "of",
+     "start": 0.7704419889502762,
+     "end": 1.040096685082873
+    },
+    {
+     "text": "real",
+     "start": 1.040096685082873,
+     "end": 1.3290124309392264
+    },
+    {
+     "text": "conversations,",
+     "start": 1.3290124309392264,
+     "end": 1.8875828729281767
+    },
+    {
+     "text": "people",
+     "start": 2.1187154696132593,
+     "end": 3.216595303867403
+    },
+    {
+     "text": "were",
+     "start": 3.216595303867403,
+     "end": 3.428466850828729
+    },
+    {
+     "text": "liked",
+     "start": 3.428466850828729,
+     "end": 3.659599447513812
+    },
+    {
+     "text": "more",
+     "start": 3.659599447513812,
+     "end": 4.1026035911602206
+    },
+    {
+     "text": "than",
+     "start": 4.1026035911602206,
+     "end": 4.430041436464088
+    },
+    {
+     "text": "they",
+     "start": 4.430041436464088,
+     "end": 4.545607734806629
+    },
+    {
+     "text": "guessed.",
+     "start": 4.545607734806629,
+     "end": 4.815262430939226
+    }
+   ]
+  },
+  {
+   "id": "P7",
+   "vo": "The replay only shows your side.",
+   "start": 25.8068,
+   "len": 3.8932,
+   "voice": "/tmp/out/voice-trim/P7.wav",
+   "voice_trim": [
+    0,
+    3.16
+   ],
+   "sound": {
+    "amb": "snd.amb.birds_morning",
+    "amb_db": -31
+   },
+   "words": [
+    {
+     "text": "The",
+     "start": 0,
+     "end": 0.7897030386740331
+    },
+    {
+     "text": "replay",
+     "start": 0.7897030386740331,
+     "end": 1.1171408839779005
+    },
+    {
+     "text": "only",
+     "start": 1.1171408839779005,
+     "end": 1.9261049723756904
+    },
+    {
+     "text": "shows",
+     "start": 1.9261049723756904,
+     "end": 2.1764986187845303
+    },
+    {
+     "text": "your",
+     "start": 2.1764986187845303,
+     "end": 2.446153314917127
+    },
+    {
+     "text": "side.",
+     "start": 2.446153314917127,
+     "end": 2.889157458563536
+    }
+   ]
+  }
+ ],
+ "bed_rel_db": -25,
+ "tempo": 1.0384
+}
