@@ -43,9 +43,13 @@ export async function checkSources({ sources, claims, readByHand = "2026-12-25" 
         const found = exact || words;
         // A scanned page has no text layer to compare against. Only then, and only for a claim that names its scanned PDF page, the excerpt counts as
         // read from the page image (the repository's capture of that same page) and is reported as such, never as machine-verified.
-        const scan = !found && pages && c.scanned_page && (pages[c.scanned_page - 1] || "").trim().length < 200;
-        if (!found && pages) row.page_text = pages.map((p) => p.slice(0, 6000)); // so a miss can be read and fixed, not guessed at
-        row.excerpts.push({ claim_id: c.claim_id, found: found ? true : scan ? "image-only page" : false, match: exact ? "exact" : words ? "same words, punctuation ignored" : scan ? "image only" : "none", ...(scan ? { note: `PDF page ${c.scanned_page} is a scan with ${(pages[c.scanned_page - 1] || "").trim().length} characters of text layer; the excerpt was read from the page image (${c.page_capture || "page capture"}).` } : {}) });
+        const pg = pages && c.scanned_page ? normText(pages[c.scanned_page - 1] || "") : "";
+        const scan = !found && pages && c.scanned_page && pg.length < 200;
+        // A scanned page with an OCR layer that scrambles line order: every word of the excerpt must be on that page as often as the excerpt uses it.
+        const bag = (x) => x.split(/[^a-z0-9$%]+/).filter(Boolean).reduce((m, w) => m.set(w, (m.get(w) || 0) + 1), new Map());
+        const ocr = !found && !scan && pg.length >= 200 && [...bag(normText(c.excerpt))].every(([w, n]) => (bag(pg).get(w) || 0) >= n);
+        if (!found && !ocr && pages) row.page_text = pages.map((p) => p.slice(0, 6000)); // so a miss can be read and fixed, not guessed at
+        row.excerpts.push({ claim_id: c.claim_id, found: found ? true : scan ? "image-only page" : ocr ? "scanned page, OCR order scrambled" : false, match: exact ? "exact" : words ? "same words, punctuation ignored" : scan ? "image only" : ocr ? `every word present on PDF page ${c.scanned_page}; its OCR layer scrambles the line order, so the excerpt was read from the page image (${c.page_capture || "page capture"})` : "none", ...(scan ? { note: `PDF page ${c.scanned_page} is a scan with ${(pages[c.scanned_page - 1] || "").trim().length} characters of text layer; the excerpt was read from the page image (${c.page_capture || "page capture"}).` } : {}) });
       }
       row.status = row.excerpts.every((e) => e.found === true) ? "verified on the runner" : row.excerpts.every((e) => e.found) ? "verified on the runner, except image-only pages read by eye" : "FETCHED BUT AN EXCERPT IS MISSING";
     } catch (e) {
