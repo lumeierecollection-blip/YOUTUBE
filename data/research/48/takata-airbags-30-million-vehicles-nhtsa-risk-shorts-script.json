@@ -1,0 +1,47 @@
+{
+  "channel_id": "48",
+  "topic_slug": "takata-airbags-30-million-vehicles-nhtsa-risk",
+  "format": "shorts",
+  "hook": "NHTSA reports 30 million vehicles contain Takata inflators with desiccant that face potential degradation risks.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "NHTSA reports 30 million vehicles contain Takata inflators with desiccant that face potential degradation risks.",
+      "text_overlay": {
+        "text": "30 Million Vehicles at Risk"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Why didn't desiccant additives stop Takata inflators across 30 million vehicles from spraying metal shards?",
+      "text_overlay": {
+        "text": "NHTSA Airbag Investigation"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Honda Motor Co., Toyota Motor Corp., and Mazda Motor Corp. recalled nearly 1.3 million older vehicles.",
+      "text_overlay": {
+        "text": "Urgent Recall Action"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Honda Motor Co., Toyota Motor Corp., and Mazda Motor Corp. recalled 1.3 million older vehicles to address the failure. Exploding parts caused hundreds of injuries.",
+      "text_overlay": {
+        "text": "1.3 Million Vehicles Recalled"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The recall focuses on these 1.3 million specific older vehicles.",
+      "text_overlay": {
+        "text": "1.3 Million Recalled"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.autonews.com/regulation-safety/an-takata-desiccant-inflators-recall-risk-1222",
+    "https://www.insurancejournal.com/news/national/2026/12/23/896892.htm"
+  ]
+}

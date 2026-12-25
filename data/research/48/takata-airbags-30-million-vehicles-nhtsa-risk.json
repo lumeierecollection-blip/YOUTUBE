@@ -1,0 +1,67 @@
+{
+  "topic_slug": "takata-airbags-30-million-vehicles-nhtsa-risk",
+  "strongest_angle": "Examining December 2026 NHTSA tests revealing degradation risks in Takata desiccant inflators across 30 million vehicles, and the resulting 1.3 million vehicle recalls by Honda, Toyota, and Mazda.",
+  "key_facts": [
+    {
+      "fact": "National Highway Traffic Safety Administration tests indicate that Takata inflators with desiccant in roughly 30 million vehicles face potential degradation risk.",
+      "source_url": "https://www.autonews.com/regulation-safety/an-takata-desiccant-inflators-recall-risk-1222",
+      "source_name": "Automotive News",
+      "confidence": "high"
+    },
+    {
+      "fact": "Honda Motor Co., Toyota Motor Corp., and Mazda Motor Corp. recalled nearly 1.3 million older vehicles over Takata airbag inflators.",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/12/23/896892.htm",
+      "source_name": "Insurance Journal",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Takata airbag defect has been linked to dozens of deaths and hundreds of injuries from exploding airbag components spraying metal shards.",
+      "source_url": "https://www.insurancejournal.com/news/national/2026/12/23/896892.htm",
+      "source_name": "Insurance Journal",
+      "confidence": "high"
+    },
+    {
+      "fact": "Takata inflators fitted with a desiccant additive meant to absorb moisture are present in approximately 30 million vehicles according to reports citing federal regulators.",
+      "source_url": "https://qz.com/honda-toyota-mazda-takata-airbag-recall-122226",
+      "source_name": "Quartz",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Vehicles with desiccant inflators facing NHTSA scrutiny",
+      "value": 30000000,
+      "unit": "vehicles",
+      "source_url": "https://www.autonews.com/regulation-safety/an-takata-desiccant-inflators-recall-risk-1222"
+    },
+    {
+      "label": "Vehicles recalled by Honda, Toyota, and Mazda",
+      "value": 1300000,
+      "unit": "vehicles",
+      "source_url": "https://www.autonews.com/regulation-safety/an-takata-desiccant-inflators-recall-risk-1222"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "National Highway Traffic Safety Administration",
+      "kind": "organization"
+    },
+    {
+      "name": "Honda Motor Co.",
+      "kind": "organization"
+    },
+    {
+      "name": "Toyota Motor Corp.",
+      "kind": "organization"
+    },
+    {
+      "name": "Mazda Motor Corp.",
+      "kind": "organization"
+    },
+    {
+      "name": "Takata",
+      "kind": "organization"
+    }
+  ],
+  "quotes": []
+}
