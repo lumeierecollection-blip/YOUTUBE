@@ -1,0 +1,95 @@
+{
+  "channel": "court-and-spotlight",
+  "production_run": "run-51705346988-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "The government's lawsuit asked for Live Nation to divest Ticketmaster.",
+      "main_point": "Frame one: the named parties and the filing that says what the government asked for",
+      "visual_objective": "Frame one: the named parties and the filing that says what the government asked for",
+      "treatment": "real filing page, narration-paced marker, quote lifted out, the Live Nation and Ticketmaster diagram with a cut line drawn through the link",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "L1"
+      ],
+      "start_s": 0,
+      "end_s": 4.833333333333333
+    },
+    {
+      "scene_id": "s2",
+      "narration": "One week into the trial, the Justice Department settled.",
+      "main_point": "Show that the settlement came seven days into the trial",
+      "visual_objective": "Show that the settlement came seven days into the trial",
+      "treatment": "timeline travel along a date rail with a brake and push-in; the DOJ cover letter lands at 9 March with its sentence marked",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "L2",
+        "L3"
+      ],
+      "start_s": 4.833333333333333,
+      "end_s": 8.266666666666667
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Its term sheet divests concert venues instead.",
+      "main_point": "Show what the settlement divests and what it leaves in place",
+      "visual_objective": "Show what the settlement divests and what it leaves in place",
+      "treatment": "term sheet page with the divestiture term marked; the diagram changes state: the cut line retracts and venue tiles split off instead",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "L4",
+        "L5"
+      ],
+      "start_s": 8.266666666666667,
+      "end_s": 11.533333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "New York and thirty-three other attorneys general rejected the deal and kept going.",
+      "main_point": "Show who refused the deal",
+      "visual_objective": "Show who refused the deal",
+      "treatment": "release page with the coalition marked; 1 plus 33 markers count in, the deal box is struck and the markers move on",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "L6",
+        "L2"
+      ],
+      "start_s": 11.533333333333333,
+      "end_s": 16.433333333333334
+    },
+    {
+      "scene_id": "s5",
+      "narration": "In April, the jury found for them on every remaining claim.",
+      "main_point": "State the verdict in the company's own words",
+      "visual_objective": "State the verdict in the company's own words",
+      "treatment": "the same rail, travel from 9 March to 15 April with a brake; Live Nation's own filing marked at the verdict sentence",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "L7"
+      ],
+      "start_s": 16.433333333333334,
+      "end_s": 20.366666666666667
+    },
+    {
+      "scene_id": "s6",
+      "narration": "Live Nation booked four hundred fifty million dollars after the verdict, yet calls it legally infirm.",
+      "main_point": "End on the company's own sum and its own position",
+      "visual_objective": "End on the company's own sum and its own position",
+      "treatment": "odometer digit roll to 450 with a lock pulse, then the filing rises with the amount and 'legally infirm' marked in turn",
+      "background": "white",
+      "skill": "remotion",
+      "claim_ids": [
+        "L8",
+        "L9"
+      ],
+      "start_s": 20.366666666666667,
+      "end_s": 27.366666666666667
+    }
+  ]
+}
