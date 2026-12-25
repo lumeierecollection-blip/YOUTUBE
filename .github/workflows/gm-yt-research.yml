@@ -1,0 +1,39 @@
+name: Gray Matter YouTube research
+
+# Reads public YouTube search pages with yt-dlp (no login, no credentials, cannot post) and commits the
+# results to this branch: where the posted Grey Matter Shorts are, and what the neuroscience niche is watching.
+# Caveat: YouTube sometimes refuses cloud addresses; an empty file means "could not read", never "nothing found".
+on:
+  push:
+    branches: ["claude/gray-matter-sources"]
+    paths: ["platform/channels/gray-matter/research/request.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip3 install --quiet -U yt-dlp
+      - name: Run every request line
+        run: |
+          out=platform/channels/gray-matter/research/out/$(date -u +%Y-%m-%d)
+          mkdir -p "$out"
+          # request.txt: "<id> <url-or-ytsearch>" per line; flat listing with view counts
+          while read -r id src; do
+            [ -z "$id" ] && continue; case "$id" in \#*) continue;; esac
+            echo "== $id"
+            yt-dlp --flat-playlist --dump-json --playlist-end 40 --extractor-args "youtubetab:approximate_date" "$src" > "$out/$id.jsonl" 2> "$out/$id.err" || true
+            wc -l "$out/$id.jsonl"
+          done < platform/channels/gray-matter/research/request.txt
+      - name: Commit
+        run: |
+          git config user.name "research-bot"; git config user.email "research-bot@users.noreply.github.com"
+          git add platform/channels/gray-matter/research/out
+          git commit -qm "gray-matter: YouTube research (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && exit 0; sleep 5; done
