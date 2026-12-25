@@ -14,9 +14,6 @@ blur = f"""<internal>
                 {amount}
               </default>
               </value>
-            <useSSE>
-              1
-            </useSSE>
             </params>
           <ports>
             <Source>
