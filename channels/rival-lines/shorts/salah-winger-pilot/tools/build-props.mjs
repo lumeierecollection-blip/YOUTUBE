@@ -52,13 +52,14 @@ const sfx = [
   { src: "sfx/SFX_WHOOSH.mp3", t: bt("verdict") - 0.15, vol: 0.3 },
   { src: "sfx/SFX_RISER.mp3", t: bt("close") - 0.6, vol: 0.18 },
 ];
-const credits = Object.values(cfg.players).map((p) => `${p.author.replace(/ \(.*\)/, "")} (${p.licence})`).join(", ");
+const short = (a) => { const n = a.replace(/ \(.*\)/, "").split(" "); return `${n[0][0]}. ${n.slice(1).join(" ")}`; };
+const credits = Object.values(cfg.players).map((p) => `${short(p.author)} (${p.licence})`).join(", ");
 const credit = treatment === "C" ? `Photos: ${credits}, via Wikimedia Commons` : `Illustrations adapted from photos by ${credits}, via Wikimedia Commons`;
 // colour comes from config/channels.json (Rival Lines is id 4), never from this script (CHECK-REGISTER SCR-13)
 const chs = JSON.parse(fs.readFileSync(path.join(repo, "config/channels.json"), "utf8"));
 const list = Array.isArray(chs) ? chs : chs.channels ? (Array.isArray(chs.channels) ? chs.channels : Object.values(chs.channels)) : Object.values(chs);
 const c = list.find((x) => x && x.id === 4).colors;
 const theme = { paper: c.paper, ink: c.ink, accent: c.accent, accent2: c.accent2, highlight: c.highlight, muted: c.muted, grid: c.grid, blue: c.canvas_accent };
-const props = { treatment, fps: 30, durationSec: +(tl.duration + 1.0).toFixed(2), audioSrc: "narration.mp3", musicSrc: hasMusic ? "music.mp3" : undefined, sfx, theme, timeline: tl, players, credit };
+const props = { treatment, fps: 30, durationSec: +(tl.duration + 0.8).toFixed(2), audioSrc: "narration.mp3", musicSrc: hasMusic ? "music.mp3" : undefined, sfx, theme, timeline: tl, players, credit };
 fs.writeFileSync(propsOut, JSON.stringify(props));
 console.log(`props ${treatment}: ${props.durationSec}s, ${Object.keys(players).length} players`);

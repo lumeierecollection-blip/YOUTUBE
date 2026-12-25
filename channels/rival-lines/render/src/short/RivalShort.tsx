@@ -127,10 +127,10 @@ const Figure: React.FC<{ id: keyof RivalShortProps["players"]; slot: Slot; z?: n
 const Avatar: React.FC<{ id: keyof RivalShortProps["players"]; d: number; x: number; y: number; o?: number }> = ({ id, d, x, y, o = 1 }) => {
   const { p } = useC();
   const h = p.players[id].head;
-  const size = d / (2 * h.r);
+  const k = d / 2 / h.r, size = p.players[id].canvas * k;
   return (
     <div style={{ position: "absolute", left: x - d / 2, top: y - d / 2, width: d, height: d, borderRadius: "50%", overflow: "hidden", background: p.theme.highlight, border: `4px solid ${p.theme.ink}`, opacity: o }}>
-      <div style={{ position: "absolute", left: d / 2 - h.cx * size, top: d / 2 - h.cy * size }}>
+      <div style={{ position: "absolute", left: d / 2 - h.cx * k, top: d / 2 - h.cy * k }}>
         <FigureArt id={id} size={size} />
       </div>
     </div>
@@ -246,36 +246,36 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
   if (!ready) return null;
   const th = p.theme;
   const G = beat("goals").t0, B = beat("boots").t0, P = beat("peak").t0, GG = beat("giggs").t0, V = beat("verdict").t0, CL = beat("close").t0;
-  const off = (x: number): Slot => ({ x, by: 1300, s: 1180, o: 1 });
+  const off = (x: number): Slot => ({ x, by: 1300, s: 1060, o: 1 });
 
   // where each player stands, scene by scene (identical for every treatment)
   const lay: Record<string, LayoutKey[]> = {
     salah: [
-      { t: -1, dur: 0.01, v: { x: -420, by: 1300, s: 1180, o: 1 } },
-      { t: 0, dur: 0.5, v: { x: 250, by: 1300, s: 1180, o: 1 } },
-      { t: G - 0.05, dur: 0.5, v: { x: 205, by: 975, s: 620, o: 1 } },
-      { t: B - 0.05, dur: 0.5, v: { x: 240, by: 1300, s: 1180, o: 1 } },
-      { t: P - 0.05, dur: 0.5, v: { x: 285, by: 1090, s: 840, o: 1 } },
-      { t: GG - 0.05, dur: 0.45, v: { x: -420, by: 1090, s: 840, o: 1 } },
-      { t: V - 0.1, dur: 0.5, v: { x: 205, by: 975, s: 620, o: 1 } },
+      { t: -1, dur: 0.01, v: { x: -420, by: 1300, s: 1060, o: 1 } },
+      { t: 0, dur: 0.5, v: { x: 255, by: 1300, s: 1060, o: 1 } },
+      { t: G - 0.05, dur: 0.5, v: { x: 205, by: 975, s: 600, o: 1 } },
+      { t: B - 0.05, dur: 0.5, v: { x: 250, by: 1300, s: 1060, o: 1 } },
+      { t: P - 0.05, dur: 0.5, v: { x: 285, by: 1110, s: 780, o: 1 } },
+      { t: GG - 0.05, dur: 0.45, v: { x: -420, by: 1110, s: 780, o: 1 } },
+      { t: V - 0.1, dur: 0.5, v: { x: 205, by: 975, s: 600, o: 1 } },
     ],
     giggs: [
-      { t: -1, dur: 0.01, v: { x: 1500, by: 975, s: 620, o: 1 } },
-      { t: G - 0.05, dur: 0.5, v: { x: 540, by: 975, s: 620, o: 1 } },
-      { t: B - 0.05, dur: 0.45, v: { x: 1500, by: 975, s: 620, o: 1 } },
+      { t: -1, dur: 0.01, v: { x: 1500, by: 975, s: 600, o: 1 } },
+      { t: G - 0.05, dur: 0.5, v: { x: 540, by: 975, s: 600, o: 1 } },
+      { t: B - 0.05, dur: 0.45, v: { x: 1500, by: 975, s: 600, o: 1 } },
       { t: GG - 0.4, dur: 0.01, v: off(1560) },
-      { t: GG - 0.05, dur: 0.5, v: { x: 720, by: 1300, s: 1200, o: 1 } },
-      { t: V - 0.1, dur: 0.5, v: { x: 540, by: 975, s: 620, o: 1 } },
+      { t: GG - 0.05, dur: 0.5, v: { x: 740, by: 1300, s: 1060, o: 1 } },
+      { t: V - 0.1, dur: 0.5, v: { x: 540, by: 975, s: 600, o: 1 } },
     ],
     ronaldo: [
-      { t: -1, dur: 0.01, v: { x: 1500, by: 975, s: 620, o: 1 } },
-      { t: cue("goals", "Ronaldo", 1, -0.25), dur: 0.5, v: { x: 875, by: 975, s: 620, o: 1 } },
-      { t: B - 0.05, dur: 0.45, v: { x: 1500, by: 975, s: 620, o: 1 } },
-      { t: P - 0.4, dur: 0.01, v: { x: 1500, by: 1090, s: 840, o: 1 } },
-      { t: P - 0.05, dur: 0.5, v: { x: 795, by: 1090, s: 840, o: 1 } },
-      { t: GG - 0.05, dur: 0.45, v: { x: 1560, by: 1090, s: 840, o: 1 } },
-      { t: V - 0.4, dur: 0.01, v: { x: 1500, by: 975, s: 620, o: 1 } },
-      { t: V - 0.1, dur: 0.5, v: { x: 875, by: 975, s: 620, o: 1 } },
+      { t: -1, dur: 0.01, v: { x: 1500, by: 975, s: 600, o: 1 } },
+      { t: cue("goals", "Ronaldo", 1, -0.25), dur: 0.5, v: { x: 875, by: 975, s: 600, o: 1 } },
+      { t: B - 0.05, dur: 0.45, v: { x: 1500, by: 975, s: 600, o: 1 } },
+      { t: P - 0.4, dur: 0.01, v: { x: 1500, by: 1110, s: 780, o: 1 } },
+      { t: P - 0.05, dur: 0.5, v: { x: 795, by: 1110, s: 780, o: 1 } },
+      { t: GG - 0.05, dur: 0.45, v: { x: 1560, by: 1110, s: 780, o: 1 } },
+      { t: V - 0.4, dur: 0.01, v: { x: 1500, by: 975, s: 600, o: 1 } },
+      { t: V - 0.1, dur: 0.5, v: { x: 875, by: 975, s: 600, o: 1 } },
     ],
   };
   const slots = { salah: slotAt(lay.salah, t), giggs: slotAt(lay.giggs, t), ronaldo: slotAt(lay.ronaldo, t) };
@@ -296,7 +296,7 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
         {/* header: the question stays on screen once asked */}
         <Wipe at={0.05}><Chip x={60} y={150} text="Premier League only" size={26} bg={th.accent} /></Wipe>
         <Wipe at={G - 0.1}><Txt x={60} y={204} size={40} weight={900}>Greatest PL winger?</Txt></Wipe>
-        <Txt x={60} y={250} size={18} weight={500} color={th.muted} w={960}>{p.credit}</Txt>
+        <Txt x={60} y={252} size={16} weight={500} color={th.muted} w={980}>{p.credit}</Txt>
 
         {/* ===== HOOK ===== */}
         {t < G + 0.3 && <>
@@ -314,14 +314,14 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
 
         {/* ===== GOALS (trio + bars) ===== */}
         {t >= G - 0.2 && t < B + 0.35 && <>
-          <Wipe at={G + 0.1} out={B - 0.1}><Txt x={60} y={1046} size={26} color={th.muted}>PL goals · whole PL career</Txt></Wipe>
+          <Wipe at={G + 0.1} out={B - 0.1}><Txt x={1040} y={1282} size={22} align="right" w={600} color={th.muted}>PL goals · whole careers</Txt></Wipe>
           {([["salah", 205, 193, G + 0.05], ["giggs", 540, 109, cue("goals", "109", 1, -0.2)], ["ronaldo", 875, 103, cue("goals", "103", 1, -0.2)]] as const).map(([id, x, v, at]) => {
             const u = easeOut((t - at) / 0.6), out = easeOut((t - B + 0.1) / 0.3);
-            const h = (v / 193) * 170 * u;
+            const h = (v / 193) * 112 * u;
             return t >= at - 0.4 ? (
               <React.Fragment key={id}>
                 <Box x={x - 75} y={1270 - h} w={150} h={h} bg={id === "salah" ? th.accent : th.ink} r={3} />
-                <Txt x={x} y={1270 - h - 76} size={64} weight={900} align="center" w={260} o={u * (1 - out)}><Count to={v} at={at} dur={0.6} /></Txt>
+                <Txt x={x} y={1270 - h - 66} size={58} weight={900} align="center" w={260} o={u * (1 - out)}><Count to={v} at={at} dur={0.6} /></Txt>
               </React.Fragment>
             ) : null;
           })}
@@ -361,16 +361,16 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
 
         {/* ===== PEAK ===== */}
         {t >= P - 0.2 && t < GG + 0.35 && <>
-          {(() => { const u = easeOut((t - P) / 0.45), out = easeOut((t - GG + 0.15) / 0.3); return <Box x={538} y={320} w={4} h={760 * u} bg={th.ink} r={0} />; })()}
-          <Wipe at={P + 0.05} out={GG - 0.15}><Txt x={540} y={300} size={36} align="center" w={900}>Best PL season · goals</Txt></Wipe>
+          {(() => { const u = easeOut((t - P) / 0.45), out = easeOut((t - GG + 0.15) / 0.3); return <Box x={538} y={360} w={4} h={746 * u} bg={th.ink} r={0} />; })()}
+          <Wipe at={P + 0.05} out={GG - 0.15}><Chip x={540} y={292} text="Best PL season · goals" size={32} align="center" /></Wipe>
           <Pop at={cue("peak", "31", 1, -0.2)} out={cue("peak", "47", 1, -0.25)} ox={795} oy={1150}>
-            <Txt x={795} y={1100} size={140} weight={900} align="center" w={400} ls={-4}>31</Txt>
-            <Txt x={795} y={1240} size={28} align="center" w={400} color={th.accent2}>Ronaldo · 2007–08</Txt>
+            <Txt x={795} y={1112} size={130} weight={900} align="center" w={400} ls={-4}>31</Txt>
+            <Txt x={795} y={1242} size={28} align="center" w={400} color={th.accent2}>Ronaldo · 2007–08</Txt>
           </Pop>
           <Pop at={cue("peak", "32", 1, -0.2)} out={cue("peak", "47", 1, -0.25)} ox={285} oy={1150}>
-            <Txt x={285} y={1100} size={140} weight={900} align="center" w={400} ls={-4} color={th.accent}>32</Txt>
-            <Txt x={285} y={1240} size={28} align="center" w={400} color={th.accent2}>Salah · 2017–18</Txt>
-            <Chip x={540} y={1140} text=">" size={56} bg={th.accent} align="center" />
+            <Txt x={285} y={1112} size={130} weight={900} align="center" w={400} ls={-4} color={th.accent}>32</Txt>
+            <Txt x={285} y={1242} size={28} align="center" w={400} color={th.accent2}>Salah · 2017–18</Txt>
+            <Chip x={540} y={1150} text=">" size={56} bg={th.accent} align="center" />
           </Pop>
           <Wipe at={cue("peak", "47", 1, -0.3)} out={GG - 0.15} dir="u">
             <Box x={40} y={860} w={1000} h={420} bg="#ffffff" border={`4px solid ${th.ink}`} />
@@ -425,9 +425,9 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
             const shrink = easeOut((t - CL + 0.1) / 0.4);
             return (
               <Pop key={id} at={at} ox={x} oy={360}>
-                <Box x={x - 158} y={318 + shrink * 10} w={316} h={130 - shrink * 30} bg={vActive === id ? th.ink : "#ffffff"} border={`3px solid ${th.ink}`} />
-                <Txt x={x} y={336 + shrink * 10} size={40 - shrink * 8} weight={900} align="center" w={300} color={vActive === id ? th.paper : th.ink}>{word}</Txt>
-                {shrink < 0.95 && <Txt x={x} y={390} size={24} weight={700} align="center" w={300} color={vActive === id ? th.highlight : th.accent2} o={1 - shrink}>{line}</Txt>}
+                <Box x={x - 158} y={272 + shrink * 10} w={316} h={112 - shrink * 30} bg={vActive === id ? th.ink : "#ffffff"} border={`3px solid ${th.ink}`} />
+                <Txt x={x} y={286 + shrink * 10} size={38 - shrink * 8} weight={900} align="center" w={300} color={vActive === id ? th.paper : th.ink}>{word}</Txt>
+                {shrink < 0.95 && <Txt x={x} y={334} size={24} weight={700} align="center" w={300} color={vActive === id ? th.highlight : th.accent2} o={1 - shrink}>{line}</Txt>}
               </Pop>
             );
           })}
@@ -441,7 +441,7 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
         {t >= 0.3 && t < G - 0.05 && <Box x={0} y={1296} w={W} h={6} bg={th.ink} r={0} />}
         {t >= B + 0.3 && t < P - 0.05 && <Box x={0} y={1296} w={W} h={6} bg={th.ink} r={0} />}
         {t >= GG + 0.3 && t < V - 0.1 && <Box x={0} y={1296} w={W} h={6} bg={th.ink} r={0} />}
-        {t >= P + 0.3 && t < GG - 0.05 && <Box x={0} y={1086} w={W} h={6} bg={th.ink} r={0} />}
+        {t >= P + 0.3 && t < GG - 0.05 && <Box x={0} y={1106} w={W} h={6} bg={th.ink} r={0} />}
         </div>
 
         {/* figures (above the paper, under the graphics and captions) */}
@@ -464,7 +464,7 @@ export const RivalShort: React.FC<RivalShortProps> = (p) => {
             </Pop>
           );
         })}
-
+        </div>
 
         <Captions />
 

@@ -14,9 +14,9 @@ const props = JSON.parse(fs.readFileSync(propsPath, "utf8"));
 fs.mkdirSync(out, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve(import.meta.dirname, "src", "index.ts"), publicDir: pub });
 const chromiumOptions = { gl: "swangle" };
-const comp = await selectComposition({ serveUrl, id: "RivalShort", inputProps: props, chromiumOptions });
-console.log(`RivalShort ${props.treatment}: ${comp.width}x${comp.height}, ${comp.durationInFrames} frames at ${comp.fps}`);
 const browserExecutable = process.env.BROWSER || undefined;
+const comp = await selectComposition({ serveUrl, id: "RivalShort", inputProps: props, chromiumOptions, browserExecutable, timeoutInMilliseconds: 120000 });
+console.log(`RivalShort ${props.treatment}: ${comp.width}x${comp.height}, ${comp.durationInFrames} frames at ${comp.fps}`);
 if (mode === "stills") {
   const times = process.env.STILLS ? process.env.STILLS.split(",").map(Number) : Array.from({ length: Math.floor(props.durationSec) }, (_, i) => i + 0.5);
   for (const s of times) {
