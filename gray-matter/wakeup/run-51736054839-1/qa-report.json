@@ -1,0 +1,130 @@
+{
+  "channel": "gray-matter",
+  "ok": true,
+  "duration_s": 25.467,
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "audio": "aac",
+  "provisional": "hand-planned sample, not from the script engine",
+  "voice_notice": "Neural text to speech. Never presented as a human recording.",
+  "checks": [
+    {
+      "id": "duration",
+      "ok": true,
+      "detail": "25.47 s, limit 30 s, measured from the MP4"
+    },
+    {
+      "id": "resolution",
+      "ok": true,
+      "detail": "1080x1920, required 1080x1920"
+    },
+    {
+      "id": "fps",
+      "ok": true,
+      "detail": "30/1"
+    },
+    {
+      "id": "audio",
+      "ok": true,
+      "detail": "aac"
+    },
+    {
+      "id": "voice-audible",
+      "ok": true,
+      "detail": "mean volume -23.8 dB in the MP4 (silence is about -91 dB)"
+    },
+    {
+      "id": "voice-preview",
+      "ok": true,
+      "detail": "voice-preview.mp3"
+    },
+    {
+      "id": "every-scene-labelled",
+      "ok": true,
+      "detail": "6 scenes, each with structure, function/process and evidence-status labels"
+    },
+    {
+      "id": "scene-frames",
+      "ok": true,
+      "detail": "6 scene-*.jpg for 6 scenes"
+    },
+    {
+      "id": "narration-marked-provisional",
+      "ok": true,
+      "detail": "hand-planned sample, not from the script engine"
+    },
+    {
+      "id": "every-sentence-has-claim-record",
+      "ok": true,
+      "detail": "all sentences cite existing claim records"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "alarm-wake",
+      "labels": {
+        "structure": "Whole brain on waking",
+        "function_or_process": "Consciousness returns before alertness",
+        "evidence_status": "ASSOCIATION: Brain imaging studies"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "wake-order",
+      "labels": {
+        "structure": "Brainstem and thalamus",
+        "function_or_process": "Blood flow returns first on waking",
+        "evidence_status": "ASSOCIATION: One PET study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "front-timer",
+      "labels": {
+        "structure": "Front of the cortex",
+        "function_or_process": "Blood flow rises over 15 minutes awake",
+        "evidence_status": "ASSOCIATION: One PET study"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "groggy-test",
+      "labels": {
+        "structure": "Front of the cortex",
+        "function_or_process": "Task performance after waking",
+        "evidence_status": "ESTABLISHED: Lab and real-world studies"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "sleep-depth",
+      "labels": {
+        "structure": "Sleep stages",
+        "function_or_process": "Grogginess by stage at waking",
+        "evidence_status": "ESTABLISHED: Review of studies"
+      },
+      "problems": []
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "fade-clock",
+      "labels": {
+        "structure": "Whole brain",
+        "function_or_process": "Grogginess fades within about 30 minutes",
+        "evidence_status": "ESTABLISHED: Review of studies"
+      },
+      "problems": []
+    }
+  ],
+  "voice_rate": "natural, gemini:Rasalgethi, 115.3 wpm, playback speed 1",
+  "voice_total_s": 24.983667,
+  "sentences_without_valid_claims": [],
+  "story": "Why you say you're up and fall back asleep (sleep inertia)",
+  "not_checked": "Legibility and anatomical placement are judged by looking at contact-sheet.jpg and scene-*.jpg; this script does not OCR."
+}
