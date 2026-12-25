@@ -28,7 +28,11 @@ jobs:
           while read -r id src; do
             [ -z "$id" ] && continue; case "$id" in \#*) continue;; esac
             echo "== $id"
-            yt-dlp --flat-playlist --dump-json --playlist-end 40 --extractor-args "youtubetab:approximate_date" "$src" > "$out/$id.jsonl" 2> "$out/$id.err" || true
+            # ids starting full- get full metadata per video (upload date, likes, comments); others a fast flat listing
+            case "$id" in
+              full-*) yt-dlp --skip-download --dump-json --ignore-errors --playlist-end 30 "$src" > "$out/$id.jsonl" 2> "$out/$id.stderr.txt" || true ;;
+              *) yt-dlp --flat-playlist --dump-json --playlist-end 60 --extractor-args "youtubetab:approximate_date" "$src" > "$out/$id.jsonl" 2> "$out/$id.stderr.txt" || true ;;
+            esac
             wc -l "$out/$id.jsonl"
           done < platform/channels/gray-matter/research/request.txt
       - name: Commit
