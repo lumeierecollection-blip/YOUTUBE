@@ -65,7 +65,7 @@ jobs:
 
   assets:
     needs: plan
-    if: contains(fromJSON(needs.plan.outputs.steps), 'render')
+    if: contains(fromJSON(needs.plan.outputs.steps), 'render') || contains(fromJSON(needs.plan.outputs.steps), 'sync')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
