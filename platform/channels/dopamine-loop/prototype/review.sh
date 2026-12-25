@@ -26,7 +26,7 @@ done < $T/shots.txt
 montage $T/s*.png -tile 3x -geometry +6+6 -background '#0d0f12' $R/storyboard.png
 { echo "# Storyboard: The More You Compare, the Less You Like Yourself"; echo; echo "| # | Shot | Time | What happens |"; echo "|---|---|---|---|"; cat $T/sb.md; } > $R/storyboard.md
 read sa sb < <(python3 -I -c "import json,sys;S={s['id']:s for s in json.load(open(sys.argv[1]))['shots']};print(S['shadow']['start'],min(S['phone-down']['end'],S['shadow']['start']+8))" "$TL")
-ffmpeg -nostdin -v error -y -ss $sa -to $sb -i $V -c:v libx264 -crf 16 -c:a aac $R/animation-test.mp4
+ffmpeg -nostdin -v error -y -ss $sa -to $sb -i $V -c:v libx264 -crf 20 -maxrate 9M -bufsize 18M -c:a aac $R/animation-test.mp4
 python3 -I - "$TL" > $T/strips.txt <<'PY'
 import json,sys
 S={s["id"]:s for s in json.load(open(sys.argv[1]))["shots"]}

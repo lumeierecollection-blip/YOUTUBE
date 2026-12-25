@@ -11,7 +11,7 @@ const tl = JSON.parse(readFileSync(tlPath, "utf8")); mkdirSync(out, { recursive:
 const files = readdirSync(frames).filter((f) => f.endsWith(".png")).sort(), first = files[0], pat = first.replace(/\d{4}\.png$/, "%04d.png"), start = +first.match(/(\d{4})\.png$/)[1];
 const silent = join(out, "silent.mp4");
 run("ffmpeg", ["-y", "-v", "error", "-framerate", "30", "-start_number", String(start), "-i", join(frames, pat), "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30",
-  "-filter_complex", "[1][0]overlay=shortest=1,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-r", "30", silent]);
+  "-filter_complex", "[1][0]overlay=shortest=1,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "9M", "-bufsize", "18M", "-r", "30", silent]);
 const mp4 = join(out, "dopamine-loop-compare-prototype.mp4");
 mix(ROOT, tl, [], silent, mp4, out);
 // QA: duration, brightness for a dark grade, black and frozen frames, determinism is covered by the cel keys

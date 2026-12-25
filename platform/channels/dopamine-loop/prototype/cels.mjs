@@ -30,8 +30,9 @@ for (let f = 0; f < N; f++) {
   if (f % 100 === 0) console.log(`frame ${f}/${N}, drawings so far ${drawn}`);
 }
 // paper and film grain: three drawings cycled on twos (OpenToonz composites it on top)
-for (let g = 1; g <= 3; g++) { const cv = createCanvas(W, H), c = cv.getContext("2d"), im = c.createImageData(W, H), dd = im.data, r = rngFor("grain" + g);
-  for (let i = 0; i < W * H; i++) { const v = r() < 0.5 ? 0 : 255; dd[i * 4] = dd[i * 4 + 1] = dd[i * 4 + 2] = v; dd[i * 4 + 3] = Math.round(r() * 16); } c.putImageData(im, 0, 0); save("grain", g, cv); }
+for (let g = 1; g <= 3; g++) { const sm = createCanvas(W / 2, H / 2), x = sm.getContext("2d"), im = x.createImageData(W / 2, H / 2), dd = im.data, r = rngFor("grain" + g);
+  for (let i = 0; i < (W / 2) * (H / 2); i++) { const v = r() < 0.5 ? 0 : 255; dd[i * 4] = dd[i * 4 + 1] = dd[i * 4 + 2] = v; dd[i * 4 + 3] = Math.round(r() * 14); } x.putImageData(im, 0, 0);
+  const cv = createCanvas(W, H); cv.getContext("2d").drawImage(sm, 0, 0, W, H); save("grain", g, cv); }
 sheet.drawings = Object.fromEntries(Object.entries(ids).map(([l, m]) => [l, l === "grain" ? 3 : m.size]));
 writeFileSync(join(out, "xsheet.json"), JSON.stringify(sheet));
 console.log(`done: ${N} frames, drawings per layer ${JSON.stringify(sheet.drawings)}`);
