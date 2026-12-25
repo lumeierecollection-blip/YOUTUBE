@@ -1,8 +1,9 @@
 name: Dopamine Loop prototype - compare Short
 
 # Visual direction prototype for Dopamine Loop (owner's brief, 25 Dec 2026; issues #20 to #27): "The More You Compare, the Less You Like Yourself".
-# Story: platform/longform/v2/episodes/dopamine-loop-proto-compare.mjs. Push dlproto/compare* to run.
-# Stage now: claims check against PubMed, ONE narration take (cached by script text so every later render reuses it), timeline.
+# Story: platform/longform/v2/episodes/dopamine-loop-proto-compare.mjs. Art and film: platform/channels/dopamine-loop/prototype/.
+#   claims check -> ONE narration take (cached by script text) -> timeline -> cels (Node canvas drawings, held on twos/threes)
+#   -> OpenToonz 1.8 scene (exposure sheet, blur effects) rendered headless by tcomposer -> MP4 with the shared sound mix -> QA -> review package
 # Results go to the claude/dlproto-out branch. Holds no YouTube credentials, has no upload step, cannot post. main is never written.
 on:
   push:
@@ -10,21 +11,25 @@ on:
 permissions:
   contents: write   # only for the claude/dlproto-out results branch
 concurrency: { group: "dlproto-compare-${{ github.ref_name }}", cancel-in-progress: true }
+env:
+  EP: dopamine-loop-proto-compare
+  OT_REF: v1.8.0
+  OT_DEPS: build-essential cmake pkg-config ninja-build libboost-all-dev qtbase5-dev qt5-qmake qtscript5-dev qttools5-dev qttools5-dev-tools qtmultimedia5-dev qtwayland5 libqt5svg5-dev libqt5opengl5-dev libqt5multimedia5-plugins libqt5serialport5-dev libsuperlu-dev liblz4-dev libusb-1.0-0-dev liblzo2-dev libpng-dev libjpeg-dev libglew-dev freeglut3-dev libfreetype6-dev libjson-c-dev libmypaint-dev libopencv-dev libturbojpeg-dev libomp-dev
 jobs:
-  script:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env: { EP: "dopamine-loop-proto-compare" }
+  film:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "24", cache: npm }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Install tools
+      - name: Install tools (OpenToonz's library list, ffmpeg, ImageMagick, fonts)
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq $OT_DEPS ffmpeg imagemagick fonts-dejavu-core > /dev/null
           npm ci --no-audit --no-fund || npm install --no-audit --no-fund
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm install --no-save --no-audit --no-fund @napi-rs/canvas@1.2.1
           pip3 install --quiet edge-tts faster-whisper "av==15.1.0"
       - name: Claims match the fetched abstracts, no research language before the experience
         run: node platform/longform/v2/dopamine-loop/verify-claims.mjs "$EP" /tmp/rev/claims
@@ -33,8 +38,8 @@ jobs:
         run: echo "key=$(node -e "import('./platform/longform/v2/episodes/$EP.mjs').then(m=>{const c=require('crypto');console.log(c.createHash('sha1').update(m.EPISODE.beats.map(b=>b.id+'|'+b.vo).join('~')+(m.EPISODE.voice_style||'')).digest('hex').slice(0,16))})")" >> "$GITHUB_OUTPUT"
       - id: vcache
         uses: actions/cache/restore@v4
-        with: { path: "output/longform-prod/dopamine-loop-proto-compare/voice", key: "dlproto-voice-${{ steps.vkey.outputs.key }}", restore-keys: "" }
-      - name: Read the script in one continuous take (Gemini Sulafat; edge-tts Emma only if Gemini is not configured)
+        with: { path: "output/longform-prod/dopamine-loop-proto-compare/voice", key: "dlproto-voice-${{ steps.vkey.outputs.key }}" }
+      - name: Read the script in one continuous take (only when no take is cached)
         if: steps.vcache.outputs.cache-hit != 'true'
         env:
           VOICE_SECTION_WORDS: "200"
@@ -50,9 +55,43 @@ jobs:
         with: { path: "output/longform-prod/dopamine-loop-proto-compare/voice", key: "dlproto-voice-${{ steps.vkey.outputs.key }}" }
       - name: Timeline from the take
         run: node platform/channels/dopamine-loop/prototype/timeline-only.mjs "$EP" /tmp/rev/script
-      - name: Push script results to claude/dlproto-out
+      - name: Draw the cels and write the exposure sheet
+        run: node platform/channels/dopamine-loop/prototype/cels.mjs /tmp/rev/script/timeline.json /tmp/cels
+      - uses: actions/cache/restore@v4
+        id: otcache
+        with: { path: /opt/opentoonz, key: "opentoonz-${{ env.OT_REF }}-ubuntu22-install" }
+      - name: Build OpenToonz from source (only when not cached; about 15 minutes)
+        if: steps.otcache.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 --branch "$OT_REF" https://github.com/opentoonz/opentoonz.git ot
+          cd ot/thirdparty/tiff-4.0.3 && CFLAGS='-fPIC' CXXFLAGS='-fPIC' ./configure --disable-jbig > /dev/null && make -j"$(nproc)" > /dev/null
+          cd ../../toonz && mkdir build && cd build && cmake ../sources -G Ninja -DWITH_TRANSLATION=OFF > /dev/null
+          ninja > /tmp/ninja.log 2>&1 || { tail -80 /tmp/ninja.log; exit 1; }
+          sudo ninja install > /dev/null
+      - uses: actions/cache/save@v4
+        if: steps.otcache.outputs.cache-hit != 'true'
+        with: { path: /opt/opentoonz, key: "opentoonz-${{ env.OT_REF }}-ubuntu22-install" }
+      - name: OpenToonz scene and headless render (tcomposer)
+        run: |
+          LIBS=$(bash platform/channels/dopamine-loop/prototype/opentoonz/setup.sh)
+          SC=$HOME/.config/OpenToonz/stuff/sandbox/scenes/compare-prototype.tnz
+          python3 platform/channels/dopamine-loop/prototype/opentoonz/write-scene.py /tmp/cels/xsheet.json /tmp/cels/levels platform/channels/dopamine-loop/prototype/opentoonz/template.tnz $SC
+          mkdir -p /tmp/frames; t0=$(date +%s)
+          LD_LIBRARY_PATH="$LIBS" QT_QPA_PLATFORM=offscreen /opt/opentoonz/bin/tcomposer $SC -o /tmp/frames/f..png > /tmp/tcomposer.log 2>&1 || { tail -40 /tmp/tcomposer.log; exit 1; }
+          tail -5 /tmp/tcomposer.log; echo "tcomposer: $(ls /tmp/frames | wc -l) frames in $(( $(date +%s) - t0 )) s" | tee /tmp/rev/tcomposer.txt
+          cp $SC /tmp/cels/xsheet.json /tmp/rev/
+      - name: MP4, sound mix and QA
+        run: node platform/channels/dopamine-loop/prototype/assemble.mjs /tmp/rev/script/timeline.json /tmp/frames /tmp/rev
+      - name: Review package (contact sheet, style frames, storyboard, animation test, strips, character sheet)
+        if: always()
+        run: |
+          node platform/channels/dopamine-loop/prototype/sheets.mjs /tmp/sheets
+          bash platform/channels/dopamine-loop/prototype/review.sh /tmp/rev/script/timeline.json /tmp/rev /tmp/sheets
+      - name: Push results to claude/dlproto-out
         if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          cp -r output/longform-prod/$EP/voice /tmp/rev/script/voice 2>/dev/null || true
-          bash platform/channels/dopamine-loop/prototype/push-out.sh "compare/${GITHUB_RUN_ID}" /tmp/rev/claims /tmp/rev/script
+          rm -f /tmp/rev/silent.mp4 /tmp/rev/mix.wav /tmp/rev/master.wav
+          rm -rf /tmp/rev/script/voice-trim
+          cp output/longform-prod/$EP/voice/voice-log.json /tmp/rev/ 2>/dev/null || true
+          bash platform/channels/dopamine-loop/prototype/push-out.sh "compare/${GITHUB_RUN_ID}" /tmp/rev
