@@ -16,6 +16,19 @@ if [ ! -d $HOME/.config/OpenToonz/stuff ]; then
     || cp -r $OT/share/opentoonz/stuff $HOME/.config/OpenToonz/
 fi
 log "menubar templates: $(find $HOME/.config/OpenToonz/stuff -iname '*menubar*' | head -3 | tr '\n' ' ')"
+# OpenToonz on Linux reads its folders from SystemVar.ini; without it the profile paths are empty and start-up warns forever.
+S=$HOME/.config/OpenToonz/stuff
+cat > $HOME/.config/OpenToonz/SystemVar.ini <<INI
+[General]
+TOONZROOT="$S"
+TOONZPROFILES="$S/profiles"
+TOONZCONFIG="$S/config"
+TOONZPROJECTS="$S/projects"
+TOONZLIBRARY="$S/library"
+TOONZFXPRESETS="$S/fxs"
+TOONZSTUDIOPALETTE="$S/studiopalette"
+TOONZCACHEROOT="$S/cache"
+INI
 mkdir -p $HOME/.config/OpenToonz/stuff/sandbox/scripts
 cp "$HERE/test.toonzscript" $HOME/.config/OpenToonz/stuff/sandbox/scripts/
 log "## OpenToonz render test, $(date -u +%FT%TZ)"
@@ -36,7 +49,7 @@ log "library dirs: $LD_LIBRARY_PATH"
 export QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1
 # Run the script on a display we can photograph, so a dialog that waits for a click shows up in the report.
 Xvfb :99 -screen 0 1920x1080x24 >/dev/null 2>&1 & XV=$!; sleep 2; export DISPLAY=:99
-t0=$(date +%s); ( $OT/bin/OpenToonz -TOONZROOT $HOME/.config/OpenToonz/stuff $HOME/.config/OpenToonz/stuff/sandbox/scripts/test.toonzscript > $W/report/script.log 2>&1; echo "exit $?" >> $W/report/script.log ) & OTP=$!
+t0=$(date +%s); ( $OT/bin/OpenToonz $HOME/.config/OpenToonz/stuff/sandbox/scripts/test.toonzscript > $W/report/script.log 2>&1; echo "exit $?" >> $W/report/script.log ) & OTP=$!
 for i in $(seq 1 16); do sleep 15; import -window root $W/report/screen-$(printf %02d $i).png 2>/dev/null
   xdotool search --onlyvisible --name . getwindowname %@ 2>/dev/null | sed "s/^/[$((i*15))s] window: /" >> $W/report/windows.log
   for wid in $(xdotool search --onlyvisible --name "Warning" 2>/dev/null); do import -window root $W/report/dialog-$i.png 2>/dev/null; xdotool windowactivate --sync $wid key Return 2>/dev/null; echo "[$((i*15))s] pressed OK on a warning" >> $W/report/windows.log; done
