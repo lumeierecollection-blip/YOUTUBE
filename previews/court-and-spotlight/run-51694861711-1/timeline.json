@@ -1,0 +1,653 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "motion",
+      "treatment": "real filing page, narration-paced marker, quote lifted out, the Live Nation and Ticketmaster diagram with a cut line drawn through the link",
+      "objective": "Frame one: the named parties and the filing that says what the government asked for",
+      "d": {
+        "page": "q32",
+        "crop": {
+          "x": 40,
+          "y": 120,
+          "w": 900,
+          "h": 330
+        },
+        "rects": [
+          {
+            "page": 32,
+            "x": 442,
+            "y": 336,
+            "w": 304,
+            "h": 15
+          }
+        ],
+        "quote": [
+          "the",
+          "divestiture",
+          "of",
+          "Ticketmaster",
+          "by",
+          "the",
+          "Company"
+        ],
+        "source": "Live Nation Form 10-Q, Note 6 · quarter ended 30 Sept 2026"
+      },
+      "from": 0,
+      "to": 142,
+      "start_s": 0,
+      "end_s": 4.733333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "motion",
+      "treatment": "timeline travel along a date rail with a brake and push-in; the DOJ cover letter lands at 9 March with its sentence marked",
+      "objective": "Show that the settlement came seven days into the trial",
+      "d": {
+        "page": "p1",
+        "crop": {
+          "x": 40,
+          "y": 290,
+          "w": 900,
+          "h": 340
+        },
+        "date": [
+          {
+            "x": 578,
+            "y": 320,
+            "w": 110,
+            "h": 14
+          }
+        ],
+        "rects": [
+          {
+            "page": 1,
+            "x": 416,
+            "y": 562,
+            "w": 441,
+            "h": 17
+          },
+          {
+            "x": 116,
+            "y": 585,
+            "w": 453,
+            "h": 15
+          }
+        ],
+        "source": "DOJ cover letter · Doc. 1171 · 9 March 2026"
+      },
+      "from": 142,
+      "to": 243,
+      "start_s": 4.733333333333333,
+      "end_s": 8.1
+    },
+    {
+      "id": "s3",
+      "kind": "motion",
+      "treatment": "term sheet page with the divestiture term marked; the diagram changes state: the cut line retracts and venue tiles split off instead",
+      "objective": "Show what the settlement divests and what it leaves in place",
+      "d": {
+        "page": "p3",
+        "crop": {
+          "x": 40,
+          "y": 740,
+          "w": 900,
+          "h": 380
+        },
+        "rects": [
+          {
+            "page": 3,
+            "x": 493,
+            "y": 1029,
+            "w": 130,
+            "h": 17
+          },
+          {
+            "x": 629,
+            "y": 1029,
+            "w": 219,
+            "h": 17
+          },
+          {
+            "x": 177,
+            "y": 1049,
+            "w": 253,
+            "h": 18
+          }
+        ],
+        "quote": [
+          "divest",
+          "ownership",
+          "and/or",
+          "control",
+          "of",
+          "the",
+          "concert",
+          "venues",
+          "identified",
+          "in",
+          "Appendix",
+          "A."
+        ],
+        "source": "Settlement term sheet · Doc. 1171-1 · filed 9 March 2026 · page 2"
+      },
+      "from": 243,
+      "to": 340,
+      "start_s": 8.1,
+      "end_s": 11.333333333333334
+    },
+    {
+      "id": "s4",
+      "kind": "motion",
+      "treatment": "release page with the coalition marked; 1 plus 33 markers count in, the deal box is struck and the markers move on",
+      "objective": "Show who refused the deal",
+      "d": {
+        "page": "ny1",
+        "crop": {
+          "x": 40,
+          "y": 160,
+          "w": 900,
+          "h": 420
+        },
+        "rects": [
+          {
+            "page": 1,
+            "x": 749,
+            "y": 504,
+            "w": 77,
+            "h": 15
+          },
+          {
+            "page": 1,
+            "x": 64,
+            "y": 538,
+            "w": 163,
+            "h": 18
+          }
+        ],
+        "quoteText": "which Attorney General James and the coalition of 33 states rejected, choosing to continue litigation.",
+        "source": "New York Attorney General release · 15 April 2026"
+      },
+      "from": 340,
+      "to": 491,
+      "start_s": 11.333333333333334,
+      "end_s": 16.366666666666667
+    },
+    {
+      "id": "s5",
+      "kind": "motion",
+      "treatment": "the same rail, travel from 9 March to 15 April with a brake; Live Nation's own filing marked at the verdict sentence",
+      "objective": "State the verdict in the company's own words",
+      "d": {
+        "page": "q32",
+        "crop": {
+          "x": 40,
+          "y": 410,
+          "w": 900,
+          "h": 250
+        },
+        "rects": [
+          {
+            "page": 32,
+            "x": 792,
+            "y": 585,
+            "w": 116,
+            "h": 15
+          },
+          {
+            "page": 32,
+            "x": 54,
+            "y": 605,
+            "w": 376,
+            "h": 14
+          }
+        ],
+        "quote": [
+          "a",
+          "verdict",
+          "for",
+          "the",
+          "Litigating",
+          "States",
+          "on",
+          "all",
+          "claims",
+          "that",
+          "remained"
+        ],
+        "source": "Live Nation Form 10-Q, Note 6 · quarter ended 30 Sept 2026"
+      },
+      "from": 491,
+      "to": 602,
+      "start_s": 16.366666666666667,
+      "end_s": 20.066666666666666
+    },
+    {
+      "id": "s6",
+      "kind": "motion",
+      "treatment": "odometer digit roll to 450 with a lock pulse, then the filing rises with the amount and 'legally infirm' marked in turn",
+      "objective": "End on the company's own sum and its own position",
+      "d": {
+        "page": "q32",
+        "crop": {
+          "x": 40,
+          "y": 720,
+          "w": 900,
+          "h": 140
+        },
+        "rectsAmt": [
+          {
+            "page": 32,
+            "x": 315,
+            "y": 825,
+            "w": 213,
+            "h": 15
+          }
+        ],
+        "rectsInfirm": [
+          {
+            "page": 32,
+            "x": 497,
+            "y": 758,
+            "w": 239,
+            "h": 15
+          }
+        ],
+        "rectsAppeal": [
+          {
+            "page": 32,
+            "x": 375,
+            "y": 796,
+            "w": 483,
+            "h": 15
+          }
+        ],
+        "source": "Live Nation Form 10-Q, Note 6 · quarter ended 30 Sept 2026"
+      },
+      "from": 602,
+      "to": 812,
+      "start_s": 20.066666666666666,
+      "end_s": 27.066666666666666
+    }
+  ],
+  "captions": [
+    {
+      "text": "The government's lawsuit asked for",
+      "from": 0,
+      "to": 59,
+      "words": [
+        {
+          "text": "The",
+          "from": 0
+        },
+        {
+          "text": "government's",
+          "from": 11
+        },
+        {
+          "text": "lawsuit",
+          "from": 26
+        },
+        {
+          "text": "asked",
+          "from": 34
+        },
+        {
+          "text": "for",
+          "from": 51
+        }
+      ]
+    },
+    {
+      "text": "Live Nation to divest Ticketmaster",
+      "from": 59,
+      "to": 122,
+      "words": [
+        {
+          "text": "Live",
+          "from": 59
+        },
+        {
+          "text": "Nation",
+          "from": 65
+        },
+        {
+          "text": "to",
+          "from": 73
+        },
+        {
+          "text": "divest",
+          "from": 85
+        },
+        {
+          "text": "Ticketmaster",
+          "from": 95
+        }
+      ]
+    },
+    {
+      "text": "One week into the trial",
+      "from": 142,
+      "to": 175,
+      "words": [
+        {
+          "text": "One",
+          "from": 142
+        },
+        {
+          "text": "week",
+          "from": 146
+        },
+        {
+          "text": "into",
+          "from": 153
+        },
+        {
+          "text": "the",
+          "from": 158
+        },
+        {
+          "text": "trial",
+          "from": 163
+        }
+      ]
+    },
+    {
+      "text": "the Justice Department settled",
+      "from": 184,
+      "to": 223,
+      "words": [
+        {
+          "text": "the",
+          "from": 184
+        },
+        {
+          "text": "Justice",
+          "from": 184
+        },
+        {
+          "text": "Department",
+          "from": 193
+        },
+        {
+          "text": "settled",
+          "from": 207
+        }
+      ]
+    },
+    {
+      "text": "Its term sheet divests concert",
+      "from": 243,
+      "to": 289,
+      "words": [
+        {
+          "text": "Its",
+          "from": 243
+        },
+        {
+          "text": "term",
+          "from": 245
+        },
+        {
+          "text": "sheet",
+          "from": 253
+        },
+        {
+          "text": "divests",
+          "from": 260
+        },
+        {
+          "text": "concert",
+          "from": 277
+        }
+      ]
+    },
+    {
+      "text": "venues instead",
+      "from": 289,
+      "to": 321,
+      "words": [
+        {
+          "text": "venues",
+          "from": 289
+        },
+        {
+          "text": "instead",
+          "from": 301
+        }
+      ]
+    },
+    {
+      "text": "New York and thirty-three other",
+      "from": 340,
+      "to": 400,
+      "words": [
+        {
+          "text": "New",
+          "from": 340
+        },
+        {
+          "text": "York",
+          "from": 343
+        },
+        {
+          "text": "and",
+          "from": 352
+        },
+        {
+          "text": "thirty-three",
+          "from": 359
+        },
+        {
+          "text": "other",
+          "from": 368
+        }
+      ]
+    },
+    {
+      "text": "attorneys general rejected the deal",
+      "from": 400,
+      "to": 446,
+      "words": [
+        {
+          "text": "attorneys",
+          "from": 400
+        },
+        {
+          "text": "general",
+          "from": 400
+        },
+        {
+          "text": "rejected",
+          "from": 412
+        },
+        {
+          "text": "the",
+          "from": 427
+        },
+        {
+          "text": "deal",
+          "from": 438
+        }
+      ]
+    },
+    {
+      "text": "and kept going",
+      "from": 446,
+      "to": 476,
+      "words": [
+        {
+          "text": "and",
+          "from": 446
+        },
+        {
+          "text": "kept",
+          "from": 454
+        },
+        {
+          "text": "going",
+          "from": 461
+        }
+      ]
+    },
+    {
+      "text": "In April the jury found",
+      "from": 491,
+      "to": 527,
+      "words": [
+        {
+          "text": "In",
+          "from": 491
+        },
+        {
+          "text": "April",
+          "from": 492
+        },
+        {
+          "text": "the",
+          "from": 509
+        },
+        {
+          "text": "jury",
+          "from": 511
+        },
+        {
+          "text": "found",
+          "from": 517
+        }
+      ]
+    },
+    {
+      "text": "for them on every remaining",
+      "from": 527,
+      "to": 569,
+      "words": [
+        {
+          "text": "for",
+          "from": 527
+        },
+        {
+          "text": "them",
+          "from": 532
+        },
+        {
+          "text": "on",
+          "from": 537
+        },
+        {
+          "text": "every",
+          "from": 544
+        },
+        {
+          "text": "remaining",
+          "from": 554
+        }
+      ]
+    },
+    {
+      "text": "claim",
+      "from": 569,
+      "to": 583,
+      "words": [
+        {
+          "text": "claim",
+          "from": 569
+        }
+      ]
+    },
+    {
+      "text": "Live Nation booked four hundred",
+      "from": 602,
+      "to": 632,
+      "words": [
+        {
+          "text": "Live",
+          "from": 602
+        },
+        {
+          "text": "Nation",
+          "from": 604
+        },
+        {
+          "text": "booked",
+          "from": 615
+        },
+        {
+          "text": "four",
+          "from": 622
+        },
+        {
+          "text": "hundred",
+          "from": 627
+        }
+      ]
+    },
+    {
+      "text": "fifty million dollars after the",
+      "from": 632,
+      "to": 702,
+      "words": [
+        {
+          "text": "fifty",
+          "from": 632
+        },
+        {
+          "text": "million",
+          "from": 637
+        },
+        {
+          "text": "dollars",
+          "from": 671
+        },
+        {
+          "text": "after",
+          "from": 671
+        },
+        {
+          "text": "the",
+          "from": 693
+        }
+      ]
+    },
+    {
+      "text": "verdict",
+      "from": 702,
+      "to": 712,
+      "words": [
+        {
+          "text": "verdict",
+          "from": 702
+        }
+      ]
+    },
+    {
+      "text": "yet calls it legally infirm",
+      "from": 721,
+      "to": 784,
+      "words": [
+        {
+          "text": "yet",
+          "from": 721
+        },
+        {
+          "text": "calls",
+          "from": 728
+        },
+        {
+          "text": "it",
+          "from": 739
+        },
+        {
+          "text": "legally",
+          "from": 744
+        },
+        {
+          "text": "infirm",
+          "from": 756
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 812,
+  "duration_s": 27.066666666666666
+}
