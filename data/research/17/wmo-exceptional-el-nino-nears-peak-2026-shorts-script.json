@@ -1,0 +1,92 @@
+{
+  "channel_id": "17",
+  "topic_slug": "wmo-exceptional-el-nino-nears-peak-2026",
+  "format": "shorts",
+  "hook": "A super El Niño isn't slowing down as ocean surface temperatures surge +3.7°C above normal.",
+  "sections": [
+    {
+      "id": "hook",
+      "timing": "0:00-0:05",
+      "voiceover": "A super El Niño isn't slowing down as ocean surface temperatures surge +3.7°C above normal.",
+      "visual_cue": "Satellite sea surface temperature map displaying deep red sea surface anomalies in the tropical Pacific ocean.",
+      "sfx_cue": "Low sub-bass drone rising in intensity",
+      "b_roll": [
+        "Satellite map of Pacific sea surface temperatures showing heat anomalies",
+        "Rough ocean waves under stormy skies"
+      ],
+      "animation_cue": "Thermal map overlay pulsing red around the Niño 3.4 region",
+      "transition_out": "Hard cut to disaster footage",
+      "text_overlay": {
+        "text": "+3.7°C ANOMALY"
+      }
+    },
+    {
+      "id": "setup",
+      "timing": "0:05-0:19",
+      "voiceover": "On 13 December 2026, Ecuador declared a national emergency as floods hit 107,000 people. Rising floodwaters left over 60 dead. Why did Peru record 150,000 dengue cases?",
+      "visual_cue": "Flooded street in coastal South America with submerged vehicles and emergency crews in rain gear.",
+      "sfx_cue": "Heavy rainfall and distant thunder sounds",
+      "b_roll": [
+        "Flooded streets in Ecuador with emergency workers",
+        "Aerial view of muddy floodwaters covering farmland"
+      ],
+      "animation_cue": "On-screen map highlights Ecuador and Peru with flood warning markers",
+      "transition_out": "Wipe transition to agency logo",
+      "text_overlay": {
+        "text": "107,000 AFFECTED"
+      }
+    },
+    {
+      "id": "rehook",
+      "timing": "0:19-0:25",
+      "voiceover": "The World Meteorological Organization announced the climate anomaly is only reaching its peak.",
+      "visual_cue": "Official World Meteorological Organization headquarters building exterior and high-tech climate forecasting center.",
+      "sfx_cue": "Tense synth swell",
+      "b_roll": [
+        "World Meteorological Organization sign and entrance",
+        "Climate scientists monitoring ocean global forecast graphs"
+      ],
+      "animation_cue": "Graph line surging sharply upwards toward December peak mark",
+      "transition_out": "Flash cut to climate data model",
+      "text_overlay": {
+        "text": "WMO ANNOUNCEMENT"
+      }
+    },
+    {
+      "id": "payoff",
+      "timing": "0:25-0:40",
+      "voiceover": "Forecasts show ocean surface temperatures won't drop, reaching +3.7°C through February 2027. In Peru, mosquito-borne dengue caused 229 deaths by late November.",
+      "visual_cue": "Split visual showing WMO seasonal forecast models on the left and mosquito surveillance teams in Peru on the right.",
+      "sfx_cue": "Digital telemetry chirps and water drip effect",
+      "b_roll": [
+        "Digital climate chart showing Niño 3.4 ensemble mean at +3.7°C",
+        "Health workers spraying vector control treatment in Peru"
+      ],
+      "animation_cue": "Animated counter showing 229 deaths alongside temperature scale",
+      "transition_out": "Fade to cinematic ocean panorama",
+      "text_overlay": {
+        "text": "229 DENGUE DEATHS"
+      }
+    },
+    {
+      "id": "close",
+      "timing": "0:40-0:45",
+      "voiceover": "Extreme ocean warming of +3.7°C reshapes global weather patterns.",
+      "visual_cue": "Cinematic wide shot of the vast Pacific Ocean with dark storm clouds gathering over the horizon.",
+      "sfx_cue": "Deep ocean boom resolving to quiet wind sound",
+      "b_roll": [
+        "Wide shot of Pacific Ocean at sunset with storm clouds",
+        "Global atmospheric weather map visualization"
+      ],
+      "animation_cue": "Text overlay fades out leaving glowing global temperature map",
+      "transition_out": "Fade to black",
+      "text_overlay": {
+        "text": "SUPER EL NIÑO 2026"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://news.un.org/en/story/2026/12/1169045",
+    "https://wmo.int/resources/publication-series/global-seasonal-climate-updates/gscu-d2026-jf2027"
+  ]
+}

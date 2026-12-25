@@ -1,0 +1,82 @@
+{
+  "topic_slug": "wmo-exceptional-el-nino-nears-peak-2026",
+  "strongest_angle": "The World Meteorological Organization details an extraordinary El Niño event in December 2026 reaching record anomalies of +3.7°C, triggering devastating floods in Ecuador with over 60 dead, and driving 150,000 dengue cases in Peru.",
+  "key_facts": [
+    {
+      "fact": "The World Meteorological Organization announced that the super El Niño phenomenon is approaching its peak in December 2026.",
+      "source_url": "https://news.un.org/en/story/2026/12/1169045",
+      "source_name": "UN News",
+      "confidence": "high"
+    },
+    {
+      "fact": "Ecuador declared a national state of emergency on 13 December 2026, with the toll exceeding 60 dead and 107,000 people affected due to floods.",
+      "source_url": "https://news.un.org/en/story/2026/12/1169045",
+      "source_name": "UN News",
+      "confidence": "medium"
+    },
+    {
+      "fact": "Peru recorded more than 150,000 cases of dengue and 229 deaths as of November 29 during the climate event.",
+      "source_url": "https://news.un.org/en/story/2026/12/1169045",
+      "source_name": "UN News",
+      "confidence": "medium"
+    },
+    {
+      "fact": "The seasonal average Niño 3.4 SST ensemble mean anomaly is forecast to reach approximately +3.7°C during the December 2026 to February 2027 season.",
+      "source_url": "https://wmo.int/resources/publication-series/global-seasonal-climate-updates/gscu-d2026-jf2027",
+      "source_name": "World Meteorological Organization",
+      "confidence": "medium"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Ecuador dead",
+      "value": 60,
+      "unit": "dead",
+      "source_url": "https://news.un.org/en/story/2026/12/1169045"
+    },
+    {
+      "label": "Ecuador affected people",
+      "value": 107000,
+      "unit": "people",
+      "source_url": "https://news.un.org/en/story/2026/12/1169045"
+    },
+    {
+      "label": "Peru dengue cases",
+      "value": 150000,
+      "unit": "cases",
+      "source_url": "https://news.un.org/en/story/2026/12/1169045"
+    },
+    {
+      "label": "Niño 3.4 SST ensemble mean anomaly",
+      "value": 3.7,
+      "unit": "degrees Celsius",
+      "source_url": "https://wmo.int/resources/publication-series/global-seasonal-climate-updates/gscu-d2026-jf2027"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "As 2026 comes to an end, the super El Niño phenomenon is approaching its peak before gradually weakening, the World Meteorological Organization (WMO) announced on Tuesday.",
+      "speaker": "World Meteorological Organization",
+      "source_name": "UN News",
+      "source_url": "https://news.un.org/en/story/2026/12/1169045"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "World Meteorological Organization",
+      "kind": "organization"
+    },
+    {
+      "name": "Ecuador",
+      "kind": "place"
+    },
+    {
+      "name": "Peru",
+      "kind": "place"
+    },
+    {
+      "name": "Celeste Saulo",
+      "kind": "person"
+    }
+  ]
+}
