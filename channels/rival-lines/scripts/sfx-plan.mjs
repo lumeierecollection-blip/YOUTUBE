@@ -64,14 +64,18 @@ for (const e of kept) {
     const sid = list[(used[e.role] = (used[e.role] ?? -1) + 1) % list.length];
     const m = meas[sid];
     const fileAnchor = (role.align === "peak" ? m.peak_ms : m.onset_ms) / 1000;
-    let start = a - fileAnchor, trim = 0;
-    if (start < 0) { trim = -start; start = 0; }
+    // pre_s caps how much of the file plays before the anchor (a long riser is cut to its last second of build, faded in)
+    const lead = role.pre_s !== undefined ? Math.min(fileAnchor, role.pre_s) : fileAnchor;
+    let trim = fileAnchor - lead, start = a - lead;
+    if (start < 0) { trim += -start; start = 0; }
+    const fadeIn = trim > m.onset_ms / 1000 + 0.005 ? Math.min(0.15, lead) : 0;
     const natEnd = start + (m.duration_ms / 1000 - trim);
-    const stop = role.stop === "with_motion" ? e.end + rules.tail_after_motion_s : start + Math.min(m.duration_ms / 1000 - trim, role.max_len_s ?? 99);
+    let stop = role.stop === "with_motion" ? e.end + rules.tail_after_motion_s : start + Math.min(m.duration_ms / 1000 - trim, role.max_len_s ?? 99);
+    if (role.post_s !== undefined) stop = Math.min(stop, a + role.post_s);
     const fadeAt = Math.min(natEnd, stop);
     sounds.push({
       event: e.id, scene: e.scene, role: e.role, n: k, sound: sid, file: m.file, anchor_s: a, anchor_frame: Math.round(a * fps), align: role.align,
-      file_anchor_s: +fileAnchor.toFixed(4), start_s: +start.toFixed(5), trim_s: +trim.toFixed(4), fade_at_s: +fadeAt.toFixed(3), fade_s: rules.fade_s,
+      file_anchor_s: +fileAnchor.toFixed(4), start_s: +start.toFixed(5), trim_s: +trim.toFixed(4), fade_in_s: +fadeIn.toFixed(3), fade_at_s: +fadeAt.toFixed(3), fade_s: rules.fade_s,
       gain_db: +(role.peak_dbfs - m.peak_dbfs).toFixed(2), motion: { t: e.t, dur: e.dur, end: e.end, ease: e.ease, anchor: e.anchor, box: e.box },
     });
   }

@@ -1,30 +1,127 @@
 {
-  "_about": "Sound-design rules for Rival Lines Shorts (issues #29, #30). sfx-plan.mjs applies them to the event table in render/src/short/events.mjs. Levels are the peak each sound is set to before the master loudness pass (narration sits at -16 LUFS, peaks near -3 dBFS), so every effect stays at least 6 dB under the voice. 'align' says which point of the file lands on the event's anchor: 'onset' (impacts, clicks: the transient lands on the frame the graphic lands) or 'peak' (whooshes and risers: the loudest point lands on the motion's fastest frame). 'with_motion' sounds fade out as their movement ends.",
-  "fps": 30,
-  "group_window_s": 0.12,
-  "min_gap_s": 0.35,
-  "max_impacts_per_scene": 1,
-  "tail_after_motion_s": 0.12,
-  "fade_s": 0.18,
-  "palette": "standin-cc0",
-  "palettes": {
-    "standin-cc0": {
-      "_about": "STAND-IN while Sonniss's download server refuses GitHub runners: CC0 recordings already in the repo's libraries (platform/longform/v2/audio/sfx, credits in config/longform-audio-library.json; Remotion SFX via scripts/sfx-cc0.mjs). Used only to prove timing and restraint; the Sonniss palette replaces it role for role.",
-      "move": ["lf-whoosh"], "enter": ["cc0-whoosh"], "reveal": ["cc0-whip"], "impact": ["lf-impact"], "accent": ["cc0-switch"],
-      "tick": ["lf-click"], "click": ["cc0-switch"], "draw": ["cc0-drawknife"], "riser": ["lf-riser"]
-    },
-    "sonniss": { "_about": "filled from channels/rival-lines/audio/sonniss/manifest.json once the files can be fetched" }
+ "_about": "Sound-design rules for Rival Lines Shorts (issues #29, #30). sfx-plan.mjs applies them to the event table in render/src/short/events.mjs. Levels are the peak each sound is set to before the master loudness pass (narration sits at -16 LUFS, peaks near -3 dBFS), so every effect stays at least 6 dB under the voice. 'align' says which point of the file lands on the event's anchor: 'onset' (impacts, clicks: the transient lands on the frame the graphic lands) or 'peak' (whooshes and risers: the loudest point lands on the motion's fastest frame). 'with_motion' sounds fade out as their movement ends.",
+ "fps": 30,
+ "group_window_s": 0.12,
+ "min_gap_s": 0.35,
+ "max_impacts_per_scene": 1,
+ "tail_after_motion_s": 0.12,
+ "fade_s": 0.18,
+ "palette": "standin-cc0",
+ "palettes": {
+  "standin-cc0": {
+   "_about": "STAND-IN while Sonniss's download server refuses GitHub runners: CC0 recordings already in the repo's libraries (platform/longform/v2/audio/sfx, credits in config/longform-audio-library.json; Remotion SFX via scripts/sfx-cc0.mjs). Used only to prove timing and restraint; the Sonniss palette replaces it role for role.",
+   "move": [
+    "lf-whoosh"
+   ],
+   "enter": [
+    "cc0-whoosh"
+   ],
+   "reveal": [
+    "cc0-whip"
+   ],
+   "impact": [
+    "lf-impact"
+   ],
+   "accent": [
+    "cc0-switch"
+   ],
+   "tick": [
+    "lf-click"
+   ],
+   "click": [
+    "cc0-switch"
+   ],
+   "draw": [
+    "cc0-drawknife"
+   ],
+   "riser": [
+    "lf-riser"
+   ]
   },
-  "roles": {
-    "move":   { "class": "motion", "align": "peak",  "stop": "with_motion", "peak_dbfs": -19, "why": "layout changes: several elements moving together get one layered air move" },
-    "enter":  { "class": "motion", "align": "peak",  "stop": "with_motion", "peak_dbfs": -21, "why": "a cut-out entering: short directional whoosh" },
-    "reveal": { "class": "motion", "align": "peak",  "stop": "with_motion", "peak_dbfs": -22, "why": "an evidence card or graphic sliding in" },
-    "impact": { "class": "impact", "align": "onset", "stop": "natural", "max_len_s": 1.2, "peak_dbfs": -15, "why": "a title or conclusion landing: restrained low hit" },
-    "accent": { "class": "accent", "align": "onset", "stop": "natural", "max_len_s": 0.5, "peak_dbfs": -20, "why": "an important statistic appearing" },
-    "tick":   { "class": "detail", "align": "onset", "stop": "natural", "max_len_s": 0.25, "peak_dbfs": -25, "why": "small items counted in" },
-    "click":  { "class": "detail", "align": "onset", "stop": "natural", "max_len_s": 0.3, "peak_dbfs": -24, "why": "verdict cards switching on" },
-    "draw":   { "class": "detail", "align": "onset", "stop": "with_motion", "peak_dbfs": -27, "why": "a bar or line drawing across" },
-    "riser":  { "class": "impact", "align": "peak",  "stop": "natural", "max_len_s": 2.5, "peak_dbfs": -20, "why": "a short build into the closing question" }
+  "sonniss": {
+   "_about": "filled from channels/rival-lines/audio/sonniss/manifest.json once the files can be fetched"
+  }
+ },
+ "roles": {
+  "move": {
+   "class": "motion",
+   "align": "peak",
+   "stop": "with_motion",
+   "peak_dbfs": -19,
+   "why": "layout changes: several elements moving together get one layered air move",
+   "pre_s": 0.45
   },
-  "never": ["crowd", "stadium", "whistle", "applause", "commentary"]
+  "enter": {
+   "class": "motion",
+   "align": "peak",
+   "stop": "with_motion",
+   "peak_dbfs": -21,
+   "why": "a cut-out entering: short directional whoosh",
+   "pre_s": 0.45
+  },
+  "reveal": {
+   "class": "motion",
+   "align": "peak",
+   "stop": "with_motion",
+   "peak_dbfs": -22,
+   "why": "an evidence card or graphic sliding in",
+   "pre_s": 0.45
+  },
+  "impact": {
+   "class": "impact",
+   "align": "onset",
+   "stop": "natural",
+   "max_len_s": 1.2,
+   "peak_dbfs": -15,
+   "why": "a title or conclusion landing: restrained low hit"
+  },
+  "accent": {
+   "class": "accent",
+   "align": "onset",
+   "stop": "natural",
+   "max_len_s": 0.5,
+   "peak_dbfs": -20,
+   "why": "an important statistic appearing"
+  },
+  "tick": {
+   "class": "detail",
+   "align": "onset",
+   "stop": "natural",
+   "max_len_s": 0.25,
+   "peak_dbfs": -25,
+   "why": "small items counted in"
+  },
+  "click": {
+   "class": "detail",
+   "align": "onset",
+   "stop": "natural",
+   "max_len_s": 0.3,
+   "peak_dbfs": -24,
+   "why": "verdict cards switching on"
+  },
+  "draw": {
+   "class": "detail",
+   "align": "onset",
+   "stop": "with_motion",
+   "peak_dbfs": -27,
+   "why": "a bar or line drawing across"
+  },
+  "riser": {
+   "class": "impact",
+   "align": "peak",
+   "stop": "natural",
+   "max_len_s": 2.5,
+   "peak_dbfs": -20,
+   "why": "a short build into the closing question",
+   "pre_s": 1.1,
+   "post_s": 0.7
+  }
+ },
+ "never": [
+  "crowd",
+  "stadium",
+  "whistle",
+  "applause",
+  "commentary"
+ ]
 }

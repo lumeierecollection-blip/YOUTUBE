@@ -47,7 +47,7 @@ for (const [k, s] of plan.sounds.entries()) {
   inputs.push("-i", path.join(soundsDir, s.file));
   const len = Math.max(0.05, s.fade_at_s - s.start_s + s.fade_s);
   const delay = Math.round(s.start_s * SR);
-  chains.push(`[${k}:a]aformat=sample_rates=${SR}:channel_layouts=stereo,atrim=start=${s.trim_s}:duration=${len.toFixed(4)},asetpts=PTS-STARTPTS,volume=${s.gain_db}dB,afade=t=out:st=${Math.max(0, s.fade_at_s - s.start_s).toFixed(4)}:d=${s.fade_s},adelay=${delay}S|${delay}S[s${k}]`);
+  chains.push(`[${k}:a]aformat=sample_rates=${SR}:channel_layouts=stereo,atrim=start=${s.trim_s}:duration=${len.toFixed(4)},asetpts=PTS-STARTPTS,volume=${s.gain_db}dB,${s.fade_in_s ? `afade=t=in:d=${s.fade_in_s},` : ""}afade=t=out:st=${Math.max(0, s.fade_at_s - s.start_s).toFixed(4)}:d=${s.fade_s},adelay=${delay}S|${delay}S[s${k}]`);
 }
 if (plan.sounds.length) {
   ff([...inputs, "-filter_complex", `${chains.join(";")};${plan.sounds.map((_, k) => `[s${k}]`).join("")}amix=inputs=${plan.sounds.length}:normalize=0:duration=longest,apad=whole_dur=${D}[o]`, "-map", "[o]", "-ar", String(SR), "-t", String(D), sfxOut]);

@@ -62,7 +62,7 @@ export function buildEvents(tl, fps = FPS) {
     { id: "giggs.162", scene: "giggs", kind: "stat", t: cue("giggs", "162", 1, -0.3), dur: 0.6, ease: "easeOut", anchor: "start", box: [50, 372, 560, 240], role: "accent", priority: 4 },
     { id: "giggs.bars", scene: "giggs", kind: "draw", t: cue("giggs", "most", 1, 0.1), dur: 0.65, ease: "easeOut", anchor: "start", box: [136, 714, 420, 122], role: "draw", priority: 1, note: "two assist bars draw (second starts 0.15 s later)" },
     { id: "giggs.titles", scene: "giggs", kind: "icons", t: cue("giggs", "13", 1, -0.2), dur: 0.25, ease: "backOut", anchor: "land", box: [60, 984, 400, 110], role: null, why: "13 small pips: a sound each would be noise" },
-    { id: "verdict.regroup", scene: "verdict", kind: "layout", t: V - 0.1, dur: 0.5, ease: "easeInOut", anchor: "fastest", box: [0, 300, 1080, 1000], role: "move", priority: 3 },
+    { id: "verdict.regroup", scene: "verdict", kind: "layout", t: V - 0.1, dur: 0.5, ease: "easeInOut", anchor: "fastest", box: [0, 300, 1080, 1000], role: null, why: "the three verdict cards carry this beat, one click each" },
     { id: "verdict.giggs", scene: "verdict", kind: "card", t: cue("verdict", "Giggs", 1, -0.15), dur: 0.35, ease: "backOut", anchor: "land", box: [382, 272, 316, 112], role: "click", priority: 2 },
     { id: "verdict.ronaldo", scene: "verdict", kind: "card", t: cue("verdict", "Ronaldo", 1, -0.15), dur: 0.35, ease: "backOut", anchor: "land", box: [717, 272, 316, 112], role: "click", priority: 2 },
     { id: "verdict.salah", scene: "verdict", kind: "card", t: cue("verdict", "Salah", 1, -0.15), dur: 0.35, ease: "backOut", anchor: "land", box: [47, 272, 316, 112], role: "click", priority: 2 },
