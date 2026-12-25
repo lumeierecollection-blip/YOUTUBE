@@ -46,7 +46,7 @@ jobs:
           bash $PILOT/tools/publish-data.sh /tmp/originals "originals" "licensed originals ${{ github.run_id }}"
       - name: Voice (edge-tts narration + word timings), music bed, sealed for review
         if: steps.m.outputs.mode == 'voice'
-        env: { GITHUB_TOKEN: "${{ github.token }}", TTS_RATE: "+10%", TTS_BEAT_GAP: "0.28" }
+        env: { GITHUB_TOKEN: "${{ github.token }}", TTS_RATE: "+22%", TTS_BEAT_GAP: "0.18" }
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip3 install --quiet edge-tts

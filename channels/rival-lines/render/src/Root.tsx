@@ -4,6 +4,7 @@ import { Episode } from "./Episode";
 import { Thumb } from "./Thumb";
 import { RealmEpisode } from "./RealmEpisode";
 import { RealmThumb } from "./RealmThumb";
+import { RivalShort } from "./short/RivalShort";
 
 const calc: CalculateMetadataFunction<any> = async ({ props }) => ({
   durationInFrames: Math.max(30, Math.ceil((props.durationSec || 10) * (props.fps || 30))),
@@ -49,6 +50,16 @@ export const RemotionRoot: React.FC = () => (
     width={1920}
     height={1080}
     defaultProps={{ theme: {}, durationSec: 10, fps: 30, audioSrc: "", scenes: [], images: {} } as any}
+    calculateMetadata={calc}
+  />
+  <Composition
+    id="RivalShort"
+    component={RivalShort as any}
+    durationInFrames={300}
+    fps={30}
+    width={1080}
+    height={1920}
+    defaultProps={{ treatment: "C", fps: 30, durationSec: 10, audioSrc: "", sfx: [], theme: {}, timeline: { duration: 10, beats: [], words: [], performance: {} }, players: {}, credit: "" } as any}
     calculateMetadata={calc}
   />
   </>
