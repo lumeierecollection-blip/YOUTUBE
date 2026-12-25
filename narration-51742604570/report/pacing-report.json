@@ -1,0 +1,628 @@
+{
+ "runs": {
+  "existing": {
+   "duration_s": 32.552,
+   "engine": "tts-beats",
+   "rate": "+35%",
+   "gap": 0.12,
+   "sentences": [
+    {
+     "beat": "hook",
+     "text": "Salah has left the Premier League with 193 goals.",
+     "tokens": 9,
+     "t0": 0.06,
+     "t1": 2.736,
+     "pause_after": 0.626,
+     "syllables": 18,
+     "dur": 2.676,
+     "syl_per_s": 6.73
+    },
+    {
+     "beat": "hook",
+     "text": "Is he its best winger ever?",
+     "tokens": 6,
+     "t0": 3.362,
+     "t1": 4.445,
+     "pause_after": 0.32,
+     "syllables": 8,
+     "dur": 1.083,
+     "syl_per_s": 7.39
+    },
+    {
+     "beat": "goals",
+     "text": "Giggs got 109.",
+     "tokens": 3,
+     "t0": 4.765,
+     "t1": 5.978,
+     "pause_after": 0.626,
+     "syllables": 7,
+     "dur": 1.213,
+     "syl_per_s": 5.77
+    },
+    {
+     "beat": "goals",
+     "text": "Ronaldo, 103.",
+     "tokens": 2,
+     "t0": 6.604,
+     "t1": 8.039,
+     "pause_after": 0.32,
+     "syllables": 8,
+     "dur": 1.435,
+     "syl_per_s": 5.57
+    },
+    {
+     "beat": "boots",
+     "text": "Four Golden Boots.",
+     "tokens": 3,
+     "t0": 8.359,
+     "t1": 9.183,
+     "pause_after": 0.635,
+     "syllables": 4,
+     "dur": 0.824,
+     "syl_per_s": 4.85
+    },
+    {
+     "beat": "boots",
+     "text": "Nobody has more.",
+     "tokens": 3,
+     "t0": 9.818,
+     "t1": 10.605,
+     "pause_after": 0.639,
+     "syllables": 5,
+     "dur": 0.787,
+     "syl_per_s": 6.35
+    },
+    {
+     "beat": "boots",
+     "text": "Henry matches him, but Henry was a striker.",
+     "tokens": 8,
+     "t0": 11.244,
+     "t1": 12.985,
+     "pause_after": 0.32,
+     "syllables": 12,
+     "dur": 1.741,
+     "syl_per_s": 6.89
+    },
+    {
+     "beat": "peak",
+     "text": "Ronaldo's best season: 31 goals.",
+     "tokens": 5,
+     "t0": 13.305,
+     "t1": 15.314,
+     "pause_after": 0.626,
+     "syllables": 10,
+     "dur": 2.009,
+     "syl_per_s": 4.98
+    },
+    {
+     "beat": "peak",
+     "text": "Salah's: 32.",
+     "tokens": 2,
+     "t0": 15.94,
+     "t1": 16.959,
+     "pause_after": 0.639,
+     "syllables": 5,
+     "dur": 1.019,
+     "syl_per_s": 4.91
+    },
+    {
+     "beat": "peak",
+     "text": "Then 47 goals and assists in one season, level with the league record.",
+     "tokens": 13,
+     "t0": 17.598,
+     "t1": 20.848,
+     "pause_after": 0.32,
+     "syllables": 20,
+     "dur": 3.25,
+     "syl_per_s": 6.15
+    },
+    {
+     "beat": "giggs",
+     "text": "But Giggs has 162 assists, the most ever, and 13 titles.",
+     "tokens": 11,
+     "t0": 21.168,
+     "t1": 24.687,
+     "pause_after": 0.635,
+     "syllables": 21,
+     "dur": 3.519,
+     "syl_per_s": 5.97
+    },
+    {
+     "beat": "giggs",
+     "text": "Salah has two.",
+     "tokens": 3,
+     "t0": 25.322000000000003,
+     "t1": 26.053,
+     "pause_after": 0.32,
+     "syllables": 4,
+     "dur": 0.731,
+     "syl_per_s": 5.47
+    },
+    {
+     "beat": "verdict",
+     "text": "Giggs is longevity.",
+     "tokens": 3,
+     "t0": 26.372999999999998,
+     "t1": 27.243,
+     "pause_after": 0.626,
+     "syllables": 6,
+     "dur": 0.87,
+     "syl_per_s": 6.9
+    },
+    {
+     "beat": "verdict",
+     "text": "Ronaldo, the peak.",
+     "tokens": 3,
+     "t0": 27.869,
+     "t1": 28.906,
+     "pause_after": 0.639,
+     "syllables": 5,
+     "dur": 1.037,
+     "syl_per_s": 4.82
+    },
+    {
+     "beat": "verdict",
+     "text": "Salah, end product.",
+     "tokens": 3,
+     "t0": 29.544999999999998,
+     "t1": 30.544999999999998,
+     "pause_after": 0.32,
+     "syllables": 5,
+     "dur": 1.0,
+     "syl_per_s": 5.0
+    },
+    {
+     "beat": "close",
+     "text": "So who's your greatest Premier League winger?",
+     "tokens": 7,
+     "t0": 30.865,
+     "t1": 32.411,
+     "pause_after": null,
+     "syllables": 10,
+     "dur": 1.546,
+     "syl_per_s": 6.47
+    }
+   ],
+   "syl_per_s_mean": 5.89,
+   "syl_per_s_min": 4.82,
+   "syl_per_s_max": 7.39,
+   "rate_cv": 0.139,
+   "pause_min": 0.32,
+   "pause_max": 0.639,
+   "pause_mean": 0.507,
+   "distinct_pauses": 3,
+   "pause_inside_beat_mean": 0.632,
+   "pause_between_beats_mean": 0.32,
+   "asr": {
+    "model": "small.en",
+    "word_error_rate": 0.01,
+    "differences": [
+     {
+      "op": "replace",
+      "script": "four",
+      "heard": "for"
+     }
+    ],
+    "heard_text": "Salah has left the Premier League with 193 goals. Is he its best winger ever? Giggs got 109. Ronaldo, 103. For Golden Boots. Nobody has more. Henry matches him, but Henry was a striker. Ronaldo's best season, 31 goals. Salah's, 32. Then 47 goals and assists in one season, level with the league record. But Giggs has 162 assists, the most ever, and 13 titles. Salah has 2. Giggs is longevity. Ronaldo, the peak. Salah, end product. So who's your greatest Premier League winger?",
+    "gaps_over_0_3s": 16,
+    "longest_gap_s": 1.22
+   }
+  },
+  "fit": {
+   "duration_s": 34.069,
+   "engine": "tts-paced",
+   "rate": null,
+   "gap": null,
+   "sentences": [
+    {
+     "beat": "hook",
+     "text": "Salah has left the Premier League with 193 goals.",
+     "tokens": 9,
+     "t0": 0.04,
+     "t1": 2.907,
+     "pause_after": 0.38,
+     "syllables": 18,
+     "dur": 2.867,
+     "syl_per_s": 6.28
+    },
+    {
+     "beat": "hook",
+     "text": "Is he its best winger ever?",
+     "tokens": 6,
+     "t0": 3.287,
+     "t1": 4.57,
+     "pause_after": 0.58,
+     "syllables": 8,
+     "dur": 1.283,
+     "syl_per_s": 6.24
+    },
+    {
+     "beat": "goals",
+     "text": "Giggs got 109.",
+     "tokens": 3,
+     "t0": 5.15,
+     "t1": 6.390000000000001,
+     "pause_after": 0.32,
+     "syllables": 7,
+     "dur": 1.24,
+     "syl_per_s": 5.65
+    },
+    {
+     "beat": "goals",
+     "text": "Ronaldo, 103.",
+     "tokens": 2,
+     "t0": 6.710000000000001,
+     "t1": 8.178,
+     "pause_after": 0.48,
+     "syllables": 8,
+     "dur": 1.468,
+     "syl_per_s": 5.45
+    },
+    {
+     "beat": "boots",
+     "text": "Four Golden Boots.",
+     "tokens": 3,
+     "t0": 8.658,
+     "t1": 9.501000000000001,
+     "pause_after": 0.51,
+     "syllables": 4,
+     "dur": 0.843,
+     "syl_per_s": 4.74
+    },
+    {
+     "beat": "boots",
+     "text": "Nobody has more.",
+     "tokens": 3,
+     "t0": 10.011000000000001,
+     "t1": 10.935,
+     "pause_after": 0.38,
+     "syllables": 5,
+     "dur": 0.924,
+     "syl_per_s": 5.41
+    },
+    {
+     "beat": "boots",
+     "text": "Henry matches him, but Henry was a striker.",
+     "tokens": 8,
+     "t0": 11.315000000000001,
+     "t1": 13.18,
+     "pause_after": 0.48,
+     "syllables": 12,
+     "dur": 1.865,
+     "syl_per_s": 6.43
+    },
+    {
+     "beat": "peak",
+     "text": "Ronaldo's best season: 31 goals.",
+     "tokens": 5,
+     "t0": 13.659999999999998,
+     "t1": 15.715,
+     "pause_after": 0.32,
+     "syllables": 10,
+     "dur": 2.055,
+     "syl_per_s": 4.87
+    },
+    {
+     "beat": "peak",
+     "text": "Salah's: 32.",
+     "tokens": 2,
+     "t0": 16.035,
+     "t1": 17.076999999999998,
+     "pause_after": 0.51,
+     "syllables": 5,
+     "dur": 1.042,
+     "syl_per_s": 4.8
+    },
+    {
+     "beat": "peak",
+     "text": "Then 47 goals and assists in one season, level with the league record.",
+     "tokens": 13,
+     "t0": 17.587,
+     "t1": 21.183,
+     "pause_after": 0.51,
+     "syllables": 20,
+     "dur": 3.596,
+     "syl_per_s": 5.56
+    },
+    {
+     "beat": "giggs",
+     "text": "But Giggs has 162 assists, the most ever, and 13 titles.",
+     "tokens": 11,
+     "t0": 21.692999999999998,
+     "t1": 25.586,
+     "pause_after": 0.51,
+     "syllables": 21,
+     "dur": 3.893,
+     "syl_per_s": 5.39
+    },
+    {
+     "beat": "giggs",
+     "text": "Salah has two.",
+     "tokens": 3,
+     "t0": 26.095999999999997,
+     "t1": 26.955,
+     "pause_after": 0.51,
+     "syllables": 4,
+     "dur": 0.859,
+     "syl_per_s": 4.66
+    },
+    {
+     "beat": "verdict",
+     "text": "Giggs is longevity.",
+     "tokens": 3,
+     "t0": 27.465,
+     "t1": 28.487000000000002,
+     "pause_after": 0.38,
+     "syllables": 6,
+     "dur": 1.022,
+     "syl_per_s": 5.87
+    },
+    {
+     "beat": "verdict",
+     "text": "Ronaldo, the peak.",
+     "tokens": 3,
+     "t0": 28.867,
+     "t1": 30.084,
+     "pause_after": 0.38,
+     "syllables": 5,
+     "dur": 1.217,
+     "syl_per_s": 4.11
+    },
+    {
+     "beat": "verdict",
+     "text": "Salah, end product.",
+     "tokens": 3,
+     "t0": 30.464000000000002,
+     "t1": 31.638,
+     "pause_after": 0.48,
+     "syllables": 5,
+     "dur": 1.174,
+     "syl_per_s": 4.26
+    },
+    {
+     "beat": "close",
+     "text": "So who's your greatest Premier League winger?",
+     "tokens": 7,
+     "t0": 32.118,
+     "t1": 33.949000000000005,
+     "pause_after": null,
+     "syllables": 10,
+     "dur": 1.831,
+     "syl_per_s": 5.46
+    }
+   ],
+   "syl_per_s_mean": 5.32,
+   "syl_per_s_min": 4.11,
+   "syl_per_s_max": 6.43,
+   "rate_cv": 0.127,
+   "pause_min": 0.32,
+   "pause_max": 0.58,
+   "pause_mean": 0.449,
+   "distinct_pauses": 5,
+   "pause_inside_beat_mean": 0.41,
+   "pause_between_beats_mean": 0.507,
+   "asr": {
+    "model": "small.en",
+    "word_error_rate": 0.01,
+    "differences": [
+     {
+      "op": "replace",
+      "script": "four",
+      "heard": "for"
+     }
+    ],
+    "heard_text": "Salah has left the Premier League with 193 goals. Is he its best winger ever? Giggs got 109. Ronaldo, 103. For Golden Boots. Nobody has more. Henry matches him, but Henry was a striker. Ronaldo's best season, 31 goals. Salah's, 32. Then 47 goals and assists in one season, level with the league record. But Giggs has 162 assists, the most ever, and 13 titles. Salah has 2. Giggs is longevity. Ronaldo, the peak. Salah, end product. So who's your greatest Premier League winger?",
+    "gaps_over_0_3s": 17,
+    "longest_gap_s": 0.82
+   }
+  },
+  "natural": {
+   "duration_s": 39.038,
+   "engine": "tts-paced",
+   "rate": null,
+   "gap": null,
+   "sentences": [
+    {
+     "beat": "hook",
+     "text": "Salah has left the Premier League with 193 goals.",
+     "tokens": 9,
+     "t0": 0.04,
+     "t1": 3.324,
+     "pause_after": 0.446,
+     "syllables": 18,
+     "dur": 3.284,
+     "syl_per_s": 5.48
+    },
+    {
+     "beat": "hook",
+     "text": "Is he its best winger ever?",
+     "tokens": 6,
+     "t0": 3.77,
+     "t1": 5.204,
+     "pause_after": 0.706,
+     "syllables": 8,
+     "dur": 1.434,
+     "syl_per_s": 5.58
+    },
+    {
+     "beat": "goals",
+     "text": "Giggs got 109.",
+     "tokens": 3,
+     "t0": 5.91,
+     "t1": 7.322,
+     "pause_after": 0.368,
+     "syllables": 7,
+     "dur": 1.412,
+     "syl_per_s": 4.96
+    },
+    {
+     "beat": "goals",
+     "text": "Ronaldo, 103.",
+     "tokens": 2,
+     "t0": 7.69,
+     "t1": 9.36,
+     "pause_after": 0.576,
+     "syllables": 8,
+     "dur": 1.67,
+     "syl_per_s": 4.79
+    },
+    {
+     "beat": "boots",
+     "text": "Four Golden Boots.",
+     "tokens": 3,
+     "t0": 9.936,
+     "t1": 10.895000000000001,
+     "pause_after": 0.615,
+     "syllables": 4,
+     "dur": 0.959,
+     "syl_per_s": 4.17
+    },
+    {
+     "beat": "boots",
+     "text": "Nobody has more.",
+     "tokens": 3,
+     "t0": 11.510000000000002,
+     "t1": 12.541,
+     "pause_after": 0.446,
+     "syllables": 5,
+     "dur": 1.031,
+     "syl_per_s": 4.85
+    },
+    {
+     "beat": "boots",
+     "text": "Henry matches him, but Henry was a striker.",
+     "tokens": 8,
+     "t0": 12.987000000000002,
+     "t1": 15.086000000000002,
+     "pause_after": 0.576,
+     "syllables": 12,
+     "dur": 2.099,
+     "syl_per_s": 5.72
+    },
+    {
+     "beat": "peak",
+     "text": "Ronaldo's best season: 31 goals.",
+     "tokens": 5,
+     "t0": 15.661999999999999,
+     "t1": 18.0,
+     "pause_after": 0.368,
+     "syllables": 10,
+     "dur": 2.338,
+     "syl_per_s": 4.28
+    },
+    {
+     "beat": "peak",
+     "text": "Salah's: 32.",
+     "tokens": 2,
+     "t0": 18.368,
+     "t1": 19.553,
+     "pause_after": 0.615,
+     "syllables": 5,
+     "dur": 1.185,
+     "syl_per_s": 4.22
+    },
+    {
+     "beat": "peak",
+     "text": "Then 47 goals and assists in one season, level with the league record.",
+     "tokens": 13,
+     "t0": 20.168,
+     "t1": 24.308,
+     "pause_after": 0.615,
+     "syllables": 20,
+     "dur": 4.14,
+     "syl_per_s": 4.83
+    },
+    {
+     "beat": "giggs",
+     "text": "But Giggs has 162 assists, the most ever, and 13 titles.",
+     "tokens": 11,
+     "t0": 24.923,
+     "t1": 29.404,
+     "pause_after": 0.615,
+     "syllables": 21,
+     "dur": 4.481,
+     "syl_per_s": 4.69
+    },
+    {
+     "beat": "giggs",
+     "text": "Salah has two.",
+     "tokens": 3,
+     "t0": 30.019,
+     "t1": 30.977,
+     "pause_after": 0.615,
+     "syllables": 4,
+     "dur": 0.958,
+     "syl_per_s": 4.18
+    },
+    {
+     "beat": "verdict",
+     "text": "Giggs is longevity.",
+     "tokens": 3,
+     "t0": 31.592,
+     "t1": 32.733,
+     "pause_after": 0.446,
+     "syllables": 6,
+     "dur": 1.141,
+     "syl_per_s": 5.26
+    },
+    {
+     "beat": "verdict",
+     "text": "Ronaldo, the peak.",
+     "tokens": 3,
+     "t0": 33.179,
+     "t1": 34.539,
+     "pause_after": 0.446,
+     "syllables": 5,
+     "dur": 1.36,
+     "syl_per_s": 3.68
+    },
+    {
+     "beat": "verdict",
+     "text": "Salah, end product.",
+     "tokens": 3,
+     "t0": 34.985,
+     "t1": 36.295,
+     "pause_after": 0.576,
+     "syllables": 5,
+     "dur": 1.31,
+     "syl_per_s": 3.82
+    },
+    {
+     "beat": "close",
+     "text": "So who's your greatest Premier League winger?",
+     "tokens": 7,
+     "t0": 36.871,
+     "t1": 38.918000000000006,
+     "pause_after": null,
+     "syllables": 10,
+     "dur": 2.047,
+     "syl_per_s": 4.89
+    }
+   ],
+   "syl_per_s_mean": 4.71,
+   "syl_per_s_min": 3.68,
+   "syl_per_s_max": 5.72,
+   "rate_cv": 0.126,
+   "pause_min": 0.368,
+   "pause_max": 0.706,
+   "pause_mean": 0.535,
+   "distinct_pauses": 5,
+   "pause_inside_beat_mean": 0.485,
+   "pause_between_beats_mean": 0.611,
+   "asr": {
+    "model": "small.en",
+    "word_error_rate": 0.01,
+    "differences": [
+     {
+      "op": "replace",
+      "script": "four",
+      "heard": "for"
+     }
+    ],
+    "heard_text": "Salah has left the Premier League with 193 goals. Is he its best winger ever? Giggs got 109. Ronaldo, 103. For Golden Boots. Nobody has more. Henry matches him, but Henry was a striker. Ronaldo's best season, 31 goals. Salah's, 32. Then 47 goals and assists in one season, level with the league record. But Giggs has 162 assists, the most ever, and 13 titles. Salah has 2. Giggs is longevity. Ronaldo, the peak. Salah, end product. So who's your greatest Premier League winger?",
+    "gaps_over_0_3s": 18,
+    "longest_gap_s": 1.06
+   }
+  }
+ }
+}
