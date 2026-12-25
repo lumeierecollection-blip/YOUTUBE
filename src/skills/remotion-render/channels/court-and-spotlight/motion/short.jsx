@@ -18,7 +18,7 @@ const TRAVEL = (x) => (x < 0.15 ? 0.055 * (x / 0.15) ** 2 : x < 0.88 ? 0.055 + (
 
 const Mono = ({ x, y, w = 940, size = 22, color, children, style }) => <div style={abs(x, y, w, size * 1.5, { fontFamily: MONO, fontWeight: 700, fontSize: size, letterSpacing: "0.1em", textTransform: "uppercase", color, ...style })}>{children}</div>;
 const Kicker = ({ t, children }) => <Mono x={70} y={236} w={660} size={22} color={t.dim}>{children}</Mono>;
-const Source = ({ t, children, show = 0 }) => { const f = useCurrentFrame(); return <Mono x={70} y={1336} w={940} size={19} color={t.dim} style={{ opacity: prog(f, show, show + 10, E.out), letterSpacing: "0.06em" }}>Source: {children}</Mono>; };
+const Source = ({ t, children, show = 10 }) => { const f = useCurrentFrame(); return <Mono x={70} y={1336} w={940} size={19} color={t.dim} style={{ opacity: prog(f, show, show + 10, E.out), letterSpacing: "0.06em" }}>Source: {children}</Mono>; };
 const Chip = ({ t, label, color, at = 0, y = 282 }) => { const f = useCurrentFrame(), p = prog(f, at, at + 10, E.out); return <div style={abs(70, y, 940, 40, { opacity: p, transform: `translateX(${(1 - p) * -24}px)`, display: "flex", alignItems: "center", gap: 12, fontFamily: MONO, fontWeight: 700, fontSize: 21, letterSpacing: "0.1em", textTransform: "uppercase", color })}><span style={{ width: 14, height: 14, borderRadius: 3, background: color }} />{label}</div>; };
 
 /** depth-layer-moves background: the same real page, blurred and desaturated at parallax 0.35, so the scene sits inside its document. */
@@ -111,7 +111,7 @@ function Odometer({ t, digits, s0, x, y }) {
 function S0({ t, g0, cue, dur, d, images }) {
   const f = useCurrentFrame(), T = (g) => g - g0, c = cue.s0, img = images[d.page];
   const dv = T(c.divest), tmE = T(c.tmEnd), tm = T(c.tm);
-  const cam = camAt(f, [[0, still(1.0)], [Math.max(1, dv - 4), still(1.025), E.soft], [dv + 12, still(1.05), E.out], [dur, still(1.07), E.soft]], W, H);
+  const cam = camAt(f, [[0, still(1.0)], [Math.max(1, dv - 4), still(1.045), E.soft], [dv + 12, still(1.07), E.out], [dur, still(1.08), E.soft]], W, H);
   return (<>
     <Stage cam={cam}>
       <PageBack img={img} />
@@ -143,10 +143,11 @@ function S1({ t, g0, cue, dur, d, images }) {
         <KineticWord text="2 MARCH" x={A - 400} y={470} w={800} size={170} start={0} stagger={2} color={t.ink} />
         <Mono x={A - 400} y={670} w={800} size={22} color={t.dim} style={{ textAlign: "center" }}>New York AG release</Mono>
         <Rail t={t} y={ry} x0={A - 600} x1={B + 700} ticks={[{ x: A, label: "TRIAL BEGINS", sub: "2 March 2026" }, { x: B, label: "TERM SHEET FILED", sub: "9 March 2026", lit: b, color: t.mark }]} dots={days} />
-        <div style={abs((A + B) / 2 - 200, ry - 150, 400, 110, { textAlign: "center", fontFamily: COND, fontWeight: 700, fontSize: 96, color: t.ink, opacity: prog(f, a, a + 8, E.out) })}>{passed} DAY{passed === 1 ? "" : "S"}</div>
         <PageCard t={t} img={img} crop={d.crop} x={B - 490} y={380} w={980} rise={b - 10} riseLen={18} spot={{ rects: d.rects, a: st - 6 }} marks={[{ rects: d.date, a: b, b: b + 8 }, { rects: d.rects, a: Math.max(b + 2, st - 8), b: Math.max(b + 12, stE) }]} edge={t.mark} />
       </Layer>
     </Stage>
+    <div style={abs(0, 790, W, 150, { textAlign: "center", fontFamily: COND, fontWeight: 700, fontSize: 132, lineHeight: 1, color: f >= b ? t.mark : t.ink, opacity: prog(f, a, a + 8, E.out), transform: `scale(${1 + 0.05 * (f >= b ? Math.sin(Math.min(1, (f - b) / 8) * Math.PI) : 0)})` })}>{f >= b ? 7 : passed} DAY{(f >= b ? 7 : passed) === 1 ? "" : "S"}</div>
+    <Mono x={70} y={935} w={940} size={21} color={t.dim} style={{ textAlign: "center", opacity: prog(f, a + 4, a + 14, E.out) }}>After the trial began · 2 to 9 March 2026</Mono>
     <Kicker t={t}>United States v. Live Nation</Kicker>
     <Chip t={t} label="Court filing · DOJ cover letter" color={t.mark} at={Math.max(0, b - 8)} />
     <Source t={t} show={Math.max(0, b - 8)}>{d.source}</Source>
@@ -170,7 +171,7 @@ function S2({ t, g0, cue, dur, d, images }) {
       </Layer>
     </Stage>
     <Kicker t={t}>United States v. Live Nation</Kicker>
-    <Chip t={t} label="Proposed final judgment · a judge must approve it" color={t.accent} at={2} />
+    <Chip t={t} label="Later a proposed final judgment · a judge must approve it" color={t.accent} at={2} />
     <Source t={t}>{d.source}</Source>
   </>);
 }
@@ -188,8 +189,8 @@ function S3({ t, g0, cue, dur, d, images }) {
       <Rules />
       <Layer p={1}><PageCard t={t} img={img} crop={d.crop} x={50} y={370} w={980} rot={-0.8} spot={{ rects: d.rects, a: Math.max(0, yk - 4) }} marks={[{ rects: d.rects, a: Math.max(0, yk), b: Math.max(yk + 10, ge) }]} edge={t.rule} /></Layer>
       <Layer p={1.1}>
-        <div style={abs(70, 850, 940, 150, { fontFamily: SANS, fontWeight: 700, fontSize: 38, lineHeight: 1.25, color: t.ink, opacity: prog(f, 4, 14, E.out) })}>
-          <span style={{ color: t.dim }}>“…</span>{words.map((w, i) => { const hl = i === rjI ? prog(f, rj - 2, rj + 8, E.lin) : 0; return <span key={i} style={{ position: "relative", marginRight: 10, display: "inline-block" }}>{hl > 0 && <span style={abs(-4, 6, `calc(${hl * 100}% + 8px)`, 40, { background: t.mark, mixBlendMode: "multiply", borderRadius: 3, transform: "skewX(-6deg)" })} />}<span style={{ position: "relative", color: hl > 0.5 ? t.bg : t.ink }}>{w}</span></span>; })}<span style={{ color: t.dim }}>”</span>
+        <div style={abs(70, 838, 940, 190, { fontFamily: SANS, fontWeight: 700, fontSize: 38, lineHeight: 1.25, color: t.ink, opacity: prog(f, 4, 14, E.out) })}>
+          <span style={{ fontFamily: MONO, fontSize: 20, letterSpacing: "0.1em", color: t.dim, display: "block", marginBottom: 6 }}>LATER IN THE SAME RELEASE</span><span style={{ color: t.dim }}>“…</span>{words.map((w, i) => { const hl = i === rjI ? prog(f, rj - 2, rj + 8, E.lin) : 0; return <span key={i} style={{ position: "relative", marginRight: 10, display: "inline-block" }}>{hl > 0 && <span style={abs(-4, 6, `calc(${hl * 100}% + 8px)`, 40, { background: t.mark, mixBlendMode: "multiply", borderRadius: 3, transform: "skewX(-6deg)" })} />}<span style={{ position: "relative", color: hl > 0.5 ? t.bg : t.ink }}>{w}</span></span>; })}<span style={{ color: t.dim }}>”</span>
         </div>
       </Layer>
       <Layer p={1}>
@@ -245,8 +246,8 @@ function S5({ t, g0, cue, dur, d, images }) {
       <Layer p={1}>
         <Odometer t={t} digits={[4, 5, 0]} s0={s0} x={(W - (120 + 3 * DW)) / 2} y={360} />
         <KineticWord text="MILLION" x={0} y={600} w={W} size={104} start={Math.max(0, dol - 10)} stagger={2} color={t.ink} />
-        <Mono x={70} y={730} w={940} size={21} color={t.dim} style={{ textAlign: "center", opacity: prog(f, Math.max(0, dol - 2), dol + 10, E.out) }}>Recognized after the verdict · nine months to 30 Sept 2026</Mono>
-        <PageCard t={t} img={img} crop={crop} x={40} y={820} w={1000} rise={Math.max(lock, vd - 8)} riseLen={16} marks={[{ rects: d.rectsAmt, a: Math.max(lock + 2, vd - 4), b: Math.max(lock + 10, vd + 8) }, { rects: d.rectsInfirm, a: lg, b: Math.max(lg + 8, inf) }, { rects: d.rectsAppeal, a: inf + 6, b: inf + 24 }]} edge={t.accent} />
+        <Mono x={40} y={726} w={1000} size={26} color={t.ink} style={{ textAlign: "center", letterSpacing: "0.06em", opacity: prog(f, Math.max(0, dol - 2), dol + 10, E.out) }}>Its loss estimate · settling states and the jury award</Mono>
+        <PageCard t={t} img={img} crop={crop} x={40} y={820} w={1000} rise={Math.max(lock - 4, dol + 2)} riseLen={16} marks={[{ rects: d.rectsAmt, a: Math.max(lock + 2, vd - 4), b: Math.max(lock + 10, vd + 8) }, { rects: d.rectsInfirm, a: lg, b: Math.max(lg + 8, inf) }, { rects: d.rectsAppeal, a: inf + 6, b: inf + 24 }]} edge={t.accent} />
         <div style={abs(70, 820 + Math.round(crop.h * s) + 50, 940, 200, { fontFamily: SANS, fontWeight: 800, fontSize: 64, lineHeight: 1.12, color: t.ink, opacity: prog(f, lg - 2, lg + 8, E.out), transform: `translateY(${(1 - prog(f, lg - 2, lg + 10, E.out)) * 24}px)` })}>
           <span style={{ color: t.dim }}>“</span>legally infirm in a number of respects<span style={{ color: t.dim }}>”</span>
         </div>
@@ -277,11 +278,19 @@ function Captions({ t, captions, keywords }) {
     const sizes = n <= 3 ? [n] : n === 4 ? [2, 2] : n === 5 ? [3, 2] : n === 7 ? [3, 2, 2] : Array.from({ length: Math.ceil(n / 3) }, (_, i) => Math.min(3, n - i * 3));
     let k = 0; for (const z of sizes) { chunks.push({ words: ws.slice(k, k + z), to: c.to }); k += z; }
   }
+  for (let i = 0; i < chunks.length; i++) if (chunks[i].words.length === 1) { // no one-word cue: join the neighbour that has room
+    if (i > 0 && chunks[i - 1].words.length <= 3 && chunks[i - 1].words.length + 1 <= 4) { chunks[i - 1].words.push(...chunks[i].words); chunks.splice(i--, 1); }
+    else if (chunks[i + 1] && chunks[i + 1].words.length <= 2) { chunks[i + 1].words.unshift(...chunks[i].words); chunks.splice(i--, 1); }
+  }
+  for (const ch of chunks) { // one marker-coloured word per cue: a listed keyword, else the longest word
+    const hit = ch.words.findIndex((w) => kw.has(norm(w.text)));
+    ch.key = hit >= 0 ? hit : ch.words.reduce((bi, w, i, a) => (norm(w.text).length > norm(a[bi].text).length ? i : bi), 0);
+  }
   const idx = chunks.findIndex((ch, i) => f >= ch.words[0].from && f < (chunks[i + 1] ? Math.min(chunks[i + 1].words[0].from, ch.words.at(-1).end + 18) : ch.words.at(-1).end + 18));
   if (idx < 0) return null;
-  const ch = chunks[idx].words;
+  const ch = chunks[idx].words, key = chunks[idx].key;
   return <div style={abs(60, 1405, W - 120, 120, { display: "flex", justifyContent: "center", alignItems: "center", flexWrap: "wrap", gap: "0 18px", fontFamily: SANS, fontWeight: 800, fontSize: 68, lineHeight: 1.1, textAlign: "center" })}>
-    {ch.map((w, i) => { const p = prog(f, w.from - 1, w.from + 5, E.out), k = kw.has(norm(w.text)); return <span key={i} style={{ display: "inline-block", opacity: mix(0.55, 1, p), transform: `translateY(${(1 - p) * 10}px) scale(${mix(0.96, 1, p)})`, color: k ? t.mark : t.ink, textShadow: "0 4px 0 rgba(0,0,0,0.85), 0 0 24px rgba(0,0,0,0.75)" }}>{w.text}</span>; })}
+    {ch.map((w, i) => { const p = prog(f, w.from - 1, w.from + 5, E.out), k = i === key; return <span key={i} style={{ display: "inline-block", opacity: mix(0.55, 1, p), transform: `translateY(${(1 - p) * 10}px) scale(${mix(0.96, 1, p)})`, color: k ? t.mark : t.ink, textShadow: "0 4px 0 rgba(0,0,0,0.85), 0 0 24px rgba(0,0,0,0.75)" }}>{w.text}</span>; })}
   </div>;
 }
 
