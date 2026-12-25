@@ -69,7 +69,7 @@ export function buildEvents(tl, fps = FPS) {
     { id: "boots.rank", scene: "boots", kind: "card", t: cue("boots", "Nobody", 1, -0.1), dur: 0.4, ease: "easeOut", anchor: "land", box: [570, 770, 460, 250], role: null, why: "ordinary card; the boots carried this beat" },
     { id: "peak.regroup", scene: "peak", kind: "layout", t: P - 0.05, dur: 0.5, ease: "easeInOut", anchor: "fastest", box: [0, 300, 1080, 820], role: "move", priority: 3, note: "split screen opens and the centre line draws" },
     { id: "peak.31", scene: "peak", kind: "stat", t: cue("peak", "31", 1, -0.2), dur: 0.35, ease: "backOut", anchor: "land", box: [535, 1110, 400, 180], role: null, why: "the comparison lands on 32" },
-    { id: "peak.32", scene: "peak", kind: "stat", t: cue("peak", "32", 1, -0.2), dur: 0.35, ease: "backOut", anchor: "land", box: [85, 1110, 400, 180], role: "accent", priority: 4 },
+    { id: "peak.32", scene: "peak", kind: "stat", t: cue("peak", "32", 1, -0.2), dur: 0.35, ease: "backOut", anchor: "start", box: [85, 1110, 400, 180], role: "accent", priority: 4 },
     { id: "peak.47", scene: "peak", kind: "card", t: cue("peak", "47", 1, -0.3), dur: 0.4, ease: "easeOut", anchor: "fastest", wipe: { dir: "u", span: [860, 1280] }, box: [40, 860, 1000, 420], role: "reveal", priority: 3 },
     { id: "peak.record", scene: "peak", kind: "conclusion", t: cue("peak", "record", 1, -0.25), dur: 0.35, ease: "backOut", anchor: "land", box: [560, 770, 470, 112], role: "impact", priority: 5 },
     { id: "giggs.regroup", scene: "giggs", kind: "layout", t: GG - 0.05, dur: 0.5, ease: "easeInOut", anchor: "fastest", box: [0, 300, 1080, 1000], role: "move", priority: 3 },

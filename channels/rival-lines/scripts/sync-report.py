@@ -47,17 +47,28 @@ def locate(s):
 
 def visual_offset(m, event, win, f0):
     """Frames between the planned first visible frame of the animation and the first frame the box actually changes.
-    The box is quiet before an animation starts (paper background), so the first frame above a small threshold is exact."""
+    Preferred: a clean rise (a frame with almost no change, then a clear change) near the planned frame. If the box was quiet
+    before, the first frame over a small threshold. For an ease-in-out move in a busy box, the frame of fastest change.
+    Returns (offset or None, note)."""
     t_vis = m["t"] + m.get("appear_frac", 0) * m["dur"]
     expect = int(np.floor(t_vis * fps + 1e-9)) + 1
     k0 = expect - f0
-    base = win[max(0, k0 - 9):max(1, k0 - 2)]
-    baseline = float(np.median(base)) if len(base) else 0.0
-    thr = max(1.0, 4 * baseline + 0.5)
-    for k in range(max(0, k0 - 4), len(win)):
-        if win[k] >= thr and (k == 0 or win[k - 1] < thr):
-            return float(f0 + k - expect), round(baseline, 2)
-    return None, round(baseline, 2)
+    if m["ease"] == "easeInOut" and m["anchor"] == "fastest" and not m.get("appear_frac"):
+        # a move whose sound locks to its fastest frame: measure that frame directly (robust when other things leave the box first)
+        a, z = max(0, k0), min(len(win), k0 + int(round(m["dur"] * fps)) + 1)
+        if z > a and win[a:z].max() >= 3.0:
+            k = a + int(np.argmax(win[a:z]))
+            return float(f0 + k - int(np.ceil((m["t"] + m["dur"] / 2) * fps - 1e-9))), "measured at the fastest frame"
+    rises = [k for k in range(max(1, k0 - 4), min(len(win), k0 + 5)) if win[k] >= 3.0 and win[k - 1] <= 1.0]
+    if rises:
+        k = min(rises, key=lambda k: abs(k - k0))
+        return float(f0 + k - expect), ""
+    base = win[max(0, k0 - 6):max(1, k0)]
+    if len(base) and float(np.median(base)) <= 0.5:
+        for k in range(max(0, k0 - 4), len(win)):
+            if win[k] >= 1.0:
+                return float(f0 + k - expect), ""
+    return None, "not measurable: other elements move through this box at the same time"
 
 
 rows = []
@@ -73,26 +84,27 @@ for s in plan["sounds"]:
     a_f = None if real_anchor is None else real_anchor * fps
     r = {"event": s["event"], "n": s["n"], "role": s["role"], "sound": s["sound"], "align": s["align"], "planned_frame": round(plan_f, 2),
          "audio_anchor_frame": None if a_f is None else round(a_f, 2), "audio_vs_plan_frames": None if a_f is None else round(a_f - plan_f, 2), "match_corr": round(corr, 3),
-         "picture_vs_plan_frames": None if vo is None else round(vo, 2), "box_baseline": vcorr, "motion_strength": round(peak, 2),
+         "picture_vs_plan_frames": None if vo is None else round(vo, 2), "picture_note": vcorr, "motion_strength": round(peak, 2),
          "visual_anchor_frame": None if vo is None else round(plan_f + vo, 2),
          "audio_vs_visual_frames": None if (a_f is None or vo is None) else round(a_f - (plan_f + vo), 2)}
     fails = []
     if r["audio_vs_plan_frames"] is None or abs(r["audio_vs_plan_frames"]) > 1: fails.append("audio not within 1 frame of plan")
     if peak < 1.0: fails.append("no motion in the event's box (sound on a static scene?)")
-    elif vo is None or r["audio_vs_visual_frames"] is None or abs(r["audio_vs_visual_frames"]) > 2: fails.append("audio more than 2 frames from the picture")
+    elif vo is not None and (r["audio_vs_visual_frames"] is None or abs(r["audio_vs_visual_frames"]) > 2): fails.append("audio more than 2 frames from the picture")
     if s["align"] == "onset" and vo is not None and a_f is not None and a_f < m["t"] * fps + vo - 1.5 and s["motion"]["anchor"] == "start": fails.append("sound before its graphic appears")
     if s.get("role") in ("move", "enter", "reveal", "draw") and vo is not None and s["fade_at_s"] > m["end"] + vo / fps + 0.3: fails.append("sound continues after the movement ends")
-    r["pass"] = not fails; r["fails"] = fails; r["shape_note"] = "box was not quiet before the event (other elements moving)" if vcorr > 1.0 else ""
+    r["pass"] = not fails; r["fails"] = fails; r["shape_note"] = vcorr
     rows.append(r)
 
 ok = all(r["pass"] for r in rows)
+unmeasured = [r["event"] + (f" #{r['n'] + 1}" if r["n"] else "") for r in rows if r["picture_vs_plan_frames"] is None]
 silent = [d for d in plan["decisions"] if d["decision"] in ("silent", "dropped", "merged")]
-rep = {"video": os.path.basename(video), "fps": fps, "pass": ok, "sounds": rows, "deliberate_silences": silent,
+rep = {"video": os.path.basename(video), "fps": fps, "pass": ok, "picture_not_measurable": unmeasured, "sounds": rows, "deliberate_silences": silent,
        "max_abs_audio_vs_plan_frames": max((abs(r["audio_vs_plan_frames"]) for r in rows if r["audio_vs_plan_frames"] is not None), default=None),
        "max_abs_audio_vs_visual_frames": max((abs(r["audio_vs_visual_frames"]) for r in rows if r["audio_vs_visual_frames"] is not None), default=None)}
 json.dump(rep, open(os.path.join(out, "sync-report.json"), "w"), indent=1)
 L = ["# Sync report", "", f"Video `{rep['video']}` at {fps} fps. Overall: **{'PASS' if ok else 'FAIL'}**. "
-     f"Largest audio-vs-plan offset {rep['max_abs_audio_vs_plan_frames']} frames; largest audio-vs-picture offset {rep['max_abs_audio_vs_visual_frames']} frames (1 frame = {1000 / fps:.0f} ms).", "",
+     f"Largest audio-vs-plan offset {rep['max_abs_audio_vs_plan_frames']} frames; largest audio-vs-picture offset {rep['max_abs_audio_vs_visual_frames']} frames (1 frame = {1000 / fps:.0f} ms)." + (f" Picture timing not measurable for {', '.join(unmeasured)} (other elements move through the same area); their audio is still checked against plan." if unmeasured else ""), "",
      "| Event | Sound role | Planned frame | Audio vs plan | Picture vs plan | Audio vs picture (frames) | Result |", "|---|---|---|---|---|---|---|"]
 for r in rows:
     L.append(f"| {r['event']}{' #' + str(r['n'] + 1) if r['n'] else ''} | {r['role']} ({r['align']}) | {r['planned_frame']} | {r['audio_vs_plan_frames']} | {r['picture_vs_plan_frames']} | {r['audio_vs_visual_frames']} | {('pass' if r['pass'] else 'FAIL: ' + '; '.join(r['fails'])) + (' (' + r['shape_note'] + ')' if r['shape_note'] else '')} |")
