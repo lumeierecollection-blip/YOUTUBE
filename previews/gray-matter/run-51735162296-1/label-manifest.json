@@ -1,0 +1,59 @@
+{
+  "note": "Labels each scene must show, from the scene data the composition renders.",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "alarm-wake",
+      "labels": {
+        "structure": "Whole brain on waking",
+        "function_or_process": "Consciousness returns before alertness",
+        "evidence_status": "ASSOCIATION: Brain imaging studies"
+      }
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "wake-order",
+      "labels": {
+        "structure": "Brainstem and thalamus",
+        "function_or_process": "Blood flow returns first on waking",
+        "evidence_status": "ASSOCIATION: One PET study"
+      }
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "front-timer",
+      "labels": {
+        "structure": "Front of the cortex",
+        "function_or_process": "Blood flow rises over 15 minutes awake",
+        "evidence_status": "ASSOCIATION: One PET study"
+      }
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "groggy-test",
+      "labels": {
+        "structure": "Front of the cortex",
+        "function_or_process": "Task performance after waking",
+        "evidence_status": "ESTABLISHED: Lab and real-world studies"
+      }
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "sleep-depth",
+      "labels": {
+        "structure": "Sleep stages",
+        "function_or_process": "Grogginess by stage at waking",
+        "evidence_status": "ESTABLISHED: Review of studies"
+      }
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "fade-clock",
+      "labels": {
+        "structure": "Whole brain",
+        "function_or_process": "Grogginess fades within about 30 minutes",
+        "evidence_status": "ESTABLISHED: Review of studies"
+      }
+    }
+  ]
+}
