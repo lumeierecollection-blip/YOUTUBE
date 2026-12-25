@@ -1,0 +1,158 @@
+{
+  "channel": "court-and-spotlight",
+  "production_run": "run-51699058673-1",
+  "topic": "Live Nation: the government asked for Ticketmaster and settled for venues; the states went on and won the verdict",
+  "format": "short",
+  "sentences": [
+    {
+      "text": "The government's lawsuit asked for Live Nation to divest Ticketmaster.",
+      "scene": 0,
+      "claim_ids": [
+        "L1"
+      ]
+    },
+    {
+      "text": "One week into the trial, the Justice Department settled.",
+      "scene": 1,
+      "claim_ids": [
+        "L2",
+        "L3"
+      ]
+    },
+    {
+      "text": "Its term sheet divests concert venues instead.",
+      "scene": 2,
+      "claim_ids": [
+        "L4",
+        "L5"
+      ]
+    },
+    {
+      "text": "New York and thirty-three other attorneys general rejected the deal and kept going.",
+      "scene": 3,
+      "claim_ids": [
+        "L6",
+        "L2"
+      ]
+    },
+    {
+      "text": "In April, the jury found for them on every remaining claim.",
+      "scene": 4,
+      "claim_ids": [
+        "L7"
+      ]
+    },
+    {
+      "text": "Live Nation booked four hundred fifty million dollars after the verdict, yet calls it legally infirm.",
+      "scene": 5,
+      "claim_ids": [
+        "L8",
+        "L9"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "lyv-10q",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "published": "2026-09-30",
+      "title": "Live Nation Entertainment, Inc., Form 10-Q for the quarter ended 30 September 2026, Note 6, Commitments and Contingent Liabilities",
+      "licence": "SEC filing, public record; quoted briefly with attribution"
+    },
+    {
+      "source_id": "doj-termsheet",
+      "url": "https://www.justice.gov/atr/media/1443801/dl",
+      "published": "2026-03-09",
+      "title": "United States et al. v. Live Nation Entertainment, Inc., No. 1:24-cv-03973-AS (S.D.N.Y.), Doc. 1171 (DOJ cover letter) and Doc. 1171-1 (settlement term sheet)",
+      "licence": "US court filing by the Department of Justice, public record"
+    },
+    {
+      "source_id": "nyag",
+      "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-and-coalition-states-win-trial-against-live-nation-and",
+      "published": "2026-04-15",
+      "title": "Attorney General James and Coalition of States Win Trial Against Live Nation and Ticketmaster, New York Attorney General press release",
+      "licence": "State government press release, public record; quoted briefly with attribution"
+    }
+  ],
+  "claims": [
+    {
+      "source_id": "lyv-10q",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "published": "2026-09-30",
+      "claim_id": "L1",
+      "claim": "The government's complaint asked, among other relief, for the divestiture of Ticketmaster by Live Nation (as Live Nation's own filing describes it).",
+      "excerpt": "The Complaint requested various forms of relief for the alleged violations, including without limitation the divestiture of Ticketmaster by the Company, cancellation of certain ticketing contracts, enjoining the Company from engaging in anticompetitive practices, and other forms of relief."
+    },
+    {
+      "source_id": "nyag",
+      "source_url": "https://ag.ny.gov/press-release/2026/attorney-general-james-and-coalition-states-win-trial-against-live-nation-and",
+      "published": "2026-04-15",
+      "claim_id": "L2",
+      "claim": "The trial began on 2 March 2026; during it the DOJ reached a settlement with Live Nation, which New York and the coalition rejected, choosing to continue litigation.",
+      "excerpt": "During the trial that began on March 2, 2026, DOJ reached a settlement with Live Nation, which Attorney General James and the coalition of 33 states rejected, choosing to continue litigation."
+    },
+    {
+      "source_id": "doj-termsheet",
+      "source_url": "https://www.justice.gov/atr/media/1443801/dl",
+      "published": "2026-03-09",
+      "claim_id": "L3",
+      "claim": "In a cover letter dated 9 March 2026 the DOJ filed the settlement term sheet signed by the United States and the defendants (seven days after the trial began on 2 March).",
+      "excerpt": "On behalf of the United States, attached is the settlement term sheet signed by the United States and by Defendants that was discussed in court today."
+    },
+    {
+      "source_id": "doj-termsheet",
+      "source_url": "https://www.justice.gov/atr/media/1443801/dl",
+      "published": "2026-03-09",
+      "scanned_page": 3,
+      "page_capture": "dojts-p3.jpg",
+      "claim_id": "L4",
+      "claim": "The term sheet's divestiture term covers the concert venues identified in Appendix A. Read in full, no term in it requires Live Nation to divest Ticketmaster.",
+      "excerpt": "Divestiture of Venues. Live Nation will divest ownership and/or control of the concert venues identified in Appendix A. Upon divestiture, these concert venues will conduct a new ticketing RFP."
+    },
+    {
+      "source_id": "lyv-10q",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "published": "2026-09-30",
+      "claim_id": "L5",
+      "claim": "The settlement was formalised as a Proposed Final Judgment on 12 June 2026; under the Tunney Act a judge must approve it before it takes final effect.",
+      "excerpt": "The Settlement was subsequently formalized in a Proposed Final Judgment filed with the district court on June 12, 2026. Under the Tunney Act, the district court judge presiding over the matter must approve the settlement before it takes final effect, following a process prescribed by statute."
+    },
+    {
+      "source_id": "nyag",
+      "source_url": "https://ag.ny.gov/press-release/2026/attorney-general-james-and-coalition-states-win-trial-against-live-nation-and",
+      "published": "2026-04-15",
+      "claim_id": "L6",
+      "claim": "New York's Attorney General and 33 other attorneys general brought the case to verdict.",
+      "excerpt": "New York Attorney General Letitia James and a coalition of 33 other attorneys general today won their lawsuit against Live Nation"
+    },
+    {
+      "source_id": "lyv-10q",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "published": "2026-09-30",
+      "claim_id": "L7",
+      "claim": "On 15 April 2026 the jury returned a verdict for the Litigating States on all claims that remained.",
+      "excerpt": "On April 15, 2026, the jury returned a verdict for the Litigating States on all claims that remained, including an award of damages measured on a per-ticket-sold basis, but without calculating the number of tickets to which the damages would be applied."
+    },
+    {
+      "source_id": "lyv-10q",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "published": "2026-09-30",
+      "claim_id": "L8",
+      "claim": "As a result of the damages verdict, Live Nation recognized $450 million, its best estimate of the ultimate loss associated with the Settling States and the jury's damages award.",
+      "excerpt": "As a result of the damages verdict, we have recognized $450 million for the nine months ended September 30, 2026, within Corporate expenses which represents our best estimate of the ultimate loss associated with the Settling States and the jury’s damages award."
+    },
+    {
+      "source_id": "lyv-10q",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0001335258/000133525826000053/lyv-20260930.htm",
+      "published": "2026-09-30",
+      "claim_id": "L9",
+      "claim": "Live Nation believes the verdict is legally infirm in a number of respects and intends to appeal to the Second Circuit.",
+      "excerpt": "The Company believes the jury verdict and damages award are legally infirm in a number of respects, many of which it had raised in a pre-verdict motion for judgment as a matter of law. The Company raised those issues and others in post-trial motions at the district court. As needed and in due course, the Company intends to file an appeal to the U.S. Court of Appeals for the Second Circuit."
+    }
+  ],
+  "quality_report": {
+    "approved_by": "not reviewed by the engine critic",
+    "written_by": "written directly on the owner's instruction from fetched sources",
+    "independent_provider": false
+  }
+}
