@@ -2,20 +2,13 @@
   "channel": "red-space-facts",
   "production_run": "run-51734601528-1",
   "agent": "agent-red-space-facts",
-  "stage": "qa_passed",
+  "stage": "preview_ready",
   "status": "ok",
-  "timestamp": "2026-12-25T05:59:12.545Z",
+  "timestamp": "2026-12-25T05:59:14.183Z",
   "branch": "claude/preview-red-space-facts-daily",
   "commit": "32b511d732e1b3287a07cae9399f4839e190fa61",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51734601528#artifacts",
-  "results": [
-    {
-      "slug": "roman-300-million-stars",
-      "title": "This One Picture Holds 300 Million Stars",
-      "passed": true,
-      "failures": [],
-      "duration_s": 28.842,
-      "voice": "gemini:Charon"
-    }
+  "shorts": [
+    "roman-300-million-stars"
   ]
 }
