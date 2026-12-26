@@ -5,7 +5,7 @@ export const SOURCES = {
   DOWNEY96: PM("8667172", { cite: "Downey & Feldman (1996), Journal of Personality and Social Psychology", title: "Implications of rejection sensitivity for intimate relationships", doi: "10.1037//0022-3514.70.6.1327", design: "four studies (measure, experiment, longitudinal, couples)" }),
   DOWNEY98: PM("9731324", { cite: "Downey, Freitas, Michaelis & Khouri (1998), Journal of Personality and Social Psychology", title: "The self-fulfilling prophecy in close relationships", doi: "10.1037//0022-3514.75.2.545", design: "daily-diary field study + lab observation" }),
 };
-const VOICE = "Read the whole script as one continuous, natural take, the way a person would say it in one go: a clear, full speaking voice at normal conversational volume, never whispering or breathy; warm and calm, an unhurried conversational pace with natural pauses between sentences; no drama, no sing-song. Leave a real pause before the last sentence:";
+const VOICE = "Read the whole script as one continuous, natural take, the way a person would say it in one go: a clear, full speaking voice at normal conversational volume, never whispering or breathy; warm and calm, a slow, unhurried conversational pace of about 140 words a minute, with a natural breath between sentences; no drama, no sing-song. Leave a real pause before the last sentence:";
 export const EPISODE = {
   channel: "dopamine-loop", slug: "dl5-pushaway", format: "short", film: "pushaway",
   title: "Why You Push People Away First",
@@ -21,7 +21,7 @@ export const EPISODE = {
     { id: "P2", src: [], vo: "Then two days. Then you stopped answering.", sound: { amb: "snd.amb.room_tone", amb_db: -31 },
       shots: [{ id: "stretch", from: 0, set: "corridor", cues: { two: { w: "two", o: 0 }, stopped: { w: "stopped", o: 0 } } }] },
     { id: "P3", src: ["DOWNEY96"], vo: "People who are sensitive to rejection tend to expect it, see it quickly, and overreact to it.",
-      claims: [C("DOWNEY96", "People who are sensitive to rejection tend to anxiously expect, readily perceive, and overreact to it", "experiment", "the abstract's opening sentence, in plain words ('see it quickly' for 'readily perceive')")],
+      claims: [C("DOWNEY96", "People who are sensitive to social rejection tend to anxiously expect, readily perceive, and overreact to it", "experiment", "the abstract's opening sentence, in plain words ('see it quickly' for 'readily perceive')")],
       sound: { amb: "snd.amb.room_tone", amb_db: -32 },
       shots: [{ id: "brace", from: 0, set: "corridor", cues: { expect: { w: "expect", o: -0.2 }, see: { w: "see", o: 0 }, overreact: { w: "overreact", o: 0 } } }] },
     { id: "P4", src: ["DOWNEY98"], vo: "In one study of dating couples, the most sensitive were more likely to break up.",

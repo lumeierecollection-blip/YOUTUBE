@@ -19,8 +19,8 @@ export const SHOTS = {
   mugs: { cam: { x: 670, y: 880, z: 3.0 }, hide: true, sym: (t, c) => ({ steam: Math.floor(t * 30 / 9) % 3 }) },
   table: { cam: WIDE, at: AT, pose: (t, c) => ({ look: 0.7, headDrop: 0.5, phoneY: -20, blink: t > 1.2 && t < 1.35 ? 1 : 0, breath: Math.round(Math.sin(t * 1.2)), headTurn: 0.3 * step(t, c.good - 0.2, 0.5, 2) }),
     sym: (t, c) => ({ photos: PHOTOS.length * step(t, c.good - 0.3, 1.2, PHOTOS.length) | 0, dark: 0.9 }) },
-  photos: { cam: { x: 915, y: 985, z: 3.2 }, hide: true, sym: (t, c) => ({ photos: PHOTOS.length, dark: 0.9, warm: 0.5 }), calm: false },
-  fade: { cam: { x: 915, y: 985, z: 3.0 }, hide: true, sym: (t, c) => { const k = step(t, c.faded - 0.6, 1.4, 4); return { photos: PHOTOS.length, dark: 0.9 * (1 - k), warm: 0.5 + 0.5 * k }; } },
+  photos: { cam: { x: 895, y: 985, z: 3.2 }, hide: true, sym: (t, c) => ({ photos: PHOTOS.length, dark: 0.9, warm: 0.5 }), calm: false },
+  fade: { cam: { x: 895, y: 985, z: 3.0 }, hide: true, sym: (t, c) => { const k = step(t, c.faded - 0.6, 1.4, 4); return { photos: PHOTOS.length, dark: 0.9 * (1 - k), warm: 0.5 + 0.5 * k }; } },
   chair: { cam: WIDE, at: AT, pose: (t, c) => ({ look: 0.2, headDrop: 0.15, phoneY: -20, headTurn: 0, blink: t > c.real + 0.3 && t < c.real + 0.45 ? 1 : 0 }),
     sym: (t, c) => ({ photos: PHOTOS.length, dark: 0.3 * step(t, c.whole - 0.2, 0.8, 2), warm: 1, ghost: 0.5 * step(t, c.real - 0.6, 0.8, 3) }), calm: true },
 };

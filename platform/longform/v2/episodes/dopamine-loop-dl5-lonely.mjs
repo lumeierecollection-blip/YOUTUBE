@@ -4,7 +4,7 @@ import { PM, C } from "./dl-common.mjs";
 export const SOURCES = {
   EPLEY14: PM("25019381", { cite: "Epley & Schroeder (2014), Journal of Experimental Psychology: General", title: "Mistakenly seeking solitude", doi: "10.1037/a0037323", design: "field and lab experiments" }),
 };
-const VOICE = "Read the whole script as one continuous, natural take, the way a person would say it in one go: a clear, full speaking voice at normal conversational volume, never whispering or breathy; warm and calm, an unhurried conversational pace with natural pauses between sentences; no drama, no sing-song. Leave a real pause before the last two sentences:";
+const VOICE = "Read the whole script as one continuous, natural take, the way a person would say it in one go: a clear, full speaking voice at normal conversational volume, never whispering or breathy; warm and calm, a slow, unhurried conversational pace of about 140 words a minute, with a natural breath between sentences; no drama, no sing-song. Leave a real pause before the last two sentences:";
 export const EPISODE = {
   channel: "dopamine-loop", slug: "dl5-lonely", format: "short", film: "lonely",
   title: "Lonely on a Full Train",

@@ -4,7 +4,7 @@ import { PM, C } from "./dl-common.mjs";
 export const SOURCES = {
   HOEHNE25: PM("40792093", { cite: "Hoehne & Zimprich (2025), Frontiers in Psychology", title: "Evidence for a fading affect bias in subjectively assessed affect changes in autobiographical memory", doi: "10.3389/fpsyg.2025.1608751", design: "12,314 memories from 2,163 adults (observational)" }),
 };
-const VOICE = "Read the whole script as one continuous, natural take, the way a person would say it in one go: a clear, full speaking voice at normal conversational volume, never whispering or breathy; warm and calm, an unhurried conversational pace with natural pauses between sentences; no drama, no sing-song. Leave a real pause before the last two sentences:";
+const VOICE = "Read the whole script as one continuous, natural take, the way a person would say it in one go: a clear, full speaking voice at normal conversational volume, never whispering or breathy; warm and calm, a slow, unhurried conversational pace of about 140 words a minute, with a natural breath between sentences; no drama, no sing-song. Leave a real pause before the last two sentences:";
 export const EPISODE = {
   channel: "dopamine-loop", slug: "dl5-missing", format: "short", film: "missing",
   title: "Why You Miss Someone Who Hurt You",

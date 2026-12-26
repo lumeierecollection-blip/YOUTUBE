@@ -4,7 +4,7 @@ import { PM, C } from "./dl-common.mjs";
 export const SOURCES = {
   NEUMANN00: PM("10948975", { cite: "Neumann & Strack (2000), Journal of Personality and Social Psychology", title: "\"Mood contagion\": the automatic transfer of mood between persons", doi: "10.1037//0022-3514.79.2.211", design: "experiments" }),
 };
-const VOICE = "Read the whole script as one continuous, natural take, the way a person would say it in one go: a clear, full speaking voice at normal conversational volume, never whispering or breathy; warm and calm, an unhurried conversational pace with natural pauses between sentences; no drama, no sing-song. Leave a real pause before the last two sentences:";
+const VOICE = "Read the whole script as one continuous, natural take, the way a person would say it in one go: a clear, full speaking voice at normal conversational volume, never whispering or breathy; warm and calm, a slow, unhurried conversational pace of about 140 words a minute, with a natural breath between sentences; no drama, no sing-song. Leave a real pause before the last two sentences:";
 export const EPISODE = {
   channel: "dopamine-loop", slug: "dl5-tone", format: "short", film: "tone",
   title: "One Voice Note Changed Your Whole Mood",

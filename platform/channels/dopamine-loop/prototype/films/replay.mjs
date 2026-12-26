@@ -21,7 +21,7 @@ export const SHOTS = {
     sym: (t, c) => { const P = 1.1; return { cards: [1], phase: [loop(t, P, 3)], warm: 0, rew: (t % P) > P - 0.2 ? 1 : 0 }; } },
   multiply: { cam: WIDE, at: SEAT, pose: (t, c) => ({ look: 0.1, headDrop: 0.15, headTilt: 0.2, s: 1 - 0.12 * step(t, c.common, 1.2, 2), phoneOn: 0, phoneY: 40, shoulders: 0.6 }),
     sym: (t, c) => ({ cards: CARDS.map((_, i) => (i === 0 ? 1 : step(t, c.start + i * 0.45, 0.3, 2))), phase: CARDS.map((_, i) => loop(t + i * 0.37, 1.1 + i * 0.13, 3)), warm: 0, rew: 0 }) },
-  cafe: { cam: { x: 540, y: 1100, z: 1.0 }, at: { ...CAFE.lead, stance: "seat", back: true, colors: null }, pose: (t, c) => ({ headTilt: 0.1 * flick(t, c.laugh, 1.2), shoulders: -0.3 * flick(t, c.laugh, 1.2) }),
+  cafe: { cam: { x: 540, y: 960, z: 1.0 }, at: { ...CAFE.lead, stance: "seat", back: true, colors: null }, pose: (t, c) => ({ headTilt: 0.1 * flick(t, c.laugh, 1.2), shoulders: -0.3 * flick(t, c.laugh, 1.2) }),
     sym: (t, c) => { const k = step(t, c.laugh - 0.3, 0.9, 3); return { friend: k < 0.34 ? 0 : k < 0.67 ? 1 : 2, warm: 1 }; } },
   both: { cam: { x: 520, y: 900, z: 1.32 }, at: SEAT, pose: (t, c) => { const u = step(t, c.theirs, 0.8, 3); return { look: 0.05, headDrop: 0, headTilt: 0.3 - 0.3 * u, smile: 0.35 * step(t, c.theirs + 1.0, 0.6, 2), phoneOn: 0, phoneY: 40, shoulders: -0.4 * u, blink: t > c.theirs + 1.8 && t < c.theirs + 1.95 ? 1 : 0 }; },
     sym: (t, c) => { const w = step(t, c.theirs - 0.1, 0.9, 3); return { cards: [1], phase: [w > 0 ? 2 : loop(t, 1.2, 3)], warm: w, rew: w > 0 && w < 1 ? 1 : 0 }; }, calm: true },

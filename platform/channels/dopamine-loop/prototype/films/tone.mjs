@@ -9,7 +9,7 @@ import { silhouette } from "../art/symbols.mjs";
 import { step, flick, loop, toScreen, applyCam, gradeLayer, canvas, plate, drawPlate, describer } from "../engine.mjs";
 const AT = { ...BUS.lead, stance: "seat" };
 const WIDE = { x: 540, y: 960, z: 1.0 };
-const PASS = [{ x: 640, y: 1480, h: 1060, k: 2 }, { x: 760, y: 1250, h: 780, k: 0 }, { x: 600, y: 1120, h: 600, k: 1 }];
+const PASS = [{ x: 610, y: 1400, h: 780, k: 2 }, { x: 720, y: 1170, h: 540, k: 0 }, { x: 500, y: 1070, h: 420, k: 1 }];
 const SEATED = [{ x: 820, y: 1310, s: 0.95 }, { x: 250, y: 1150, s: 0.75 }];
 export const SHOTS = {
   wide: { cam: WIDE, at: AT, pose: (t, c) => ({ look: 1, headDrop: 0.5, thumb: flick(t, 0.9) + flick(t, 2.2), blink: t > 1.6 && t < 1.75 ? 1 : 0, breath: Math.round(Math.sin(t * 1.3)) }), sym: (t) => ({ g: 0, pass: loop(t, 1.8, 6), riders: 0 }) },
@@ -32,7 +32,7 @@ export function drawLayer(layer, d) {
   if (layer === "back") {
     c.save(); applyCam(c, cam);
     if (s.riders) { SEATED.forEach((p, i) => flatPerson(c, { ...p, stance: "seat", look: 1, headDrop: 0.6 }, i ? "#4f5966" : "#5b6573", 0.95)); PASS.forEach((p, i) => silhouette(c, p.x, p.y, p.h, p.k, 0.85, i + d.symBoil)); }
-    if (s.chain) PASS.forEach((p, i) => s.chain[i] > 0 && stain(c, p.x, p.y - p.h * 0.62, p.h * 0.14 * s.chain[i], 40 + i, 0.42));
+    if (s.chain) PASS.forEach((p, i) => { if (s.chain[i] > 0) { glow(c, p.x, p.y - p.h * 0.6, p.h * 0.42, "#3f444c", 0.5 * s.chain[i]); silhouette(c, p.x, p.y, p.h, p.k, 0.45 * s.chain[i], i + 7); } }); // the grey reaches each passenger in turn
     if (s.st) { const [px, py] = phone(d); stain(c, px, py - 80, 60 + 640 * s.st, 7, 0.26 + 0.16 * Math.min(1, s.st)); }
     c.restore(); gradeLayer(c, dark(d) * 0.6); return cv;
   }

@@ -6,7 +6,7 @@ import { drawFigure } from "./figure.mjs";
 export function stain(c, x, y, r, seed, a = 0.55, col = "#6d727a") {
   if (r <= 1) return; const n = 30, pts = [];
   for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, rr = r * (0.82 + 0.3 * noise1(i * 0.7, seed) + 0.08 * Math.sin(t * 5 + seed)); pts.push([x + Math.cos(t) * rr, y + Math.sin(t) * rr * 0.9]); }
-  c.save(); c.globalAlpha = a; shape(c, pts, col, { w: 2.2, ink: rgba("#2a2d33", 0.5), boil: seed, tension: 0.5 });
+  c.save(); c.globalAlpha = a; shape(c, pts, col, { w: 1.4, ink: rgba("#2a2d33", 0.25), boil: seed, tension: 0.5 });
   const g = c.createRadialGradient(x, y, r * 0.2, x, y, r * 1.05); g.addColorStop(0, rgba("#4a4f57", 0.35)); g.addColorStop(1, rgba("#4a4f57", 0)); c.fillStyle = g; poly(c, pts); c.fill();
   const rr = rngFor("drip" + seed); for (let i = 0; i < 5; i++) { const dx = x + (rr() - 0.5) * r * 1.4, dy = y + r * (0.5 + rr() * 0.3), l = r * (0.2 + rr() * 0.4); stroke(c, [[dx, dy], [dx + 2, dy + l]], 8 + rr() * 8, col, { boil: seed + i, taper: [0.1, 0.7] }); }
   c.restore();
