@@ -1,0 +1,6 @@
+Error: download too small or missing: https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg
+    at fetchTo (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/red-space-facts/batch2.mjs:29:63)
+    at prepareAssets (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/red-space-facts/batch2.mjs:36:25)
+    at batch2 (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/red-space-facts/batch2.mjs:113:21)
+    at preview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/red-space-facts/preview.mjs:37:62)
+    at file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:9
