@@ -1,0 +1,47 @@
+{
+  "channel_id": "48",
+  "topic_slug": "atsb-jandakot-runway-near-collision-mental-models",
+  "format": "shorts",
+  "hook": "On March 3, 2026, Cessna 402C VH-HMG flew over Car 8 at Jandakot Airport.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "On March 3, 2026, Cessna 402C VH-HMG flew over Car 8 at Jandakot Airport.",
+      "text_overlay": {
+        "text": "Jandakot Airport Runway Incident"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Car 8 was inspecting runway 12/30 right as controllers cleared VH-HMG for takeoff. Where were the required 24 to 36 arc minutes?",
+      "text_overlay": {
+        "text": "4-5 Arc Minutes vs 24-36 Required"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Worse, the Australian Transport Safety Bureau found 5 previous runway incursions in 5 years.",
+      "text_overlay": {
+        "text": "5 Incursions in 5 Years"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Conflicting mental models led controllers to clear takeoff over Car 8. Car 8 provided 4 arc minutes versus 24 arc minutes required for visibility. The safety report logged 5 incursions in 5 years.",
+      "text_overlay": {
+        "text": "Conflicting Mental Models"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "VH-HMG took off directly over Car 8 on runway 12/30 at Jandakot Airport.",
+      "text_overlay": {
+        "text": "Runway 12/30 Investigation"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb",
+    "https://atcpreparation.com/news/cessna-402-took-off-over-a-safety-car-at-jandakot-after-controllers-held-conflicting-pictures-atsb-finds"
+  ]
+}

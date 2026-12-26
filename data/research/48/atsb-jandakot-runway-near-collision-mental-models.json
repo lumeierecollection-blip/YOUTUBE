@@ -1,0 +1,83 @@
+{
+  "topic_slug": "atsb-jandakot-runway-near-collision-mental-models",
+  "strongest_angle": "Analysis of the Australian Transport Safety Bureau report detailing how conflicting mental models between air traffic controllers led a Cessna 402C to take off over a safety vehicle at Jandakot Airport on March 3, 2026.",
+  "key_facts": [
+    {
+      "fact": "On 3 March 2026 at Jandakot Airport, a safety vehicle known as Car 8 conducted a morning runway inspection on runway 12/30 while a Cessna 402C aircraft designated VH-HMG was cleared for takeoff.",
+      "source_url": "https://www.atsb.gov.au/investigations/ao-2026-064",
+      "source_name": "Australian Transport Safety Bureau",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Australian Transport Safety Bureau calculated that from the tower, Car 8 at the far threshold spanned only 4 to 5 minutes of arc, which is well below the 24 to 36 arc minutes required for seeing a distant object.",
+      "source_url": "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb",
+      "source_name": "AeroCorner News",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Australian Transport Safety Bureau report highlights five previous runway incursions in the prior five years where a controller cleared an aircraft while a vehicle was present on the runway.",
+      "source_url": "https://atcpreparation.com/news/cessna-402-took-off-over-a-safety-car-at-jandakot-after-controllers-held-conflicting-pictures-atsb-finds",
+      "source_name": "ATC Preparation",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Minimum arc span of Car 8 from tower",
+      "value": 4,
+      "unit": "minutes of arc",
+      "source_url": "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb"
+    },
+    {
+      "label": "Maximum arc span of Car 8 from tower",
+      "value": 5,
+      "unit": "minutes of arc",
+      "source_url": "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb"
+    },
+    {
+      "label": "Minimum required arc minutes for detection",
+      "value": 24,
+      "unit": "arc minutes",
+      "source_url": "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb"
+    },
+    {
+      "label": "Maximum required arc minutes for detection",
+      "value": 36,
+      "unit": "arc minutes",
+      "source_url": "https://aerocorner.com/news/jandakot-vh-hmg-cessna-402c-runway-vehicle-near-collision-atsb"
+    },
+    {
+      "label": "Previous runway incursions listed in report",
+      "value": 5,
+      "unit": "incursions",
+      "source_url": "https://atcpreparation.com/news/cessna-402-took-off-over-a-safety-car-at-jandakot-after-controllers-held-conflicting-pictures-atsb-finds"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Jandakot Airport",
+      "kind": "place"
+    },
+    {
+      "name": "Australian Transport Safety Bureau",
+      "kind": "organization"
+    },
+    {
+      "name": "Cessna 402C",
+      "kind": "object"
+    },
+    {
+      "name": "VH-HMG",
+      "kind": "object"
+    },
+    {
+      "name": "Car 8",
+      "kind": "object"
+    },
+    {
+      "name": "Airservices Australia",
+      "kind": "organization"
+    }
+  ]
+}
