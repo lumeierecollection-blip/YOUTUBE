@@ -1,0 +1,47 @@
+# Read-only check of the Red Space Facts YouTube login the owner added on 2026-12-26 under a name of their own.
+# Tries a few likely names (GitHub secret names are case-insensitive), says which exist (true/false, never values),
+# refreshes the token and asks YouTube which channel it belongs to. Uploads nothing, changes nothing.
+name: Check Red Space Facts login
+on:
+  push:
+    branches: ["claude/check-red-space-facts-login"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Which login names exist, and which channel the login reaches
+        env:
+          A_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
+          A_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
+          A_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
+          B_ID: ${{ secrets.RED_SPACE_FACTS_ID }}
+          B_SECRET: ${{ secrets.RED_SPACE_FACTS_SECRET }}
+          B_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH }}
+          C_ID: ${{ secrets.RED_SPACE_ID }}
+          C_SECRET: ${{ secrets.RED_SPACE_SECRET }}
+          C_TOKEN: ${{ secrets.RED_SPACE_REFRESH }}
+          D_ID: ${{ secrets.REDSPACEFACTS_CLIENT_ID }}
+          D_SECRET: ${{ secrets.REDSPACEFACTS_CLIENT_SECRET }}
+          D_TOKEN: ${{ secrets.REDSPACEFACTS_REFRESH_TOKEN }}
+          E_ID: ${{ secrets.RED_FACTS_ID }}
+          E_SECRET: ${{ secrets.RED_FACTS_SECRET }}
+          E_TOKEN: ${{ secrets.RED_FACTS_REFRESH }}
+          F_ID: ${{ secrets.RED_SPACE_CLIENT_ID }}
+          F_SECRET: ${{ secrets.RED_SPACE_CLIENT_SECRET }}
+          F_TOKEN: ${{ secrets.RED_SPACE_REFRESH_TOKEN }}
+        run: |
+          node --input-type=module -e '
+          const sets = { A: "RED_SPACE_FACTS_CLIENT_ID/_CLIENT_SECRET/_REFRESH_TOKEN", B: "RED_SPACE_FACTS_ID/_SECRET/_REFRESH", C: "RED_SPACE_ID/_SECRET/_REFRESH", D: "REDSPACEFACTS_CLIENT_ID/_CLIENT_SECRET/_REFRESH_TOKEN", E: "RED_FACTS_ID/_SECRET/_REFRESH", F: "RED_SPACE_CLIENT_ID/_CLIENT_SECRET/_REFRESH_TOKEN" };
+          for (const [k, names] of Object.entries(sets)) {
+            const id = process.env[k + "_ID"], sec = process.env[k + "_SECRET"], tok = process.env[k + "_TOKEN"];
+            console.log(`${names}: id=${!!id} secret=${!!sec} token=${!!tok}`);
+            if (!(id && sec && tok)) continue;
+            const t = await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: id, client_secret: sec, refresh_token: tok, grant_type: "refresh_token" }) })).json();
+            if (!t.access_token) { console.log(`  token refresh failed: ${t.error}`); continue; }
+            console.log(`  scopes: ${t.scope}`);
+            const me = await (await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { Authorization: `Bearer ${t.access_token}` } })).json();
+            for (const c of me.items || []) console.log(`  reaches channel "${c.snippet.title}" ${c.id} ${c.snippet.customUrl || ""}`);
+            if (!(me.items || []).length) console.log(`  no channel: ${JSON.stringify(me.error?.message || me).slice(0, 200)}`);
+          }'
