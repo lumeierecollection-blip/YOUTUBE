@@ -94,3 +94,18 @@ Each stage is one commit that sets `platform/daily-shorts/MODE` and `platform/da
 - `seal.sh` / `unseal.sh` / `publish-data.sh` sealed outputs on `daily-shorts-data`.
 - Local preview: `cd remotion && npm install && node ../prep.mjs <spec> . && npx remotion still src/index.ts SilentShort out/x.png
   --props=public/props.json --frame=60` (pass `--browser-executable` if Remotion cannot download its browser).
+
+## Owner's per-channel systems (from 26 Dec 2026): build in each channel's own pipeline, then upload with this workflow
+The template renderer (MODE=render) is no longer used for the dailies. Each channel's Short is made by the system in
+CHANNEL-SYSTEMS.md, then uploaded PRIVATE here:
+- MODE=upload-built with days/<DATE>/built.json: entries {id, slot|secret_prefix, expect_channel, category, meta, video} plus
+  either {run_id, artifact} (a GitHub artifact of that system's run) or {branch} (a results branch holding the MP4).
+  meta is a JSON file committed under days/<DATE>/meta/ with title, description, tags.
+- MODE=delete with days/<DATE>/delete.json: entries {id, video_id, title, expect_channel, slot}; deletes only a PRIVATE video on
+  that channel whose title matches exactly, then reads it back as gone. Use only when the owner asks.
+Where each system's renders land (26 Dec): AI Tested claude/ait-first-short-out; The Last Clause claude/the-last-clause-renders;
+Red Space Facts claude/red-space-facts-renders (channel-preview, branch claude/preview-red-space-facts-<name>, SOLSYS plate in
+batch2.mjs); Gray Matter claude/gray-matter-exercise-renders (claude/preview-gray-matter-<name>, Anima figures, save only);
+betrayed v3 artifacts preview-betrayed-*; Chile C Sijabala uploads itself (daily-pipeline-v2 on main).
+Known limits: Rival Lines' tactical board needs StatsBomb data (terms forbid public use) and Sonniss refuses GitHub runners;
+the DOPAMINE_LOOP login cannot delete videos (upload-only permission).
