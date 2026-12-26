@@ -1,0 +1,48 @@
+{
+  "channel_id": "9",
+  "topic_slug": "el-nino-chile-atacama-desert-flowering-garden",
+  "format": "shorts",
+  "hook": "Did you know Chile's Atacama Desert suddenly transformed into a massive garden during spring 2026?",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Did you know Chile's Atacama Desert suddenly transformed into a massive garden during spring 2026?",
+      "text_overlay": {
+        "text": "The Atacama Desert in Bloom"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In the austral spring of 2026, a strengthening El Niño triggered heavy winter rains across Chile. Is this the most extensive desierto florido, or flowering desert, recorded in the satellite era?",
+      "text_overlay": {
+        "text": "Chile, 2026: El Niño rains"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, NASA Earth Observatory reports the desert turned red-purple, green, and white after the rains.",
+      "text_overlay": {
+        "text": "NASA satellite imagery"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Millions of dormant seeds woke up after the heaviest rainfall near Copiapó since the 1950s. Scientists confirm this display is the most extensive of the satellite era.",
+      "text_overlay": {
+        "text": "Desierto Florido: 2026"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The 2026 bloom remains the largest ever documented in Chile.",
+      "text_overlay": {
+        "text": "Atacama Desert, 2026"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://weather.com/2026/12/12/science/nature/how-el-nino-turned-one-of-earths-driest-places-into-a-lush-garden",
+    "https://science.nasa.gov/earth/earth-observatory/el-nino-rains-paint-the-atacama",
+    "https://www.npr.org/2026/11/08/nx-s1-6023812/chile-desert-el-nino"
+  ]
+}
