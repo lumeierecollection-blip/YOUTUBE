@@ -27,6 +27,8 @@
     const x = TM.events[v === undefined ? k : v]; if (x === undefined) throw new Error("missing event " + r); return x; };
   const imgs = {}, ready = [];
   for (const t of G.imagery) { const im = new Image(); im.src = t.src; imgs[t.id] = im; ready.push(new Promise((ok, bad) => { im.onload = ok; im.onerror = () => bad(new Error(t.src)); })); }
+  // cards: real documents or historical maps (fetched by tools/assets/fetch.py with provenance) shown as a framed card over the map
+  for (const c of SP.cards || []) if (!imgs[c.src]) { const im = new Image(); im.src = c.src; imgs[c.src] = im; ready.push(new Promise((ok, bad) => { im.onload = ok; im.onerror = () => bad(new Error(c.src)); })); }
   const lat0 = SP.proj_lat || 49, KX = Math.cos(lat0 * Math.PI / 180);
   const cams = SP.cams.map(c => { const b = c.bbox; return { t: T(c.at), cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2, span: Math.max((b[2] - b[0]) * KX / W, (b[3] - b[1]) / H) }; });
   let C;
@@ -73,6 +75,15 @@
     g.fillStyle = `rgba(4,14,26,${SP.dim === undefined ? 0.18 : SP.dim})`; g.fillRect(0, 0, W, H);
     g.strokeStyle = "rgba(255,255,255,0.55)"; g.lineWidth = 3;
     for (const a in G.countries) for (const r of G.countries[a]) { ring(r); g.stroke(); }
+    for (const rv of SP.rivers || []) {
+      if (t < T(rv.at || 0) || !G.rivers || !G.rivers[rv.name]) continue;
+      const hl = rv.hl_at !== undefined && t >= T(rv.hl_at) && t <= T(rv.hl_until || "end");
+      const k = hl ? clamp((t - T(rv.hl_at)) / 0.5) : 0;
+      g.lineCap = "round"; g.lineJoin = "round";
+      if (k > 0) { g.strokeStyle = `rgba(127,214,255,${0.35 * k})`; g.lineWidth = (rv.width || 4) + 14 * k; for (const ln of G.rivers[rv.name]) { g.beginPath(); ln.forEach((p, i) => { const [x, y] = P(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); } }
+      g.strokeStyle = hl ? (rv.hl_color || "#9fe3ff") : (rv.color || "rgba(127,214,255,0.85)"); g.lineWidth = (rv.width || 4) + 3 * k;
+      for (const ln of G.rivers[rv.name]) { g.beginPath(); ln.forEach((p, i) => { const [x, y] = P(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }
+    }
     for (const f of SP.fills || []) {
       const a = T(f.at), b = T(f.until); if (t < a || t > b + 0.4) continue;
       let al = clamp((t - a) / 0.45) * clamp((b + 0.4 - t) / 0.4);
@@ -118,6 +129,27 @@
       text(l.text, clamp(x + (l.dx || 0), SAFE + half + 26, W - SAFE - half - 26), clamp(y + (l.dy || 0), 250, 1300), s, { color: l.color || "#fff" });
       g.globalAlpha = 1;
     }
+    for (const c of SP.cards || []) {
+      const a = T(c.at), b = T(c.until); if (t < a || t > b + 0.3) continue;
+      const im = imgs[c.src], fin = clamp((t - a) / 0.35), fout = clamp((b + 0.3 - t) / 0.3), al = fin * fout;
+      g.fillStyle = `rgba(4,10,18,${0.62 * al})`; g.fillRect(0, 0, W, H);
+      const u = ease(clamp((t - a) / Math.max(0.1, b - a))), b0 = c.box || [0, 0, 1, 1], b1 = c.box2 || b0, box = b0.map((v, i) => lerp(v, b1[i], u));
+      const cw = Math.round(W * (c.w || 0.84)), ch = c.h || 860, top = c.top || 400, rect = [(W - cw) / 2, top, cw, ch];
+      const iw = im.naturalWidth, ih = im.naturalHeight; let bx = box[0] * iw, by = box[1] * ih, bw = box[2] * iw, bh = box[3] * ih;
+      const ra = cw / ch; if (bw / bh > ra) { const nw = bh * ra; bx += (bw - nw) / 2; bw = nw; } else { const nh = bw / ra; by += (bh - nh) / 2; bh = nh; }
+      const e = backOut(fin);
+      g.save(); g.globalAlpha = fout; g.translate(W / 2, top + ch / 2); g.scale(0.9 + 0.1 * e, 0.9 + 0.1 * e); g.translate(-W / 2, -(top + ch / 2));
+      g.shadowColor = "rgba(0,0,0,0.7)"; g.shadowBlur = 40; g.fillStyle = "#f4efe2"; g.fillRect(rect[0] - 8, rect[1] - 8, cw + 16, ch + 16); g.shadowBlur = 0;
+      g.drawImage(im, bx, by, bw, bh, rect[0], rect[1], cw, ch);
+      for (const r of c.rings || []) {
+        const ra_ = T(r.at); if (t < ra_) continue;
+        const x = rect[0] + (r.fx * iw - bx) / bw * cw, y = rect[1] + (r.fy * ih - by) / bh * ch, k = ease(clamp((t - ra_) / 0.5));
+        g.strokeStyle = r.color || "#ff4d4d"; g.lineWidth = 8; g.beginPath(); g.ellipse(x, y, (r.rx || 70) * k, (r.ry || r.rx || 70) * k, 0, 0, Math.PI * 2); g.stroke();
+        if (r.label) text(r.label, clamp(x, SAFE + 220, W - SAFE - 220), y + (r.ldy || -(r.ry || r.rx || 70) - 34), r.size || 36, { color: r.color || "#ff4d4d" });
+      }
+      if (c.credit) text(c.credit, W / 2, top + ch + 44, fit(c.credit, 26, W - 2 * SAFE - 60, 700), { weight: 700, stroke: 4 });
+      g.restore();
+    }
     const pills = (SP.pills || []).filter(p => t >= T(p.at) && t <= T(p.until));
     if (pills.length) {
       const p = pills[pills.length - 1], a = T(p.at), k = backOut((t - a) / 0.35);
@@ -132,7 +164,7 @@
     if (t > T(SP.scale_from || 0)) {
       const px = best / mpp; g.strokeStyle = "#fff"; g.lineWidth = 6;
       g.beginPath(); g.moveTo(80, 1600); g.lineTo(80 + px, 1600); g.moveTo(80, 1588); g.lineTo(80, 1612); g.moveTo(80 + px, 1588); g.lineTo(80 + px, 1612); g.stroke();
-      text(best + " MI", 80 + px / 2, 1566, 30, { color: "#fff" });
+      text(best + " MI · " + Math.round(best * 1.609344) + " KM", 80 + Math.max(px / 2, 150), 1566, 30, { color: "#fff" });
     }
     text("HIDDEN PAST", W / 2, SAFE + 56, 40, { color: "rgba(255,255,255,0.92)", stroke: 6 });
     if (SP.credit && t >= T(SP.credit.from)) { const s = fit(SP.credit.text, 24, W - 2 * SAFE - 70, 700); text(SP.credit.text, W / 2, H - SAFE - 30, s, { weight: 700, stroke: 4 }); }

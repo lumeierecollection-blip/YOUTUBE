@@ -70,6 +70,10 @@ jobs:
                     python tools/geo-page/prep.py "$D/geo-spec.json" work/ne work/film ;;
             *) echo "unknown page $P"; exit 1 ;;
           esac
+      - name: Voice audition (optional, script.json voice.audition; measurements only)
+        run: |
+          D=${{ steps.req.outputs.dir }}
+          if jq -e '.voice.audition' "$D/script.json" >/dev/null; then python tools/hp-assemble/audition.py "$D/script.json" work/audition || echo "AUDITION FAILED"; fi
       - name: Narration, timing, stems, film.html
         run: |
           D=${{ steps.req.outputs.dir }}; P=${{ steps.req.outputs.page }}
@@ -102,7 +106,9 @@ jobs:
       - name: "Thumbnail (blueprint 9x16 frame centred over a blurred copy, 1280x720)"
         run: |
           D=${{ steps.req.outputs.dir }}
-          if [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
+          if [ -f "$D/packaging.json" ] && jq -e '.design' "$D/packaging.json" >/dev/null; then
+            python tools/thumbnail/design_thumb.py "$D/packaging.json" work/film work/thumb.jpg work/thumb-vertical.jpg || echo "DESIGNED THUMBNAIL FAILED"
+          elif [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -131,5 +137,7 @@ jobs:
           O=work/sealed-src; mkdir -p "$O"
           for f in work/film/film.mp4 work/film/assemble-report.json work/film/words.json work/film/assets/voice.vtt work/film/assets/provenance.json work/mix/levels.json work/visual-clean.json work/pitch-fill.json work/gates.json work/sheet.jpg work/thumb.jpg work/render.txt; do if [ -f "$f" ]; then cp "$f" "$O/"; fi; done
           cp work/mix/*.mp3 "$O/" 2>/dev/null || true; cp work/measure/*.json "$O/" 2>/dev/null || true
+          for f in work/thumb-vertical.jpg work/film/geo-measure.json work/film/assets/imagery-record.json work/film/assets/card_*; do if [ -f "$f" ]; then cp "$f" "$O/"; fi; done
+          if [ -d work/audition ]; then cp work/audition/* "$O/" 2>/dev/null || true; fi
           bash platform/seven/seal.sh "$O" work/sealed "${{ steps.req.outputs.id }}"
           bash platform/seven/publish-data.sh work/sealed "produce/${{ steps.req.outputs.id }}/${{ github.run_id }}" "produce ${{ steps.req.outputs.id }} run ${{ github.run_id }} (sealed)"

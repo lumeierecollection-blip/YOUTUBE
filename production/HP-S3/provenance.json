@@ -1,0 +1,55 @@
+[
+ {
+  "video_id": "HP-S3",
+  "shot_id": "map-animation",
+  "story_beat": "all beats",
+  "origin": "original_render",
+  "class": "original",
+  "shows": "Original map animation: camera moves, fills, lines, labels, pills drawn by tools/geo-page/geo.html",
+  "matches_story": true
+ },
+ {
+  "video_id": "HP-S3",
+  "shot_id": "imagery",
+  "story_beat": "all beats (background)",
+  "origin": "other",
+  "class": "A",
+  "source_url": "https://gibs.earthdata.nasa.gov/",
+  "licence": "NASA Earth science data, free to use with credit (NASA EOSDIS GIBS / Worldview)",
+  "author": "NASA/USGS Landsat WELD",
+  "attribution_text": "Imagery: NASA EOSDIS GIBS (Landsat WELD)",
+  "retrieved_at": "build time; exact WMS URLs and sha256 in the sealed imagery-record.json",
+  "shows": "Landsat true-colour imagery of southern Africa, the Caprivi Strip and Victoria Falls",
+  "matches_story": true,
+  "modifications": "graded, colour-matched, feathered"
+ },
+ {
+  "video_id": "HP-S3",
+  "shot_id": "vectors",
+  "story_beat": "borders, strip highlight, Zambezi",
+  "origin": "other",
+  "class": "A",
+  "source_url": "https://github.com/nvkelso/natural-earth-vector",
+  "licence": "Public domain (Natural Earth)",
+  "author": "Natural Earth",
+  "retrieved_at": "build time",
+  "shows": "Admin-0 polygons (modern borders) and the Zambezi centreline; the strip is the Namibia polygon east of 21°E",
+  "matches_story": true,
+  "modifications": "clipped to the area shown"
+ },
+ {
+  "video_id": "HP-S3",
+  "shot_id": "livingstone1857",
+  "story_beat": "b5",
+  "origin": "other",
+  "class": "A",
+  "source_url": "https://purl.stanford.edu/kp844pk3662",
+  "licence": "Public Domain Mark 1.0",
+  "author": "John Arrowsmith / J. Murray, London, 1857, from David Livingstone's observations",
+  "attribution_text": "Map: J. Arrowsmith (London: J. Murray, 1857). Stanford University Libraries, public domain.",
+  "retrieved_at": "build time (fetch.py record in the sealed provenance.json)",
+  "shows": "Map to illustrate Dr. Livingstone's Route across Africa",
+  "matches_story": true,
+  "modifications": "cropped, framed as a card"
+ }
+]

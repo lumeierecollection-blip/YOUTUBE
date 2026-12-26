@@ -194,7 +194,11 @@ def main():
     voice = np.frombuffer(bytes(buf), dtype=np.int16).astype(np.float64) / 32768.0
     rng = np.random.default_rng(7)
     sfx = synth_sfx(len(voice), events, sfx_marks, rng)
-    bed = 0.012 * synth_bed(len(voice), script.get("music", {}).get("chord"))
+    # "music": {"enabled": false} -> voice-led, no bed at all (owner removed music from Hidden Past Shorts, 2026-12-25)
+    if script.get("music", {}).get("enabled", True):
+        bed = 0.012 * synth_bed(len(voice), script.get("music", {}).get("chord"))
+    else:
+        bed = np.zeros(len(voice))
     for name, sig in (("stem_voice", voice), ("stem_sfx", sfx), ("stem_music", bed)):
         pk = max(np.abs(sig).max(), 1e-9)
         sig = sig * (0.98 / pk) if pk > 0.98 else sig
@@ -220,7 +224,7 @@ def main():
     speech_s = sum(w_["end"] - w_["start"] for w_ in words_abs)
     rep = {"voice": v, "tts": "edge-tts (unofficial Microsoft endpoint)", "total_s": duration, "within_35s": duration <= tm["max_total_s"],
            "words": n_words, "words_per_s_of_runtime": round(n_words / duration, 2), "first_word_s": words_abs[0]["start"],
-           "last_word_end_s": speech_end, "beats": beats, "events": events, "cue_count": len(cues), "sfx_marks": len(sfx_marks), "max_cue_chars": max(len(" ".join(x["text"] for x in c)) for c in cues)}
+           "last_word_end_s": speech_end, "beats": beats, "events": events, "cue_count": len(cues), "sfx_marks": len(sfx_marks), "music_bed": bool(script.get("music", {}).get("enabled", True)), "max_cue_chars": max(len(" ".join(x["text"] for x in c)) for c in cues)}
     (fd / "assemble-report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     (fd / "words.json").write_text(json.dumps(words_abs, indent=1), encoding="utf-8")
     shutil.rmtree(tmp, ignore_errors=True)

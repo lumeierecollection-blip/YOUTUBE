@@ -1,0 +1,41 @@
+{
+ "video_id": "HP-S3",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "reference_id": "Hidden Past Shorts formula (4 references), research/reference-library/hidden-past/shorts/FORMULA.md",
+ "reference_role": "structure only: map claim in the first sentence, context, escalation, contradicted myth, evidence, short sting; satellite map animation with a new visual about every 2 s; captions on every speech frame. No reference wording, map frames or caption text reused.",
+ "subject": "The Caprivi Strip (Namibia) and the Victoria Falls myth",
+ "title_draft": "Why Namibia Has This Strange Arm",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-ChristopherNeural",
+  "rate": "+8%",
+  "audition": ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-AndrewNeural"],
+  "why": "Christopher is Microsoft's 'reliable, authority' news-style male voice: grounded documentary register for a myth-correcting history Short. Guy and Andrew are auditioned in the same run (measured pace, pauses, pitch spread); nobody has listened yet."
+ },
+ "music": {
+  "enabled": false,
+  "note": "No music bed: the owner removed music from Hidden Past Shorts on 2026-12-25. Voice-led; two original whooshes only, on the two largest map moves."
+ },
+ "timing": {
+  "within_beat_gap_s": 0.1,
+  "between_beat_gap_s": 0.16,
+  "tail_s": 0.9,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "misconception flagged in the first sentence, with a concrete place and number (Namibia, 280 miles)",
+  "beat_functions_in_order": ["hook", "context", "origin", "myth", "evidence", "evidence", "sting"],
+  "ending_pattern": "interpretive sting stated as a possibility (may have been), over a closing pull-out"
+ },
+ "beats": [
+  {"id": "b1", "function": "hook", "sentences": ["The famous story behind Namibia's 280 mile arm may be wrong."], "facts": ["F1", "F5"]},
+  {"id": "b2", "function": "context", "sentences": ["This is the Caprivi Strip, about 450 kilometers long."], "facts": ["F1"]},
+  {"id": "b3", "function": "origin", "sentences": ["An 1890 treaty with Britain gave Germany this corridor, at least twenty miles wide, to reach the Zambezi River."], "facts": ["F2", "F3"]},
+  {"id": "b4", "function": "myth", "sentences": ["The popular story says Germany wanted a river route to East Africa, and didn't know about Victoria Falls."], "facts": ["F4", "F5"]},
+  {"id": "b5", "function": "evidence", "sentences": ["But Livingstone's maps showed the falls by 1857."], "facts": ["F6"]},
+  {"id": "b6", "function": "evidence", "sentences": ["In 1997, Namibia argued at the World Court that the negotiators surely knew."], "facts": ["F7"]},
+  {"id": "b7", "function": "sting", "sentences": ["The arm may have been about reaching the river, not sailing it."], "facts": ["F7", "F8"]}
+ ],
+ "revision": 0
+}

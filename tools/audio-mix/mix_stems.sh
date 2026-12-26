@@ -13,6 +13,8 @@ norm() { # two-pass loudnorm of one stem to target I
   local in="$1" I="$2" out="$3" m
   m=$(ffmpeg -nostats -hide_banner -i "$in" -af "loudnorm=I=$I:TP=-3:LRA=15:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
   g() { echo "$m" | "$PY" -c "import sys,json;print(json.load(sys.stdin)['$1'])"; }
+  # a silent stem (e.g. music disabled) cannot be loudness-normalised: keep it silent
+  case "$(g input_i)" in -inf|inf|nan|-nan|-70.00|-99.00) ffmpeg -v error -y -i "$in" -af "volume=0" -ar 48000 -ac 1 "$out"; return 0 ;; esac
   ffmpeg -v error -y -i "$in" -af "loudnorm=I=$I:TP=-3:LRA=15:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 -ac 1 "$out"
 }
 norm "$voice" $VOICE_I "$o/v.wav"

@@ -1,0 +1,30 @@
+{
+ "note": "A new visual about every 1.5-2.5 s, fired on spoken words. Voice-led: only two original whooshes, on the two largest camera moves.",
+ "events": [
+  {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+  {"name": "story", "beat": "b1", "word": "story"},
+  {"name": "namibia", "beat": "b1", "word": "namibia's"},
+  {"name": "arm", "beat": "b1", "word": "arm"},
+  {"name": "strip", "at_beat_start": "b2", "offset": -0.1},
+  {"name": "caprivi", "beat": "b2", "word": "caprivi"},
+  {"name": "km450", "beat": "b2", "word": "450"},
+  {"name": "y1890", "beat": "b3", "word": "1890"},
+  {"name": "germany", "beat": "b3", "word": "germany"},
+  {"name": "twenty", "beat": "b3", "word": "twenty"},
+  {"name": "zambezi", "beat": "b3", "word": "zambezi"},
+  {"name": "wide", "at_beat_start": "b4", "offset": -0.1, "sfx": "whoosh"},
+  {"name": "route", "beat": "b4", "word": "route"},
+  {"name": "east", "beat": "b4", "word": "east"},
+  {"name": "victoria", "beat": "b4", "word": "victoria", "sfx": "whoosh"},
+  {"name": "falls", "beat": "b4", "word": "falls"},
+  {"name": "card", "at_beat_start": "b5", "offset": -0.05},
+  {"name": "falls5", "beat": "b5", "word": "falls"},
+  {"name": "y1857", "beat": "b5", "word": "1857"},
+  {"name": "court", "at_beat_start": "b6", "offset": -0.05},
+  {"name": "negotiators", "beat": "b6", "word": "negotiators"},
+  {"name": "surely", "beat": "b6", "word": "surely"},
+  {"name": "out", "at_beat_start": "b7", "offset": -0.05},
+  {"name": "reaching", "beat": "b7", "word": "reaching"},
+  {"name": "sailing", "beat": "b7", "word": "sailing"}
+ ]
+}

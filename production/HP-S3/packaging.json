@@ -1,0 +1,78 @@
+{
+ "title": "Why Namibia Has This Strange Arm",
+ "title_options": [
+  "Why Namibia Has This Strange Arm",
+  "Did Germany Really Miss Victoria Falls?",
+  "The Strip Built to Reach a River",
+  "The Caprivi Strip Myth Everyone Repeats"
+ ],
+ "title_basis": "Hidden Past Shorts titles: 32-49 chars, place-fact or question frame, no numbers (FORMULA.md packaging)",
+ "description": "Namibia's Caprivi Strip came from the Anglo-German treaty of 1 July 1890 (Art. III: free access to the Zambezi by a strip at least 20 English miles wide). The popular story says Germany never knew about Victoria Falls; Livingstone's route map showed the falls in 1857, and Namibia argued at the International Court of Justice in 1997 that the negotiators surely knew.\n\nSources: Anglo-German Treaty, 1 July 1890 (German History in Documents and Images, GHI Washington); Memorial of the Republic of Namibia, Kasikili/Sedudu Island (Botswana/Namibia), ICJ, 28 Feb 1997, paras 98-100; IRIN/UN OCHA background report on the Caprivi Strip, 31 Mar 1999; Encyclopaedia Britannica 1911, 'Zambezi'.\nImagery: NASA EOSDIS GIBS / Worldview (Landsat WELD, NASA/USGS). Map data: Natural Earth (modern borders). Map: J. Arrowsmith, 'Map to illustrate Dr. Livingstone's Route across Africa' (London: J. Murray, 1857), Stanford University Libraries, public domain. Route line illustrative.\n#shorts",
+ "tags": [
+  "caprivi strip",
+  "namibia",
+  "victoria falls",
+  "zambezi",
+  "heligoland zanzibar treaty",
+  "borders",
+  "maps",
+  "history"
+ ],
+ "thumb": {
+  "event": "arm",
+  "offset": 0.6
+ },
+ "design": {
+  "view": [
+   18.6,
+   -20.6,
+   27.6,
+   -15.6
+  ],
+  "view_v": [
+   20.7,
+   -20.6,
+   26.5,
+   -14.8
+  ],
+  "highlight": "strip",
+  "color": "#ffb020",
+  "outline": [
+   "NAM",
+   "BWA",
+   "ZMB",
+   "ZWE",
+   "AGO"
+  ],
+  "rivers": [
+   "Zambezi"
+  ],
+  "pins": [
+   {
+    "lon": 25.857,
+    "lat": -17.924,
+    "label": "VICTORIA FALLS",
+    "dy": 75
+   }
+  ],
+  "labels": [
+   {
+    "text": "NAMIBIA",
+    "lon": 20.0,
+    "lat": -19.8
+   },
+   {
+    "text": "CAPRIVI STRIP",
+    "lon": 22.6,
+    "lat": -18.35,
+    "color": "#ffd9a0"
+   }
+  ],
+  "headline": "A ROAD TO A WATERFALL?",
+  "headline_pos": "top",
+  "credit": "NASA GIBS (LANDSAT WELD) · NATURAL EARTH"
+ },
+ "video_id": "HP-S3",
+ "published": false,
+ "privacy": "private"
+}

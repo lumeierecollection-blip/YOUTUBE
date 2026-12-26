@@ -1,0 +1,567 @@
+{
+ "proj_lat": -18.0,
+ "data_bbox": [
+  -2,
+  -46,
+  54,
+  12
+ ],
+ "countries": [
+  "NAM",
+  "BWA",
+  "ZMB",
+  "ZWE",
+  "AGO",
+  "ZAF",
+  "MOZ",
+  "TZA",
+  "MWI",
+  "COD"
+ ],
+ "highlights": {
+  "nam": {
+   "country": "NAM",
+   "within": [
+    11.0,
+    -29.5,
+    25.6,
+    -16.8
+   ]
+  },
+  "strip": {
+   "country": "NAM",
+   "clip": [
+    21.0,
+    -18.7,
+    25.6,
+    -17.0
+   ]
+  }
+ },
+ "rivers": [
+  {
+   "name": "Zambezi",
+   "at": 0,
+   "hl_at": "zambezi",
+   "hl_until": "end",
+   "width": 4
+  }
+ ],
+ "imagery": [
+  {
+   "id": "continent",
+   "bbox": [
+    -2,
+    -46,
+    54,
+    12
+   ],
+   "w": 3200,
+   "h": 3480
+  },
+  {
+   "id": "region",
+   "bbox": [
+    18.5,
+    -21.5,
+    28.0,
+    -14.5
+   ],
+   "w": 3600,
+   "h": 2800,
+   "feather": 90
+  },
+  {
+   "id": "falls",
+   "bbox": [
+    25.62,
+    -18.2,
+    26.1,
+    -17.62
+   ],
+   "w": 2000,
+   "h": 2540,
+   "feather": 100
+  }
+ ],
+ "dim": 0.14,
+ "caption_y": 1400,
+ "scale_from": "strip",
+ "credit": {
+  "from": "out",
+  "text": "IMAGERY: NASA EOSDIS GIBS (LANDSAT WELD) · MAP DATA: NATURAL EARTH, MODERN BORDERS · ROUTE ILLUSTRATIVE"
+ },
+ "cams": [
+  {
+   "at": "t0",
+   "bbox": [
+    9,
+    -31,
+    30,
+    -12
+   ]
+  },
+  {
+   "at": "arm",
+   "bbox": [
+    16.5,
+    -24,
+    28.5,
+    -12
+   ]
+  },
+  {
+   "at": "strip",
+   "bbox": [
+    20.2,
+    -19.5,
+    26.0,
+    -16.0
+   ]
+  },
+  {
+   "at": "zambezi",
+   "bbox": [
+    22.6,
+    -19.0,
+    26.4,
+    -16.6
+   ]
+  },
+  {
+   "at": "wide",
+   "bbox": [
+    12,
+    -32,
+    44,
+    -1
+   ]
+  },
+  {
+   "at": "victoria",
+   "bbox": [
+    25.7,
+    -18.0,
+    26.0,
+    -17.85
+   ]
+  },
+  {
+   "at": "card",
+   "bbox": [
+    25.66,
+    -18.02,
+    26.04,
+    -17.83
+   ]
+  },
+  {
+   "at": "court",
+   "bbox": [
+    25.0,
+    -18.2,
+    26.1,
+    -17.5
+   ]
+  },
+  {
+   "at": "out",
+   "bbox": [
+    19.0,
+    -21.0,
+    28.0,
+    -14.5
+   ]
+  }
+ ],
+ "fills": [
+  {
+   "id": "nam",
+   "color": "#ffffff",
+   "alpha": 0.22,
+   "at": "namibia",
+   "until": "strip"
+  },
+  {
+   "id": "strip",
+   "color": "#ffb020",
+   "at": "arm",
+   "until": "end",
+   "pulse": [
+    "out",
+    "end"
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "lon": 25.857,
+   "lat": -17.924,
+   "at": "falls",
+   "until": "card",
+   "kind": "x",
+   "color": "#ff4d4d"
+  },
+  {
+   "lon": 25.857,
+   "lat": -17.924,
+   "at": "court",
+   "until": "end",
+   "color": "#ff6b6b"
+  },
+  {
+   "lon": 25.26,
+   "lat": -17.79,
+   "at": "negotiators",
+   "until": "out",
+   "color": "#ffd23f"
+  }
+ ],
+ "lines": [
+  {
+   "id": "span",
+   "measure": "span",
+   "of": "strip",
+   "lat": -17.85,
+   "color": "#ffd23f",
+   "width": 10,
+   "at": "km450",
+   "until": "y1890",
+   "dur": 1.0,
+   "label": "{km} KM · {mi} MI",
+   "labelAt": 0.5,
+   "ldy": -56,
+   "labelSize": 40
+  },
+  {
+   "id": "width",
+   "measure": "narrowest",
+   "of": "strip",
+   "lon_range": [
+    21.3,
+    24.2
+   ],
+   "round": 1,
+   "color": "#ffd23f",
+   "width": 10,
+   "at": "twenty",
+   "until": "zambezi",
+   "dur": 0.5,
+   "label": "{mi} MI · {km} KM AT ITS NARROWEST",
+   "labelAt": 0.0,
+   "ldy": -60,
+   "labelSize": 34
+  },
+  {
+   "id": "route",
+   "pts": [
+    [
+     23.25,
+     -17.6
+    ],
+    [
+     24.3,
+     -17.5
+    ],
+    [
+     25.26,
+     -17.79
+    ],
+    [
+     25.857,
+     -17.924
+    ],
+    [
+     26.9,
+     -17.6
+    ],
+    [
+     27.8,
+     -17.0
+    ],
+    [
+     28.8,
+     -16.6
+    ],
+    [
+     30.4,
+     -15.6
+    ],
+    [
+     31.5,
+     -15.6
+    ],
+    [
+     32.6,
+     -15.6
+    ],
+    [
+     33.6,
+     -16.15
+    ],
+    [
+     34.6,
+     -17.3
+    ],
+    [
+     35.5,
+     -18.0
+    ],
+    [
+     36.3,
+     -18.8
+    ]
+   ],
+   "color": "#7fd6ff",
+   "width": 9,
+   "dash": true,
+   "mover": true,
+   "at": "route",
+   "until": "victoria",
+   "dur": 1.6,
+   "label": "HOPED-FOR RIVER ROUTE (ILLUSTRATIVE)",
+   "labelAt": 0.55,
+   "ldy": -60,
+   "labelSize": 32
+  },
+  {
+   "id": "gap",
+   "measure": "length",
+   "pts": [
+    [
+     25.26,
+     -17.79
+    ],
+    [
+     25.857,
+     -17.924
+    ]
+   ],
+   "round": 5,
+   "color": "#ff6b6b",
+   "width": 9,
+   "dash": true,
+   "at": "surely",
+   "until": "out",
+   "dur": 0.9,
+   "label": "{km} KM · {mi} MI",
+   "labelAt": 0.5,
+   "ldy": -70,
+   "labelSize": 40
+  }
+ ],
+ "labels": [
+  {
+   "text": "NAMIBIA",
+   "lon": 17.6,
+   "lat": -22.3,
+   "size": 76,
+   "color": "#ffffff",
+   "at": "namibia",
+   "until": "strip"
+  },
+  {
+   "text": "CAPRIVI STRIP",
+   "lon": 23.2,
+   "lat": -17.55,
+   "dy": -70,
+   "size": 48,
+   "color": "#ffd9a0",
+   "at": "caprivi",
+   "until": "wide"
+  },
+  {
+   "text": "ANGOLA",
+   "lon": 20.6,
+   "lat": -15.9,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "strip",
+   "until": "wide"
+  },
+  {
+   "text": "ZAMBIA",
+   "lon": 24.6,
+   "lat": -15.4,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "strip",
+   "until": "wide"
+  },
+  {
+   "text": "BOTSWANA",
+   "lon": 23.4,
+   "lat": -19.9,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "strip",
+   "until": "wide"
+  },
+  {
+   "text": "ZAMBEZI RIVER",
+   "lon": 24.9,
+   "lat": -17.45,
+   "dy": -50,
+   "size": 40,
+   "color": "#bfe6ff",
+   "at": "zambezi",
+   "until": "wide"
+  },
+  {
+   "text": "NAMIBIA",
+   "lon": 17.6,
+   "lat": -21.5,
+   "size": 44,
+   "color": "#ffffff",
+   "at": "wide",
+   "until": "victoria"
+  },
+  {
+   "text": "GERMAN EAST AFRICA (1890)",
+   "lon": 34.5,
+   "lat": -6.0,
+   "size": 38,
+   "color": "#ffd9a0",
+   "at": "east",
+   "until": "victoria"
+  },
+  {
+   "text": "INDIAN OCEAN",
+   "lon": 41.0,
+   "lat": -21.0,
+   "size": 38,
+   "color": "#bfe6ff",
+   "at": "east",
+   "until": "victoria"
+  },
+  {
+   "text": "VICTORIA FALLS",
+   "lon": 25.857,
+   "lat": -17.924,
+   "dy": -80,
+   "size": 46,
+   "color": "#ffd6d6",
+   "at": "falls",
+   "until": "card"
+  },
+  {
+   "text": "VICTORIA FALLS",
+   "lon": 25.857,
+   "lat": -17.924,
+   "dy": 60,
+   "size": 38,
+   "color": "#ffd6d6",
+   "at": "court",
+   "until": "end"
+  },
+  {
+   "text": "STRIP ENDS",
+   "lon": 25.26,
+   "lat": -17.79,
+   "dy": -60,
+   "size": 38,
+   "color": "#ffd9a0",
+   "at": "negotiators",
+   "until": "out"
+  },
+  {
+   "text": "ZAMBEZI",
+   "lon": 27.0,
+   "lat": -17.15,
+   "dy": -40,
+   "size": 38,
+   "color": "#bfe6ff",
+   "at": "out",
+   "until": "end"
+  },
+  {
+   "text": "NAMIBIA",
+   "lon": 20.0,
+   "lat": -19.8,
+   "size": 44,
+   "color": "#ffffff",
+   "at": "out",
+   "until": "end"
+  }
+ ],
+ "cards": [
+  {
+   "src": "assets/card_livingstone1857.jpg",
+   "at": "card",
+   "until": "court",
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "box2": [
+    0.04,
+    0.04,
+    0.92,
+    0.92
+   ],
+   "w": 0.88,
+   "h": 860,
+   "top": 400,
+   "credit": "J. ARROWSMITH, MAP OF DR. LIVINGSTONE'S ROUTE (LONDON, 1857) · STANFORD UNIV. LIBRARIES, PUBLIC DOMAIN"
+  }
+ ],
+ "pills": [
+  {
+   "text": "THE FAMOUS STORY",
+   "at": "story",
+   "until": "strip"
+  },
+  {
+   "text": "ANGLO-GERMAN TREATY · 1 JULY 1890",
+   "at": "y1890",
+   "until": "twenty"
+  },
+  {
+   "text": "TREATY: AT LEAST 20 ENGLISH MILES WIDE",
+   "at": "twenty",
+   "until": "zambezi"
+  },
+  {
+   "text": "ART. III: FREE ACCESS TO THE ZAMBEZI",
+   "at": "zambezi",
+   "until": "wide"
+  },
+  {
+   "text": "THE POPULAR STORY",
+   "at": "wide",
+   "until": "victoria"
+  },
+  {
+   "text": "VICTORIA FALLS · ZAMBEZI RIVER",
+   "at": "victoria",
+   "until": "card"
+  },
+  {
+   "text": "LIVINGSTONE'S ROUTE MAP · LONDON, 1857",
+   "at": "card",
+   "until": "court"
+  },
+  {
+   "text": "NAMIBIA AT THE WORLD COURT (ICJ), 1997",
+   "at": "court",
+   "until": "surely"
+  },
+  {
+   "text": "“SURELY KNEW”",
+   "at": "surely",
+   "until": "out"
+  },
+  {
+   "text": "REACH THE RIVER…",
+   "at": "reaching",
+   "until": "sailing"
+  },
+  {
+   "text": "…NOT SAIL IT?",
+   "at": "sailing",
+   "until": "end"
+  }
+ ]
+}
