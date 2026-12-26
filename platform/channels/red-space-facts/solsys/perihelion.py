@@ -74,8 +74,9 @@ def rot(x, y):
 
 # Faint SOLSYS-style background stars (deterministic).
 rng = np.random.default_rng(7)
-sx, sy = rng.uniform(-2.2, 2.2, 260), rng.uniform(-3.9, 3.9, 260)
-ax.scatter(sx, sy, s=rng.uniform(0.2, 2.2, 260), c="#dfe6f5", alpha=0.55, linewidths=0, zorder=0)
+sx, sy = rng.uniform(-2.6, 2.6, 320), rng.uniform(-4.4, 4.4, 320)
+stars = ax.scatter(sx, sy, s=rng.uniform(0.6, 4.0, 320), c="#dfe6f5", linewidths=0, zorder=0)
+twPhase, twSpeed = rng.uniform(0, 2 * np.pi, 320), rng.uniform(0.15, 0.45, 320)
 
 colors = {"Mercury": "#a39a8e", "Venus": "#d9c08a", "Earth": "#5aa2e0", "Mars": "#c9673f"}
 inner = {}
@@ -91,6 +92,8 @@ for name in ("Mercury", "Venus", "Earth", "Mars"):
 for r, al in ((0.16, 0.10), (0.10, 0.18), (0.06, 0.45)):
     ax.add_patch(plt.Circle((0, 0), r, color="#ffb64d", alpha=al, zorder=2, lw=0))
 ax.add_patch(plt.Circle((0, 0), 0.045, color="#fff0c4", zorder=3, lw=0))
+corona = plt.Circle((0, 0), 0.2, color="#ffb64d", alpha=0.14, zorder=2, lw=0)  # the Sun's glow breathes slowly
+ax.add_patch(corona)
 
 # Perihelion / aphelion markers on Earth's orbit.
 q, Q = earth.semiMajorAxisAu * (1 - e), earth.semiMajorAxisAu * (1 + e)
@@ -162,14 +165,19 @@ for f in range(nFrames):
         xx, yy = rot(np.array([rr * np.cos(Mp)]), np.array([rr * np.sin(Mp)]))
         sc.set_offsets([[xx[0], yy[0]]])
     # Camera: open wide on the inner system, then settle on Earth's orbit.
-    k = min(1.0, f / (fps * 2.5))
-    half_w = 1.95 - 0.55 * (k * k * (3 - 2 * k))
+    k = min(1.0, f / (fps * 6.0))
+    half_w = 1.95 - 0.55 * (1 - (1 - k) ** 2)  # ease-out over the first 6 s, so the opening keeps moving
     a_key, b_key = keys
     # Keep the camera moving while Earth holds near perihelion: a slow push toward the CLOSEST marker, eased back out for the sweep.
-    push = smooth((f - fps * 2.5) / max(1, a_key - fps * 2.5)) * (1 - smooth((f - a_key) / max(1, b_key - a_key)))
+    push = smooth((f - fps * 6.0) / max(1, a_key - fps * 6.0)) * (1 - smooth((f - a_key) / max(1, b_key - a_key)))
     half_w -= 0.22 * push
     cx = -0.38 * push
     cy = -0.35
+    drift = 0.0009 * f  # the star field turns very slowly, a cue that time is passing
+    tw = 0.35 + 0.6 * (0.5 + 0.5 * np.sin(twPhase + twSpeed * f))  # stars twinkle at their own rates
+    stars.set_facecolors(np.column_stack([np.tile([0.875, 0.902, 0.961], (len(sx), 1)), tw]))
+    stars.set_offsets(np.column_stack([sx * np.cos(drift) - sy * np.sin(drift), sx * np.sin(drift) + sy * np.cos(drift)]))
+    corona.set_radius(0.22 + 0.14 * math.sin(2 * math.pi * f / (fps * 1.6)))
     pulse.set_center((x[0], y[0]))
     pulse.set_radius(0.05 + 0.05 * ((f % fps) / fps))
     pulse.set_alpha(0.6 * (1 - (f % fps) / fps) * (1 - smooth((f - a_key) / max(1, b_key - a_key))))
