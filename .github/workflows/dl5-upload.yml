@@ -1,0 +1,31 @@
+name: Dopamine Loop - upload one Short PRIVATE
+
+# Owner's ask (26 Dec 2026): send the five new Dopamine Loop Shorts to YouTube, one a day, Replay first. Push a branch named
+# dl5up/<short> (replay, tone, lonely, pushaway, missing) to upload that Short to @dopamineloop1 as PRIVATE and read it back.
+# Never public, unlisted or scheduled (fixed in upload-private.mjs). Skips a title already on the channel. Writes nothing to the repo.
+on:
+  push:
+    branches: ["dl5up/**"]
+permissions:
+  contents: read
+concurrency: { group: "dl5-upload", cancel-in-progress: false }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Fetch the rendered Short (final run 51885642100)
+        run: |
+          S="${GITHUB_REF_NAME#dl5up/}"; S="${S%%-*}"; echo "SHORT=$S" >> "$GITHUB_ENV"
+          git fetch -q --depth 1 origin claude/dlproto-out
+          git show "FETCH_HEAD:shorts/51885642100/$S/rev/dopamine-loop-$S.mp4" > /tmp/short.mp4
+          ls -la /tmp/short.mp4
+      - name: Upload PRIVATE and read back
+        env:
+          DOPAMINE_LOOP_REFRESH: ${{ secrets.DOPAMINE_LOOP_REFRESH }}
+          DOPAMINE_LOOP_ID: ${{ secrets.DOPAMINE_LOOP_ID }}
+          DOPAMINE_LOOP_SECRET: ${{ secrets.DOPAMINE_LOOP_SECRET }}
+        run: node platform/channels/dopamine-loop/prototype/upload-private.mjs "$SHORT" /tmp/short.mp4
