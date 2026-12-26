@@ -227,21 +227,22 @@ jobs:
       CHANNEL_60_CLIENT_SECRET: ${{ secrets.CHANNEL_60_CLIENT_SECRET }}
       CHANNEL_60_REFRESH_TOKEN: ${{ secrets.CHANNEL_60_REFRESH_TOKEN }}
       # Named logins for channels that have no numbered slot (owner adds these in repo secrets; empty ones are skipped).
-      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
-      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
-      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
-      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID }}
-      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET }}
-      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN }}
-      GRAY_MATTER_CLIENT_ID: ${{ secrets.GRAY_MATTER_CLIENT_ID }}
-      GRAY_MATTER_CLIENT_SECRET: ${{ secrets.GRAY_MATTER_CLIENT_SECRET }}
-      GRAY_MATTER_REFRESH_TOKEN: ${{ secrets.GRAY_MATTER_REFRESH_TOKEN }}
-      GREY_MATTER_CLIENT_ID: ${{ secrets.GREY_MATTER_CLIENT_ID }}
-      GREY_MATTER_CLIENT_SECRET: ${{ secrets.GREY_MATTER_CLIENT_SECRET }}
-      GREY_MATTER_REFRESH_TOKEN: ${{ secrets.GREY_MATTER_REFRESH_TOKEN }}
-      WORLD_VIEW_CLIENT_ID: ${{ secrets.WORLD_VIEW_CLIENT_ID }}
-      WORLD_VIEW_CLIENT_SECRET: ${{ secrets.WORLD_VIEW_CLIENT_SECRET }}
-      WORLD_VIEW_REFRESH_TOKEN: ${{ secrets.WORLD_VIEW_REFRESH_TOKEN }}
+      # GitHub secret names are case-insensitive; the owner's Dopamine Loop secrets use the short endings _ID, _SECRET, _REFRESH.
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      GRAY_MATTER_CLIENT_ID: ${{ secrets.GRAY_MATTER_CLIENT_ID || secrets.GRAY_MATTER_ID }}
+      GRAY_MATTER_CLIENT_SECRET: ${{ secrets.GRAY_MATTER_CLIENT_SECRET || secrets.GRAY_MATTER_SECRET }}
+      GRAY_MATTER_REFRESH_TOKEN: ${{ secrets.GRAY_MATTER_REFRESH_TOKEN || secrets.GRAY_MATTER_REFRESH }}
+      GREY_MATTER_CLIENT_ID: ${{ secrets.GREY_MATTER_CLIENT_ID || secrets.GREY_MATTER_ID }}
+      GREY_MATTER_CLIENT_SECRET: ${{ secrets.GREY_MATTER_CLIENT_SECRET || secrets.GREY_MATTER_SECRET }}
+      GREY_MATTER_REFRESH_TOKEN: ${{ secrets.GREY_MATTER_REFRESH_TOKEN || secrets.GREY_MATTER_REFRESH }}
+      WORLD_VIEW_CLIENT_ID: ${{ secrets.WORLD_VIEW_CLIENT_ID || secrets.WORLD_VIEW_ID }}
+      WORLD_VIEW_CLIENT_SECRET: ${{ secrets.WORLD_VIEW_CLIENT_SECRET || secrets.WORLD_VIEW_SECRET }}
+      WORLD_VIEW_REFRESH_TOKEN: ${{ secrets.WORLD_VIEW_REFRESH_TOKEN || secrets.WORLD_VIEW_REFRESH }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -306,9 +307,9 @@ jobs:
         if: needs.setup.outputs.mode == 'upload' && matrix.short.slot != ''
         env:
           # slot is a number ("07" -> CHANNEL_07_*) or a named prefix from upload.secret_prefix ("RED_SPACE_FACTS" -> RED_SPACE_FACTS_*).
-          SLOT_ID: ${{ secrets[format('{0}_CLIENT_ID', matrix.short.prefix)] }}
-          SLOT_SECRET: ${{ secrets[format('{0}_CLIENT_SECRET', matrix.short.prefix)] }}
-          SLOT_TOKEN: ${{ secrets[format('{0}_REFRESH_TOKEN', matrix.short.prefix)] }}
+          SLOT_ID: ${{ secrets[format('{0}_CLIENT_ID', matrix.short.prefix)] || secrets[format('{0}_ID', matrix.short.prefix)] }}
+          SLOT_SECRET: ${{ secrets[format('{0}_CLIENT_SECRET', matrix.short.prefix)] || secrets[format('{0}_SECRET', matrix.short.prefix)] }}
+          SLOT_TOKEN: ${{ secrets[format('{0}_REFRESH_TOKEN', matrix.short.prefix)] || secrets[format('{0}_REFRESH', matrix.short.prefix)] }}
           S: ${{ matrix.short.slot }}
         run: |
           P="${{ matrix.short.prefix }}"
