@@ -36,12 +36,16 @@ function prepareAssets(tools, needTextures = true) {
     const f = join(PUBLIC, "rsf", t);
     if (!existsSync(f)) fetchTo(`https://www.solarsystemscope.com/textures/download/${t}`, f);
   }
-  const drone = join(tools.outDir, ".drone.mp3");
-  fetchTo(DRONE.url, drone);
-  return { drone };
+  // Owner, 27 Dec 2026: no background sound on Red Space Facts Shorts; voice only.
+  return { drone: null };
 }
 
-/** Voice under a ducked CC0 drone; the narration always stays on top. */
+/** Voice only, padded to the video length (owner, 27 Dec 2026: no background sound on Red Space Facts). */
+function voiceOnly(voice, seconds, out) {
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", voice, "-af", "aresample=44100,apad,alimiter=limit=0.95", "-t", seconds.toFixed(3), "-ar", "44100", "-b:a", "192k", out]);
+}
+
+/** Former bed mix (voice under a ducked CC0 drone), no longer called. */
 function mixBed(voice, drone, seconds, out) {
   execFileSync("ffmpeg", ["-y", "-v", "error", "-i", voice, "-stream_loop", "-1", "-i", drone, "-filter_complex",
     `[0:a]aresample=44100,apad,asplit=2[v1][v2];[1:a]aresample=44100,volume=0.55,afade=t=in:d=0.6,afade=t=out:st=${Math.max(0, seconds - 1).toFixed(2)}:d=1[m];[m][v1]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=350[duck];[duck][v2]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]`,
@@ -99,10 +103,10 @@ async function one({ tools, slug, drone }) {
     w("solsys.json", { repo: SOLSYS.repo, commit: SOLSYS.commit, licence: "MIT", script: `platform/channels/red-space-facts/solsys/${sample.solsys.script}`, summary: { ...track, frames: undefined } });
   }
 
-  const audio = join(sub, "voice-and-bed.mp3");
-  mixBed(narr.mp3, drone, totalS, audio);
+  const audio = join(sub, "voice.mp3");
+  voiceOnly(narr.mp3, totalS, audio);
   w("script.md", `# ${sample.title}\n\n${sample.style_basis}\n\nVoice: ${narr.engine}, natural pace ${narr.wpm} wpm, playback speed 1. Narration is PROVISIONAL (hand-written, not from the script engine).\n\n${sample.scenes.map((s) => `**${s.scene_id}** (${s.treatment}): ${s.narration}`).join("\n\n")}\n`);
-  w("upload.json", { channel: "Red Space Facts", handle: "@RedFACTS.I", youtube_channel_id: "UCfqnJ0Ssp8XMbFbpxsSR-JA", title: sample.title, description: sample.description, privacy_when_uploaded_by_repo: "private", audio_credit: DRONE.credit });
+  w("upload.json", { channel: "Red Space Facts", handle: "@RedFACTS.I", youtube_channel_id: "UCfqnJ0Ssp8XMbFbpxsSR-JA", title: sample.title, description: sample.description, privacy_when_uploaded_by_repo: "private", audio_credit: "none (voice only)" });
   w("claims.json", sample.claims);
   w("scene-plan.json", { slug, composition: sample.composition, scenes: sample.scenes.map((s, i) => ({ ...s, start_s: timing[i].start_s, end_s: timing[i].end_s })) });
 
