@@ -1,0 +1,797 @@
+{
+ "total": 25.5,
+ "continuous": true,
+ "take": "section0.take.wav",
+ "shots": [
+  {
+   "id": "room-wide",
+   "beat": "C1",
+   "set": "bedroom",
+   "start": 0.4,
+   "end": 2.9,
+   "len": 2.5,
+   "cues": {
+    "scroll1": 0.68,
+    "scroll2": 1.94
+   },
+   "words": [
+    {
+     "text": "Someone",
+     "start": 0,
+     "end": 0.22
+    },
+    {
+     "text": "got",
+     "start": 0.22,
+     "end": 0.56
+    },
+    {
+     "text": "the",
+     "start": 0.56,
+     "end": 0.68
+    },
+    {
+     "text": "job.",
+     "start": 0.68,
+     "end": 0.96
+    },
+    {
+     "text": "Someone",
+     "start": 1.5,
+     "end": 1.55
+    },
+    {
+     "text": "bought",
+     "start": 1.52,
+     "end": 1.8
+    },
+    {
+     "text": "the",
+     "start": 1.8,
+     "end": 1.94
+    },
+    {
+     "text": "house.",
+     "start": 1.94,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "window-reflection",
+   "beat": "C2",
+   "set": "bedroom",
+   "start": 2.9,
+   "end": 5.61,
+   "len": 2.71,
+   "cues": {
+    "bend": 0.913
+   },
+   "words": [
+    {
+     "text": "Someone",
+     "start": 0.3,
+     "end": 0.35
+    },
+    {
+     "text": "ran",
+     "start": 0.3,
+     "end": 0.62
+    },
+    {
+     "text": "ten",
+     "start": 0.62,
+     "end": 0.913
+    },
+    {
+     "text": "kilometres",
+     "start": 0.913,
+     "end": 1.207
+    },
+    {
+     "text": "before",
+     "start": 1.5,
+     "end": 2.12
+    },
+    {
+     "text": "breakfast.",
+     "start": 2.12,
+     "end": 2.48
+    }
+   ]
+  },
+  {
+   "id": "silhouettes",
+   "beat": "C3",
+   "set": "bedroom",
+   "start": 5.61,
+   "end": 9.19,
+   "len": 3.58,
+   "cues": {
+    "rise": 0.39,
+    "small": 2.75
+   },
+   "words": [
+    {
+     "text": "And",
+     "start": 0.23,
+     "end": 0.28
+    },
+    {
+     "text": "with",
+     "start": 0.25,
+     "end": 0.39
+    },
+    {
+     "text": "every",
+     "start": 0.39,
+     "end": 0.63
+    },
+    {
+     "text": "post,",
+     "start": 0.63,
+     "end": 1.17
+    },
+    {
+     "text": "your",
+     "start": 1.53,
+     "end": 1.61
+    },
+    {
+     "text": "own",
+     "start": 1.61,
+     "end": 1.87
+    },
+    {
+     "text": "life",
+     "start": 1.87,
+     "end": 2.15
+    },
+    {
+     "text": "looks",
+     "start": 2.15,
+     "end": 2.45
+    },
+    {
+     "text": "a",
+     "start": 2.45,
+     "end": 2.67
+    },
+    {
+     "text": "little",
+     "start": 2.67,
+     "end": 2.95
+    },
+    {
+     "text": "smaller.",
+     "start": 2.95,
+     "end": 3.33
+    }
+   ]
+  },
+  {
+   "id": "shadow",
+   "beat": "C4",
+   "set": "bedroom",
+   "start": 9.19,
+   "end": 15.39,
+   "len": 6.2,
+   "cues": {
+    "grow": 2.93,
+    "fill": 5.37
+   },
+   "words": [
+    {
+     "text": "In",
+     "start": 0.25,
+     "end": 0.3
+    },
+    {
+     "text": "studies",
+     "start": 0.29,
+     "end": 0.51
+    },
+    {
+     "text": "of",
+     "start": 0.51,
+     "end": 0.81
+    },
+    {
+     "text": "people",
+     "start": 0.81,
+     "end": 0.97
+    },
+    {
+     "text": "scrolling",
+     "start": 0.97,
+     "end": 1.33
+    },
+    {
+     "text": "social",
+     "start": 1.33,
+     "end": 1.83
+    },
+    {
+     "text": "media,",
+     "start": 1.83,
+     "end": 2.35
+    },
+    {
+     "text": "comparing",
+     "start": 2.93,
+     "end": 2.98
+    },
+    {
+     "text": "upward",
+     "start": 2.93,
+     "end": 3.31
+    },
+    {
+     "text": "brought",
+     "start": 3.31,
+     "end": 3.77
+    },
+    {
+     "text": "an",
+     "start": 3.77,
+     "end": 3.88
+    },
+    {
+     "text": "immediate",
+     "start": 3.99,
+     "end": 4.39
+    },
+    {
+     "text": "drop",
+     "start": 4.39,
+     "end": 4.91
+    },
+    {
+     "text": "in",
+     "start": 4.91,
+     "end": 5.02
+    },
+    {
+     "text": "how",
+     "start": 5.13,
+     "end": 5.31
+    },
+    {
+     "text": "they",
+     "start": 5.31,
+     "end": 5.45
+    },
+    {
+     "text": "saw",
+     "start": 5.45,
+     "end": 5.67
+    },
+    {
+     "text": "themselves.",
+     "start": 5.67,
+     "end": 5.87
+    }
+   ]
+  },
+  {
+   "id": "phone-down",
+   "beat": "C5",
+   "set": "bedroom",
+   "start": 15.39,
+   "end": 18.92,
+   "len": 3.53,
+   "cues": {
+    "down": 2.69
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": 0.33,
+     "end": 0.41
+    },
+    {
+     "text": "a",
+     "start": 0.41,
+     "end": 0.47
+    },
+    {
+     "text": "feed",
+     "start": 0.47,
+     "end": 0.79
+    },
+    {
+     "text": "is",
+     "start": 0.79,
+     "end": 1.05
+    },
+    {
+     "text": "everyone's",
+     "start": 1.05,
+     "end": 1.85
+    },
+    {
+     "text": "best",
+     "start": 1.85,
+     "end": 1.99
+    },
+    {
+     "text": "moment,",
+     "start": 1.99,
+     "end": 2.41
+    },
+    {
+     "text": "side",
+     "start": 2.69,
+     "end": 2.87
+    },
+    {
+     "text": "by",
+     "start": 2.87,
+     "end": 3.05
+    },
+    {
+     "text": "side.",
+     "start": 3.05,
+     "end": 3.37
+    }
+   ]
+  },
+  {
+   "id": "room-return",
+   "beat": "C6",
+   "set": "bedroom",
+   "start": 18.92,
+   "end": 25.5,
+   "len": 6.58,
+   "cues": {
+    "look": 0.26,
+    "still": 2.4
+   },
+   "words": [
+    {
+     "text": "The",
+     "start": 0.16,
+     "end": 0.26
+    },
+    {
+     "text": "room",
+     "start": 0.26,
+     "end": 0.48
+    },
+    {
+     "text": "was",
+     "start": 0.48,
+     "end": 0.76
+    },
+    {
+     "text": "never",
+     "start": 0.76,
+     "end": 1.16
+    },
+    {
+     "text": "smaller.",
+     "start": 1.16,
+     "end": 1.58
+    },
+    {
+     "text": "Only",
+     "start": 1.94,
+     "end": 2.24
+    },
+    {
+     "text": "the",
+     "start": 2.24,
+     "end": 2.4
+    },
+    {
+     "text": "comparison",
+     "start": 2.4,
+     "end": 2.82
+    },
+    {
+     "text": "was.",
+     "start": 2.82,
+     "end": 3.3
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "C1",
+   "vo": "Someone got the job. Someone bought the house.",
+   "start": 0.4,
+   "len": 2.5,
+   "voice": "output/longform-prod/dopamine-loop-proto-compare/voice/section0.take.wav",
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.night",
+    "amb_db": -31
+   },
+   "words": [
+    {
+     "text": "Someone",
+     "start": 0,
+     "end": 0.22
+    },
+    {
+     "text": "got",
+     "start": 0.22,
+     "end": 0.56
+    },
+    {
+     "text": "the",
+     "start": 0.56,
+     "end": 0.68
+    },
+    {
+     "text": "job.",
+     "start": 0.68,
+     "end": 0.96
+    },
+    {
+     "text": "Someone",
+     "start": 1.5,
+     "end": 1.55
+    },
+    {
+     "text": "bought",
+     "start": 1.52,
+     "end": 1.8
+    },
+    {
+     "text": "the",
+     "start": 1.8,
+     "end": 1.94
+    },
+    {
+     "text": "house.",
+     "start": 1.94,
+     "end": 2.2
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "vo": "Someone ran ten kilometres before breakfast.",
+   "start": 2.9,
+   "len": 2.71,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.night",
+    "amb_db": -31
+   },
+   "words": [
+    {
+     "text": "Someone",
+     "start": 0.3,
+     "end": 0.35
+    },
+    {
+     "text": "ran",
+     "start": 0.3,
+     "end": 0.62
+    },
+    {
+     "text": "ten",
+     "start": 0.62,
+     "end": 0.913
+    },
+    {
+     "text": "kilometres",
+     "start": 0.913,
+     "end": 1.207
+    },
+    {
+     "text": "before",
+     "start": 1.5,
+     "end": 2.12
+    },
+    {
+     "text": "breakfast.",
+     "start": 2.12,
+     "end": 2.48
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "vo": "And with every post, your own life looks a little smaller.",
+   "start": 5.61,
+   "len": 3.58,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.night",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "And",
+     "start": 0.23,
+     "end": 0.28
+    },
+    {
+     "text": "with",
+     "start": 0.25,
+     "end": 0.39
+    },
+    {
+     "text": "every",
+     "start": 0.39,
+     "end": 0.63
+    },
+    {
+     "text": "post,",
+     "start": 0.63,
+     "end": 1.17
+    },
+    {
+     "text": "your",
+     "start": 1.53,
+     "end": 1.61
+    },
+    {
+     "text": "own",
+     "start": 1.61,
+     "end": 1.87
+    },
+    {
+     "text": "life",
+     "start": 1.87,
+     "end": 2.15
+    },
+    {
+     "text": "looks",
+     "start": 2.15,
+     "end": 2.45
+    },
+    {
+     "text": "a",
+     "start": 2.45,
+     "end": 2.67
+    },
+    {
+     "text": "little",
+     "start": 2.67,
+     "end": 2.95
+    },
+    {
+     "text": "smaller.",
+     "start": 2.95,
+     "end": 3.33
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "vo": "In studies of people scrolling social media, comparing upward brought an immediate drop in how they saw themselves.",
+   "start": 9.19,
+   "len": 6.2,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "In",
+     "start": 0.25,
+     "end": 0.3
+    },
+    {
+     "text": "studies",
+     "start": 0.29,
+     "end": 0.51
+    },
+    {
+     "text": "of",
+     "start": 0.51,
+     "end": 0.81
+    },
+    {
+     "text": "people",
+     "start": 0.81,
+     "end": 0.97
+    },
+    {
+     "text": "scrolling",
+     "start": 0.97,
+     "end": 1.33
+    },
+    {
+     "text": "social",
+     "start": 1.33,
+     "end": 1.83
+    },
+    {
+     "text": "media,",
+     "start": 1.83,
+     "end": 2.35
+    },
+    {
+     "text": "comparing",
+     "start": 2.93,
+     "end": 2.98
+    },
+    {
+     "text": "upward",
+     "start": 2.93,
+     "end": 3.31
+    },
+    {
+     "text": "brought",
+     "start": 3.31,
+     "end": 3.77
+    },
+    {
+     "text": "an",
+     "start": 3.77,
+     "end": 3.88
+    },
+    {
+     "text": "immediate",
+     "start": 3.99,
+     "end": 4.39
+    },
+    {
+     "text": "drop",
+     "start": 4.39,
+     "end": 4.91
+    },
+    {
+     "text": "in",
+     "start": 4.91,
+     "end": 5.02
+    },
+    {
+     "text": "how",
+     "start": 5.13,
+     "end": 5.31
+    },
+    {
+     "text": "they",
+     "start": 5.31,
+     "end": 5.45
+    },
+    {
+     "text": "saw",
+     "start": 5.45,
+     "end": 5.67
+    },
+    {
+     "text": "themselves.",
+     "start": 5.67,
+     "end": 5.87
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "vo": "But a feed is everyone's best moment, side by side.",
+   "start": 15.39,
+   "len": 3.53,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -33
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": 0.33,
+     "end": 0.41
+    },
+    {
+     "text": "a",
+     "start": 0.41,
+     "end": 0.47
+    },
+    {
+     "text": "feed",
+     "start": 0.47,
+     "end": 0.79
+    },
+    {
+     "text": "is",
+     "start": 0.79,
+     "end": 1.05
+    },
+    {
+     "text": "everyone's",
+     "start": 1.05,
+     "end": 1.85
+    },
+    {
+     "text": "best",
+     "start": 1.85,
+     "end": 1.99
+    },
+    {
+     "text": "moment,",
+     "start": 1.99,
+     "end": 2.41
+    },
+    {
+     "text": "side",
+     "start": 2.69,
+     "end": 2.87
+    },
+    {
+     "text": "by",
+     "start": 2.87,
+     "end": 3.05
+    },
+    {
+     "text": "side.",
+     "start": 3.05,
+     "end": 3.37
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "vo": "The room was never smaller. Only the comparison was.",
+   "start": 18.92,
+   "len": 6.58,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.rain_light",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "The",
+     "start": 0.16,
+     "end": 0.26
+    },
+    {
+     "text": "room",
+     "start": 0.26,
+     "end": 0.48
+    },
+    {
+     "text": "was",
+     "start": 0.48,
+     "end": 0.76
+    },
+    {
+     "text": "never",
+     "start": 0.76,
+     "end": 1.16
+    },
+    {
+     "text": "smaller.",
+     "start": 1.16,
+     "end": 1.58
+    },
+    {
+     "text": "Only",
+     "start": 1.94,
+     "end": 2.24
+    },
+    {
+     "text": "the",
+     "start": 2.24,
+     "end": 2.4
+    },
+    {
+     "text": "comparison",
+     "start": 2.4,
+     "end": 2.82
+    },
+    {
+     "text": "was.",
+     "start": 2.82,
+     "end": 3.3
+    }
+   ]
+  }
+ ],
+ "bed_rel_db": -26,
+ "tempo": 1
+}
