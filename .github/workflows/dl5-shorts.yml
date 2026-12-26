@@ -1,0 +1,110 @@
+name: Dopamine Loop - five Shorts (new direction)
+
+# The five Dopamine Loop Shorts in the visual direction the owner adopted (26 Dec 2026, "Build all five"): replay, tone, lonely, pushaway,
+# missing. Stories: platform/longform/v2/episodes/dopamine-loop-dl5-*.mjs. Films: platform/channels/dopamine-loop/prototype/films/*.mjs.
+#   claims check -> ONE uncut narration take per Short (cached by script text) -> timeline -> cels (drawings held on twos/threes)
+#   -> OpenToonz 1.8 scene rendered headless by tcomposer -> MP4 with the shared sound mix -> QA (25 to 30 s) -> review package
+# Results go to the claude/dlproto-out branch under shorts/<run>/<short>/. Holds no YouTube credentials, has no upload step, cannot post.
+# main is never written. Push a branch named dl5/** to run.
+on:
+  push:
+    branches: ["dl5/**"]
+permissions:
+  contents: write   # only for the claude/dlproto-out results branch
+concurrency: { group: "dl5-${{ github.ref_name }}", cancel-in-progress: true }
+env:
+  OT_REF: v1.8.0
+  OT_DEPS: build-essential cmake pkg-config ninja-build libboost-all-dev qtbase5-dev qt5-qmake qtscript5-dev qttools5-dev qttools5-dev-tools qtmultimedia5-dev qtwayland5 libqt5svg5-dev libqt5opengl5-dev libqt5multimedia5-plugins libqt5serialport5-dev libsuperlu-dev liblz4-dev libusb-1.0-0-dev liblzo2-dev libpng-dev libjpeg-dev libglew-dev freeglut3-dev libfreetype6-dev libjson-c-dev libmypaint-dev libopencv-dev libturbojpeg-dev libomp-dev
+jobs:
+  opentoonz:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/cache/restore@v4
+        id: otcache
+        with: { path: /opt/opentoonz, key: "opentoonz-${{ env.OT_REF }}-ubuntu22-install", lookup-only: true }
+      - name: Build OpenToonz from source (only when not cached; about 15 minutes)
+        if: steps.otcache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq $OT_DEPS > /dev/null
+          git clone -q --depth 1 --branch "$OT_REF" https://github.com/opentoonz/opentoonz.git ot
+          cd ot/thirdparty/tiff-4.0.3 && CFLAGS='-fPIC' CXXFLAGS='-fPIC' ./configure --disable-jbig > /dev/null && make -j"$(nproc)" > /dev/null
+          cd ../../toonz && mkdir build && cd build && cmake ../sources -G Ninja -DWITH_TRANSLATION=OFF > /dev/null
+          ninja > /tmp/ninja.log 2>&1 || { tail -80 /tmp/ninja.log; exit 1; }
+          sudo ninja install > /dev/null
+      - uses: actions/cache/save@v4
+        if: steps.otcache.outputs.cache-hit != 'true'
+        with: { path: /opt/opentoonz, key: "opentoonz-${{ env.OT_REF }}-ubuntu22-install" }
+  short:
+    needs: opentoonz
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        short: [replay, tone, lonely, pushaway, missing]
+    env:
+      EP: dopamine-loop-dl5-${{ matrix.short }}
+      FILM: ${{ matrix.short }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24", cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install tools (OpenToonz's library list, ffmpeg, ImageMagick, fonts)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq $OT_DEPS ffmpeg imagemagick fonts-dejavu-core xvfb > /dev/null
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @napi-rs/canvas@1.2.1
+          pip3 install --quiet edge-tts faster-whisper "av==15.1.0"
+      - name: Claims match the fetched abstracts, no research language before the experience
+        run: node platform/longform/v2/dopamine-loop/verify-claims.mjs "$EP" /tmp/rev/claims
+      - name: Voice cache key (script text and voice direction only)
+        id: vkey
+        run: echo "key=$(node -e "import('./platform/longform/v2/episodes/$EP.mjs').then(m=>{const c=require('crypto');console.log(c.createHash('sha1').update(m.EPISODE.beats.map(b=>b.id+'|'+b.vo).join('~')+(m.EPISODE.voice_style||'')).digest('hex').slice(0,16))})")" >> "$GITHUB_OUTPUT"
+      - id: vcache
+        uses: actions/cache/restore@v4
+        with: { path: "output/longform-prod/${{ env.EP }}/voice", key: "dl5-voice-${{ matrix.short }}-${{ steps.vkey.outputs.key }}" }
+      - name: Read the script in one continuous take (only when no take is cached)
+        if: steps.vcache.outputs.cache-hit != 'true'
+        env:
+          VOICE_SECTION_WORDS: "200"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: node platform/longform/v2/make-voice.mjs "$EP"
+      - name: Keep this take for every later run
+        if: steps.vcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: "output/longform-prod/${{ env.EP }}/voice", key: "dl5-voice-${{ matrix.short }}-${{ steps.vkey.outputs.key }}" }
+      - name: Timeline from the take
+        run: node platform/channels/dopamine-loop/prototype/timeline-only.mjs "$EP" /tmp/rev/script
+      - name: Draw the cels and write the exposure sheet
+        run: node platform/channels/dopamine-loop/prototype/cels.mjs /tmp/rev/script/timeline.json /tmp/cels --film "$FILM"
+      - uses: actions/cache/restore@v4
+        with: { path: /opt/opentoonz, key: "opentoonz-${{ env.OT_REF }}-ubuntu22-install", fail-on-cache-miss: true }
+      - name: OpenToonz scene and headless render (tcomposer)
+        run: |
+          LIBS=$(bash platform/channels/dopamine-loop/prototype/opentoonz/setup.sh)
+          SC=$HOME/.config/OpenToonz/stuff/sandbox/scenes/dl5$FILM.tnz
+          python3 platform/channels/dopamine-loop/prototype/opentoonz/write-scene.py /tmp/cels/xsheet.json /tmp/cels/levels platform/channels/dopamine-loop/prototype/opentoonz/template.tnz $SC
+          mkdir -p /tmp/frames; t0=$(date +%s)
+          LD_LIBRARY_PATH="$LIBS" QT_QPA_PLATFORM=offscreen /opt/opentoonz/bin/tcomposer $SC -o /tmp/frames/f..png > /tmp/tcomposer.log 2>&1 || { tail -40 /tmp/tcomposer.log; exit 1; }
+          tail -5 /tmp/tcomposer.log; echo "tcomposer: $(ls /tmp/frames | wc -l) frames in $(( $(date +%s) - t0 )) s" | tee /tmp/rev/tcomposer.txt
+          cp $SC /tmp/cels/xsheet.json /tmp/rev/
+      - name: MP4, sound mix and QA
+        run: node platform/channels/dopamine-loop/prototype/assemble.mjs /tmp/rev/script/timeline.json /tmp/frames /tmp/rev "dopamine-loop-$FILM" 30
+      - name: Review package (contact sheet, style frames, storyboard, strips)
+        if: always()
+        run: bash platform/channels/dopamine-loop/prototype/review-short.sh /tmp/rev/script/timeline.json "/tmp/rev/dopamine-loop-$FILM.mp4" "platform/longform/v2/episodes/$EP.mjs" /tmp/rev
+      - name: Push results to claude/dlproto-out
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          rm -f /tmp/rev/silent.mp4 /tmp/rev/premix.mp4 /tmp/rev/mix.wav /tmp/rev/master.wav
+          rm -rf /tmp/rev/script/voice-trim
+          cp output/longform-prod/$EP/voice/voice-log.json /tmp/rev/ 2>/dev/null || true
+          bash platform/channels/dopamine-loop/prototype/push-out.sh "shorts/${{ github.run_id }}/$FILM" /tmp/rev
