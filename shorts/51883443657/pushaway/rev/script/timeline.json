@@ -1,0 +1,795 @@
+{
+ "total": 25.5,
+ "continuous": true,
+ "take": "section0.take.wav",
+ "shots": [
+  {
+   "id": "text",
+   "beat": "P1",
+   "set": "corridor",
+   "start": 0.4,
+   "end": 3.28,
+   "len": 2.88,
+   "cues": {
+    "check": 0.78
+   },
+   "words": [
+    {
+     "text": "They",
+     "start": 0,
+     "end": 0.16
+    },
+    {
+     "text": "texted",
+     "start": 0.16,
+     "end": 0.42
+    },
+    {
+     "text": "to",
+     "start": 0.42,
+     "end": 0.78
+    },
+    {
+     "text": "check",
+     "start": 0.78,
+     "end": 0.92
+    },
+    {
+     "text": "on",
+     "start": 0.92,
+     "end": 1.14
+    },
+    {
+     "text": "you.",
+     "start": 1.14,
+     "end": 1.32
+    },
+    {
+     "text": "You",
+     "start": 1.6,
+     "end": 1.65
+    },
+    {
+     "text": "took",
+     "start": 1.6,
+     "end": 1.88
+    },
+    {
+     "text": "a",
+     "start": 1.88,
+     "end": 2
+    },
+    {
+     "text": "day",
+     "start": 2,
+     "end": 2.22
+    },
+    {
+     "text": "to",
+     "start": 2.22,
+     "end": 2.4
+    },
+    {
+     "text": "reply.",
+     "start": 2.4,
+     "end": 2.66
+    }
+   ]
+  },
+  {
+   "id": "stretch",
+   "beat": "P2",
+   "set": "corridor",
+   "start": 3.28,
+   "end": 5.92,
+   "len": 2.64,
+   "cues": {
+    "two": 0.28,
+    "stopped": 1.62
+   },
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.22,
+     "end": 0.28
+    },
+    {
+     "text": "two",
+     "start": 0.28,
+     "end": 0.54
+    },
+    {
+     "text": "days.",
+     "start": 0.54,
+     "end": 0.84
+    },
+    {
+     "text": "Then",
+     "start": 1.3,
+     "end": 1.4
+    },
+    {
+     "text": "you",
+     "start": 1.4,
+     "end": 1.62
+    },
+    {
+     "text": "stopped",
+     "start": 1.62,
+     "end": 1.92
+    },
+    {
+     "text": "answering.",
+     "start": 1.92,
+     "end": 2.46
+    }
+   ]
+  },
+  {
+   "id": "brace",
+   "beat": "P3",
+   "set": "corridor",
+   "start": 5.92,
+   "end": 11.2,
+   "len": 5.28,
+   "cues": {
+    "expect": 2.22,
+    "see": 3.06,
+    "overreact": 4.12
+   },
+   "words": [
+    {
+     "text": "People",
+     "start": 0.18,
+     "end": 0.38
+    },
+    {
+     "text": "who",
+     "start": 0.38,
+     "end": 0.56
+    },
+    {
+     "text": "are",
+     "start": 0.56,
+     "end": 0.7
+    },
+    {
+     "text": "sensitive",
+     "start": 0.7,
+     "end": 1.06
+    },
+    {
+     "text": "to",
+     "start": 1.06,
+     "end": 1.38
+    },
+    {
+     "text": "rejection",
+     "start": 1.38,
+     "end": 1.62
+    },
+    {
+     "text": "tend",
+     "start": 1.62,
+     "end": 2.16
+    },
+    {
+     "text": "to",
+     "start": 2.16,
+     "end": 2.42
+    },
+    {
+     "text": "expect",
+     "start": 2.42,
+     "end": 2.76
+    },
+    {
+     "text": "it,",
+     "start": 2.76,
+     "end": 2.94
+    },
+    {
+     "text": "see",
+     "start": 3.06,
+     "end": 3.28
+    },
+    {
+     "text": "it",
+     "start": 3.28,
+     "end": 3.42
+    },
+    {
+     "text": "quickly,",
+     "start": 3.42,
+     "end": 3.68
+    },
+    {
+     "text": "and",
+     "start": 4.04,
+     "end": 4.12
+    },
+    {
+     "text": "overreact",
+     "start": 4.12,
+     "end": 4.74
+    },
+    {
+     "text": "to",
+     "start": 4.74,
+     "end": 4.98
+    },
+    {
+     "text": "it.",
+     "start": 4.98,
+     "end": 5.14
+    }
+   ]
+  },
+  {
+   "id": "doors",
+   "beat": "P4",
+   "set": "corridor",
+   "start": 11.2,
+   "end": 15.51,
+   "len": 4.31,
+   "cues": {
+    "start": 2.16,
+    "end": 3.98
+   },
+   "words": [
+    {
+     "text": "In",
+     "start": 0.14,
+     "end": 0.26
+    },
+    {
+     "text": "one",
+     "start": 0.26,
+     "end": 0.44
+    },
+    {
+     "text": "study",
+     "start": 0.44,
+     "end": 0.78
+    },
+    {
+     "text": "of",
+     "start": 0.78,
+     "end": 0.98
+    },
+    {
+     "text": "dating",
+     "start": 0.98,
+     "end": 1.14
+    },
+    {
+     "text": "couples,",
+     "start": 1.14,
+     "end": 1.46
+    },
+    {
+     "text": "the",
+     "start": 1.78,
+     "end": 1.9
+    },
+    {
+     "text": "most",
+     "start": 1.9,
+     "end": 2.16
+    },
+    {
+     "text": "sensitive",
+     "start": 2.16,
+     "end": 2.58
+    },
+    {
+     "text": "were",
+     "start": 2.58,
+     "end": 2.94
+    },
+    {
+     "text": "more",
+     "start": 2.94,
+     "end": 3.16
+    },
+    {
+     "text": "likely",
+     "start": 3.16,
+     "end": 3.54
+    },
+    {
+     "text": "to",
+     "start": 3.54,
+     "end": 3.78
+    },
+    {
+     "text": "break",
+     "start": 3.78,
+     "end": 3.98
+    },
+    {
+     "text": "up.",
+     "start": 3.98,
+     "end": 4.16
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "beat": "P5",
+   "set": "corridor",
+   "start": 15.51,
+   "end": 25.5,
+   "len": 9.99,
+   "cues": {
+    "close": 1.73
+   },
+   "words": [
+    {
+     "text": "Their",
+     "start": 0.15,
+     "end": 0.2
+    },
+    {
+     "text": "explanation:",
+     "start": 0.19,
+     "end": 0.45
+    },
+    {
+     "text": "expecting",
+     "start": 0.93,
+     "end": 1.33
+    },
+    {
+     "text": "the",
+     "start": 1.33,
+     "end": 1.63
+    },
+    {
+     "text": "door",
+     "start": 1.63,
+     "end": 1.79
+    },
+    {
+     "text": "to",
+     "start": 1.79,
+     "end": 1.93
+    },
+    {
+     "text": "close",
+     "start": 1.93,
+     "end": 2.13
+    },
+    {
+     "text": "can",
+     "start": 2.47,
+     "end": 2.59
+    },
+    {
+     "text": "help",
+     "start": 2.59,
+     "end": 2.85
+    },
+    {
+     "text": "close",
+     "start": 2.85,
+     "end": 3.13
+    },
+    {
+     "text": "it.",
+     "start": 3.13,
+     "end": 3.33
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "P1",
+   "vo": "They texted to check on you. You took a day to reply.",
+   "start": 0.4,
+   "len": 2.88,
+   "voice": "output/longform-prod/dopamine-loop-dl5-pushaway/voice/section0.take.wav",
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -31,
+    "sfx": [
+     {
+      "id": "snd.ui.notify",
+      "w": "texted",
+      "o": -0.2,
+      "db": -27
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "They",
+     "start": 0,
+     "end": 0.16
+    },
+    {
+     "text": "texted",
+     "start": 0.16,
+     "end": 0.42
+    },
+    {
+     "text": "to",
+     "start": 0.42,
+     "end": 0.78
+    },
+    {
+     "text": "check",
+     "start": 0.78,
+     "end": 0.92
+    },
+    {
+     "text": "on",
+     "start": 0.92,
+     "end": 1.14
+    },
+    {
+     "text": "you.",
+     "start": 1.14,
+     "end": 1.32
+    },
+    {
+     "text": "You",
+     "start": 1.6,
+     "end": 1.65
+    },
+    {
+     "text": "took",
+     "start": 1.6,
+     "end": 1.88
+    },
+    {
+     "text": "a",
+     "start": 1.88,
+     "end": 2
+    },
+    {
+     "text": "day",
+     "start": 2,
+     "end": 2.22
+    },
+    {
+     "text": "to",
+     "start": 2.22,
+     "end": 2.4
+    },
+    {
+     "text": "reply.",
+     "start": 2.4,
+     "end": 2.66
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "vo": "Then two days. Then you stopped answering.",
+   "start": 3.28,
+   "len": 2.64,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -31
+   },
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.22,
+     "end": 0.28
+    },
+    {
+     "text": "two",
+     "start": 0.28,
+     "end": 0.54
+    },
+    {
+     "text": "days.",
+     "start": 0.54,
+     "end": 0.84
+    },
+    {
+     "text": "Then",
+     "start": 1.3,
+     "end": 1.4
+    },
+    {
+     "text": "you",
+     "start": 1.4,
+     "end": 1.62
+    },
+    {
+     "text": "stopped",
+     "start": 1.62,
+     "end": 1.92
+    },
+    {
+     "text": "answering.",
+     "start": 1.92,
+     "end": 2.46
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "vo": "People who are sensitive to rejection tend to expect it, see it quickly, and overreact to it.",
+   "start": 5.92,
+   "len": 5.28,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "People",
+     "start": 0.18,
+     "end": 0.38
+    },
+    {
+     "text": "who",
+     "start": 0.38,
+     "end": 0.56
+    },
+    {
+     "text": "are",
+     "start": 0.56,
+     "end": 0.7
+    },
+    {
+     "text": "sensitive",
+     "start": 0.7,
+     "end": 1.06
+    },
+    {
+     "text": "to",
+     "start": 1.06,
+     "end": 1.38
+    },
+    {
+     "text": "rejection",
+     "start": 1.38,
+     "end": 1.62
+    },
+    {
+     "text": "tend",
+     "start": 1.62,
+     "end": 2.16
+    },
+    {
+     "text": "to",
+     "start": 2.16,
+     "end": 2.42
+    },
+    {
+     "text": "expect",
+     "start": 2.42,
+     "end": 2.76
+    },
+    {
+     "text": "it,",
+     "start": 2.76,
+     "end": 2.94
+    },
+    {
+     "text": "see",
+     "start": 3.06,
+     "end": 3.28
+    },
+    {
+     "text": "it",
+     "start": 3.28,
+     "end": 3.42
+    },
+    {
+     "text": "quickly,",
+     "start": 3.42,
+     "end": 3.68
+    },
+    {
+     "text": "and",
+     "start": 4.04,
+     "end": 4.12
+    },
+    {
+     "text": "overreact",
+     "start": 4.12,
+     "end": 4.74
+    },
+    {
+     "text": "to",
+     "start": 4.74,
+     "end": 4.98
+    },
+    {
+     "text": "it.",
+     "start": 4.98,
+     "end": 5.14
+    }
+   ]
+  },
+  {
+   "id": "P4",
+   "vo": "In one study of dating couples, the most sensitive were more likely to break up.",
+   "start": 11.2,
+   "len": 4.31,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -32,
+    "sfx": [
+     {
+      "id": "snd.foley.door_close",
+      "w": "break",
+      "o": 0,
+      "db": -30
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "In",
+     "start": 0.14,
+     "end": 0.26
+    },
+    {
+     "text": "one",
+     "start": 0.26,
+     "end": 0.44
+    },
+    {
+     "text": "study",
+     "start": 0.44,
+     "end": 0.78
+    },
+    {
+     "text": "of",
+     "start": 0.78,
+     "end": 0.98
+    },
+    {
+     "text": "dating",
+     "start": 0.98,
+     "end": 1.14
+    },
+    {
+     "text": "couples,",
+     "start": 1.14,
+     "end": 1.46
+    },
+    {
+     "text": "the",
+     "start": 1.78,
+     "end": 1.9
+    },
+    {
+     "text": "most",
+     "start": 1.9,
+     "end": 2.16
+    },
+    {
+     "text": "sensitive",
+     "start": 2.16,
+     "end": 2.58
+    },
+    {
+     "text": "were",
+     "start": 2.58,
+     "end": 2.94
+    },
+    {
+     "text": "more",
+     "start": 2.94,
+     "end": 3.16
+    },
+    {
+     "text": "likely",
+     "start": 3.16,
+     "end": 3.54
+    },
+    {
+     "text": "to",
+     "start": 3.54,
+     "end": 3.78
+    },
+    {
+     "text": "break",
+     "start": 3.78,
+     "end": 3.98
+    },
+    {
+     "text": "up.",
+     "start": 3.98,
+     "end": 4.16
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "vo": "Their explanation: expecting the door to close can help close it.",
+   "start": 15.51,
+   "len": 9.99,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.rain_light",
+    "amb_db": -33,
+    "sfx": [
+     {
+      "id": "snd.foley.door_close",
+      "w": "close",
+      "n": 1,
+      "o": 0,
+      "db": -26
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "Their",
+     "start": 0.15,
+     "end": 0.2
+    },
+    {
+     "text": "explanation:",
+     "start": 0.19,
+     "end": 0.45
+    },
+    {
+     "text": "expecting",
+     "start": 0.93,
+     "end": 1.33
+    },
+    {
+     "text": "the",
+     "start": 1.33,
+     "end": 1.63
+    },
+    {
+     "text": "door",
+     "start": 1.63,
+     "end": 1.79
+    },
+    {
+     "text": "to",
+     "start": 1.79,
+     "end": 1.93
+    },
+    {
+     "text": "close",
+     "start": 1.93,
+     "end": 2.13
+    },
+    {
+     "text": "can",
+     "start": 2.47,
+     "end": 2.59
+    },
+    {
+     "text": "help",
+     "start": 2.59,
+     "end": 2.85
+    },
+    {
+     "text": "close",
+     "start": 2.85,
+     "end": 3.13
+    },
+    {
+     "text": "it.",
+     "start": 3.13,
+     "end": 3.33
+    }
+   ]
+  }
+ ],
+ "bed_rel_db": -26,
+ "tempo": 1
+}
