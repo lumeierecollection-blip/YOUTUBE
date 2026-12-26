@@ -1,0 +1,13 @@
+{
+  "repo": "https://github.com/ThomasAFink/SOLSYS.git",
+  "commit": "839b92499860bc01fd68c44d13f0e1a66be09421",
+  "licence": "MIT",
+  "script": "platform/channels/red-space-facts/solsys/perihelion.py",
+  "summary": {
+    "source": "SOLSYS physics (ThomasAFink/SOLSYS) PlanetCatalog Earth a=1.00 AU e=0.017; vis-viva with GM_sun",
+    "perihelion_mkm": 147.05,
+    "aphelion_mkm": 152.14,
+    "v_perihelion_kms": 30.3,
+    "v_aphelion_kms": 29.28
+  }
+}
