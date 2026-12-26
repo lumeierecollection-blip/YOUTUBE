@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "failures": [],
+  "notes": [
+    "hypothetical claims:  (shown only in s5/s6 under HYPOTHETICAL labels)",
+    "Narration is provisional (hand-planned, not from the script engine). Voice is generated speech, not a human recording.",
+    "Checks here are mechanical. A person must still look at the frames: label overlaps, orbit proportions and texture look are not machine-verified."
+  ],
+  "duration_s": 25.856,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames_expected": 774,
+  "has_audio": true,
+  "voice": {
+    "engine": "Gemini TTS, natural pace",
+    "playback_speed": 1,
+    "mean_volume_db": -21.3,
+    "provisional_narration": true
+  },
+  "sources_fetched": [
+    "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "https://timeanddate.com/astronomy/perihelion-aphelion-solstice.html",
+    "https://github.com/ThomasAFink/SOLSYS"
+  ],
+  "claims": [
+    {
+      "claim_id": "p01",
+      "editorial_status": "observation",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+    },
+    {
+      "claim_id": "p02",
+      "editorial_status": "observation",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+    },
+    {
+      "claim_id": "p03",
+      "editorial_status": "observation",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+    },
+    {
+      "claim_id": "p04",
+      "editorial_status": "observation",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+    },
+    {
+      "claim_id": "p05",
+      "editorial_status": "observation",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+    },
+    {
+      "claim_id": "p06",
+      "editorial_status": "observation",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0,
+      "end_s": 5.18,
+      "voice_s": 4.56,
+      "frame_mean": 11.6,
+      "frame_std": 26.6,
+      "motion_diff_0p4s": 1.77,
+      "jpg": "scene-s1.jpg"
+    },
+    {
+      "id": "s2",
+      "start_s": 5.18,
+      "end_s": 10.18,
+      "voice_s": 4.36,
+      "frame_mean": 14.8,
+      "frame_std": 30.7,
+      "motion_diff_0p4s": 2.65,
+      "jpg": "scene-s2.jpg"
+    },
+    {
+      "id": "s3",
+      "start_s": 10.18,
+      "end_s": 14.18,
+      "voice_s": 3.46,
+      "frame_mean": 13.8,
+      "frame_std": 27.5,
+      "motion_diff_0p4s": 1.75,
+      "jpg": "scene-s3.jpg"
+    },
+    {
+      "id": "s4",
+      "start_s": 14.18,
+      "end_s": 17.42,
+      "voice_s": 2.4,
+      "frame_mean": 20.6,
+      "frame_std": 42.8,
+      "motion_diff_0p4s": 1.2,
+      "jpg": "scene-s4.jpg"
+    },
+    {
+      "id": "s5",
+      "start_s": 17.42,
+      "end_s": 21.44,
+      "voice_s": 3.38,
+      "frame_mean": 17.1,
+      "frame_std": 34.8,
+      "motion_diff_0p4s": 1.38,
+      "jpg": "scene-s5.jpg"
+    },
+    {
+      "id": "s6",
+      "start_s": 21.44,
+      "end_s": 25.8,
+      "voice_s": 3.24,
+      "frame_mean": 14.8,
+      "frame_std": 31.9,
+      "motion_diff_0p4s": 0.58,
+      "jpg": "scene-s6.jpg"
+    }
+  ]
+}
