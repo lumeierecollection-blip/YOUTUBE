@@ -41,7 +41,7 @@ jobs:
           S=$(for f in platform/daily-shorts/days/$D/shorts/*.json; do [ -f "$f" ] && jq -c --arg id "$(basename "$f" .json)" '{id: $id, slot: (.upload.secret_prefix // .upload.slot // "")} | .prefix = (if .slot == "" then "" elif (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)' "$f"; done | jq -cs '.')
           [ -f platform/daily-shorts/ONLY ] && S=$(jq -c --argjson only "$(cat platform/daily-shorts/ONLY)" '[.[] | select(.id as $i | $only | index($i))]' <<< "$S")
           [ "$M" = "upload" ] && S=$(jq -c '[.[] | select(.slot != "")]' <<< "$S")
-          [ "$M" = "upload-built" ] && S=$(jq -c '[.[] | {id, run_id: (.run_id // ""), artifact: (.artifact // ""), branch: (.branch // ""), video, meta, expect_channel, category: (.category // "27"), slot: (.secret_prefix // .slot)} | .prefix = (if (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)]' "platform/daily-shorts/days/$D/built.json")
+          [ "$M" = "upload-built" ] && S=$(jq -c '[.[] | {id, run_id: (.run_id // ""), artifact: (.artifact // ""), branch: (.branch // ""), allow_same_title: (.allow_same_title // false), video, meta, expect_channel, category: (.category // "27"), slot: (.secret_prefix // .slot)} | .prefix = (if (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)]' "platform/daily-shorts/days/$D/built.json")
           [ "$M" = "delete" ] && S=$(jq -c '[.[] | {id, video_id, title, expect_channel, slot: (.secret_prefix // .slot)} | .prefix = (if (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)]' "platform/daily-shorts/days/$D/delete.json")
           echo "shorts=${S:-[]}" >> "$GITHUB_OUTPUT"; echo "matrix: $(jq length <<< "${S:-[]}") Shorts"
 
@@ -377,6 +377,7 @@ jobs:
           SLOT_SECRET: ${{ secrets[format('{0}_CLIENT_SECRET', matrix.short.prefix)] || secrets[format('{0}_SECRET', matrix.short.prefix)] }}
           SLOT_TOKEN: ${{ secrets[format('{0}_REFRESH_TOKEN', matrix.short.prefix)] || secrets[format('{0}_REFRESH', matrix.short.prefix)] }}
           S: ${{ matrix.short.slot }}
+          ALLOW_SAME_TITLE: ${{ matrix.short.allow_same_title && '1' || '' }}
         run: |
           P="${{ matrix.short.prefix }}"
           export ${P}_CLIENT_ID="$SLOT_ID" ${P}_CLIENT_SECRET="$SLOT_SECRET" ${P}_REFRESH_TOKEN="$SLOT_TOKEN"

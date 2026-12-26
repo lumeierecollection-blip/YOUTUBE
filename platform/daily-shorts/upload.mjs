@@ -36,7 +36,8 @@ if (!ch.snippet.title.toLowerCase().includes(String(expect).toLowerCase())) done
 const clean = (s) => String(s).replace(/[<>]/g, "");
 const title = clean(meta.title).slice(0, 100);
 const list = await api(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${ch.contentDetails.relatedPlaylists.uploads}`);
-if ((list.body.items || []).some((i) => i.snippet.title === title)) done("skipped: a video with this title already exists on the channel");
+// ALLOW_SAME_TITLE=1 only for an owner-asked remake of a Short already on the channel (the old one stays until it is deleted).
+if (process.env.ALLOW_SAME_TITLE !== "1" && (list.body.items || []).some((i) => i.snippet.title === title)) done("skipped: a video with this title already exists on the channel");
 
 const PRIVACY = "private";
 const body = { snippet: { title, description: clean(meta.description).slice(0, 4990), tags: meta.tags || [], categoryId: String(category || "27") }, status: { privacyStatus: PRIVACY, selfDeclaredMadeForKids: false } };
