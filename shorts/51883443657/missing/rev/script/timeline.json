@@ -1,0 +1,743 @@
+{
+ "total": 26.228,
+ "continuous": true,
+ "take": "section0.take.wav",
+ "shots": [
+  {
+   "id": "mugs",
+   "beat": "M1",
+   "set": "kitchen",
+   "start": 0.4,
+   "end": 3.52,
+   "len": 3.12,
+   "cues": {},
+   "words": [
+    {
+     "text": "Two",
+     "start": 0,
+     "end": 0.22
+    },
+    {
+     "text": "mugs",
+     "start": 0.22,
+     "end": 0.74
+    },
+    {
+     "text": "on",
+     "start": 0.74,
+     "end": 0.94
+    },
+    {
+     "text": "the",
+     "start": 0.94,
+     "end": 1.04
+    },
+    {
+     "text": "shelf.",
+     "start": 1.04,
+     "end": 1.28
+    },
+    {
+     "text": "You",
+     "start": 1.76,
+     "end": 1.82
+    },
+    {
+     "text": "only",
+     "start": 1.82,
+     "end": 1.94
+    },
+    {
+     "text": "use",
+     "start": 1.94,
+     "end": 2.3
+    },
+    {
+     "text": "one",
+     "start": 2.3,
+     "end": 2.66
+    },
+    {
+     "text": "now.",
+     "start": 2.66,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "beat": "M2",
+   "set": "kitchen",
+   "start": 3.52,
+   "end": 6.08,
+   "len": 2.56,
+   "cues": {
+    "good": 1.4
+   },
+   "words": [
+    {
+     "text": "And",
+     "start": 0.12,
+     "end": 0.2
+    },
+    {
+     "text": "at",
+     "start": 0.2,
+     "end": 0.34
+    },
+    {
+     "text": "night,",
+     "start": 0.34,
+     "end": 0.56
+    },
+    {
+     "text": "it's",
+     "start": 0.74,
+     "end": 0.84
+    },
+    {
+     "text": "mostly",
+     "start": 0.84,
+     "end": 1.08
+    },
+    {
+     "text": "the",
+     "start": 1.08,
+     "end": 1.4
+    },
+    {
+     "text": "good",
+     "start": 1.4,
+     "end": 1.54
+    },
+    {
+     "text": "parts",
+     "start": 1.54,
+     "end": 1.78
+    },
+    {
+     "text": "that",
+     "start": 1.78,
+     "end": 2.06
+    },
+    {
+     "text": "come",
+     "start": 2.06,
+     "end": 2.22
+    },
+    {
+     "text": "back.",
+     "start": 2.22,
+     "end": 2.44
+    }
+   ]
+  },
+  {
+   "id": "photos",
+   "beat": "M3",
+   "set": "kitchen",
+   "start": 6.08,
+   "end": 9.2,
+   "len": 3.12,
+   "cues": {},
+   "words": [
+    {
+     "text": "Memory",
+     "start": 0.12,
+     "end": 0.38
+    },
+    {
+     "text": "researchers",
+     "start": 0.38,
+     "end": 0.86
+    },
+    {
+     "text": "call",
+     "start": 0.86,
+     "end": 1.32
+    },
+    {
+     "text": "this",
+     "start": 1.32,
+     "end": 1.52
+    },
+    {
+     "text": "the",
+     "start": 1.52,
+     "end": 1.74
+    },
+    {
+     "text": "fading",
+     "start": 1.74,
+     "end": 2.08
+    },
+    {
+     "text": "affect",
+     "start": 2.08,
+     "end": 2.46
+    },
+    {
+     "text": "bias.",
+     "start": 2.46,
+     "end": 2.92
+    }
+   ]
+  },
+  {
+   "id": "fade",
+   "beat": "M4",
+   "set": "kitchen",
+   "start": 9.2,
+   "end": 14.82,
+   "len": 5.62,
+   "cues": {
+    "faded": 3.18
+   },
+   "words": [
+    {
+     "text": "In",
+     "start": 0.2,
+     "end": 0.26
+    },
+    {
+     "text": "a",
+     "start": 0.26,
+     "end": 0.34
+    },
+    {
+     "text": "study",
+     "start": 0.34,
+     "end": 0.58
+    },
+    {
+     "text": "of",
+     "start": 0.58,
+     "end": 0.82
+    },
+    {
+     "text": "thousands",
+     "start": 0.82,
+     "end": 1.14
+    },
+    {
+     "text": "of",
+     "start": 1.14,
+     "end": 1.56
+    },
+    {
+     "text": "memories,",
+     "start": 1.56,
+     "end": 1.88
+    },
+    {
+     "text": "the",
+     "start": 2.22,
+     "end": 2.3
+    },
+    {
+     "text": "sting",
+     "start": 2.3,
+     "end": 2.54
+    },
+    {
+     "text": "of",
+     "start": 2.54,
+     "end": 2.76
+    },
+    {
+     "text": "bad",
+     "start": 2.76,
+     "end": 2.94
+    },
+    {
+     "text": "ones",
+     "start": 2.94,
+     "end": 3.18
+    },
+    {
+     "text": "faded",
+     "start": 3.18,
+     "end": 3.58
+    },
+    {
+     "text": "faster",
+     "start": 3.58,
+     "end": 4.08
+    },
+    {
+     "text": "than",
+     "start": 4.08,
+     "end": 4.5
+    },
+    {
+     "text": "the",
+     "start": 4.5,
+     "end": 4.6
+    },
+    {
+     "text": "warmth",
+     "start": 4.6,
+     "end": 4.86
+    },
+    {
+     "text": "of",
+     "start": 4.86,
+     "end": 5.12
+    },
+    {
+     "text": "good",
+     "start": 5.12,
+     "end": 5.24
+    },
+    {
+     "text": "ones.",
+     "start": 5.24,
+     "end": 5.44
+    }
+   ]
+  },
+  {
+   "id": "chair",
+   "beat": "M5",
+   "set": "kitchen",
+   "start": 14.82,
+   "end": 26.228,
+   "len": 11.408,
+   "cues": {
+    "real": 1.02,
+    "whole": 2.24
+   },
+   "words": [
+    {
+     "text": "What",
+     "start": 0.18,
+     "end": 0.3
+    },
+    {
+     "text": "you",
+     "start": 0.3,
+     "end": 0.44
+    },
+    {
+     "text": "miss",
+     "start": 0.44,
+     "end": 0.66
+    },
+    {
+     "text": "is",
+     "start": 0.66,
+     "end": 1.02
+    },
+    {
+     "text": "real.",
+     "start": 1.02,
+     "end": 1.26
+    },
+    {
+     "text": "It",
+     "start": 1.62,
+     "end": 1.67
+    },
+    {
+     "text": "just",
+     "start": 1.64,
+     "end": 1.76
+    },
+    {
+     "text": "isn't",
+     "start": 1.76,
+     "end": 2.16
+    },
+    {
+     "text": "the",
+     "start": 2.16,
+     "end": 2.24
+    },
+    {
+     "text": "whole",
+     "start": 2.24,
+     "end": 2.38
+    },
+    {
+     "text": "picture.",
+     "start": 2.38,
+     "end": 2.6
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "M1",
+   "vo": "Two mugs on the shelf. You only use one now.",
+   "start": 0.4,
+   "len": 3.12,
+   "voice": "output/longform-prod/dopamine-loop-dl5-missing/voice/section0.take.wav",
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.night",
+    "amb_db": -31
+   },
+   "words": [
+    {
+     "text": "Two",
+     "start": 0,
+     "end": 0.22
+    },
+    {
+     "text": "mugs",
+     "start": 0.22,
+     "end": 0.74
+    },
+    {
+     "text": "on",
+     "start": 0.74,
+     "end": 0.94
+    },
+    {
+     "text": "the",
+     "start": 0.94,
+     "end": 1.04
+    },
+    {
+     "text": "shelf.",
+     "start": 1.04,
+     "end": 1.28
+    },
+    {
+     "text": "You",
+     "start": 1.76,
+     "end": 1.82
+    },
+    {
+     "text": "only",
+     "start": 1.82,
+     "end": 1.94
+    },
+    {
+     "text": "use",
+     "start": 1.94,
+     "end": 2.3
+    },
+    {
+     "text": "one",
+     "start": 2.3,
+     "end": 2.66
+    },
+    {
+     "text": "now.",
+     "start": 2.66,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "M2",
+   "vo": "And at night, it's mostly the good parts that come back.",
+   "start": 3.52,
+   "len": 2.56,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.night",
+    "amb_db": -31
+   },
+   "words": [
+    {
+     "text": "And",
+     "start": 0.12,
+     "end": 0.2
+    },
+    {
+     "text": "at",
+     "start": 0.2,
+     "end": 0.34
+    },
+    {
+     "text": "night,",
+     "start": 0.34,
+     "end": 0.56
+    },
+    {
+     "text": "it's",
+     "start": 0.74,
+     "end": 0.84
+    },
+    {
+     "text": "mostly",
+     "start": 0.84,
+     "end": 1.08
+    },
+    {
+     "text": "the",
+     "start": 1.08,
+     "end": 1.4
+    },
+    {
+     "text": "good",
+     "start": 1.4,
+     "end": 1.54
+    },
+    {
+     "text": "parts",
+     "start": 1.54,
+     "end": 1.78
+    },
+    {
+     "text": "that",
+     "start": 1.78,
+     "end": 2.06
+    },
+    {
+     "text": "come",
+     "start": 2.06,
+     "end": 2.22
+    },
+    {
+     "text": "back.",
+     "start": 2.22,
+     "end": 2.44
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "vo": "Memory researchers call this the fading affect bias.",
+   "start": 6.08,
+   "len": 3.12,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "Memory",
+     "start": 0.12,
+     "end": 0.38
+    },
+    {
+     "text": "researchers",
+     "start": 0.38,
+     "end": 0.86
+    },
+    {
+     "text": "call",
+     "start": 0.86,
+     "end": 1.32
+    },
+    {
+     "text": "this",
+     "start": 1.32,
+     "end": 1.52
+    },
+    {
+     "text": "the",
+     "start": 1.52,
+     "end": 1.74
+    },
+    {
+     "text": "fading",
+     "start": 1.74,
+     "end": 2.08
+    },
+    {
+     "text": "affect",
+     "start": 2.08,
+     "end": 2.46
+    },
+    {
+     "text": "bias.",
+     "start": 2.46,
+     "end": 2.92
+    }
+   ]
+  },
+  {
+   "id": "M4",
+   "vo": "In a study of thousands of memories, the sting of bad ones faded faster than the warmth of good ones.",
+   "start": 9.2,
+   "len": 5.62,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -33
+   },
+   "words": [
+    {
+     "text": "In",
+     "start": 0.2,
+     "end": 0.26
+    },
+    {
+     "text": "a",
+     "start": 0.26,
+     "end": 0.34
+    },
+    {
+     "text": "study",
+     "start": 0.34,
+     "end": 0.58
+    },
+    {
+     "text": "of",
+     "start": 0.58,
+     "end": 0.82
+    },
+    {
+     "text": "thousands",
+     "start": 0.82,
+     "end": 1.14
+    },
+    {
+     "text": "of",
+     "start": 1.14,
+     "end": 1.56
+    },
+    {
+     "text": "memories,",
+     "start": 1.56,
+     "end": 1.88
+    },
+    {
+     "text": "the",
+     "start": 2.22,
+     "end": 2.3
+    },
+    {
+     "text": "sting",
+     "start": 2.3,
+     "end": 2.54
+    },
+    {
+     "text": "of",
+     "start": 2.54,
+     "end": 2.76
+    },
+    {
+     "text": "bad",
+     "start": 2.76,
+     "end": 2.94
+    },
+    {
+     "text": "ones",
+     "start": 2.94,
+     "end": 3.18
+    },
+    {
+     "text": "faded",
+     "start": 3.18,
+     "end": 3.58
+    },
+    {
+     "text": "faster",
+     "start": 3.58,
+     "end": 4.08
+    },
+    {
+     "text": "than",
+     "start": 4.08,
+     "end": 4.5
+    },
+    {
+     "text": "the",
+     "start": 4.5,
+     "end": 4.6
+    },
+    {
+     "text": "warmth",
+     "start": 4.6,
+     "end": 4.86
+    },
+    {
+     "text": "of",
+     "start": 4.86,
+     "end": 5.12
+    },
+    {
+     "text": "good",
+     "start": 5.12,
+     "end": 5.24
+    },
+    {
+     "text": "ones.",
+     "start": 5.24,
+     "end": 5.44
+    }
+   ]
+  },
+  {
+   "id": "M5",
+   "vo": "What you miss is real. It just isn't the whole picture.",
+   "start": 14.82,
+   "len": 11.408,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.rain_light",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "What",
+     "start": 0.18,
+     "end": 0.3
+    },
+    {
+     "text": "you",
+     "start": 0.3,
+     "end": 0.44
+    },
+    {
+     "text": "miss",
+     "start": 0.44,
+     "end": 0.66
+    },
+    {
+     "text": "is",
+     "start": 0.66,
+     "end": 1.02
+    },
+    {
+     "text": "real.",
+     "start": 1.02,
+     "end": 1.26
+    },
+    {
+     "text": "It",
+     "start": 1.62,
+     "end": 1.67
+    },
+    {
+     "text": "just",
+     "start": 1.64,
+     "end": 1.76
+    },
+    {
+     "text": "isn't",
+     "start": 1.76,
+     "end": 2.16
+    },
+    {
+     "text": "the",
+     "start": 2.16,
+     "end": 2.24
+    },
+    {
+     "text": "whole",
+     "start": 2.24,
+     "end": 2.38
+    },
+    {
+     "text": "picture.",
+     "start": 2.38,
+     "end": 2.6
+    }
+   ]
+  }
+ ],
+ "bed_rel_db": -26,
+ "tempo": 1
+}
