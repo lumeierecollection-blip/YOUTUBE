@@ -11,11 +11,11 @@ name: produce
 on:
   workflow_dispatch:
   push:
-    branches: [rebuild/reference-first, main]
+    branches: [rebuild/reference-first, main, "seven/**"]
     paths: ["production/builds/*.json"]
 
 permissions:
-  contents: read
+  contents: write   # seven/** builds push a SEALED copy of the outputs to the seven-data branch (public repo, see platform/seven/seal.sh)
 
 concurrency:
   group: produce-${{ github.sha }}
@@ -31,6 +31,7 @@ jobs:
           fetch-depth: 2
           sparse-checkout: |
             tools
+            platform/seven
             production
             qc
             schemas
@@ -123,3 +124,12 @@ jobs:
             work/sheet.jpg
             work/thumb.jpg
             work/render.txt
+      - name: Seal outputs for review (seven/** branches only; the repo is public, so nothing leaves the runner unencrypted)
+        if: always() && startsWith(github.ref_name, 'seven/')
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          O=work/sealed-src; mkdir -p "$O"
+          for f in work/film/film.mp4 work/film/assemble-report.json work/film/words.json work/film/assets/voice.vtt work/film/assets/provenance.json work/mix/levels.json work/visual-clean.json work/pitch-fill.json work/gates.json work/sheet.jpg work/thumb.jpg work/render.txt; do if [ -f "$f" ]; then cp "$f" "$O/"; fi; done
+          cp work/mix/*.mp3 "$O/" 2>/dev/null || true; cp work/measure/*.json "$O/" 2>/dev/null || true
+          bash platform/seven/seal.sh "$O" work/sealed "${{ steps.req.outputs.id }}"
+          bash platform/seven/publish-data.sh work/sealed "produce/${{ steps.req.outputs.id }}/${{ github.run_id }}" "produce ${{ steps.req.outputs.id }} run ${{ github.run_id }} (sealed)"
