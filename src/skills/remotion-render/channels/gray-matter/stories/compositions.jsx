@@ -755,10 +755,118 @@ function FadeClock({ data, dur, c, type }) {
   );
 }
 
+
+/* ---------------- Brain energy (Anima figures) ---------------- */
+// Neuron and synapse geometry come from the Anima kit (figures.mjs) as SVG strings; Remotion only moves and tints them.
+const RawG = ({ html }) => <g dangerouslySetInnerHTML={{ __html: html }} />;
+
+function EnergyShare({ data, dur, c, type }) {
+  const f = useCurrentFrame(), t = f / dur;
+  const g1 = ramp(t, 0.08, 0.35), g2 = ramp(t, 0.3, 0.7);
+  const H0 = 760, base = 860;
+  const bar = (x, label, pct, shownPct, col, text) => (
+    <g>
+      <rect x={x} y={base - H0} width={260} height={H0} rx={20} fill={c.soft} stroke={c.rule} strokeWidth={4} />
+      <rect x={x} y={base - (H0 * shownPct) / 100} width={260} height={(H0 * shownPct) / 100} rx={20} fill={col} />
+      <T x={x + 130} y={base - (H0 * shownPct) / 100 - 24} text={text} c={c} type={type} size={72} anchor="middle" mono={false} />
+      <T x={x + 130} y={base + 60} text={label} c={c} type={type} size={40} anchor="middle" mono={false} color={c.muted} />
+    </g>
+  );
+  return (
+    <Fig>
+      <Board>
+        {bar(170, "Body weight", data.weight, data.weight * g1, c.anatomyMid, `${Math.round(data.weight * g1)}%`)}
+        {bar(650, "Energy use", data.energy[0], data.energy[0] * g2, c.loss, g2 < 0.98 ? `${Math.round(data.energy[0] * g2)}%` : `${data.energy[0]}-${data.energy[1]}%`)}
+      </Board>
+      <Note text={data.note} c={c} type={type} top={980} o={ramp(t, 0.6, 0.7)} />
+    </Fig>
+  );
+}
+
+function SynapseSvg({ fig, c, f, focus, width = 1040 }) {
+  const syn = fig.synapse, k = fig.k;
+  const glow = 0.65 + 0.35 * Math.sin(f / 4);
+  const recOn = focus === "receptors", relOn = focus === "release", axOn = focus === "axon", restOn = focus === "rest";
+  const period = 36, phase = (f % period) / period;
+  const particles = relOn || recOn ? [0, 1, 2, 3, 4].map((i) => {
+    const p = Math.min(1, Math.max(0, phase * 1.5 - i * 0.08));
+    const target = syn.receptors[i % syn.receptors.length].at;
+    return { x: syn.release[0] + (target[0] - syn.release[0]) * p, y: syn.release[1] + (target[1] - syn.release[1]) * p, o: p <= 0 || p >= 1 ? 0 : 1 };
+  }) : [];
+  // A pulse runs along the axon toward the terminal while the axon is in focus.
+  const ax0 = fig.anchors.axon, ax1 = fig.anchors.terminal, ap = (f % 30) / 30;
+  return (
+    <svg viewBox={`0 0 ${fig.W} ${fig.H}`} width={width} height={(fig.H * width) / fig.W} style={{ overflow: "visible" }}>
+      {restOn ? <rect x={0} y={0} width={fig.W} height={fig.H} fill={c.region} opacity={0.06 * glow} /> : null}
+      <RawG html={syn.axon} />
+      {fig.spines.map((sp) => <RawG key={sp.id} html={sp.svg} />)}
+      <RawG html={syn.terminal} />
+      <RawG html={fig.shaft} />
+      {syn.vesicles.map((v, i) => <circle key={i} cx={v.at[0]} cy={v.at[1]} r={v.r} fill={c.transmitter} stroke={c.ink} strokeWidth={1.5} opacity={relOn ? 0.6 + 0.4 * glow : 0.9} />)}
+      {syn.receptors.map((r, i) => <rect key={i} x={r.at[0] - r.w / 2} y={r.at[1] - r.h} width={r.w} height={r.h} rx={2} fill={recOn ? c.loss : c.region} opacity={recOn ? 0.55 + 0.45 * glow : 1} stroke={c.ink} strokeWidth={1.2} />)}
+      {particles.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={k * 0.9} fill={c.transmitter} opacity={p.o} />)}
+      {axOn ? <circle cx={ax0[0] + (ax1[0] - ax0[0]) * ap} cy={ax0[1] + (ax1[1] - ax0[1]) * ap} r={k * 2.4} fill={c.loss} opacity={0.85} /> : null}
+      {restOn ? fig.spines.map((sp) => <circle key={sp.id} cx={sp.head[0]} cy={sp.head[1]} r={k * 3.2} fill="none" stroke={c.region} strokeWidth={2.5} opacity={0.5 * glow} />) : null}
+    </svg>
+  );
+}
+
+function EnergyNeuron({ data, dur, c, type, figures }) {
+  const f = useCurrentFrame(), t = f / dur;
+  const { neuron, synapse: fig } = figures;
+  const show = ramp(t, 0.02, 0.14), zoom = ramp(t, 0.35, 0.55);
+  return (
+    <Fig>
+      <div className="iso" data-theme="light" style={{ position: "absolute", left: 300, top: 0, opacity: show * (1 - 0.7 * zoom) }}>
+        <svg viewBox={`0 0 ${neuron.W} ${neuron.H}`} width={480} height={380}><RawG html={neuron.svg} /></svg>
+      </div>
+      <T x={540} y={410} text="Neuron" c={c} type={type} size={38} anchor="middle" o={show * (1 - zoom)} />
+      <div className="iso" data-theme="light" style={{ position: "absolute", left: 20, top: 360, width: 1040, borderRadius: 18, border: `4px solid ${c.region}`, background: "#fff", overflow: "hidden", opacity: zoom, transform: `scale(${0.9 + 0.1 * zoom})`, transformOrigin: "50% 0%" }}>
+        <SynapseSvg fig={fig} c={c} f={f} focus="release" />
+        <div style={{ position: "absolute", left: 24, top: 16, fontFamily: type.display.family, fontWeight: 700, fontSize: 46, color: c.regionText, background: "#fff", padding: "2px 12px", borderRadius: 8 }}>Synapse</div>
+      </div>
+      <Note text={data.note} c={c} type={type} top={1000} o={ramp(t, 0.6, 0.7)} />
+    </Fig>
+  );
+}
+
+function EnergySynapse({ data, dur, c, type, figures }) {
+  const f = useCurrentFrame(), t = f / dur;
+  const fig = figures.synapse;
+  const idx = data.budget.findIndex((b) => b.key === data.focus);
+  const fill = ramp(t, 0.1, 0.5);
+  const cols = [c.loss, c.transmitter, c.region, c.status.causation, c.anatomyMid];
+  let x = 0;
+  return (
+    <Fig>
+      <div className="iso" data-theme="light" style={{ position: "absolute", left: 20, top: 0, width: 1040, borderRadius: 18, border: `4px solid ${c.rule}`, background: "#fff", overflow: "hidden" }}>
+        <SynapseSvg fig={fig} c={c} f={f} focus={data.focus} />
+      </div>
+      <div style={{ position: "absolute", left: 40, top: 720, width: 1000 }}>
+        <div style={{ fontFamily: type.label.family, fontWeight: 700, fontSize: 28, color: c.muted, letterSpacing: 1 }}>SIGNALLING ENERGY, CORTEX MODEL</div>
+        <div style={{ position: "relative", marginTop: 12, height: 64, background: c.soft, borderRadius: 14, overflow: "hidden", border: `3px solid ${c.rule}` }}>
+          {data.budget.slice(0, idx + 1).map((b, i) => {
+            const w = b.share * 10 * (i === idx ? fill : 1);
+            const el = <div key={b.key} style={{ position: "absolute", left: x, top: 0, height: 64, width: w, background: cols[i], opacity: i === idx ? 1 : 0.45 }} />;
+            x += b.share * 10;
+            return el;
+          })}
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginTop: 18 }}>
+          <div style={{ fontFamily: type.display.family, fontWeight: 700, fontSize: 50, color: c.ink }}>{data.budget[idx].label}</div>
+          <div style={{ fontFamily: type.display.family, fontWeight: 700, fontSize: 96, color: cols[idx] }}>{Math.round(data.budget[idx].share * fill)}%</div>
+        </div>
+      </div>
+      <Note text={data.note} c={c} type={type} top={1000} o={ramp(t, 0.55, 0.65)} />
+    </Fig>
+  );
+}
+
 const TREATMENTS = {
   "touch-compare": TouchCompare, "prediction-loop": PredictionLoop, "robot-delay": RobotDelay, "brain-touch-areas": BrainTouchAreas, "cerebellum-tracks": CerebellumTracks, "model-verdict": ModelVerdict,
   "juggle-arc": JuggleArc, "skill-bars": SkillBars, "lobe-locate": LobeLocate, "hippocampus-grow": HippocampusGrow, "both-sides": BothSides, "grey-timeline": GreyTimeline,
   "alarm-wake": AlarmWake, "wake-order": WakeOrder, "front-timer": FrontTimer, "groggy-test": GroggyTest, "sleep-depth": SleepDepth, "fade-clock": FadeClock,
+  "energy-share": EnergyShare, "energy-neuron": EnergyNeuron, "energy-synapse": EnergySynapse,
   "referred-touch": ReferredTouch, "touch-map": TouchMap, "pain-scatter": PainScatter, "mirror-box": MirrorBox, "study-clash": StudyClash, "debate-scale": DebateScale,
 };
 export const STORY_TREATMENTS = Object.keys(TREATMENTS);
@@ -791,16 +899,17 @@ function Captions({ captions, c, type }) {
   return <div style={{ position: "absolute", top: 1474, left: 60, right: 60, textAlign: "center", fontFamily: type.display.family, fontWeight: 700, fontSize: 56, lineHeight: 1.16, color: c.ink }}>{cue.text}</div>;
 }
 
-function Story({ scenes, captions, plates, palette: c, type, statusLabels: labels }) {
+function Story({ scenes, captions, plates, figures, palette: c, type, statusLabels: labels }) {
   useFonts(type);
   return (
     <AbsoluteFill style={{ background: c.paper }}>
+      {figures && figures.css ? <style>{figures.css}</style> : null}
       {scenes.map((s, i) => {
         const Treatment = TREATMENTS[s.treatment];
         return (
           <Sequence key={`${s.treatment}-${i}`} from={s.from} durationInFrames={s.duration} layout="none">
             <AbsoluteFill style={{ background: c.paper }}>
-              <Treatment data={s} dur={s.duration} c={c} type={type} plates={plates} labels={labels} />
+              <Treatment data={s} dur={s.duration} c={c} type={type} plates={plates} figures={figures} labels={labels} />
               <Heading data={s} c={c} type={type} />
               {s.hideEvidence ? null : <Evidence data={s} c={c} type={type} labels={labels} />}
             </AbsoluteFill>
@@ -813,4 +922,4 @@ function Story({ scenes, captions, plates, palette: c, type, statusLabels: label
 }
 
 const EMPTY_TYPE = { display: { family: "sans-serif", files: {} }, label: { family: "monospace", files: {} } };
-export const compositions = [{ id: "GrayMatterStory", component: Story, durationInFrames: 870, fps: 30, width: 1080, height: 1920, defaultProps: { scenes: [], captions: [], plates: {}, palette: { paper: "#FFFFFF", ink: "#16181D", status: {} }, type: EMPTY_TYPE, statusLabels: {} } }];
+export const compositions = [{ id: "GrayMatterStory", component: Story, durationInFrames: 870, fps: 30, width: 1080, height: 1920, defaultProps: { scenes: [], captions: [], plates: {}, figures: null, palette: { paper: "#FFFFFF", ink: "#16181D", status: {} }, type: EMPTY_TYPE, statusLabels: {} } }];

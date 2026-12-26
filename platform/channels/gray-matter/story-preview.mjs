@@ -11,7 +11,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runQa } from "./qa.mjs";
 import { narrate } from "../../production/index.mjs";
-import { validators } from "./preview.mjs";
+import { fetchAnima, validators } from "./preview.mjs";
+import { buildFigures } from "./figures.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../../..");
@@ -99,6 +100,13 @@ export default async function storyPreview({ key, runId, outDir, tools, SAMPLE: 
   tools.stage("script_complete", "running", { provisional: pkg0.provisional });
 
   const plates = await loadPlates(S);
+  // Samples that set `anima` get the Anima-kit neuron and synapse (owner's chosen system for this channel), audited by Anima's bio-audit.
+  let figures = null;
+  if (S.anima) {
+    const fig = await buildFigures(fetchAnima(), channel.palette);
+    figures = { css: fig.css, neuron: fig.neuron, synapse: fig.synapse };
+    tools.write("anima.json", { repository: channel.anima.repository, commit: channel.anima.commit, licence: channel.anima.licence, bio_audit: fig.audit });
+  }
   tools.stage("visual_complete", "running");
 
   const { timed, narration, total } = await synthesise(S, outDir);
@@ -124,7 +132,7 @@ export default async function storyPreview({ key, runId, outDir, tools, SAMPLE: 
   v.script(pkg);
   tools.write("script-package.json", pkg);
 
-  const silent = tools.renderComposition({ id: "GrayMatterStory", output: "silent.mp4", durationInFrames: totalFrames, props: { scenes, captions: captionChunks(S, timed), plates, palette: channel.palette, type: channel.type, statusLabels: channel.status_labels } });
+  const silent = tools.renderComposition({ id: "GrayMatterStory", output: "silent.mp4", durationInFrames: totalFrames, props: { scenes, captions: captionChunks(S, timed), plates, figures, palette: channel.palette, type: channel.type, statusLabels: channel.status_labels } });
   const video = join(outDir, "preview.mp4");
   execFileSync("ffmpeg", ["-y", "-v", "error", "-i", silent, "-i", narration.mp3, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-t", String(totalFrames / FPS), "-movflags", "+faststart", video]);
   rmSync(silent, { force: true });
