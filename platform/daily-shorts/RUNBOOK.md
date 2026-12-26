@@ -1,5 +1,9 @@
 # Daily silent Shorts: runbook
 
+**2026-12-26: read `CHANNEL-SYSTEMS.md` first.** The owner asked that each channel's Short be made with the system of its last
+posted video, not the generic template below. The template stays only for World View (no system of its own) and as the analytics
+and private-upload tooling.
+
 Owner request, 2026-12-24: every day at 05:00 SAST, read the previous day's Shorts and their analytics (down to country) on every
 channel whose YouTube login works, diagnose what could have been better, rewrite with a scriptwriting skill, and make new Shorts for
 **every** channel, including channels with no login yet. Upload them **PRIVATE** where the login works. **No audio at all** (no
