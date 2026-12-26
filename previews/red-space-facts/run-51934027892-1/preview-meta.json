@@ -2,10 +2,20 @@
   "channel": "red-space-facts",
   "production_run": "run-51934027892-1",
   "agent": "agent-red-space-facts",
-  "stage": "render_complete",
+  "stage": "qa_passed",
   "status": "ok",
-  "timestamp": "2026-12-26T10:35:04.059Z",
+  "timestamp": "2026-12-26T10:35:18.867Z",
   "branch": "claude/preview-red-space-facts-perihelion",
   "commit": "cc859aea108dc5fbfa0886b8f8973ac7406103e3",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51934027892#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51934027892#artifacts",
+  "results": [
+    {
+      "slug": "earth-perihelion",
+      "title": "Earth Is Closest to the Sun on January 3. It's Winter Up North",
+      "passed": true,
+      "failures": [],
+      "duration_s": 25.856,
+      "voice": "gemini:Charon"
+    }
+  ]
 }
