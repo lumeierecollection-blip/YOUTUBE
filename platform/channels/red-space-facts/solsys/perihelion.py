@@ -110,6 +110,8 @@ for name in ("Mercury", "Venus", "Mars"):
 
 trail, = ax.plot([], [], color="#5aa2e0", lw=5, alpha=0.55, solid_capstyle="round", zorder=5)
 earthDot = ax.scatter([0], [0], s=260, c="#5aa2e0", edgecolors="#f4f1e8", linewidths=2.0, zorder=6)
+pulse = plt.Circle((0, 0), 0.05, fill=False, ec="#ffc24d", lw=2.5, alpha=0.0, zorder=6)
+ax.add_patch(pulse)
 dateTxt = ax.text(0, 0, "", color="#f4f1e8", fontsize=19, fontweight="bold", ha="center", va="center", family="DejaVu Sans Mono", zorder=7)
 ax.text(0, -2.05, "Real orbit, true shape. Computed with SOLSYS physics.", color="#aab1c2", fontsize=13, ha="center", family="DejaVu Sans Mono", zorder=4)
 
@@ -162,8 +164,16 @@ for f in range(nFrames):
     # Camera: open wide on the inner system, then settle on Earth's orbit.
     k = min(1.0, f / (fps * 2.5))
     half_w = 1.95 - 0.55 * (k * k * (3 - 2 * k))
+    a_key, b_key = keys
+    # Keep the camera moving while Earth holds near perihelion: a slow push toward the CLOSEST marker, eased back out for the sweep.
+    push = smooth((f - fps * 2.5) / max(1, a_key - fps * 2.5)) * (1 - smooth((f - a_key) / max(1, b_key - a_key)))
+    half_w -= 0.22 * push
+    cx = -0.38 * push
     cy = -0.35
-    ax.set_xlim(-half_w, half_w)
+    pulse.set_center((x[0], y[0]))
+    pulse.set_radius(0.05 + 0.05 * ((f % fps) / fps))
+    pulse.set_alpha(0.6 * (1 - (f % fps) / fps) * (1 - smooth((f - a_key) / max(1, b_key - a_key))))
+    ax.set_xlim(cx - half_w, cx + half_w)
     ax.set_ylim(cy - half_w * H / W, cy + half_w * H / W)
     fig.savefig(frames_dir / f"{f:05d}.png", dpi=DPI, facecolor=fig.get_facecolor())
 
