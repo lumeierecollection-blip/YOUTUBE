@@ -2,20 +2,13 @@
   "channel": "red-space-facts",
   "production_run": "run-51874680528-1",
   "agent": "agent-red-space-facts",
-  "stage": "qa_passed",
+  "stage": "preview_ready",
   "status": "ok",
-  "timestamp": "2026-12-26T01:09:50.743Z",
+  "timestamp": "2026-12-26T01:09:52.873Z",
   "branch": "claude/preview-red-space-facts-daily",
   "commit": "e204e696947e7a839178939532904c0fee6c6a60",
   "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51874680528#artifacts",
-  "results": [
-    {
-      "slug": "iss-christmas-eve-spacewalk",
-      "title": "Why Astronauts Spent Christmas Eve Outside the Space Station",
-      "passed": true,
-      "failures": [],
-      "duration_s": 26.858,
-      "voice": "gemini:Charon"
-    }
+  "shorts": [
+    "iss-christmas-eve-spacewalk"
   ]
 }
