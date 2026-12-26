@@ -1,0 +1,59 @@
+{
+  "note": "Labels each scene must show, from the scene data the composition renders.",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "treatment": "energy-share",
+      "labels": {
+        "structure": "Whole brain",
+        "function_or_process": "Share of body weight and of energy use",
+        "evidence_status": "ESTABLISHED: Smithsonian Human Origins"
+      }
+    },
+    {
+      "scene_id": "sc2",
+      "treatment": "energy-neuron",
+      "labels": {
+        "structure": "Neuron and synapse",
+        "function_or_process": "Synaptic transmission uses most brain energy",
+        "evidence_status": "ESTABLISHED: Review in Neuron, 2012"
+      }
+    },
+    {
+      "scene_id": "sc3",
+      "treatment": "energy-synapse",
+      "labels": {
+        "structure": "Postsynaptic receptors",
+        "function_or_process": "50% of signalling energy (model)",
+        "evidence_status": "UNCERTAIN: Energy model of the cortex, 2012"
+      }
+    },
+    {
+      "scene_id": "sc4",
+      "treatment": "energy-synapse",
+      "labels": {
+        "structure": "Axon",
+        "function_or_process": "21% of signalling energy (model)",
+        "evidence_status": "UNCERTAIN: Energy model of the cortex, 2012"
+      }
+    },
+    {
+      "scene_id": "sc5",
+      "treatment": "energy-synapse",
+      "labels": {
+        "structure": "Neuron membranes at rest",
+        "function_or_process": "20% of signalling energy (model)",
+        "evidence_status": "UNCERTAIN: Energy model of the cortex, 2012"
+      }
+    },
+    {
+      "scene_id": "sc6",
+      "treatment": "energy-synapse",
+      "labels": {
+        "structure": "Presynaptic terminal and vesicles",
+        "function_or_process": "5% of signalling energy (model)",
+        "evidence_status": "UNCERTAIN: Energy model of the cortex, 2012"
+      }
+    }
+  ]
+}

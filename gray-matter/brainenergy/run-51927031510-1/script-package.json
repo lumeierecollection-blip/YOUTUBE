@@ -1,0 +1,296 @@
+{
+  "provisional": "hand-planned sample, not from the script engine",
+  "channel": "gray-matter",
+  "topic": "Where your brain's energy goes (cortical energy budget)",
+  "format": "short",
+  "target_seconds": 28,
+  "blueprint": {
+    "central_question": "Where does your brain's energy actually go?",
+    "thesis": "The brain uses about a fifth of the body's energy, mostly on synapses; in a cortex model half the signalling energy goes to receptors on the receiving side, while releasing the message costs about 5%.",
+    "why_it_matters": "Everyone has heard the brain is hungry; few know what it spends the energy on.",
+    "viewer_start": "Knows the brain uses a lot of energy.",
+    "viewer_end": "Knows most goes on synapses, and that receiving a signal costs far more than sending it in the cortex model.",
+    "key_evidence": [
+      "E2",
+      "E3",
+      "E4",
+      "E7"
+    ],
+    "beats": [
+      {
+        "beat_id": "b1",
+        "role": "opening",
+        "purpose": "0-3 s hook: the mismatch on frame one.",
+        "claim_ids": [
+          "E1",
+          "E2"
+        ],
+        "link_from_previous": "none"
+      },
+      {
+        "beat_id": "b2",
+        "role": "context",
+        "purpose": "Confirmation: where it goes.",
+        "claim_ids": [
+          "E3"
+        ],
+        "link_from_previous": "explanation"
+      },
+      {
+        "beat_id": "b3",
+        "role": "development",
+        "purpose": "Payoff step 1: the biggest bill.",
+        "claim_ids": [
+          "E4"
+        ],
+        "link_from_previous": "explanation"
+      },
+      {
+        "beat_id": "b4",
+        "role": "development",
+        "purpose": "Payoff step 2.",
+        "claim_ids": [
+          "E5"
+        ],
+        "link_from_previous": "evidence"
+      },
+      {
+        "beat_id": "b5",
+        "role": "payoff",
+        "purpose": "Payoff step 3.",
+        "claim_ids": [
+          "E6"
+        ],
+        "link_from_previous": "evidence"
+      },
+      {
+        "beat_id": "b6",
+        "role": "ending",
+        "purpose": "Ending: the surprise that sending is cheap.",
+        "claim_ids": [
+          "E7"
+        ],
+        "link_from_previous": "contradiction"
+      }
+    ],
+    "questions_raised": [
+      {
+        "question": "Where does the energy go?",
+        "raised_in": "b1",
+        "answered_in": "b2"
+      },
+      {
+        "question": "Which part of signalling costs most?",
+        "raised_in": "b2",
+        "answered_in": "b3"
+      }
+    ],
+    "conclusion": "Receiving the signal is the brain's biggest energy bill in the cortex model; releasing it is one of the smallest."
+  },
+  "hook_options": [
+    {
+      "text": "Your brain is two percent of your body but uses about twenty percent of its energy.",
+      "family": "plain consequence",
+      "honest": true
+    },
+    {
+      "text": "Thinking hard burns a huge number of calories.",
+      "family": "direct claim",
+      "honest": false,
+      "note": "Rejected: the sources do not say extra thinking adds much energy use."
+    }
+  ],
+  "selected_hook": "Your brain is two percent of your body but uses about twenty percent of its energy.",
+  "sentences": [
+    {
+      "sentence_id": "s1",
+      "beat_id": "b1",
+      "text": "Your brain is two percent of your body but uses about twenty percent of its energy.",
+      "role": "0-3 s hook: the mismatch on frame one.",
+      "claim_ids": [
+        "E1",
+        "E2"
+      ],
+      "link_from_previous": "none",
+      "on_screen_text": "2% / 20%"
+    },
+    {
+      "sentence_id": "s2",
+      "beat_id": "b2",
+      "text": "Most of it goes on synapses, where neurons talk.",
+      "role": "Confirmation: where it goes.",
+      "claim_ids": [
+        "E3"
+      ],
+      "link_from_previous": "explanation",
+      "on_screen_text": "Synapse"
+    },
+    {
+      "sentence_id": "s3",
+      "beat_id": "b3",
+      "text": "In the cortex, half the signalling energy goes to receptors on the receiving side.",
+      "role": "Payoff step 1: the biggest bill.",
+      "claim_ids": [
+        "E4"
+      ],
+      "link_from_previous": "explanation",
+      "on_screen_text": "50%"
+    },
+    {
+      "sentence_id": "s4",
+      "beat_id": "b4",
+      "text": "Firing the signal takes about a fifth.",
+      "role": "Payoff step 2.",
+      "claim_ids": [
+        "E5"
+      ],
+      "link_from_previous": "evidence",
+      "on_screen_text": "21%"
+    },
+    {
+      "sentence_id": "s5",
+      "beat_id": "b5",
+      "text": "Staying ready at rest takes another fifth.",
+      "role": "Payoff step 3.",
+      "claim_ids": [
+        "E6"
+      ],
+      "link_from_previous": "evidence",
+      "on_screen_text": "20%"
+    },
+    {
+      "sentence_id": "s6",
+      "beat_id": "b6",
+      "text": "Releasing the message costs just five percent.",
+      "role": "Ending: the surprise that sending is cheap.",
+      "claim_ids": [
+        "E7"
+      ],
+      "link_from_previous": "contradiction",
+      "on_screen_text": "5%"
+    }
+  ],
+  "payoff": "In the cortex, half the signalling energy goes to receptors on the receiving side.",
+  "ending": "Releasing the message costs just five percent.",
+  "cta": null,
+  "sources": [
+    {
+      "source_id": "smithsonian-brain",
+      "url": "https://humanorigins.si.edu/education/fun-facts/our-big-hungry-brain",
+      "published": "n.d.",
+      "doi": "n/a (web page)",
+      "title": "Our big hungry brain",
+      "journal": "Smithsonian National Museum of Natural History, Human Origins",
+      "licence": "facts only"
+    },
+    {
+      "source_id": "harris2012",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaptic%20energy%20use%20and%20supply%22&format=json&resultType=core",
+      "published": "2012",
+      "doi": "10.1016/j.neuron.2012.08.019",
+      "title": "Synaptic energy use and supply",
+      "journal": "Neuron",
+      "licence": "abstract only, facts only"
+    },
+    {
+      "source_id": "howarth2012",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+      "published": "2012",
+      "doi": "10.1038/jcbfm.2012.35",
+      "title": "Updated energy budgets for neural computation in the neocortex and cerebellum",
+      "journal": "Journal of Cerebral Blood Flow and Metabolism",
+      "licence": "abstract only, facts only"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "E1",
+      "claim": "The brain makes up about 2% of body weight.",
+      "source_id": "smithsonian-brain",
+      "source_url": "https://humanorigins.si.edu/education/fun-facts/our-big-hungry-brain",
+      "published": "n.d.",
+      "excerpt": "your brain makes up about 2% of your body weight",
+      "confidence": "high",
+      "context": "Museum education page.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "E2",
+      "claim": "The brain uses about 20-25% of the body's energy for its basic activity.",
+      "source_id": "smithsonian-brain",
+      "source_url": "https://humanorigins.si.edu/education/fun-facts/our-big-hungry-brain",
+      "published": "n.d.",
+      "excerpt": "uses about 20-25% of your body’s total energy, just for its basic activity",
+      "confidence": "high",
+      "context": "Museum education page; figure widely cited.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "E3",
+      "claim": "Most brain energy is used on synaptic transmission.",
+      "source_id": "harris2012",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaptic%20energy%20use%20and%20supply%22&format=json&resultType=core",
+      "published": "2012",
+      "excerpt": "Most brain energy is used on synaptic transmission",
+      "confidence": "high",
+      "context": "Review in Neuron.",
+      "contradictory_evidence": [],
+      "editorial_status": "established_fact"
+    },
+    {
+      "claim_id": "E4",
+      "claim": "In a model of the cerebral cortex, half of the signalling energy goes to postsynaptic glutamate receptors.",
+      "source_id": "howarth2012",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+      "published": "2012",
+      "excerpt": "In cerebral cortex, most signaling energy (50%) is used on postsynaptic glutamate receptors",
+      "confidence": "medium",
+      "context": "Model estimate for cortical grey matter; the cerebellum splits differently (22% on receptors).",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    },
+    {
+      "claim_id": "E5",
+      "claim": "In the same model, 21% of signalling energy goes to action potentials.",
+      "source_id": "howarth2012",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+      "published": "2012",
+      "excerpt": "21% is used on action potentials",
+      "confidence": "medium",
+      "context": "Model estimate.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    },
+    {
+      "claim_id": "E6",
+      "claim": "In the same model, 20% goes to resting potentials.",
+      "source_id": "howarth2012",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+      "published": "2012",
+      "excerpt": "20% on resting potentials",
+      "confidence": "medium",
+      "context": "Model estimate.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    },
+    {
+      "claim_id": "E7",
+      "claim": "In the same model, 5% goes to presynaptic transmitter release.",
+      "source_id": "howarth2012",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+      "published": "2012",
+      "excerpt": "5% on presynaptic transmitter release",
+      "confidence": "medium",
+      "context": "Model estimate; transmitter recycling is a further 4%.",
+      "contradictory_evidence": [],
+      "editorial_status": "hypothesis"
+    }
+  ],
+  "quality_report": {
+    "provisional": "hand-planned sample, not from the script engine",
+    "checks": "Every sentence carries claim_ids. Every claim excerpt is checked against its fetched file in sources/round2 before rendering."
+  },
+  "duration_estimate_s": 27.929958
+}
