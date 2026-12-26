@@ -12,7 +12,16 @@
   "rate": "+8%"
  },
  "music": {
-  "chord": [[55.0, 1.0], [82.41, 0.35]],
+  "chord": [
+   [
+    55.0,
+    1.0
+   ],
+   [
+    82.41,
+    0.35
+   ]
+  ],
   "note": "original generated low drone (A1 + E2, root and fifth only, no melody), levelled to -40 LUFS by mix_stems.sh against voice at -18.5"
  },
  "timing": {
@@ -23,16 +32,75 @@
  },
  "architecture": {
   "hook_type": "contrast claim with concrete numbers about a named target (Moon sub-type: contrast between image and reality); not a question",
-  "beat_functions_in_order": ["hook", "evidence", "escalation", "payoff", "sting"],
+  "beat_functions_in_order": [
+   "hook",
+   "evidence",
+   "escalation",
+   "payoff",
+   "sting"
+  ],
   "ending_pattern": "sting: the target's own internal name for the process and what it refers to; no recap, no CTA",
   "evidence_presentation": "original comparison graphic for the numbers; court-filing pages with the spoken phrase highlighted as it is said; real photographs of the named company, the court and the Iliad manuscript between documents"
  },
  "beats": [
-  {"id": "b1", "function": "hook", "sentences": ["Joining Amazon Prime took one or two clicks.", "Leaving took four pages, six clicks and fifteen options."], "facts": ["F1", "F2"]},
-  {"id": "b2", "function": "evidence", "sentences": ["That's what the Federal Trade Commission alleged in a 2023 lawsuit."], "facts": ["F3"]},
-  {"id": "b3", "function": "escalation", "sentences": ["It said Amazon's internal documents were littered with references to accidental signups."], "facts": ["F4"]},
-  {"id": "b4", "function": "payoff", "sentences": ["Days into the trial, Amazon settled for two and a half billion dollars, admitting no wrongdoing."], "facts": ["F5", "F6", "F7"]},
-  {"id": "b5", "function": "sting", "sentences": ["Inside Amazon, the complaint says, the cancellation process had a name.", "Iliad.", "Homer's epic of a long, arduous war."], "facts": ["F8", "F9"]}
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "Joining Amazon Prime took one or two clicks.",
+    "Leaving took four pages, six clicks and fifteen options."
+   ],
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "evidence",
+   "sentences": [
+    "That's what the Federal Trade Commission alleged in a 2023 lawsuit."
+   ],
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "escalation",
+   "sentences": [
+    "It said Amazon's internal documents were littered with references to accidental signups."
+   ],
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "payoff",
+   "sentences": [
+    "Days into the trial, Amazon settled for two and a half billion dollars, admitting no wrongdoing."
+   ],
+   "facts": [
+    "F5",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "sting",
+   "sentences": [
+    "Inside Amazon, the complaint says, the cancellation process had a name.",
+    "Iliad.",
+    "Homer's epic of a long, arduous war."
+   ],
+   "facts": [
+    "F8",
+    "F9"
+   ]
+  }
  ],
- "revision": 0
+ "revision": 1,
+ "r1_note": "r0 frame review: pill text unreadable (canvas stroke bug fixed in stills.html), cover crop tightened, document bands taller so the highlighted phrase is not cut, b3 opens on the HQ photo before the document (4.6 s hold split), box shown whole as a card with its logo, Iliad manuscript shown whole as a card, thumbnail moved to the Prime van photo. Voice kept: en-US-AndrewNeural +8%."
 }
