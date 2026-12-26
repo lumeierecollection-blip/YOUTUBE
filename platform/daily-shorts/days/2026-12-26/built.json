@@ -1,20 +1,3 @@
 [
- {
-  "id": "ai-tested-mountain",
-  "branch": "claude/ait-first-short-out",
-  "video": "render6/51698644221/ai-tested-54.mp4",
-  "meta": "platform/daily-shorts/days/2026-12-26/meta/ai-tested-mountain.json",
-  "slot": "02",
-  "expect_channel": "AI Tested",
-  "category": "28"
- },
- {
-  "id": "last-clause-live-nation",
-  "branch": "claude/the-last-clause-renders",
-  "video": "live-nation-deal/run-51705346988-1/short.mp4",
-  "meta": "platform/daily-shorts/days/2026-12-26/meta/last-clause-live-nation.json",
-  "slot": "03",
-  "expect_channel": "The Last Clause",
-  "category": "25"
- }
+  {"id":"rsf-earth-perihelion","branch":"claude/red-space-facts-renders","video":"red-space-facts/run-51934027892-1/earth-perihelion/earth-perihelion.mp4","meta":"platform/daily-shorts/days/2026-12-26/meta/rsf-perihelion.json","secret_prefix":"RED_SPACE_FACTS","expect_channel":"Red Space Facts","category":"28"}
 ]
