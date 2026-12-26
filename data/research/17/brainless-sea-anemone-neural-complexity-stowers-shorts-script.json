@@ -1,0 +1,52 @@
+{
+  "channel_id": "17",
+  "topic_slug": "brainless-sea-anemone-neural-complexity-stowers",
+  "format": "shorts",
+  "hook": "This sea anemone has no brain, yet it executes complex hunting routines.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "This sea anemone has no brain, yet it executes complex hunting routines.",
+      "visual_cue": "Close-up of Nematostella vectensis tentacles in water.",
+      "text_overlay": {
+        "text": "Brainless Hunter"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 22, 2026, the Stowers Institute for Medical Research published a study on Nematostella vectensis. How does Nematostella vectensis coordinate a multistep feeding routine without a brain or spinal cord?",
+      "visual_cue": "Microscope footage showing Nematostella vectensis capturing prey.",
+      "text_overlay": {
+        "text": "Feeding Routine"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "Except, researchers discovered a ganglion-like oral nerve ring surrounding its mouth.",
+      "visual_cue": "Diagram of the oral nerve ring on the sea anemone.",
+      "text_overlay": {
+        "text": "Oral Nerve Ring Found"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Ruohan Zhong and colleagues published these findings in Nature Communications. This structure coordinates the two stereotyped feeding phases of the animal. Elena Vasquez noted that this signaling launches the hunting behavior.",
+      "visual_cue": "Scientific paper title page from Nature Communications.",
+      "text_overlay": {
+        "text": "Study Published"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "This ring points to signaling as a contributor to feeding behavior in Nematostella vectensis.",
+      "visual_cue": "Wide shot of the sea anemone in its habitat.",
+      "text_overlay": {
+        "text": "Unexpected Complexity"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.nature.com/articles/s41467-026-79343-6",
+    "https://www.stowers.org/news/stowers-scientists-discover-unexpected-neural-complexity-in-a-brainless-sea-anemone"
+  ]
+}
