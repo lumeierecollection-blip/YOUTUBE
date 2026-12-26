@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "earth-perihelion",
+    "title": "Earth Is Closest to the Sun on January 3. It's Winter Up North",
+    "passed": false,
+    "failures": [
+      "s1: looks static (mean abs diff 0.06 over 0.4 s)"
+    ],
+    "duration_s": 26.048,
+    "voice": "gemini:Charon"
+  }
+]

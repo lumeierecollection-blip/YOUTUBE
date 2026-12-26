@@ -1,0 +1,12 @@
+{
+  "channel": "red-space-facts",
+  "production_run": "run-51930963207-1",
+  "agent": "agent-red-space-facts",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-26T10:03:40.301Z",
+  "branch": "claude/preview-red-space-facts-perihelion",
+  "commit": "91242a77985e1f70383dc5e423622f10e83e85c6",
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51930963207#artifacts",
+  "error": "QA failed: earth-perihelion: s1: looks static (mean abs diff 0.06 over 0.4 s)"
+}
