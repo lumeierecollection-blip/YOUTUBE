@@ -1,0 +1,34 @@
+{
+ "slug": "dopamine-loop-dl5-pushaway",
+ "checked": "2026-12-26T02:14:18.668Z",
+ "ok": false,
+ "problems": [
+  "P3: excerpt not found in DOWNEY96: \"People who are sensitive to rejection tend to anxiously expect, readily perceive\""
+ ],
+ "claims": [
+  {
+   "beat": "P3",
+   "src": "DOWNEY96",
+   "status": "experiment",
+   "ok": false,
+   "excerpt": "People who are sensitive to rejection tend to anxiously expect, readily perceive, and overreact to it",
+   "note": "the abstract's opening sentence, in plain words ('see it quickly' for 'readily perceive')"
+  },
+  {
+   "beat": "P4",
+   "src": "DOWNEY98",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "high rejection-sensitive (HRS) people's relationships were more likely to break up than those of low rejection-sensitive (LRS) people",
+   "note": "'the most sensitive' stands for high rejection-sensitive people; an association, not a proven cause"
+  },
+  {
+   "beat": "P5",
+   "src": "DOWNEY98",
+   "status": "theory",
+   "ok": true,
+   "excerpt": "The authors hypothesized a self-fulfilling prophecy wherein rejection expectancies lead people to behave in ways that elicit rejection from their dating partners",
+   "note": "labelled as the researchers' explanation, said as an image"
+  }
+ ]
+}
