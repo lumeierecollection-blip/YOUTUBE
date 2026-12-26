@@ -2,8 +2,8 @@
 // Same pipeline as the Saturn Short (preview.mjs): Gemini voice at natural pace (Edge fallback), scenes cut on the
 // measured sentence starts, real 3D through @remotion/three, a contact sheet and the channel QA per Short.
 // Each Short's files land in <run>/<slug>/. The run fails if any Short fails QA.
-import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { narrate } from "../../production/index.mjs";
@@ -41,8 +41,18 @@ function prepareAssets(tools, needTextures = true) {
 }
 
 /** Voice only, padded to the video length (owner, 27 Dec 2026: no background sound on Red Space Facts). */
-function voiceOnly(voice, seconds, out) {
-  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", voice, "-af", "aresample=44100,apad,alimiter=limit=0.95", "-t", seconds.toFixed(3), "-ar", "44100", "-b:a", "192k", out]);
+function voiceOnly(voice, seconds, out, loudness = false) {
+  if (!loudness) {
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", voice, "-af", "aresample=44100,apad,alimiter=limit=0.95", "-t", seconds.toFixed(3), "-ar", "44100", "-b:a", "192k", out]);
+    return null;
+  }
+  // Two-pass EBU R128 normalisation to the repo's -18 LUFS target (tools/audio-mix: -18 LUFS, TP <= -1.5 dBTP).
+  const LN = "I=-18:TP=-1.5:LRA=11";
+  let m = null;
+  try { m = JSON.parse(execFileSync("bash", ["-c", `ffmpeg -hide_banner -nostats -i "$0" -af "aresample=48000,loudnorm=${LN}:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p'`, voice]).toString()); } catch (e) { console.log("loudnorm pass 1 parse failed; single-pass loudnorm used", e.message); }
+  const lin = m ? `:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true` : "";
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", voice, "-af", `aresample=48000,loudnorm=${LN}${lin},aresample=44100,apad`, "-t", seconds.toFixed(3), "-ar", "44100", "-b:a", "192k", out]);
+  return m;
 }
 
 /** Former bed mix (voice under a ducked CC0 drone), no longer called. */
@@ -56,13 +66,14 @@ async function voice(sample, outDir) {
   const ids = sample.scenes.map((s) => s.scene_id);
   const text = sample.scenes.map((s) => s.narration).join(" ");
   let n = null;
+  const MAXS = sample.max_seconds || MAX_S;
   for (let take = 1; take <= 3; take++) {
     n = await narrate({ text, edgeVoice: channel.voice.tts_voice, outDir, name: "voice-track", style: STYLE });
     console.log(`${sample.slug} voice take ${take}: ${n.seconds.toFixed(2)}s, ${n.wpm} wpm, ${n.sentences.length} sentences`);
-    if (n.sentences.length === ids.length && n.seconds + TAIL_S <= MAX_S - 0.3) break;
+    if (n.sentences.length === ids.length && n.seconds + TAIL_S <= MAXS - 0.3) break;
   }
   if (n.sentences.length !== ids.length) throw new Error(`${sample.slug}: voice produced ${n.sentences.length} sentences for ${ids.length} scenes`);
-  if (n.seconds + TAIL_S > MAX_S - 0.3) throw new Error(`${sample.slug}: narration is ${n.seconds.toFixed(2)}s at natural speed; cut words, never speed the voice`);
+  if (n.seconds + TAIL_S > MAXS - 0.3) throw new Error(`${sample.slug}: narration is ${n.seconds.toFixed(2)}s at natural speed; cut words, never speed the voice`);
   return n;
 }
 
@@ -85,7 +96,41 @@ async function one({ tools, slug, drone }) {
   // SOLSYS plate (owner's selected reference system for this channel): Earth's real orbit rendered frame by frame
   // with SOLSYS's own physics, then played under the Remotion motion graphics.
   let track = null;
-  if (sample.solsys) {
+  let extra = {};
+  if (sample.solsys && sample.solsys.scene_frames) {
+    // Apophis-style plate: JPL Horizons data drawn with SOLSYS, keyed to every measured scene start.
+    const sol = join(tools.outDir, ".solsys");
+    if (!existsSync(join(sol, "solsys"))) {
+      execFileSync("git", ["clone", "-q", "--filter=blob:none", "--sparse", "--no-checkout", SOLSYS.repo, sol], { stdio: "inherit" });
+      execFileSync("git", ["-C", sol, "sparse-checkout", "set", "--no-cone", "/solsys/", "/LICENSE*"], { stdio: "inherit" });
+      execFileSync("git", ["-C", sol, "checkout", "-q", SOLSYS.commit], { stdio: "inherit" });
+    }
+    const plate = join(sub, ".plate");
+    mkdirSync(plate, { recursive: true });
+    const scenesFile = join(plate, "scenes.json");
+    writeFileSync(scenesFile, JSON.stringify(scenes));
+    execFileSync("python3", ["-I", join(here, "solsys", sample.solsys.script), sol, plate, String(frames), String(FPS), scenesFile], { stdio: "inherit" });
+    mkdirSync(join(PUBLIC, "rsf"), { recursive: true });
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-framerate", String(FPS), "-i", join(plate, "frames", "%05d.png"), "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", join(PUBLIC, "rsf", sample.solsys.plate_file)]);
+    copyFileSync(join(plate, "thumb-plate-h.png"), join(PUBLIC, "rsf", "apophis-thumb-plate.png"));
+    copyFileSync(join(plate, "thumb-plate-v.png"), join(PUBLIC, "rsf", "apophis-thumb-plate-v.png"));
+    const tr = JSON.parse(readFileSync(join(plate, "track.json"), "utf8"));
+    w("plate-data.json", { repo: SOLSYS.repo, commit: SOLSYS.commit, licence: "MIT", data: "JPL Horizons (NASA/JPL)", script: `platform/channels/red-space-facts/solsys/${sample.solsys.script}`, summary: { ...tr, frames: undefined } });
+    execFileSync("bash", ["-c", `mkdir -p "$1/horizons" && cp "$0"/horizons/*.txt "$1/horizons/"`, plate, sub]);
+    extra.track = tr.frames.map((x) => [x.view, x.date, x.alt_km]);
+    // Opening clip (NASA SVS), cut to the first scene and cropped to 9:16. A failed download leaves the plate on screen.
+    extra.hasClip = false;
+    if (sample.clip) {
+      try {
+        const raw = join(sub, ".clip-src.mp4");
+        fetchTo(sample.clip.url, raw);
+        const dur = (scenes[0].dur / FPS + 0.4).toFixed(2);
+        const fx = sample.clip.crop_x ?? 0.5;
+        execFileSync("ffmpeg", ["-y", "-v", "error", "-ss", String(sample.clip.start_s || 0), "-i", raw, "-t", dur, "-an", "-vf", `crop=ih*9/16:ih:(iw-ih*9/16)*${fx}:0,scale=1080:1920:flags=lanczos,fps=${FPS}`, "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", join(PUBLIC, "rsf", "svs5651-sats.mp4")]);
+        extra.hasClip = true;
+      } catch (e) { console.log(`clip unavailable, plate stays on screen in s1: ${e.message}`); w("clip-error.txt", String(e.message)); }
+    }
+  } else if (sample.solsys) {
     const sol = join(tools.outDir, ".solsys");
     if (!existsSync(join(sol, "solsys"))) {
       execFileSync("git", ["clone", "-q", "--filter=blob:none", "--sparse", "--no-checkout", SOLSYS.repo, sol], { stdio: "inherit" });
@@ -104,15 +149,33 @@ async function one({ tools, slug, drone }) {
   }
 
   const audio = join(sub, "voice.mp3");
-  voiceOnly(narr.mp3, totalS, audio);
+  const loud = voiceOnly(narr.mp3, totalS, audio, !!sample.loudnorm);
+  if (loud) w("loudnorm-pass1.json", loud);
+  copyFileSync(audio, join(sub, "narration.mp3"));
   w("script.md", `# ${sample.title}\n\n${sample.style_basis}\n\nVoice: ${narr.engine}, natural pace ${narr.wpm} wpm, playback speed 1. Narration is PROVISIONAL (hand-written, not from the script engine).\n\n${sample.scenes.map((s) => `**${s.scene_id}** (${s.treatment}): ${s.narration}`).join("\n\n")}\n`);
   w("upload.json", { channel: "Red Space Facts", handle: "@RedFACTS.I", youtube_channel_id: "UCfqnJ0Ssp8XMbFbpxsSR-JA", title: sample.title, description: sample.description, privacy_when_uploaded_by_repo: "private", audio_credit: "none (voice only)" });
   w("claims.json", sample.claims);
   w("scene-plan.json", { slug, composition: sample.composition, scenes: sample.scenes.map((s, i) => ({ ...s, start_s: timing[i].start_s, end_s: timing[i].end_s })) });
 
-  const video = tools.renderComposition({ id: sample.composition, props: { scenes, words, track: track ? track.frames.map((x) => [x.date, x.r_mkm, x.v_kms]) : null }, output: `${slug}/${slug}.mp4`, audio, durationInFrames: frames });
+  const video = tools.renderComposition({ id: sample.composition, props: { scenes, words, track: track ? track.frames.map((x) => [x.date, x.r_mkm, x.v_kms]) : null, ...extra }, output: `${slug}/${slug}.mp4`, audio, durationInFrames: frames });
+  if (statSync(video).size > 60e6) {
+    const small = video.replace(/\.mp4$/, ".small.mp4");
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", small]);
+    renameSync(small, video);
+  }
+  // Thumbnails: their own compositions (one idea, drawn from the same Horizons data), not a frame of the video.
+  for (const t of sample.thumbnails || []) {
+    try {
+      const tv = tools.renderComposition({ id: t.composition, props: {}, output: `${slug}/.${t.file}.mp4`, durationInFrames: 1 });
+      execFileSync("ffmpeg", ["-y", "-v", "error", "-i", tv, "-frames:v", "1", "-q:v", "2", join(sub, t.file)]);
+    } catch (e) { console.log(`thumbnail ${t.file} failed: ${e.message}`); w(`${t.file}.error.txt`, String(e.message)); }
+  }
   await tools.contactSheet({ video, output: `${slug}/contact-sheet.jpg`, scenes: timing.map((t, i) => ({ id: t.id, start_s: t.start_s, end_s: t.end_s, treatment: sample.scenes[i].treatment, objective: sample.scenes[i].visual_objective })) });
-  const qa = await runQa({ tools: sub_tools, video, timing, sample, rate: 0, maxRate: 0, maxSeconds: MAX_S, expectedFrames: frames });
+  const qa = await runQa({ tools: sub_tools, video, timing, sample, rate: 0, maxRate: 0, maxSeconds: sample.max_seconds || MAX_S, expectedFrames: frames });
+  if (sample.technical_gates) {
+    const r = spawnSync("python3", [join(ROOT, "qc/technical_gates.py"), video, "--format", "shorts", "--report", join(sub, "technical-gates.json")], { stdio: "inherit" });
+    console.log(`${slug}: technical gates exit ${r.status}`);
+  }
   return { slug, title: sample.title, passed: qa.passed, failures: qa.failures, duration_s: qa.duration_s, voice: narr.engine };
 }
 

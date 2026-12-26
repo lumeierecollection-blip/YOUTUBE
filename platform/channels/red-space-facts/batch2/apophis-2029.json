@@ -1,0 +1,256 @@
+{
+  "slug": "apophis-2029",
+  "production_id": "RSF-S1",
+  "composition": "RedSpaceApophis",
+  "topic": "Asteroid Apophis passes closer than geosynchronous satellites on 13 April 2029",
+  "format": "short",
+  "target_seconds": 30,
+  "max_seconds": 34,
+  "narration_provisional": true,
+  "loudnorm": true,
+  "technical_gates": true,
+  "solsys": {
+    "script": "apophis.py",
+    "scene_frames": true,
+    "plate_file": "solsys-apophis-2029.mp4"
+  },
+  "clip": {
+    "url": "https://svs.gsfc.nasa.gov/vis/a000000/a005600/a005651/apex_2029_flyby_med_with_sats_2160p60.mp4",
+    "start_s": 6.0,
+    "crop_x": 0.5,
+    "credit": "NASA's Scientific Visualization Studio (SVS 5651, Kel Elkins et al.)"
+  },
+  "thumbnails": [
+    {
+      "composition": "RedSpaceApophisThumb",
+      "file": "thumbnail.jpg"
+    },
+    {
+      "composition": "RedSpaceApophisThumbV",
+      "file": "thumbnail-vertical.jpg"
+    }
+  ],
+  "style_basis": "Dated-event hook with the payoff on frame one (closer than our satellites), one fact per sentence, a live altitude number computed from real JPL Horizons data, the orbit change shown as two real orbits, and a last line the viewer can act on. Built on the SOLSYS reference system (drawing physics) with Horizons data; voice only.",
+  "title": "This Asteroid Will Pass Closer Than Our Satellites",
+  "description": "On Friday 13 April 2029, asteroid Apophis (about 340 m wide) will pass about 32,000 km above Earth's surface, closer than satellites in geosynchronous orbit (about 36,000 km up). Earth's gravity will change its orbit around the Sun from about 0.9 years to about 1.2 years. NASA's 2021 analysis rules out any impact for at least 100 years, and observers in the Eastern Hemisphere should see it without a telescope, weather permitting.\n\nSources: NASA Science, 'Apophis: Facts' (updated 23 Dec 2026); NASA/JPL, 'NASA Analysis: Earth Is Safe From Asteroid Apophis for 100-Plus Years' (25 Mar 2021); ESA, 'Earth's gravity will alter Apophis orbit during 2029 flyby' (26 Mar 2021); NASA Science, 'Moon Facts'.\nVisuals: opening visualization by NASA's Scientific Visualization Studio (SVS 5651). Paths and orbits drawn from JPL Horizons data with the SOLSYS physics package (github.com/ThomasAFink/SOLSYS, MIT). Earth texture: Solar System Scope (CC BY 4.0). Not reviewed or endorsed by NASA or ESA.\n\n#space #asteroid #apophis #nasa #shorts",
+  "sources": [
+    {
+      "source_id": "nasa-apophis-facts",
+      "title": "Apophis: Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "published": "2025-03-28 (page metadata)",
+      "updated": "2026-12-23",
+      "read": "2026-12-27"
+    },
+    {
+      "source_id": "jpl-apophis-safe-2021",
+      "title": "NASA Analysis: Earth Is Safe From Asteroid Apophis for 100-Plus Years",
+      "publisher": "NASA/JPL",
+      "url": "https://www.jpl.nasa.gov/news/nasa-analysis-earth-is-safe-from-asteroid-apophis-for-100-plus-years/",
+      "published": "2021-03-25",
+      "read": "2026-12-27"
+    },
+    {
+      "source_id": "esa-apophis-orbit",
+      "title": "Earth's gravity will alter Apophis orbit during 2029 flyby",
+      "publisher": "ESA",
+      "url": "https://www.esa.int/ESA_Multimedia/Images/2021/03/Earth_s_gravity_will_alter_Apophis_orbit_during_2029_flyby",
+      "published": "2021-03-26",
+      "read": "2026-12-27"
+    },
+    {
+      "source_id": "nasa-svs-5651",
+      "title": "Asteroid Apophis 2029 Earth Flyby - Orbit Visualizations",
+      "publisher": "NASA Scientific Visualization Studio",
+      "url": "https://svs.gsfc.nasa.gov/5651",
+      "published": "2026-09-23",
+      "read": "2026-12-27"
+    },
+    {
+      "source_id": "nasa-moon-facts",
+      "title": "Moon Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "updated": "2026-02-12",
+      "read": "2026-12-27"
+    },
+    {
+      "source_id": "solsys",
+      "title": "SOLSYS",
+      "publisher": "Thomas Fink (MIT licence)",
+      "url": "https://github.com/ThomasAFink/SOLSYS",
+      "read": "2026-12-27",
+      "note": "drawing physics: AstronomicalConstants, PlanetCatalog, OrbitCalculator.ellipticalOrbit2d at the pinned commit"
+    },
+    {
+      "source_id": "jpl-horizons",
+      "title": "Horizons System",
+      "publisher": "NASA/JPL Solar System Dynamics",
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "read": "fetched on the runner at render time",
+      "note": "geocentric vectors and heliocentric elements of 99942 Apophis; raw answers kept with the render (horizons/*.txt)"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "a01",
+      "claim": "Apophis passes Earth on 13 April 2029 (a Friday).",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "On April 13, 2029, ... will pass each other at a close-approach distance of only 20,000 miles (32,000 kilometers)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "13 April 2029 is a Friday (calendar check). ESA's page also says 'Friday, 13 April 2029'."
+    },
+    {
+      "claim_id": "a02",
+      "claim": "It will pass closer than the highest-altitude satellites / satellites in geosynchronous orbit.",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "closer than the distance of many satellites in geosynchronous orbit (about 22,236 miles, or 36,000 kilometers, in altitude)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "SVS 5651: 'closer than the highest-altitude satellites'. JPL 2021: 'closer than the distance of geosynchronous satellites'."
+    },
+    {
+      "claim_id": "a03",
+      "claim": "Apophis is about 340 metres wide (mean diameter).",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "Apophis has a mean diameter of 1,115 feet (340 meters), and a long axis that is at least 1,480 feet (450 meters) long.",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "It is elongated; 340 m is the mean diameter, which the narration says plainly."
+    },
+    {
+      "claim_id": "a04",
+      "claim": "Closest approach is about 32,000 km above Earth's surface.",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "close-approach distance of only 20,000 miles (32,000 kilometers)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "SVS 5651 and JPL 2021 both say 'from Earth's surface'. The plate's figure is computed from JPL Horizons data at render time."
+    },
+    {
+      "claim_id": "a05",
+      "claim": "Geosynchronous satellites are about 36,000 km up; Apophis passes inside that ring.",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "many satellites in geosynchronous orbit (about 22,236 miles, or 36,000 kilometers, in altitude)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "ESA: 'Apophis will be closer than satellites orbiting in the Geostationary ring.' 22,236 miles = 35,786 km (shown on screen)."
+    },
+    {
+      "claim_id": "a06",
+      "claim": "Earth's gravity will alter its path/orbit, making the orbit larger.",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "The overall pull will change Apophis's orbit around the Sun, making the orbit slightly larger",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "SVS 5651: 'Our planet's gravitational pull is expected to alter the asteroid's orbit'. ESA: 'altering its path'."
+    },
+    {
+      "claim_id": "a07",
+      "claim": "Its orbital period changes from about 0.9 years to about 1.2 years.",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "completes an orbit around the Sun in a little less than one Earth year (about 0.9 years) ... with an orbit period of a little more than a year (about 1.2 years)",
+      "confidence": "high",
+      "editorial_status": "scientific_model",
+      "context": "A forecast from orbit models (the flyby has not happened). The plate shows the periods computed from JPL Horizons osculating elements before/after (about 0.89 and 1.16 years), consistent with NASA's rounded figures."
+    },
+    {
+      "claim_id": "a08",
+      "claim": "NASA finds no impact risk for at least 100 years.",
+      "source_id": "jpl-apophis-safe-2021",
+      "source_url": "https://www.jpl.nasa.gov/news/nasa-analysis-earth-is-safe-from-asteroid-apophis-for-100-plus-years/",
+      "excerpt": "our calculations don't show any impact risk for at least the next 100 years",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Based on March 2021 radar observations (Goldstone, Green Bank). NASA facts page (updated Dec 2026) repeats: 'no risk of Apophis impacting Earth for at least 100 years.'"
+    },
+    {
+      "claim_id": "a09",
+      "claim": "From the Eastern Hemisphere it will be visible without a telescope (weather permitting).",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "visible to observers on the ground in the Eastern Hemisphere, weather permitting, without the aid of a spacecraft, telescope or even binoculars",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "'Weather permitting' is shown on screen."
+    },
+    {
+      "claim_id": "a10",
+      "claim": "The Moon is on average 384,400 km away (on-screen scale ring only).",
+      "source_id": "nasa-moon-facts",
+      "source_url": "https://science.nasa.gov/moon/facts/",
+      "excerpt": "The Moon is an average of 238,855 miles (384,400 kilometers) away.",
+      "confidence": "high",
+      "editorial_status": "observation"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "On Friday the 13th, April 2029, an asteroid will fly closer than our highest satellites.",
+      "treatment": "NASA SVS flyby clip + hook",
+      "visual_objective": "Real NASA visualization of Apophis's path among active satellites; hook text names the date and the payoff.",
+      "claim_ids": [
+        "a01",
+        "a02"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Apophis is 340 metres wide.",
+      "treatment": "Horizons plate: approach",
+      "visual_objective": "Apophis moving in on its real geocentric path toward a to-scale Earth; 340 m stat; live altitude counter.",
+      "claim_ids": [
+        "a03"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It passes 32,000 kilometres up, inside the ring of geosynchronous satellites.",
+      "treatment": "Horizons plate: closest approach",
+      "visual_objective": "Geosynchronous ring at true distance appears; Apophis crosses inside it; closest-approach marker with the computed altitude.",
+      "claim_ids": [
+        "a04",
+        "a05"
+      ]
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Earth's gravity will bend its path, stretching its year from 0.9 to 1.2 Earth years.",
+      "treatment": "SOLSYS heliocentric plate",
+      "visual_objective": "Old orbit (dashed, from pre-flyby Horizons elements) vs new orbit drawn in red after the encounter flash; real positions of Earth and Apophis move through 2029.",
+      "claim_ids": [
+        "a06",
+        "a07"
+      ]
+    },
+    {
+      "scene_id": "s5",
+      "narration": "NASA rules out any impact for at least 100 years.",
+      "treatment": "Horizons plate: recede",
+      "visual_objective": "Camera pulls out as Apophis leaves; Moon's average distance ring gives scale; the safe-pass message.",
+      "claim_ids": [
+        "a08",
+        "a10"
+      ]
+    },
+    {
+      "scene_id": "s6",
+      "narration": "And from the Eastern Hemisphere, you won't even need a telescope.",
+      "treatment": "3D Earth, Eastern Hemisphere",
+      "visual_objective": "Textured globe turned to Africa, Europe and Asia; 'no telescope needed, weather permitting'.",
+      "claim_ids": [
+        "a09"
+      ]
+    }
+  ]
+}

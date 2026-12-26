@@ -39,6 +39,8 @@ function index(root) {
 
 export function publish({ key, runId, outDir }) {
   if (!process.env.GITHUB_ACTIONS) return;
+  // seven/** builds: the repo is public; their outputs leave the runner only sealed (platform/seven/seal.sh), never here.
+  if (String(process.env.GITHUB_REF_NAME || "").startsWith("seven/")) return;
   const repo = process.env.GITHUB_WORKSPACE, wt = join(repo, ".previews-worktree");
   try {
     if (!existsSync(wt)) {

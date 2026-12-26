@@ -7,6 +7,8 @@ on:
     branches:
       - "preview/**"
       - "claude/preview-**"
+      # Seven-channel first batch (owner's master prompt, 2026-12-27): outputs leave the runner only SEALED (seven-data).
+      - "seven/red-space-facts-*"
 
 concurrency:
   group: preview-${{ github.ref_name }}
@@ -36,7 +38,7 @@ jobs:
         id: channel
         run: |
           key=$(node -e "
-            const b = process.env.GITHUB_REF_NAME.replace(/^preview\//, '').replace(/^claude\/preview-/, '');
+            const b = process.env.GITHUB_REF_NAME.replace(/^preview\//, '').replace(/^claude\/preview-/, '').replace(/^seven\//, '');
             const keys = [...require('./config/channel-registry.json').channels.map((c) => c.key), '_smoke', '_script-engine'];
             const k = keys.find((x) => b === x || b.startsWith(x + '-') || b.startsWith(x + '/'));
             if (!k) { console.error('no channel in branch ' + b); process.exit(1); }
@@ -248,7 +250,11 @@ jobs:
           CHANNEL_60_CLIENT_ID: ${{ secrets.CHANNEL_60_CLIENT_ID }}
           CHANNEL_60_CLIENT_SECRET: ${{ secrets.CHANNEL_60_CLIENT_SECRET }}
           CHANNEL_60_REFRESH_TOKEN: ${{ secrets.CHANNEL_60_REFRESH_TOKEN }}
-        run: node platform/production/eligibility.mjs --require "${{ steps.channel.outputs.key }}"
+        run: |
+          # Render-only channels (registry upload.status != configured) have no YouTube credentials by design: they may render, never upload.
+          status=$(node -p "(require('./config/channel-registry.json').channels.find((c) => c.key === '${{ steps.channel.outputs.key }}') || {upload:{status:'internal'}}).upload.status")
+          if [ "$status" = "configured" ]; then node platform/production/eligibility.mjs --require "${{ steps.channel.outputs.key }}"
+          else echo "channel ${{ steps.channel.outputs.key }} upload status is $status: render allowed, upload impossible"; node platform/production/eligibility.mjs || true; fi
       - name: Build the preview
         timeout-minutes: 55
         env:
@@ -268,8 +274,22 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: node platform/preview/run.mjs "${{ steps.channel.outputs.key }}"
+      # seven/** builds: the repo is PUBLIC, so nothing leaves the runner unencrypted (no artifact, no previews branch).
+      - name: Seal outputs to seven-data (seven/** branches only)
+        if: always() && startsWith(github.ref_name, 'seven/')
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          src=$(ls -d output/previews/${{ steps.channel.outputs.key }}/run-* 2>/dev/null | tail -1)
+          [ -n "$src" ] || { echo "nothing rendered"; exit 1; }
+          O=work/sealed-src; mkdir -p "$O"
+          rsync -a --exclude '.*' --exclude '*.job.json' --exclude 'vo-*.mp3' "$src/" "$O/"
+          echo "{\"run_id\": \"${{ github.run_id }}\", \"sha\": \"${GITHUB_SHA}\", \"branch\": \"${GITHUB_REF_NAME}\"}" > "$O/run.json"
+          find "$O" -type f | sed "s|$O/||" | sort
+          ID=$(echo "${GITHUB_REF_NAME}" | sed 's|^seven/||'); case "$ID" in red-space-facts-s1) ID=RSF-S1;; esac
+          bash platform/seven/seal.sh "$O" work/sealed "$ID"
+          bash platform/seven/publish-data.sh work/sealed "rsf/$ID/${{ github.run_id }}" "seven: $ID run ${{ github.run_id }} (sealed)"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && !startsWith(github.ref_name, 'seven/')
         with:
           name: preview-${{ steps.channel.outputs.key }}-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 90

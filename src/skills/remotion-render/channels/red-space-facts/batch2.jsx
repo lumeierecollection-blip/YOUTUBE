@@ -23,7 +23,7 @@ const TEX = {
   earth: "lf2/red-space-facts/sss-2k_earth_daymap.jpg",
   sun: "lf2/red-space-facts/sss-2k_sun.jpg",
 };
-const ACC = () => P.accent || "#ff4d3d";
+export const ACC = () => P.accent || "#ff4d3d";
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const lin = (f, a, b, x0, x1) => interpolate(f, [a, b], [x0, x1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const fmtClock = (sec) => {
@@ -36,7 +36,7 @@ const fmtClock = (sec) => {
 /* ---------------- shared 2D pieces ---------------- */
 
 /** Word-by-word captions from the measured voice (absolute seconds). Up to four words on screen; the spoken word is red. */
-function WordCaptions({ words, hideBeforeS = 0, top = 1360 }) {
+export function WordCaptions({ words, hideBeforeS = 0, top = 1360 }) {
   const f = useCurrentFrame();
   const t = f / 30;
   if (!words || !words.length || t < hideBeforeS) return null;
@@ -64,7 +64,7 @@ function WordCaptions({ words, hideBeforeS = 0, top = 1360 }) {
   );
 }
 
-function Hook({ lines, top = 230, size = 104, startF = 0 }) {
+export function Hook({ lines, top = 230, size = 104, startF = 0 }) {
   const f = useCurrentFrame();
   return (
     <div style={{ position: "absolute", left: 50, right: 50, top, textAlign: "center" }}>
@@ -75,7 +75,7 @@ function Hook({ lines, top = 230, size = 104, startF = 0 }) {
   );
 }
 
-function BigStat({ value, label, top = 300, color, light, size = 150 }) {
+export function BigStat({ value, label, top = 300, color, light, size = 150 }) {
   return (
     <>
       <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: size, color: color || P.text, textShadow: light ? "none" : "0 4px 24px #000" }}>{value}</div>
@@ -84,7 +84,7 @@ function BigStat({ value, label, top = 300, color, light, size = 150 }) {
   );
 }
 
-function Note({ text, top = 1270, color, light }) {
+export function Note({ text, top = 1270, color, light }) {
   return <div style={{ position: "absolute", left: 48, right: 48, top, fontFamily: MONOF, fontSize: 22, lineHeight: 1.3, color: color || (light ? P.ink_dim : P.text_dim), textAlign: "center" }}>{text}</div>;
 }
 
@@ -92,7 +92,7 @@ function Disclosure() {
   return <div style={{ position: "absolute", left: 48, right: 48, top: 1745, fontFamily: MONOF, fontSize: 20, color: P.text_dim, textAlign: "center", lineHeight: 1.3 }}>{channel.batch2_disclosure}</div>;
 }
 
-function Cut({ frames = 4, color }) {
+export function Cut({ frames = 4, color }) {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{ background: color || P.space, opacity: ramp(f, 0, frames, 1, 0), pointerEvents: "none" }} />;
 }
@@ -117,8 +117,8 @@ function Ring({ cx, cy, r, p, color, label, value, sub, width = 22 }) {
 
 // Textures are loaded by the scene OUTSIDE <ThreeCanvas> (useTex) and passed in: a delayRender created inside the
 // canvas tree starts too late to hold the frame, which rendered every planet as a plain grey ball (run 51322094481).
-function useTex(key) { return useImageTexture(staticFile(TEX[key])); }
-function TexturedPlanet({ tex, radius = 1, rotation = 0, tilt = 0, color = "#888", position = [0, 0, 0], emissive = 0, phiLength }) {
+export function useTex(key) { return useImageTexture(staticFile(TEX[key])); }
+export function TexturedPlanet({ tex, radius = 1, rotation = 0, tilt = 0, color = "#888", position = [0, 0, 0], emissive = 0, phiLength }) {
   return (
     <group position={position} rotation={[0, 0, tilt]}>
       <mesh rotation={[0, rotation, 0]}>
@@ -669,7 +669,7 @@ function VenusShort({ scenes, words }) {
 // length (public/rsf/solsys-earth-perihelion.mp4). `track` holds, per frame, [date, distance in million km, speed km/s]
 // computed by that script with SOLSYS's orbital elements and Kepler solve, so every number on screen matches the plate.
 
-function PanelLabel({ text, top, color }) {
+export function PanelLabel({ text, top, color }) {
   return <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 30, letterSpacing: 3, color: color || P.text_dim, textShadow: "0 2px 10px #000" }}>{text}</div>;
 }
 
