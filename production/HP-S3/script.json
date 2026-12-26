@@ -8,10 +8,14 @@
  "title_draft": "Why Namibia Has This Strange Arm",
  "voice": {
   "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
-  "name": "en-US-ChristopherNeural",
+  "name": "en-US-AndrewNeural",
   "rate": "+8%",
-  "audition": ["en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-AndrewNeural"],
-  "why": "Christopher is Microsoft's 'reliable, authority' news-style male voice: grounded documentary register for a myth-correcting history Short. Guy and Andrew are auditioned in the same run (measured pace, pauses, pitch spread); nobody has listened yet."
+  "audition": [
+   "en-US-AndrewNeural",
+   "en-US-GuyNeural",
+   "en-US-ChristopherNeural"
+  ],
+  "why": "Audition r0 (same text, +8%, measurements only, nobody listened): Christopher 155.6 wpm, F0 spread 3.41 st (flattest), longest pause 0.97 s, total 32.7 s; Guy 161.6 wpm, 3.99 st; Andrew 173.5 wpm, 4.38 st, longest pause 0.49 s. Picked Andrew: least monotone by this crude measure, pace lands the Short near 30 s, and it is the voice already used on Hidden Past (HP-S1/S2), so the channel stays consistent. Christopher was the r0 render voice."
  },
  "music": {
   "enabled": false,
@@ -25,17 +29,93 @@
  },
  "architecture": {
   "hook_type": "misconception flagged in the first sentence, with a concrete place and number (Namibia, 280 miles)",
-  "beat_functions_in_order": ["hook", "context", "origin", "myth", "evidence", "evidence", "sting"],
+  "beat_functions_in_order": [
+   "hook",
+   "context",
+   "origin",
+   "myth",
+   "evidence",
+   "evidence",
+   "sting"
+  ],
   "ending_pattern": "interpretive sting stated as a possibility (may have been), over a closing pull-out"
  },
  "beats": [
-  {"id": "b1", "function": "hook", "sentences": ["The famous story behind Namibia's 280 mile arm may be wrong."], "facts": ["F1", "F5"]},
-  {"id": "b2", "function": "context", "sentences": ["This is the Caprivi Strip, about 450 kilometers long."], "facts": ["F1"]},
-  {"id": "b3", "function": "origin", "sentences": ["An 1890 treaty with Britain gave Germany this corridor, at least twenty miles wide, to reach the Zambezi River."], "facts": ["F2", "F3"]},
-  {"id": "b4", "function": "myth", "sentences": ["The popular story says Germany wanted a river route to East Africa, and didn't know about Victoria Falls."], "facts": ["F4", "F5"]},
-  {"id": "b5", "function": "evidence", "sentences": ["But Livingstone's maps showed the falls by 1857."], "facts": ["F6"]},
-  {"id": "b6", "function": "evidence", "sentences": ["In 1997, Namibia argued at the World Court that the negotiators surely knew."], "facts": ["F7"]},
-  {"id": "b7", "function": "sting", "sentences": ["The arm may have been about reaching the river, not sailing it."], "facts": ["F7", "F8"]}
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "The famous story behind Namibia's 280 mile arm may be wrong."
+   ],
+   "facts": [
+    "F1",
+    "F5"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "context",
+   "sentences": [
+    "This is the Caprivi Strip, about 450 kilometers long."
+   ],
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "origin",
+   "sentences": [
+    "An 1890 treaty with Britain gave Germany this corridor, at least twenty miles wide, to reach the Zambezi River."
+   ],
+   "facts": [
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "myth",
+   "sentences": [
+    "The popular story says Germany wanted a river route to East Africa, and didn't know about Victoria Falls."
+   ],
+   "facts": [
+    "F4",
+    "F5"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "evidence",
+   "sentences": [
+    "But Livingstone's maps showed the falls by 1857."
+   ],
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "id": "b6",
+   "function": "evidence",
+   "sentences": [
+    "In 1997, Namibia argued at the World Court that the negotiators surely knew."
+   ],
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "id": "b7",
+   "function": "sting",
+   "sentences": [
+    "The arm may have been about reaching the river, not sailing it."
+   ],
+   "facts": [
+    "F7",
+    "F8"
+   ]
+  }
  ],
- "revision": 0
+ "revision": 1,
+ "r1_note": "r0 frame review: black WELD ocean and tile seams in wide shots (continent tile now Blue Marble shaded relief with bathymetry); Livingstone card showed the whole map (now pushes in to the map's own 'Victoria Falls' label with a ring); NE river line hid the falls at the close zoom (hidden there); safe-area misses on the treaty pill, width label and last falls label; voice switched after audition."
 }

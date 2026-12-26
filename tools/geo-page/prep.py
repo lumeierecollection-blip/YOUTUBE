@@ -132,8 +132,17 @@ def measure_lines(spec, geo):
 
 
 def fetch(bbox, w, h, layer=LAYER, time_=TIME):
+    if layer != LAYER:
+        try:
+            return _fetch(bbox, w, h, layer, time_, tries=2)
+        except SystemExit:
+            print(f"layer {layer} failed; falling back to {LAYER}", file=sys.stderr)
+    return _fetch(bbox, w, h, LAYER, TIME)
+
+
+def _fetch(bbox, w, h, layer, time_, tries=4):
     url = WMS.format(layer=layer, time=time_, bbox=",".join(str(x) for x in bbox), w=w, h=h)
-    for attempt in range(4):
+    for attempt in range(tries):
         try:
             with urllib.request.urlopen(url, timeout=180) as r:
                 data = r.read()

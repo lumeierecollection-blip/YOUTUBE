@@ -77,6 +77,7 @@
     for (const a in G.countries) for (const r of G.countries[a]) { ring(r); g.stroke(); }
     for (const rv of SP.rivers || []) {
       if (t < T(rv.at || 0) || !G.rivers || !G.rivers[rv.name]) continue;
+      if (rv.hide && t >= T(rv.hide[0]) && t < T(rv.hide[1])) continue;
       const hl = rv.hl_at !== undefined && t >= T(rv.hl_at) && t <= T(rv.hl_until || "end");
       const k = hl ? clamp((t - T(rv.hl_at)) / 0.5) : 0;
       g.lineCap = "round"; g.lineJoin = "round";
@@ -133,7 +134,7 @@
       const a = T(c.at), b = T(c.until); if (t < a || t > b + 0.3) continue;
       const im = imgs[c.src], fin = clamp((t - a) / 0.35), fout = clamp((b + 0.3 - t) / 0.3), al = fin * fout;
       g.fillStyle = `rgba(4,10,18,${0.62 * al})`; g.fillRect(0, 0, W, H);
-      const u = ease(clamp((t - a) / Math.max(0.1, b - a))), b0 = c.box || [0, 0, 1, 1], b1 = c.box2 || b0, box = b0.map((v, i) => lerp(v, b1[i], u));
+      const u = ease(clamp((t - a) / Math.max(0.1, c.dur || (b - a)))), b0 = c.box || [0, 0, 1, 1], b1 = c.box2 || b0, box = b0.map((v, i) => lerp(v, b1[i], u));
       const cw = Math.round(W * (c.w || 0.84)), ch = c.h || 860, top = c.top || 400, rect = [(W - cw) / 2, top, cw, ch];
       const iw = im.naturalWidth, ih = im.naturalHeight; let bx = box[0] * iw, by = box[1] * ih, bw = box[2] * iw, bh = box[3] * ih;
       const ra = cw / ch; if (bw / bh > ra) { const nw = bh * ra; bx += (bw - nw) / 2; bw = nw; } else { const nh = bw / ra; by += (bh - nh) / 2; bh = nh; }

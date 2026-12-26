@@ -44,7 +44,11 @@
    "at": 0,
    "hl_at": "zambezi",
    "hl_until": "end",
-   "width": 4
+   "width": 4,
+   "hide": [
+    "victoria",
+    "court"
+   ]
   }
  ],
  "imagery": [
@@ -57,7 +61,9 @@
     12
    ],
    "w": 3200,
-   "h": 3480
+   "h": 3480,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "time": "2004-08-01"
   },
   {
    "id": "region",
@@ -247,10 +253,11 @@
    "at": "twenty",
    "until": "zambezi",
    "dur": 0.5,
-   "label": "{mi} MI · {km} KM AT ITS NARROWEST",
+   "label": "NARROWEST: {mi} MI · {km} KM",
    "labelAt": 0.0,
-   "ldy": -60,
-   "labelSize": 34
+   "ldy": -58,
+   "labelSize": 34,
+   "ldx": 230
   },
   {
    "id": "route",
@@ -452,7 +459,8 @@
    "size": 38,
    "color": "#ffd6d6",
    "at": "court",
-   "until": "end"
+   "until": "end",
+   "dx": -70
   },
   {
    "text": "STRIP ENDS",
@@ -490,21 +498,34 @@
    "at": "card",
    "until": "court",
    "box": [
-    0,
-    0,
-    1,
-    1
+    0.32,
+    0.17,
+    0.45,
+    0.81
    ],
    "box2": [
-    0.04,
-    0.04,
-    0.92,
-    0.92
+    0.46,
+    0.665,
+    0.16,
+    0.29
    ],
    "w": 0.88,
    "h": 860,
    "top": 400,
-   "credit": "J. ARROWSMITH, MAP OF DR. LIVINGSTONE'S ROUTE (LONDON, 1857) · STANFORD UNIV. LIBRARIES, PUBLIC DOMAIN"
+   "credit": "J. ARROWSMITH, MAP OF DR. LIVINGSTONE'S ROUTE (LONDON, 1857) · STANFORD UNIV. LIBRARIES, PUBLIC DOMAIN",
+   "dur": 1.6,
+   "rings": [
+    {
+     "at": "falls5",
+     "fx": 0.541,
+     "fy": 0.811,
+     "rx": 120,
+     "ry": 70,
+     "label": "“VICTORIA FALLS”",
+     "ldy": -110,
+     "size": 38
+    }
+   ]
   }
  ],
  "pills": [
@@ -519,7 +540,7 @@
    "until": "twenty"
   },
   {
-   "text": "TREATY: AT LEAST 20 ENGLISH MILES WIDE",
+   "text": "TREATY: AT LEAST 20 MILES WIDE",
    "at": "twenty",
    "until": "zambezi"
   },
