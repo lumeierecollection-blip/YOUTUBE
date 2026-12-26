@@ -1,5 +1,34 @@
 # Which system makes each channel's daily Short
 
+## The owner's systems for the dailies (2026-12-26 08:21 UTC, word for word; this is the rule)
+
+```
+Hidden Past: use the existing YOUTUBE production pipeline, reference-video analysis, PySceneDetect, real historical assets and the approved geographical documentary formulas.
+AI Tested: use the YOUTUBE pipeline and remotion-motion-graphics-skill for serious editorial motion graphics, authentic software interfaces, diagrams and demonstrations.
+The Last Clause: use YOUTUBE, video-shotcraft and the approved Moon reference catalogue for cinematic storytelling and shot composition.
+Rival Lines: use YOUTUBE, the existing football tactical-board renderer and rival-lines-audio skill. Use Sonniss GDC selectively for properly licensed, animation-synchronised motion-graphics sound effects.
+Dopamine Loop: use cartoon-motion, 2d-animation-skill and claude-animation-skill. Use OpenTunes for the approved music workflow. Preserve the two approved visual approaches, B and D, and their darker psychological direction.
+Gray Matter: use Anima for scientific and biological visual explanations.
+Red Space Facts: use the existing YOUTUBE pipeline and the previously selected SOLSYS reference systemRemotion motion graphics: https://github.com/Liamrjohnston/remotion-motion-graphics-skill
+Video Shotcraft: https://github.com/Vincentwei1021/video-shotcraft
+Cartoon Motion: https://github.com/Griff2325/cartoon-motion
+2D Animation Skill: https://github.com/piyalbasak/2d-animation-skill
+Claude Animation Skill: https://github.com/buildwithhanif/claude-animation-skill
+OpenTunes: https://github.com/open-tunes/open-tunes
+Anima: https://github.com/Garinmckayl/anima
+Sonniss GDC: https://gdc.sonniss.com/ use these for thr dailies
+```
+
+Read as sound on: each channel keeps its voice, plus the named audio workflows (OpenTunes music for Dopamine Loop, rival-lines-audio
+and Sonniss GDC effects for Rival Lines). Not named, so they keep their current systems: betrayed (v3 directed footage), Chile C
+Sijabala (`daily-pipeline-v2.yml` on main), World View (this repo's template). Hidden Past is made and uploaded by its own routines.
+Sonniss: only files whose licence allows it, picked and synced to the animation, kept out of this public repo; if Sonniss's own
+download refuses GitHub, use only a mirror that Sonniss itself lists. Third-party repos: read their code before running it, install
+only what their own docs need, commit no secrets.
+
+## Where each system lives in this repo (found 2026-12-26; earlier inferred map below)
+
+
 Owner, 2026-12-26: "You are using the wrong systems for every video use what we used for the last posted video, the system and
 video style etc find that out and use it." So the daily run no longer renders every channel in the generic silent template
 (`remotion/` here). Each channel's Short is made with the system behind its last video actually posted on YouTube; where a channel
