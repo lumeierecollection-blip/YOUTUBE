@@ -42,6 +42,7 @@ jobs:
           [ -f platform/daily-shorts/ONLY ] && S=$(jq -c --argjson only "$(cat platform/daily-shorts/ONLY)" '[.[] | select(.id as $i | $only | index($i))]' <<< "$S")
           [ "$M" = "upload" ] && S=$(jq -c '[.[] | select(.slot != "")]' <<< "$S")
           [ "$M" = "upload-built" ] && S=$(jq -c '[.[] | {id, run_id, artifact, video, meta, expect_channel, category: (.category // "27"), slot: (.secret_prefix // .slot)} | .prefix = (if (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)]' "platform/daily-shorts/days/$D/built.json")
+          [ "$M" = "delete" ] && S=$(jq -c '[.[] | {id, video_id, title, expect_channel, slot: (.secret_prefix // .slot)} | .prefix = (if (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)]' "platform/daily-shorts/days/$D/delete.json")
           echo "shorts=${S:-[]}" >> "$GITHUB_OUTPUT"; echo "matrix: $(jq length <<< "${S:-[]}") Shorts"
 
   analytics:
@@ -358,7 +359,8 @@ jobs:
           path: art
       - name: Check the file
         run: |
-          mkdir -p o; cp "art/${{ matrix.short.video }}" o/short.mp4; cp "${{ matrix.short.meta }}" o/meta.json
+          mkdir -p o; f="art/${{ matrix.short.video }}"; [ -f "$f" ] || f="$(find art -name '*.mp4' | head -1)"
+          cp "$f" o/short.mp4; cp "${{ matrix.short.meta }}" o/meta.json
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
           ffprobe -v error -show_entries stream=codec_type,width,height:format=duration -of json o/short.mp4 > o/probe.json
           jq -c '{audio_streams: ([.streams[] | select(.codec_type=="audio")] | length), seconds: (.format.duration|tonumber)}' o/probe.json | tee o/qa.json
@@ -381,3 +383,43 @@ jobs:
           rm -f o/short.mp4
           bash platform/daily-shorts/seal.sh o sealed "$ID"
           bash platform/daily-shorts/publish-data.sh sealed "$D/upload-built-${{ github.run_id }}" "upload-built $D $ID run ${{ github.run_id }} (sealed)"
+
+  delete:
+    # Delete a private daily Short the owner asked to replace (list in days/<DATE>/delete.json). Checks channel, PRIVATE and exact title first.
+    needs: setup
+    if: needs.setup.outputs.mode == 'delete' && needs.setup.outputs.shorts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        short: ${{ fromJSON(needs.setup.outputs.shorts) }}
+    env:
+      D: ${{ needs.setup.outputs.date }}
+      ID: ${{ matrix.short.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Delete and read back
+        env:
+          SLOT_ID: ${{ secrets[format('{0}_CLIENT_ID', matrix.short.prefix)] || secrets[format('{0}_ID', matrix.short.prefix)] }}
+          SLOT_SECRET: ${{ secrets[format('{0}_CLIENT_SECRET', matrix.short.prefix)] || secrets[format('{0}_SECRET', matrix.short.prefix)] }}
+          SLOT_TOKEN: ${{ secrets[format('{0}_REFRESH_TOKEN', matrix.short.prefix)] || secrets[format('{0}_REFRESH', matrix.short.prefix)] }}
+          S: ${{ matrix.short.slot }}
+          VID: ${{ matrix.short.video_id }}
+          TTL: ${{ matrix.short.title }}
+        run: |
+          P="${{ matrix.short.prefix }}"; mkdir -p o
+          export ${P}_CLIENT_ID="$SLOT_ID" ${P}_CLIENT_SECRET="$SLOT_SECRET" ${P}_REFRESH_TOKEN="$SLOT_TOKEN"
+          node platform/daily-shorts/delete.mjs "$S" "${{ matrix.short.expect_channel }}" "$VID" "$TTL" o/delete-record.json
+      - name: Seal and commit the record
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          [ -d o ] || exit 0
+          bash platform/daily-shorts/seal.sh o sealed "$ID"
+          bash platform/daily-shorts/publish-data.sh sealed "$D/delete-${{ github.run_id }}" "delete $D $ID run ${{ github.run_id }} (sealed)"
