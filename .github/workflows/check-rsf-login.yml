@@ -43,5 +43,8 @@ jobs:
             console.log(`  scopes: ${t.scope}`);
             const me = await (await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { Authorization: `Bearer ${t.access_token}` } })).json();
             for (const c of me.items || []) console.log(`  reaches channel "${c.snippet.title}" ${c.id} ${c.snippet.customUrl || ""}`);
+            const v = await (await fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id=VibP8d5B7Bk", { headers: { Authorization: `Bearer ${t.access_token}` } })).json();
+            for (const x of v.items || []) console.log(`  video VibP8d5B7Bk: "${x.snippet.title}" channel=${x.snippet.channelId} privacy=${x.status.privacyStatus} upload=${x.status.uploadStatus} publishAt=${x.status.publishAt || "none"} duration=${x.contentDetails.duration}`);
+            if (!(v.items || []).length) console.log(`  video not found: ${JSON.stringify(v.error?.message || v).slice(0, 200)}`);
             if (!(me.items || []).length) console.log(`  no channel: ${JSON.stringify(me.error?.message || me).slice(0, 200)}`);
           }'
