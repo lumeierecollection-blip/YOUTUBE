@@ -1,0 +1,196 @@
+{
+  "channel": "gray-matter",
+  "production_run": "run-51925983048-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "sc1",
+      "narration": "Your brain is two percent of your body but uses about twenty percent of its energy.",
+      "main_point": "A small organ uses a large share of the body's energy.",
+      "visual_objective": "Two bars: brain weight 2%, brain energy 20-25%.",
+      "treatment": "energy-share",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "drawn-schematic",
+          "origin": "Drawn for this channel in stories/compositions.jsx; schematic, not from a source figure",
+          "licence": "Own work",
+          "source_url": "https://github.com/lumeierecollection-blip/youtube"
+        }
+      ],
+      "animation": "energy-share",
+      "on_screen_text": [
+        "Body weight",
+        "2%",
+        "Energy",
+        "20-25%"
+      ],
+      "claim_ids": [
+        "E1",
+        "E2"
+      ],
+      "data_sources": [
+        "https://humanorigins.si.edu/education/fun-facts/our-big-hungry-brain"
+      ],
+      "transition": "Zoom into a neuron.",
+      "start_s": 0,
+      "end_s": 7.533333333333333
+    },
+    {
+      "scene_id": "sc2",
+      "narration": "Most of it goes on synapses, where neurons talk.",
+      "main_point": "Most brain energy goes on synaptic transmission.",
+      "visual_objective": "An Anima neuron, then the magnified synapse where it passes the signal on.",
+      "treatment": "energy-neuron",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "anima-kit",
+          "origin": "Neuron and synapse geometry built with the Anima kit (github.com/Garinmckayl/anima, MIT) in figures.mjs; schematic, not to scale",
+          "licence": "MIT (kit); own work (figure)",
+          "source_url": "https://github.com/Garinmckayl/anima"
+        }
+      ],
+      "animation": "energy-neuron",
+      "on_screen_text": [
+        "Neuron",
+        "Synapse"
+      ],
+      "claim_ids": [
+        "E3"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaptic%20energy%20use%20and%20supply%22&format=json&resultType=core"
+      ],
+      "transition": "Hold the synapse.",
+      "start_s": 7.533333333333333,
+      "end_s": 11.766666666666667
+    },
+    {
+      "scene_id": "sc3",
+      "narration": "In the cortex, half the signalling energy goes to receptors on the receiving side.",
+      "main_point": "Half the signalling energy goes to receptors on the receiving side.",
+      "visual_objective": "Receptors on the spine glow; the budget bar fills to 50%.",
+      "treatment": "energy-synapse",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "anima-kit",
+          "origin": "Neuron and synapse geometry built with the Anima kit (github.com/Garinmckayl/anima, MIT) in figures.mjs; schematic, not to scale",
+          "licence": "MIT (kit); own work (figure)",
+          "source_url": "https://github.com/Garinmckayl/anima"
+        }
+      ],
+      "animation": "energy-synapse",
+      "on_screen_text": [
+        "Receptors (receiving)",
+        "50%"
+      ],
+      "claim_ids": [
+        "E4"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core"
+      ],
+      "transition": "Hold the synapse; the budget bar fills on.",
+      "start_s": 11.766666666666667,
+      "end_s": 17.8
+    },
+    {
+      "scene_id": "sc4",
+      "narration": "Firing the signal takes about a fifth.",
+      "main_point": "Action potentials take about a fifth.",
+      "visual_objective": "A pulse runs down the axon; the bar adds 21%.",
+      "treatment": "energy-synapse",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "anima-kit",
+          "origin": "Neuron and synapse geometry built with the Anima kit (github.com/Garinmckayl/anima, MIT) in figures.mjs; schematic, not to scale",
+          "licence": "MIT (kit); own work (figure)",
+          "source_url": "https://github.com/Garinmckayl/anima"
+        }
+      ],
+      "animation": "energy-synapse",
+      "on_screen_text": [
+        "Firing the signal",
+        "21%"
+      ],
+      "claim_ids": [
+        "E5"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core"
+      ],
+      "transition": "Hold the synapse; the budget bar fills on.",
+      "start_s": 17.8,
+      "end_s": 20.8
+    },
+    {
+      "scene_id": "sc5",
+      "narration": "Staying ready at rest takes another fifth.",
+      "main_point": "Resting potentials take another fifth.",
+      "visual_objective": "The membranes hold a steady glow; the bar adds 20%.",
+      "treatment": "energy-synapse",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "anima-kit",
+          "origin": "Neuron and synapse geometry built with the Anima kit (github.com/Garinmckayl/anima, MIT) in figures.mjs; schematic, not to scale",
+          "licence": "MIT (kit); own work (figure)",
+          "source_url": "https://github.com/Garinmckayl/anima"
+        }
+      ],
+      "animation": "energy-synapse",
+      "on_screen_text": [
+        "Staying ready at rest",
+        "20%"
+      ],
+      "claim_ids": [
+        "E6"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core"
+      ],
+      "transition": "Hold the synapse; the budget bar fills on.",
+      "start_s": 20.8,
+      "end_s": 23.933333333333334
+    },
+    {
+      "scene_id": "sc6",
+      "narration": "Releasing the message costs just five percent.",
+      "main_point": "Releasing the transmitter costs about 5%.",
+      "visual_objective": "Vesicles release into the cleft; the bar adds a thin 5% slice.",
+      "treatment": "energy-synapse",
+      "background": "white",
+      "skill": "remotion story composition (GrayMatterStory)",
+      "assets": [
+        {
+          "id": "anima-kit",
+          "origin": "Neuron and synapse geometry built with the Anima kit (github.com/Garinmckayl/anima, MIT) in figures.mjs; schematic, not to scale",
+          "licence": "MIT (kit); own work (figure)",
+          "source_url": "https://github.com/Garinmckayl/anima"
+        }
+      ],
+      "animation": "energy-synapse",
+      "on_screen_text": [
+        "Releasing the message",
+        "5%"
+      ],
+      "claim_ids": [
+        "E7"
+      ],
+      "data_sources": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core"
+      ],
+      "transition": "Hold the synapse; the budget bar fills on.",
+      "start_s": 23.933333333333334,
+      "end_s": 27.933333333333334
+    }
+  ]
+}
