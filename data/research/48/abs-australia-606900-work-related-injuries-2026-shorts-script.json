@@ -1,0 +1,47 @@
+{
+  "channel_id": "48",
+  "topic_slug": "abs-australia-606900-work-related-injuries-2026",
+  "format": "shorts",
+  "hook": "Work-related injuries in Australia reached 606,900 people in the 2025-26 financial year.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Work-related injuries in Australia reached 606,900 people in the 2025-26 financial year.",
+      "text_overlay": {
+        "text": "606,900 injured in 2025-26"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Did the injury rate rise from the 3.5 percent recorded during the 2021-22 period?",
+      "text_overlay": {
+        "text": "15.6 million workers tracked"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, the Australian Bureau of Statistics reports the injury rate rose from 3.5 percent.",
+      "text_overlay": {
+        "text": "Rate rose from 3.5% to 3.9%"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The 2025-26 report confirms the injury rate for all workers reached 3.9 percent. The Australian Bureau of Statistics also recorded a 3.5 percent injury rate for women.",
+      "text_overlay": {
+        "text": "3.9% overall injury rate"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The 606,900 injuries represent 3.9 percent of the total working population.",
+      "text_overlay": {
+        "text": "3.9% of workers injured"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/work-related-injuries/latest-release",
+    "https://www.hcamag.com/au/specialisation/mental-health/work-related-injury-rate-rises-as-mental-stress-cases-grow/600379"
+  ]
+}

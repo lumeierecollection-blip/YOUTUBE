@@ -1,0 +1,72 @@
+{
+  "topic_slug": "abs-australia-606900-work-related-injuries-2026",
+  "strongest_angle": "The Australian Bureau of Statistics reported 606,900 work-related injuries in the 2025-26 financial year, representing 3.9 percent of the working population.",
+  "key_facts": [
+    {
+      "fact": "The Australian Bureau of Statistics recorded 606,900 people who experienced a work-related injury or illness during the 2025-26 financial year.",
+      "source_url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/work-related-injuries/latest-release",
+      "source_name": "Australian Bureau of Statistics",
+      "confidence": "high"
+    },
+    {
+      "fact": "The 606,900 injured individuals represent 3.9 percent of the 15.6 million people who worked in Australia at some point during the 2025-26 period.",
+      "source_url": "https://www.hcamag.com/au/specialisation/mental-health/work-related-injury-rate-rises-as-mental-stress-cases-grow/600379",
+      "source_name": "Human Resources Director",
+      "confidence": "high"
+    },
+    {
+      "fact": "The work-related injury rate for women in Australia was 3.5 percent during the 2025-26 financial year.",
+      "source_url": "https://wagecalc.com.au/work-related-injuries-2025-26",
+      "source_name": "WageCalc",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Australian Bureau of Statistics reported that the injury rate for all workers rose from 3.5 percent in the 2021-22 period to 3.9 percent in 2025-26.",
+      "source_url": "https://wagecalc.com.au/work-related-injuries-2025-26",
+      "source_name": "WageCalc",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Total work-related injuries in 2025-26",
+      "value": 606900,
+      "unit": "people",
+      "source_url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/work-related-injuries/latest-release"
+    },
+    {
+      "label": "Total working population in 2025-26",
+      "value": 15.6,
+      "unit": "million people",
+      "source_url": "https://www.hcamag.com/au/specialisation/mental-health/work-related-injury-rate-rises-as-mental-stress-cases-grow/600379"
+    },
+    {
+      "label": "Injury rate for all workers in 2025-26",
+      "value": 3.9,
+      "unit": "percent",
+      "source_url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions"
+    },
+    {
+      "label": "Injury rate for women in 2025-26",
+      "value": 3.5,
+      "unit": "percent",
+      "source_url": "https://wagecalc.com.au/work-related-injuries-2025-26"
+    },
+    {
+      "label": "Injury rate for all workers in 2021-22",
+      "value": 3.5,
+      "unit": "percent",
+      "source_url": "https://wagecalc.com.au/work-related-injuries-2025-26"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Australian Bureau of Statistics",
+      "kind": "organization"
+    },
+    {
+      "name": "Australia",
+      "kind": "place"
+    }
+  ]
+}
