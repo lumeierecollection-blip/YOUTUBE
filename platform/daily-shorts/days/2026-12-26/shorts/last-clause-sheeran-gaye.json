@@ -1,0 +1,129 @@
+{
+ "id": "last-clause-sheeran-gaye",
+ "channel_key": "court-and-spotlight",
+ "channel_name": "The Last Clause",
+ "theme": "last-clause",
+ "upload": {
+  "slot": "03",
+  "expect_channel": "The Last Clause",
+  "category": "24"
+ },
+ "title": "Did Ed Sheeran Copy Marvin Gaye? A Jury Had to Answer",
+ "description": "In May 2023 a New York jury decided whether Ed Sheeran's Thinking Out Loud copied Let's Get It On.",
+ "tags": [
+  "Ed Sheeran",
+  "Marvin Gaye",
+  "Thinking Out Loud",
+  "Let's Get It On",
+  "copyright",
+  "music lawsuit",
+  "jury verdict"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#EdSheeran",
+  "#copyright"
+ ],
+ "sources": [
+  "https://www.pbs.org/newshour/amp/arts/jury-finds-ed-sheeran-didnt-steal-from-marvin-gaye-classic"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "Ed Sheeran went on trial over a 2014 hit.",
+    "family": "stakes",
+    "scores": [
+     1,
+     2,
+     1,
+     2,
+     1
+    ],
+    "total": 7
+   },
+   {
+    "text": "Did Ed Sheeran copy Marvin Gaye? A jury had to answer.",
+    "family": "question-and-contract",
+    "scores": [
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "total": 9
+   },
+   {
+    "text": "“Thinking Out Loud” went on trial against “Let's Get It On”.",
+    "family": "named-audience",
+    "scores": [
+     1,
+     2,
+     1,
+     1,
+     2
+    ],
+    "total": 7
+   }
+  ],
+  "picked": 1
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Copyright trial",
+   "line": "Did Ed Sheeran copy Marvin Gaye? A jury had to answer.",
+   "highlight": [
+    "Marvin",
+    "Gaye?"
+   ],
+   "photo": {
+    "wiki": "Ed Sheeran"
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "The heirs of Ed Townsend sued.",
+    "Townsend co-wrote “Let's Get It On” with Marvin Gaye in 1973."
+   ]
+  },
+  {
+   "type": "compare",
+   "kicker": "The two songs",
+   "left": {
+    "label": "“Let's Get It On” (1973)"
+   },
+   "right": {
+    "label": "“Thinking Out Loud” (2014)",
+    "highlight": [
+     "(2014)"
+    ]
+   }
+  },
+  {
+   "type": "text",
+   "kicker": "May 4, 2023",
+   "lines": [
+    "The jury's answer: Sheeran did not copy it."
+   ],
+   "highlight": [
+    "not"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "He put his hands over his face in relief, then hugged his lawyer."
+   ]
+  },
+  {
+   "type": "end",
+   "line": "One question for the jury. Their answer: no.",
+   "highlight": [
+    "no."
+   ]
+  }
+ ]
+}

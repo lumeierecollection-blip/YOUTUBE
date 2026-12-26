@@ -1,0 +1,102 @@
+{
+ "id": "gray-matter-brain-energy",
+ "channel_key": "gray-matter",
+ "channel_name": "Gray Matter",
+ "theme": "gray-matter",
+ "upload": null,
+ "title": "Your Brain Is 2% of Your Body. It Uses 20% of Your Energy",
+ "description": "The brain makes up about 2% of body weight and uses about 20-25% of the body's energy for its basic activity (Smithsonian Human Origins).",
+ "tags": [
+  "brain",
+  "neuroscience",
+  "energy",
+  "metabolism",
+  "human body",
+  "Gray Matter"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#brain",
+  "#neuroscience"
+ ],
+ "sources": [
+  "https://humanorigins.si.edu/education/fun-facts/our-big-hungry-brain"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "Your brain is 2% of your weight. It burns about 20% of your energy.",
+    "family": "result-first",
+    "scores": [
+     2,
+     2,
+     1,
+     0,
+     2
+    ],
+    "total": 7
+   },
+   {
+    "text": "Your brain is the hungriest thing you own.",
+    "family": "curiosity",
+    "scores": [
+     1,
+     0,
+     2,
+     2,
+     1
+    ],
+    "total": 6
+   },
+   {
+    "text": "2% of your body. 20% of your energy. Your brain.",
+    "family": "result-first",
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "total": 10
+   }
+  ],
+  "picked": 2
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Your brain",
+   "line": "2% of your body. 20% of your energy. Your brain.",
+   "highlight": [
+    "2%",
+    "20%"
+   ],
+   "photo": {
+    "wiki": "Human brain"
+   }
+  },
+  {
+   "type": "stat",
+   "value": "2%",
+   "label": "of your body weight is brain"
+  },
+  {
+   "type": "stat",
+   "value": "20%",
+   "label": "to 25% of your body's total energy goes to it, just for its basic activity",
+   "highlight": [
+    "basic",
+    "activity"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "A small organ with a huge appetite.",
+   "highlight": [
+    "huge"
+   ]
+  }
+ ]
+}

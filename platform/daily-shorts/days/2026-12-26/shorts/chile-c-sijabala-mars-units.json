@@ -1,0 +1,130 @@
+{
+ "id": "chile-c-sijabala-mars-units",
+ "channel_key": "ch-48",
+ "channel_name": "Chile C Sijabala",
+ "theme": "chile-c-sijabala",
+ "upload": {
+  "slot": "48",
+  "expect_channel": "Chile C Sijabala",
+  "category": "28"
+ },
+ "title": "One Team Used Pounds, the Other Used Metric. NASA Lost a Mars Probe",
+ "description": "Mars Climate Orbiter was lost at Mars in September 1999. NASA's review traced it to a unit mix-up between two teams that nobody caught.",
+ "tags": [
+  "Mars Climate Orbiter",
+  "NASA",
+  "metric",
+  "units",
+  "human factors",
+  "engineering failure",
+  "systems engineering"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#NASA",
+  "#engineering"
+ ],
+ "sources": [
+  "https://www.jpl.nasa.gov/news/mars-climate-orbiter-team-finds-likely-cause-of-loss/"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "NASA lost a Mars spacecraft because two teams used different units.",
+    "family": "result-first",
+    "scores": [
+     2,
+     1,
+     1,
+     1,
+     2
+    ],
+    "total": 7
+   },
+   {
+    "text": "One team used pounds. The other used metric. NASA lost a Mars probe.",
+    "family": "before-after",
+    "scores": [
+     2,
+     2,
+     2,
+     1,
+     2
+    ],
+    "total": 9
+   },
+   {
+    "text": "The problem wasn't the error. NASA said so itself.",
+    "family": "contrarian",
+    "scores": [
+     0,
+     1,
+     2,
+     2,
+     1
+    ],
+    "total": 6
+   }
+  ],
+  "picked": 1
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "1999",
+   "line": "One team used pounds. The other used metric. NASA lost a Mars probe.",
+   "highlight": [
+    "pounds.",
+    "metric."
+   ],
+   "photo": {
+    "wiki": "Mars Climate Orbiter"
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "NASA's Mars Climate Orbiter was lost as it reached Mars."
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Two teams passed numbers between them:",
+    "the spacecraft team in Colorado and the navigation team in California."
+   ]
+  },
+  {
+   "type": "compare",
+   "kicker": "The handoff",
+   "left": {
+    "label": "One team: inches, feet and pounds"
+   },
+   "right": {
+    "label": "The other: metric",
+    "highlight": [
+     "metric"
+    ]
+   }
+  },
+  {
+   "type": "text",
+   "kicker": "NASA's Edward Weiler",
+   "lines": [
+    "“The problem here was not the error, it was the failure of NASA's systems engineering.”"
+   ],
+   "highlight": [
+    "systems",
+    "engineering.”"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "A simple error, and no step built to catch it.",
+   "highlight": [
+    "catch"
+   ]
+  }
+ ]
+}

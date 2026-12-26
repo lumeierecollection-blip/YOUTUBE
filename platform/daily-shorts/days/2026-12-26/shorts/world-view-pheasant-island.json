@@ -1,0 +1,120 @@
+{
+ "id": "world-view-pheasant-island",
+ "channel_key": "world-view",
+ "channel_name": "World View",
+ "theme": "world-view",
+ "upload": null,
+ "title": "Spain Owns This Island Until July 31. Then France Does",
+ "description": "Pheasant Island, on the border between Spain and France, changes hands every six months. Where the 1659 Treaty of the Pyrenees was signed.",
+ "tags": [
+  "Pheasant Island",
+  "France",
+  "Spain",
+  "borders",
+  "condominium",
+  "geopolitics",
+  "Treaty of the Pyrenees"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#geopolitics",
+  "#maps"
+ ],
+ "sources": [
+  "https://www.thelocal.fr/20230522/the-tiny-island-that-is-spanish-for-half-the-year-and-french-the-other-half"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "This island switches countries every six months.",
+    "family": "result-first",
+    "scores": [
+     2,
+     1,
+     2,
+     2,
+     2
+    ],
+    "total": 9
+   },
+   {
+    "text": "Spain owns this island until July 31. Then France does.",
+    "family": "before-after",
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "total": 10
+   },
+   {
+    "text": "The world's smallest timeshare is between two countries.",
+    "family": "curiosity",
+    "scores": [
+     1,
+     0,
+     2,
+     2,
+     1
+    ],
+    "total": 6
+   }
+  ],
+  "picked": 1
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Pheasant Island",
+   "line": "Spain owns this island until July 31. Then France does.",
+   "highlight": [
+    "Spain",
+    "France"
+   ],
+   "photo": {
+    "wiki": "Pheasant Island"
+   }
+  },
+  {
+   "type": "stat",
+   "value": "200 m",
+   "label": "long and 40 m wide (about 660 by 130 feet)"
+  },
+  {
+   "type": "compare",
+   "kicker": "Every year",
+   "left": {
+    "label": "February to July: Spain"
+   },
+   "right": {
+    "label": "August to January: France",
+    "highlight": [
+     "France"
+    ]
+   }
+  },
+  {
+   "type": "text",
+   "kicker": "1659",
+   "lines": [
+    "The Treaty of the Pyrenees was signed here, ending decades of war between France and Spain."
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "That same year, Louis XIV met his future wife, Maria Theresa of Spain, here."
+   ]
+  },
+  {
+   "type": "end",
+   "line": "No regular transport. Sometimes it opens to visitors on heritage days.",
+   "highlight": [
+    "Sometimes"
+   ]
+  }
+ ]
+}

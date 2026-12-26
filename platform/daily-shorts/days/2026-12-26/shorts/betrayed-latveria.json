@@ -1,0 +1,132 @@
+{
+ "id": "betrayed-latveria",
+ "channel_key": "betrayed",
+ "channel_name": "betrayed",
+ "theme": "betrayed",
+ "upload": {
+  "slot": "54",
+  "expect_channel": "betrayed",
+  "category": "24"
+ },
+ "title": "Doctor Doom Runs His Own Country. It Even Has Its Own Money",
+ "description": "Latveria, Doctor Doom's country, first appeared in Fantastic Four Annual #2 in 1964.",
+ "tags": [
+  "Doctor Doom",
+  "Latveria",
+  "Marvel",
+  "Fantastic Four",
+  "Avengers Doomsday",
+  "Marvel comics",
+  "MCU"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#DoctorDoom",
+  "#Marvel"
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Latveria"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "Doctor Doom runs his own country. It has its own money.",
+    "family": "result-first",
+    "scores": [
+     2,
+     1,
+     2,
+     1,
+     2
+    ],
+    "total": 8
+   },
+   {
+    "text": "Latveria: the country only Doom rules.",
+    "family": "named-audience",
+    "scores": [
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "total": 6
+   },
+   {
+    "text": "Doom's country has no parliament. Just Doom.",
+    "family": "contrarian",
+    "scores": [
+     2,
+     1,
+     2,
+     2,
+     1
+    ],
+    "total": 8
+   }
+  ],
+  "picked": 0
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Latveria",
+   "line": "Doctor Doom runs his own country. It has its own money.",
+   "highlight": [
+    "own"
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "1964",
+   "label": "Latveria first appears: Fantastic Four Annual #2, by Stan Lee and Jack Kirby"
+  },
+  {
+   "type": "text",
+   "kicker": "Where",
+   "lines": [
+    "A small country in Southeastern Europe.",
+    "Capital: Doomstadt."
+   ],
+   "highlight": [
+    "Doomstadt."
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "How it's run",
+   "lines": [
+    "An absolute monarchy. No legislature.",
+    "Doom decides."
+   ],
+   "highlight": [
+    "Doom"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "Its money",
+   "lines": [
+    "The Latverian Franc."
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Citizens can't leave without Doom's consent."
+   ],
+   "highlight": [
+    "consent."
+   ]
+  },
+  {
+   "type": "end",
+   "line": "He's been dethroned. He's usually back within months.",
+   "highlight": [
+    "back"
+   ]
+  }
+ ]
+}

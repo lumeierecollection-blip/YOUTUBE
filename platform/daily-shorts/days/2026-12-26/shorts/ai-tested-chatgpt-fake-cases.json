@@ -1,0 +1,134 @@
+{
+ "id": "ai-tested-chatgpt-fake-cases",
+ "channel_key": "ai-tested",
+ "channel_name": "AI Tested",
+ "theme": "ai-tested",
+ "upload": {
+  "slot": "02",
+  "expect_channel": "AI Tested",
+  "category": "28"
+ },
+ "title": "A Lawyer Cited Six Court Cases. ChatGPT Made Up All Six",
+ "description": "Mata v. Avianca: in June 2023 a federal judge in New York fined two lawyers and their firm $5,000 after a brief cited six cases that do not exist.",
+ "tags": [
+  "ChatGPT",
+  "AI hallucination",
+  "Mata v Avianca",
+  "lawyers",
+  "AI",
+  "legal AI",
+  "fake cases"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#ChatGPT",
+  "#AI"
+ ],
+ "sources": [
+  "https://abajournal.com/web/article/lawyers-who-doubled-down-and-defended-chatgpts-fake-cases-must-pay-5k-judge-says"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "A lawyer cited six court cases. ChatGPT made up all six.",
+    "family": "result-first",
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "total": 10
+   },
+   {
+    "text": "Never trust ChatGPT with a court filing. Here's why.",
+    "family": "contrarian",
+    "scores": [
+     0,
+     0,
+     1,
+     2,
+     1
+    ],
+    "total": 4
+   },
+   {
+    "text": "A judge fined two lawyers $5,000 over an AI mistake.",
+    "family": "stakes",
+    "scores": [
+     1,
+     2,
+     1,
+     2,
+     2
+    ],
+    "total": 8
+   }
+  ],
+  "picked": 0
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "ChatGPT in court",
+   "line": "A lawyer cited six court cases. ChatGPT made up all six.",
+   "highlight": [
+    "all",
+    "six."
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "A passenger sued the airline Avianca over a serving cart that hit his knee."
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "His lawyers' brief cited six court decisions.",
+    "None existed. ChatGPT had produced them."
+   ],
+   "highlight": [
+    "None"
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "The lawyer, in court",
+   "lines": [
+    "“I just never thought it could be made up.”"
+   ],
+   "highlight": [
+    "made",
+    "up.”"
+   ]
+  },
+  {
+   "type": "stat",
+   "kicker": "June 22, 2023",
+   "value": "$5,000",
+   "label": "fine for two lawyers and their firm"
+  },
+  {
+   "type": "text",
+   "lines": [
+    "They also had to write to each real judge named as a fake case's author."
+   ],
+   "highlight": [
+    "each",
+    "real",
+    "judge"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "AI can sound certain and still be wrong.",
+   "highlight": [
+    "wrong."
+   ]
+  }
+ ]
+}

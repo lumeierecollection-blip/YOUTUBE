@@ -1,0 +1,124 @@
+{
+ "id": "dopamine-loop-awe-time",
+ "channel_key": "dopamine-loop",
+ "channel_name": "Dopamine Loop",
+ "theme": "dopamine-loop",
+ "upload": {
+  "secret_prefix": "DOPAMINE_LOOP",
+  "expect_channel": "Dopamine Loop",
+  "category": "27"
+ },
+ "title": "60 Seconds of Awe Made People Feel They Had More Time",
+ "description": "Rudd, Vohs and Aaker (2012, Psychological Science): awe expands people's perception of time.",
+ "tags": [
+  "awe",
+  "psychology",
+  "emotion",
+  "time",
+  "well-being",
+  "Jennifer Aaker"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#psychology",
+  "#emotions"
+ ],
+ "sources": [
+  "https://gsb.stanford.edu/insights/jennifer-aaker-how-feel-you-have-more-time"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "Feeling awe can make you feel like you have more time.",
+    "family": "result-first",
+    "scores": [
+     2,
+     0,
+     2,
+     1,
+     2
+    ],
+    "total": 7
+   },
+   {
+    "text": "Want more time? Watch a waterfall.",
+    "family": "named-audience",
+    "scores": [
+     1,
+     1,
+     2,
+     2,
+     1
+    ],
+    "total": 7
+   },
+   {
+    "text": "60 seconds of waterfalls and whales made people feel less rushed.",
+    "family": "result-first",
+    "scores": [
+     2,
+     2,
+     2,
+     1,
+     2
+    ],
+    "total": 9
+   }
+  ],
+  "picked": 2
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Awe",
+   "line": "60 seconds of waterfalls and whales made people feel less rushed.",
+   "highlight": [
+    "less",
+    "rushed."
+   ]
+  },
+  {
+   "type": "text",
+   "kicker": "2012 study",
+   "lines": [
+    "Researchers made people feel awe three ways:",
+    "a 60-second video, a memory, a story of the view from the Eiffel Tower."
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "Afterward, more of them agreed:",
+    "“I have lots of time in which I can get things done.”"
+   ],
+   "highlight": [
+    "lots",
+    "of",
+    "time"
+   ]
+  },
+  {
+   "type": "list",
+   "kicker": "Awe also made people",
+   "items": [
+    "less impatient",
+    "more willing to volunteer their time",
+    "choose experiences over things"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "And more satisfied with life, “at least momentarily.”"
+   ]
+  },
+  {
+   "type": "end",
+   "line": "Short on time? Look at something bigger than you.",
+   "highlight": [
+    "bigger"
+   ]
+  }
+ ]
+}

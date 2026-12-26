@@ -1,0 +1,129 @@
+{
+ "id": "red-space-facts-saturn-floats",
+ "channel_key": "red-space-facts",
+ "channel_name": "Red Space Facts",
+ "theme": "red-space-facts",
+ "upload": {
+  "secret_prefix": "RED_SPACE_FACTS",
+  "expect_channel": "Red Space Facts",
+  "category": "28"
+ },
+ "title": "Saturn Could Float in a Bathtub",
+ "description": "Saturn is the only planet in our solar system with an average density less than water. Facts from NASA.",
+ "tags": [
+  "Saturn",
+  "space",
+  "planets",
+  "solar system",
+  "NASA",
+  "space facts",
+  "astronomy"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#space",
+  "#Saturn"
+ ],
+ "sources": [
+  "https://science.nasa.gov/saturn/facts/"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "Saturn could float in a bathtub. A really, really big one.",
+    "family": "result-first",
+    "scores": [
+     2,
+     1,
+     2,
+     1,
+     2
+    ],
+    "total": 8
+   },
+   {
+    "text": "Saturn is lighter than water, for its size.",
+    "family": "result-first",
+    "scores": [
+     1,
+     1,
+     1,
+     2,
+     1
+    ],
+    "total": 6
+   },
+   {
+    "text": "Drop Saturn in water and it would float.",
+    "family": "curiosity",
+    "scores": [
+     2,
+     1,
+     2,
+     2,
+     2
+    ],
+    "total": 9
+   }
+  ],
+  "picked": 2
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Saturn",
+   "line": "Drop Saturn in water and it would float.",
+   "highlight": [
+    "float"
+   ],
+   "photo": {
+    "nasa": "Saturn Cassini natural color"
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "It's the only planet in our solar system with an average density less than water."
+   ],
+   "highlight": [
+    "less",
+    "than",
+    "water."
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "9×",
+   "label": "wider than Earth"
+  },
+  {
+   "type": "stat",
+   "value": "10.7",
+   "label": "hours: one day on Saturn",
+   "highlight": [
+    "hours:"
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "274",
+   "label": "confirmed moons, as of March 2025"
+  },
+  {
+   "type": "stat",
+   "value": "30 ft",
+   "label": "typical thickness of the main rings (10 m). The ring system stretches up to 175,000 miles.",
+   "photo": {
+    "nasa": "Saturn rings Cassini"
+   }
+  },
+  {
+   "type": "end",
+   "line": "A giant that would float, if the bathtub existed.",
+   "highlight": [
+    "float,"
+   ]
+  }
+ ]
+}

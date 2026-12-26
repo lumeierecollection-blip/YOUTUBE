@@ -1,0 +1,132 @@
+{
+ "id": "rival-lines-fastest-goal",
+ "channel_key": "rival-lines",
+ "channel_name": "Rival Lines",
+ "theme": "rival-lines",
+ "upload": {
+  "slot": "04",
+  "expect_channel": "Rival lines",
+  "category": "17"
+ },
+ "title": "7.69 Seconds: The Fastest Goal in Premier League History",
+ "description": "Shane Long scored for Southampton against Watford on April 23, 2019, 7.69 seconds after kickoff.",
+ "tags": [
+  "Shane Long",
+  "fastest goal",
+  "Premier League",
+  "Southampton",
+  "Watford",
+  "football records",
+  "soccer"
+ ],
+ "hashtags": [
+  "#Shorts",
+  "#PremierLeague",
+  "#football"
+ ],
+ "sources": [
+  "https://global.espn.com/football/story/_/id/37572064/southampton-shane-long-scores-fastest-premier-league-goal-history"
+ ],
+ "hooks": {
+  "rubric": "0-2 each: payoff on frame one, concrete number or name, curiosity gap, short (<=12 words), fits the channel's best-performing pattern",
+  "options": [
+   {
+    "text": "7.69 seconds. The fastest goal in Premier League history.",
+    "family": "result-first",
+    "scores": [
+     2,
+     2,
+     1,
+     2,
+     2
+    ],
+    "total": 9
+   },
+   {
+    "text": "This goal came before most fans sat down.",
+    "family": "curiosity",
+    "scores": [
+     1,
+     0,
+     2,
+     2,
+     1
+    ],
+    "total": 6
+   },
+   {
+    "text": "Shane Long scored before the clock hit eight seconds.",
+    "family": "result-first",
+    "scores": [
+     2,
+     2,
+     1,
+     2,
+     2
+    ],
+    "total": 9
+   }
+  ],
+  "picked": 0
+ },
+ "beats": [
+  {
+   "type": "hook",
+   "kicker": "Premier League record",
+   "line": "7.69 seconds. The fastest goal in Premier League history.",
+   "highlight": [
+    "7.69",
+    "seconds."
+   ],
+   "photo": {
+    "wiki": "Shane Long"
+   }
+  },
+  {
+   "type": "text",
+   "kicker": "April 23, 2019",
+   "lines": [
+    "Southampton vs Watford.",
+    "Just after kickoff, Shane Long intercepted a Watford clearance."
+   ],
+   "highlight": [
+    "intercepted"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": [
+    "He ran on and beat goalkeeper Ben Foster."
+   ]
+  },
+  {
+   "type": "compare",
+   "kicker": "Fastest Premier League goals",
+   "left": {
+    "label": "Ledley King, 2000: 9.82 seconds"
+   },
+   "right": {
+    "label": "Shane Long, 2019: 7.69 seconds",
+    "highlight": [
+     "7.69"
+    ]
+   }
+  },
+  {
+   "type": "text",
+   "lines": [
+    "The game still finished 1-1."
+   ]
+  },
+  {
+   "type": "end",
+   "line": "Blink twice and you'd have missed it.",
+   "highlight": [
+    "missed"
+   ],
+   "photo": {
+    "search": "St Mary's Stadium Southampton"
+   }
+  }
+ ]
+}
