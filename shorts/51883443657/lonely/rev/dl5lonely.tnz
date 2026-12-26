@@ -1,0 +1,3115 @@
+<tnz framecount="765" version="71.1">
+  <generator>
+    "OpenToonz 1.8"
+  </generator>
+  <properties>
+    <cameras>
+      <camera>
+        <cameraSize>
+          9 16 
+        </cameraSize>
+        <cameraRes>
+          1080 1920 
+        </cameraRes>
+        <cameraXPrevalence>
+          1 
+        </cameraXPrevalence>
+        <interestRect>
+          0 0 -1 -1 
+        </interestRect>
+        </camera>
+      </cameras>
+    <outputs>
+      <output name="main">
+        <range>
+          0 -1 
+        </range>
+        <step>
+          1 
+        </step>
+        <shrink>
+          1 
+        </shrink>
+        <applyShrinkToViewer>
+          0 
+        </applyShrinkToViewer>
+        <fps>
+          24 
+        </fps>
+        <path>
+          "+outputs/.tif"
+        </path>
+        <bpp>
+          32 
+        </bpp>
+        <multimedia>
+          0 
+        </multimedia>
+        <threadsIndex>
+          2 
+        </threadsIndex>
+        <maxTileSizeIndex>
+          0 
+        </maxTileSizeIndex>
+        <subcameraPrev>
+          0 
+        </subcameraPrev>
+        <stereoscopic>
+          0 0.05 
+        </stereoscopic>
+        <resquality>
+          0 
+        </resquality>
+        <fieldprevalence>
+          0 
+        </fieldprevalence>
+        <gamma>
+          1 
+        </gamma>
+        <timestretch>
+          25 25 
+        </timestretch>
+        <formatsProperties>
+          <formatProperties ext="tif">
+            <property name="Byte Ordering" type="enum" value="Mac">
+              <item value="IBM PC"/>
+              <item value="Mac"/>
+              </property>
+            <property name="Compression Type" type="enum" value="Lempel-Ziv and Welch encoding">
+              <item value="Lempel-Ziv and Welch encoding"/>
+              <item value="None"/>
+              <item value="Macintosh Run-length encoding"/>
+              <item value="ThunderScan Run-length encoding"/>
+              <item value="CCITT Group 3 fax encoding"/>
+              <item value="CCITT Group 4 fax encoding"/>
+              <item value="CCITT modified Huffman Run-length encoding"/>
+              <item value="JPEG compression"/>
+              <item value="JPEG compression 6.0"/>
+              <item value="SGILog"/>
+              <item value="SGILog24"/>
+              <item value="8"/>
+              <item value="zip"/>
+              <item value="Unknown"/>
+              </property>
+            <property name="Bits Per Pixel" type="enum" value="32(RGBM)">
+              <item value="24(RGB)"/>
+              <item value="48(RGB)"/>
+              <item value=" 1(BW)"/>
+              <item value=" 8(GREYTONES)"/>
+              <item value="32(RGBM)"/>
+              <item value="64(RGBM)"/>
+              </property>
+            <property name="Orientation" type="enum" value="Top Left">
+              <item value="Top Left"/>
+              <item value="Top Right"/>
+              <item value="Bottom Right"/>
+              <item value="Bottom Left"/>
+              <item value="Left Top"/>
+              <item value="Right Top"/>
+              <item value="Right Bottom"/>
+              <item value="Left Bottom"/>
+              </property>
+            </formatProperties>
+          </formatsProperties>
+        </output>
+      <output name="preview">
+        <range>
+          0 -1 
+        </range>
+        <step>
+          1 
+        </step>
+        <shrink>
+          1 
+        </shrink>
+        <applyShrinkToViewer>
+          0 
+        </applyShrinkToViewer>
+        <fps>
+          24 
+        </fps>
+        <path>
+          "+outputs/.tif"
+        </path>
+        <bpp>
+          32 
+        </bpp>
+        <syncColorSettings>
+          1 
+        </syncColorSettings>
+        <multimedia>
+          0 
+        </multimedia>
+        <threadsIndex>
+          2 
+        </threadsIndex>
+        <maxTileSizeIndex>
+          0 
+        </maxTileSizeIndex>
+        <subcameraPrev>
+          0 
+        </subcameraPrev>
+        <stereoscopic>
+          0 0.05 
+        </stereoscopic>
+        <resquality>
+          0 
+        </resquality>
+        <fieldprevalence>
+          0 
+        </fieldprevalence>
+        <gamma>
+          1 
+        </gamma>
+        <timestretch>
+          25 25 
+        </timestretch>
+        <formatsProperties>
+          <formatProperties ext="tif">
+            <property name="Byte Ordering" type="enum" value="Mac">
+              <item value="IBM PC"/>
+              <item value="Mac"/>
+              </property>
+            <property name="Compression Type" type="enum" value="Lempel-Ziv and Welch encoding">
+              <item value="Lempel-Ziv and Welch encoding"/>
+              <item value="None"/>
+              <item value="Macintosh Run-length encoding"/>
+              <item value="ThunderScan Run-length encoding"/>
+              <item value="CCITT Group 3 fax encoding"/>
+              <item value="CCITT Group 4 fax encoding"/>
+              <item value="CCITT modified Huffman Run-length encoding"/>
+              <item value="JPEG compression"/>
+              <item value="JPEG compression 6.0"/>
+              <item value="SGILog"/>
+              <item value="SGILog24"/>
+              <item value="8"/>
+              <item value="zip"/>
+              <item value="Unknown"/>
+              </property>
+            <property name="Bits Per Pixel" type="enum" value="32(RGBM)">
+              <item value="24(RGB)"/>
+              <item value="48(RGB)"/>
+              <item value=" 1(BW)"/>
+              <item value=" 8(GREYTONES)"/>
+              <item value="32(RGBM)"/>
+              <item value="64(RGBM)"/>
+              </property>
+            <property name="Orientation" type="enum" value="Top Left">
+              <item value="Top Left"/>
+              <item value="Top Right"/>
+              <item value="Bottom Right"/>
+              <item value="Bottom Left"/>
+              <item value="Left Top"/>
+              <item value="Right Top"/>
+              <item value="Right Bottom"/>
+              <item value="Left Bottom"/>
+              </property>
+            </formatProperties>
+          </formatsProperties>
+        </output>
+      </outputs>
+    <cleanupParameters>
+      <cleanupCamera>
+        <cameraSize>
+          9 16 
+        </cameraSize>
+        <cameraRes>
+          1080 1920 
+        </cameraRes>
+        <cameraXPrevalence>
+          1 
+        </cameraXPrevalence>
+        <interestRect>
+          0 0 -1 -1 
+        </interestRect>
+        </cleanupCamera>
+      <cleanupPalette>
+        <version>
+          71 0 
+        </version>
+        <styles>
+          <style>
+            color_0 3 255 255 255 0 
+          </style>
+          <style>
+            color_1 2002 0 0 0 255 0 0 0 255 0 50 70 10 
+          </style>
+          </styles>
+        <stylepages>
+          <page>
+            <name>
+              colors 
+            </name>
+            <indices>
+              0 1 
+            </indices>
+            </page>
+          </stylepages>
+        <shortcuts>
+          -1 0 1 -1 -1 -1 -1 -1 -1 -1 
+        </shortcuts>
+        </cleanupPalette>
+      <lineProcessing autoAdjust="0" mode="grey" sharpness="90.000000"/>
+      <despeckling value="2"/>
+      <aaValue value="70"/>
+      <closestField value="999.000000"/>
+      <fdg name=""/>
+      <altBrightnessContrast>
+        0 50 
+      </altBrightnessContrast>
+      <lpNoneFormat>
+        tif 
+      </lpNoneFormat>
+      </cleanupParameters>
+    <scanParameters>
+      <paper fmt=""/>
+      </scanParameters>
+    <vectorizerParameters>
+      <version>
+        71 0 
+      </version>
+      <outline>
+        0 
+      </outline>
+      <visibilityBits>
+        -1 
+      </visibilityBits>
+      <Centerline>
+        <threshold>
+          8 
+        </threshold>
+        <accuracy>
+          9 
+        </accuracy>
+        <despeckling>
+          5 
+        </despeckling>
+        <maxThickness>
+          200 
+        </maxThickness>
+        <thicknessRatioFirst>
+          100 
+        </thicknessRatioFirst>
+        <thicknessRatioLast>
+          100 
+        </thicknessRatioLast>
+        <makeFrame>
+          0 
+        </makeFrame>
+        <paintFill>
+          0 
+        </paintFill>
+        <alignBoundaryStrokesDirection>
+          0 
+        </alignBoundaryStrokesDirection>
+        <naaSource>
+          0 
+        </naaSource>
+        </Centerline>
+      <Outline>
+        <despeckling>
+          4 
+        </despeckling>
+        <accuracy>
+          8 
+        </accuracy>
+        <adherence>
+          50 
+        </adherence>
+        <angle>
+          45 
+        </angle>
+        <relative>
+          25 
+        </relative>
+        <maxColors>
+          50 
+        </maxColors>
+        <toneThreshold>
+          128 
+        </toneThreshold>
+        <transparentColor>
+          255 255 255 255 
+        </transparentColor>
+        <paintFill>
+          0 
+        </paintFill>
+        <alignBoundaryStrokesDirection>
+          0 
+        </alignBoundaryStrokesDirection>
+        </Outline>
+      </vectorizerParameters>
+    <bgColor>
+      255 255 255 0 
+    </bgColor>
+    <markers>
+      6 0 
+    </markers>
+    <subsampling>
+      1 1 
+    </subsampling>
+    <fieldguide>
+      16 1.77778 
+    </fieldguide>
+    <noteColors>
+      255 235 140 255 255 160 120 255 255 180 190 255 135 205 250 255 145 240 145 255 130 255 210 255 150 245 255 255 
+    </noteColors>
+    </properties>
+  <levelSet>
+    <levels>
+      <level id='1'>
+        bg
+        <info dpix="120.000000" dpiy="120.000000"/>
+        <path>
+          "/tmp/cels/levels/bg/bg..png"
+        </path>
+      </level>
+      <level id='2'>
+        back
+        <info dpix="120.000000" dpiy="120.000000"/>
+        <path>
+          "/tmp/cels/levels/back/back..png"
+        </path>
+      </level>
+      <level id='3'>
+        char
+        <info dpix="120.000000" dpiy="120.000000"/>
+        <path>
+          "/tmp/cels/levels/char/char..png"
+        </path>
+      </level>
+      <level id='4'>
+        front
+        <info dpix="120.000000" dpiy="120.000000"/>
+        <path>
+          "/tmp/cels/levels/front/front..png"
+        </path>
+      </level>
+      <level id='5'>
+        light
+        <info dpix="120.000000" dpiy="120.000000"/>
+        <path>
+          "/tmp/cels/levels/light/light..png"
+        </path>
+      </level>
+      <level id='6'>
+        grain
+        <info dpix="120.000000" dpiy="120.000000"/>
+        <path>
+          "/tmp/cels/levels/grain/grain..png"
+        </path>
+      </level>
+    </levels>
+    <folder name="Cast" type="default">
+      <levels>
+        <level id='1'/>
+        <level id='2'/>
+        <level id='3'/>
+        <level id='4'/>
+        <level id='5'/>
+        <level id='6'/>
+      </levels>
+      </folder>
+    <folder name="Audio">
+      </folder>
+    </levelSet>
+  <xsheet>
+    <columns>
+      <levelColumn id='7'>
+        <status>
+          0 
+        </status>
+        <cells>
+          <cell>
+            0 116 <level id='1'/>0001 0 
+          </cell>
+          <cell>
+            206 1 <level id='1'/>0002 0 
+          </cell>
+          <cell>
+            207 162 <level id='1'/>0003 0 
+          </cell>
+          <cell>
+            369 128 <level id='1'/>0004 0 
+          </cell>
+          <cell>
+            497 105 <level id='1'/>0005 0 
+          </cell>
+          <cell>
+            602 12 <level id='1'/>0006 0 
+          </cell>
+          <cell>
+            614 12 <level id='1'/>0007 0 
+          </cell>
+          <cell>
+            626 139 <level id='1'/>0008 0 
+          </cell>
+          </cells>
+        <fx>
+          <Toonz_columnFx id='8'>
+            <params>
+              </params>
+            <ports>
+              </ports>
+            <numberId>
+              0 
+            </numberId>
+            <name>
+              bgSharp 
+            </name>
+            <fxId>
+              "" 
+            </fxId>
+            <opened>
+              0 
+            </opened>
+          </Toonz_columnFx>
+        </fx>
+      </levelColumn>
+      <levelColumn id='9'>
+        <status>
+          0 
+        </status>
+        <cells>
+          <cell>
+            116 90 <level id='1'/>0002 0 
+          </cell>
+          </cells>
+        <fx>
+          <Toonz_columnFx id='10'>
+            <params>
+              </params>
+            <ports>
+              </ports>
+            <numberId>
+              1 
+            </numberId>
+            <name>
+              bgSoft 
+            </name>
+            <fxId>
+              "" 
+            </fxId>
+            <opened>
+              0 
+            </opened>
+          </Toonz_columnFx>
+        </fx>
+      </levelColumn>
+      <levelColumn id='12'>
+        <status>
+          0 
+        </status>
+        <cells>
+          <cell>
+            0 19 <level id='2'/>0001 0 
+          </cell>
+          <cell>
+            19 5 <level id='2'/>0002 0 
+          </cell>
+          <cell>
+            24 6 <level id='2'/>0003 0 
+          </cell>
+          <cell>
+            30 7 <level id='2'/>0001 0 
+          </cell>
+          <cell>
+            37 6 <level id='2'/>0002 0 
+          </cell>
+          <cell>
+            43 5 <level id='2'/>0003 0 
+          </cell>
+          <cell>
+            48 4 <level id='2'/>0001 0 
+          </cell>
+          <cell>
+            52 2 <level id='2'/>0004 0 
+          </cell>
+          <cell>
+            54 6 <level id='2'/>0005 0 
+          </cell>
+          <cell>
+            60 6 <level id='2'/>0006 0 
+          </cell>
+          <cell>
+            66 6 <level id='2'/>0004 0 
+          </cell>
+          <cell>
+            72 6 <level id='2'/>0005 0 
+          </cell>
+          <cell>
+            78 6 <level id='2'/>0006 0 
+          </cell>
+          <cell>
+            84 6 <level id='2'/>0001 0 
+          </cell>
+          <cell>
+            90 6 <level id='2'/>0002 0 
+          </cell>
+          <cell>
+            96 6 <level id='2'/>0003 0 
+          </cell>
+          <cell>
+            102 6 <level id='2'/>0001 0 
+          </cell>
+          <cell>
+            108 6 <level id='2'/>0002 0 
+          </cell>
+          <cell>
+            114 2 <level id='2'/>0003 0 
+          </cell>
+          <cell>
+            116 91 <level id='2'/>0007 0 
+          </cell>
+          <cell>
+            207 6 <level id='2'/>0008 0 
+          </cell>
+          <cell>
+            213 6 <level id='2'/>0009 0 
+          </cell>
+          <cell>
+            219 6 <level id='2'/>0010 0 
+          </cell>
+          <cell>
+            225 6 <level id='2'/>0008 0 
+          </cell>
+          <cell>
+            231 3 <level id='2'/>0009 0 
+          </cell>
+          <cell>
+            234 3 <level id='2'/>0011 0 
+          </cell>
+          <cell>
+            237 6 <level id='2'/>0012 0 
+          </cell>
+          <cell>
+            243 3 <level id='2'/>0013 0 
+          </cell>
+          <cell>
+            246 3 <level id='2'/>0014 0 
+          </cell>
+          <cell>
+            249 6 <level id='2'/>0015 0 
+          </cell>
+          <cell>
+            255 6 <level id='2'/>0016 0 
+          </cell>
+          <cell>
+            261 6 <level id='2'/>0017 0 
+          </cell>
+          <cell>
+            267 6 <level id='2'/>0018 0 
+          </cell>
+          <cell>
+            273 6 <level id='2'/>0019 0 
+          </cell>
+          <cell>
+            279 6 <level id='2'/>0020 0 
+          </cell>
+          <cell>
+            285 3 <level id='2'/>0021 0 
+          </cell>
+          <cell>
+            288 3 <level id='2'/>0022 0 
+          </cell>
+          <cell>
+            291 6 <level id='2'/>0023 0 
+          </cell>
+          <cell>
+            297 6 <level id='2'/>0024 0 
+          </cell>
+          <cell>
+            303 6 <level id='2'/>0025 0 
+          </cell>
+          <cell>
+            309 6 <level id='2'/>0026 0 
+          </cell>
+          <cell>
+            315 6 <level id='2'/>0027 0 
+          </cell>
+          <cell>
+            321 6 <level id='2'/>0028 0 
+          </cell>
+          <cell>
+            327 3 <level id='2'/>0029 0 
+          </cell>
+          <cell>
+            330 3 <level id='2'/>0030 0 
+          </cell>
+          <cell>
+            333 6 <level id='2'/>0031 0 
+          </cell>
+          <cell>
+            339 3 <level id='2'/>0032 0 
+          </cell>
+          <cell>
+            342 3 <level id='2'/>0033 0 
+          </cell>
+          <cell>
+            345 6 <level id='2'/>0034 0 
+          </cell>
+          <cell>
+            351 6 <level id='2'/>0035 0 
+          </cell>
+          <cell>
+            357 6 <level id='2'/>0036 0 
+          </cell>
+          <cell>
+            363 6 <level id='2'/>0037 0 
+          </cell>
+          <cell>
+            369 128 <level id='2'/>0007 0 
+          </cell>
+          <cell>
+            497 6 <level id='2'/>0038 0 
+          </cell>
+          <cell>
+            503 6 <level id='2'/>0039 0 
+          </cell>
+          <cell>
+            509 6 <level id='2'/>0040 0 
+          </cell>
+          <cell>
+            515 6 <level id='2'/>0038 0 
+          </cell>
+          <cell>
+            521 6 <level id='2'/>0039 0 
+          </cell>
+          <cell>
+            527 6 <level id='2'/>0040 0 
+          </cell>
+          <cell>
+            533 3 <level id='2'/>0038 0 
+          </cell>
+          <cell>
+            536 3 <level id='2'/>0041 0 
+          </cell>
+          <cell>
+            539 6 <level id='2'/>0042 0 
+          </cell>
+          <cell>
+            545 6 <level id='2'/>0043 0 
+          </cell>
+          <cell>
+            551 6 <level id='2'/>0041 0 
+          </cell>
+          <cell>
+            557 6 <level id='2'/>0042 0 
+          </cell>
+          <cell>
+            563 6 <level id='2'/>0043 0 
+          </cell>
+          <cell>
+            569 6 <level id='2'/>0038 0 
+          </cell>
+          <cell>
+            575 6 <level id='2'/>0039 0 
+          </cell>
+          <cell>
+            581 6 <level id='2'/>0040 0 
+          </cell>
+          <cell>
+            587 6 <level id='2'/>0038 0 
+          </cell>
+          <cell>
+            593 3 <level id='2'/>0039 0 
+          </cell>
+          <cell>
+            596 3 <level id='2'/>0044 0 
+          </cell>
+          <cell>
+            599 3 <level id='2'/>0045 0 
+          </cell>
+          <cell>
+            602 3 <level id='2'/>0046 0 
+          </cell>
+          <cell>
+            605 3 <level id='2'/>0047 0 
+          </cell>
+          <cell>
+            608 3 <level id='2'/>0048 0 
+          </cell>
+          <cell>
+            611 3 <level id='2'/>0049 0 
+          </cell>
+          <cell>
+            614 3 <level id='2'/>0050 0 
+          </cell>
+          <cell>
+            617 3 <level id='2'/>0051 0 
+          </cell>
+          <cell>
+            620 3 <level id='2'/>0052 0 
+          </cell>
+          <cell>
+            623 3 <level id='2'/>0053 0 
+          </cell>
+          <cell>
+            626 3 <level id='2'/>0054 0 
+          </cell>
+          <cell>
+            629 6 <level id='2'/>0055 0 
+          </cell>
+          <cell>
+            635 6 <level id='2'/>0056 0 
+          </cell>
+          <cell>
+            641 6 <level id='2'/>0057 0 
+          </cell>
+          <cell>
+            647 6 <level id='2'/>0058 0 
+          </cell>
+          <cell>
+            653 6 <level id='2'/>0059 0 
+          </cell>
+          <cell>
+            659 6 <level id='2'/>0057 0 
+          </cell>
+          <cell>
+            665 6 <level id='2'/>0058 0 
+          </cell>
+          <cell>
+            671 6 <level id='2'/>0059 0 
+          </cell>
+          <cell>
+            677 6 <level id='2'/>0054 0 
+          </cell>
+          <cell>
+            683 6 <level id='2'/>0055 0 
+          </cell>
+          <cell>
+            689 6 <level id='2'/>0056 0 
+          </cell>
+          <cell>
+            695 6 <level id='2'/>0054 0 
+          </cell>
+          <cell>
+            701 6 <level id='2'/>0055 0 
+          </cell>
+          <cell>
+            707 6 <level id='2'/>0056 0 
+          </cell>
+          <cell>
+            713 6 <level id='2'/>0057 0 
+          </cell>
+          <cell>
+            719 6 <level id='2'/>0058 0 
+          </cell>
+          <cell>
+            725 6 <level id='2'/>0059 0 
+          </cell>
+          <cell>
+            731 6 <level id='2'/>0057 0 
+          </cell>
+          <cell>
+            737 9 <level id='2'/>0058 0 
+          </cell>
+          <cell>
+            746 3 <level id='2'/>0059 0 
+          </cell>
+          <cell>
+            749 6 <level id='2'/>0054 0 
+          </cell>
+          <cell>
+            755 6 <level id='2'/>0055 0 
+          </cell>
+          <cell>
+            761 4 <level id='2'/>0056 0 
+          </cell>
+          </cells>
+        <fx>
+          <Toonz_columnFx id='13'>
+            <params>
+              </params>
+            <ports>
+              </ports>
+            <numberId>
+              2 
+            </numberId>
+            <name>
+              back 
+            </name>
+            <fxId>
+              "" 
+            </fxId>
+            <opened>
+              0 
+            </opened>
+          </Toonz_columnFx>
+        </fx>
+      </levelColumn>
+      <levelColumn id='14'>
+        <status>
+          0 
+        </status>
+        <cells>
+          <cell>
+            0 17 <level id='3'/>0001 0 
+          </cell>
+          <cell>
+            17 4 <level id='3'/>0002 0 
+          </cell>
+          <cell>
+            21 3 <level id='3'/>0003 0 
+          </cell>
+          <cell>
+            24 2 <level id='3'/>0001 0 
+          </cell>
+          <cell>
+            26 2 <level id='3'/>0004 0 
+          </cell>
+          <cell>
+            28 4 <level id='3'/>0005 0 
+          </cell>
+          <cell>
+            32 5 <level id='3'/>0006 0 
+          </cell>
+          <cell>
+            37 4 <level id='3'/>0004 0 
+          </cell>
+          <cell>
+            41 4 <level id='3'/>0005 0 
+          </cell>
+          <cell>
+            45 3 <level id='3'/>0006 0 
+          </cell>
+          <cell>
+            48 2 <level id='3'/>0004 0 
+          </cell>
+          <cell>
+            50 2 <level id='3'/>0007 0 
+          </cell>
+          <cell>
+            52 2 <level id='3'/>0008 0 
+          </cell>
+          <cell>
+            54 2 <level id='3'/>0009 0 
+          </cell>
+          <cell>
+            56 2 <level id='3'/>0010 0 
+          </cell>
+          <cell>
+            58 2 <level id='3'/>0011 0 
+          </cell>
+          <cell>
+            60 2 <level id='3'/>0012 0 
+          </cell>
+          <cell>
+            62 2 <level id='3'/>0013 0 
+          </cell>
+          <cell>
+            64 4 <level id='3'/>0005 0 
+          </cell>
+          <cell>
+            68 4 <level id='3'/>0006 0 
+          </cell>
+          <cell>
+            72 4 <level id='3'/>0004 0 
+          </cell>
+          <cell>
+            76 2 <level id='3'/>0014 0 
+          </cell>
+          <cell>
+            78 2 <level id='3'/>0015 0 
+          </cell>
+          <cell>
+            80 4 <level id='3'/>0003 0 
+          </cell>
+          <cell>
+            84 4 <level id='3'/>0001 0 
+          </cell>
+          <cell>
+            88 4 <level id='3'/>0002 0 
+          </cell>
+          <cell>
+            92 4 <level id='3'/>0003 0 
+          </cell>
+          <cell>
+            96 4 <level id='3'/>0001 0 
+          </cell>
+          <cell>
+            100 4 <level id='3'/>0002 0 
+          </cell>
+          <cell>
+            104 4 <level id='3'/>0016 0 
+          </cell>
+          <cell>
+            108 4 <level id='3'/>0017 0 
+          </cell>
+          <cell>
+            112 4 <level id='3'/>0018 0 
+          </cell>
+          <cell>
+            116 4 <level id='3'/>0019 0 
+          </cell>
+          <cell>
+            120 4 <level id='3'/>0020 0 
+          </cell>
+          <cell>
+            124 4 <level id='3'/>0021 0 
+          </cell>
+          <cell>
+            128 4 <level id='3'/>0019 0 
+          </cell>
+          <cell>
+            132 4 <level id='3'/>0020 0 
+          </cell>
+          <cell>
+            136 4 <level id='3'/>0021 0 
+          </cell>
+          <cell>
+            140 4 <level id='3'/>0019 0 
+          </cell>
+          <cell>
+            144 4 <level id='3'/>0020 0 
+          </cell>
+          <cell>
+            148 4 <level id='3'/>0021 0 
+          </cell>
+          <cell>
+            152 4 <level id='3'/>0019 0 
+          </cell>
+          <cell>
+            156 4 <level id='3'/>0020 0 
+          </cell>
+          <cell>
+            160 4 <level id='3'/>0021 0 
+          </cell>
+          <cell>
+            164 4 <level id='3'/>0019 0 
+          </cell>
+          <cell>
+            168 4 <level id='3'/>0020 0 
+          </cell>
+          <cell>
+            172 4 <level id='3'/>0021 0 
+          </cell>
+          <cell>
+            176 4 <level id='3'/>0019 0 
+          </cell>
+          <cell>
+            180 4 <level id='3'/>0020 0 
+          </cell>
+          <cell>
+            184 4 <level id='3'/>0021 0 
+          </cell>
+          <cell>
+            188 4 <level id='3'/>0019 0 
+          </cell>
+          <cell>
+            192 4 <level id='3'/>0020 0 
+          </cell>
+          <cell>
+            196 4 <level id='3'/>0021 0 
+          </cell>
+          <cell>
+            200 4 <level id='3'/>0019 0 
+          </cell>
+          <cell>
+            204 3 <level id='3'/>0020 0 
+          </cell>
+          <cell>
+            207 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            211 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            215 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            219 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            223 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            227 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            231 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            235 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            239 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            243 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            247 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            251 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            255 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            259 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            263 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            267 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            271 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            275 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            279 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            283 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            287 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            291 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            295 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            299 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            303 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            307 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            311 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            315 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            319 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            323 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            327 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            331 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            335 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            339 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            343 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            347 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            351 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            355 4 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            359 4 <level id='3'/>0024 0 
+          </cell>
+          <cell>
+            363 4 <level id='3'/>0022 0 
+          </cell>
+          <cell>
+            367 2 <level id='3'/>0023 0 
+          </cell>
+          <cell>
+            369 5 <level id='3'/>0025 0 
+          </cell>
+          <cell>
+            374 2 <level id='3'/>0026 0 
+          </cell>
+          <cell>
+            376 2 <level id='3'/>0027 0 
+          </cell>
+          <cell>
+            378 4 <level id='3'/>0028 0 
+          </cell>
+          <cell>
+            382 4 <level id='3'/>0029 0 
+          </cell>
+          <cell>
+            386 2 <level id='3'/>0030 0 
+          </cell>
+          <cell>
+            388 2 <level id='3'/>0031 0 
+          </cell>
+          <cell>
+            390 4 <level id='3'/>0032 0 
+          </cell>
+          <cell>
+            394 4 <level id='3'/>0033 0 
+          </cell>
+          <cell>
+            398 1 <level id='3'/>0034 0 
+          </cell>
+          <cell>
+            399 3 <level id='3'/>0035 0 
+          </cell>
+          <cell>
+            402 4 <level id='3'/>0036 0 
+          </cell>
+          <cell>
+            406 4 <level id='3'/>0037 0 
+          </cell>
+          <cell>
+            410 2 <level id='3'/>0038 0 
+          </cell>
+          <cell>
+            412 1 <level id='3'/>0039 0 
+          </cell>
+          <cell>
+            413 5 <level id='3'/>0040 0 
+          </cell>
+          <cell>
+            418 4 <level id='3'/>0041 0 
+          </cell>
+          <cell>
+            422 2 <level id='3'/>0042 0 
+          </cell>
+          <cell>
+            424 2 <level id='3'/>0043 0 
+          </cell>
+          <cell>
+            426 3 <level id='3'/>0044 0 
+          </cell>
+          <cell>
+            429 5 <level id='3'/>0045 0 
+          </cell>
+          <cell>
+            434 2 <level id='3'/>0046 0 
+          </cell>
+          <cell>
+            436 2 <level id='3'/>0047 0 
+          </cell>
+          <cell>
+            438 4 <level id='3'/>0048 0 
+          </cell>
+          <cell>
+            442 3 <level id='3'/>0049 0 
+          </cell>
+          <cell>
+            445 3 <level id='3'/>0050 0 
+          </cell>
+          <cell>
+            448 2 <level id='3'/>0051 0 
+          </cell>
+          <cell>
+            450 4 <level id='3'/>0052 0 
+          </cell>
+          <cell>
+            454 4 <level id='3'/>0053 0 
+          </cell>
+          <cell>
+            458 1 <level id='3'/>0047 0 
+          </cell>
+          <cell>
+            459 2 <level id='3'/>0050 0 
+          </cell>
+          <cell>
+            461 5 <level id='3'/>0054 0 
+          </cell>
+          <cell>
+            466 4 <level id='3'/>0055 0 
+          </cell>
+          <cell>
+            470 2 <level id='3'/>0051 0 
+          </cell>
+          <cell>
+            472 1 <level id='3'/>0047 0 
+          </cell>
+          <cell>
+            473 5 <level id='3'/>0048 0 
+          </cell>
+          <cell>
+            478 3 <level id='3'/>0049 0 
+          </cell>
+          <cell>
+            481 2 <level id='3'/>0050 0 
+          </cell>
+          <cell>
+            483 2 <level id='3'/>0051 0 
+          </cell>
+          <cell>
+            485 4 <level id='3'/>0052 0 
+          </cell>
+          <cell>
+            489 5 <level id='3'/>0053 0 
+          </cell>
+          <cell>
+            494 2 <level id='3'/>0047 0 
+          </cell>
+          <cell>
+            496 1 <level id='3'/>0050 0 
+          </cell>
+          <cell>
+            497 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            501 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            505 4 <level id='3'/>0058 0 
+          </cell>
+          <cell>
+            509 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            513 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            517 4 <level id='3'/>0058 0 
+          </cell>
+          <cell>
+            521 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            525 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            529 4 <level id='3'/>0058 0 
+          </cell>
+          <cell>
+            533 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            537 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            541 4 <level id='3'/>0059 0 
+          </cell>
+          <cell>
+            545 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            549 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            553 4 <level id='3'/>0058 0 
+          </cell>
+          <cell>
+            557 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            561 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            565 4 <level id='3'/>0058 0 
+          </cell>
+          <cell>
+            569 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            573 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            577 4 <level id='3'/>0058 0 
+          </cell>
+          <cell>
+            581 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            585 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            589 4 <level id='3'/>0058 0 
+          </cell>
+          <cell>
+            593 4 <level id='3'/>0056 0 
+          </cell>
+          <cell>
+            597 4 <level id='3'/>0057 0 
+          </cell>
+          <cell>
+            601 1 <level id='3'/>0058 0 
+          </cell>
+          <cell>
+            602 3 <level id='3'/>0060 0 
+          </cell>
+          <cell>
+            605 4 <level id='3'/>0061 0 
+          </cell>
+          <cell>
+            609 4 <level id='3'/>0062 0 
+          </cell>
+          <cell>
+            613 1 <level id='3'/>0060 0 
+          </cell>
+          <cell>
+            614 3 <level id='3'/>0063 0 
+          </cell>
+          <cell>
+            617 4 <level id='3'/>0064 0 
+          </cell>
+          <cell>
+            621 4 <level id='3'/>0065 0 
+          </cell>
+          <cell>
+            625 1 <level id='3'/>0063 0 
+          </cell>
+          <cell>
+            626 3 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            629 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            633 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            637 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            641 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            645 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            649 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            653 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            657 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            661 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            665 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            669 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            673 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            677 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            681 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            685 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            689 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            693 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            697 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            701 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            705 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            709 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            713 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            717 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            721 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            725 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            729 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            733 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            737 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            741 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            745 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            749 4 <level id='3'/>0067 0 
+          </cell>
+          <cell>
+            753 4 <level id='3'/>0068 0 
+          </cell>
+          <cell>
+            757 4 <level id='3'/>0066 0 
+          </cell>
+          <cell>
+            761 4 <level id='3'/>0067 0 
+          </cell>
+          </cells>
+        <fx>
+          <Toonz_columnFx id='15'>
+            <params>
+              </params>
+            <ports>
+              </ports>
+            <numberId>
+              3 
+            </numberId>
+            <name>
+              char 
+            </name>
+            <fxId>
+              "" 
+            </fxId>
+            <opened>
+              0 
+            </opened>
+          </Toonz_columnFx>
+        </fx>
+      </levelColumn>
+      <levelColumn id='16'>
+        <status>
+          0 
+        </status>
+        <cells>
+          <cell>
+            0 125 <level id='4'/>0001 0 
+          </cell>
+          <cell>
+            125 18 <level id='4'/>0002 0 
+          </cell>
+          <cell>
+            143 15 <level id='4'/>0003 0 
+          </cell>
+          <cell>
+            158 18 <level id='4'/>0004 0 
+          </cell>
+          <cell>
+            176 233 <level id='4'/>0005 0 
+          </cell>
+          <cell>
+            409 9 <level id='4'/>0006 0 
+          </cell>
+          <cell>
+            418 9 <level id='4'/>0007 0 
+          </cell>
+          <cell>
+            427 169 <level id='4'/>0008 0 
+          </cell>
+          <cell>
+            596 12 <level id='4'/>0009 0 
+          </cell>
+          <cell>
+            608 12 <level id='4'/>0010 0 
+          </cell>
+          <cell>
+            620 145 <level id='4'/>0011 0 
+          </cell>
+          </cells>
+        <fx>
+          <Toonz_columnFx id='17'>
+            <params>
+              </params>
+            <ports>
+              </ports>
+            <numberId>
+              4 
+            </numberId>
+            <name>
+              front 
+            </name>
+            <fxId>
+              "" 
+            </fxId>
+            <opened>
+              0 
+            </opened>
+          </Toonz_columnFx>
+        </fx>
+      </levelColumn>
+      <levelColumn id='19'>
+        <status>
+          0 
+        </status>
+        <cells>
+          <cell>
+            0 116 <level id='5'/>0001 0 
+          </cell>
+          <cell>
+            116 91 <level id='5'/>0002 0 
+          </cell>
+          <cell>
+            207 162 <level id='5'/>0003 0 
+          </cell>
+          <cell>
+            369 40 <level id='5'/>0004 0 
+          </cell>
+          <cell>
+            409 9 <level id='5'/>0005 0 
+          </cell>
+          <cell>
+            418 9 <level id='5'/>0006 0 
+          </cell>
+          <cell>
+            427 70 <level id='5'/>0007 0 
+          </cell>
+          <cell>
+            497 105 <level id='5'/>0008 0 
+          </cell>
+          <cell>
+            602 12 <level id='5'/>0009 0 
+          </cell>
+          <cell>
+            614 12 <level id='5'/>0010 0 
+          </cell>
+          <cell>
+            626 139 <level id='5'/>0011 0 
+          </cell>
+          </cells>
+        <fx>
+          <Toonz_columnFx id='20'>
+            <params>
+              </params>
+            <ports>
+              </ports>
+            <numberId>
+              5 
+            </numberId>
+            <name>
+              light 
+            </name>
+            <fxId>
+              "" 
+            </fxId>
+            <opened>
+              0 
+            </opened>
+          </Toonz_columnFx>
+        </fx>
+      </levelColumn>
+      <levelColumn id='21'>
+        <status>
+          0 
+        </status>
+        <cells>
+          <cell>
+            0 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            2 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            4 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            6 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            8 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            10 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            12 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            14 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            16 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            18 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            20 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            22 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            24 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            26 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            28 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            30 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            32 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            34 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            36 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            38 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            40 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            42 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            44 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            46 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            48 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            50 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            52 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            54 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            56 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            58 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            60 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            62 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            64 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            66 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            68 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            70 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            72 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            74 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            76 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            78 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            80 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            82 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            84 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            86 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            88 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            90 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            92 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            94 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            96 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            98 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            100 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            102 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            104 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            106 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            108 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            110 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            112 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            114 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            116 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            118 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            120 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            122 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            124 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            126 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            128 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            130 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            132 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            134 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            136 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            138 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            140 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            142 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            144 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            146 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            148 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            150 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            152 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            154 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            156 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            158 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            160 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            162 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            164 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            166 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            168 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            170 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            172 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            174 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            176 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            178 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            180 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            182 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            184 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            186 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            188 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            190 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            192 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            194 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            196 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            198 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            200 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            202 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            204 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            206 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            208 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            210 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            212 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            214 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            216 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            218 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            220 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            222 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            224 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            226 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            228 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            230 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            232 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            234 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            236 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            238 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            240 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            242 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            244 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            246 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            248 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            250 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            252 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            254 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            256 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            258 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            260 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            262 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            264 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            266 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            268 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            270 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            272 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            274 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            276 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            278 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            280 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            282 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            284 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            286 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            288 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            290 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            292 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            294 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            296 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            298 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            300 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            302 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            304 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            306 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            308 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            310 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            312 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            314 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            316 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            318 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            320 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            322 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            324 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            326 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            328 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            330 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            332 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            334 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            336 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            338 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            340 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            342 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            344 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            346 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            348 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            350 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            352 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            354 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            356 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            358 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            360 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            362 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            364 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            366 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            368 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            370 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            372 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            374 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            376 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            378 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            380 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            382 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            384 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            386 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            388 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            390 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            392 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            394 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            396 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            398 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            400 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            402 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            404 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            406 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            408 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            410 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            412 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            414 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            416 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            418 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            420 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            422 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            424 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            426 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            428 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            430 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            432 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            434 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            436 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            438 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            440 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            442 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            444 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            446 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            448 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            450 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            452 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            454 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            456 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            458 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            460 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            462 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            464 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            466 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            468 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            470 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            472 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            474 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            476 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            478 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            480 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            482 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            484 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            486 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            488 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            490 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            492 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            494 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            496 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            498 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            500 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            502 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            504 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            506 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            508 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            510 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            512 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            514 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            516 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            518 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            520 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            522 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            524 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            526 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            528 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            530 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            532 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            534 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            536 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            538 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            540 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            542 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            544 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            546 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            548 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            550 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            552 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            554 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            556 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            558 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            560 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            562 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            564 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            566 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            568 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            570 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            572 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            574 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            576 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            578 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            580 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            582 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            584 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            586 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            588 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            590 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            592 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            594 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            596 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            598 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            600 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            602 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            604 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            606 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            608 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            610 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            612 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            614 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            616 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            618 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            620 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            622 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            624 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            626 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            628 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            630 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            632 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            634 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            636 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            638 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            640 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            642 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            644 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            646 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            648 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            650 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            652 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            654 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            656 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            658 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            660 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            662 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            664 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            666 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            668 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            670 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            672 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            674 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            676 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            678 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            680 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            682 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            684 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            686 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            688 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            690 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            692 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            694 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            696 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            698 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            700 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            702 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            704 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            706 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            708 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            710 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            712 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            714 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            716 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            718 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            720 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            722 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            724 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            726 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            728 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            730 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            732 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            734 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            736 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            738 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            740 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            742 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            744 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            746 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            748 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            750 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            752 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            754 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            756 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            758 2 <level id='6'/>0002 0 
+          </cell>
+          <cell>
+            760 2 <level id='6'/>0003 0 
+          </cell>
+          <cell>
+            762 2 <level id='6'/>0001 0 
+          </cell>
+          <cell>
+            764 1 <level id='6'/>0002 0 
+          </cell>
+          </cells>
+        <fx>
+          <Toonz_columnFx id='22'>
+            <params>
+              </params>
+            <ports>
+              </ports>
+            <numberId>
+              6 
+            </numberId>
+            <name>
+              grain 
+            </name>
+            <fxId>
+              "" 
+            </fxId>
+            <opened>
+              0 
+            </opened>
+          </Toonz_columnFx>
+        </fx>
+      </levelColumn>
+    </columns>
+    <pegbars>
+      <pegbar activeboth="yes" id="Camera1">
+        <parent handle="B" id="None" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <sx>
+          <default>
+            1 
+          </default>
+          </sx>
+        <sy>
+          <default>
+            1 
+          </default>
+          </sy>
+        <sc>
+          <default>
+            1 
+          </default>
+          </sc>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        <camera>
+          <cameraSize>
+            9 16 
+          </cameraSize>
+          <cameraRes>
+            1080 1920 
+          </cameraRes>
+          <cameraXPrevalence>
+            1 
+          </cameraXPrevalence>
+          <interestRect>
+            0 0 -1 -1 
+          </interestRect>
+          </camera>
+        </pegbar>
+      <pegbar id="Table">
+        <parent handle="B" id="None" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <sx>
+          <default>
+            1 
+          </default>
+          </sx>
+        <sy>
+          <default>
+            1 
+          </default>
+          </sy>
+        <sc>
+          <default>
+            1 
+          </default>
+          </sc>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        </pegbar>
+            <pegbar id="Col1">
+        <parent handle="B" id="Table" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        </pegbar>
+      <pegbar id="Col2">
+        <parent handle="B" id="Table" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        </pegbar>
+      <pegbar id="Col3">
+        <parent handle="B" id="Table" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        </pegbar>
+      <pegbar id="Col4">
+        <parent handle="B" id="Table" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        </pegbar>
+      <pegbar id="Col5">
+        <parent handle="B" id="Table" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        </pegbar>
+      <pegbar id="Col6">
+        <parent handle="B" id="Table" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        </pegbar>
+      <pegbar id="Col7">
+        <parent handle="B" id="Table" parentHandle="B">
+          </parent>
+        <isOpened>
+          0 
+        </isOpened>
+        <center>
+          0 0 0 0 
+        </center>
+        <status>
+          0 
+        </status>
+        <nodePos>
+          1.234e+09 5.678e+09 
+        </nodePos>
+        </pegbar>
+<grid_dimension>
+        1 
+      </grid_dimension>
+      </pegbars>
+    <fxnodes>
+      <internal>
+        <fxnode>
+        <STD_blurFx id='11'>
+          <params>
+            <value>
+              <default>
+                3
+              </default>
+              </value>
+            </params>
+          <ports>
+            <Source>
+              <Toonz_columnFx id='10'/>
+            </Source>
+            </ports>
+          <numberId>
+            2
+          </numberId>
+          <name>
+            Blur2
+          </name>
+          <fxId>
+            "Blur2"
+          </fxId>
+          <opened>
+            0
+          </opened>
+        </STD_blurFx>
+        </fxnode>
+        <fxnode>
+        <STD_blurFx id='18'>
+          <params>
+            <value>
+              <default>
+                1
+              </default>
+              </value>
+            </params>
+          <ports>
+            <Source>
+              <Toonz_columnFx id='17'/>
+            </Source>
+            </ports>
+          <numberId>
+            5
+          </numberId>
+          <name>
+            Blur5
+          </name>
+          <fxId>
+            "Blur5"
+          </fxId>
+          <opened>
+            0
+          </opened>
+        </STD_blurFx>
+        </fxnode>
+      </internal>
+      <terminal>
+        <fxnode>
+          <Toonz_columnFx id='8'/>
+        </fxnode>
+        <fxnode>
+          <STD_blurFx id='11'/>
+        </fxnode>
+        <fxnode>
+          <Toonz_columnFx id='13'/>
+        </fxnode>
+        <fxnode>
+          <Toonz_columnFx id='15'/>
+        </fxnode>
+        <fxnode>
+          <STD_blurFx id='18'/>
+        </fxnode>
+        <fxnode>
+          <Toonz_columnFx id='20'/>
+        </fxnode>
+        <fxnode>
+          <Toonz_columnFx id='22'/>
+        </fxnode>
+      </terminal>
+      <xsheet>
+        <Toonz_xsheetFx id='23'>
+          <params>
+            </params>
+          <ports>
+            </ports>
+          <numberId>
+            0 
+          </numberId>
+          <name>
+            Xsheet 
+          </name>
+          <fxId>
+            "" 
+          </fxId>
+          <opened>
+            0 
+          </opened>
+        </Toonz_xsheetFx>
+      </xsheet>
+      <output>
+        <Toonz_outputFx id='24'>
+          <params>
+            </params>
+          <ports>
+            <source>
+              <Toonz_xsheetFx id='23'/>
+            </source>
+            </ports>
+          <numberId>
+            0 
+          </numberId>
+          <name>
+            Output 
+          </name>
+          <fxId>
+            "" 
+          </fxId>
+          <opened>
+            0 
+          </opened>
+        </Toonz_outputFx>
+      </output>
+      <grid_dimension>
+        1 
+      </grid_dimension>
+      </fxnodes>
+    </xsheet>
+  </tnz>
