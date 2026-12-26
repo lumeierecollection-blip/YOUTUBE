@@ -1,0 +1,32 @@
+{
+ "slug": "dopamine-loop-dl5-missing",
+ "checked": "2026-12-26T02:14:01.444Z",
+ "ok": true,
+ "problems": [],
+ "claims": [
+  {
+   "beat": "M3",
+   "src": "HOEHNE25",
+   "status": "interpretation",
+   "ok": true,
+   "excerpt": "the fading affect bias (FAB) names the phenomenon",
+   "note": "the name of the effect, as the abstract introduces it"
+  },
+  {
+   "beat": "M4",
+   "src": "HOEHNE25",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "negative AMs' affect intensity fades more strongly and more rapidly over time than positive AMs' affect intensity",
+   "note": "'on average' in the abstract; 12,314 memories from 2,163 adults"
+  },
+  {
+   "beat": "M4",
+   "src": "HOEHNE25",
+   "status": "correlation",
+   "ok": true,
+   "excerpt": "A clear FAB was found for both subjective and calculated change",
+   "note": "the study's finding"
+  }
+ ]
+}
