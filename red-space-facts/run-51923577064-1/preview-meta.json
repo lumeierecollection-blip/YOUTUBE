@@ -1,0 +1,12 @@
+{
+  "channel": "red-space-facts",
+  "production_run": "run-51923577064-1",
+  "agent": "agent-red-space-facts",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-26T09:38:09.679Z",
+  "branch": "claude/preview-red-space-facts-perihelion",
+  "commit": "8aad147ae3068b01903c12a142afe10b55c5120e",
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51923577064#artifacts",
+  "error": "download too small or missing: https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg"
+}
