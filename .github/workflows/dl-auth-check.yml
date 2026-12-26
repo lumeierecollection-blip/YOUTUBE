@@ -1,0 +1,142 @@
+name: Dopamine Loop login check
+# Read-only (owner's ask, 26 Dec 2026): is DOPAMINE_LOOP_REFRESH set and does it reach @dopamineloop1? Prints yes/no only, writes nothing,
+# changes nothing on YouTube. Push a branch named dlauth/* to run.
+on:
+  push:
+    branches: ["dlauth/**"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: Check the Dopamine Loop login (yes/no only)
+        env:
+          DOPAMINE_LOOP_REFRESH: ${{ secrets.DOPAMINE_LOOP_REFRESH }}
+          DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID }}
+          DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET }}
+          CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+          CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+          CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          CHANNEL_05_CLIENT_ID: ${{ secrets.CHANNEL_05_CLIENT_ID }}
+          CHANNEL_05_CLIENT_SECRET: ${{ secrets.CHANNEL_05_CLIENT_SECRET }}
+          CHANNEL_06_CLIENT_ID: ${{ secrets.CHANNEL_06_CLIENT_ID }}
+          CHANNEL_06_CLIENT_SECRET: ${{ secrets.CHANNEL_06_CLIENT_SECRET }}
+          CHANNEL_07_CLIENT_ID: ${{ secrets.CHANNEL_07_CLIENT_ID }}
+          CHANNEL_07_CLIENT_SECRET: ${{ secrets.CHANNEL_07_CLIENT_SECRET }}
+          CHANNEL_08_CLIENT_ID: ${{ secrets.CHANNEL_08_CLIENT_ID }}
+          CHANNEL_08_CLIENT_SECRET: ${{ secrets.CHANNEL_08_CLIENT_SECRET }}
+          CHANNEL_09_CLIENT_ID: ${{ secrets.CHANNEL_09_CLIENT_ID }}
+          CHANNEL_09_CLIENT_SECRET: ${{ secrets.CHANNEL_09_CLIENT_SECRET }}
+          CHANNEL_10_CLIENT_ID: ${{ secrets.CHANNEL_10_CLIENT_ID }}
+          CHANNEL_10_CLIENT_SECRET: ${{ secrets.CHANNEL_10_CLIENT_SECRET }}
+          CHANNEL_11_CLIENT_ID: ${{ secrets.CHANNEL_11_CLIENT_ID }}
+          CHANNEL_11_CLIENT_SECRET: ${{ secrets.CHANNEL_11_CLIENT_SECRET }}
+          CHANNEL_12_CLIENT_ID: ${{ secrets.CHANNEL_12_CLIENT_ID }}
+          CHANNEL_12_CLIENT_SECRET: ${{ secrets.CHANNEL_12_CLIENT_SECRET }}
+          CHANNEL_13_CLIENT_ID: ${{ secrets.CHANNEL_13_CLIENT_ID }}
+          CHANNEL_13_CLIENT_SECRET: ${{ secrets.CHANNEL_13_CLIENT_SECRET }}
+          CHANNEL_14_CLIENT_ID: ${{ secrets.CHANNEL_14_CLIENT_ID }}
+          CHANNEL_14_CLIENT_SECRET: ${{ secrets.CHANNEL_14_CLIENT_SECRET }}
+          CHANNEL_15_CLIENT_ID: ${{ secrets.CHANNEL_15_CLIENT_ID }}
+          CHANNEL_15_CLIENT_SECRET: ${{ secrets.CHANNEL_15_CLIENT_SECRET }}
+          CHANNEL_16_CLIENT_ID: ${{ secrets.CHANNEL_16_CLIENT_ID }}
+          CHANNEL_16_CLIENT_SECRET: ${{ secrets.CHANNEL_16_CLIENT_SECRET }}
+          CHANNEL_17_CLIENT_ID: ${{ secrets.CHANNEL_17_CLIENT_ID }}
+          CHANNEL_17_CLIENT_SECRET: ${{ secrets.CHANNEL_17_CLIENT_SECRET }}
+          CHANNEL_18_CLIENT_ID: ${{ secrets.CHANNEL_18_CLIENT_ID }}
+          CHANNEL_18_CLIENT_SECRET: ${{ secrets.CHANNEL_18_CLIENT_SECRET }}
+          CHANNEL_19_CLIENT_ID: ${{ secrets.CHANNEL_19_CLIENT_ID }}
+          CHANNEL_19_CLIENT_SECRET: ${{ secrets.CHANNEL_19_CLIENT_SECRET }}
+          CHANNEL_20_CLIENT_ID: ${{ secrets.CHANNEL_20_CLIENT_ID }}
+          CHANNEL_20_CLIENT_SECRET: ${{ secrets.CHANNEL_20_CLIENT_SECRET }}
+          CHANNEL_21_CLIENT_ID: ${{ secrets.CHANNEL_21_CLIENT_ID }}
+          CHANNEL_21_CLIENT_SECRET: ${{ secrets.CHANNEL_21_CLIENT_SECRET }}
+          CHANNEL_22_CLIENT_ID: ${{ secrets.CHANNEL_22_CLIENT_ID }}
+          CHANNEL_22_CLIENT_SECRET: ${{ secrets.CHANNEL_22_CLIENT_SECRET }}
+          CHANNEL_23_CLIENT_ID: ${{ secrets.CHANNEL_23_CLIENT_ID }}
+          CHANNEL_23_CLIENT_SECRET: ${{ secrets.CHANNEL_23_CLIENT_SECRET }}
+          CHANNEL_24_CLIENT_ID: ${{ secrets.CHANNEL_24_CLIENT_ID }}
+          CHANNEL_24_CLIENT_SECRET: ${{ secrets.CHANNEL_24_CLIENT_SECRET }}
+          CHANNEL_25_CLIENT_ID: ${{ secrets.CHANNEL_25_CLIENT_ID }}
+          CHANNEL_25_CLIENT_SECRET: ${{ secrets.CHANNEL_25_CLIENT_SECRET }}
+          CHANNEL_26_CLIENT_ID: ${{ secrets.CHANNEL_26_CLIENT_ID }}
+          CHANNEL_26_CLIENT_SECRET: ${{ secrets.CHANNEL_26_CLIENT_SECRET }}
+          CHANNEL_27_CLIENT_ID: ${{ secrets.CHANNEL_27_CLIENT_ID }}
+          CHANNEL_27_CLIENT_SECRET: ${{ secrets.CHANNEL_27_CLIENT_SECRET }}
+          CHANNEL_28_CLIENT_ID: ${{ secrets.CHANNEL_28_CLIENT_ID }}
+          CHANNEL_28_CLIENT_SECRET: ${{ secrets.CHANNEL_28_CLIENT_SECRET }}
+          CHANNEL_29_CLIENT_ID: ${{ secrets.CHANNEL_29_CLIENT_ID }}
+          CHANNEL_29_CLIENT_SECRET: ${{ secrets.CHANNEL_29_CLIENT_SECRET }}
+          CHANNEL_30_CLIENT_ID: ${{ secrets.CHANNEL_30_CLIENT_ID }}
+          CHANNEL_30_CLIENT_SECRET: ${{ secrets.CHANNEL_30_CLIENT_SECRET }}
+          CHANNEL_31_CLIENT_ID: ${{ secrets.CHANNEL_31_CLIENT_ID }}
+          CHANNEL_31_CLIENT_SECRET: ${{ secrets.CHANNEL_31_CLIENT_SECRET }}
+          CHANNEL_32_CLIENT_ID: ${{ secrets.CHANNEL_32_CLIENT_ID }}
+          CHANNEL_32_CLIENT_SECRET: ${{ secrets.CHANNEL_32_CLIENT_SECRET }}
+          CHANNEL_33_CLIENT_ID: ${{ secrets.CHANNEL_33_CLIENT_ID }}
+          CHANNEL_33_CLIENT_SECRET: ${{ secrets.CHANNEL_33_CLIENT_SECRET }}
+          CHANNEL_34_CLIENT_ID: ${{ secrets.CHANNEL_34_CLIENT_ID }}
+          CHANNEL_34_CLIENT_SECRET: ${{ secrets.CHANNEL_34_CLIENT_SECRET }}
+          CHANNEL_35_CLIENT_ID: ${{ secrets.CHANNEL_35_CLIENT_ID }}
+          CHANNEL_35_CLIENT_SECRET: ${{ secrets.CHANNEL_35_CLIENT_SECRET }}
+          CHANNEL_36_CLIENT_ID: ${{ secrets.CHANNEL_36_CLIENT_ID }}
+          CHANNEL_36_CLIENT_SECRET: ${{ secrets.CHANNEL_36_CLIENT_SECRET }}
+          CHANNEL_37_CLIENT_ID: ${{ secrets.CHANNEL_37_CLIENT_ID }}
+          CHANNEL_37_CLIENT_SECRET: ${{ secrets.CHANNEL_37_CLIENT_SECRET }}
+          CHANNEL_38_CLIENT_ID: ${{ secrets.CHANNEL_38_CLIENT_ID }}
+          CHANNEL_38_CLIENT_SECRET: ${{ secrets.CHANNEL_38_CLIENT_SECRET }}
+          CHANNEL_39_CLIENT_ID: ${{ secrets.CHANNEL_39_CLIENT_ID }}
+          CHANNEL_39_CLIENT_SECRET: ${{ secrets.CHANNEL_39_CLIENT_SECRET }}
+          CHANNEL_40_CLIENT_ID: ${{ secrets.CHANNEL_40_CLIENT_ID }}
+          CHANNEL_40_CLIENT_SECRET: ${{ secrets.CHANNEL_40_CLIENT_SECRET }}
+          CHANNEL_41_CLIENT_ID: ${{ secrets.CHANNEL_41_CLIENT_ID }}
+          CHANNEL_41_CLIENT_SECRET: ${{ secrets.CHANNEL_41_CLIENT_SECRET }}
+          CHANNEL_42_CLIENT_ID: ${{ secrets.CHANNEL_42_CLIENT_ID }}
+          CHANNEL_42_CLIENT_SECRET: ${{ secrets.CHANNEL_42_CLIENT_SECRET }}
+          CHANNEL_43_CLIENT_ID: ${{ secrets.CHANNEL_43_CLIENT_ID }}
+          CHANNEL_43_CLIENT_SECRET: ${{ secrets.CHANNEL_43_CLIENT_SECRET }}
+          CHANNEL_44_CLIENT_ID: ${{ secrets.CHANNEL_44_CLIENT_ID }}
+          CHANNEL_44_CLIENT_SECRET: ${{ secrets.CHANNEL_44_CLIENT_SECRET }}
+          CHANNEL_45_CLIENT_ID: ${{ secrets.CHANNEL_45_CLIENT_ID }}
+          CHANNEL_45_CLIENT_SECRET: ${{ secrets.CHANNEL_45_CLIENT_SECRET }}
+          CHANNEL_46_CLIENT_ID: ${{ secrets.CHANNEL_46_CLIENT_ID }}
+          CHANNEL_46_CLIENT_SECRET: ${{ secrets.CHANNEL_46_CLIENT_SECRET }}
+          CHANNEL_47_CLIENT_ID: ${{ secrets.CHANNEL_47_CLIENT_ID }}
+          CHANNEL_47_CLIENT_SECRET: ${{ secrets.CHANNEL_47_CLIENT_SECRET }}
+          CHANNEL_48_CLIENT_ID: ${{ secrets.CHANNEL_48_CLIENT_ID }}
+          CHANNEL_48_CLIENT_SECRET: ${{ secrets.CHANNEL_48_CLIENT_SECRET }}
+          CHANNEL_49_CLIENT_ID: ${{ secrets.CHANNEL_49_CLIENT_ID }}
+          CHANNEL_49_CLIENT_SECRET: ${{ secrets.CHANNEL_49_CLIENT_SECRET }}
+          CHANNEL_50_CLIENT_ID: ${{ secrets.CHANNEL_50_CLIENT_ID }}
+          CHANNEL_50_CLIENT_SECRET: ${{ secrets.CHANNEL_50_CLIENT_SECRET }}
+          CHANNEL_51_CLIENT_ID: ${{ secrets.CHANNEL_51_CLIENT_ID }}
+          CHANNEL_51_CLIENT_SECRET: ${{ secrets.CHANNEL_51_CLIENT_SECRET }}
+          CHANNEL_52_CLIENT_ID: ${{ secrets.CHANNEL_52_CLIENT_ID }}
+          CHANNEL_52_CLIENT_SECRET: ${{ secrets.CHANNEL_52_CLIENT_SECRET }}
+          CHANNEL_53_CLIENT_ID: ${{ secrets.CHANNEL_53_CLIENT_ID }}
+          CHANNEL_53_CLIENT_SECRET: ${{ secrets.CHANNEL_53_CLIENT_SECRET }}
+          CHANNEL_54_CLIENT_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+          CHANNEL_54_CLIENT_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+          CHANNEL_55_CLIENT_ID: ${{ secrets.CHANNEL_55_CLIENT_ID }}
+          CHANNEL_55_CLIENT_SECRET: ${{ secrets.CHANNEL_55_CLIENT_SECRET }}
+          CHANNEL_56_CLIENT_ID: ${{ secrets.CHANNEL_56_CLIENT_ID }}
+          CHANNEL_56_CLIENT_SECRET: ${{ secrets.CHANNEL_56_CLIENT_SECRET }}
+          CHANNEL_57_CLIENT_ID: ${{ secrets.CHANNEL_57_CLIENT_ID }}
+          CHANNEL_57_CLIENT_SECRET: ${{ secrets.CHANNEL_57_CLIENT_SECRET }}
+          CHANNEL_58_CLIENT_ID: ${{ secrets.CHANNEL_58_CLIENT_ID }}
+          CHANNEL_58_CLIENT_SECRET: ${{ secrets.CHANNEL_58_CLIENT_SECRET }}
+          CHANNEL_59_CLIENT_ID: ${{ secrets.CHANNEL_59_CLIENT_ID }}
+          CHANNEL_59_CLIENT_SECRET: ${{ secrets.CHANNEL_59_CLIENT_SECRET }}
+          CHANNEL_60_CLIENT_ID: ${{ secrets.CHANNEL_60_CLIENT_ID }}
+          CHANNEL_60_CLIENT_SECRET: ${{ secrets.CHANNEL_60_CLIENT_SECRET }}
+        run: node platform/channels/dopamine-loop/auth-check.mjs
