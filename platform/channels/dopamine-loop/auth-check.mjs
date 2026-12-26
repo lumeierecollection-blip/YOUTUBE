@@ -11,7 +11,7 @@ if (raw.startsWith("{")) { try { const j = JSON.parse(raw); tok = j.refresh_toke
 else say("secret format", "plain token");
 const clients = [];
 if (own.client_id && own.client_secret) clients.push(["the secret's own client", own]);
-if (process.env.DOPAMINE_LOOP_CLIENT_ID && process.env.DOPAMINE_LOOP_CLIENT_SECRET) clients.push(["DOPAMINE_LOOP_CLIENT_ID", { client_id: process.env.DOPAMINE_LOOP_CLIENT_ID, client_secret: process.env.DOPAMINE_LOOP_CLIENT_SECRET }]);
+if (process.env.DOPAMINE_LOOP_CLIENT_ID && process.env.DOPAMINE_LOOP_CLIENT_SECRET) clients.push(["DOPAMINE_LOOP_ID and DOPAMINE_LOOP_SECRET", { client_id: process.env.DOPAMINE_LOOP_CLIENT_ID, client_secret: process.env.DOPAMINE_LOOP_CLIENT_SECRET }]);
 for (let n = 1; n <= 60; n++) { const k = String(n).padStart(2, "0"), id = process.env[`CHANNEL_${k}_CLIENT_ID`], sec = process.env[`CHANNEL_${k}_CLIENT_SECRET`]; if (id && sec && !clients.some(([, c]) => c.client_id === id)) clients.push([`CHANNEL_${k} client`, { client_id: id, client_secret: sec }]); }
 say("OAuth clients to try", clients.length);
 for (const [name, c] of clients) {

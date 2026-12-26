@@ -17,8 +17,8 @@ jobs:
       - name: Check the Dopamine Loop login (yes/no only)
         env:
           DOPAMINE_LOOP_REFRESH: ${{ secrets.DOPAMINE_LOOP_REFRESH }}
-          DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID }}
-          DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET }}
+          DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_ID }}
+          DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_SECRET }}
           CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
           CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
           CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
