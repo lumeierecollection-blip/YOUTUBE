@@ -1,0 +1,86 @@
+[
+  {
+    "claim_id": "E1",
+    "claim": "The brain makes up about 2% of body weight.",
+    "source_id": "smithsonian-brain",
+    "source_url": "https://humanorigins.si.edu/education/fun-facts/our-big-hungry-brain",
+    "published": "n.d.",
+    "excerpt": "your brain makes up about 2% of your body weight",
+    "confidence": "high",
+    "context": "Museum education page.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "E2",
+    "claim": "The brain uses about 20-25% of the body's energy for its basic activity.",
+    "source_id": "smithsonian-brain",
+    "source_url": "https://humanorigins.si.edu/education/fun-facts/our-big-hungry-brain",
+    "published": "n.d.",
+    "excerpt": "uses about 20-25% of your body’s total energy, just for its basic activity",
+    "confidence": "high",
+    "context": "Museum education page; figure widely cited.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "E3",
+    "claim": "Most brain energy is used on synaptic transmission.",
+    "source_id": "harris2012",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaptic%20energy%20use%20and%20supply%22&format=json&resultType=core",
+    "published": "2012",
+    "excerpt": "Most brain energy is used on synaptic transmission",
+    "confidence": "high",
+    "context": "Review in Neuron.",
+    "contradictory_evidence": [],
+    "editorial_status": "established_fact"
+  },
+  {
+    "claim_id": "E4",
+    "claim": "In a model of the cerebral cortex, half of the signalling energy goes to postsynaptic glutamate receptors.",
+    "source_id": "howarth2012",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+    "published": "2012",
+    "excerpt": "In cerebral cortex, most signaling energy (50%) is used on postsynaptic glutamate receptors",
+    "confidence": "medium",
+    "context": "Model estimate for cortical grey matter; the cerebellum splits differently (22% on receptors).",
+    "contradictory_evidence": [],
+    "editorial_status": "hypothesis"
+  },
+  {
+    "claim_id": "E5",
+    "claim": "In the same model, 21% of signalling energy goes to action potentials.",
+    "source_id": "howarth2012",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+    "published": "2012",
+    "excerpt": "21% is used on action potentials",
+    "confidence": "medium",
+    "context": "Model estimate.",
+    "contradictory_evidence": [],
+    "editorial_status": "hypothesis"
+  },
+  {
+    "claim_id": "E6",
+    "claim": "In the same model, 20% goes to resting potentials.",
+    "source_id": "howarth2012",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+    "published": "2012",
+    "excerpt": "20% on resting potentials",
+    "confidence": "medium",
+    "context": "Model estimate.",
+    "contradictory_evidence": [],
+    "editorial_status": "hypothesis"
+  },
+  {
+    "claim_id": "E7",
+    "claim": "In the same model, 5% goes to presynaptic transmitter release.",
+    "source_id": "howarth2012",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core",
+    "published": "2012",
+    "excerpt": "5% on presynaptic transmitter release",
+    "confidence": "medium",
+    "context": "Model estimate; transmitter recycling is a further 4%.",
+    "contradictory_evidence": [],
+    "editorial_status": "hypothesis"
+  }
+]
