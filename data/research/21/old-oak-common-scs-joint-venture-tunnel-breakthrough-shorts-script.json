@@ -1,0 +1,72 @@
+{
+  "channel_id": "21",
+  "topic_slug": "old-oak-common-scs-joint-venture-tunnel-breakthrough",
+  "format": "shorts",
+  "hook": "Engineers just carved two massive tunnels through 100,000 tonnes of clay.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "Engineers just carved two massive tunnels through 100,000 tonnes of clay.",
+      "visual_cue": "Wide shot of the underground tunnel construction site in West London.",
+      "sfx_cue": "Low mechanical hum of a tunnel boring operation.",
+      "b_roll": [
+        "Aerial footage of the Old Oak Common construction site"
+      ],
+      "text_overlay": {
+        "text": "100,000 Tonnes Excavated"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "In November 2026, the Skanska Costain Strabag Joint Venture finished two 360-meter sprayed concrete lined tunnels. How did they manage this under West London?",
+      "visual_cue": "Graphic showing the route from Victoria Road to Old Oak Common.",
+      "sfx_cue": "Sound of construction site activity.",
+      "b_roll": [
+        "Technical diagram of the High Speed Two tunnel route"
+      ],
+      "text_overlay": {
+        "text": "360-Meter Tunnels Completed"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "This tunnel work is just a small part of the £4.3bn Old Oak Common station.",
+      "visual_cue": "Close up of a construction worker inspecting the concrete tunnel wall.",
+      "sfx_cue": "Echoing sound of a construction site.",
+      "b_roll": [
+        "Close up of sprayed concrete tunnel lining"
+      ],
+      "text_overlay": {
+        "text": "£4.3bn Project Budget"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "Crews used sprayed concrete to excavate 100,000 tonnes of London clay for the twin tunnels. These tunnels link the Victoria Road crossover box to the High Speed Two station site.",
+      "visual_cue": "Time-lapse of the tunnel breakthrough point.",
+      "sfx_cue": "Sound of heavy machinery finishing a task.",
+      "b_roll": [
+        "Time-lapse of tunnel boring progress"
+      ],
+      "text_overlay": {
+        "text": "UK's Largest New Build Station"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The Skanska Costain Strabag Joint Venture finished these tunnels for the £4.3bn station in London.",
+      "visual_cue": "Static shot of the finished tunnel entrance.",
+      "sfx_cue": "Fading mechanical noise.",
+      "b_roll": [
+        "Static view of the tunnel entrance"
+      ],
+      "text_overlay": {
+        "text": "£4.3bn Investment"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.buildnews.co.uk/hs2-breakthrough-links-old-oak-common-to-high-speed-railway",
+    "https://www.newcivilengineer.com/in-depth/the-uncommon-challenges-of-constructing-the-uks-largest-new-build-station-23-12-2026"
+  ]
+}

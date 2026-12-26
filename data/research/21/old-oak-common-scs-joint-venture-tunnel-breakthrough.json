@@ -1,0 +1,73 @@
+{
+  "topic_slug": "old-oak-common-scs-joint-venture-tunnel-breakthrough",
+  "strongest_angle": "Investigating the £4.3bn Old Oak Common station scheme and the successful breakthrough of two 360m sprayed concrete lined tunnels in West London constructed by the Skanska Costain Strabag Joint Venture after excavating 100,000 tonnes of London clay.",
+  "key_facts": [
+    {
+      "fact": "In November 2026, the Skanska Costain Strabag Joint Venture completed two 360-meter sprayed concrete lined tunnels connecting the Victoria Road crossover box to the Old Oak Common station box in West London.",
+      "source_url": "https://www.buildnews.co.uk/hs2-breakthrough-links-old-oak-common-to-high-speed-railway",
+      "source_name": "Build News",
+      "confidence": "high"
+    },
+    {
+      "fact": "The tunnel mining teams successfully excavated 100,000 tonnes of London clay during the construction of the twin 360-meter mined tunnels for the High Speed Two project.",
+      "source_url": "https://www.buildnews.co.uk/hs2-breakthrough-links-old-oak-common-to-high-speed-railway",
+      "source_name": "Build News",
+      "confidence": "high"
+    },
+    {
+      "fact": "The Old Oak Common station scheme in West London is valued at £4.3bn and represents the UK's largest new build station project.",
+      "source_url": "https://www.newcivilengineer.com/in-depth/the-uncommon-challenges-of-constructing-the-uks-largest-new-build-station-23-12-2026",
+      "source_name": "New Civil Engineer",
+      "confidence": "high"
+    },
+    {
+      "fact": "Skanska Costain STRABAG Joint Venture completed the twin 360m mined tunnels linking the Victoria Road crossover box with Old Oak Common station in west London.",
+      "source_url": "https://tunnellingjournal.com/mined-tunnel-breakthroughs-connect-hs2-to-old-oak-common-station",
+      "source_name": "The Tunnelling Journal",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Tunnel length",
+      "value": 360,
+      "unit": "meters",
+      "source_url": "https://www.buildnews.co.uk/hs2-breakthrough-links-old-oak-common-to-high-speed-railway"
+    },
+    {
+      "label": "Excavated material",
+      "value": 100000,
+      "unit": "tonnes",
+      "source_url": "https://www.buildnews.co.uk/hs2-breakthrough-links-old-oak-common-to-high-speed-railway"
+    },
+    {
+      "label": "Station scheme budget",
+      "value": 4300000000,
+      "unit": "GBP",
+      "source_url": "https://www.newcivilengineer.com/in-depth/the-uncommon-challenges-of-constructing-the-uks-largest-new-build-station-23-12-2026"
+    }
+  ],
+  "quotes": [],
+  "named_entities": [
+    {
+      "name": "Skanska Costain Strabag Joint Venture",
+      "kind": "organization"
+    },
+    {
+      "name": "Old Oak Common",
+      "kind": "place"
+    },
+    {
+      "name": "Victoria Road crossover box",
+      "kind": "object"
+    },
+    {
+      "name": "West London",
+      "kind": "place"
+    },
+    {
+      "name": "High Speed Two",
+      "kind": "organization"
+    }
+  ]
+}
