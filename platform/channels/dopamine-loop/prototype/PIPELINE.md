@@ -13,7 +13,7 @@ GitHub only and pushes the MP4 and the review package to the branch `claude/dlpr
 | Stage | Tool | Files |
 |---|---|---|
 | Script, claims check | Node; PubMed abstract fetched on each run | `platform/longform/v2/episodes/dopamine-loop-proto-compare.mjs`, `platform/longform/v2/dopamine-loop/verify-claims.mjs` |
-| Narration | Gemini (Sulafat voice), one take, cached by script text, so every render reuses the same take | `platform/longform/v2/make-voice.mjs` |
+| Narration | Gemini (Sulafat voice), the whole script read in one request and played back as that single uncut take: no trimming, no added gaps, no speed change (owner, 26 Dec 2026). Cached by script text, so every render reuses it | `platform/longform/v2/make-voice.mjs`, `continuous: true` in the episode |
 | Timeline | word timings -> beats, shots, word cues | `prototype/timeline-only.mjs` (uses `pilots/timeline.mjs`) |
 | Drawings (cels) | Node canvas (`@napi-rs/canvas` 1.2.1): painted bedroom plate, the character, the symbolism layer, light, grain | `prototype/art/*.mjs`, `prototype/film.mjs`, `prototype/cels.mjs` |
 | Exposure sheet and effects | OpenToonz 1.8.0 scene written from the sheet: six columns (background sharp, background soft with blur, symbolism with blur, person, light, grain) | `prototype/opentoonz/write-scene.py`, `prototype/opentoonz/template.tnz` |

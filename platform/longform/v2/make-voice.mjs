@@ -65,12 +65,17 @@ for (const [gi, group] of groups.entries()) {
     const n = tok(b.vo).length, a0 = Math.round((idx / allTok) * words.length), a1 = Math.max(a0 + 1, Math.round(((idx + n) / allTok) * words.length));
     idx += n; const ws = words.slice(a0, a1); spans.push({ b, first: ws[0].start, last: ws[ws.length - 1].end, ws });
   }
+  // the whole take, uncut, for episodes that play the narration as one continuous read (episode.continuous)
+  run("ffmpeg", ["-y", "-v", "error", "-i", lev, "-ar", "48000", "-ac", "1", join(OUT, `section${gi}.take.wav`)]);
+  const takeBeats = [];
   for (const [k, s] of spans.entries()) {
     const t0 = k === 0 ? 0 : (spans[k - 1].last + s.first) / 2, t1 = k === spans.length - 1 ? total : (s.last + spans[k + 1].first) / 2;
+    takeBeats.push({ id: s.b.id, t0: +t0.toFixed(3), t1: +t1.toFixed(3) });
     const mp3 = join(OUT, `${s.b.id}.mp3`);
     run("ffmpeg", ["-y", "-v", "error", "-ss", t0.toFixed(3), "-to", t1.toFixed(3), "-i", lev, "-ar", "24000", "-ac", "1", "-b:a", "160k", mp3]);
     writeFileSync(join(OUT, `${s.b.id}.words.json`), JSON.stringify({ version: 1, source: `${r.engine} section ${gi}`, words: s.ws.map((x) => ({ ...x, start: +(x.start - t0).toFixed(3), end: +(x.end - t0).toFixed(3) })) }));
   }
+  writeFileSync(join(OUT, `section${gi}.take.json`), JSON.stringify({ file: `section${gi}.take.wav`, seconds: +total.toFixed(3), beats: takeBeats }, null, 1));
   await new Promise((s) => setTimeout(s, 20000)); // breathe between takes to stay under the per-minute quota
   log.sections.push({ gi, engine: r.engine, beats: group.map((b) => b.id), words: allTok, seconds: +total.toFixed(1), wpm: Math.round(allTok / (total / 60)) });
   console.log(`section ${gi}: ${r.engine}, ${allTok} words, ${total.toFixed(1)} s (${Math.round(allTok / (total / 60))} wpm), beats ${group.map((b) => b.id).join(",")}`);

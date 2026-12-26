@@ -23,6 +23,7 @@ function align(words, wd) {
 }
 
 export function buildTimeline(ep, { voiceDir, preview = false, trimDir = null }) {
+  if (ep.continuous && !preview) return continuousTimeline(ep, voiceDir);
   const beats = ep.beats.map((b) => ({ ...b }));
   // pass 1: the take's words and the silence to trim off each line
   for (const b of beats) {
@@ -56,3 +57,29 @@ export function buildTimeline(ep, { voiceDir, preview = false, trimDir = null })
   return { total: +total.toFixed(4), shots, beats: beats.map((b) => ({ id: b.id, vo: b.vo, start: +b._start.toFixed(4), len: +b._len.toFixed(4), voice: b._voice || null, voice_trim: b._trim || null, sound: b.sound || null, words: b._words })), bed_rel_db: ep.sound?.bed_rel_db ?? -24, tempo: +tempo.toFixed(4) };
 }
 export const shotAt = (tl, time) => tl.shots.find((s) => time >= s.start && time < s.end) || tl.shots[tl.shots.length - 1];
+
+// One continuous take, played exactly as it was read (owner's rule, 26 Dec 2026: "one run, one whole thing read properly and not
+// multiple patched up sentences"): no trimming, no added gaps, no speed change. Beats and shots start where each line starts inside the
+// take; only silence before the first word (lead) and after the last (tail, long enough for the Short's minimum length) is added.
+function continuousTimeline(ep, voiceDir) {
+  const tj = join(voiceDir, "section0.take.json");
+  if (!existsSync(tj)) throw new Error("continuous episode needs section0.take.json (a take recorded by make-voice with the uncut file)");
+  const take = JSON.parse(readFileSync(tj, "utf8"));
+  if (take.beats.length !== ep.beats.length) throw new Error(`the take covers ${take.beats.length} of ${ep.beats.length} lines; a continuous episode must be read in one take`);
+  const lead = ep.lead ?? 0.4, tail = Math.max(ep.tail ?? 1.5, (ep.min_s ?? 0) - lead - take.seconds), total = lead + take.seconds + tail;
+  if (total > (ep.max_s ?? 30) + 0.01) throw new Error(`the take runs ${take.seconds.toFixed(2)} s, past the ${ep.max_s ?? 30} s limit; re-record or shorten the script (the take is never sped up)`);
+  const beats = ep.beats.map((b, i) => { const tb = take.beats[i], wd = JSON.parse(readFileSync(join(voiceDir, `${b.id}.words.json`), "utf8")).words;
+    const words = align(tok(b.vo), wd); return { ...b, _start: lead + tb.t0, _len: (tb.t1 - tb.t0) + (i === ep.beats.length - 1 ? tail : 0), _words: words }; });
+  const wordTime = (b, cue) => { const want = clean(cue.w); let n = cue.n ?? 0; for (const w of b._words) if (clean(w.text) === want) { if (n-- === 0) return w.start + (cue.o ?? 0); } throw new Error(`${b.id}: word cue "${cue.w}" not in "${b.vo}"`); };
+  const at = (b, v) => (v == null ? 0 : typeof v === "number" ? v : wordTime(b, v));
+  const shots = [];
+  for (const b of beats) b.shots.forEach((s, k) => {
+    const from = at(b, s.from), next = b.shots[k + 1], to = next ? at(b, next.from) : b._len;
+    const cues = Object.fromEntries(Object.entries(s.cues || {}).map(([name, c]) => [name, +(at(b, c) - from).toFixed(3)]));
+    shots.push({ id: s.id, beat: b.id, set: s.set, start: +(b._start + from).toFixed(4), end: +(b._start + to).toFixed(4), len: +(to - from).toFixed(4), cues,
+      words: b._words.map((w) => ({ text: w.text, start: +(w.start - from).toFixed(3), end: +(w.end - from).toFixed(3) })) });
+  });
+  return { total: +total.toFixed(4), continuous: true, take: take.file, shots,
+    beats: beats.map((b, i) => ({ id: b.id, vo: b.vo, start: +b._start.toFixed(4), len: +b._len.toFixed(4), voice: i === 0 ? join(voiceDir, take.file) : null, voice_trim: null, sound: b.sound || null, words: b._words })),
+    bed_rel_db: ep.sound?.bed_rel_db ?? -24, tempo: 1 };
+}
