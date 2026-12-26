@@ -75,6 +75,10 @@ jobs:
           D=${{ steps.req.outputs.dir }}; P=${{ steps.req.outputs.page }}
           case "$P" in stills) PG=tools/film-builder/stills.html ;; pitch) PG=tools/rl-fullframe/pitch.html ;; geo) PG=tools/geo-page/geo.html ;; esac
           python tools/hp-assemble/assemble.py "$D/script.json" "$D/plan-events.json" work/film "$PG"
+      - name: Voice audition (optional, production/<ID>/voice-audition.json; measurements only, a person must listen)
+        run: |
+          D=${{ steps.req.outputs.dir }}
+          if [ -f "$D/voice-audition.json" ]; then python tools/voice/audition.py "$D/voice-audition.json" work/audition || echo "AUDITION FAILED"; fi
       - name: Render with OpenFilm
         working-directory: work/film
         env: { OPENFILM_NO_BROWSER: "1" }
@@ -103,6 +107,21 @@ jobs:
         run: |
           D=${{ steps.req.outputs.dir }}
           if [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
+      - name: Asset sheet (every fetched image, for provenance review)
+        run: |
+          ls work/film/assets/*.jpg work/film/assets/*.png work/film/assets/*.JPG work/film/assets/*.jpeg 2>/dev/null > work/assets.txt || true
+          if [ -s work/assets.txt ]; then python - <<'PY' || echo "ASSET SHEET FAILED"
+          from PIL import Image, ImageDraw
+          fs = [l.strip() for l in open("work/assets.txt") if l.strip()]
+          cols, cw, ch = 4, 480, 360
+          sheet = Image.new("RGB", (cols * cw, ((len(fs) + cols - 1) // cols) * (ch + 30)), (20, 20, 20))
+          for i, f in enumerate(fs):
+              im = Image.open(f).convert("RGB"); im.thumbnail((cw - 10, ch - 10))
+              x, y = (i % cols) * cw, (i // cols) * (ch + 30)
+              sheet.paste(im, (x + 5, y + 5)); ImageDraw.Draw(sheet).text((x + 8, y + ch + 6), f.split("/")[-1], fill=(255, 255, 255))
+          sheet.save("work/assets-sheet.jpg", quality=85)
+          PY
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -129,7 +148,8 @@ jobs:
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
           O=work/sealed-src; mkdir -p "$O"
-          for f in work/film/film.mp4 work/film/assemble-report.json work/film/words.json work/film/assets/voice.vtt work/film/assets/provenance.json work/mix/levels.json work/visual-clean.json work/pitch-fill.json work/gates.json work/sheet.jpg work/thumb.jpg work/render.txt; do if [ -f "$f" ]; then cp "$f" "$O/"; fi; done
+          for f in work/film/film.mp4 work/film/assemble-report.json work/film/words.json work/film/assets/voice.vtt work/film/assets/provenance.json work/mix/levels.json work/visual-clean.json work/pitch-fill.json work/gates.json work/sheet.jpg work/thumb.jpg work/thumb-vertical.jpg work/assets-sheet.jpg work/film/assets/boxes.js work/render.txt; do if [ -f "$f" ]; then cp "$f" "$O/"; fi; done
+          cp work/audition/* "$O/" 2>/dev/null || true
           cp work/mix/*.mp3 "$O/" 2>/dev/null || true; cp work/measure/*.json "$O/" 2>/dev/null || true
           bash platform/seven/seal.sh "$O" work/sealed "${{ steps.req.outputs.id }}"
           bash platform/seven/publish-data.sh work/sealed "produce/${{ steps.req.outputs.id }}/${{ github.run_id }}" "produce ${{ steps.req.outputs.id }} run ${{ github.run_id }} (sealed)"

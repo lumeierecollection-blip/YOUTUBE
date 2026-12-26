@@ -1,0 +1,28 @@
+{
+ "note": "Cuts and marks fire on spoken words so each shot lands on the words it illustrates (Moon formula item 6). SFX kept sparse: soft whooshes on a few cuts, one tick per number; drone far under the voice.",
+ "events": [
+  {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+  {"name": "one", "beat": "b1", "word": "one", "sfx": "tick"},
+  {"name": "leaving", "beat": "b1", "word": "Leaving", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "four", "beat": "b1", "word": "four", "sfx": "tick"},
+  {"name": "six", "beat": "b1", "word": "six", "sfx": "tick"},
+  {"name": "fifteen", "beat": "b1", "word": "fifteen", "sfx": "tick"},
+  {"name": "b2", "at_beat_start": "b2", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "ftc", "beat": "b2", "word": "Federal"},
+  {"name": "alleged", "beat": "b2", "word": "alleged"},
+  {"name": "y2023", "beat": "b2", "word": "2023"},
+  {"name": "b3", "at_beat_start": "b3", "offset": -0.05},
+  {"name": "littered", "beat": "b3", "word": "littered"},
+  {"name": "accidental", "beat": "b3", "word": "accidental"},
+  {"name": "b4", "at_beat_start": "b4", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "settled", "beat": "b4", "word": "settled"},
+  {"name": "two", "beat": "b4", "word": "two", "sfx": "tick"},
+  {"name": "admitting", "beat": "b4", "word": "admitting"},
+  {"name": "b5", "at_beat_start": "b5", "offset": -0.05, "sfx": "whoosh"},
+  {"name": "complaint", "beat": "b5", "word": "complaint"},
+  {"name": "name", "beat": "b5", "word": "name"},
+  {"name": "iliad", "beat": "b5", "word": "Iliad"},
+  {"name": "homers", "beat": "b5", "word": "Homer's", "offset": -0.05},
+  {"name": "war", "beat": "b5", "word": "war"}
+ ]
+}

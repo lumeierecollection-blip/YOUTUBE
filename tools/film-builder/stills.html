@@ -8,6 +8,7 @@
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
 <script src="data.js"></script>
+<script src="assets/boxes.js"></script>
 <script src="shots.js"></script>
 <script>
 // Stills / document explainer page for OpenFilm. Reads window.TIMING (narrator) and window.SHOTS (production/<ID>/shots.js).
@@ -72,10 +73,46 @@
     return [rect[0] + (fx * im.naturalWidth - m.bx) / m.bw * rect[2], rect[1] + (fy * im.naturalHeight - m.by) / m.bh * rect[3]];
   }
 
+  // Original data graphic (no image): two columns, the left value and each right row pop in on their spoken words.
+  function drawCompare(s, t) {
+    const L = s.left || {}, R = s.right || {};
+    const drift = 1 + 0.03 * ease(clamp((t - s.t0) / Math.max(0.1, s.t1 - s.t0)));
+    g.fillStyle = s.bg || "#0d0d10"; g.fillRect(0, 0, W, H);
+    const grd = g.createRadialGradient(W / 2, 760, 80, W / 2, 760, 900);
+    grd.addColorStop(0, "rgba(255,255,255,0.07)"); grd.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(W / 2, 800); g.scale(drift, drift); g.translate(-W / 2, -800);
+    const cx = [W * 0.27, W * 0.71], top = s.top || 470;
+    const pop = (at, fn) => { const a = at === undefined ? s.t0 : T(at); if (t < a) return; const k = backOut((t - a) / 0.35);
+      g.save(); fn(Math.max(0.05, k)); g.restore(); };
+    text(L.label || "", cx[0], top, 50, { weight: 800, color: "rgba(255,255,255,0.75)", stroke: 0, shadow: 0 });
+    text(R.label || "", cx[1], top, 50, { weight: 800, color: "rgba(255,255,255,0.75)", stroke: 0, shadow: 0 });
+    g.fillStyle = "rgba(255,255,255,0.22)"; g.fillRect(W * 0.47, top - 40, 3, 760 * clamp((t - s.t0) / 0.5));
+    pop(L.at, k => { g.translate(cx[0], top + 300); g.scale(k, k);
+      text(L.value || "", 0, 0, fitSize(L.value || "", 230, W * 0.4, 900), { weight: 900, color: "#ffd400", stroke: 12 });
+      text(L.sub || "", 0, 150, 58, { weight: 800, color: "#fff", stroke: 6 }); });
+    (R.rows || []).forEach((r, i) => pop(r.at, k => { const y = top + 150 + i * 200; g.translate(cx[1], y); g.scale(k, k);
+      const [num, ...rest] = String(r.text).split(" ");
+      text(num, 0, 0, 150, { weight: 900, color: "#ffd400", stroke: 10 });
+      text(rest.join(" "), 0, 100, 52, { weight: 800, color: "#fff", stroke: 6 }); }));
+    g.restore();
+    if (s.source) text(s.source, W / 2, s.sourceY || 1330, fitSize(s.source, 28, W - 2 * SAFE - 60, 700), { weight: 700, color: "rgba(255,255,255,0.7)", stroke: 0, shadow: 0 });
+  }
+
   function drawShot(s, t) {
+    if (s.kind === "compare") return drawCompare(s, t);
     const im = imgs[s.src];
     const u = ease(clamp((t - s.t0) / Math.max(0.1, s.t1 - s.t0)));
-    const b0 = s.box || [0, 0, 1, 1], b1 = s.box2 || b0;
+    let b0 = s.box || [0, 0, 1, 1], b1 = s.box2 || b0;
+    // focus: "<asset id>:<mark>" frames the found phrase (assets/boxes.js) at focusW of the image width, then pushes in by zoom
+    const fm = s.focus && (window.BOXES || {})[s.focus];
+    if (fm && fm.length) {
+      const r = fm[0], cx = r[0] + r[2] / 2 + (s.focusDx || 0), cy = r[1] + r[3] / 2;
+      const ra = (s.layout === "card" ? Math.round(W * (s.cardW || 0.78)) / (s.cardH || 1060) : W / H);
+      const mk = fw => { const fh = Math.min(1, fw * im.naturalWidth / ra / im.naturalHeight);
+        return [clamp(cx - fw / 2, 0, 1 - fw), clamp(cy - fh / 2, 0, Math.max(0, 1 - fh)), fw, fh]; };
+      b0 = mk(s.focusW || 0.6); b1 = mk((s.focusW || 0.6) * (1 - (s.zoom === undefined ? 0.07 : s.zoom)));
+    }
     const box = b0.map((v, i) => lerp(v, b1[i], u));
     const layout = s.layout || "full";
     let rect = [0, 0, W, H];
@@ -111,16 +148,23 @@
   function drawMarks(s, t, m, rect, im) {
     for (const h of s.highlights || []) {
       const a = T(h.at); if (t < a) continue;
-      const k = ease(clamp((t - a) / 0.45));
-      const [x0, y0] = toScreen(m, rect, im, h.box[0], h.box[1]);
-      const [x1, y1] = toScreen(m, rect, im, h.box[0] + h.box[2], h.box[1] + h.box[3]);
-      if (h.style === "box") {
-        g.strokeStyle = h.color || "#ffd400"; g.lineWidth = 8;
-        g.strokeRect(x0 - 8, y0 - 8, (x1 - x0 + 16) * k, y1 - y0 + 16);
-      } else {
-        g.fillStyle = h.color || "rgba(255,212,0,0.42)";
-        g.fillRect(x0 - 4, y0, (x1 - x0 + 8) * k, y1 - y0);
-      }
+      // h.box: one box by hand; h.find: "<asset id>:<mark>" boxes found in the PDF text at fetch time (assets/boxes.js).
+      const list = h.box ? [h.box] : ((window.BOXES || {})[h.find] || []);
+      list.forEach((bx, j) => {
+        const k = ease(clamp((t - a - j * 0.25) / 0.45));
+        if (k <= 0) return;
+        const [x0, y0] = toScreen(m, rect, im, bx[0], bx[1]);
+        const [x1, y1] = toScreen(m, rect, im, bx[0] + bx[2], bx[1] + bx[3]);
+        if (h.style === "box") {
+          g.strokeStyle = h.color || "#ffd400"; g.lineWidth = 8;
+          g.strokeRect(x0 - 8, y0 - 8, (x1 - x0 + 16) * k, y1 - y0 + 16);
+        } else {
+          if (h.find) g.globalCompositeOperation = "multiply";
+          g.fillStyle = h.color || (h.find ? "rgba(255,212,0,0.85)" : "rgba(255,212,0,0.42)");
+          g.fillRect(x0 - 4, y0 - 2, (x1 - x0 + 8) * k, y1 - y0 + 4);
+          g.globalCompositeOperation = "source-over";
+        }
+      });
     }
   }
   function drawOverlays(t) {

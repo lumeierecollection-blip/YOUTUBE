@@ -1,0 +1,38 @@
+{
+ "video_id": "TLC-S2",
+ "channel": "the-last-clause",
+ "format": "shorts",
+ "reference_id": "MNS (5 Moon Shorts), research/reference-library/the-last-clause/shorts/FORMULA.md",
+ "reference_role": "structure only: speech at 0 s, claim hook about a named target (not a question), escalating evidence chain, sting ending, no CTA, 2-3 word captions with one yellow keyword in the lower third, hard cuts on the words every 2-3.5 s. No wording, footage, titles or thumbnails of Moon are reused.",
+ "subject": "Amazon Prime enrollment and the 'Iliad' cancellation flow: FTC v. Amazon.com, Inc. (W.D. Wash., No. 2:23-cv-00932), amended complaint (Sep 2023) and the $2.5 billion stipulated order (25 Sep 2025)",
+ "title_draft": "Amazon Named Its Cancel Maze After a War",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%"
+ },
+ "music": {
+  "chord": [[55.0, 1.0], [82.41, 0.35]],
+  "note": "original generated low drone (A1 + E2, root and fifth only, no melody), levelled to -40 LUFS by mix_stems.sh against voice at -18.5"
+ },
+ "timing": {
+  "within_beat_gap_s": 0.12,
+  "between_beat_gap_s": 0.22,
+  "tail_s": 0.8,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "contrast claim with concrete numbers about a named target (Moon sub-type: contrast between image and reality); not a question",
+  "beat_functions_in_order": ["hook", "evidence", "escalation", "payoff", "sting"],
+  "ending_pattern": "sting: the target's own internal name for the process and what it refers to; no recap, no CTA",
+  "evidence_presentation": "original comparison graphic for the numbers; court-filing pages with the spoken phrase highlighted as it is said; real photographs of the named company, the court and the Iliad manuscript between documents"
+ },
+ "beats": [
+  {"id": "b1", "function": "hook", "sentences": ["Joining Amazon Prime took one or two clicks.", "Leaving took four pages, six clicks and fifteen options."], "facts": ["F1", "F2"]},
+  {"id": "b2", "function": "evidence", "sentences": ["That's what the Federal Trade Commission alleged in a 2023 lawsuit."], "facts": ["F3"]},
+  {"id": "b3", "function": "escalation", "sentences": ["It said Amazon's internal documents were littered with references to accidental signups."], "facts": ["F4"]},
+  {"id": "b4", "function": "payoff", "sentences": ["Days into the trial, Amazon settled for two and a half billion dollars, admitting no wrongdoing."], "facts": ["F5", "F6", "F7"]},
+  {"id": "b5", "function": "sting", "sentences": ["Inside Amazon, the complaint says, the cancellation process had a name.", "Iliad.", "Homer's epic of a long, arduous war."], "facts": ["F8", "F9"]}
+ ],
+ "revision": 0
+}
