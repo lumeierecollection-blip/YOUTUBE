@@ -1,0 +1,58 @@
+[
+  {
+    "claim_id": "p01",
+    "claim": "Earth reaches perihelion at about 3 UTC on 3 January 2027.",
+    "source_id": "earthsky-perihelion",
+    "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "excerpt": "For 2027, our closest point comes at 3 UTC on January 3",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "p02",
+    "claim": "At perihelion Earth is 147,104,592 km from the Sun.",
+    "source_id": "earthsky-perihelion",
+    "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "excerpt": "Earth will be 91,406,556 miles (147,104,592 km) from the sun",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "timeanddate gives the same 91,406,556 mi."
+  },
+  {
+    "claim_id": "p03",
+    "claim": "That is about 3% closer than at aphelion in July.",
+    "source_id": "earthsky-perihelion",
+    "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "excerpt": "we're about 3% closer to the sun",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "p04",
+    "claim": "Earth moves about 1 km/s faster at perihelion than at aphelion; about 30 km/s.",
+    "source_id": "earthsky-perihelion",
+    "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "excerpt": "moving about 0.6 miles per second (1 km/s) faster than when Earth is farthest from the sun in early July",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "EarthSky says 30.5 km/s; the SOLSYS orbit with vis-viva gives 30.30 vs 29.28 km/s, so the narration says about thirty and the screen shows the computed values."
+  },
+  {
+    "claim_id": "p05",
+    "claim": "The northern-hemisphere winter is almost 5 days shorter than the northern summer.",
+    "source_id": "earthsky-perihelion",
+    "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "excerpt": "the Northern Hemisphere winter period is shorter by almost 5 days compared to the Northern Hemisphere summer",
+    "confidence": "high",
+    "editorial_status": "observation"
+  },
+  {
+    "claim_id": "p06",
+    "claim": "Distance does not cause the seasons; the tilt of Earth's axis does.",
+    "source_id": "earthsky-perihelion",
+    "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+    "excerpt": "Instead, the tilt of our world's axis with respect to our orbit causes seasons.",
+    "confidence": "high",
+    "editorial_status": "observation"
+  }
+]
