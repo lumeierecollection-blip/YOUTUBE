@@ -1,8 +1,6 @@
-# Dec 25 topic: sleep inertia (why you say "I'm coming" and fall back asleep). Searched by exact title.
-inertia-wertz2006 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Effects%20of%20sleep%20inertia%20on%20cognition%22&format=json&resultType=core
-inertia-balkin2002 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22The%20process%20of%20awakening%22%20AND%20TITLE:%22PET%22&format=json&resultType=core
-inertia-hilditch2019 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia:%20current%20insights%22&format=json&resultType=core
-inertia-tassi2000 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Sleep%20inertia%22%20AND%20AUTH:%22Tassi%22&format=json&resultType=core
-inertia-trotti2017 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Waking%20up%20is%20the%20hardest%20thing%20I%20do%20all%20day%22&format=json&resultType=core
-inertia-vallat2019 https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Hard%20to%20wake%20up%3F%20The%20cerebral%20correlates%20of%20sleep%20inertia%22&format=json&resultType=core
-inertia-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ABSTRACT:%22sleep%20inertia%22%20AND%20ABSTRACT:%22prefrontal%22%20AND%20OPEN_ACCESS:y&format=json&resultType=core&pageSize=8
+# Brain energy: where the brain's energy goes (Gray Matter daily, 26 Dec 2026)
+howarth2012-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC3390818&format=json&resultType=core
+howarth2012-full https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3390818/fullTextXML
+attwell2001-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22An%20energy%20budget%20for%20signaling%20in%20the%20grey%20matter%20of%20the%20brain%22&format=json&resultType=core
+harris2012-search https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Synaptic%20energy%20use%20and%20supply%22&format=json&resultType=core
+smithsonian-brain https://humanorigins.si.edu/education/fun-facts/our-big-hungry-brain
