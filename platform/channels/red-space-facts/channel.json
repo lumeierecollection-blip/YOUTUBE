@@ -52,13 +52,22 @@
       "Earth": "#5aa2e0",
       "Mars": "#c9673f",
       "Jupiter": "#d3a874",
-      "Saturn": "#e6cf9c"
+      "Saturn": "#e6cf9c",
+      "Uranus": "#9fd8e0",
+      "Neptune": "#4f7fe0"
     },
     "white": "#ffffff",
     "ink": "#10131c",
     "ink_dim": "#4b5568",
     "pool_wall": "#8ea6bf",
-    "pool_floor": "#c6d4e3"
+    "pool_floor": "#c6d4e3",
+    "accent": "#ff4d3d",
+    "jupiter_deep": "#2a1a10",
+    "jupiter_cloud": "#d9b48a",
+    "liquid_h": "#6d84b0",
+    "venus": "#e6c27a",
+    "heat": "#ff8a3d",
+    "water_deep": "#0b2e5c"
   },
   "status_labels": {
     "observation": "OBSERVED",
@@ -74,5 +83,6 @@
     "pool-fill-estimate",
     "ring-fade-disputed-models",
     "ringless-hypothetical"
-  ]
+  ],
+  "batch2_disclosure": "3D render, not a photo. Textures: Solar System Scope (CC BY 4.0) and NASA. Not reviewed or endorsed by NASA."
 }

@@ -1,0 +1,194 @@
+{
+  "slug": "sunlight-age",
+  "composition": "RedSpaceSunlightAge",
+  "topic": "How old sunlight is when it reaches each planet",
+  "format": "short",
+  "target_seconds": 26,
+  "narration_provisional": true,
+  "style_basis": "Second-person what-if or how-long hook in the first second, one fact per sentence, each sentence escalates the scale, the last line loops back into the first. Pattern taken from the best Shorts on this niche (What If Science Show: 'What Happens If You Jump Into Saturn?' 971k views; Red Space Facts' own best: 'This is how long your Sun actually lasts' 2.8k and 'What would happen if the earth stopped spinning' 1.8k).",
+  "title": "The Sunlight on Your Face Is 8 Minutes Old",
+  "description": "Light covers about 300,000 km every second, and it still takes about 8 minutes to get from the Sun to you. By Neptune, sunlight is over 4 hours old.\n\nTravel times worked out from NASA's planetary fact sheet distances and the speed of light (299,792 km/s).\nSources: NASA Cosmic Distances, NASA Basics of Space Flight, NASA Hubble 'Time Travel', NASA NSSDC planetary fact sheet.\nVisuals: 3D render, not to scale for planet size; time sped up. Textures: Solar System Scope (CC BY 4.0) and NASA. Not reviewed or endorsed by NASA.\n\n#space #sun #speedoflight #solarsystem #shorts",
+  "sources": [
+    {
+      "source_id": "nasa-cosmic-distances",
+      "url": "https://science.nasa.gov/universe/cosmic-distances/",
+      "read": "2026-12-23"
+    },
+    {
+      "source_id": "nasa-basics-ch6",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter6-1/",
+      "read": "2026-12-23"
+    },
+    {
+      "source_id": "nasa-hubble-time-travel",
+      "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/",
+      "read": "2026-12-23"
+    },
+    {
+      "source_id": "nssdc-planets",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "published": "2026-11-13",
+      "read": "2026-12-23"
+    }
+  ],
+  "light_seconds": {
+    "Mercury": 193.1,
+    "Venus": 360.9,
+    "Earth": 499.0,
+    "Mars": 760.5,
+    "Jupiter": 2596.8,
+    "Saturn": 4776.6,
+    "Uranus": 9563.3,
+    "Neptune": 15060.4
+  },
+  "claims": [
+    {
+      "claim_id": "l01",
+      "claim": "The Sun is about 8 light minutes from Earth.",
+      "source_id": "nasa-cosmic-distances",
+      "source_url": "https://science.nasa.gov/universe/cosmic-distances/",
+      "excerpt": "the Sun is about 8 light minutes from Earth.",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "149.6 million km / 299,792 km/s = 499 s = 8 min 19 s."
+    },
+    {
+      "claim_id": "l02",
+      "claim": "Light travels at 299,792 km per second (about 300,000).",
+      "source_id": "nasa-basics-ch6",
+      "source_url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter6-1/",
+      "excerpt": "propagate through empty space at 299,792 km per second",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "l03",
+      "claim": "Mean distances from the Sun: Mars 228.0, Jupiter 778.5, Saturn 1432.0, Neptune 4515.0 million km.",
+      "source_id": "nssdc-planets",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+      "excerpt": "Distance from Sun (10^6 km): Mars 228.0, Jupiter 778.5, Saturn 1432.0, Neptune 4515.0",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Computed light times at mean distance: Mars 12.7 min, Jupiter 43.3 min, Saturn 79.6 min, Neptune 4.18 h. Real distances vary along each orbit."
+    },
+    {
+      "claim_id": "l04",
+      "claim": "We see the Sun as it was eight minutes in the past.",
+      "source_id": "nasa-hubble-time-travel",
+      "source_url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/",
+      "excerpt": "we see it exactly as it was eight minutes in the past.",
+      "confidence": "high",
+      "editorial_status": "observation"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "The sunlight on your face left the Sun about eight minutes ago.",
+      "treatment": "light-front-earth",
+      "visual_objective": "A light front leaves the Sun and reaches Earth as the clock reads 8:19.",
+      "claim_ids": [
+        "l01"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Light covers 300,000 kilometers every second, and it still takes that long.",
+      "treatment": "speed-card",
+      "visual_objective": "Speed card over the front; Earth just lit.",
+      "claim_ids": [
+        "l02"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "narration": "By the time it gets to Mars, it is almost 13 minutes old.",
+      "treatment": "light-front-mars",
+      "visual_objective": "Camera pulls out; the front lights Mars at 12:41.",
+      "claim_ids": [
+        "l02",
+        "l03"
+      ]
+    },
+    {
+      "scene_id": "s4",
+      "narration": "At Jupiter, about 43 minutes.",
+      "treatment": "light-front-jupiter",
+      "visual_objective": "Pull out further; the front lights Jupiter at 43:17.",
+      "claim_ids": [
+        "l03"
+      ]
+    },
+    {
+      "scene_id": "s5",
+      "narration": "At Saturn, an hour and 20 minutes.",
+      "treatment": "light-front-saturn",
+      "visual_objective": "The front lights Saturn at 1:19:37.",
+      "claim_ids": [
+        "l03"
+      ]
+    },
+    {
+      "scene_id": "s6",
+      "narration": "And out at Neptune, the sunlight is more than four hours old.",
+      "treatment": "light-front-neptune",
+      "visual_objective": "The whole planetary system; the front lights Neptune at 4:11:00.",
+      "claim_ids": [
+        "l03"
+      ]
+    },
+    {
+      "scene_id": "s7",
+      "narration": "So the Sun you see is always the Sun from eight minutes ago.",
+      "treatment": "back-to-earth",
+      "visual_objective": "Back in close to Earth and the Sun: the loop point.",
+      "claim_ids": [
+        "l04",
+        "l01"
+      ]
+    }
+  ],
+  "planets": [
+    {
+      "name": "Mercury",
+      "distance_million_km": 57.9,
+      "period_days": 88.0
+    },
+    {
+      "name": "Venus",
+      "distance_million_km": 108.2,
+      "period_days": 224.7
+    },
+    {
+      "name": "Earth",
+      "distance_million_km": 149.6,
+      "period_days": 365.2
+    },
+    {
+      "name": "Mars",
+      "distance_million_km": 228.0,
+      "period_days": 687.0
+    },
+    {
+      "name": "Jupiter",
+      "distance_million_km": 778.5,
+      "period_days": 4331
+    },
+    {
+      "name": "Saturn",
+      "distance_million_km": 1432.0,
+      "period_days": 10747
+    },
+    {
+      "name": "Uranus",
+      "distance_million_km": 2867.0,
+      "period_days": 30589
+    },
+    {
+      "name": "Neptune",
+      "distance_million_km": 4515.0,
+      "period_days": 59800
+    }
+  ],
+  "planets_source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (read 2026-12-23, page updated 13 November 2026)"
+}
