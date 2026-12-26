@@ -15,8 +15,9 @@ name: Channel Production — Rival Lines (ch-4)
 # Nothing goes public: uploads are private only; owner publishes manually.
 
 on:
-  schedule:
-    - cron: "15 11 * * *"
+  # schedule switched off by the owner 2026-12-27 (seven-channel setup); file kept, run by hand only.
+  # schedule:
+  # - cron: "15 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

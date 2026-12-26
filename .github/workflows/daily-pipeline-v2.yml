@@ -36,8 +36,9 @@ on:
   # key was spent: props, beat checks and scripts all fell to the 3B fallback.
   # 08:15 is after the reset in both seasons, so the daily run always starts
   # on a full quota whatever was run by hand the day before.
-  schedule:
-    - cron: "15 8 * * *"
+  # schedule switched off by the owner 2026-12-27 (seven-channel setup); file kept, run by hand only.
+  # schedule:
+  # - cron: "15 8 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
