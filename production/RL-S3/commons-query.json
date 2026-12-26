@@ -1,12 +1,89 @@
 {
  "video_id": "RL-S3",
- "note": "Candidate photos for RL-S3 (1925 offside change, Arsenal's third back). Lookup only; nothing here is cleared until listed in assets.json.",
+ "note": "Candidate photos for RL-S3 (1925 offside change, Arsenal's third back). Lookup only; nothing here is cleared until listed in assets.json. Attempt 2: wider Buchan queries; lookup no longer stops on an empty subject.",
  "subjects": [
-  {"key": "chapman", "category": "Category:Herbert Chapman", "queries": ["Herbert Chapman", "Herbert Chapman Arsenal manager"], "must": "chapman", "n": 15},
-  {"key": "buchan", "category": "Category:Charlie Buchan", "queries": ["Charlie Buchan", "Charles Buchan footballer", "Buchan Sunderland Arsenal"], "must": "buchan", "n": 15},
-  {"key": "butler", "queries": ["Jack Butler Arsenal", "Jack Butler footballer 1894", "Butler Arsenal 1927"], "must": "butler", "n": 10},
-  {"key": "arsenal", "categories": ["Category:Arsenal F.C. in the 1920s", "Category:Arsenal F.C. in the 1930s", "Category:1930 FA Cup Final", "Category:1927 FA Cup Final"], "queries": ["Arsenal 1925 football", "Arsenal 1927 cup final", "Arsenal 1930 cup final", "Highbury 1930s Arsenal"], "must": "arsenal|highbury|cup", "n": 20},
-  {"key": "newcastle", "categories": ["Category:Newcastle United F.C. in the 1920s"], "queries": ["Newcastle United 1925", "Newcastle United 1924 team", "St James' Park Newcastle 1920s"], "must": "newcastle|james", "n": 15},
-  {"key": "era", "categories": ["Category:Association football in England in the 1920s", "Category:Association football in the 1920s"], "queries": ["football match England 1925", "First Division football 1926", "association football 1920s crowd"], "must": ".", "n": 20}
+  {
+   "key": "chapman",
+   "category": "Category:Herbert Chapman",
+   "queries": [
+    "Herbert Chapman"
+   ],
+   "must": "chapman",
+   "n": 8
+  },
+  {
+   "key": "buchan",
+   "categories": [
+    "Category:Charles Buchan",
+    "Category:Charlie Buchan"
+   ],
+   "queries": [
+    "Buchan footballer",
+    "Buchan Sunderland",
+    "Buchan Arsenal",
+    "Buchan cigarette card",
+    "C. Buchan",
+    "Charles Buchan"
+   ],
+   "must": "buchan",
+   "n": 15
+  },
+  {
+   "key": "butler",
+   "queries": [
+    "Jack Butler Arsenal",
+    "Butler Arsenal footballer",
+    "J. Butler Arsenal"
+   ],
+   "must": "butler",
+   "n": 10
+  },
+  {
+   "key": "arsenal",
+   "categories": [
+    "Category:Arsenal F.C. in the 1920s",
+    "Category:Arsenal F.C. in the 1930s",
+    "Category:1930 FA Cup Final",
+    "Category:1927 FA Cup Final",
+    "Category:History of Arsenal F.C."
+   ],
+   "queries": [
+    "Arsenal 1925 football",
+    "Arsenal 1930 cup final",
+    "Arsenal team 1930s",
+    "Highbury 1930s Arsenal"
+   ],
+   "must": "arsenal|highbury|cup|192|193",
+   "n": 20
+  },
+  {
+   "key": "newcastle",
+   "categories": [
+    "Category:Newcastle United F.C. in the 1920s",
+    "Category:History of Newcastle United F.C."
+   ],
+   "queries": [
+    "Newcastle United 1925",
+    "Newcastle United 1920s",
+    "St James' Park 1920s"
+   ],
+   "must": "newcastle|james",
+   "n": 15
+  },
+  {
+   "key": "era",
+   "categories": [
+    "Category:Association football in England in the 1920s",
+    "Category:1925 in association football",
+    "Category:1926 in association football"
+   ],
+   "queries": [
+    "football match 1925 England",
+    "football 1926 First Division match",
+    "football goalmouth 1920s"
+   ],
+   "must": ".",
+   "n": 20
+  }
  ]
 }

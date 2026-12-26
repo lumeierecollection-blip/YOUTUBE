@@ -38,17 +38,20 @@ def main():
         for cat in ([s["category"]] if s.get("category") else []) + s.get("categories", []):
             try:
                 r = api(action="query", list="categorymembers", cmtitle=cat, cmtype="file", cmlimit=200)
-                cand += [m["title"] for m in r["query"].get("categorymembers", [])]
+                cand += [m["title"] for m in r.get("query", {}).get("categorymembers", [])]
             except Exception as e:
                 print("category failed", cat, e)
         for q in s.get("queries", []):
-            r = api(action="query", list="search", srsearch=q, srnamespace=6, srlimit=40)
-            cand += [m["title"] for m in r["query"]["search"]]
+            try:
+                r = api(action="query", list="search", srsearch=q, srnamespace=6, srlimit=40)
+                cand += [m["title"] for m in r.get("query", {}).get("search", [])]
+            except Exception as e:
+                print("search failed", q, e)
         cand = [c for c in dict.fromkeys(cand) if IMG.search(c) and must.search(c)][: s.get("max", 40)]
         recs = []
         for i in range(0, len(cand), 40):
             r = api(action="query", prop="imageinfo", iiprop="url|extmetadata|size", iiurlwidth=320, titles="|".join(cand[i:i + 40]))
-            for pg in r["query"]["pages"]:
+            for pg in r.get("query", {}).get("pages", []):
                 ii = (pg.get("imageinfo") or [None])[0]
                 if not ii:
                     continue
@@ -78,6 +81,7 @@ def main():
             sheet.save(out / f"sheet-{s['key']}.jpg", quality=85)
         allc[s["key"]] = recs
         print(s["key"], len(cand), "candidates,", len(recs), "kept")
+        (out / "candidates.json").write_text(json.dumps(allc, indent=1, ensure_ascii=False), encoding="utf-8")
     (out / "candidates.json").write_text(json.dumps(allc, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
