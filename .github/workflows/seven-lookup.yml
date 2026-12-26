@@ -1,0 +1,53 @@
+name: seven-lookup
+
+# Pre-production lookups for a seven/** first Short, run on the runner because the producing session cannot reach Commons or
+# the TTS endpoint: Wikimedia Commons candidate photos with their licence metadata (tools/assets/commons_lookup.py) and
+# a measured voice test on the draft script (tools/hp-assemble/voice_test.py). Trigger: commit production/<ID>/lookup.json
+#   {"id": "<ID>"}  (reads production/<ID>/commons-query.json and/or voice-test.json).
+# Outputs are sealed (platform/seven/seal.sh) and pushed to seven-data under lookup/<ID>/<run_id>/. Nothing is published.
+
+on:
+  push:
+    branches: ["seven/**"]
+    paths: ["production/*/lookup.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            tools
+            platform/seven
+            production
+      - id: req
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- 'production/*/lookup.json' | head -1)
+          [ -n "$f" ] || { echo "no lookup request changed"; exit 1; }
+          echo "id=$(jq -r .id "$f")" >> "$GITHUB_OUTPUT"; echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "edge-tts>=7" pillow
+      - name: Commons candidates
+        run: |
+          D=${{ steps.req.outputs.dir }}
+          if [ -f "$D/commons-query.json" ]; then python tools/assets/commons_lookup.py "$D/commons-query.json" work/out/commons || echo "COMMONS LOOKUP FAILED"; fi
+      - name: Voice test
+        run: |
+          D=${{ steps.req.outputs.dir }}
+          if [ -f "$D/voice-test.json" ]; then python tools/hp-assemble/voice_test.py "$D/voice-test.json" work/out/voice || echo "VOICE TEST FAILED"; fi
+      - name: Seal and publish
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p work/out
+          bash platform/seven/seal.sh work/out work/sealed "${{ steps.req.outputs.id }}-lookup"
+          bash platform/seven/publish-data.sh work/sealed "lookup/${{ steps.req.outputs.id }}/${{ github.run_id }}" "lookup ${{ steps.req.outputs.id }} run ${{ github.run_id }} (sealed)"
