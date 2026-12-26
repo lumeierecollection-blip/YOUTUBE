@@ -69,9 +69,30 @@ function Ring({ x, y, dur }) {
   );
 }
 
+// Landscape news photos (a NASA TV frame is only 1600 px wide) go soft when cropped to 9:16 and zoomed. "fit"
+// images instead fill the width, sharp, over a blurred copy of themselves: from/to scale 1 = full width.
+function FitPhoto({ src, iw, ih, from, to, dur, yc = 1000 }) {
+  const f = useCurrentFrame();
+  const t = interpolate(f, [0, Math.max(1, dur - 1)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
+  const s = Math.exp(Math.log(from[0]) + (Math.log(to[0]) - Math.log(from[0])) * t);
+  const fx = from[1] + (to[1] - from[1]) * t, fy = from[2] + (to[2] - from[2]) * t;
+  const dw = W * s, dh = dw * ih / iw;
+  const left = clamp(W / 2 - fx * dw, W - dw, 0), top = yc - fy * dh;
+  const k = Math.max(W / iw, H / ih) * 1.12;
+  return {
+    left, top, dw, dh,
+    el: (
+      <>
+        <Img src={src} style={{ position: "absolute", left: (W - iw * k) / 2, top: (H - ih * k) / 2, width: iw * k, height: ih * k, filter: "blur(38px) brightness(0.42) saturate(1.1)" }} />
+        <Img src={src} style={{ position: "absolute", left, top, width: dw, height: dh, boxShadow: "0 30px 80px #000c" }} />
+      </>
+    ),
+  };
+}
+
 function Scene({ v, images, dur }) {
   const img = images[v.image];
-  const kb = KenBurns({ src: staticFile(`rsf/daily/${v.image}.jpg`), iw: img.w, ih: img.h, from: v.from, to: v.to, dur });
+  const kb = (img.fit ? FitPhoto : KenBurns)({ src: staticFile(`rsf/daily/${v.image}.jpg`), iw: img.w, ih: img.h, from: v.from, to: v.to, dur });
   // the ring follows the image as the camera moves
   const f = useCurrentFrame();
   const ringXY = v.ring ? { x: kb.left + v.ring[0] * kb.dw, y: kb.top + v.ring[1] * kb.dh } : null;

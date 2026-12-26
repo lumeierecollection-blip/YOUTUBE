@@ -38,6 +38,15 @@ function prepareImages(sample, outDir) {
     const raw = join(outDir, `.${im.id}.src`);
     fetchTo(im.url, raw);
     let crop, ow, oh;
+    if (im.crop?.mode === "fit") {
+      // keep the whole photo (no crop); RedSpaceStills shows it full width over a blurred copy
+      const [sw, sh] = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", raw]).toString().trim().split(",").map(Number);
+      ow = Math.min(sw, 2160); oh = Math.round(sh * ow / sw);
+      console.log(`${im.id}: source ${sw}x${sh}, kept whole at ${ow}x${oh}`);
+      execFileSync("ffmpeg", ["-y", "-v", "error", "-i", raw, "-vf", `scale=${ow}:${oh}:flags=lanczos`, "-q:v", "2", join(dir, `${im.id}.jpg`)]);
+      dims[im.id] = { w: ow, h: oh, fit: true };
+      continue;
+    }
     if (Array.isArray(im.crop)) {
       const [x, y, w, h] = im.crop;
       [ow, oh] = im.out;

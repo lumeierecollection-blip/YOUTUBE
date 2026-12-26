@@ -40,10 +40,7 @@
       "credit": "NASA",
       "caption": "Anil Menon holds a handrail as he moves back to the Quest airlock to end the Christmas Eve spacewalk.",
       "crop": {
-        "focus": [
-          0.5,
-          0.5
-        ]
+        "mode": "fit"
       }
     },
     {
@@ -53,10 +50,7 @@
       "credit": "NASA",
       "caption": "The International Space Station photographed from Crew Dragon Endeavour during a fly-around, Nov. 8, 2021.",
       "crop": {
-        "focus": [
-          0.5,
-          0.5
-        ]
+        "mode": "fit"
       }
     }
   ],
@@ -169,9 +163,9 @@
           0.5
         ],
         "to": [
-          1.12,
+          1.08,
           0.5,
-          0.48
+          0.5
         ],
         "title": [
           {
@@ -202,7 +196,7 @@
           0.5
         ],
         "to": [
-          1.15,
+          1.08,
           0.5,
           0.5
         ],
@@ -225,20 +219,20 @@
       "scene_id": "s3",
       "narration": "Their job was to swap the broken pump for a spare.",
       "treatment": "task",
-      "visual_objective": "Push across the station's truss.",
+      "visual_objective": "Push in across the station.",
       "claim_ids": [
         "c03"
       ],
       "visual": {
         "image": "station",
         "from": [
-          1.15,
+          1.08,
           0.5,
           0.5
         ],
         "to": [
-          1.45,
-          0.42,
+          1.6,
+          0.38,
           0.5
         ],
         "title": [
@@ -263,14 +257,14 @@
       "visual": {
         "image": "menon",
         "from": [
-          1.25,
+          1.15,
           0.5,
-          0.45
+          0.5
         ],
         "to": [
-          1.1,
+          1.05,
           0.5,
-          0.47
+          0.5
         ],
         "counter": {
           "from": 0,
@@ -291,14 +285,14 @@
       "visual": {
         "image": "menon",
         "from": [
-          1.1,
+          1.05,
           0.5,
-          0.47
+          0.5
         ],
         "to": [
-          1.5,
-          0.5,
-          0.45
+          1.3,
+          0.45,
+          0.5
         ],
         "title": [
           {
@@ -323,12 +317,12 @@
       "visual": {
         "image": "station",
         "from": [
-          1.3,
-          0.55,
+          1.25,
+          0.5,
           0.5
         ],
         "to": [
-          1.1,
+          1.05,
           0.5,
           0.5
         ],
@@ -355,9 +349,9 @@
       "visual": {
         "image": "menon",
         "from": [
-          1.4,
+          1.2,
           0.5,
-          0.47
+          0.5
         ],
         "to": [
           1.0,
