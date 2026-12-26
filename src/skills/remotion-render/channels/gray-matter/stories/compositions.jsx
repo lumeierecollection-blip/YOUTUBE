@@ -820,7 +820,7 @@ function EnergyNeuron({ data, dur, c, type, figures }) {
       <div className="iso" data-theme="light" style={{ position: "absolute", left: 300, top: 0, opacity: show * (1 - 0.7 * zoom) }}>
         <svg viewBox={`0 0 ${neuron.W} ${neuron.H}`} width={480} height={380}><RawG html={neuron.svg} /></svg>
       </div>
-      <T x={540} y={410} text="Neuron" c={c} type={type} size={38} anchor="middle" o={show * (1 - zoom)} />
+      <Board><T x={540} y={420} text="Neuron" c={c} type={type} size={38} anchor="middle" o={show * (1 - zoom)} /></Board>
       <div className="iso" data-theme="light" style={{ position: "absolute", left: 20, top: 360, width: 1040, borderRadius: 18, border: `4px solid ${c.region}`, background: "#fff", overflow: "hidden", opacity: zoom, transform: `scale(${0.9 + 0.1 * zoom})`, transformOrigin: "50% 0%" }}>
         <SynapseSvg fig={fig} c={c} f={f} focus="release" />
         <div style={{ position: "absolute", left: 24, top: 16, fontFamily: type.display.family, fontWeight: 700, fontSize: 46, color: c.regionText, background: "#fff", padding: "2px 12px", borderRadius: 8 }}>Synapse</div>
