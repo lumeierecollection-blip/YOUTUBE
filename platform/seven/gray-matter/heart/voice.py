@@ -34,19 +34,41 @@ def dur(path):
 def tts_text(s):
     return s.get("tts", s["text"]).replace("lub-dub", "lub dub")
 
-async def edge(voice, text, path):
+async def _edge(voice, text, path):
     import edge_tts
     await edge_tts.Communicate(text, voice).save(path)
 
-_kp = None
-def kokoro(voice, text, path):
-    global _kp
-    import numpy as np, soundfile as sf
+def edge(voice, text, path):
+    import time
+    for attempt in range(4):
+        try:
+            asyncio.run(_edge(voice, text, path))
+            if os.path.getsize(path) > 1000:
+                return
+        except Exception as e:
+            err = e
+            print(f"edge-tts {voice} attempt {attempt + 1} failed: {e}", flush=True)
+        time.sleep(4 + 4 * attempt)
+    raise RuntimeError(f"edge-tts {voice} failed after retries: {err}")
+
+KOKORO_WORKER = r"""
+import sys, json, traceback
+try:
+    import torch, numpy as np, soundfile as sf
     from kokoro import KPipeline
-    if _kp is None:
-        _kp = KPipeline(lang_code="a")
-    audio = [a for _, _, a in _kp(text, voice=voice, speed=1)]
-    sf.write(path, np.concatenate(audio), 24000)
+    voice, jobs = sys.argv[1], json.loads(sys.argv[2])
+    kp = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+    for text, path in jobs:
+        audio = [a.numpy() if hasattr(a, "numpy") else a for _, _, a in kp(text, voice=voice, speed=1)]
+        sf.write(path, np.concatenate(audio), 24000)
+except Exception:
+    traceback.print_exc(); sys.exit(1)
+"""
+def kokoro_batch(voice, jobs):
+    # Kokoro runs in a fresh interpreter so nothing loaded for ASR can interfere with torch
+    r = subprocess.run([sys.executable, "-c", KOKORO_WORKER, voice, json.dumps(jobs)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("kokoro: " + r.stderr[-1500:])
 
 def trim(src, dst):
     # cut leading/trailing silence of one sentence so gaps are ours, keep 40 ms of air
@@ -55,17 +77,18 @@ def trim(src, dst):
        "-ar", "48000", "-ac", "1", dst)
 
 def build(c):
-    d = os.path.join(OUT, "voices", c["id"]); os.makedirs(d, exist_ok=True)
+    d = os.path.abspath(os.path.join(OUT, "voices", c["id"])); os.makedirs(d, exist_ok=True)
     parts, timeline, t = [], [], LEAD
     sil = os.path.join(d, "gap.wav"); sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=mono", "-t", str(GAP), sil)
     lead = os.path.join(d, "lead.wav"); sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=mono", "-t", str(LEAD), lead)
     parts.append(lead)
+    raws = [os.path.join(d, f"{s['id']}.raw" + (".mp3" if c["engine"] == "edge-tts" else ".wav")) for s in S["sentences"]]
+    if c["engine"] == "kokoro":
+        kokoro_batch(c["voice"], [[tts_text(s), r] for s, r in zip(S["sentences"], raws)])
     for i, s in enumerate(S["sentences"]):
-        raw = os.path.join(d, f"{s['id']}.raw" + (".mp3" if c["engine"] == "edge-tts" else ".wav"))
+        raw = raws[i]
         if c["engine"] == "edge-tts":
-            asyncio.run(edge(c["voice"], tts_text(s), raw))
-        else:
-            kokoro(c["voice"], tts_text(s), raw)
+            edge(c["voice"], tts_text(s), raw)
         wav = os.path.join(d, f"{s['id']}.wav"); trim(raw, wav)
         L = dur(wav)
         timeline.append({"id": s["id"], "text": s["text"], "start": round(t, 3), "end": round(t + L, 3)})
@@ -106,7 +129,7 @@ def main():
                      wpm=round(n_words / speech * 60, 1), asr=hyp, wer=round(wer(ref, hyp), 3),
                      key_terms={k: (k in words(hyp)) for k in ["lub", "dub", "tricuspid", "mitral", "pulmonary", "aortic", "stethoscope"]})
         except Exception as e:  # a candidate that cannot run is recorded, not fatal
-            r.update(ok=False, error=f"{type(e).__name__}: {e}"[:400])
+            r.update(ok=False, error=f"{type(e).__name__}: {e}"[-900:])
         print(json.dumps({k: v for k, v in r.items() if k not in ("timeline",)}), flush=True)
         results.append(r)
     fit = [r for r in results if r.get("ok") and r["narration_s"] <= MAX_NARRATION]
