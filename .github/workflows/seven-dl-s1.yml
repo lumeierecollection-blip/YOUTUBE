@@ -1,0 +1,117 @@
+# DL-S1 (Dopamine Loop, first Short): Claude Animation Skill render on a GitHub runner.
+# narration (edge-tts, word timings) -> film.mjs verify + sheet -> render 1080x1920 -> voice-only mix at -18 LUFS
+# -> blackdetect / freezedetect / loudness / repo technical gates -> contact sheet + frames -> thumbnails
+# -> SEALED copy to seven-data:dl/DL-S1/<run_id>/ (the repo is public; nothing unsealed leaves the runner).
+name: seven-dl-s1
+on:
+  push:
+    branches: [seven/dopamine-loop-s1]
+    paths:
+      - production/seven/dl-s1/**
+      - .github/workflows/seven-dl-s1.yml
+  workflow_dispatch:
+permissions:
+  contents: write   # publish-data.sh pushes the sealed bundle to the seven-data branch
+concurrency: { group: seven-dl-s1, cancel-in-progress: false }
+env:
+  SKILL_REPO: buildwithhanif/claude-animation-skill
+  SKILL_SHA: 4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b   # reviewed 2026-12-27 (MIT, Node + @napi-rs/canvas + ffmpeg, no network at render time)
+  VOICE: en-US-EmmaNeural
+  RATE: "-2%"
+  P: production/seven/dl-s1
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SKILL_REPO }}", ref: "${{ env.SKILL_SHA }}", path: _skill }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q "edge-tts>=7,<8" pillow numpy
+          cd _skill/plugins/claude-animation/skills/claude-animation && npm install --no-audit --no-fund
+          git -C "$GITHUB_WORKSPACE/_skill" rev-parse HEAD
+      - name: Narration (edge-tts, word boundaries) + voice comparison samples
+        run: |
+          mkdir -p work/voice work/out work/review
+          python "$P/voice.py" "$P/narration.txt" work/voice "$VOICE" "$RATE"
+          head -c 200 "$P/narration.txt" | sed 's/Cornell.*//' > work/sample.txt
+          for v in en-US-EmmaNeural en-US-AvaNeural en-US-AndrewNeural en-US-BrianNeural; do
+            python "$P/voice.py" work/sample.txt "work/voice/sample-$v" "$v" "$RATE" || echo "sample $v failed"
+          done
+          python - <<'EOF'
+          import json, glob, subprocess
+          rows = {}
+          for d in sorted(glob.glob("work/voice/sample-*")) + ["work/voice"]:
+              try:
+                  w = json.load(open(d + "/timings.json"))["words"]
+                  dur = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",d+"/narration.mp3"],capture_output=True,text=True).stdout)
+                  rows[d.split("/")[-1]] = {"words": len(w), "audio_s": round(dur,2), "speech_span_s": round(w[-1]["end"]-w[0]["start"],2), "wpm": round(len(w)/(w[-1]["end"]-w[0]["start"])*60,1)}
+              except Exception as e: rows[d] = {"error": str(e)}
+          json.dump(rows, open("work/voice/voice-measures.json","w"), indent=1); print(json.dumps(rows, indent=1))
+          EOF
+          python -c "import json;w=json.load(open('work/voice/timings.json'))['words'];e=w[-1]['end'];print('narration ends',e);assert e+1.0<=35.0,'narration too long for a 35 s Short'"
+      - name: Render (Claude Animation Skill harness)
+        env: { CLAUDE_ANIMATION_LIB: "${{ github.workspace }}/_skill/plugins/claude-animation/skills/claude-animation/lib", DL_TIMINGS: "${{ github.workspace }}/work/voice/timings.json", DL_OUT: "${{ github.workspace }}/work/out" }
+        run: |
+          node "$P/film.mjs" verify
+          SHEET_SCALE=.25 node "$P/film.mjs" sheet 0.5,3,6,9,12,15,18,21,24,27,30,32 && mv work/out/sheet.png work/review/storyboard-sheet.png
+          node "$P/film.mjs" render
+          node "$P/film.mjs" thumb
+          ls -la work/out
+      - name: Voice-only mix to -18 LUFS (two-pass loudnorm, TP -1.5) and mux
+        run: |
+          V=work/out/dl-s1.mp4; D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
+          ffmpeg -v error -y -i work/voice/narration.mp3 -af "apad,atrim=0:$D" -ar 48000 -ac 1 work/voice/voice_padded.wav
+          M=$(ffmpeg -nostats -hide_banner -i work/voice/voice_padded.wav -af loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+          g() { echo "$M" | python -c "import sys,json;print(json.load(sys.stdin)['$1'])"; }
+          ffmpeg -v error -y -i work/voice/voice_padded.wav -af "loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true,aresample=48000" -ar 48000 work/voice/voice_mix.wav
+          mkdir -p final
+          ffmpeg -v error -y -i "$V" -i work/voice/voice_mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart final/spotlight-effect.mp4
+          ffmpeg -v error -y -i work/voice/voice_mix.wav -c:a libmp3lame -b:a 160k final/narration.mp3
+      - name: Technical QC (duration, format, black, freeze, loudness, repo gates)
+        run: |
+          F=final/spotlight-effect.mp4
+          ffprobe -v error -print_format json -show_format -show_streams "$F" > work/review/ffprobe.json
+          ffmpeg -nostats -i "$F" -vf "blackdetect=d=0.1:pix_th=0.06" -an -f null - 2> work/review/blackdetect.log || true
+          ffmpeg -nostats -i "$F" -vf "freezedetect=n=0.003:d=1.5" -an -f null - 2> work/review/freezedetect.log || true
+          ffmpeg -nostats -i "$F" -af ebur128=peak=true -f null - 2> work/review/ebur128.log || true
+          python qc/technical_gates.py "$F" --format shorts --report work/review/gates.json > /dev/null || echo "GATES FAILED (see gates.json)"
+          python - <<'EOF'
+          import json, re
+          pr = json.load(open("work/review/ffprobe.json")); v = [s for s in pr["streams"] if s["codec_type"]=="video"][0]
+          blk = re.findall(r"black_start:([\d.]+) black_end:([\d.]+) black_duration:([\d.]+)", open("work/review/blackdetect.log").read())
+          frz = re.findall(r"freeze_start: ([\d.]+)|freeze_duration: ([\d.]+)", open("work/review/freezedetect.log").read())
+          eb = open("work/review/ebur128.log").read(); tail = eb[eb.rfind("Summary:"):]
+          I = re.search(r"I:\s+(-?[\d.]+) LUFS", tail); TP = re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail); LRA = re.search(r"LRA:\s+([\d.]+) LU", tail)
+          fr = v.get("r_frame_rate","0/1").split("/")
+          q = {"duration_s": round(float(pr["format"]["duration"]),3), "width": v["width"], "height": v["height"], "fps": round(int(fr[0])/int(fr[1]),3),
+               "integrated_lufs": float(I.group(1)) if I else None, "true_peak_dbtp": float(TP.group(1)) if TP else None, "lra_lu": float(LRA.group(1)) if LRA else None,
+               "black_segments": [{"start": float(a), "end": float(b), "dur": float(c)} for a,b,c in blk],
+               "freeze_events": [x for pair in frz for x in pair if x], "gates": json.load(open("work/review/gates.json")) if __import__("os").path.exists("work/review/gates.json") else None}
+          q["checks"] = {"duration_le_35": q["duration_s"] <= 35.0, "is_1080x1920": (q["width"], q["height"]) == (1080, 1920),
+                         "loudness_in_-20..-17": q["integrated_lufs"] is not None and -20 <= q["integrated_lufs"] <= -17, "true_peak_le_-1": q["true_peak_dbtp"] is not None and q["true_peak_dbtp"] <= -1,
+                         "no_black": len(q["black_segments"]) == 0, "no_freeze_ge_1.5s": len(q["freeze_events"]) == 0}
+          json.dump(q, open("work/review/technical-qc.json","w"), indent=1); print(json.dumps(q["checks"], indent=1), q["duration_s"], q["integrated_lufs"], q["true_peak_dbtp"])
+          EOF
+      - name: Review material (contact sheet, frames, thumbnails as JPEG)
+        run: |
+          F=final/spotlight-effect.mp4
+          ffmpeg -v error -y -i "$F" -vf "fps=1,scale=270:-2,tile=6x6:padding=4:color=black" -frames:v 1 -q:v 3 final/contact-sheet.jpg
+          mkdir -p work/review/frames && ffmpeg -v error -y -i "$F" -vf "fps=1/2" -q:v 3 work/review/frames/f%02d.jpg
+          python -c "from PIL import Image;[Image.open(f'work/out/{n}.png').convert('RGB').save(f'final/{n}.jpg',quality=92) for n in ['thumbnail','thumbnail-vertical']]"
+          cp work/voice/timings.json work/voice/voice-measures.json work/review/technical-qc.json work/out/dl-s1.render.json final/
+          mkdir -p final/voice-samples && for d in work/voice/sample-*; do cp "$d/narration.mp3" "final/voice-samples/$(basename $d).mp3" 2>/dev/null || true; done
+          cp -r work/review final/review
+          du -sh final; ls -la final
+      - name: Seal and publish to seven-data
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          bash platform/seven/seal.sh final work/sealed DL-S1
+          bash platform/seven/publish-data.sh work/sealed "dl/DL-S1/${{ github.run_id }}" "DL-S1 run ${{ github.run_id }} (sealed)"
