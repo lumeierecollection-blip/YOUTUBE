@@ -1,0 +1,244 @@
+{
+  "slug": "iss-christmas-eve-spacewalk",
+  "composition": "RedSpaceStills",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Two astronauts spent Christmas Eve outside the space station.",
+      "treatment": "hook-tension",
+      "visual_objective": "Frame one: the real Christmas Eve spacewalk photo with CHRISTMAS EVE / SPACEWALK in huge type.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual": {
+        "image": "menon",
+        "from": [
+          1,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.08,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "CHRISTMAS EVE"
+          },
+          {
+            "t": "SPACEWALK",
+            "red": true
+          }
+        ],
+        "sub": "and one clamp got stuck",
+        "instant": true
+      },
+      "start_s": 0,
+      "end_s": 4.52
+    },
+    {
+      "scene_id": "s2",
+      "narration": "One of its two cooling loops shut down on December 21st.",
+      "treatment": "confirm",
+      "visual_objective": "The whole station; one big line on the failed loop.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual": {
+        "image": "station",
+        "from": [
+          1,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.08,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "1 OF 2"
+          },
+          {
+            "t": "COOLING LOOPS",
+            "red": true
+          },
+          {
+            "t": "SHUT DOWN"
+          }
+        ],
+        "sub": "on december 21"
+      },
+      "start_s": 4.52,
+      "end_s": 8.26
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Their job was to swap the broken pump for a spare.",
+      "treatment": "task",
+      "visual_objective": "Push in across the station.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual": {
+        "image": "station",
+        "from": [
+          1.08,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.6,
+          0.38,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "SWAP THE PUMP"
+          },
+          {
+            "t": "FOR A SPARE",
+            "red": true
+          }
+        ]
+      },
+      "start_s": 8.26,
+      "end_s": 11.76
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Six hours and twenty minutes later, they had to stop.",
+      "treatment": "counter",
+      "visual_objective": "Back on the spacewalker; a 6 HOURS counter.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual": {
+        "image": "menon",
+        "from": [
+          1.15,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.05,
+          0.5,
+          0.5
+        ],
+        "counter": {
+          "from": 0,
+          "to": 6,
+          "suffix": " HOURS"
+        },
+        "sub": "and 20 minutes"
+      },
+      "start_s": 11.76,
+      "end_s": 15.46
+    },
+    {
+      "scene_id": "s5",
+      "narration": "A stuck clamp kept them from unhooking the last ammonia lines.",
+      "treatment": "reveal",
+      "visual_objective": "Slow push into the spacewalker; ONE STUCK CLAMP.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual": {
+        "image": "menon",
+        "from": [
+          1.05,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.3,
+          0.45,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "ONE STUCK"
+          },
+          {
+            "t": "CLAMP",
+            "red": true
+          }
+        ],
+        "sub": "on the ammonia lines"
+      },
+      "start_s": 15.46,
+      "end_s": 19.5
+    },
+    {
+      "scene_id": "s6",
+      "narration": "The crew is safe, and the other loop is running normally.",
+      "treatment": "reassure",
+      "visual_objective": "The whole station again, calm drift.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual": {
+        "image": "station",
+        "from": [
+          1.25,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.05,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "CREW IS SAFE"
+          },
+          {
+            "t": "LOOP A IS ON",
+            "red": true
+          }
+        ],
+        "sub": "says nasa"
+      },
+      "start_s": 19.5,
+      "end_s": 22.5
+    },
+    {
+      "scene_id": "s7",
+      "narration": "They head back out no earlier than Sunday.",
+      "treatment": "loop-pullback",
+      "visual_objective": "Pull back to the opening photo for the loop.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual": {
+        "image": "menon",
+        "from": [
+          1.2,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "BACK OUT"
+          },
+          {
+            "t": "SUNDAY",
+            "red": true
+          }
+        ],
+        "sub": "no earlier than december 27",
+        "credit": "Photos: NASA. Voice is AI-generated."
+      },
+      "start_s": 22.5,
+      "end_s": 25.7
+    }
+  ]
+}
