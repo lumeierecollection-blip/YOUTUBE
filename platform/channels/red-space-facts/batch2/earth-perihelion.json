@@ -6,7 +6,9 @@
   "target_seconds": 26,
   "narration_provisional": true,
   "solsys": {
-    "script": "perihelion.py"
+    "script": "perihelion.py",
+    "hold_until": "s4",
+    "aphelion_at": "s4"
   },
   "style_basis": "Timely hook on a dated event (perihelion in eight days), one fact per sentence, a computed number on screen that the viewer can watch change, and a last line that flips the expectation (closest to the Sun, yet winter up north). Built on the SOLSYS reference system the owner selected for this channel: the orbit plate is drawn from SOLSYS physics; motion graphics in Remotion on top.",
   "title": "Earth Is Closest to the Sun on January 3. It's Winter Up North",

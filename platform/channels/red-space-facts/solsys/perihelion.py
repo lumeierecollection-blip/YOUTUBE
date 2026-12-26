@@ -8,7 +8,9 @@ Uses the SOLSYS shared physics (https://github.com/ThomasAFink/SOLSYS, MIT, pinn
 Style follows SOLSYS's dark 2D product (dark_background, thin grey orbits, coloured planet dots).
 Writes <out>/frames/%05d.png (1080x1920) and <out>/track.json (per frame: date, distance in million km, speed km/s).
 
-usage: python perihelion.py <solsys_dir> <out_dir> <frames> [fps]
+usage: python perihelion.py <solsys_dir> <out_dir> <frames> [fps] [holdEndFrame,aphelionFrame]
+Time is piecewise so the picture matches the narration: Earth stays near perihelion until holdEndFrame, reaches aphelion
+(early July) at aphelionFrame, and completes the year by the last frame.
 """
 from __future__ import annotations
 
@@ -20,6 +22,7 @@ from pathlib import Path
 
 solsysDir, outDir, nFrames = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
 fps = int(sys.argv[4]) if len(sys.argv) > 4 else 30
+keys = [int(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 else [int(nFrames * 0.5), int(nFrames * 0.7)]
 sys.path.insert(0, str(solsysDir))
 
 import matplotlib  # noqa: E402
@@ -114,9 +117,25 @@ frames_dir = outDir / "frames"
 frames_dir.mkdir(parents=True, exist_ok=True)
 track = []
 hist_x, hist_y = [], []
-span_days = period_days * 0.995  # nearly one full year across the clip
+HOLD_DAYS, APH_DAYS, END_DAYS = 10.0, period_days / 2, period_days - START_DAYS_BEFORE - 1
+
+
+def smooth(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def daysAt(f):
+    a, b = keys
+    if f <= a:
+        return -START_DAYS_BEFORE + (HOLD_DAYS + START_DAYS_BEFORE) * f / max(1, a)
+    if f <= b:
+        return HOLD_DAYS + (APH_DAYS - HOLD_DAYS) * smooth((f - a) / max(1, b - a))
+    return APH_DAYS + (END_DAYS - APH_DAYS) * smooth((f - b) / max(1, nFrames - 1 - b))
+
+
 for f in range(nFrames):
-    t_days = -START_DAYS_BEFORE + span_days * f / max(1, nFrames - 1)
+    t_days = daysAt(f)
     M = 2 * np.pi * t_days / period_days
     nu = trueAnomalyFromMean(M, e)
     r_au = earth.semiMajorAxisAu * (1 - e**2) / (1 + e * np.cos(nu))

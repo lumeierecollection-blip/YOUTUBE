@@ -89,7 +89,10 @@ async function one({ tools, slug, drone }) {
       execFileSync("git", ["-C", sol, "checkout", "-q", SOLSYS.commit], { stdio: "inherit" });
     }
     const plate = join(sub, ".plate");
-    execFileSync("python3", ["-I", join(here, "solsys", sample.solsys.script), sol, plate, String(frames), String(FPS)], { stdio: "inherit" });
+    // Key frames from the measured voice: Earth holds near perihelion until the July scene starts, and reaches aphelion when it ends.
+    const at = (id, edge) => Math.round(timing.find((t) => t.id === id)[edge] * FPS);
+    const keyFrames = sample.solsys.hold_until && sample.solsys.aphelion_at ? [at(sample.solsys.hold_until, "start_s"), at(sample.solsys.aphelion_at, "end_s")] : [Math.round(frames * 0.5), Math.round(frames * 0.7)];
+    execFileSync("python3", ["-I", join(here, "solsys", sample.solsys.script), sol, plate, String(frames), String(FPS), keyFrames.join(",")], { stdio: "inherit" });
     mkdirSync(join(PUBLIC, "rsf"), { recursive: true });
     execFileSync("ffmpeg", ["-y", "-v", "error", "-framerate", String(FPS), "-i", join(plate, "frames", "%05d.png"), "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", join(PUBLIC, "rsf", `solsys-${slug}.mp4`)]);
     track = JSON.parse(readFileSync(join(plate, "track.json"), "utf8"));
