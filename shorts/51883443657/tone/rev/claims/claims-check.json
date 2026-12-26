@@ -1,0 +1,32 @@
+{
+ "slug": "dopamine-loop-dl5-tone",
+ "checked": "2026-12-26T02:25:52.773Z",
+ "ok": true,
+ "problems": [],
+ "claims": [
+  {
+   "beat": "T4",
+   "src": "NEUMANN00",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "listened to an affectively neutral speech that was spoken in a slightly sad or happy voice",
+   "note": "the design"
+  },
+  {
+   "beat": "T4",
+   "src": "NEUMANN00",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "the emotional expression induced a congruent mood state in the listeners",
+   "note": "'a matching mood' is our plain wording of 'congruent mood state'"
+  },
+  {
+   "beat": "T5",
+   "src": "NEUMANN00",
+   "status": "experiment",
+   "ok": true,
+   "excerpt": "participants who were required to repeat the philosophical speech spontaneously imitated the target person's vocal expression of emotion",
+   "note": "'copied the speaker's tone' is our plain wording"
+  }
+ ]
+}
