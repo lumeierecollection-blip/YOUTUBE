@@ -1,0 +1,72 @@
+[
+  {
+    "claim_id": "c01",
+    "claim": "Two astronauts, Anil Menon (NASA) and Joshua Kutryk (CSA), did a spacewalk outside the ISS on December 24, 2026.",
+    "source_id": "nasa-blog-first-spacewalk",
+    "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+    "excerpt": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk concluded their spacewalk at 1:42 p.m. EST (paraphrased from the blog)",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "Christmas Eve = Dec 24."
+  },
+  {
+    "claim_id": "c02",
+    "claim": "One of the station's two external cooling loops shut down unexpectedly on December 21.",
+    "source_id": "nasa-release-pump",
+    "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+    "excerpt": "One of the station's two external cooling loops shut down unexpectedly on Dec. 21 (paraphrased)",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": ""
+  },
+  {
+    "claim_id": "c03",
+    "claim": "The plan is to replace the failed pump with a spare already on the station.",
+    "source_id": "nasa-release-pump",
+    "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+    "excerpt": "replace a faulty pump ... with a spare already aboard the station (paraphrased)",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": ""
+  },
+  {
+    "claim_id": "c04",
+    "claim": "The spacewalk lasted 6 hours, 20 minutes.",
+    "source_id": "nasa-blog-first-spacewalk",
+    "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+    "excerpt": "lasted 6 hours, 20 minutes",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": ""
+  },
+  {
+    "claim_id": "c05",
+    "claim": "A stuck clamp (spool positioning device) kept them from removing the remaining quick disconnect lines, which carry ammonia; two of four came off.",
+    "source_id": "nasa-blog-first-spacewalk",
+    "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+    "excerpt": "stuck spool positioning device, a clamp that had to be removed before the quick disconnect could be uninstalled; lines carry ammonia used to cool station systems (paraphrased)",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "Narration says 'the last ammonia lines' = the remaining two of four."
+  },
+  {
+    "claim_id": "c06",
+    "claim": "NASA says the crew is safe and the other loop, Loop A, is operating normally.",
+    "source_id": "nasa-release-pump",
+    "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+    "excerpt": "The crew is safe ... Loop A, operating normally (paraphrased)",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": ""
+  },
+  {
+    "claim_id": "c07",
+    "claim": "The next spacewalk is set for no earlier than Sunday, December 27.",
+    "source_id": "nasa-blog-updated-dates",
+    "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
+    "excerpt": "no earlier than Sunday, Dec. 27, for U.S. spacewalk 103 (paraphrased)",
+    "confidence": "high",
+    "editorial_status": "observation",
+    "context": "'no earlier than' kept in the narration; posted Dec 26 so 'Sunday' means Dec 27."
+  }
+]
