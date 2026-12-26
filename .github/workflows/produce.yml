@@ -99,10 +99,11 @@ jobs:
           python tools/blueprint/measure.py --id ${{ steps.req.outputs.id }} --format ${{ steps.req.outputs.format }} --asr work/asr.json $(ls work/psd/*.csv 2>/dev/null | head -1 | sed 's/^/--psd /') --out work/measure || true
       - name: Contact sheet
         run: ffmpeg -v error -y -i work/film/film.mp4 -vf "fps=1/2,scale=216:-2,tile=9x2" -frames:v 1 work/sheet.jpg
-      - name: "Thumbnail (blueprint 9x16 frame centred over a blurred copy, 1280x720)"
+      - name: "Thumbnail (production's own designed thumbnail.py if present, else blueprint 9x16 frame over a blurred copy, 1280x720)"
         run: |
           D=${{ steps.req.outputs.dir }}
-          if [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
+          if [ -f "$D/thumbnail.py" ]; then python "$D/thumbnail.py" work/film/assets work/thumb.jpg work/thumb-vertical.jpg || echo "THUMBNAIL FAILED"
+          elif [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -123,13 +124,14 @@ jobs:
             work/psd/*.csv
             work/sheet.jpg
             work/thumb.jpg
+            work/thumb-vertical.jpg
             work/render.txt
       - name: Seal outputs for review (seven/** branches only; the repo is public, so nothing leaves the runner unencrypted)
         if: always() && startsWith(github.ref_name, 'seven/')
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
           O=work/sealed-src; mkdir -p "$O"
-          for f in work/film/film.mp4 work/film/assemble-report.json work/film/words.json work/film/assets/voice.vtt work/film/assets/provenance.json work/mix/levels.json work/visual-clean.json work/pitch-fill.json work/gates.json work/sheet.jpg work/thumb.jpg work/render.txt; do if [ -f "$f" ]; then cp "$f" "$O/"; fi; done
+          for f in work/film/film.mp4 work/film/assemble-report.json work/film/words.json work/film/assets/voice.vtt work/film/assets/provenance.json work/mix/levels.json work/visual-clean.json work/pitch-fill.json work/gates.json work/sheet.jpg work/thumb.jpg work/thumb-vertical.jpg work/render.txt; do if [ -f "$f" ]; then cp "$f" "$O/"; fi; done
           cp work/mix/*.mp3 "$O/" 2>/dev/null || true; cp work/measure/*.json "$O/" 2>/dev/null || true
           bash platform/seven/seal.sh "$O" work/sealed "${{ steps.req.outputs.id }}"
           bash platform/seven/publish-data.sh work/sealed "produce/${{ steps.req.outputs.id }}/${{ github.run_id }}" "produce ${{ steps.req.outputs.id }} run ${{ github.run_id }} (sealed)"

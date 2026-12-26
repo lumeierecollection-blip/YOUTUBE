@@ -1,0 +1,21 @@
+{
+ "note": "RL-S3 cuts land on the spoken words they illustrate. No sfx keys: voice-only production.",
+ "events": [
+  {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+  {"name": "credit", "beat": "b1", "word": "credit"},
+  {"name": "holes", "beat": "b1", "word": "holes"},
+  {"name": "y1925", "at_beat_start": "b2", "offset": -0.08},
+  {"name": "two", "beat": "b2", "word": "two"},
+  {"name": "goals", "beat": "b2", "word": "goals"},
+  {"name": "n511", "beat": "b2", "word": "511"},
+  {"name": "lost", "at_beat_start": "b3", "offset": -0.08},
+  {"name": "buchan", "beat": "b3", "word": "charlie"},
+  {"name": "centrehalf", "beat": "b3", "word": "centrehalf"},
+  {"name": "twodays", "at_beat_start": "b4", "offset": -0.08},
+  {"name": "won", "beat": "b4", "word": "won"},
+  {"name": "claimed", "at_beat_start": "b5", "offset": -0.08},
+  {"name": "historians", "beat": "b5", "word": "historians"},
+  {"name": "idea2", "at_beat_start": "b6", "offset": -0.08},
+  {"name": "trophies", "beat": "b6", "word": "trophies"}
+ ]
+}

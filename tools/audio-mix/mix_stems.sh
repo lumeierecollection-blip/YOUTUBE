@@ -13,6 +13,9 @@ norm() { # two-pass loudnorm of one stem to target I
   local in="$1" I="$2" out="$3" m
   m=$(ffmpeg -nostats -hide_banner -i "$in" -af "loudnorm=I=$I:TP=-3:LRA=15:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
   g() { echo "$m" | "$PY" -c "import sys,json;print(json.load(sys.stdin)['$1'])"; }
+  # A stem that is pure silence (voice-only productions write the music and SFX stems as zeros) has no measurable loudness:
+  # pass it through at the mix rate instead of asking loudnorm to reach a target from -inf.
+  case "$(g input_i)" in -inf|inf|nan|-nan) ffmpeg -v error -y -i "$in" -ar 48000 -ac 1 "$out"; return 0 ;; esac
   ffmpeg -v error -y -i "$in" -af "loudnorm=I=$I:TP=-3:LRA=15:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 -ac 1 "$out"
 }
 norm "$voice" $VOICE_I "$o/v.wav"
@@ -27,8 +30,9 @@ ffmpeg -v error -y -i "$vin" -i "$o/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aa
 for n in mix:mix v:voice m:music s:sfx; do ffmpeg -v error -y -i "$o/${n%%:*}.wav" -c:a libmp3lame -b:a 128k "$o/${n##*:}.mp3"; done
 meas() { ffmpeg -nostats -i "$1" -af ebur128=peak=true -f null - 2>&1 | tail -14 | "$PY" -c "
 import sys,re;t=sys.stdin.read()
-i=re.search(r'I:\s+(-?[\d.]+) LUFS',t);p=re.search(r'Peak:\s+(-?[\d.]+) dBFS',t);l=re.search(r'LRA:\s+([\d.]+) LU',t)
-print('{\"lufs\":%s,\"true_peak_dbtp\":%s,\"lra\":%s}'%(i.group(1) if i else 'null',p.group(1) if p else 'null',l.group(1) if l else 'null'))"; }
+i=re.search(r'I:\s+(-?[\d.]+) LUFS',t);p=re.search(r'Peak:\s+(-?[\d.]+|-inf) dBFS',t);l=re.search(r'LRA:\s+([\d.]+) LU',t)
+pv=(None if (not p or p.group(1)=='-inf') else p.group(1))
+print('{\"lufs\":%s,\"true_peak_dbtp\":%s,\"lra\":%s}'%(i.group(1) if i else 'null',pv or 'null',l.group(1) if l else 'null'))"; }
 printf '{"targets":{"voice_I":%s,"music_I":%s,"sfx_I":%s,"final_I":-18,"final_TP":-1.5},"final_mix":%s,"voice":%s,"music":%s,"sfx":%s}\n' \
   $VOICE_I $MUSIC_I $SFX_I "$(meas "$o/film.mp4")" "$(meas "$o/v.wav")" "$(meas "$o/m.wav")" "$(meas "$o/s.wav")" > "$o/levels.json"
 rm -f "$o/v.wav" "$o/m.wav" "$o/s.wav" "$o/mix_pre.wav" "$o/mix.wav"
