@@ -1,0 +1,381 @@
+{
+  "slug": "iss-christmas-eve-spacewalk",
+  "composition": "RedSpaceStills",
+  "date": "2026-12-26",
+  "topic": "The Christmas Eve spacewalk to fix the space station's cooling loop",
+  "format": "short",
+  "target_seconds": 26,
+  "narration_provisional": true,
+  "topic_research": {
+    "searched": "YouTube search 'space news', this week filter, 2026-12-26 01:00 UTC, cloud browser",
+    "hottest": "SpaceX Starship double catch (CNN long video 2.9M in 3 days, Shorts at 100K and 26K).",
+    "chosen": "The ISS Christmas Eve spacewalk that a stuck clamp cut short (BBC Short 18K in 13 h); NASA's next walk is no earlier than Dec 27, so the story is still open.",
+    "why_not_starship": "Still only SpaceX's own footage, which this repo has no licence to use. NASA's spacewalk photos are free to use with credit."
+  },
+  "review_of_last_posts": {
+    "checked": "2026-12-26 01:00 UTC, public channel page",
+    "results": {
+      "what happens if you fall into Jupiter?": "1.1K views (posted after Dec 25 02:05 UTC, fastest of the batch)",
+      "The Sunlight on Your Face Is 8 Minutes Old": "1.1K views (955 a day earlier)",
+      "A Day on Venus Is Longer Than Its Year": "723 views (622 a day earlier)",
+      "This One Picture Holds 300 Million Stars": "not posted"
+    },
+    "lessons": [
+      "Question and what-happens titles win on this channel (Jupiter, asteroid, Earth stopped spinning)",
+      "Keep hashtags out of the title: put them at the end of the description",
+      "Real photos and one huge line per beat; tension on frame one"
+    ]
+  },
+  "skills_used": [
+    ".claude/skills/yt-hook-scripter (Y10 Shorts 3-second hook, loop line)",
+    ".claude/skills/short-video-scripter (0-2 s hook, 2-5 s confirmation, payoff, loop)"
+  ],
+  "title": "Why Astronauts Spent Christmas Eve Outside the Space Station",
+  "description": "On December 24, 2026, NASA astronaut Anil Menon and Canadian Space Agency astronaut Joshua Kutryk spent 6 hours and 20 minutes outside the International Space Station, working to swap a failed cooling pump for a spare. A stuck clamp stopped them before the last ammonia lines came off. NASA says the crew is safe and the other cooling loop is running normally. The next spacewalk is set for no earlier than Sunday, December 27.\n\nWould you go outside the station to fix it? Tell me in the comments.\n\nSources: NASA space station blog and NASA news release (nasa.gov/blogs/spacestation).\nPhotos: NASA. Voice is AI-generated. Not reviewed or endorsed by NASA.\n\n#space #nasa #iss #spacewalk #shorts",
+  "images": [
+    {
+      "id": "menon",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-102-122426.jpg",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "credit": "NASA",
+      "caption": "Anil Menon holds a handrail as he moves back to the Quest airlock to end the Christmas Eve spacewalk.",
+      "crop": {
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "station",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/12/jsc2021e064216-alt.jpg",
+      "source": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
+      "credit": "NASA",
+      "caption": "The International Space Station photographed from Crew Dragon Endeavour during a fly-around, Nov. 8, 2021.",
+      "crop": {
+        "focus": [
+          0.5,
+          0.5
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "nasa-release-pump",
+      "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "read": "2026-12-26",
+      "published": "2026-12-23"
+    },
+    {
+      "source_id": "nasa-blog-first-spacewalk",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "read": "2026-12-26",
+      "published": "2026-12-24"
+    },
+    {
+      "source_id": "nasa-blog-updated-dates",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
+      "read": "2026-12-26",
+      "published": "2026-12-24"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "claim": "Two astronauts, Anil Menon (NASA) and Joshua Kutryk (CSA), did a spacewalk outside the ISS on December 24, 2026.",
+      "source_id": "nasa-blog-first-spacewalk",
+      "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "excerpt": "NASA astronaut Anil Menon and CSA astronaut Joshua Kutryk concluded their spacewalk at 1:42 p.m. EST (paraphrased from the blog)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Christmas Eve = Dec 24."
+    },
+    {
+      "claim_id": "c02",
+      "claim": "One of the station's two external cooling loops shut down unexpectedly on December 21.",
+      "source_id": "nasa-release-pump",
+      "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "excerpt": "One of the station's two external cooling loops shut down unexpectedly on Dec. 21 (paraphrased)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": ""
+    },
+    {
+      "claim_id": "c03",
+      "claim": "The plan is to replace the failed pump with a spare already on the station.",
+      "source_id": "nasa-release-pump",
+      "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "excerpt": "replace a faulty pump ... with a spare already aboard the station (paraphrased)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": ""
+    },
+    {
+      "claim_id": "c04",
+      "claim": "The spacewalk lasted 6 hours, 20 minutes.",
+      "source_id": "nasa-blog-first-spacewalk",
+      "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "excerpt": "lasted 6 hours, 20 minutes",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": ""
+    },
+    {
+      "claim_id": "c05",
+      "claim": "A stuck clamp (spool positioning device) kept them from removing the remaining quick disconnect lines, which carry ammonia; two of four came off.",
+      "source_id": "nasa-blog-first-spacewalk",
+      "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+      "excerpt": "stuck spool positioning device, a clamp that had to be removed before the quick disconnect could be uninstalled; lines carry ammonia used to cool station systems (paraphrased)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Narration says 'the last ammonia lines' = the remaining two of four."
+    },
+    {
+      "claim_id": "c06",
+      "claim": "NASA says the crew is safe and the other loop, Loop A, is operating normally.",
+      "source_id": "nasa-release-pump",
+      "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "excerpt": "The crew is safe ... Loop A, operating normally (paraphrased)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": ""
+    },
+    {
+      "claim_id": "c07",
+      "claim": "The next spacewalk is set for no earlier than Sunday, December 27.",
+      "source_id": "nasa-blog-updated-dates",
+      "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
+      "excerpt": "no earlier than Sunday, Dec. 27, for U.S. spacewalk 103 (paraphrased)",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "'no earlier than' kept in the narration; posted Dec 26 so 'Sunday' means Dec 27."
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Two astronauts spent Christmas Eve outside the space station.",
+      "treatment": "hook-tension",
+      "visual_objective": "Frame one: the real Christmas Eve spacewalk photo with CHRISTMAS EVE / SPACEWALK in huge type.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual": {
+        "image": "menon",
+        "from": [
+          1.0,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.12,
+          0.5,
+          0.48
+        ],
+        "title": [
+          {
+            "t": "CHRISTMAS EVE"
+          },
+          {
+            "t": "SPACEWALK",
+            "red": true
+          }
+        ],
+        "sub": "and one clamp got stuck",
+        "instant": true
+      }
+    },
+    {
+      "scene_id": "s2",
+      "narration": "One of its two cooling loops shut down on December 21st.",
+      "treatment": "confirm",
+      "visual_objective": "The whole station; one big line on the failed loop.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual": {
+        "image": "station",
+        "from": [
+          1.0,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.15,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "1 OF 2"
+          },
+          {
+            "t": "COOLING LOOPS",
+            "red": true
+          },
+          {
+            "t": "SHUT DOWN"
+          }
+        ],
+        "sub": "on december 21"
+      }
+    },
+    {
+      "scene_id": "s3",
+      "narration": "Their job was to swap the broken pump for a spare.",
+      "treatment": "task",
+      "visual_objective": "Push across the station's truss.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual": {
+        "image": "station",
+        "from": [
+          1.15,
+          0.5,
+          0.5
+        ],
+        "to": [
+          1.45,
+          0.42,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "SWAP THE PUMP"
+          },
+          {
+            "t": "FOR A SPARE",
+            "red": true
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s4",
+      "narration": "Six hours and twenty minutes later, they had to stop.",
+      "treatment": "counter",
+      "visual_objective": "Back on the spacewalker; a 6 HOURS counter.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual": {
+        "image": "menon",
+        "from": [
+          1.25,
+          0.5,
+          0.45
+        ],
+        "to": [
+          1.1,
+          0.5,
+          0.47
+        ],
+        "counter": {
+          "from": 0,
+          "to": 6,
+          "suffix": " HOURS"
+        },
+        "sub": "and 20 minutes"
+      }
+    },
+    {
+      "scene_id": "s5",
+      "narration": "A stuck clamp kept them from unhooking the last ammonia lines.",
+      "treatment": "reveal",
+      "visual_objective": "Slow push into the spacewalker; ONE STUCK CLAMP.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual": {
+        "image": "menon",
+        "from": [
+          1.1,
+          0.5,
+          0.47
+        ],
+        "to": [
+          1.5,
+          0.5,
+          0.45
+        ],
+        "title": [
+          {
+            "t": "ONE STUCK"
+          },
+          {
+            "t": "CLAMP",
+            "red": true
+          }
+        ],
+        "sub": "on the ammonia lines"
+      }
+    },
+    {
+      "scene_id": "s6",
+      "narration": "The crew is safe, and the other loop is running normally.",
+      "treatment": "reassure",
+      "visual_objective": "The whole station again, calm drift.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual": {
+        "image": "station",
+        "from": [
+          1.3,
+          0.55,
+          0.5
+        ],
+        "to": [
+          1.1,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "CREW IS SAFE"
+          },
+          {
+            "t": "LOOP A IS ON",
+            "red": true
+          }
+        ],
+        "sub": "says nasa"
+      }
+    },
+    {
+      "scene_id": "s7",
+      "narration": "They head back out no earlier than Sunday.",
+      "treatment": "loop-pullback",
+      "visual_objective": "Pull back to the opening photo for the loop.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual": {
+        "image": "menon",
+        "from": [
+          1.4,
+          0.5,
+          0.47
+        ],
+        "to": [
+          1.0,
+          0.5,
+          0.5
+        ],
+        "title": [
+          {
+            "t": "BACK OUT"
+          },
+          {
+            "t": "SUNDAY",
+            "red": true
+          }
+        ],
+        "sub": "no earlier than december 27",
+        "credit": "Photos: NASA. Voice is AI-generated."
+      }
+    }
+  ]
+}

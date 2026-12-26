@@ -83,7 +83,7 @@ function Scene({ v, images, dur }) {
       {v.grid && <Grid cols={v.grid.cols} rows={v.grid.rows} dur={dur} />}
       {ringXY && <Ring x={ringXY.x} y={ringXY.y} dur={dur} />}
       {v.counter ? <><Counter {...v.counter} dur={dur} /><Title lines={[]} sub={v.sub} top={420} /></> : <Title lines={v.title} sub={v.sub} instant={v.instant} />}
-      {v.credit && <div style={{ position: "absolute", left: 40, right: 40, top: 1745, textAlign: "center", fontFamily: MONOF, fontSize: 22, color: P.text_dim }}>Images: NASA, STScI, Caltech/IPAC. Voice is AI-generated.</div>}
+      {v.credit && <div style={{ position: "absolute", left: 40, right: 40, top: 1745, textAlign: "center", fontFamily: MONOF, fontSize: 22, color: P.text_dim }}>{typeof v.credit === "string" ? v.credit : "Images: NASA, STScI, Caltech/IPAC. Voice is AI-generated."}</div>}
       {f < 3 && !v.instant && <AbsoluteFill style={{ background: "#000", opacity: 1 - f / 3 }} />}
     </AbsoluteFill>
   );

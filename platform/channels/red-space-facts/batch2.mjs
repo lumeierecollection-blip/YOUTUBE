@@ -37,8 +37,24 @@ function prepareImages(sample, outDir) {
   for (const im of sample.images || []) {
     const raw = join(outDir, `.${im.id}.src`);
     fetchTo(im.url, raw);
-    const [x, y, w, h] = im.crop, [ow, oh] = im.out;
-    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", raw, "-vf", `crop=iw*${w}:ih*${h}:iw*${x}:ih*${y},scale=${ow}:${oh}:flags=lanczos`, "-q:v", "2", join(dir, `${im.id}.jpg`)]);
+    let crop, ow, oh;
+    if (Array.isArray(im.crop)) {
+      const [x, y, w, h] = im.crop;
+      [ow, oh] = im.out;
+      crop = `crop=iw*${w}:ih*${h}:iw*${x}:ih*${y}`;
+    } else {
+      // {"focus":[fx,fy]}: the largest 9:16 window of the photo, centred on the focus point. Used when the
+      // photo's size is not known ahead of time (the script writer can't download it outside CI).
+      const [sw, sh] = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", raw]).toString().trim().split(",").map(Number);
+      const [fx, fy] = im.crop?.focus || [0.5, 0.5];
+      let cw = sw, ch = Math.round(sw * 16 / 9);
+      if (ch > sh) { ch = sh; cw = Math.round(sh * 9 / 16); }
+      const cx = Math.round(Math.max(0, Math.min(sw - cw, fx * sw - cw / 2))), cy = Math.round(Math.max(0, Math.min(sh - ch, fy * sh - ch / 2)));
+      crop = `crop=${cw}:${ch}:${cx}:${cy}`;
+      oh = Math.min(2880, Math.max(1920, ch)); ow = Math.round(oh * 9 / 16);
+      console.log(`${im.id}: source ${sw}x${sh}, window ${cw}x${ch} at ${cx},${cy}, out ${ow}x${oh}${ch < 1920 ? " (UPSCALED: check sharpness)" : ""}`);
+    }
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", raw, "-vf", `${crop},scale=${ow}:${oh}:flags=lanczos`, "-q:v", "2", join(dir, `${im.id}.jpg`)]);
     dims[im.id] = { w: ow, h: oh };
   }
   return dims;
