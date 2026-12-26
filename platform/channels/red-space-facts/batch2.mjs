@@ -20,6 +20,8 @@ const STYLE = "Gripping, curious and confident, like a top science Shorts narrat
 // lands in the repo without its licence being read. Earth and Sun already live in public/lf2/red-space-facts/.
 const TEXTURES = ["2k_jupiter.jpg", "2k_venus_atmosphere.jpg", "2k_mars.jpg", "2k_neptune.jpg"];
 // CC0 ambience already registered for this channel in config/longform-audio-library.json (slot AMB_SPACE_DRONE).
+// SOLSYS (https://github.com/ThomasAFink/SOLSYS, MIT): only its solsys/ physics package is checked out, at this commit.
+const SOLSYS = { repo: "https://github.com/ThomasAFink/SOLSYS.git", commit: "839b92499860bc01fd68c44d13f0e1a66be09421" };
 const DRONE = { url: "https://cdn.freesound.org/previews/20/20705_53896-hq.mp3", credit: "\"spacedrone3.wav\" by Elektrocell, CC0 1.0 (freesound 20705)" };
 
 function fetchTo(url, file) {
@@ -74,6 +76,24 @@ async function one({ tools, slug, drone }) {
   const scenes = timing.map((t) => ({ id: t.id, from: Math.round(t.start_s * FPS), dur: Math.round(t.end_s * FPS) - Math.round(t.start_s * FPS) }));
   const words = narr.words.map((x) => ({ text: x.text, start: x.start, end: x.end, sentence: x.sentence }));
 
+  // SOLSYS plate (owner's selected reference system for this channel): Earth's real orbit rendered frame by frame
+  // with SOLSYS's own physics, then played under the Remotion motion graphics.
+  let track = null;
+  if (sample.solsys) {
+    const sol = join(tools.outDir, ".solsys");
+    if (!existsSync(join(sol, "solsys"))) {
+      execFileSync("git", ["clone", "-q", "--filter=blob:none", "--sparse", "--no-checkout", SOLSYS.repo, sol], { stdio: "inherit" });
+      execFileSync("git", ["-C", sol, "sparse-checkout", "set", "--no-cone", "/solsys/", "/LICENSE*"], { stdio: "inherit" });
+      execFileSync("git", ["-C", sol, "checkout", "-q", SOLSYS.commit], { stdio: "inherit" });
+    }
+    const plate = join(sub, ".plate");
+    execFileSync("python3", ["-I", join(here, "solsys", sample.solsys.script), sol, plate, String(frames), String(FPS)], { stdio: "inherit" });
+    mkdirSync(join(PUBLIC, "rsf"), { recursive: true });
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-framerate", String(FPS), "-i", join(plate, "frames", "%05d.png"), "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", join(PUBLIC, "rsf", `solsys-${slug}.mp4`)]);
+    track = JSON.parse(readFileSync(join(plate, "track.json"), "utf8"));
+    w("solsys.json", { repo: SOLSYS.repo, commit: SOLSYS.commit, licence: "MIT", script: `platform/channels/red-space-facts/solsys/${sample.solsys.script}`, summary: { ...track, frames: undefined } });
+  }
+
   const audio = join(sub, "voice-and-bed.mp3");
   mixBed(narr.mp3, drone, totalS, audio);
   w("script.md", `# ${sample.title}\n\n${sample.style_basis}\n\nVoice: ${narr.engine}, natural pace ${narr.wpm} wpm, playback speed 1. Narration is PROVISIONAL (hand-written, not from the script engine).\n\n${sample.scenes.map((s) => `**${s.scene_id}** (${s.treatment}): ${s.narration}`).join("\n\n")}\n`);
@@ -81,7 +101,7 @@ async function one({ tools, slug, drone }) {
   w("claims.json", sample.claims);
   w("scene-plan.json", { slug, composition: sample.composition, scenes: sample.scenes.map((s, i) => ({ ...s, start_s: timing[i].start_s, end_s: timing[i].end_s })) });
 
-  const video = tools.renderComposition({ id: sample.composition, props: { scenes, words }, output: `${slug}/${slug}.mp4`, audio, durationInFrames: frames });
+  const video = tools.renderComposition({ id: sample.composition, props: { scenes, words, track: track ? track.frames.map((x) => [x.date, x.r_mkm, x.v_kms]) : null }, output: `${slug}/${slug}.mp4`, audio, durationInFrames: frames });
   await tools.contactSheet({ video, output: `${slug}/contact-sheet.jpg`, scenes: timing.map((t, i) => ({ id: t.id, start_s: t.start_s, end_s: t.end_s, treatment: sample.scenes[i].treatment, objective: sample.scenes[i].visual_objective })) });
   const qa = await runQa({ tools: sub_tools, video, timing, sample, rate: 0, maxRate: 0, maxSeconds: MAX_S, expectedFrames: frames });
   return { slug, title: sample.title, passed: qa.passed, failures: qa.failures, duration_s: qa.duration_s, voice: narr.engine };

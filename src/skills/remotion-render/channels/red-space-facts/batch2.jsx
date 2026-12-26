@@ -7,7 +7,7 @@
 // preview run into public/rsf/ (Solar System Scope, CC BY 4.0); Earth and Sun reuse public/lf2/red-space-facts/.
 // Helpers come from compositions.jsx; nothing here touches them at module load, so the import cycle is safe.
 import React, { useMemo } from "react";
-import { AbsoluteFill, Easing, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import saturnUrl from "./textures/saturn.jpg";
 import channel from "../../../../../platform/channels/red-space-facts/channel.json";
@@ -663,6 +663,86 @@ function VenusShort({ scenes, words }) {
   );
 }
 
+
+/* ---------------- Earth at perihelion (SOLSYS plate + motion graphics) ---------------- */
+// The background is the SOLSYS plate rendered by platform/channels/red-space-facts/solsys/perihelion.py for this exact
+// length (public/rsf/solsys-earth-perihelion.mp4). `track` holds, per frame, [date, distance in million km, speed km/s]
+// computed by that script with SOLSYS's orbital elements and Kepler solve, so every number on screen matches the plate.
+
+function PanelLabel({ text, top, color }) {
+  return <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 30, letterSpacing: 3, color: color || P.text_dim, textShadow: "0 2px 10px #000" }}>{text}</div>;
+}
+
+function Bar({ x, label, value, max, color, top = 300, h = 360, f, start }) {
+  const p = ramp(f, start, start + 14);
+  const hh = h * (value / max) * p;
+  return (
+    <>
+      <div style={{ position: "absolute", left: x, width: 200, top: top + h - hh, height: hh, background: color, borderRadius: 14, boxShadow: `0 0 30px ${color}55` }} />
+      <div style={{ position: "absolute", left: x - 60, width: 320, top: top + h - hh - 78, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 52, color: P.text, opacity: p, textShadow: "0 3px 14px #000" }}>{value.toFixed(1)}</div>
+      <div style={{ position: "absolute", left: x - 60, width: 320, top: top + h + 16, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 38, color, opacity: p }}>{label}</div>
+    </>
+  );
+}
+
+function PerihelionShort({ scenes, words, track }) {
+  const f = useCurrentFrame();
+  const by = Object.fromEntries(scenes.map((s) => [s.id, s]));
+  const row = track && track.length ? track[Math.min(track.length - 1, f)] : ["03 JAN", 147.05, 30.3];
+  const inS = (id) => f >= by[id].from && f < by[id].from + by[id].dur;
+  const at = (id) => f - by[id].from;
+  const vJan = track ? Math.max(...track.map((r) => r[2])) : 30.3;
+  const vJul = track ? Math.min(...track.map((r) => r[2])) : 29.28;
+  return (
+    <AbsoluteFill style={{ background: P.space }}>
+      <OffthreadVideo src={staticFile("rsf/solsys-earth-perihelion.mp4")} muted style={{ width: "100%", height: "100%" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(#04060dee 0%, #04060d00 26%, #04060d00 66%, #04060dcc 82%)" }} />
+      {inS("s1") && (
+        <Sequence from={by.s1.from} durationInFrames={by.s1.dur} layout="none">
+          <Hook lines={[{ text: "Closest to the Sun" }, { text: "all year: 3 Jan", red: true }]} top={170} size={92} />
+        </Sequence>
+      )}
+      {inS("s2") && (
+        <>
+          <Chip status="observation" note="EarthSky and timeanddate, 2027 perihelion" top={140} />
+          <BigStat value="147,104,592 km" label="Sun to Earth on 3 January 2027" top={230} size={96} />
+          <PanelLabel text="ABOUT 3% CLOSER THAN IN JULY" top={470} color={P.orbit_focus} />
+        </>
+      )}
+      {inS("s3") && (
+        <>
+          <Chip status="scientific_model" note="computed from the orbit with Kepler's laws (SOLSYS physics)" top={140} />
+          <BigStat value={`${row[2].toFixed(2)} km/s`} label="Earth's speed around the Sun, live" top={230} size={120} color={P.planets.Earth} />
+          <PanelLabel text={`${row[0]}  ·  ${row[1].toFixed(2)} MILLION KM`} top={480} />
+        </>
+      )}
+      {inS("s4") && (
+        <>
+          <AbsoluteFill style={{ background: "#04060dd9" }} />
+          <PanelLabel text="ORBITAL SPEED, KM PER SECOND" top={200} />
+          <Bar x={230} label="JANUARY" value={vJan} max={31} color={P.orbit_focus} f={at("s4")} start={2} />
+          <Bar x={650} label="JULY" value={vJul} max={31} color={P.orbit} f={at("s4")} start={8} />
+          <div style={{ position: "absolute", left: 0, right: 0, top: 860, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 72, color: ACC(), opacity: ramp(at("s4"), 16, 24), textShadow: "0 4px 20px #000" }}>+{(vJan - vJul).toFixed(1)} km/s</div>
+        </>
+      )}
+      {inS("s5") && (
+        <>
+          <Chip status="observation" note="EarthSky: northern winter is almost 5 days shorter" top={140} />
+          <Hook lines={[{ text: "Northern winter" }, { text: "≈ 5 days shorter", red: true }, { text: "than northern summer" }]} top={240} size={76} startF={by.s5.from} />
+        </>
+      )}
+      {inS("s6") && (
+        <>
+          <Hook lines={[{ text: "Closest in January." }, { text: "Winter up north.", red: true }]} top={200} size={84} startF={by.s6.from} />
+          <Note text="Seasons come from Earth's tilt, not its distance from the Sun." top={470} color={P.text} />
+        </>
+      )}
+      <WordCaptions words={words} hideBeforeS={by.s2.from / 30} top={1440} />
+      <div style={{ position: "absolute", left: 48, right: 48, top: 1745, fontFamily: MONOF, fontSize: 20, color: P.text_dim, textAlign: "center", lineHeight: 1.3 }}>Orbit drawn from SOLSYS physics (MIT), true shape; time sped up. Not reviewed or endorsed by NASA.</div>
+    </AbsoluteFill>
+  );
+}
+
 /* ---------------- registration ---------------- */
 
 const dflt = (n, per = 110) => Array.from({ length: n }, (_, i) => ({ id: `s${i + 1}`, from: i * per, dur: per }));
@@ -671,4 +751,5 @@ export const batch2Compositions = [
   { id: "RedSpaceSunlightAge", component: SunlightShort, durationInFrames: 770, ...base, defaultProps: { scenes: dflt(7), words: [] } },
   { id: "RedSpaceJupiterFall", component: JupiterShort, durationInFrames: 770, ...base, defaultProps: { scenes: dflt(7), words: [] } },
   { id: "RedSpaceVenusDay", component: VenusShort, durationInFrames: 770, ...base, defaultProps: { scenes: dflt(7), words: [] } },
+  { id: "RedSpacePerihelion", component: PerihelionShort, durationInFrames: 780, ...base, defaultProps: { scenes: dflt(6, 130), words: [], track: null } },
 ];

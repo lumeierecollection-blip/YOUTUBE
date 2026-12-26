@@ -1,0 +1,149 @@
+{
+  "slug": "earth-perihelion",
+  "composition": "RedSpacePerihelion",
+  "topic": "Earth's 2027 perihelion on 3 January: closest to the Sun in northern winter",
+  "format": "short",
+  "target_seconds": 26,
+  "narration_provisional": true,
+  "solsys": {
+    "script": "perihelion.py"
+  },
+  "style_basis": "Timely hook on a dated event (perihelion in eight days), one fact per sentence, a computed number on screen that the viewer can watch change, and a last line that flips the expectation (closest to the Sun, yet winter up north). Built on the SOLSYS reference system the owner selected for this channel: the orbit plate is drawn from SOLSYS physics; motion graphics in Remotion on top.",
+  "title": "Earth Is Closest to the Sun on January 3. It's Winter Up North",
+  "description": "On 3 January 2027 Earth reaches perihelion, its closest point to the Sun all year: about 147.1 million km, roughly 3% closer than in early July. Closer means faster: Earth moves about 1 km/s faster than in July, so the northern winter is almost 5 days shorter than the northern summer. Distance is not what makes the seasons; the tilt of Earth's axis does.\n\nSources: EarthSky, 'Earth comes closest to the sun every year in early January' (updated 16 Dec 2026); timeanddate.com, perihelion and aphelion dates.\nOrbit: drawn with the SOLSYS solar-system physics (github.com/ThomasAFink/SOLSYS, MIT), true shape, time sped up. Speeds on screen are computed from that orbit with Kepler's laws. Not reviewed or endorsed by NASA.\n\n#space #earth #sun #perihelion #shorts",
+  "sources": [
+    {
+      "source_id": "earthsky-perihelion",
+      "url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+      "published": "2026-11-01",
+      "updated": "2026-12-16",
+      "read": "2026-12-26"
+    },
+    {
+      "source_id": "timeanddate-perihelion",
+      "url": "https://timeanddate.com/astronomy/perihelion-aphelion-solstice.html",
+      "read": "2026-12-26"
+    },
+    {
+      "source_id": "solsys",
+      "url": "https://github.com/ThomasAFink/SOLSYS",
+      "read": "2026-12-26",
+      "note": "orbital elements a = 1.00 AU, e = 0.017 (solsys/physics/catalogs/planet_catalog.py)"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "p01",
+      "claim": "Earth reaches perihelion at about 3 UTC on 3 January 2027.",
+      "source_id": "earthsky-perihelion",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+      "excerpt": "For 2027, our closest point comes at 3 UTC on January 3",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "p02",
+      "claim": "At perihelion Earth is 147,104,592 km from the Sun.",
+      "source_id": "earthsky-perihelion",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+      "excerpt": "Earth will be 91,406,556 miles (147,104,592 km) from the sun",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "timeanddate gives the same 91,406,556 mi."
+    },
+    {
+      "claim_id": "p03",
+      "claim": "That is about 3% closer than at aphelion in July.",
+      "source_id": "earthsky-perihelion",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+      "excerpt": "we're about 3% closer to the sun",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "p04",
+      "claim": "Earth moves about 1 km/s faster at perihelion than at aphelion; about 30 km/s.",
+      "source_id": "earthsky-perihelion",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+      "excerpt": "moving about 0.6 miles per second (1 km/s) faster than when Earth is farthest from the sun in early July",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "EarthSky says 30.5 km/s; the SOLSYS orbit with vis-viva gives 30.30 vs 29.28 km/s, so the narration says about thirty and the screen shows the computed values."
+    },
+    {
+      "claim_id": "p05",
+      "claim": "The northern-hemisphere winter is almost 5 days shorter than the northern summer.",
+      "source_id": "earthsky-perihelion",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+      "excerpt": "the Northern Hemisphere winter period is shorter by almost 5 days compared to the Northern Hemisphere summer",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "p06",
+      "claim": "Distance does not cause the seasons; the tilt of Earth's axis does.",
+      "source_id": "earthsky-perihelion",
+      "source_url": "https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/",
+      "excerpt": "Instead, the tilt of our world's axis with respect to our orbit causes seasons.",
+      "confidence": "high",
+      "editorial_status": "observation"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "treatment": "SOLSYS orbit plate, Earth at the CLOSEST marker; hook text",
+      "visual_objective": "the date and the claim in one look",
+      "narration": "On January third, Earth gets closer to the Sun than on any other day this year.",
+      "claim_ids": [
+        "p01"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "treatment": "plate + distance stat",
+      "visual_objective": "147,104,592 km, about 3% closer than July",
+      "narration": "That's about 147 million kilometres, three percent closer than in July.",
+      "claim_ids": [
+        "p02",
+        "p03"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "treatment": "plate + live computed speed",
+      "visual_objective": "the speed readout changes as Earth moves",
+      "narration": "Closer means faster, about thirty kilometres every second.",
+      "claim_ids": [
+        "p04"
+      ]
+    },
+    {
+      "scene_id": "s4",
+      "treatment": "speed bars January vs July over the dimmed plate",
+      "visual_objective": "one km/s difference",
+      "narration": "That's one kilometre per second faster than in July.",
+      "claim_ids": [
+        "p04"
+      ]
+    },
+    {
+      "scene_id": "s5",
+      "treatment": "plate + text",
+      "visual_objective": "winter shorter by almost five days",
+      "narration": "So northern winter is almost five days shorter than northern summer.",
+      "claim_ids": [
+        "p05"
+      ]
+    },
+    {
+      "scene_id": "s6",
+      "treatment": "plate + flip line",
+      "visual_objective": "closest in January, yet winter up north; tilt note",
+      "narration": "And up north it's winter, because distance doesn't make the seasons.",
+      "claim_ids": [
+        "p06"
+      ]
+    }
+  ]
+}
