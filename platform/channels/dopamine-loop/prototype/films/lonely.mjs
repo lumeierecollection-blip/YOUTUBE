@@ -35,7 +35,7 @@ export function drawLayer(layer, d) {
     c.save(); applyCam(c, cam);
     SEATED.forEach((p, i) => flatPerson(c, { ...p, stance: "seat", look: 1, headDrop: 0.6 }, ["#56606e", "#5d6775", "#626b78", "#5a6472", "#6a7380", "#6d7683"][i], 0.95));
     STAND.forEach((p, i) => silhouette(c, p.x + (i === 0 ? sway : 0), p.y, p.h, p.k, 0.9, i + d.symBoil));
-    for (let i = 0; i < (s.panes || 0); i++) fogPane(c, PANES[i], 0.7, 20 + i, { thin: s.thin ?? 1 });
+    for (let i = 0; i < (s.panes || 0); i++) fogPane(c, PANES[i], 0.4, 20 + i, { thin: 0.7 * (s.thin ?? 1) });
     c.restore(); gradeLayer(c, dark(d) * 0.6); return cv;
   }
   if (layer === "char") { c.save(); applyCam(c, cam); if (d.shotId === "hello") drawFigure(c, { ...STRANGER, ...s.stranger, boil: d.symBoil }); drawFigure(c, d.pose); c.restore(); gradeLayer(c, dark(d) * 0.7); return cv; }

@@ -20,7 +20,7 @@ export function fogPane(c, [x0, y0, x1, y1], k, seed, { wipe = 0, frame = true, 
     x.fillStyle = rgba("#dfe6ea", 0.14 + 0.4 * k); x.fillRect(0, 0, w, h);
     for (let i = 0; i < 40; i++) { x.fillStyle = rgba("#f2f6f8", 0.08 * k); x.beginPath(); x.ellipse(r() * w, r() * h, 30 + r() * 80, 20 + r() * 60, r() * 3, 0, Math.PI * 2); x.fill(); }
     for (let i = 0; i < 10; i++) { const px = r() * w, py = r() * h * 0.7, l = 30 + r() * 120; x.strokeStyle = rgba("#aab4ba", 0.5 * k); x.lineWidth = 2 + r() * 2; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (r() - 0.5) * 6, py + l); x.stroke(); }
-    if (wipe > 0) { x.globalCompositeOperation = "destination-out"; const ww = w * 0.75 * wipe + 1; x.save(); x.translate(w * 0.5, h * 0.4); x.scale(1, 0.55); const g = x.createRadialGradient(0, 0, 0, 0, 0, ww); g.addColorStop(0, "rgba(0,0,0,0.95)"); g.addColorStop(0.7, "rgba(0,0,0,0.8)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(-ww, -ww, ww * 2, ww * 2); x.restore(); }
+    if (wipe > 0) { x.globalCompositeOperation = "destination-out"; const bw = w * wipe, bh = h * 0.42, by = h * 0.12; const g = x.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.2, "rgba(0,0,0,0.9)"); g.addColorStop(0.8, "rgba(0,0,0,0.9)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, by, bw, bh); } // a wiped band, left to right, like a hand across glass
     c.globalAlpha = thin; c.drawImage(cv, x0, y0);
   }
   c.globalAlpha = 0.25 * thin; c.strokeStyle = "#ffffff"; c.lineWidth = 3; c.beginPath(); c.moveTo(x0 + w * 0.1, y0 + h * 0.15); c.lineTo(x0 + w * 0.35, y0 + h * 0.05); c.stroke();
