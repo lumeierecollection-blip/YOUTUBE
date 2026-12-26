@@ -20,14 +20,14 @@ files in this repo, like every earlier Short; keep analytics numbers out of them
 
 | Short id prefix | Channel | Upload slot | Login (2026-12-24) |
 |---|---|---|---|
-| hidden-past | Hidden Past | 01 | works |
+| hidden-past | Hidden Past | 01 | works; SKIP in this run since 2026-12-26: it has its own 4 AM/10 PM routines and 11:50 PM upload |
 | ai-tested | AI Tested | 02 | works |
 | last-clause | The Last Clause (registry key court-and-spotlight) | 03 | works |
 | rival-lines | Rival Lines ("Rival lines" on YouTube) | 04 | works |
 | chile-c-sijabala | Chile C Sijabala (channels.json 48, Ergonomics & Human Factors) | 48 | works |
 | betrayed | betrayed (Marvel) | 54 | works; unverified channel, low daily upload limit |
-| red-space-facts | Red Space Facts | none | no login: render and save only |
-| dopamine-loop | Dopamine Loop | none | no login |
+| red-space-facts | Red Space Facts | named RED_SPACE_FACTS | works since 2026-12-26 (its Google project has the Analytics API off: no audience numbers) |
+| dopamine-loop | Dopamine Loop | named DOPAMINE_LOOP (secrets end _ID, _SECRET, _REFRESH) | works since 2026-12-26 (Analytics API off, same project) |
 | gray-matter | Gray Matter | none | no login |
 | world-view | World View | none | no login |
 
@@ -62,6 +62,10 @@ Each stage is one commit that sets `platform/daily-shorts/MODE` and `platform/da
    at the top countries (US first on every channel with data so far: miles and °F alongside metric).
    - Every fact must come from a page you actually fetched; list the URLs in `sources`. Quotes word for word. No topic the channel
      covered before (check its recent titles in the analytics and `data/topic-log.json`).
+   - Hooks: write three options from different hook families (result-first, before/after, question-and-contract, curiosity,
+     stakes, contrarian), score each 0-2 on: payoff on frame one, concrete number or name, curiosity gap, short (12 words or fewer),
+     fits the channel's best-performing pattern. Keep the top score (ties: the earlier option). Record them in the spec's `hooks`
+     (`options`, `picked`); the first beat's line is the picked option. (Owner, 2026-12-26: "Pick the best for each hook".)
    - Silent-first: one readable line per card, short words, numbers as numerals, no card longer than about 20 words.
    - Photos: `{"wiki": "Article"}`, `{"commons": "File:..."}`, `{"search": "words"}` or `{"nasa": "words"}`. Only free licences are
      used and they are credited on screen and in the description; a miss becomes a text card, never a random picture.
