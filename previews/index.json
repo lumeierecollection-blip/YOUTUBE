@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-26T01:35:45.621Z",
+  "rebuilt_at": "2026-12-26T01:35:48.008Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -137,9 +137,9 @@
     {
       "key": "red-space-facts",
       "agent": "agent-red-space-facts",
-      "stage": "render_complete",
+      "stage": "qa_passed",
       "status": "ok",
-      "at": "2026-12-26T01:35:45.197Z",
+      "at": "2026-12-26T01:35:47.610Z",
       "branch": "claude/preview-red-space-facts-daily",
       "commit": "15a709e2",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51875747858#artifacts)",
@@ -150,7 +150,7 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-26T01:35:45.197Z",
+      "lastOk": "2026-12-26T01:35:47.610Z",
       "run": "run-51875747858-2"
     },
     {
