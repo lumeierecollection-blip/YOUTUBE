@@ -25,13 +25,14 @@ const SOLSYS = { repo: "https://github.com/ThomasAFink/SOLSYS.git", commit: "839
 const DRONE = { url: "https://cdn.freesound.org/previews/20/20705_53896-hq.mp3", credit: "\"spacedrone3.wav\" by Elektrocell, CC0 1.0 (freesound 20705)" };
 
 function fetchTo(url, file) {
-  execFileSync("curl", ["-fsSL", "--retry", "4", "--retry-delay", "5", "-o", file, url], { stdio: "inherit" });
+  execFileSync("curl", ["-fsSL", "--retry", "4", "--retry-delay", "5", "--connect-timeout", "20", "--max-time", "120", "-o", file, url], { stdio: "inherit" });
   if (!existsSync(file) || statSync(file).size < 10000) throw new Error(`download too small or missing: ${url}`);
 }
 
-function prepareAssets(tools) {
+function prepareAssets(tools, needTextures = true) {
   mkdirSync(join(PUBLIC, "rsf"), { recursive: true });
-  for (const t of TEXTURES) {
+  // A SOLSYS-plate Short draws no textured planets, so the texture host (which hung a run on 26 Dec) is not needed.
+  for (const t of needTextures ? TEXTURES : []) {
     const f = join(PUBLIC, "rsf", t);
     if (!existsSync(f)) fetchTo(`https://www.solarsystemscope.com/textures/download/${t}`, f);
   }
@@ -69,6 +70,7 @@ async function one({ tools, slug, drone }) {
   const sub_tools = { ...tools, outDir: sub, write: w };
 
   const narr = await voice(sample, sub);
+  console.log(`${slug}: voice ${narr.seconds.toFixed(2)} s (${narr.engine})`);
   const ids = sample.scenes.map((s) => s.scene_id);
   const totalS = Math.ceil((narr.seconds + TAIL_S) * FPS) / FPS;
   const timing = narr.sentences.map((s, i) => ({ id: ids[i], start_s: i === 0 ? 0 : s.start, end_s: i + 1 < ids.length ? narr.sentences[i + 1].start : totalS, voice_s: s.end - s.start, text: sample.scenes[i].narration }));
@@ -110,7 +112,10 @@ async function one({ tools, slug, drone }) {
 export default async function batch2({ tools }) {
   const { order } = JSON.parse(readFileSync(join(here, "batch2", "batch.json"), "utf8"));
   tools.stage("research_complete", "ok", { shorts: order.length });
-  const { drone } = prepareAssets(tools);
+  const needTextures = order.some((slug) => !JSON.parse(readFileSync(join(here, "batch2", `${slug}.json`), "utf8")).solsys);
+  console.log(`batch2: ${order.join(", ")}; textures ${needTextures ? "needed" : "not needed"}`);
+  const { drone } = prepareAssets(tools, needTextures);
+  console.log("batch2: assets ready");
   tools.stage("script_complete", "ok");
   const results = [];
   for (const slug of order) {
