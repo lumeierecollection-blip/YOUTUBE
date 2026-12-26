@@ -1,0 +1,88 @@
+{
+  "topic_slug": "horror-inc-paramount-friday-the-13th-lawsuit",
+  "strongest_angle": "Examine the 32-page complaint filed in Los Angeles County Superior Court on December 23, 2026, detailing Horror Inc.'s allegations that Paramount Pictures breached its contract regarding the Friday the 13th franchise and Jason.",
+  "key_facts": [
+    {
+      "fact": "On December 23, 2026, Horror Inc. filed a 32-page complaint in Los Angeles County Superior Court against Paramount Pictures.",
+      "source_url": "https://www.latimes.com/entertainment-arts/business/story/2026-12-23/paramount-friday-the-13th-lawsuit-horror-inc",
+      "source_name": "Los Angeles Times",
+      "confidence": "high"
+    },
+    {
+      "fact": "Between August 2019 and July 2023, Horror Inc. found that Paramount Pictures withheld $30 million in gross receipts.",
+      "source_url": "https://www.thewrap.com/industry-news/public-policy-legal/friday-the-13th-paramount-profits-lawsuit",
+      "source_name": "TheWrap",
+      "confidence": "high"
+    },
+    {
+      "fact": "Horror Inc. is seeking $10 million in damages and a jury trial against Paramount Pictures.",
+      "source_url": "https://www.thewrap.com/industry-news/public-policy-legal/friday-the-13th-paramount-profits-lawsuit",
+      "source_name": "TheWrap",
+      "confidence": "high"
+    },
+    {
+      "fact": "Horror Inc. is suing Paramount Pictures for failing to pay nearly $77 million in gross receipts from the first eight movies.",
+      "source_url": "https://www.mediaplaynews.com/friday-the-13th-owner-sues-paramount-for-77-million-in-unpaid-revenue-due-to-streaming-home-video",
+      "source_name": "Media Play News",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Complaint length",
+      "value": 32,
+      "unit": "pages",
+      "source_url": "https://www.latimes.com/entertainment-arts/business/story/2026-12-23/paramount-friday-the-13th-lawsuit-horror-inc"
+    },
+    {
+      "label": "Withheld gross receipts",
+      "value": 30,
+      "unit": "million dollars",
+      "source_url": "https://www.thewrap.com/industry-news/public-policy-legal/friday-the-13th-paramount-profits-lawsuit"
+    },
+    {
+      "label": "Damages sought",
+      "value": 10,
+      "unit": "million dollars",
+      "source_url": "https://www.thewrap.com/industry-news/public-policy-legal/friday-the-13th-paramount-profits-lawsuit"
+    },
+    {
+      "label": "Unpaid gross receipts",
+      "value": 77,
+      "unit": "million dollars",
+      "source_url": "https://www.mediaplaynews.com/friday-the-13th-owner-sues-paramount-for-77-million-in-unpaid-revenue-due-to-streaming-home-video"
+    },
+    {
+      "label": "First movies covered",
+      "value": 8,
+      "unit": "movies",
+      "source_url": "https://www.mediaplaynews.com/friday-the-13th-owner-sues-paramount-for-77-million-in-unpaid-revenue-due-to-streaming-home-video"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "As relentlessly and mercilessly as the unstoppable Jason character, Paramount has disregarded the clear terms of the parties’ distribution agreement and broken its promises to Horror — on a truly horrifying scale,",
+      "speaker": "Complaint author",
+      "source_name": "TheWrap",
+      "source_url": "https://www.thewrap.com/industry-news/public-policy-legal/friday-the-13th-paramount-profits-lawsuit"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "Horror Inc.",
+      "kind": "organization"
+    },
+    {
+      "name": "Paramount Pictures",
+      "kind": "organization"
+    },
+    {
+      "name": "Jason Voorhees",
+      "kind": "person"
+    },
+    {
+      "name": "Los Angeles County Superior Court",
+      "kind": "place"
+    }
+  ]
+}

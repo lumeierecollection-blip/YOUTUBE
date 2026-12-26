@@ -1,0 +1,65 @@
+{
+  "channel_id": "3",
+  "topic_slug": "horror-inc-paramount-friday-the-13th-lawsuit",
+  "format": "shorts",
+  "hook": "A 32 page lawsuit claims Paramount Pictures hid $77 million in revenue.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A 32 page lawsuit claims Paramount Pictures hid $77 million in revenue.",
+      "b_roll": [
+        "motion graphics showing legal document header and financial figure of $77 million"
+      ],
+      "text_overlay": {
+        "text": "$77 Million Lawsuit"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "On December 23, 2026, Horror Inc. sued Paramount Pictures in Los Angeles County Superior Court. Where did the withheld $30 million in revenue go?",
+      "b_roll": [
+        "graphic map pointing to Los Angeles County Superior Court",
+        "graphic showing grid of 8 movie icons with missing revenue badges"
+      ],
+      "text_overlay": {
+        "text": "Los Angeles County Superior Court Filing"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "However, Horror Inc. discovered Paramount Pictures withheld $30 million in gross receipts during that period.",
+      "b_roll": [
+        "timeline graphic spanning August 2019 to July 2023"
+      ],
+      "text_overlay": {
+        "text": "August 2019 – July 2023"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "The company is seeking $10 million in damages from Paramount Pictures. A jury trial was requested in the 32-page court complaint.",
+      "b_roll": [
+        "bar chart showing $30 million withheld receipts vs $10 million damages sought",
+        "graphic illustration of 32-page legal complaint"
+      ],
+      "text_overlay": {
+        "text": "$30M Withheld | $10M Damages"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "The $77 million legal dispute remains unresolved in court.",
+      "b_roll": [
+        "motion graphic displaying unresolved lawsuit status icon"
+      ],
+      "text_overlay": {
+        "text": "Status: Unresolved in Court"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.latimes.com/entertainment-arts/business/story/2026-12-23/paramount-friday-the-13th-lawsuit-horror-inc",
+    "https://www.thewrap.com/industry-news/public-policy-legal/friday-the-13th-paramount-profits-lawsuit",
+    "https://www.mediaplaynews.com/friday-the-13th-owner-sues-paramount-for-77-million-in-unpaid-revenue-due-to-streaming-home-video"
+  ]
+}
