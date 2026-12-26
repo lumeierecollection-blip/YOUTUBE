@@ -1,0 +1,736 @@
+{
+ "total": 25.5,
+ "continuous": true,
+ "take": "section0.take.wav",
+ "shots": [
+  {
+   "id": "carriage",
+   "beat": "L1",
+   "set": "train",
+   "start": 0.4,
+   "end": 3.85,
+   "len": 3.45,
+   "cues": {},
+   "words": [
+    {
+     "text": "Forty",
+     "start": 0.24,
+     "end": 0.32
+    },
+    {
+     "text": "people",
+     "start": 0.24,
+     "end": 0.7
+    },
+    {
+     "text": "in",
+     "start": 0.7,
+     "end": 0.96
+    },
+    {
+     "text": "one",
+     "start": 0.96,
+     "end": 1.3
+    },
+    {
+     "text": "carriage.",
+     "start": 1.3,
+     "end": 1.76
+    },
+    {
+     "text": "Nobody",
+     "start": 2.42,
+     "end": 2.48
+    },
+    {
+     "text": "says",
+     "start": 2.48,
+     "end": 2.86
+    },
+    {
+     "text": "a",
+     "start": 2.86,
+     "end": 3.02
+    },
+    {
+     "text": "word.",
+     "start": 3.02,
+     "end": 3.26
+    }
+   ]
+  },
+  {
+   "id": "fog",
+   "beat": "L2",
+   "set": "train",
+   "start": 3.85,
+   "end": 6.88,
+   "len": 3.03,
+   "cues": {
+    "start": 0.27,
+    "end": 2.55
+   },
+   "words": [
+    {
+     "text": "You're",
+     "start": 0.19,
+     "end": 0.27
+    },
+    {
+     "text": "surrounded,",
+     "start": 0.27,
+     "end": 0.83
+    },
+    {
+     "text": "and",
+     "start": 1.21,
+     "end": 1.31
+    },
+    {
+     "text": "you've",
+     "start": 1.31,
+     "end": 1.53
+    },
+    {
+     "text": "never",
+     "start": 1.53,
+     "end": 1.83
+    },
+    {
+     "text": "felt",
+     "start": 1.83,
+     "end": 2.25
+    },
+    {
+     "text": "further",
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "text": "away.",
+     "start": 2.55,
+     "end": 3.03
+    }
+   ]
+  },
+  {
+   "id": "everyone",
+   "beat": "L3",
+   "set": "train",
+   "start": 6.88,
+   "end": 12.3,
+   "len": 5.42,
+   "cues": {
+    "start": 0.78,
+    "end": 4.92
+   },
+   "words": [
+    {
+     "text": "Asked",
+     "start": 0,
+     "end": 0.29
+    },
+    {
+     "text": "to",
+     "start": 0.58,
+     "end": 0.78
+    },
+    {
+     "text": "imagine",
+     "start": 0.78,
+     "end": 1.14
+    },
+    {
+     "text": "talking",
+     "start": 1.14,
+     "end": 1.52
+    },
+    {
+     "text": "to",
+     "start": 1.52,
+     "end": 1.88
+    },
+    {
+     "text": "a",
+     "start": 1.88,
+     "end": 1.98
+    },
+    {
+     "text": "stranger",
+     "start": 1.98,
+     "end": 2.22
+    },
+    {
+     "text": "on",
+     "start": 2.22,
+     "end": 2.66
+    },
+    {
+     "text": "their",
+     "start": 2.66,
+     "end": 2.78
+    },
+    {
+     "text": "commute,",
+     "start": 2.78,
+     "end": 3.06
+    },
+    {
+     "text": "people",
+     "start": 3.34,
+     "end": 3.46
+    },
+    {
+     "text": "predicted",
+     "start": 3.46,
+     "end": 3.76
+    },
+    {
+     "text": "solitude",
+     "start": 3.76,
+     "end": 4.22
+    },
+    {
+     "text": "would",
+     "start": 4.22,
+     "end": 4.72
+    },
+    {
+     "text": "feel",
+     "start": 4.72,
+     "end": 4.92
+    },
+    {
+     "text": "better.",
+     "start": 4.92,
+     "end": 5.24
+    }
+   ]
+  },
+  {
+   "id": "hello",
+   "beat": "L4",
+   "set": "train",
+   "start": 12.3,
+   "end": 16.56,
+   "len": 4.26,
+   "cues": {
+    "connected": 1.08
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": 0.18,
+     "end": 0.23
+    },
+    {
+     "text": "commuters",
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "text": "who",
+     "start": 0.4,
+     "end": 0.76
+    },
+    {
+     "text": "actually",
+     "start": 0.76,
+     "end": 1.08
+    },
+    {
+     "text": "connected",
+     "start": 1.08,
+     "end": 1.6
+    },
+    {
+     "text": "with",
+     "start": 1.6,
+     "end": 1.88
+    },
+    {
+     "text": "a",
+     "start": 1.88,
+     "end": 1.96
+    },
+    {
+     "text": "stranger",
+     "start": 1.96,
+     "end": 2.24
+    },
+    {
+     "text": "reported",
+     "start": 2.24,
+     "end": 2.72
+    },
+    {
+     "text": "a",
+     "start": 2.72,
+     "end": 3.08
+    },
+    {
+     "text": "more",
+     "start": 3.08,
+     "end": 3.26
+    },
+    {
+     "text": "positive",
+     "start": 3.26,
+     "end": 3.72
+    },
+    {
+     "text": "ride.",
+     "start": 3.72,
+     "end": 4.08
+    }
+   ]
+  },
+  {
+   "id": "clear",
+   "beat": "L5",
+   "set": "train",
+   "start": 16.56,
+   "end": 25.5,
+   "len": 8.94,
+   "cues": {
+    "thin": 3.26
+   },
+   "words": [
+    {
+     "text": "Everyone",
+     "start": 0.18,
+     "end": 0.48
+    },
+    {
+     "text": "in",
+     "start": 0.48,
+     "end": 0.8
+    },
+    {
+     "text": "here",
+     "start": 0.8,
+     "end": 1.08
+    },
+    {
+     "text": "is",
+     "start": 1.08,
+     "end": 1.28
+    },
+    {
+     "text": "behind",
+     "start": 1.28,
+     "end": 1.6
+    },
+    {
+     "text": "the",
+     "start": 1.6,
+     "end": 1.86
+    },
+    {
+     "text": "same",
+     "start": 1.86,
+     "end": 2.16
+    },
+    {
+     "text": "glass.",
+     "start": 2.16,
+     "end": 2.58
+    },
+    {
+     "text": "It's",
+     "start": 3.14,
+     "end": 3.26
+    },
+    {
+     "text": "thinner",
+     "start": 3.26,
+     "end": 3.42
+    },
+    {
+     "text": "than",
+     "start": 3.42,
+     "end": 3.68
+    },
+    {
+     "text": "it",
+     "start": 3.68,
+     "end": 3.78
+    },
+    {
+     "text": "looks.",
+     "start": 3.78,
+     "end": 3.98
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "L1",
+   "vo": "Forty people in one carriage. Nobody says a word.",
+   "start": 0.4,
+   "len": 3.45,
+   "voice": "output/longform-prod/dopamine-loop-dl5-lonely/voice/section0.take.wav",
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.wind",
+    "amb_db": -31
+   },
+   "words": [
+    {
+     "text": "Forty",
+     "start": 0.24,
+     "end": 0.32
+    },
+    {
+     "text": "people",
+     "start": 0.24,
+     "end": 0.7
+    },
+    {
+     "text": "in",
+     "start": 0.7,
+     "end": 0.96
+    },
+    {
+     "text": "one",
+     "start": 0.96,
+     "end": 1.3
+    },
+    {
+     "text": "carriage.",
+     "start": 1.3,
+     "end": 1.76
+    },
+    {
+     "text": "Nobody",
+     "start": 2.42,
+     "end": 2.48
+    },
+    {
+     "text": "says",
+     "start": 2.48,
+     "end": 2.86
+    },
+    {
+     "text": "a",
+     "start": 2.86,
+     "end": 3.02
+    },
+    {
+     "text": "word.",
+     "start": 3.02,
+     "end": 3.26
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "vo": "You're surrounded, and you've never felt further away.",
+   "start": 3.85,
+   "len": 3.03,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.wind",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "You're",
+     "start": 0.19,
+     "end": 0.27
+    },
+    {
+     "text": "surrounded,",
+     "start": 0.27,
+     "end": 0.83
+    },
+    {
+     "text": "and",
+     "start": 1.21,
+     "end": 1.31
+    },
+    {
+     "text": "you've",
+     "start": 1.31,
+     "end": 1.53
+    },
+    {
+     "text": "never",
+     "start": 1.53,
+     "end": 1.83
+    },
+    {
+     "text": "felt",
+     "start": 1.83,
+     "end": 2.25
+    },
+    {
+     "text": "further",
+     "start": 2.25,
+     "end": 2.55
+    },
+    {
+     "text": "away.",
+     "start": 2.55,
+     "end": 3.03
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "vo": "Asked to imagine talking to a stranger on their commute, people predicted solitude would feel better.",
+   "start": 6.88,
+   "len": 5.42,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.wind",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "Asked",
+     "start": 0,
+     "end": 0.29
+    },
+    {
+     "text": "to",
+     "start": 0.58,
+     "end": 0.78
+    },
+    {
+     "text": "imagine",
+     "start": 0.78,
+     "end": 1.14
+    },
+    {
+     "text": "talking",
+     "start": 1.14,
+     "end": 1.52
+    },
+    {
+     "text": "to",
+     "start": 1.52,
+     "end": 1.88
+    },
+    {
+     "text": "a",
+     "start": 1.88,
+     "end": 1.98
+    },
+    {
+     "text": "stranger",
+     "start": 1.98,
+     "end": 2.22
+    },
+    {
+     "text": "on",
+     "start": 2.22,
+     "end": 2.66
+    },
+    {
+     "text": "their",
+     "start": 2.66,
+     "end": 2.78
+    },
+    {
+     "text": "commute,",
+     "start": 2.78,
+     "end": 3.06
+    },
+    {
+     "text": "people",
+     "start": 3.34,
+     "end": 3.46
+    },
+    {
+     "text": "predicted",
+     "start": 3.46,
+     "end": 3.76
+    },
+    {
+     "text": "solitude",
+     "start": 3.76,
+     "end": 4.22
+    },
+    {
+     "text": "would",
+     "start": 4.22,
+     "end": 4.72
+    },
+    {
+     "text": "feel",
+     "start": 4.72,
+     "end": 4.92
+    },
+    {
+     "text": "better.",
+     "start": 4.92,
+     "end": 5.24
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "vo": "But commuters who actually connected with a stranger reported a more positive ride.",
+   "start": 12.3,
+   "len": 4.26,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -33
+   },
+   "words": [
+    {
+     "text": "But",
+     "start": 0.18,
+     "end": 0.23
+    },
+    {
+     "text": "commuters",
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "text": "who",
+     "start": 0.4,
+     "end": 0.76
+    },
+    {
+     "text": "actually",
+     "start": 0.76,
+     "end": 1.08
+    },
+    {
+     "text": "connected",
+     "start": 1.08,
+     "end": 1.6
+    },
+    {
+     "text": "with",
+     "start": 1.6,
+     "end": 1.88
+    },
+    {
+     "text": "a",
+     "start": 1.88,
+     "end": 1.96
+    },
+    {
+     "text": "stranger",
+     "start": 1.96,
+     "end": 2.24
+    },
+    {
+     "text": "reported",
+     "start": 2.24,
+     "end": 2.72
+    },
+    {
+     "text": "a",
+     "start": 2.72,
+     "end": 3.08
+    },
+    {
+     "text": "more",
+     "start": 3.08,
+     "end": 3.26
+    },
+    {
+     "text": "positive",
+     "start": 3.26,
+     "end": 3.72
+    },
+    {
+     "text": "ride.",
+     "start": 3.72,
+     "end": 4.08
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "vo": "Everyone in here is behind the same glass. It's thinner than it looks.",
+   "start": 16.56,
+   "len": 8.94,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.wind",
+    "amb_db": -33
+   },
+   "words": [
+    {
+     "text": "Everyone",
+     "start": 0.18,
+     "end": 0.48
+    },
+    {
+     "text": "in",
+     "start": 0.48,
+     "end": 0.8
+    },
+    {
+     "text": "here",
+     "start": 0.8,
+     "end": 1.08
+    },
+    {
+     "text": "is",
+     "start": 1.08,
+     "end": 1.28
+    },
+    {
+     "text": "behind",
+     "start": 1.28,
+     "end": 1.6
+    },
+    {
+     "text": "the",
+     "start": 1.6,
+     "end": 1.86
+    },
+    {
+     "text": "same",
+     "start": 1.86,
+     "end": 2.16
+    },
+    {
+     "text": "glass.",
+     "start": 2.16,
+     "end": 2.58
+    },
+    {
+     "text": "It's",
+     "start": 3.14,
+     "end": 3.26
+    },
+    {
+     "text": "thinner",
+     "start": 3.26,
+     "end": 3.42
+    },
+    {
+     "text": "than",
+     "start": 3.42,
+     "end": 3.68
+    },
+    {
+     "text": "it",
+     "start": 3.68,
+     "end": 3.78
+    },
+    {
+     "text": "looks.",
+     "start": 3.78,
+     "end": 3.98
+    }
+   ]
+  }
+ ],
+ "bed_rel_db": -26,
+ "tempo": 1
+}
