@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-26T09:51:26.175Z",
+  "rebuilt_at": "2026-12-26T09:51:29.075Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -137,9 +137,9 @@
     {
       "key": "red-space-facts",
       "agent": "agent-red-space-facts",
-      "stage": "qa_passed",
+      "stage": "preview_ready",
       "status": "ok",
-      "at": "2026-12-26T09:51:25.170Z",
+      "at": "2026-12-26T09:51:27.903Z",
       "branch": "claude/preview-red-space-facts-perihelion",
       "commit": "1e0f8070",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/51929670392#artifacts)",
@@ -150,7 +150,7 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-26T09:51:25.170Z",
+      "lastOk": "2026-12-26T09:51:27.903Z",
       "run": "run-51929670392-1"
     },
     {
