@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "failures": [],
+  "notes": [
+    "hypothetical claims:  (shown only in s5/s6 under HYPOTHETICAL labels)",
+    "Narration is provisional (hand-planned, not from the script engine). Voice is generated speech, not a human recording.",
+    "Checks here are mechanical. A person must still look at the frames: label overlaps, orbit proportions and texture look are not machine-verified."
+  ],
+  "duration_s": 25.749,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames_expected": 771,
+  "has_audio": true,
+  "voice": {
+    "engine": "Gemini TTS, natural pace",
+    "playback_speed": 1,
+    "mean_volume_db": -18.4,
+    "provisional_narration": true
+  },
+  "sources_fetched": [
+    "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+    "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+    "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/"
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "editorial_status": "observation",
+      "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
+    },
+    {
+      "claim_id": "c02",
+      "editorial_status": "observation",
+      "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/"
+    },
+    {
+      "claim_id": "c03",
+      "editorial_status": "observation",
+      "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/"
+    },
+    {
+      "claim_id": "c04",
+      "editorial_status": "observation",
+      "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
+    },
+    {
+      "claim_id": "c05",
+      "editorial_status": "observation",
+      "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
+    },
+    {
+      "claim_id": "c06",
+      "editorial_status": "observation",
+      "source_url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/"
+    },
+    {
+      "claim_id": "c07",
+      "editorial_status": "observation",
+      "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0,
+      "end_s": 4.52,
+      "voice_s": 3.82,
+      "frame_mean": 59.8,
+      "frame_std": 52.5,
+      "motion_diff_0p4s": 2.39,
+      "jpg": "scene-s1.jpg"
+    },
+    {
+      "id": "s2",
+      "start_s": 4.52,
+      "end_s": 7.96,
+      "voice_s": 2.93,
+      "frame_mean": 18.8,
+      "frame_std": 45.3,
+      "motion_diff_0p4s": 2.95,
+      "jpg": "scene-s2.jpg"
+    },
+    {
+      "id": "s3",
+      "start_s": 7.96,
+      "end_s": 11.92,
+      "voice_s": 3.22,
+      "frame_mean": 21.4,
+      "frame_std": 49.8,
+      "motion_diff_0p4s": 8.84,
+      "jpg": "scene-s3.jpg"
+    },
+    {
+      "id": "s4",
+      "start_s": 11.92,
+      "end_s": 15.66,
+      "voice_s": 2.98,
+      "frame_mean": 57.6,
+      "frame_std": 50.7,
+      "motion_diff_0p4s": 3.53,
+      "jpg": "scene-s4.jpg"
+    },
+    {
+      "id": "s5",
+      "start_s": 15.66,
+      "end_s": 19.72,
+      "voice_s": 3.32,
+      "frame_mean": 60.9,
+      "frame_std": 52.9,
+      "motion_diff_0p4s": 9.4,
+      "jpg": "scene-s5.jpg"
+    },
+    {
+      "id": "s6",
+      "start_s": 19.72,
+      "end_s": 22.52,
+      "voice_s": 2.22,
+      "frame_mean": 17.3,
+      "frame_std": 43,
+      "motion_diff_0p4s": 3.77,
+      "jpg": "scene-s6.jpg"
+    },
+    {
+      "id": "s7",
+      "start_s": 22.52,
+      "end_s": 25.7,
+      "voice_s": 1.94,
+      "frame_mean": 59.6,
+      "frame_std": 52.9,
+      "motion_diff_0p4s": 6.58,
+      "jpg": "scene-s7.jpg"
+    }
+  ]
+}
