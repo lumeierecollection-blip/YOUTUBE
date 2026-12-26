@@ -36,6 +36,13 @@ const body = {
   status: { privacyStatus: PRIVACY, selfDeclaredMadeForKids: false },
 };
 if (body.status.privacyStatus !== "private") throw new Error("privacy must be private");
+// Optional owner-approved schedule: the video stays PRIVATE and YouTube itself makes it public at PUBLISH_AT.
+// Set at upload time because a youtube.upload-only token cannot change the video afterwards.
+if (process.env.PUBLISH_AT) {
+  const at = new Date(process.env.PUBLISH_AT);
+  if (!(at > new Date(Date.now() + 5 * 60e3))) throw new Error(`PUBLISH_AT ${process.env.PUBLISH_AT} is not at least 5 minutes ahead - refusing`);
+  body.status.publishAt = at.toISOString();
+}
 
 const data = readFileSync(mp4);
 const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
@@ -45,7 +52,7 @@ if (!init.ok) throw new Error(`upload init ${init.status}: ${await init.text()}`
 const put = await fetch(init.headers.get("location"), { method: "PUT", headers: { "Content-Type": "video/mp4", "Content-Length": String(data.length) }, body: data });
 const vid = await put.json();
 if (!put.ok || !vid.id) throw new Error(`upload ${put.status}: ${JSON.stringify(vid).slice(0, 300)}`);
-console.log(`uploaded PRIVATE https://youtu.be/${vid.id} (${vid.status?.privacyStatus})`);
+console.log(`uploaded PRIVATE https://youtu.be/${vid.id} (${vid.status?.privacyStatus}${vid.status?.publishAt ? `, goes public ${vid.status.publishAt}` : ""})`);
 
 let thumb = "none";
 if (thumbArg && existsSync(thumbArg)) {
@@ -53,5 +60,5 @@ if (thumbArg && existsSync(thumbArg)) {
   thumb = t.ok ? "set" : `failed ${t.status}: ${(await t.text()).slice(0, 200)}`; // video stays up; thumbnail can be set in Studio
   console.log(`thumbnail ${thumb}`);
 }
-const rec = { video_id: vid.id, url: `https://youtu.be/${vid.id}`, channel: chTitle, slot, title: body.snippet.title, privacy: vid.status?.privacyStatus, thumbnail: thumb, uploaded_at: new Date().toISOString() };
+const rec = { video_id: vid.id, url: `https://youtu.be/${vid.id}`, channel: chTitle, slot, title: body.snippet.title, privacy: vid.status?.privacyStatus, publish_at: vid.status?.publishAt || null, thumbnail: thumb, uploaded_at: new Date().toISOString() };
 writeFileSync(join(dir, "upload-record.json"), JSON.stringify(rec, null, 2));
