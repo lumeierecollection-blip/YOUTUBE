@@ -1,0 +1,68 @@
+{
+  "topic_slug": "jwst-observes-ancient-uhz1-galaxy-black-hole",
+  "strongest_angle": "The James Webb Space Telescope and Chandra X-ray Observatory observed the distant UHZ1 galaxy at a redshift of 10, existing when the universe was 470 million years old, supporting direct-collapse black hole models.",
+  "key_facts": [
+    {
+      "fact": "The James Webb Space Telescope observed the distant UHZ1 galaxy existing when the universe was 470 million years old, featuring a redshift of 10.",
+      "source_url": "https://www.livescience.com/space/black-holes/the-universe-is-littered-how-the-james-webb-telescopes-view-of-the-most-gigantic-ancient-black-holes-is-rewriting-cosmology",
+      "source_name": "Live Science",
+      "confidence": "high"
+    },
+    {
+      "fact": "NASA combined data from the Chandra X-ray Observatory and the James Webb Space Telescope to discover a growing black hole in the UHZ1 galaxy.",
+      "source_url": "https://chandra.harvard.edu/press/23_releases/press_110623.html",
+      "source_name": "Chandra Press Room",
+      "confidence": "high"
+    },
+    {
+      "fact": "Light from distant galaxies including UHZ1 has been bent and magnified by the intervening galaxy cluster Abell 2744.",
+      "source_url": "https://skyandtelescope.org/astronomy-news/black-hole-may-have-formed-by-direct-collapse",
+      "source_name": "Sky & Telescope",
+      "confidence": "high"
+    }
+  ],
+  "numbers": [
+    {
+      "label": "Cosmic age when UHZ1 existed",
+      "value": 470,
+      "unit": "million years",
+      "source_url": "https://www.livescience.com/space/black-holes/the-universe-is-littered-how-the-james-webb-telescopes-view-of-the-most-gigantic-ancient-black-holes-is-rewriting-cosmology"
+    },
+    {
+      "label": "Redshift of galaxy UHZ1",
+      "value": 10,
+      "unit": "redshift",
+      "source_url": "https://www.livescience.com/space/black-holes/the-universe-is-littered-how-the-james-webb-telescopes-view-of-the-most-gigantic-ancient-black-holes-is-rewriting-cosmology"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "We needed Webb to find this remarkably distant galaxy and Chandra to find its supermassive black hole",
+      "speaker": "Akos Bogdan",
+      "source_name": "Chandra Press Room",
+      "source_url": "https://chandra.harvard.edu/press/23_releases/press_110623.html"
+    }
+  ],
+  "named_entities": [
+    {
+      "name": "James Webb Space Telescope",
+      "kind": "object"
+    },
+    {
+      "name": "UHZ1",
+      "kind": "object"
+    },
+    {
+      "name": "Chandra X-ray Observatory",
+      "kind": "object"
+    },
+    {
+      "name": "Abell 2744",
+      "kind": "place"
+    },
+    {
+      "name": "Akos Bogdan",
+      "kind": "person"
+    }
+  ]
+}

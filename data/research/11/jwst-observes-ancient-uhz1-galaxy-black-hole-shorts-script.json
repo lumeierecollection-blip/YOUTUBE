@@ -1,0 +1,72 @@
+{
+  "channel_id": "11",
+  "topic_slug": "jwst-observes-ancient-uhz1-galaxy-black-hole",
+  "format": "shorts",
+  "hook": "A black hole found 470 million years after the Big Bang is forcing us to rewrite the history of our universe.",
+  "sections": [
+    {
+      "id": "hook",
+      "voiceover": "A black hole found 470 million years after the Big Bang is forcing us to rewrite the history of our universe.",
+      "visual_cue": "Close up of a deep space field with a glowing, ancient galaxy in the center.",
+      "sfx_cue": "Low, resonant cosmic hum that fades into a sharp, crystalline chime.",
+      "b_roll": [
+        "James Webb Space Telescope deep field image of early universe galaxies"
+      ],
+      "text_overlay": {
+        "text": "Ancient Black Hole Discovered"
+      }
+    },
+    {
+      "id": "setup",
+      "voiceover": "Astronomers used the James Webb Space Telescope to spot UHZ1 at a redshift of 10, indicating its extreme distance. How did Akos Bogdan confirm this black hole grew so quickly within the galaxy UHZ1?",
+      "visual_cue": "Animation showing the galaxy cluster Abell 2744 bending and magnifying the light of the distant UHZ1 galaxy.",
+      "sfx_cue": "Gentle, rhythmic pulsing sound representing light waves traveling through space.",
+      "b_roll": [
+        "Computer-generated visualization of gravitational lensing by galaxy cluster Abell 2744"
+      ],
+      "text_overlay": {
+        "text": "Galaxy UHZ1 at Redshift 10"
+      }
+    },
+    {
+      "id": "rehook",
+      "voiceover": "NASA combined Chandra X-ray Observatory data with Webb to reveal a growing black hole inside UHZ1.",
+      "visual_cue": "Overlay of X-ray data showing a bright, high-energy point source within the galaxy's core.",
+      "sfx_cue": "Sudden, sharp electronic ping as the X-ray data highlights the black hole.",
+      "b_roll": [
+        "Composite image of UHZ1 showing JWST infrared data combined with Chandra X-ray data"
+      ],
+      "text_overlay": {
+        "text": "Supermassive Black Hole Confirmed"
+      }
+    },
+    {
+      "id": "payoff",
+      "voiceover": "This supports direct-collapse models for black holes existing 470 million years after the Big Bang.",
+      "visual_cue": "Split screen showing the James Webb Space Telescope and the Chandra X-ray Observatory orbiting Earth.",
+      "sfx_cue": "Sweeping, expansive orchestral swell building to a climax.",
+      "b_roll": [
+        "Artist impression of a direct-collapse black hole forming from a massive gas cloud"
+      ],
+      "text_overlay": {
+        "text": "470 Million Years Old"
+      }
+    },
+    {
+      "id": "close",
+      "voiceover": "Researchers now study how Abell 2744 magnifies light from these ancient, distant objects.",
+      "visual_cue": "Slow zoom out from the distant UHZ1 galaxy to the vast darkness of the early cosmos.",
+      "sfx_cue": "The cosmic hum returns, slowly fading into silence.",
+      "b_roll": [
+        "Wide shot of the early universe with distant, faint galaxies"
+      ],
+      "text_overlay": {
+        "text": "The Dawn of Time"
+      }
+    }
+  ],
+  "sources_used": [
+    "https://www.livescience.com/space/black-holes/the-universe-is-littered-how-the-james-webb-telescopes-view-of-the-most-gigantic-ancient-black-holes-is-rewriting-cosmology",
+    "https://chandra.harvard.edu/press/23_releases/press_110623.html"
+  ]
+}
