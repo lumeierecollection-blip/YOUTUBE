@@ -41,7 +41,7 @@ jobs:
           S=$(for f in platform/daily-shorts/days/$D/shorts/*.json; do [ -f "$f" ] && jq -c --arg id "$(basename "$f" .json)" '{id: $id, slot: (.upload.secret_prefix // .upload.slot // "")} | .prefix = (if .slot == "" then "" elif (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)' "$f"; done | jq -cs '.')
           [ -f platform/daily-shorts/ONLY ] && S=$(jq -c --argjson only "$(cat platform/daily-shorts/ONLY)" '[.[] | select(.id as $i | $only | index($i))]' <<< "$S")
           [ "$M" = "upload" ] && S=$(jq -c '[.[] | select(.slot != "")]' <<< "$S")
-          [ "$M" = "upload-built" ] && S=$(jq -c '[.[] | {id, run_id, artifact, video, meta, expect_channel, category: (.category // "27"), slot: (.secret_prefix // .slot)} | .prefix = (if (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)]' "platform/daily-shorts/days/$D/built.json")
+          [ "$M" = "upload-built" ] && S=$(jq -c '[.[] | {id, run_id: (.run_id // ""), artifact: (.artifact // ""), branch: (.branch // ""), video, meta, expect_channel, category: (.category // "27"), slot: (.secret_prefix // .slot)} | .prefix = (if (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)]' "platform/daily-shorts/days/$D/built.json")
           [ "$M" = "delete" ] && S=$(jq -c '[.[] | {id, video_id, title, expect_channel, slot: (.secret_prefix // .slot)} | .prefix = (if (.slot | test("^[0-9]+$")) then "CHANNEL_" + .slot else .slot end)]' "platform/daily-shorts/days/$D/delete.json")
           echo "shorts=${S:-[]}" >> "$GITHUB_OUTPUT"; echo "matrix: $(jq length <<< "${S:-[]}") Shorts"
 
@@ -352,6 +352,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - uses: actions/download-artifact@v4
+        if: matrix.short.artifact != ''
         with:
           name: ${{ matrix.short.artifact }}
           run-id: ${{ matrix.short.run_id }}
@@ -359,8 +360,13 @@ jobs:
           path: art
       - name: Check the file
         run: |
-          mkdir -p o; f="art/${{ matrix.short.video }}"; [ -f "$f" ] || f="$(find art -name '*.mp4' | head -1)"
-          cp "$f" o/short.mp4; cp "${{ matrix.short.meta }}" o/meta.json
+          mkdir -p o
+          if [ -n "${{ matrix.short.branch }}" ]; then
+            git fetch -q --depth=1 origin "${{ matrix.short.branch }}" && git show "FETCH_HEAD:${{ matrix.short.video }}" > o/short.mp4
+          else
+            f="art/${{ matrix.short.video }}"; [ -f "$f" ] || f="$(find art -name '*.mp4' | head -1)"; cp "$f" o/short.mp4
+          fi
+          cp "${{ matrix.short.meta }}" o/meta.json
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
           ffprobe -v error -show_entries stream=codec_type,width,height:format=duration -of json o/short.mp4 > o/probe.json
           jq -c '{audio_streams: ([.streams[] | select(.codec_type=="audio")] | length), seconds: (.format.duration|tonumber)}' o/probe.json | tee o/qa.json

@@ -1,0 +1,5 @@
+{
+  "title": "GPT-OSS 120B Went 10 for 10. Qwen Went 0 for 10",
+  "description": "We asked AI models to spell mountain backwards, ten times each, through Groq's API with the same prompt and settings (no system prompt, default sampling). Qwen 3.8 27B gave ten different answers and got none right. GPT-OSS 120B got it right all ten times. A separate full run of every Groq chat model the same day split the same way.\n\nTest: 25 Dec 2026, our own run. The terminal you see is the real recording of the test.\nThis video does not claim why one model misses, or anything about other prompts, providers or days.\n\nVoice: edge-tts. Sound effects: CC0 (Freesound). Font: Inter Tight (SIL OFL).\n\n#Shorts #AI #ChatGPT #LLM",
+  "tags": ["AI test","LLM","Qwen","GPT-OSS","Groq","AI fails","AI Tested","Shorts"]
+}

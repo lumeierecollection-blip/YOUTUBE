@@ -1,3 +1,20 @@
 [
-  {"id":"betrayed-v3-castle","run_id":"51233061711","artifact":"preview-betrayed-1-castle-51233061711","video":"episode.mp4","meta":"platform/daily-shorts/days/2026-12-26/meta/betrayed-castle.json","slot":"54","expect_channel":"betrayed","category":"24"}
+ {
+  "id": "ai-tested-mountain",
+  "branch": "claude/ait-first-short-out",
+  "video": "render6/51698644221/ai-tested-54.mp4",
+  "meta": "platform/daily-shorts/days/2026-12-26/meta/ai-tested-mountain.json",
+  "slot": "02",
+  "expect_channel": "AI Tested",
+  "category": "28"
+ },
+ {
+  "id": "last-clause-live-nation",
+  "branch": "claude/the-last-clause-renders",
+  "video": "live-nation-deal/run-51705346988-1/short.mp4",
+  "meta": "platform/daily-shorts/days/2026-12-26/meta/last-clause-live-nation.json",
+  "slot": "03",
+  "expect_channel": "The Last Clause",
+  "category": "25"
+ }
 ]
