@@ -9,28 +9,99 @@
  "voice": {
   "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
   "name": "en-US-AndrewNeural",
-  "rate": "+4%"
+  "rate": "+6%"
  },
- "music": {"off": true, "note": "no music bed: voice-led investigative Short"},
+ "music": {
+  "off": true,
+  "note": "no music bed: voice-led investigative Short"
+ },
  "timing": {
   "within_beat_gap_s": 0.12,
   "between_beat_gap_s": 0.2,
-  "tail_s": 0.9,
+  "tail_s": 0.8,
   "max_total_s": 35.0
  },
  "architecture": {
   "hook_type": "precise number + consequence (hook family: specific number)",
-  "beat_functions_in_order": ["hook", "cause", "mechanism", "escalation", "reveal", "consequence"],
+  "beat_functions_in_order": [
+   "hook",
+   "cause",
+   "mechanism",
+   "escalation",
+   "reveal",
+   "consequence"
+  ],
   "ending_pattern": "the investigators' wider finding (why it matters), no CTA",
   "evidence_presentation": "NTSB report pages with the spoken words highlighted, NTSB photo, an original countdown diagram"
  },
  "beats": [
-  {"id": "b1", "function": "hook", "sentences": ["Uber's self-driving car detected Elaine Herzberg 5.6 seconds before it hit her."], "facts": ["F1"]},
-  {"id": "b2", "function": "cause", "sentences": ["She was crossing outside a crosswalk, and the software wasn't designed for jaywalkers."], "facts": ["F2", "F3"]},
-  {"id": "b3", "function": "mechanism", "sentences": ["So it kept relabeling her: vehicle, bicycle, other.", "Each change discarded her tracking history."], "facts": ["F4", "F5"]},
-  {"id": "b4", "function": "escalation", "sentences": ["At 1.2 seconds out, it recognized the emergency, then held off braking for one second, by design."], "facts": ["F6", "F7"]},
-  {"id": "b5", "function": "reveal", "sentences": ["Uber had switched off the Volvo's own emergency braking.", "The backup, a safety driver, was streaming a TV show on her phone."], "facts": ["F8", "F9"]},
-  {"id": "b6", "function": "consequence", "sentences": ["Investigators also cited Uber's inadequate safety culture."], "facts": ["F10"]}
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "Uber's self-driving car detected Elaine Herzberg 5.6 seconds before it hit her."
+   ],
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "cause",
+   "sentences": [
+    "She was crossing outside a crosswalk, and the software wasn't designed for jaywalkers."
+   ],
+   "facts": [
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "mechanism",
+   "sentences": [
+    "It kept relabeling her: vehicle, other, bicycle.",
+    "Each change discarded her tracking history."
+   ],
+   "facts": [
+    "F4",
+    "F5"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "escalation",
+   "sentences": [
+    "At 1.2 seconds, it recognized the emergency, then, by design, held off braking for a full second."
+   ],
+   "facts": [
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "reveal",
+   "sentences": [
+    "Uber had switched off the Volvo's own emergency braking.",
+    "Its backup, the safety driver, was streaming a TV show."
+   ],
+   "facts": [
+    "F8",
+    "F9"
+   ]
+  },
+  {
+   "id": "b6",
+   "function": "consequence",
+   "sentences": [
+    "Investigators also cited Uber's inadequate safety culture."
+   ],
+   "facts": [
+    "F10"
+   ]
+  }
  ],
- "revision": 0
+ "revision": 1,
+ "r1_note": "r0 was a recon build (timing, voice comparison, document phrase search). r1: full visual plan; Andrew +6% to fit <= 32 s; class order matches the ADS table."
 }

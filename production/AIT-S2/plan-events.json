@@ -1,1 +1,30 @@
-{"note": "recon build r0: timing only", "events": [{"name": "t0", "at_beat_start": "b1", "offset": 0.0}]}
+{
+ "note": "Cuts and marks fire on the spoken words they illustrate (2-4 s per shot). SFX restrained: a tick on each classification cell, a soft pop on each countdown mark. No music.",
+ "events": [
+  {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+  {"name": "detected", "beat": "b1", "word": "detected", "offset": -0.05},
+  {"name": "s56", "beat": "b1", "word": "56", "sfx": "pop"},
+  {"name": "b2", "at_beat_start": "b2", "offset": -0.05},
+  {"name": "crossing", "beat": "b2", "word": "crossing"},
+  {"name": "jay", "beat": "b2", "word": "jaywalkers"},
+  {"name": "b3", "at_beat_start": "b3", "offset": -0.05},
+  {"name": "veh", "beat": "b3", "word": "vehicle", "sfx": "tick"},
+  {"name": "oth", "beat": "b3", "word": "other", "sfx": "tick"},
+  {"name": "bic", "beat": "b3", "word": "bicycle", "sfx": "tick"},
+  {"name": "each", "beat": "b3", "word": "each", "offset": -0.05},
+  {"name": "hist", "beat": "b3", "word": "tracking"},
+  {"name": "b4", "at_beat_start": "b4", "offset": -0.05},
+  {"name": "s12", "beat": "b4", "word": "12", "sfx": "pop"},
+  {"name": "emerg", "beat": "b4", "word": "emergency"},
+  {"name": "design", "beat": "b4", "word": "design", "offset": -0.05},
+  {"name": "held", "beat": "b4", "word": "held"},
+  {"name": "b5", "at_beat_start": "b5", "offset": -0.05},
+  {"name": "switched", "beat": "b5", "word": "switched"},
+  {"name": "aeb", "beat": "b5", "word": "emergency"},
+  {"name": "backup", "beat": "b5", "word": "backup", "offset": -0.05},
+  {"name": "safety", "beat": "b5", "word": "safety"},
+  {"name": "stream", "beat": "b5", "word": "streaming", "offset": -0.05},
+  {"name": "b6", "at_beat_start": "b6", "offset": -0.05},
+  {"name": "inadequate", "beat": "b6", "word": "inadequate", "offset": -0.05}
+ ]
+}
