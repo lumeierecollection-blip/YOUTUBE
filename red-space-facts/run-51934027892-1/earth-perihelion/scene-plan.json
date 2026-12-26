@@ -1,0 +1,73 @@
+{
+  "slug": "earth-perihelion",
+  "composition": "RedSpacePerihelion",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "treatment": "SOLSYS orbit plate, Earth at the CLOSEST marker; hook text",
+      "visual_objective": "the date and the claim in one look",
+      "narration": "On January third, Earth gets closer to the Sun than on any other day this year.",
+      "claim_ids": [
+        "p01"
+      ],
+      "start_s": 0,
+      "end_s": 5.18
+    },
+    {
+      "scene_id": "s2",
+      "treatment": "plate + distance stat",
+      "visual_objective": "147,104,592 km, about 3% closer than July",
+      "narration": "That's about 147 million kilometres, three percent closer than in July.",
+      "claim_ids": [
+        "p02",
+        "p03"
+      ],
+      "start_s": 5.18,
+      "end_s": 10.18
+    },
+    {
+      "scene_id": "s3",
+      "treatment": "plate + live computed speed",
+      "visual_objective": "the speed readout changes as Earth moves",
+      "narration": "Closer means faster, about thirty kilometres every second.",
+      "claim_ids": [
+        "p04"
+      ],
+      "start_s": 10.18,
+      "end_s": 14.18
+    },
+    {
+      "scene_id": "s4",
+      "treatment": "speed bars January vs July over the dimmed plate",
+      "visual_objective": "one km/s difference",
+      "narration": "That's one kilometre per second faster than in July.",
+      "claim_ids": [
+        "p04"
+      ],
+      "start_s": 14.18,
+      "end_s": 17.42
+    },
+    {
+      "scene_id": "s5",
+      "treatment": "plate + text",
+      "visual_objective": "winter shorter by almost five days",
+      "narration": "So northern winter is almost five days shorter than northern summer.",
+      "claim_ids": [
+        "p05"
+      ],
+      "start_s": 17.42,
+      "end_s": 21.44
+    },
+    {
+      "scene_id": "s6",
+      "treatment": "plate + flip line",
+      "visual_objective": "closest in January, yet winter up north; tilt note",
+      "narration": "And up north it's winter, because distance doesn't make the seasons.",
+      "claim_ids": [
+        "p06"
+      ],
+      "start_s": 21.44,
+      "end_s": 25.8
+    }
+  ]
+}
