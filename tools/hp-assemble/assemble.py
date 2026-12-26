@@ -194,7 +194,8 @@ def main():
     voice = np.frombuffer(bytes(buf), dtype=np.int16).astype(np.float64) / 32768.0
     rng = np.random.default_rng(7)
     sfx = synth_sfx(len(voice), events, sfx_marks, rng)
-    bed = 0.012 * synth_bed(len(voice), script.get("music", {}).get("chord"))
+    # "music": {"off": true} = no bed at all (voice-led builds)
+    bed = np.zeros(len(voice)) if script.get("music", {}).get("off") else 0.012 * synth_bed(len(voice), script.get("music", {}).get("chord"))
     for name, sig in (("stem_voice", voice), ("stem_sfx", sfx), ("stem_music", bed)):
         pk = max(np.abs(sig).max(), 1e-9)
         sig = sig * (0.98 / pk) if pk > 0.98 else sig

@@ -9,10 +9,11 @@ mkdir -p "$o"
 VOICE_I=-18.5; MUSIC_I=-40; SFX_I=-30
 PY=python3; "$PY" -c "" 2>/dev/null || PY=python
 
-norm() { # two-pass loudnorm of one stem to target I
+norm() { # two-pass loudnorm of one stem to target I; a silent stem (music off, no SFX) stays silent
   local in="$1" I="$2" out="$3" m
   m=$(ffmpeg -nostats -hide_banner -i "$in" -af "loudnorm=I=$I:TP=-3:LRA=15:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
   g() { echo "$m" | "$PY" -c "import sys,json;print(json.load(sys.stdin)['$1'])"; }
+  case "$(g input_i)" in -inf|inf|nan|-nan|-70*|-80*|-90*) ffmpeg -v error -y -i "$in" -af "volume=0" -ar 48000 -ac 1 "$out"; return ;; esac
   ffmpeg -v error -y -i "$in" -af "loudnorm=I=$I:TP=-3:LRA=15:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 -ac 1 "$out"
 }
 norm "$voice" $VOICE_I "$o/v.wav"

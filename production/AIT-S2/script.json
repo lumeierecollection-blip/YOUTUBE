@@ -1,0 +1,36 @@
+{
+ "video_id": "AIT-S2",
+ "channel": "ai-tested",
+ "format": "shorts",
+ "reference_id": "AI Tested editorial identity (spec section 3: ColdFusion main, AI Explained secondary); faceless formula B structure (research/reference-library/ai-tested/shorts/FORMULA-FACELESS.md)",
+ "reference_role": "structure only: precise-number hook, the official report as evidence page by page, a drawn countdown diagram, reveal, consequence. No reference wording or frames.",
+ "subject": "Uber ATG self-driving test vehicle crash, Tempe, Arizona, 18 March 2018 (NTSB report HAR-19/03, US federal work, public domain)",
+ "title_draft": "Uber's Self-Driving Car Saw Her 5.6 Seconds Before It Hit Her",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+4%"
+ },
+ "music": {"off": true, "note": "no music bed: voice-led investigative Short"},
+ "timing": {
+  "within_beat_gap_s": 0.12,
+  "between_beat_gap_s": 0.2,
+  "tail_s": 0.9,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "precise number + consequence (hook family: specific number)",
+  "beat_functions_in_order": ["hook", "cause", "mechanism", "escalation", "reveal", "consequence"],
+  "ending_pattern": "the investigators' wider finding (why it matters), no CTA",
+  "evidence_presentation": "NTSB report pages with the spoken words highlighted, NTSB photo, an original countdown diagram"
+ },
+ "beats": [
+  {"id": "b1", "function": "hook", "sentences": ["Uber's self-driving car detected Elaine Herzberg 5.6 seconds before it hit her."], "facts": ["F1"]},
+  {"id": "b2", "function": "cause", "sentences": ["She was crossing outside a crosswalk, and the software wasn't designed for jaywalkers."], "facts": ["F2", "F3"]},
+  {"id": "b3", "function": "mechanism", "sentences": ["So it kept relabeling her: vehicle, bicycle, other.", "Each change discarded her tracking history."], "facts": ["F4", "F5"]},
+  {"id": "b4", "function": "escalation", "sentences": ["At 1.2 seconds out, it recognized the emergency, then held off braking for one second, by design."], "facts": ["F6", "F7"]},
+  {"id": "b5", "function": "reveal", "sentences": ["Uber had switched off the Volvo's own emergency braking.", "The backup, a safety driver, was streaming a TV show on her phone."], "facts": ["F8", "F9"]},
+  {"id": "b6", "function": "consequence", "sentences": ["Investigators also cited Uber's inadequate safety culture."], "facts": ["F10"]}
+ ],
+ "revision": 0
+}

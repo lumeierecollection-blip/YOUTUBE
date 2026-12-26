@@ -53,6 +53,10 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
           pip install -q "edge-tts>=7" jsonschema numpy pillow pymupdf opencv-python-headless rapidocr onnxruntime "scenedetect[opencv-headless]"
+      - name: Production extras (optional production/<ID>/extra.py, e.g. document text search, voice comparison)
+        run: |
+          D=${{ steps.req.outputs.dir }}
+          if [ -f "$D/extra.py" ]; then mkdir -p work/extra; python "$D/extra.py" "$D" work/extra || echo "EXTRA FAILED"; fi
       - name: Assets with provenance
         run: |
           mkdir -p work/film/assets
@@ -102,7 +106,8 @@ jobs:
       - name: "Thumbnail (blueprint 9x16 frame centred over a blurred copy, 1280x720)"
         run: |
           D=${{ steps.req.outputs.dir }}
-          if [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
+          if [ -f "$D/thumb.py" ]; then python "$D/thumb.py" "$D" work/film work/thumb.jpg work/thumb-vertical.jpg || echo "THUMBNAIL FAILED"
+          elif [ -f "$D/packaging.json" ]; then python tools/thumbnail/make_thumb.py "$D" work/film work/thumb.jpg || echo "THUMBNAIL FAILED"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -131,5 +136,8 @@ jobs:
           O=work/sealed-src; mkdir -p "$O"
           for f in work/film/film.mp4 work/film/assemble-report.json work/film/words.json work/film/assets/voice.vtt work/film/assets/provenance.json work/mix/levels.json work/visual-clean.json work/pitch-fill.json work/gates.json work/sheet.jpg work/thumb.jpg work/render.txt; do if [ -f "$f" ]; then cp "$f" "$O/"; fi; done
           cp work/mix/*.mp3 "$O/" 2>/dev/null || true; cp work/measure/*.json "$O/" 2>/dev/null || true
+          if [ -f work/thumb-vertical.jpg ]; then cp work/thumb-vertical.jpg "$O/"; fi
+          if [ -d work/extra ]; then cp -r work/extra "$O/extra"; fi
+          mkdir -p "$O/assets"; cp work/film/assets/*.png work/film/assets/*.jpg "$O/assets/" 2>/dev/null || true
           bash platform/seven/seal.sh "$O" work/sealed "${{ steps.req.outputs.id }}"
           bash platform/seven/publish-data.sh work/sealed "produce/${{ steps.req.outputs.id }}/${{ github.run_id }}" "produce ${{ steps.req.outputs.id }} run ${{ github.run_id }} (sealed)"
