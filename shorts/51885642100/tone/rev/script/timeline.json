@@ -1,0 +1,803 @@
+{
+ "total": 25.5,
+ "continuous": true,
+ "take": "section0.take.wav",
+ "shots": [
+  {
+   "id": "wide",
+   "beat": "T1",
+   "set": "bus",
+   "start": 0.4,
+   "end": 3.03,
+   "len": 2.63,
+   "cues": {},
+   "words": [
+    {
+     "text": "The",
+     "start": 0,
+     "end": 0.08
+    },
+    {
+     "text": "bus",
+     "start": 0.08,
+     "end": 0.22
+    },
+    {
+     "text": "was",
+     "start": 0.22,
+     "end": 0.48
+    },
+    {
+     "text": "fine.",
+     "start": 0.48,
+     "end": 0.92
+    },
+    {
+     "text": "The",
+     "start": 1.38,
+     "end": 1.46
+    },
+    {
+     "text": "day",
+     "start": 1.46,
+     "end": 1.7
+    },
+    {
+     "text": "was",
+     "start": 1.7,
+     "end": 1.94
+    },
+    {
+     "text": "fine.",
+     "start": 1.94,
+     "end": 2.36
+    }
+   ]
+  },
+  {
+   "id": "note",
+   "beat": "T2",
+   "set": "bus",
+   "start": 3.03,
+   "end": 6.38,
+   "len": 3.35,
+   "cues": {
+    "note": 0.59,
+    "tone": 2.05
+   },
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.27,
+     "end": 0.32
+    },
+    {
+     "text": "one",
+     "start": 0.29,
+     "end": 0.59
+    },
+    {
+     "text": "voice",
+     "start": 0.59,
+     "end": 0.97
+    },
+    {
+     "text": "note,",
+     "start": 0.97,
+     "end": 1.35
+    },
+    {
+     "text": "in",
+     "start": 1.35,
+     "end": 1.57
+    },
+    {
+     "text": "a",
+     "start": 1.57,
+     "end": 1.65
+    },
+    {
+     "text": "flat,",
+     "start": 1.65,
+     "end": 2.05
+    },
+    {
+     "text": "tired",
+     "start": 2.05,
+     "end": 2.63
+    },
+    {
+     "text": "tone.",
+     "start": 2.63,
+     "end": 3.09
+    }
+   ]
+  },
+  {
+   "id": "heavier",
+   "beat": "T3",
+   "set": "bus",
+   "start": 6.38,
+   "end": 8.42,
+   "len": 2.04,
+   "cues": {
+    "start": 0.26,
+    "end": 1.24
+   },
+   "words": [
+    {
+     "text": "Now",
+     "start": 0.26,
+     "end": 0.31
+    },
+    {
+     "text": "everything",
+     "start": 0.26,
+     "end": 0.78
+    },
+    {
+     "text": "feels",
+     "start": 0.78,
+     "end": 1.24
+    },
+    {
+     "text": "heavier.",
+     "start": 1.24,
+     "end": 1.64
+    }
+   ]
+  },
+  {
+   "id": "spread",
+   "beat": "T4",
+   "set": "bus",
+   "start": 8.42,
+   "end": 15.94,
+   "len": 7.52,
+   "cues": {
+    "start": 3.38
+   },
+   "words": [
+    {
+     "text": "In",
+     "start": 0.4,
+     "end": 0.45
+    },
+    {
+     "text": "one",
+     "start": 0.44,
+     "end": 0.62
+    },
+    {
+     "text": "experiment,",
+     "start": 0.62,
+     "end": 1.08
+    },
+    {
+     "text": "a",
+     "start": 1.52,
+     "end": 1.66
+    },
+    {
+     "text": "neutral",
+     "start": 1.66,
+     "end": 1.92
+    },
+    {
+     "text": "speech",
+     "start": 1.92,
+     "end": 2.5
+    },
+    {
+     "text": "read",
+     "start": 2.5,
+     "end": 2.94
+    },
+    {
+     "text": "in",
+     "start": 2.94,
+     "end": 3.22
+    },
+    {
+     "text": "a",
+     "start": 3.22,
+     "end": 3.3
+    },
+    {
+     "text": "slightly",
+     "start": 3.3,
+     "end": 3.58
+    },
+    {
+     "text": "sad",
+     "start": 3.58,
+     "end": 4.32
+    },
+    {
+     "text": "or",
+     "start": 4.32,
+     "end": 4.64
+    },
+    {
+     "text": "happy",
+     "start": 4.64,
+     "end": 5.04
+    },
+    {
+     "text": "voice",
+     "start": 5.04,
+     "end": 5.48
+    },
+    {
+     "text": "put",
+     "start": 5.82,
+     "end": 5.92
+    },
+    {
+     "text": "listeners",
+     "start": 5.92,
+     "end": 6.2
+    },
+    {
+     "text": "in",
+     "start": 6.2,
+     "end": 6.62
+    },
+    {
+     "text": "a",
+     "start": 6.62,
+     "end": 6.68
+    },
+    {
+     "text": "matching",
+     "start": 6.68,
+     "end": 7.04
+    },
+    {
+     "text": "mood.",
+     "start": 7.04,
+     "end": 7.52
+    }
+   ]
+  },
+  {
+   "id": "echo",
+   "beat": "T5",
+   "set": "bus",
+   "start": 15.94,
+   "end": 19.35,
+   "len": 3.41,
+   "cues": {
+    "copied": 1.94
+   },
+   "words": [
+    {
+     "text": "Asked",
+     "start": 0,
+     "end": 0.21
+    },
+    {
+     "text": "to",
+     "start": 0.42,
+     "end": 0.64
+    },
+    {
+     "text": "repeat",
+     "start": 0.64,
+     "end": 0.86
+    },
+    {
+     "text": "the",
+     "start": 0.86,
+     "end": 1.12
+    },
+    {
+     "text": "speech,",
+     "start": 1.12,
+     "end": 1.32
+    },
+    {
+     "text": "people",
+     "start": 1.78,
+     "end": 1.94
+    },
+    {
+     "text": "copied",
+     "start": 1.94,
+     "end": 2.32
+    },
+    {
+     "text": "the",
+     "start": 2.32,
+     "end": 2.58
+    },
+    {
+     "text": "speaker's",
+     "start": 2.58,
+     "end": 3.02
+    },
+    {
+     "text": "tone.",
+     "start": 3.02,
+     "end": 3.2
+    }
+   ]
+  },
+  {
+   "id": "lifts",
+   "beat": "T6",
+   "set": "bus",
+   "start": 19.35,
+   "end": 25.5,
+   "len": 6.15,
+   "cues": {
+    "down": 0.69,
+    "heard": 2.49,
+    "end": 2.75
+   },
+   "words": [
+    {
+     "text": "Some",
+     "start": 0.21,
+     "end": 0.41
+    },
+    {
+     "text": "of",
+     "start": 0.41,
+     "end": 0.51
+    },
+    {
+     "text": "this",
+     "start": 0.51,
+     "end": 0.69
+    },
+    {
+     "text": "weight",
+     "start": 0.69,
+     "end": 0.89
+    },
+    {
+     "text": "was",
+     "start": 0.89,
+     "end": 1.07
+    },
+    {
+     "text": "never",
+     "start": 1.07,
+     "end": 1.45
+    },
+    {
+     "text": "yours.",
+     "start": 1.45,
+     "end": 1.75
+    },
+    {
+     "text": "You",
+     "start": 2.33,
+     "end": 2.38
+    },
+    {
+     "text": "just",
+     "start": 2.35,
+     "end": 2.49
+    },
+    {
+     "text": "heard",
+     "start": 2.49,
+     "end": 2.75
+    },
+    {
+     "text": "it.",
+     "start": 2.75,
+     "end": 2.91
+    }
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "T1",
+   "vo": "The bus was fine. The day was fine.",
+   "start": 0.4,
+   "len": 2.63,
+   "voice": "output/longform-prod/dopamine-loop-dl5-tone/voice/section0.take.wav",
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.wind",
+    "amb_db": -34
+   },
+   "words": [
+    {
+     "text": "The",
+     "start": 0,
+     "end": 0.08
+    },
+    {
+     "text": "bus",
+     "start": 0.08,
+     "end": 0.22
+    },
+    {
+     "text": "was",
+     "start": 0.22,
+     "end": 0.48
+    },
+    {
+     "text": "fine.",
+     "start": 0.48,
+     "end": 0.92
+    },
+    {
+     "text": "The",
+     "start": 1.38,
+     "end": 1.46
+    },
+    {
+     "text": "day",
+     "start": 1.46,
+     "end": 1.7
+    },
+    {
+     "text": "was",
+     "start": 1.7,
+     "end": 1.94
+    },
+    {
+     "text": "fine.",
+     "start": 1.94,
+     "end": 2.36
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "vo": "Then one voice note, in a flat, tired tone.",
+   "start": 3.03,
+   "len": 3.35,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.wind",
+    "amb_db": -34,
+    "sfx": [
+     {
+      "id": "snd.ui.notify",
+      "w": "voice",
+      "o": -0.3,
+      "db": -27
+     }
+    ]
+   },
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.27,
+     "end": 0.32
+    },
+    {
+     "text": "one",
+     "start": 0.29,
+     "end": 0.59
+    },
+    {
+     "text": "voice",
+     "start": 0.59,
+     "end": 0.97
+    },
+    {
+     "text": "note,",
+     "start": 0.97,
+     "end": 1.35
+    },
+    {
+     "text": "in",
+     "start": 1.35,
+     "end": 1.57
+    },
+    {
+     "text": "a",
+     "start": 1.57,
+     "end": 1.65
+    },
+    {
+     "text": "flat,",
+     "start": 1.65,
+     "end": 2.05
+    },
+    {
+     "text": "tired",
+     "start": 2.05,
+     "end": 2.63
+    },
+    {
+     "text": "tone.",
+     "start": 2.63,
+     "end": 3.09
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "vo": "Now everything feels heavier.",
+   "start": 6.38,
+   "len": 2.04,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -32
+   },
+   "words": [
+    {
+     "text": "Now",
+     "start": 0.26,
+     "end": 0.31
+    },
+    {
+     "text": "everything",
+     "start": 0.26,
+     "end": 0.78
+    },
+    {
+     "text": "feels",
+     "start": 0.78,
+     "end": 1.24
+    },
+    {
+     "text": "heavier.",
+     "start": 1.24,
+     "end": 1.64
+    }
+   ]
+  },
+  {
+   "id": "T4",
+   "vo": "In one experiment, a neutral speech read in a slightly sad or happy voice put listeners in a matching mood.",
+   "start": 8.42,
+   "len": 7.52,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -33
+   },
+   "words": [
+    {
+     "text": "In",
+     "start": 0.4,
+     "end": 0.45
+    },
+    {
+     "text": "one",
+     "start": 0.44,
+     "end": 0.62
+    },
+    {
+     "text": "experiment,",
+     "start": 0.62,
+     "end": 1.08
+    },
+    {
+     "text": "a",
+     "start": 1.52,
+     "end": 1.66
+    },
+    {
+     "text": "neutral",
+     "start": 1.66,
+     "end": 1.92
+    },
+    {
+     "text": "speech",
+     "start": 1.92,
+     "end": 2.5
+    },
+    {
+     "text": "read",
+     "start": 2.5,
+     "end": 2.94
+    },
+    {
+     "text": "in",
+     "start": 2.94,
+     "end": 3.22
+    },
+    {
+     "text": "a",
+     "start": 3.22,
+     "end": 3.3
+    },
+    {
+     "text": "slightly",
+     "start": 3.3,
+     "end": 3.58
+    },
+    {
+     "text": "sad",
+     "start": 3.58,
+     "end": 4.32
+    },
+    {
+     "text": "or",
+     "start": 4.32,
+     "end": 4.64
+    },
+    {
+     "text": "happy",
+     "start": 4.64,
+     "end": 5.04
+    },
+    {
+     "text": "voice",
+     "start": 5.04,
+     "end": 5.48
+    },
+    {
+     "text": "put",
+     "start": 5.82,
+     "end": 5.92
+    },
+    {
+     "text": "listeners",
+     "start": 5.92,
+     "end": 6.2
+    },
+    {
+     "text": "in",
+     "start": 6.2,
+     "end": 6.62
+    },
+    {
+     "text": "a",
+     "start": 6.62,
+     "end": 6.68
+    },
+    {
+     "text": "matching",
+     "start": 6.68,
+     "end": 7.04
+    },
+    {
+     "text": "mood.",
+     "start": 7.04,
+     "end": 7.52
+    }
+   ]
+  },
+  {
+   "id": "T5",
+   "vo": "Asked to repeat the speech, people copied the speaker's tone.",
+   "start": 15.94,
+   "len": 3.41,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.room_tone",
+    "amb_db": -33
+   },
+   "words": [
+    {
+     "text": "Asked",
+     "start": 0,
+     "end": 0.21
+    },
+    {
+     "text": "to",
+     "start": 0.42,
+     "end": 0.64
+    },
+    {
+     "text": "repeat",
+     "start": 0.64,
+     "end": 0.86
+    },
+    {
+     "text": "the",
+     "start": 0.86,
+     "end": 1.12
+    },
+    {
+     "text": "speech,",
+     "start": 1.12,
+     "end": 1.32
+    },
+    {
+     "text": "people",
+     "start": 1.78,
+     "end": 1.94
+    },
+    {
+     "text": "copied",
+     "start": 1.94,
+     "end": 2.32
+    },
+    {
+     "text": "the",
+     "start": 2.32,
+     "end": 2.58
+    },
+    {
+     "text": "speaker's",
+     "start": 2.58,
+     "end": 3.02
+    },
+    {
+     "text": "tone.",
+     "start": 3.02,
+     "end": 3.2
+    }
+   ]
+  },
+  {
+   "id": "T6",
+   "vo": "Some of this weight was never yours. You just heard it.",
+   "start": 19.35,
+   "len": 6.15,
+   "voice": null,
+   "voice_trim": null,
+   "sound": {
+    "amb": "snd.amb.wind",
+    "amb_db": -33
+   },
+   "words": [
+    {
+     "text": "Some",
+     "start": 0.21,
+     "end": 0.41
+    },
+    {
+     "text": "of",
+     "start": 0.41,
+     "end": 0.51
+    },
+    {
+     "text": "this",
+     "start": 0.51,
+     "end": 0.69
+    },
+    {
+     "text": "weight",
+     "start": 0.69,
+     "end": 0.89
+    },
+    {
+     "text": "was",
+     "start": 0.89,
+     "end": 1.07
+    },
+    {
+     "text": "never",
+     "start": 1.07,
+     "end": 1.45
+    },
+    {
+     "text": "yours.",
+     "start": 1.45,
+     "end": 1.75
+    },
+    {
+     "text": "You",
+     "start": 2.33,
+     "end": 2.38
+    },
+    {
+     "text": "just",
+     "start": 2.35,
+     "end": 2.49
+    },
+    {
+     "text": "heard",
+     "start": 2.49,
+     "end": 2.75
+    },
+    {
+     "text": "it.",
+     "start": 2.75,
+     "end": 2.91
+    }
+   ]
+  }
+ ],
+ "bed_rel_db": -26,
+ "tempo": 1
+}
