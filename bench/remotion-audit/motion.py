@@ -9,7 +9,8 @@ import numpy as np, cv2
 
 f, out = sys.argv[1], sys.argv[2]
 W, H = 270, 480
-fps = eval(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", f]).decode().strip())
+from fractions import Fraction
+fps = float(Fraction(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", f]).decode().strip().split(",")[0].split()[0]))
 raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-vf", f"scale={W}:{H},format=gray", "-f", "rawvideo", "-"])
 fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.float32)
 d = np.abs(np.diff(fr, axis=0))

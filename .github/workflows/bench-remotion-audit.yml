@@ -88,7 +88,7 @@ jobs:
             touch /tmp/memwatch.on; memwatch & local mw=$!
             local t0=$(date +%s.%N)
             /usr/bin/time -v -o "$OUT/logs/$n.time.txt" node scripts/qa-canvas-render.mjs --out "$OUT/render-$n" --only-extra --extra-beats "$B/beats.json" \
-              --video --video-only --scale 1 --seed issue34 2>&1 | tee "$OUT/logs/$n.render.txt" | tail -8
+              --video --video-only --scale 1 --seed issue34 2>&1 | while IFS= read -r l; do echo "$(date +%s.%N) $l"; done | tee "$OUT/logs/$n.render.txt" | grep -E "bundling|video:|rror" 
             local t1=$(date +%s.%N); rm -f /tmp/memwatch.on; wait $mw || true
             read base peak < /tmp/memwatch.out
             cp "$OUT/render-$n/canvas-test.mp4" "$OUT/video/remotion-$n.mp4"
@@ -120,8 +120,16 @@ jobs:
             bash "$B/qc.sh" "$f" "$OUT/qc" "$n" > /dev/null
             python "$B/motion.py" "$f" "$OUT/motion/$n.json" > "$OUT/motion/$n.txt" 2> "$OUT/motion/$n.overall.txt"
             python tools/visual-qc/visual_clean.py "$f" --report "$OUT/qc/$n.visual-clean.json" > "$OUT/qc/$n.visual-clean.txt" 2>&1; echo "exit $?" >> "$OUT/qc/$n.visual-clean.txt"
-            echo "== $n"; cat "$OUT/motion/$n.overall.txt"; tail -2 "$OUT/qc/$n.visual-clean.txt"
           done
+          # The review session cannot download artifacts, so the NUMBERS are printed to this log too (the log is public: no frames, no text from the videos).
+          for n in remotion-a remotion-b openfilm-ait-s2; do
+            echo "== $n qc"; cat "$OUT/qc/$n.qc.json" 2>/dev/null | jq -c '{duration_s, integrated_lufs, true_peak_dbtp, black_segments, freeze_segments, v: [.streams[] | select(.codec_type=="video") | {width, height, r_frame_rate, nb_frames}]}'
+            grep -E "freeze_(start|duration)" "$OUT/qc/$n.freeze.txt" | sed 's/.*\] //' | tr '\n' ' '; echo
+            echo "== $n motion per second"; cat "$OUT/motion/$n.txt" 2>/dev/null; cat "$OUT/motion/$n.overall.txt"
+            echo "== $n visual_clean (pass flags and times only, no OCR text)"
+            jq -c '{pass, hard_edges: .checks.persistent_hard_edges.pass, safe_area: .checks.text_safe_area.pass, outside_count: (.checks.text_safe_area.outside|length), outside_times: [.checks.text_safe_area.outside[].t], black: .checks.black_segments.pass}' "$OUT/qc/$n.visual-clean.json" 2>/dev/null
+          done
+          for n in a b; do echo "== render $n timestamps"; cat "$OUT/logs/$n.render.txt" | grep -E "bundling|video:"; done
           python3 - <<'PY'
           import json, os, re, glob
           out = os.environ["OUT"]; s = {"time": {}, "qc": {}, "motion": {}, "visual_clean": {}}
@@ -130,7 +138,8 @@ jobs:
               s["time"][os.path.basename(f)[:-9]] = {"elapsed": g(r"Elapsed \(wall clock\) time \(h:mm:ss or m:ss\)"), "max_rss_kb_largest_process": g(r"Maximum resident set size \(kbytes\)"), "cpu": g("Percent of CPU this job got")}
           for f in glob.glob(f"{out}/qc/*.qc.json"): s["qc"][os.path.basename(f)[:-8]] = json.load(open(f))
           for f in glob.glob(f"{out}/motion/*.json"): s["motion"][os.path.basename(f)[:-5]] = json.load(open(f))["overall"]
-          for f in glob.glob(f"{out}/qc/*.visual-clean.txt"): s["visual_clean"][os.path.basename(f)[:-17]] = open(f).read().strip().splitlines()[-3:]
+          for f in glob.glob(f"{out}/qc/*.visual-clean.json"):
+              v = json.load(open(f)); s["visual_clean"][os.path.basename(f)[:-18]] = {"pass": v["pass"], **{k: c["pass"] for k, c in v["checks"].items()}}
           s["walls"] = open(f"{out}/logs/walls.txt").read().splitlines()
           json.dump(s, open(f"{out}/summary.json", "w"), indent=1); print(json.dumps({k: s[k] for k in ("walls", "motion")}, indent=1))
           PY
