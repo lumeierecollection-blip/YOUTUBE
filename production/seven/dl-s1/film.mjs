@@ -46,8 +46,8 @@ const END = WORDS[WORDS.length - 1].end;
 const T = {
   half: at0("half"), noticed: at0("noticed"), psych: at0("psychologists"), cornell: at0("cornell"), pulled: at0("pulled"), embarr: at0("embarrassing"),
   manilow: at0("manilow"), walked: at0("walked"), seated: at0("seated"), after: at0("afterwards"), guessed: at0("guessed"), fortysix: at0("fortysix"),
-  only: at0("only"), twentythree: at0("twentythree"), whose: at0("whose"), halfB: at0("half", 1), expl: at0("the", 1), anchor: at0("anchor"), vivid: at0("vivid"),
-  adjust: at0("adjust"), enough: at0("enough"), everyone: at0("everyone"), so: at0("so"), someone: at0("someone"), just: at0("just"), fewer: at0("fewer"), insists: at0("insists"),
+  only: at0("only"), twentythree: at0("twentythree"), face: at0("face"), halfB: at0("half", 1), expl: at0("why"),   // DL-S1 final (#41): the explanation shot starts on "Why?" anchor: at0("anchor"), vivid: at0("vivid"),
+  adjust: at0("adjust"), enough: at0("enough"), everyone: at0("everyone"), so: at0("so"), someone: at0("someone"), just: at0("just"), many: at0("many"), insists: at0("insists"),
 };
 const DUR = Math.min(34.6, END + 1.0);
 // cut points: a hair before the word that names the next picture
@@ -387,7 +387,7 @@ const FILM = {
       const k = eIO(clamp((t - CUT.H) / 1.6));
       room(ctx, t, d, S, pen, { ups: [0, 0, 1, 0], looks: [0, 0, -1, 0], spot: 1 - k * .85, drop: .12 * k, push: 1.1 - .08 * k, cam: [540, 1150] });
       label(ctx, "THE SPOTLIGHT EFFECT", 520, 340, { size: 58, font: "DLSerif", rev: win(t, T.just - .1, .7), track: 2 });
-      label(ctx, "Gilovich, Medvec & Savitsky (2000)", 540, 400, { size: 30, color: BLUE, alpha: win(t, T.fewer, .5) });
+      label(ctx, "Gilovich, Medvec & Savitsky (2000)", 540, 400, { size: 30, color: BLUE, alpha: win(t, T.many, .5) });
     }
     S.finish(ctx, i);
   },
