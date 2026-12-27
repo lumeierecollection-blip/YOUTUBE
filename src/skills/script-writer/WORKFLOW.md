@@ -158,12 +158,23 @@ Save to `data/research/{channel_id}/{topic-slug}-script.json`
 
 ---
 
+## Length validation (run.js, rules in validate.js)
+
+- Word counts come from the voiceover text as written, not from the templates' planning figures (kept as `word_count_target`).
+- **Shorts:** duration, not words, is the limit (`platform/seven/SCRIPT-STANDARD.md` section 3). Estimated seconds = words / WPM of the
+  channel's locked voice, taken from `--wpm N`, else `voice_wpm` on the research file, else `voice_wpm` on the channel entry; the generic
+  style WPM is used only as a fallback and prints a warning. Above 35.0 s fails (non-zero exit, topic not reserved); above 32 s or below
+  15 s warns. No message asks for more words: a short script is checked for completeness, never padded.
+- **Longform:** the reported target band is 1,000-1,200 words; the check accepts 900-1,300 and warns outside it. Messages state both.
+- Output scripts carry `duration_estimate` (seconds, words, wpm, source) and `validation` (status, errors, warnings).
+- Tests: `node --test src/skills/script-writer/validate.test.js`.
+
 ## Quality Checklist
 
 ### Before Export
 - [ ] Hook is under 15 seconds of spoken word
 - [ ] Hook opens with a number, name, or action verb
-- [ ] Total word count is between 1,000–1,200 words
+- [ ] Longform: word count in the 1,000–1,200 target band (900–1,300 accepted); Shorts: estimated narration at most 35.0 s at the measured voice WPM
 - [ ] Every section has a clear visual cue (B-roll, graphic, or text)
 - [ ] Every section has an SFX cue for transitions
 - [ ] CTA appears only after the 2-minute mark

@@ -5,6 +5,9 @@ import { resolveChannel } from "../../../scripts/lib/channel-lookup.mjs";
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import {
+  countSectionWords, resolveWpm, estimateSeconds, formatDuration, qualityCheck, parseArgs,
+} from './validate.js';
 
 const require = createRequire(import.meta.url);
 const topicLog = require('../../utils/topic-log.cjs');
@@ -25,10 +28,12 @@ const shortsTemplates = {
 };
 
 function usage() {
-  console.error('Usage: node run.js <channel-id> [topic-slug] [--format longform|shorts]');
+  console.error('Usage: node run.js <channel-id> [topic-slug] [--format longform|shorts] [--wpm N]');
   console.error('  channel-id  e.g. 1, 2, 3');
   console.error('  topic-slug  optional — generate script for a specific research file');
   console.error('  --format    optional — defaults to "longform"; use "shorts" for short-form');
+  console.error('  --wpm       optional — measured words per minute of the locked channel voice');
+  console.error('              (else voice_wpm on the research file or channel; else generic style WPM, with a warning)');
   process.exit(1);
 }
 
@@ -81,20 +86,6 @@ function validateResearch(research) {
   }
 }
 
-function wordCount(text) {
-  return text.split(/\s+/).filter(Boolean).length;
-}
-
-function calculateDuration(wordCount, style) {
-  const wpm = {
-    'cinematic-documentary': 135,
-    'minimal': 155,
-    'motion-graphics': 145,
-  };
-  const rate = wpm[style] || 140;
-  return Math.round((wordCount / rate) * 60);
-}
-
 function applyTemplate(templateFn, research, channel) {
   const script = templateFn({
     topic: research.topic,
@@ -110,60 +101,31 @@ function applyTemplate(templateFn, research, channel) {
   return script;
 }
 
-function addProductionMetadata(script, channel) {
-  const totalWords = script.sections.reduce((sum, s) => sum + (s.word_count || 0), 0);
+function addProductionMetadata(script, channel, wpmInfo) {
+  const totalWords = countSectionWords(script.sections);
+  const seconds = estimateSeconds(totalWords, wpmInfo.wpm);
   script.total_words = totalWords;
-  script.estimated_duration_seconds = calculateDuration(totalWords, channel.style);
+  script.estimated_duration_seconds = Math.round(seconds);
+  script.duration_estimate = {
+    seconds,
+    words: totalWords,
+    wpm: wpmInfo.wpm,
+    wpm_source: wpmInfo.source,
+    wpm_measured: wpmInfo.measured,
+  };
   script.style = channel.style;
   script.tone = channel.tone;
   script.channel_id = String(channel.id);
   return script;
 }
 
-function qualityCheck(script, format) {
-  const issues = [];
-
-  const hook = script.sections.find(s => s.id === 'hook');
-  if (hook) {
-    const hookWords = hook.word_count || wordCount(hook.voiceover);
-    if (format === 'shorts') {
-      if (hookWords > 25) issues.push(`Shorts hook too long: ${hookWords} words (max ~25)`);
-    } else {
-      if (hookWords > 65) issues.push(`Hook too long: ${hookWords} words (max ~65)`);
-    }
-    if (/^(So|Now|And|Welcome|Hello)/i.test(hook.voiceover)) {
-      issues.push('Hook starts with weak word (So/Now/And/Welcome/Hello)');
-    }
-  }
-
-  const ctaCount = [script.cta_primary, script.cta_secondary].filter(Boolean).length;
-  if (ctaCount > 2) issues.push(`Too many CTAs: ${ctaCount} (max 2)`);
-
-  for (const section of script.sections) {
-    if (/^(So,|Now,|And,)/i.test(section.voiceover || '')) {
-      issues.push(`Section "${section.id}" starts with weak connector`);
-    }
-  }
-
-  if (format === 'shorts') {
-    if (script.total_words < 60) issues.push(`Shorts script too short: ${script.total_words} words (min 60)`);
-    if (script.total_words > 200) issues.push(`Shorts script too long: ${script.total_words} words (max 200)`);
-  } else {
-    if (script.total_words < 900) issues.push(`Script too short: ${script.total_words} words (min 1000)`);
-    if (script.total_words > 1300) issues.push(`Script too long: ${script.total_words} words (max 1200)`);
-  }
-
-  return issues;
-}
-
 async function main() {
-  const args = process.argv.slice(2);
-  if (args.length < 1) usage();
-
-  const channelId = args[0];
-  const formatFlag = args.indexOf('--format');
-  const format = formatFlag !== -1 ? args[formatFlag + 1] : 'longform';
-  const specificSlug = args.filter((a, i) => i !== formatFlag && i !== formatFlag + 1 && a !== '--format')[1] || null;
+  const { channelId, slug: specificSlug, format, wpm: cliWpm } = parseArgs(process.argv.slice(2));
+  if (!channelId) usage();
+  if (cliWpm !== null && !(Number(cliWpm) > 0)) {
+    console.error(`Invalid --wpm: "${cliWpm}". Give the measured words per minute, e.g. --wpm 168.`);
+    process.exit(1);
+  }
 
   if (format !== 'longform' && format !== 'shorts') {
     console.error(`Invalid format: "${format}". Use "longform" or "shorts".`);
@@ -198,6 +160,7 @@ async function main() {
   }
 
   const outputDir = join(ROOT, 'data', 'research', channelId);
+  const failed = [];
 
   for (const file of files) {
     const slug = file.replace('.json', '');
@@ -206,21 +169,35 @@ async function main() {
     const research = loadResearch(channelId, slug);
     validateResearch(research);
 
-    let script = applyTemplate(templateFn, research, channel);
-    script = addProductionMetadata(script, channel);
+    const wpmInfo = resolveWpm({ cliWpm, research, channel, style: channel.style });
+    if (wpmInfo.warning) console.warn(`  WARNING: ${wpmInfo.warning}`);
 
-    const issues = qualityCheck(script, format);
-    if (issues.length > 0) {
+    let script = applyTemplate(templateFn, research, channel);
+    script = addProductionMetadata(script, channel, wpmInfo);
+
+    const { errors, warnings } = qualityCheck(script, format, { seconds: script.duration_estimate.seconds });
+    script.validation = { status: errors.length ? 'fail' : 'pass', errors, warnings };
+    if (warnings.length > 0) {
       console.warn('  Quality warnings:');
-      issues.forEach(i => console.warn(`    - ${i}`));
+      warnings.forEach(i => console.warn(`    - ${i}`));
+    }
+    if (errors.length > 0) {
+      console.error('  FAILED:');
+      errors.forEach(i => console.error(`    - ${i}`));
+      failed.push(slug);
     }
 
     const suffix = format === 'shorts' ? '-shorts-script' : '-script';
     const outputPath = join(outputDir, `${slug}${suffix}.json`);
     writeFileSync(outputPath, JSON.stringify(script, null, 2), 'utf-8');
     console.log(`  Written: ${outputPath}`);
+    const est = script.duration_estimate;
     console.log(`  Words: ${script.total_words}`);
-    console.log(`  Est. duration: ${Math.floor(script.estimated_duration_seconds / 60)}:${String(script.estimated_duration_seconds % 60).padStart(2, '0')}`);
+    console.log(`  Est. duration: ${est.seconds.toFixed(1)} s (${formatDuration(est.seconds)}) at ${est.wpm} wpm [${est.wpm_source}${est.wpm_measured ? '' : ', unmeasured'}]`);
+    if (errors.length > 0) {
+      console.warn('  Topic not reserved in the topic log, because the script failed validation.');
+      continue;
+    }
     try {
       topicLog.reserveTopic(channelId, research.topic, { channel_name: channel.channel_name, niche: channel.niche });
       console.log(`  Logged topic in data/topic-log.json (dedup)`);
@@ -229,6 +206,10 @@ async function main() {
     }
   }
 
+  if (failed.length > 0) {
+    console.error(`\nValidation failed for ${failed.length} script(s): ${failed.join(', ')}`);
+    process.exit(1);
+  }
   console.log('\nDone.');
 }
 
