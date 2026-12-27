@@ -222,7 +222,7 @@ def main():
     for t in spec["imagery"]:
         url, raw, im = fetch(t["bbox"], t["w"], t["h"], t.get("layer", LAYER), t.get("time", TIME))
         im = grade(im)
-        if first is not None:
+        if first is not None and t.get("match", True):
             im = match_to(im, first[0], first[1], t["bbox"])
         else:
             first = (im, t["bbox"])
@@ -235,7 +235,7 @@ def main():
             im.save(out, quality=88)
         geo["imagery"].append({"id": t["id"], "src": f"assets/{out.name}", "bbox": t["bbox"]})
         rec["tiles"].append({"id": t["id"], "bbox": t["bbox"], "url": url, "layer": t.get("layer", LAYER), "time": t.get("time", TIME), "source_sha256": hashlib.sha256(raw).hexdigest(), "file": out.name,
-                             "processing": "contrast 1.3, colour 1.25, brightness 0.92" + ("; colour-matched to first tile" if len(rec["tiles"]) else "") + ("; feathered edge" if t.get("feather") else "")})
+                             "processing": "contrast 1.3, colour 1.25, brightness 0.92" + ("; colour-matched to first tile" if len(rec["tiles"]) and t.get("match", True) else "") + ("; feathered edge" if t.get("feather") else "")})
     (fd / "assets" / "imagery-record.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
     (fd / "geo.js").write_text("window.GEO=" + json.dumps(geo, separators=(",", ":")) + ";\nwindow.GEOSPEC=" + json.dumps(spec) + ";\n", encoding="utf-8")
     print(json.dumps({"countries": {k: len(v) for k, v in geo["countries"].items()}, "highlights": {k: len(v) for k, v in geo["highlights"].items()}, "tiles": len(rec["tiles"]), "measures": measures}))

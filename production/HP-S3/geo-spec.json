@@ -87,7 +87,8 @@
    ],
    "w": 2000,
    "h": 2540,
-   "feather": 100
+   "feather": 100,
+   "match": false
   }
  ],
  "dim": 0.14,
@@ -146,19 +147,19 @@
   {
    "at": "victoria",
    "bbox": [
-    25.7,
-    -18.0,
-    26.0,
-    -17.85
+    25.66,
+    -18.02,
+    26.06,
+    -17.82
    ]
   },
   {
    "at": "card",
    "bbox": [
-    25.66,
-    -18.02,
-    26.04,
-    -17.83
+    25.64,
+    -18.04,
+    26.08,
+    -17.8
    ]
   },
   {
@@ -326,7 +327,7 @@
    "at": "route",
    "until": "victoria",
    "dur": 1.6,
-   "label": "HOPED-FOR RIVER ROUTE (ILLUSTRATIVE)",
+   "label": "HOPED-FOR ROUTE (ILLUSTRATIVE)",
    "labelAt": 0.55,
    "ldy": -60,
    "labelSize": 32
@@ -517,12 +518,12 @@
    "rings": [
     {
      "at": "falls5",
-     "fx": 0.541,
-     "fy": 0.811,
-     "rx": 120,
-     "ry": 70,
+     "fx": 0.537,
+     "fy": 0.815,
+     "rx": 140,
+     "ry": 78,
      "label": "“VICTORIA FALLS”",
-     "ldy": -110,
+     "ldy": -120,
      "size": 38
     }
    ]
@@ -560,7 +561,7 @@
    "until": "card"
   },
   {
-   "text": "LIVINGSTONE'S ROUTE MAP · LONDON, 1857",
+   "text": "LIVINGSTONE'S MAP · LONDON, 1857",
    "at": "card",
    "until": "court"
   },
