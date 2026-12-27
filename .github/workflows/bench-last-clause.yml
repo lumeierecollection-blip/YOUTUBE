@@ -27,7 +27,9 @@ jobs:
           pip install -q "edge-tts>=7" numpy pymupdf opencv-python-headless rapidocr onnxruntime
           node -v; ffmpeg -version | head -1
       - name: Prepare assets, narration and timing (prep.py)
-        run: python bench/last-clause/prep.py bench/last-clause work/hf/assets | tee work-prep.txt
+        run: |
+          set -o pipefail
+          python bench/last-clause/prep.py bench/last-clause work/hf/assets | tee work-prep.txt
       - name: Assemble HyperFrames project
         run: |
           B=bench/last-clause; H=work/hf
@@ -49,6 +51,7 @@ jobs:
         working-directory: work/hf
         run: |
           npx hyperframes browser ensure
+          set -o pipefail
           /usr/bin/time -v -o ../render-time.txt npx hyperframes render -o ../raw.mp4 --fps 30 -q looks 2>&1 | tee ../render.txt
           grep -E "Elapsed|Maximum resident" ../render-time.txt
           nproc; free -m

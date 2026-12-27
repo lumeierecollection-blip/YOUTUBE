@@ -23,14 +23,17 @@ SR = 48000
 
 
 def get(url):
-    for i in range(4):
+    # ftc.gov answers 404 to raw parentheses in a path: try the percent-encoded form as well.
+    variants = [url] + ([urllib.parse.quote(url, safe=":/?=&%")] if "(" in url else [])
+    for i in range(6):
+        u = variants[i % len(variants)]
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=90) as r:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "*/*"}), timeout=90) as r:
                 return r.read()
         except Exception as e:
-            if i == 3:
+            if i == 5:
                 raise
-            print(f"retry {url}: {e}", file=sys.stderr); time.sleep(4 * (i + 1))
+            print(f"retry {u}: {e}", file=sys.stderr); time.sleep(3 * (i + 1))
 
 
 def letters(s):
@@ -189,7 +192,7 @@ def main():
         n = len(letters(b["text"])); b["t0"] = round(a0 + (a1 - a0) * acc / tot, 3); acc += n; b["t1"] = round(a0 + (a1 - a0) * acc / tot, 3)
 
     cues = {
-        "speech_start": words[0]["start"], "end_speech": end_speech, "total": round(end_speech + 0.9, 2),
+        "speech_start": words[0]["start"], "end_speech": end_speech, "total": round(min(end_speech + 2.1, 15.0), 2),
         "push": [0.55, T["four"]["start"]], "hl": [T["four"]["start"], T["options"]["end"] + 0.12],
         "pan": [T["options"]["end"] + 0.05, T["commission"]["end"]], "circle_ftc": [T["federal"]["start"], T["commission"]["end"]],
         "chip_2023": T["y2023"]["start"], "trans": [T["days"]["start"] - 0.45, T["days"]["start"] + 0.35],

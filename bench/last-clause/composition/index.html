@@ -38,7 +38,8 @@
   .chip.hlc { background: var(--hl); color: #111; }
   .chip.ghost { background: transparent; color: var(--ink); border: 3px solid var(--ink); }
   .mono { font-family: var(--mono); font-weight: 500; letter-spacing: .02em; }
-  .kicker { position: absolute; left: 70px; font-family: var(--mono); font-size: 30px; color: var(--ink); white-space: nowrap; }
+  .kicker { position: absolute; left: 70px; font-family: var(--mono); font-size: 30px; color: var(--ink); white-space: nowrap; background: rgba(7,9,13,.88); padding: 8px 14px 6px; }
+  #band { position: absolute; left: 0; right: 0; top: 1240px; height: 680px; background: linear-gradient(180deg, transparent, rgba(5,7,10,.82) 30%, rgba(5,7,10,.9)); pointer-events: none; }
   #strip { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; opacity: 0; background: #fff;
     box-shadow: 0 30px 70px rgba(0,0,0,.7); outline: 3px solid rgba(255,210,31,.0); }
   #strip img { position: absolute; left: 0; top: 0; }
@@ -49,9 +50,12 @@
   .ttl { position: absolute; font-size: 52px; line-height: 1.02; text-transform: uppercase; white-space: nowrap; }
   #spine { position: absolute; left: 0; top: 0; overflow: visible; }
   #spine path { fill: none; stroke: rgba(244,241,234,.85); stroke-width: 6; }
-  .reel { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; line-height: 1em; }
+  .reel { display: block; height: 1em; overflow: hidden; line-height: 1em; }
   .reel > span { display: block; }
-  #big { position: absolute; font-size: 210px; line-height: 1em; letter-spacing: -.02em; white-space: nowrap; }
+  .reel > span > span { display: block; height: 1em; }
+  #big, .ynum { position: absolute; display: flex; align-items: flex-start; line-height: 1em; white-space: nowrap; }
+  #big { font-size: 210px; letter-spacing: -.02em; }
+  #big > span, .ynum > span { display: block; height: 1em; line-height: 1em; overflow: hidden; }
   .card { position: absolute; overflow: hidden; background: #111; box-shadow: 0 30px 70px rgba(0,0,0,.7); }
   .card img { position: absolute; }
   .bar { position: absolute; height: 64px; transform-origin: 0 50%; transform: scaleX(0); }
@@ -62,7 +66,7 @@
   .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 66px; text-transform: uppercase; opacity: 0;
     text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 24px rgba(0,0,0,.8); white-space: nowrap; }
   .cap .k { color: var(--hl); }
-  #mark { position: absolute; right: 80px; top: 150px; font-size: 30px; letter-spacing: .18em; color: rgba(200,205,215,.55); }
+  #mark { position: absolute; right: 80px; top: 100px; font-size: 30px; letter-spacing: .18em; color: rgba(200,205,215,.8); }
   .src { position: absolute; left: 70px; top: 1625px; font-family: var(--mono); font-size: 22px; color: rgba(200,205,215,.7); white-space: nowrap; opacity: 0; }
   #vig { position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(120% 85% at 50% 45%, transparent 55%, rgba(0,0,0,.75) 100%),
@@ -78,11 +82,12 @@
     <div id="grid"></div><div id="glow"></div>
     <div id="camwrap"><div id="cam"></div></div>
     <div id="tl"><div id="tlInner" class="abs" style="width:1080px;height:2400px"></div></div>
+    <div id="vig"></div>
+    <div id="band"></div>
     <div id="strip"></div>
     <div id="ui"></div>
     <div id="caps"></div>
     <div id="grain"></div>
-    <div id="vig"></div>
     <div id="mark">CLAUSE</div>
   </div>
 </div>
@@ -183,7 +188,7 @@
   const k2 = add(ui, `<div class="kicker" style="top:1330px">CASE NO. 2:23-cv-00932 &middot; W.D. WASH.</div>`);
   const c2 = add(ui, `<div class="abs" style="left:70px;top:1385px;transform-style:preserve-3d"><span class="chip ghost">FILED 20 SEP 2023</span></div>`);
   tl.from(k2, { clipPath: "inset(0 100% 0 0)", duration: 0.45, ease: "power2.out" }, C.pan[0] + 0.45);
-  tl.from(c2, { rotationX: -90, transformPerspective: 800, transformOrigin: "50% 0%", opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, C.chip_2023);
+  tl.from(c2, { rotationX: -90, transformPerspective: 800, transformOrigin: "50% 0%", opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, Math.min(C.chip_2023, C.pan[0] + 0.7));
   const s1 = add(ui, `<div class="src">SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)</div>`);
   tl.to(s1, { opacity: 1, duration: 0.3 }, 0.6);
 
@@ -191,7 +196,7 @@
   const T0 = C.trans[0], T1 = C.trans[1];
   tl.to("#camwrap", { opacity: 0, scale: 0.9, filter: "blur(12px)", transformOrigin: "50% 45%", duration: T1 - T0, ease: "power2.in" }, T0);
   tl.to([k2, c2, s1], { opacity: 0, duration: 0.25 }, T0);
-  const SX = 120, NA = 330, NB = 860, NC = 1400, TX = 182;
+  const SX = 120, NA = 330, NB = 860, NC = 1400, TX = 182, SCR = 700;
   const thumbW = 800, thumbS = thumbW / sb.w;
   tl.to(strip, { x: TX, y: NA + 66, scale: thumbS, duration: T1 - T0 + 0.1, ease: "power3.inOut" }, T0);
   tl.to("#grid", { x: -320, y: -420, duration: TOTAL - T0, ease: "none" }, T0);
@@ -218,7 +223,7 @@
   tl.from(cA, { scale: 0.4, opacity: 0, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2.5)" }, T1 + 0.1);
   // Spine draws through two years; the year rolls 2023 -> 2025 beside it.
   tl.to("#sp1", { strokeDashoffset: 0, duration: C.node3 - C.node2, ease: "power1.inOut" }, C.node2);
-  const yr = add(tli, `<div class="mono abs" style="left:${SX + 40}px;top:${(NA + NB) / 2 + 40}px;font-size:46px;color:rgba(200,205,215,.8)">202<span class="reel"><span id="yreel">${[3, 4, 5].map(n => `<span>${n}</span>`).join("")}</span></span></div>`);
+  const yr = add(tli, `<div class="mono ynum" style="left:${SX + 40}px;top:${(NA + NB) / 2 + 40}px;font-size:46px;color:rgba(200,205,215,.8)"><span>202</span><span class="reel"><span id="yreel">${[3, 4, 5].map(n => `<span>${n}</span>`).join("")}</span></span></div>`);
   tl.from(yr, { opacity: 0, x: -20, duration: 0.25 }, C.node2);
   tl.to("#yreel", { y: "-2em", duration: C.node3 - C.node2, ease: "power2.inOut" }, C.node2);
   pop(nB, C.node3);
@@ -229,25 +234,25 @@
   tl.fromTo(card.querySelector("img"), { x: 90, scale: 1.12 }, { x: 0, scale: 1.0, duration: TOTAL - C.node3, ease: "none" }, C.node3 + 0.05);
   tl.from(credit, { opacity: 0, duration: 0.3 }, C.node3 + 0.3);
   // Camera scrolls down the timeline to the order.
-  tl.to(tli, { y: -560, duration: C.scroll[1] - C.scroll[0] + 0.2, ease: "power2.inOut" }, C.scroll[0]);
-  tl.to(strip, { y: `-=560`, duration: C.scroll[1] - C.scroll[0] + 0.2, ease: "power2.inOut" }, C.scroll[0]);
+  tl.to(tli, { y: -SCR, duration: C.scroll[1] - C.scroll[0] + 0.2, ease: "power2.inOut" }, C.scroll[0]);
+  tl.to(strip, { y: `-=${SCR}`, duration: C.scroll[1] - C.scroll[0] + 0.2, ease: "power2.inOut" }, C.scroll[0]);
   tl.to("#sp2", { strokeDashoffset: 0, duration: C.scroll[1] - C.scroll[0] + 0.1, ease: "power2.inOut" }, C.scroll[0]);
   pop(nC, C.scroll[1]);
-  tl.to(tli, { y: -590, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
+  tl.to(tli, { y: -SCR - 30, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
   tl.to(strip, { y: `-=30`, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
 
   // Count-up: odometer reels, $0.0B -> $2.5B over the spoken amount.
   const tenths = Array.from({ length: 26 }, (_, i) => i % 10);
-  const big = add(tli, `<div id="big" style="left:${TX - 8}px;top:${NC + 96}px">$<span class="reel"><span id="r1">${[0, 1, 2].map(n => `<span>${n}</span>`).join("")}</span></span>.<span class="reel"><span id="r2">${tenths.map(n => `<span>${n}</span>`).join("")}</span></span>B</div>`);
+  const big = add(tli, `<div id="big" style="left:${TX - 8}px;top:${NC + 96}px"><span>$</span><span class="reel"><span id="r1">${[0, 1, 2].map(n => `<span>${n}</span>`).join("")}</span></span><span>.</span><span class="reel"><span id="r2">${tenths.map(n => `<span>${n}</span>`).join("")}</span></span><span>B</span></div>`);
   const cd = Math.max(1.0, C.count[1] - C.count[0]);
   tl.from(big, { opacity: 0, y: 40, duration: 0.25 }, C.count[0] - 0.1);
   tl.to("#r2", { y: "-25em", duration: cd, ease: "none" }, C.count[0]);
   tl.to("#r1", { y: "-1em", duration: 0.12, ease: "power2.inOut" }, C.count[0] + cd * 10 / 25 - 0.06);
   tl.to("#r1", { y: "-2em", duration: 0.12, ease: "power2.inOut" }, C.count[0] + cd * 20 / 25 - 0.06);
-  const cC = add(tli, `<div class="abs" style="left:${TX + 610}px;top:${NC + 150}px"><span class="chip">PROVEN</span><div class="mono" style="font-size:24px;margin-top:10px;color:rgba(230,230,230,.85)">COURT ORDER</div></div>`);
+  const cC = add(tli, `<div class="abs" style="left:${TX + 450}px;top:${NC + 28}px;white-space:nowrap"><span class="chip">PROVEN</span></div>`);
   tl.from(cC, { scale: 0.4, opacity: 0, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2.5)" }, C.count[1] - 0.05);
   // Composition of the $2.5B: $1.0B civil penalty + $1.5B refunds (stipulated order sec. VII).
-  const BY = NC + 340, BW = 800;
+  const BY = NC + 330, BW = 800;
   const b1 = add(tli, `<div class="bar" style="left:${TX}px;top:${BY}px;width:${BW * 0.4}px;background:var(--red)"></div>`);
   const b2 = add(tli, `<div class="bar" style="left:${TX + BW * 0.4 + 6}px;top:${BY}px;width:${BW * 0.6 - 6}px;background:var(--ink)"></div>`);
   const l1 = add(tli, `<div class="blab" style="left:${TX}px;top:${BY + 76}px">$1.0B PENALTY</div>`);
@@ -276,7 +281,7 @@
   tl.to(oin, { x: oxEnd, duration: Math.max(0.3, C.order[1] - C.order[0]), ease: "sine.inOut" }, C.order[0] + 0.3);
   const ok = add(ui, `<div class="kicker" style="top:1140px;font-size:24px;color:rgba(220,222,228,.85)">STIPULATED ORDER, 25 SEP 2025 &middot; P.${o.page}</div>`);
   tl.from(ok, { clipPath: "inset(0 100% 0 0)", duration: 0.35 }, C.order[0] + 0.15);
-  const stamp = add(ui, `<div id="stamp" style="left:520px;top:1050px">UNRESOLVED<br><span style="font-size:30px">NO ADMISSION &middot; NO VERDICT</span></div>`);
+  const stamp = add(ui, `<div id="stamp" style="left:540px;top:1300px">UNRESOLVED<br><span style="font-size:30px">NO ADMISSION &middot; NO VERDICT</span></div>`);
   tl.to(stamp, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, C.stamp);
   tl.to(stamp, { x: 6, y: -4, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, C.stamp + 0.18);
   const s2 = add(ui, `<div class="src">SOURCES: STIPULATED ORDER (US GOV. WORK); ASSOCIATED PRESS</div>`);
