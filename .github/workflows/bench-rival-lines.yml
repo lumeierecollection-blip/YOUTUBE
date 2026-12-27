@@ -1,0 +1,109 @@
+name: bench-rival-lines
+# Rival Lines benchmark (issue #38): 10-15 s full-frame tactics Short rendered with self-hosted HyperFrames (Apache-2.0).
+# Data: Wyscout public dataset (CC BY 4.0). Voice: Kokoro-82M British voice. No music, crowd or effects.
+# Outputs leave the runner only as an Actions artifact and a sealed copy on seven-data (the repo is public).
+on:
+  push:
+    branches: ['bench/rival-lines']
+    paths: ['bench/rival-lines/build.py', 'bench/rival-lines/tts.py', 'bench/rival-lines/index.html', 'bench/rival-lines/narration.json', '.github/workflows/bench-rival-lines.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  HF_VERSION: "0.10.75"
+  GSAP_VERSION: "3.13.0"
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  B: bench/rival-lines
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System tools
+        timeout-minutes: 8
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng >/dev/null && ffmpeg -version | head -1
+      - name: Kokoro (CPU torch)
+        run: |
+          pip install --quiet "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "kokoro==0.9.4" soundfile numpy "torch==2.5.1" "transformers==4.46.3" opencv-python-headless --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: HyperFrames CLI and GSAP (pinned)
+        run: |
+          mkdir -p /tmp/hfcli && cd /tmp/hfcli && npm init -y >/dev/null
+          npm i --no-audit --no-fund "hyperframes@$HF_VERSION" "gsap@$GSAP_VERSION" >/dev/null
+          node_modules/.bin/hyperframes --version | tee /tmp/hf-version.txt
+          node -p "require('gsap/package.json').version"
+      - name: Narration (Kokoro, fixed voice, no fallback)
+        run: |
+          mkdir -p work out
+          python3 $B/tts.py $B/narration.json work
+          # two-pass loudness to -18 LUFS, true peak <= -1.5 dBTP
+          M=$(ffmpeg -hide_banner -i work/voice-raw.wav -af loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+          echo "$M"
+          II=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_i'])"); TP=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_tp'])")
+          LR=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_lra'])"); TH=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_thresh'])")
+          ffmpeg -v error -y -i work/voice-raw.wav -af "loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=$II:measured_TP=$TP:measured_LRA=$LR:measured_thresh=$TH:linear=true" -ar 48000 -ac 1 work/voice.wav
+          for f in work/voice.wav work/audition-*.wav; do ffmpeg -v error -y -i "$f" -b:a 128k "out/$(basename "${f%.wav}").mp3"; done
+          cp work/timing.json out/
+      - name: Build the HyperFrames project (data, photo, provenance)
+        run: |
+          cp /tmp/hfcli/node_modules/gsap/dist/gsap.min.js work/gsap.min.js
+          python3 $B/build.py work | tee out/build.txt
+          cp work/provenance.json out/
+      - name: Lint and check
+        working-directory: work/hf
+        run: |
+          /tmp/hfcli/node_modules/.bin/hyperframes doctor --json > ../../out/doctor.json 2>&1 || true
+          /tmp/hfcli/node_modules/.bin/hyperframes lint . --json > ../../out/lint.json 2>&1 || true
+          /tmp/hfcli/node_modules/.bin/hyperframes check --json > ../../out/check.json 2>&1 || true
+          tail -c 3000 ../../out/lint.json; echo; tail -c 4000 ../../out/check.json
+      - name: Render (timed, peak memory)
+        working-directory: work/hf
+        run: |
+          nproc > ../../out/runner.txt; free -m >> ../../out/runner.txt; lscpu | grep 'Model name' >> ../../out/runner.txt
+          /usr/bin/time -v /tmp/hfcli/node_modules/.bin/hyperframes render -o ../../out/rival-lines-bench.mp4 2> ../../out/time-v.txt | tee ../../out/render.log
+          tail -25 ../../out/time-v.txt
+      - name: Technical QC
+        run: |
+          V=out/rival-lines-bench.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate,pix_fmt,channels,sample_rate -of json "$V" > out/probe.json
+          ffmpeg -hide_banner -nostats -i "$V" -filter_complex ebur128=peak=true -f null - 2> out/loudness.txt || true
+          ffmpeg -hide_banner -nostats -i "$V" -vf blackdetect=d=0.2:pix_th=0.10 -an -f null - 2> out/black.txt || true
+          ffmpeg -hide_banner -nostats -i "$V" -vf freezedetect=n=0.003:d=1.0 -an -f null - 2> out/freeze.txt || true
+          python3 tools/visual-qc/pitch_fill.py "$V" --report out/pitch-fill.json > /dev/null || true
+          ffmpeg -v error -y -i "$V" -vf "fps=2,scale=270:480,tile=7x5:padding=4:margin=4" -frames:v 1 out/contact-sheet.jpg
+          mkdir -p out/frames && for t in 1.0 3.0 4.5 6.0 7.5 9.0 10.5 12.0 13.5; do ffmpeg -v error -y -ss $t -i "$V" -frames:v 1 -q:v 3 out/frames/t$t.jpg || true; done
+          python3 - <<'PY'
+          import json, re
+          p = json.load(open("out/probe.json")); L = open("out/loudness.txt").read()
+          I = re.findall(r"I:\s+(-?[\d.]+) LUFS", L); TP = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", L)
+          v = [s for s in p["streams"] if s["codec_name"] in ("h264", "hevc", "vp9", "av1")]; a = [s for s in p["streams"] if s.get("channels")]
+          qc = {"duration_s": round(float(p["format"]["duration"]), 3), "video": v[0] if v else None, "audio": a[0] if a else None,
+                "integrated_lufs": float(I[-1]) if I else None, "true_peak_dbtp": float(TP[-1]) if TP else None,
+                "black_segments": open("out/black.txt").read().count("black_start"), "freeze_segments": open("out/freeze.txt").read().count("freeze_start"),
+                "pitch_fill": {k: json.load(open("out/pitch-fill.json")).get(k) for k in ("min", "mean", "pass", "floor")}}
+          try:
+              c = json.load(open("out/check.json")); qc["hyperframes_check"] = {k: c.get(k) for k in ("ok", "errorCount", "warningCount") if k in c}
+          except Exception as e:
+              qc["hyperframes_check"] = "unparsed: " + str(e)
+          tv = open("out/time-v.txt").read()
+          g = lambda k: (re.search(k + r":\s*(.+)", tv) or [None, None])[1]
+          qc["render"] = {"wall_clock": g("Elapsed \\(wall clock\\) time \\(h:mm:ss or m:ss\\)"), "max_rss_kb": g("Maximum resident set size \\(kbytes\\)"),
+                          "user_s": g("User time \\(seconds\\)"), "system_s": g("System time \\(seconds\\)"), "exit": g("Exit status")}
+          qc["renderer"] = "hyperframes " + open("/tmp/hf-version.txt").read().strip()
+          json.dump(qc, open("out/technical-qc.json", "w"), indent=1); print(json.dumps(qc, indent=1))
+          PY
+          echo "run ${{ github.run_id }} commit ${{ github.sha }}" > out/run.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: rival-lines-bench, path: out, retention-days: 30 }
+      - name: Seal and publish to seven-data
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          bash platform/seven/seal.sh out work/sealed RL-BENCH
+          bash platform/seven/publish-data.sh work/sealed "bench/rival-lines/render/${{ github.run_id }}" "RL bench render ${{ github.run_id }}"

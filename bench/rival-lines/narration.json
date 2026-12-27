@@ -1,0 +1,13 @@
+{
+ "voice": {"engine": "kokoro", "model": "hexgrad/Kokoro-82M", "package": "kokoro==0.9.4", "lang_code": "b", "voice": "bm_george", "speed": 1.0,
+           "auditions": ["bm_george", "bm_fable", "bm_lewis", "bf_emma"],
+           "why": "Free, local, Apache-2.0 model with British English voices. Owner rejected edge-tts Ryan on Gray Matter as robotic; this benchmark tries Kokoro instead. Unheard: the owner's listening decides."},
+ "lead_s": 0.35, "gap_s": 0.3, "tail_s": 0.9, "max_total_s": 15.0,
+ "sentences": [
+  {"id": "s1", "text": "World Cup final. Fifty-ninth minute.", "claim": "France v Croatia, 15 July 2018; Pogba's pass at 2H 798.7 s and goal at 2H 816.2 s (58:19 and 58:36 on the match clock), the 59th minute"},
+  {"id": "s2", "text": "Pogba plays it from his own half to Mbappé.", "claim": "event 263885020, Pogba smart pass from x=31 (own half) to (86,80); the next France event 263885012 is Mbappé at (86,80)"},
+  {"id": "s3", "text": "Seventeen seconds later, Pogba scores.", "claim": "goal event 263885027 at 816.15 s, 17.4 s after the pass at 798.72 s; tag 101 goal"},
+  {"id": "s4", "text": "Croatia made more than twice as many passes.", "claim": "whole match, Wyscout log: Croatia 518 pass events, France 241 (2.15x)"},
+  {"id": "s5", "text": "France won, four two.", "claim": "match label France - Croatia, 4 - 2"}
+ ]
+}
