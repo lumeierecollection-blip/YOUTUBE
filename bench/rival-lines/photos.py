@@ -12,7 +12,9 @@ def get(url, binary=False):
     return b if binary else json.loads(b)
 titles = []
 for q in ["Pogba 2018", "Pogba World Cup", "Pogba France", "France champion of the Football World Cup Russia 2018", "Paul Pogba"]:
-    d = get(API + urllib.parse.urlencode({"action": "query", "format": "json", "list": "search", "srnamespace": 6, "srsearch": q, "srlimit": 30}))
+    d = get(API + urllib.parse.urlencode({"action": "query", "format": "json", "list": "search", "srnamespace": "6", "srsearch": q, "srlimit": 30}))
+    if "query" not in d:
+        print("search failed", q, json.dumps(d)[:300]); continue
     titles += [x["title"] for x in d["query"]["search"] if x["title"] not in titles]
 rows = []
 for i in range(0, len(titles), 40):
