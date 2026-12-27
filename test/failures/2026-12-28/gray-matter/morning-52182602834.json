@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "status": "failed",
+ "request_id": "2026-12-28-gray-matter-morning",
+ "channel": "gray-matter",
+ "format": "short",
+ "slot": {
+  "date": "2026-12-28",
+  "kind": "morning"
+ },
+ "timing": {
+  "release_utc": "2026-12-28T05:00:00.000Z",
+  "release_sast": "2026-12-28T07:00:00+02:00",
+  "ready_by_utc": "2026-12-27T17:00:00.000Z",
+  "checked_at_utc": "2026-12-27T22:41:34.262Z",
+  "on_time": false,
+  "slipped": true,
+  "slipped_to": {
+   "date": "2026-12-28",
+   "kind": "evening"
+  },
+  "slip_reason": "not private and ready by the slot's ready-by time (calendar.json slip rule)"
+ },
+ "topic_id": "heart-sounds-valves-closing",
+ "topic": "Why the heart goes lub-dub: heart sounds come from valves closing",
+ "title": "[TEST private] Why your heart goes lub-dub",
+ "test": true,
+ "failed_stage": "route",
+ "reason": "route gm-library exited 3 (status not_ready): Gray Matter figure library (branch seven/dl-gm-library) is still being built; no route adapter yet",
+ "uploaded": false,
+ "slip": {
+  "rule": "calendar.json slip_rule: not released for this slot; moves to the channel's next slot",
+  "slipped_to": {
+   "date": "2026-12-28",
+   "kind": "evening"
+  }
+ },
+ "checks": {
+  "request": {
+   "pass": true,
+   "warnings": [
+    "no evidence.md referenced (SCRIPT-STANDARD.md expects every claim mapped to a source)"
+   ],
+   "errors": []
+  },
+  "script": {
+   "pass": true,
+   "words": 79,
+   "estimated_seconds": 33.9,
+   "wpm": 140,
+   "wpm_source": "style:unknown",
+   "errors": [],
+   "warnings": [
+    "No measured voice WPM (pass --wpm or set voice_wpm); estimating with the generic default rate of 140 wpm. The channel voices measure ~136-200 wpm, so this duration estimate may be wrong.",
+    "Shorts narration near the limit: 33.9 s estimated from 79 words (aim 25-32 s, hard limit 35.0 s). Measure the rendered narration."
+   ]
+  },
+  "route": {
+   "pass": false,
+   "route": "gm-library",
+   "reason": "route gm-library exited 3 (status not_ready): Gray Matter figure library (branch seven/dl-gm-library) is still being built; no route adapter yet",
+   "tools_ref": null
+  },
+  "qc": null
+ },
+ "sources": [
+  {
+   "title": "Anatomy and Physiology 2e, 19.3 Cardiac Cycle",
+   "publisher": "OpenStax",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle"
+  },
+  {
+   "title": "How Blood Flows through the Heart",
+   "publisher": "NHLBI (NIH)",
+   "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+  }
+ ],
+ "sealed_bundle": null,
+ "run": {
+  "id": "52182602834",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52182602834"
+ },
+ "recorded_at": "2026-12-27T22:41:34.262Z"
+}
