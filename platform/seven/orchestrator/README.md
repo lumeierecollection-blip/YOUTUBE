@@ -60,6 +60,10 @@ runs the workflow file of the pushed commit. One push may carry several requests
 
 The video id is never printed in the Actions log (public repo); it is in the review record on seven-data, like the publish records.
 
+seven-data's tip is about 1.8 GB of sealed bundles, so the orchestrator never fetches it whole: `data_read.sh` reads single records through
+the contents API, and `data_commit.sh` writes through a blob-less sparse checkout of only the folders it touches (sub-second, vs. minutes
+for `../publish-data.sh`, which is left unchanged for the other workflows).
+
 ## Routes (dispatch interface)
 
 `routes/dispatch.sh <request.json> <out-dir> <report.json>` runs the adapter registered for the channel in `channels.json` as

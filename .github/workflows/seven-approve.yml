@@ -57,11 +57,12 @@ jobs:
           echo "expect=$(jq -r --arg c "$C" '.channels[$c].upload.expect_channel // empty' $O/channels.json)" >> "$GITHUB_OUTPUT"
           echo "date=$(jq -r .slot.date "$AP")" >> "$GITHUB_OUTPUT"; echo "kind=$(jq -r .slot.kind "$AP")" >> "$GITHUB_OUTPUT"
       - name: Review record and not-yet-approved check (seven-data)
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
-          git fetch -q --depth=1 origin seven-data
           P="${{ steps.ap.outputs.date }}/${{ steps.ap.outputs.channel }}/${{ steps.ap.outputs.kind }}.json"
-          git show "FETCH_HEAD:review/$P" > record.json || { echo "no review record for this slot"; exit 1; }
-          if git cat-file -e "FETCH_HEAD:approvals/$P" 2>/dev/null; then echo "this slot was already approved; not run again"; exit 1; fi
+          bash $O/data_read.sh "review/$P" record.json || { echo "no readable review record for this slot"; exit 1; }
+          c=0; bash $O/data_read.sh "approvals/$P" already.json || c=$?
+          [ $c -eq 1 ] || { echo "this slot was already approved (or seven-data unreadable); not run again"; exit 1; }
       - name: Re-read, release, read back
         env:
           P: "${{ steps.ap.outputs.prefix }}"

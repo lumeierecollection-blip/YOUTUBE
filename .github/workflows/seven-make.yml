@@ -60,11 +60,12 @@ jobs:
         run: python $O/check_request.py "$REQ" work/checks/request.json "$GITHUB_OUTPUT"
 
       - name: 2 Slot and topic guard (against seven-data)
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
           R="${{ steps.req.outputs.data_root }}"; C="${{ steps.req.outputs.channel }}"
-          git fetch -q --depth=1 origin seven-data
-          git show "FETCH_HEAD:${R}review/${{ steps.req.outputs.date }}/$C/${{ steps.req.outputs.kind }}.json" > work/pre/review.json 2>/dev/null || rm -f work/pre/review.json
-          git show "FETCH_HEAD:${R}topics/$C.json" > work/pre/topics.json 2>/dev/null || rm -f work/pre/topics.json
+          rd() { c=0; bash $O/data_read.sh "$1" "$2" || c=$?; [ $c -le 1 ] || { echo "cannot read seven-data; refusing"; exit 1; }; }
+          rd "${R}review/${{ steps.req.outputs.date }}/$C/${{ steps.req.outputs.kind }}.json" work/pre/review.json
+          rd "${R}topics/$C.json" work/pre/topics.json
           node $O/preflight.mjs "$REQ" work/pre/review.json work/pre/topics.json work/checks/slot.json
 
       - name: 3 Script check (Script Writer validator)
@@ -90,7 +91,7 @@ jobs:
           # GitHub refuses files over 100 MB (long-form): split; reassemble with  cat $ID.tar.enc.part-* > $ID.tar.enc
           if [ "$(stat -c%s "work/sealed/$ID.tar.enc")" -gt 95000000 ]; then split -b 95m -d "work/sealed/$ID.tar.enc" "work/sealed/$ID.tar.enc.part-"; rm "work/sealed/$ID.tar.enc"; fi
           DEST="${{ steps.req.outputs.data_root }}make/${{ steps.req.outputs.channel }}/$ID/${{ github.run_id }}"
-          bash platform/seven/publish-data.sh work/sealed "$DEST" "make $ID run ${{ github.run_id }} (sealed)"
+          SPARSE="/$DEST/" bash $O/data_commit.sh "make $ID run ${{ github.run_id }} (sealed)" bash -c 'mkdir -p "$1" && cp -r "$2"/. "$1"/' _ "$DEST" "$PWD/work/sealed"
           jq -n --arg path "$DEST" --arg name "$ID" --argjson video "$([ -s work/out/video.mp4 ] && echo true || echo false)" \
             '{stage:"seal", pass:$video, path:$path, name:$name, reason:(if $video then null else "no video to seal (outputs of the failed run are sealed for diagnosis)" end)}' > work/checks/seal.json
           cat work/checks/seal.json; [ -s work/out/video.mp4 ]
