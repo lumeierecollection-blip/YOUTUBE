@@ -1,0 +1,64 @@
+name: seven-publish
+# Owner-approved PUBLIC upload of the six finished first Shorts (owner, 2026-12-27 13:30 UTC: "Upload all six public").
+# Videos come from seven-data:publish/2026-12-27/<id>.tar.enc, each checked against the SHA-256 of the file the owner reviewed.
+# Per item: channel title must match, same-title duplicates are skipped, privacy is read back as public. Records go to seven-data.
+on:
+  push:
+    branches: ["seven/publish"]
+    paths: ["platform/seven/publish/request.json"]
+permissions: { contents: write }
+concurrency: { group: seven-publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Fetch encrypted videos
+        run: |
+          git fetch -q --depth=1 origin seven-data
+          mkdir -p enc && git --work-tree=enc checkout FETCH_HEAD -- publish/2026-12-27
+      - name: Upload public, one by one
+        run: |
+          R=platform/seven/publish/request.json; mkdir -p rec; fail=0
+          for i in $(seq 0 $(( $(jq length "$R") - 1 ))); do
+            id=$(jq -r ".[$i].id" "$R"); P=$(jq -r ".[$i].prefix" "$R")
+            d=work/$id; mkdir -p "$d"
+            K=$(jq -r ".[$i].key" "$R")
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$K" -in "enc/publish/2026-12-27/$id.tar.enc" | tar -C "$d" -xf -
+            got=$(sha256sum "$d/short.mp4" | cut -d' ' -f1)
+            if [ "$got" != "$(jq -r ".[$i].sha256" "$R")" ]; then echo "$id: SHA mismatch, not uploaded"; echo '{"error":"sha mismatch"}' > rec/$id.json; fail=1; continue; fi
+            v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+            TH=""; [ -f "$d/thumb.jpg" ] && TH="$d/thumb.jpg"
+            if ! node platform/seven/publish/upload_public.mjs "$d/short.mp4" "$d/meta.json" "$(jq -r ".[$i].expect_channel" "$R")" "$(jq -r ".[$i].category" "$R")" "rec/$id.json" $TH; then
+              echo "$id: upload failed"; [ -f rec/$id.json ] || echo '{"error":"upload failed, see log"}' > rec/$id.json; fail=1; fi
+          done
+          echo "fail=$fail" >> "$GITHUB_ENV"
+      - name: Save records (no media)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash platform/seven/publish-data.sh rec "publish-records/${{ github.run_id }}" "public upload records, run ${{ github.run_id }}"
+      - name: Fail if any item failed
+        run: '[ "$fail" = 0 ]'
