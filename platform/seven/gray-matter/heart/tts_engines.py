@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Free narration engines for Gray Matter, with nothing chosen silently.
+
+Each function makes speech for ONE engine and ONE voice and raises if it cannot. There is no fallback in here on purpose:
+the caller decides (voice.py fails the run; audition.py records the failure and goes on to the next candidate).
+
+Engines (all zero cost):
+  edge-tts  Microsoft Edge read-aloud voices (online, no key). Rate is the engine's own percentage, no time-stretching.
+  kokoro    hexgrad/Kokoro-82M (Apache-2.0), runs on the runner's CPU. lang_code "b" = British voices (bf_/bm_), "a" = US.
+  gemini    Gemini TTS through the keys the pipeline already holds (src/utils/tts_gemini.py uses the same keys). One fixed
+            model, never a list: a different model is a different voice.
+
+Every result says what actually made it: engine, voice, rate/speed, model, package version.
+"""
+import asyncio, base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+
+GEMINI_MODEL = "gemini-3.8-flash-tts"   # gemini-3.1-flash-tts-preview shut down 2026-11-17 (src/utils/tts_gemini.py note)
+
+
+def sh(*a):
+    return subprocess.run(a, check=True, capture_output=True, text=True).stdout
+
+
+def dur(path):
+    return float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).strip())
+
+
+def words(x):
+    return re.sub(r"[^a-z' ]", " ", x.lower().replace("-", " ")).split()
+
+
+def pkg_version(name):
+    try:
+        from importlib.metadata import version
+        return version(name)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# ---------------------------------------------------------------- edge-tts
+async def _edge(voice, text, path, rate, sentences):
+    import edge_tts
+    c = edge_tts.Communicate(text, voice, rate=rate, boundary="SentenceBoundary")
+    with open(path, "wb") as f:
+        async for chunk in c.stream():
+            if chunk["type"] == "audio":
+                f.write(chunk["data"])
+            elif chunk["type"] in ("SentenceBoundary", "WordBoundary"):
+                sentences.append({"text": chunk.get("text", ""), "start": chunk["offset"] / 1e7, "end": (chunk["offset"] + chunk["duration"]) / 1e7})
+
+
+def edge(voice, text, path, rate="+0%"):
+    """mp3 at `path`; returns the engine's sentence boundaries (seconds) when the service sends them."""
+    err = None
+    for attempt in range(4):
+        sentences = []
+        try:
+            asyncio.run(_edge(voice, text, path, rate, sentences))
+            if os.path.getsize(path) > 1000:
+                return sentences
+            err = "empty audio"
+        except Exception as e:  # noqa: BLE001
+            err = e
+        print(f"edge-tts {voice} attempt {attempt + 1} failed: {err}", flush=True)
+        time.sleep(4 + 4 * attempt)
+    raise RuntimeError(f"edge-tts {voice} failed after retries: {err}")
+
+
+def edge_voice_exists(voice):
+    import edge_tts
+    return any(v["ShortName"] == voice for v in asyncio.run(edge_tts.list_voices()))
+
+
+# ---------------------------------------------------------------- kokoro
+KOKORO_WORKER = r"""
+import sys, json, traceback
+try:
+    import numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    voice, speed, jobs = sys.argv[1], float(sys.argv[2]), json.loads(sys.argv[3])
+    lang = "b" if voice[:2] in ("bf", "bm") else "a"
+    kp = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+    for text, path in jobs:
+        audio = [a.numpy() if hasattr(a, "numpy") else a for _, _, a in kp(text, voice=voice, speed=speed, split_pattern=None)]
+        sf.write(path, np.concatenate(audio), 24000)
+except Exception:
+    traceback.print_exc(); sys.exit(1)
+"""
+
+
+def kokoro_batch(voice, jobs, speed=1.0):
+    """jobs = [[text, wav_path], ...]. A fresh interpreter so nothing loaded for ASR can interfere with torch."""
+    r = subprocess.run([sys.executable, "-c", KOKORO_WORKER, voice, str(speed), json.dumps(jobs)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("kokoro: " + r.stderr[-1500:])
+
+
+def kokoro_text(t):
+    # misaki inline phonemes: an ASR test heard Kokoro's default "aortic" as "yordic" (GM-S1, voice.py)
+    return t.replace("aortic", "[aortic](/eɪˈɔɹtɪk/)")
+
+
+# ---------------------------------------------------------------- gemini
+def gemini_keys():
+    seen, out = set(), []
+    for k in ("GEMINI_API_KEY_4", "GEMINI_API_KEY_1", "GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GOOGLE_GENERATIVE_AI_API_KEY"):
+        v = os.environ.get(k)
+        if v and v not in seen:
+            seen.add(v); out.append(v)
+    return out
+
+
+def gemini(voice, style, text, wav_path, model=GEMINI_MODEL):
+    """24 kHz mono wav at wav_path. Tries each key the pipeline holds, but only this one model and this one voice."""
+    keys = gemini_keys()
+    if not keys:
+        raise RuntimeError("gemini: no GEMINI_API_KEY* secret in this job")
+    body = json.dumps({"contents": [{"parts": [{"text": f"{style}\n\n{text}" if style else text}]}],
+                       "generationConfig": {"responseModalities": ["AUDIO"],
+                                            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}).encode()
+    last = None
+    for i, key in enumerate(keys):
+        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
+                                     headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=240) as r:
+                part = json.loads(r.read())["candidates"][0]["content"]["parts"][0]["inlineData"]
+            raw = wav_path + ".bin"
+            open(raw, "wb").write(base64.b64decode(part["data"]))
+            mime = part.get("mimeType", "")
+            m = re.search(r"rate=(\d+)", mime)
+            src = ["-f", "s16le", "-ar", m.group(1) if m else "24000", "-ac", "1"] if ("l16" in mime.lower() or "pcm" in mime.lower()) else []
+            sh("ffmpeg", "-y", "-v", "error", *src, "-i", raw, "-ar", "24000", "-ac", "1", wav_path)
+            os.unlink(raw)
+            return {"model": model, "key_slot": i}
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code} {e.read()[:160]!r}"
+        except Exception as e:  # noqa: BLE001
+            last = str(e)
+        print(f"gemini {model} {voice} key slot {i}: {last}", flush=True)
+    raise RuntimeError(f"gemini {model} {voice}: no key answered ({last})")
+
+
+# ---------------------------------------------------------------- shared audio steps
+def trim(src, dst):
+    """Cut leading/trailing silence, keep 40-60 ms of air, 48 kHz mono wav."""
+    sh("ffmpeg", "-y", "-v", "error", "-i", src, "-af",
+       "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.04,areverse,"
+       "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse",
+       "-ar", "48000", "-ac", "1", dst)
+
+
+def silence(path, seconds):
+    sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", str(seconds), path)
+
+
+def concat(parts, out):
+    lst = out + ".list.txt"
+    open(lst, "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
+    sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out)
+
+
+def speech_seconds(wav):
+    """Seconds of speech: total minus silences of 0.15 s or more (so pauses between sentences don't count as reading)."""
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", wav, "-af", "silencedetect=n=-40dB:d=0.15", "-f", "null", "-"], capture_output=True, text=True).stderr
+    gaps = sum(float(x) for x in re.findall(r"silence_duration: ([\d.]+)", e))
+    return max(0.1, dur(wav) - gaps)
+
+
+def loudnorm(src, dst, I=-18, TP=-1.5):
+    m = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af", f"loudnorm=I={I}:TP={TP}:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
+    af = (f"loudnorm=I={I}:TP={TP}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
+          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    sh("ffmpeg", "-y", "-v", "error", "-i", src, "-af", af, "-ar", "48000", "-ac", "1", dst)
+    return j
+
+
+def measure(path):
+    """Integrated loudness and true peak of a finished file (ebur128)."""
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1]); TP = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)[-1])
+    return {"lufs": I, "true_peak_dbtp": TP}

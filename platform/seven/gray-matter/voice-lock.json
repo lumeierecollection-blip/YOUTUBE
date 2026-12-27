@@ -1,0 +1,8 @@
+{
+  "status": "PROVISIONAL: the owner has not picked a voice yet. Replace engine/voice/rate with the clip they choose from the issue 39 audition.",
+  "engine": "edge-tts",
+  "voice": "en-GB-RyanNeural",
+  "rate": "-22%",
+  "wpm_window": [145, 165],
+  "why": "Ryan is the voice GM-S1 used; -22% instead of -10% brings his ~200 wpm default to about 155 wpm. A missing voice fails the run (no fallback)."
+}

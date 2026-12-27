@@ -1,164 +1,113 @@
 #!/usr/bin/env python3
-"""GM-S1 narration: synthesise every free voice candidate sentence by sentence, test each one, pick one, and write
-narration.wav/.mp3 (loudness -18 LUFS, true peak <= -1.5 dBTP) plus timeline.json (sentence start/end).
+"""Gray Matter narration, from ONE locked voice. No picking, no fallback.
 
-Test per candidate: total length at natural speed (never sped up), words per minute, and an ASR round trip
-(faster-whisper base.en) whose word error rate against the script measures intelligibility and pronunciation
-("lub", "dub", "tricuspid", "mitral"). Pick: lowest WER among candidates that fit the 35 s limit with room for the
-tail; ties go to the stated preference order. The owner still has to listen: audio stays UNVERIFIED.
+Why (issue 39): GM-S1 (run 52031756927) tested six free voices and picked the one with the lowest speech-recognition word
+error rate inside a 140-185 wpm window. That picked edge-tts en-GB-RyanNeural at -10%, reading 180.5 words a minute.
+Recognition error measures intelligibility, not naturalness, so the rule rewarded a fast, flat read; and the same rule
+could hand the channel a different voice on any run (Andrew, Ava, Kokoro) without anyone deciding it.
 
-usage: voice.py <script.json> <outdir>
+Now: the voice is whatever voice-lock.json names (engine, voice, rate or speed, model). If that exact engine and voice
+cannot speak, the run FAILS; it never switches to another voice. The measured pace must sit inside the lock's window
+(default 145-165 wpm, a natural explainer read); a script too long for that window fails with "shorten the script"
+instead of being read faster. Every output records engine, voice, rate/speed, model and package version.
+
+Automated checks are not approval: the audio stays UNVERIFIED until the owner listens.
+
+usage: voice.py <script.json> <outdir>          (lock: $GM_VOICE_LOCK, default ../voice-lock.json from this file)
 """
-import asyncio, json, os, re, subprocess, sys
+import json, os, sys
 
-SCRIPT, OUT = sys.argv[1], sys.argv[2]
-os.makedirs(OUT, exist_ok=True)
-S = json.load(open(SCRIPT))
-GAP = 0.24          # silence between sentences
-LEAD = 0.15         # silence before the first word
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tts_engines as T  # noqa: E402
+
+GAP = 0.24            # silence between sentences
+LEAD = 0.15           # silence before the first word
 MAX_NARRATION = 33.4  # leaves room for a 0.6 s tail inside 35.0 s
-CANDIDATES = [
-    {"id": "edge-ryan-r10", "engine": "edge-tts", "voice": "en-GB-RyanNeural", "rate": "-10%", "why": "clear GB male, the voice of the earlier Gray Matter previews; engine rate -10% because its default measured ~200 wpm"},
-    {"id": "edge-andrew-r12", "engine": "edge-tts", "voice": "en-US-AndrewNeural", "rate": "-12%", "why": "warm, conversational US male; engine rate -12% (default measured ~202 wpm)"},
-    {"id": "edge-ava", "engine": "edge-tts", "voice": "en-US-AvaNeural", "why": "bright, friendly US female (default measured ~173 wpm)"},
-    {"id": "edge-ryan", "engine": "edge-tts", "voice": "en-GB-RyanNeural", "why": "Ryan at the engine's default rate"},
-    {"id": "kokoro-heart", "engine": "kokoro", "voice": "af_heart", "why": "Kokoro (Apache-2.0, local), its best-rated US voice"},
-    {"id": "kokoro-michael", "engine": "kokoro", "voice": "am_michael", "why": "Kokoro US male"},
-]
 
-def sh(*a):
-    return subprocess.run(a, check=True, capture_output=True, text=True).stdout
 
-def dur(path):
-    return float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).strip())
-
-def tts_text(s, engine="edge-tts"):
+def tts_text(s, engine):
     t = s.get("tts", s["text"]).replace("lub-dub", "lub dub")
-    if engine == "kokoro":  # misaki inline phonemes: an ASR test heard Kokoro's default "aortic" as "yordic"
-        t = t.replace("aortic", "[aortic](/eɪˈɔɹtɪk/)")
-    return t
+    return T.kokoro_text(t) if engine == "kokoro" else t
 
-async def _edge(voice, text, path, rate):
-    import edge_tts
-    await edge_tts.Communicate(text, voice, rate=rate).save(path)
 
-def edge(voice, text, path, rate="+0%"):
-    import time
-    for attempt in range(4):
-        try:
-            asyncio.run(_edge(voice, text, path, rate))
-            if os.path.getsize(path) > 1000:
-                return
-        except Exception as e:
-            err = e
-            print(f"edge-tts {voice} attempt {attempt + 1} failed: {e}", flush=True)
-        time.sleep(4 + 4 * attempt)
-    raise RuntimeError(f"edge-tts {voice} failed after retries: {err}")
+def load_lock():
+    path = os.environ.get("GM_VOICE_LOCK") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "voice-lock.json")
+    lock = json.load(open(path))
+    for k in ("engine", "voice"):
+        if not lock.get(k):
+            raise SystemExit(f"voice lock {path} has no {k}")
+    if lock["engine"] not in ("edge-tts", "kokoro", "gemini"):
+        raise SystemExit(f"voice lock {path}: unknown engine {lock['engine']}")
+    return path, lock
 
-KOKORO_WORKER = r"""
-import sys, json, traceback
-try:
-    import torch, numpy as np, soundfile as sf
-    from kokoro import KPipeline
-    voice, jobs = sys.argv[1], json.loads(sys.argv[2])
-    kp = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
-    for text, path in jobs:
-        audio = [a.numpy() if hasattr(a, "numpy") else a for _, _, a in kp(text, voice=voice, speed=1)]
-        sf.write(path, np.concatenate(audio), 24000)
-except Exception:
-    traceback.print_exc(); sys.exit(1)
-"""
-def kokoro_batch(voice, jobs):
-    # Kokoro runs in a fresh interpreter so nothing loaded for ASR can interfere with torch
-    r = subprocess.run([sys.executable, "-c", KOKORO_WORKER, voice, json.dumps(jobs)], capture_output=True, text=True)
-    if r.returncode != 0:
-        raise RuntimeError("kokoro: " + r.stderr[-1500:])
 
-def trim(src, dst):
-    # cut leading/trailing silence of one sentence so gaps are ours, keep 40 ms of air
-    sh("ffmpeg", "-y", "-v", "error", "-i", src, "-af",
-       "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.04,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse",
-       "-ar", "48000", "-ac", "1", dst)
-
-def build(c):
-    d = os.path.abspath(os.path.join(OUT, "voices", c["id"])); os.makedirs(d, exist_ok=True)
-    parts, timeline, t = [], [], LEAD
-    sil = os.path.join(d, "gap.wav"); sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=mono", "-t", str(GAP), sil)
-    lead = os.path.join(d, "lead.wav"); sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"anullsrc=r=48000:cl=mono", "-t", str(LEAD), lead)
-    parts.append(lead)
-    raws = [os.path.join(d, f"{s['id']}.raw" + (".mp3" if c["engine"] == "edge-tts" else ".wav")) for s in S["sentences"]]
-    if c["engine"] == "kokoro":
-        kokoro_batch(c["voice"], [[tts_text(s, "kokoro"), r] for s, r in zip(S["sentences"], raws)])
-    for i, s in enumerate(S["sentences"]):
-        raw = raws[i]
-        if c["engine"] == "edge-tts":
-            edge(c["voice"], tts_text(s), raw, c.get("rate", "+0%"))
-        wav = os.path.join(d, f"{s['id']}.wav"); trim(raw, wav)
-        L = dur(wav)
+def build(lock, S, out):
+    d = os.path.abspath(os.path.join(out, "voice")); os.makedirs(d, exist_ok=True)
+    eng, voice = lock["engine"], lock["voice"]
+    gap = os.path.join(d, "gap.wav"); T.silence(gap, GAP)
+    lead = os.path.join(d, "lead.wav"); T.silence(lead, LEAD)
+    parts, timeline, t, meta = [lead], [], LEAD, {}
+    ext = ".mp3" if eng == "edge-tts" else ".wav"
+    raws = [os.path.join(d, f"{s['id']}.raw{ext}") for s in S["sentences"]]
+    if eng == "edge-tts":
+        if not T.edge_voice_exists(voice):
+            raise SystemExit(f"locked voice {voice} is not offered by edge-tts today: failing, not switching voice")
+        for s, raw in zip(S["sentences"], raws):
+            T.edge(voice, tts_text(s, eng), raw, lock.get("rate", "+0%"))
+    elif eng == "kokoro":
+        T.kokoro_batch(voice, [[tts_text(s, eng), r] for s, r in zip(S["sentences"], raws)], float(lock.get("speed", 1.0)))
+    else:
+        for s, raw in zip(S["sentences"], raws):
+            meta = T.gemini(voice, lock.get("style", ""), tts_text(s, eng), raw, lock.get("model", T.GEMINI_MODEL))
+    for i, (s, raw) in enumerate(zip(S["sentences"], raws)):
+        wav = os.path.join(d, f"{s['id']}.wav"); T.trim(raw, wav)
+        L = T.dur(wav)
         timeline.append({"id": s["id"], "text": s["text"], "start": round(t, 3), "end": round(t + L, 3)})
         parts.append(wav); t += L
         if i < len(S["sentences"]) - 1:
-            parts.append(sil); t += GAP
-    lst = os.path.join(d, "list.txt"); open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
-    full = os.path.join(d, "full.wav"); sh("ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", full)
-    return full, timeline, t
+            parts.append(gap); t += GAP
+    full = os.path.join(d, "full.wav"); T.concat(parts, full)
+    return full, timeline, t, meta
 
-def words(x):
-    return re.sub(r"[^a-z' ]", " ", x.lower().replace("-", " ")).split()
-
-def wer(ref, hyp):
-    r, h = words(ref), words(hyp)
-    D = [[0] * (len(h) + 1) for _ in range(len(r) + 1)]
-    for i in range(len(r) + 1): D[i][0] = i
-    for j in range(len(h) + 1): D[0][j] = j
-    for i in range(1, len(r) + 1):
-        for j in range(1, len(h) + 1):
-            D[i][j] = min(D[i-1][j] + 1, D[i][j-1] + 1, D[i-1][j-1] + (r[i-1] != h[j-1]))
-    return D[-1][-1] / max(1, len(r))
 
 def main():
-    from faster_whisper import WhisperModel
-    asr = WhisperModel("base.en", device="cpu", compute_type="int8")
-    ref = " ".join(s["text"] for s in S["sentences"])
-    n_words = len(words(ref))
-    results = []
-    for c in CANDIDATES:
-        r = dict(c)
-        try:
-            full, tl, total = build(c)
-            segs, _ = asr.transcribe(full, beam_size=5, language="en")
-            hyp = " ".join(x.text.strip() for x in segs)
-            speech = sum(x["end"] - x["start"] for x in tl)
-            r.update(ok=True, file=full, timeline=tl, narration_s=round(total, 2), speech_s=round(speech, 2),
-                     wpm=round(n_words / speech * 60, 1), asr=hyp, wer=round(wer(ref, hyp), 3),
-                     key_terms={k: (k in words(hyp)) for k in ["lub", "dub", "tricuspid", "mitral", "pulmonary", "aortic", "stethoscope"]})
-        except Exception as e:  # a candidate that cannot run is recorded, not fatal
-            r.update(ok=False, error=f"{type(e).__name__}: {e}"[-900:])
-        print(json.dumps({k: v for k, v in r.items() if k not in ("timeline",)}), flush=True)
-        results.append(r)
-    fit = [r for r in results if r.get("ok") and r["narration_s"] <= MAX_NARRATION]
-    if not fit:
-        raise SystemExit("no voice fits the 35 s limit at natural speed; shorten the script")
-    force = os.environ.get("GM_VOICE")
-    pick = next((r for r in fit if r["id"] == force), None) if force else None
-    if pick is None:
-        order = {c["id"]: i for i, c in enumerate(CANDIDATES)}
-        paced = [r for r in fit if 140 <= r["wpm"] <= 185] or fit   # a clear explainer pace, not a rush
-        pick = sorted(paced, key=lambda r: (round(r["wer"], 2), -sum(r["key_terms"].values()), order[r["id"]]))[0]
-    # loudness: two-pass loudnorm to -18 LUFS integrated, TP -1.5
-    m = subprocess.run(["ffmpeg", "-hide_banner", "-i", pick["file"], "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-    j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
-    af = (f"loudnorm=I=-18:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
-          f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
-    wav = os.path.join(OUT, "narration.wav")
-    sh("ffmpeg", "-y", "-v", "error", "-i", pick["file"], "-af", af, "-ar", "48000", "-ac", "1", wav)
-    sh("ffmpeg", "-y", "-v", "error", "-i", wav, "-c:a", "libmp3lame", "-b:a", "192k", os.path.join(OUT, "narration.mp3"))
-    total = round(pick["narration_s"] + 0.6, 3)
-    json.dump({"voice": pick["id"], "sentences": pick["timeline"], "total": total}, open(os.path.join(OUT, "timeline.json"), "w"), indent=1)
-    json.dump({"picked": pick["id"], "rule": "candidates whose narration fits 33.4 s and whose pace is 140-185 wpm (engine rate setting allowed, no time-stretching); lowest ASR word error rate; ties: more key terms recognised, then preference order" + (f"; forced by GM_VOICE={force}" if force else ""),
-               "candidates": [{k: v for k, v in r.items() if k not in ("timeline", "file")} for r in results],
-               "loudnorm_first_pass": j, "audio_status": "UNVERIFIED: needs the owner's listening review"},
-              open(os.path.join(OUT, "voice-test.json"), "w"), indent=1)
-    print("picked", pick["id"], "total", total)
+    script, out = sys.argv[1], sys.argv[2]
+    os.makedirs(out, exist_ok=True)
+    S = json.load(open(script))
+    lock_path, lock = load_lock()
+    try:
+        full, tl, total, meta = build(lock, S, out)
+    except SystemExit:
+        raise
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"locked voice {lock['engine']}/{lock['voice']} failed: {type(e).__name__}: {e}. No fallback by design (issue 39).")
+    n_words = len(T.words(" ".join(s["text"] for s in S["sentences"])))
+    speech = sum(x["end"] - x["start"] for x in tl)
+    wpm = round(n_words / speech * 60, 1)
+    lo, hi = lock.get("wpm_window", [145, 165])
+    record = {
+        "engine": lock["engine"], "voice": lock["voice"], "rate": lock.get("rate"), "speed": lock.get("speed"),
+        "model": meta.get("model") or {"kokoro": "hexgrad/Kokoro-82M", "edge-tts": "Microsoft Edge online read-aloud (no model id exposed)"}.get(lock["engine"]),
+        "package_version": {"edge-tts": T.pkg_version("edge-tts"), "kokoro": T.pkg_version("kokoro")}.get(lock["engine"]),
+        "lock_file": os.path.relpath(lock_path), "lock_status": lock.get("status"), "fallback": "none (fail-closed)",
+        "words": n_words, "speech_s": round(speech, 2), "narration_s": round(total, 2), "wpm": wpm, "wpm_window": [lo, hi],
+        "audio_status": "UNVERIFIED: needs the owner's listening review",
+    }
+    json.dump(record, open(os.path.join(out, "voice-test.json"), "w"), indent=1)
+    print(json.dumps(record), flush=True)
+    if not lo <= wpm <= hi:
+        raise SystemExit(f"pace {wpm} wpm is outside the locked window {lo}-{hi}: change the rate in the lock or shorten the script; never read faster to fit")
+    if total > MAX_NARRATION:
+        raise SystemExit(f"narration {total:.2f} s is over {MAX_NARRATION} s at the locked pace: shorten the script ({n_words} words now)")
+    wav = os.path.join(out, "narration.wav")
+    record["loudnorm_first_pass"] = T.loudnorm(full, wav)
+    T.sh("ffmpeg", "-y", "-v", "error", "-i", wav, "-c:a", "libmp3lame", "-b:a", "192k", os.path.join(out, "narration.mp3"))
+    record.update(T.measure(wav))
+    json.dump(record, open(os.path.join(out, "voice-test.json"), "w"), indent=1)
+    json.dump({"voice": f"{lock['engine']}/{lock['voice']}", "sentences": tl, "total": round(total + 0.6, 3)},
+              open(os.path.join(out, "timeline.json"), "w"), indent=1)
+    print("voice", lock["engine"], lock["voice"], "wpm", wpm, "total", round(total + 0.6, 3))
 
-main()
+
+if __name__ == "__main__":
+    main()

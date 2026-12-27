@@ -1,0 +1,81 @@
+name: Bench - Gray Matter voice (issue 39)
+
+# Voice audition + fail-closed voice lock test for Gray Matter. Audio only: no visuals are built or changed.
+# Free engines only (edge-tts, Kokoro on CPU, Gemini TTS on the keys the pipeline already holds). No upload step.
+# Outputs: a 7-day Actions artifact AND a sealed copy on the orphan branch seven-data (the repo is public).
+on:
+  push:
+    branches: ["bench/gray-matter-voice"]
+    paths: ["platform/seven/gray-matter/heart/voice.py", "platform/seven/gray-matter/heart/tts_engines.py",
+            "platform/seven/gray-matter/voice-audition/**", "platform/seven/gray-matter/voice-lock.json",
+            ".github/workflows/bench-gray-matter-voice.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bench-gray-matter-voice
+  cancel-in-progress: false
+
+env:
+  GM: platform/seven/gray-matter
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng time >/dev/null
+      - name: Voice tools
+        run: |
+          pip install --quiet "edge-tts>=7,<8" faster-whisper "av==15.1.0"
+          pip install --quiet "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "kokoro==0.9.4" "misaki[en]" soundfile "torch==2.5.1" "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
+          pip freeze | grep -iE '^(edge-tts|kokoro|misaki|torch|faster-whisper)==' | tee versions.txt
+      - name: Audition (same three lines, every candidate)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: /usr/bin/time -v -o audition-time.txt python3 "$GM/voice-audition/audition.py" "$GM/gm-s1/script.json" aud
+      - name: Lock test 1 - the locked voice reads the three lines (must pass)
+        run: |
+          python3 -c "import json;S=json.load(open('$GM/gm-s1/script.json'));S['sentences']=[s for s in S['sentences'] if s['id'] in ('s1','s4','s8')];json.dump(S,open('three.json','w'))"
+          python3 "$GM/heart/voice.py" three.json lock-ok
+      - name: Lock test 2 - a voice that does not exist must FAIL, not fall back
+        run: |
+          python3 -c "import json;L=json.load(open('$GM/voice-lock.json'));L['voice']='en-GB-NoSuchVoiceNeural';json.dump(L,open('bad-lock.json','w'))"
+          if GM_VOICE_LOCK=bad-lock.json python3 "$GM/heart/voice.py" three.json lock-bad > lock-bad.log 2>&1; then echo "UNEXPECTED PASS"; cat lock-bad.log; exit 1; fi
+          echo "failed as required:"; tail -2 lock-bad.log
+      - name: Lock test 3 - full GM-S1 script at the locked pace (records whether 82 words fit; may fail by design)
+        run: |
+          if python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" lock-full > lock-full.log 2>&1; then echo "fits" > lock-full.result; else echo "does not fit" > lock-full.result; fi
+          cat lock-full.log | tail -3; cat lock-full.result
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p deliver/lock-tests
+          [ -d aud/clips ] && cp -r aud/clips deliver/
+          for f in aud/audition.json audition-time.txt versions.txt; do [ -f "$f" ] && cp "$f" deliver/; done
+          for d in lock-ok lock-full; do [ -f "$d/voice-test.json" ] && cp "$d/voice-test.json" "deliver/lock-tests/$d-voice-test.json"; done
+          [ -f lock-ok/narration.mp3 ] && cp lock-ok/narration.mp3 deliver/lock-tests/lock-ok-narration.mp3
+          for f in lock-bad.log lock-full.log lock-full.result; do [ -f "$f" ] && cp "$f" deliver/lock-tests/; done
+          echo "{\"run_id\":\"$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\"}" > deliver/run.json
+          ls -laR deliver
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gray-matter-voice-audition, path: deliver, retention-days: 7 }
+      - name: Seal and publish to seven-data
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash platform/seven/seal.sh deliver sealed GM-VOICE
+          bash platform/seven/publish-data.sh sealed "gm/voice-audition/$GITHUB_RUN_ID" "gray-matter voice audition run $GITHUB_RUN_ID (sealed)"
