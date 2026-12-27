@@ -102,7 +102,8 @@
    ]
   }
  ],
- "revision": 2,
+ "revision": 3,
  "r1_note": "r0 was a recon build (timing, voice comparison, document phrase search). r1: full visual plan; Andrew +6% to fit <= 32 s; class order matches the ADS table.",
- "r2_note": "r1 review: pill text unreadable (canvas stroke bug), doc text small, timeline label outside safe area. r2: stroke fix, cards 0.9 wide and tighter crops (about 30 % larger text), band label right-aligned inside safe area."
+ "r2_note": "r1 review: pill text unreadable (canvas stroke bug), doc text small, timeline label outside safe area. r2: stroke fix, cards 0.9 wide and tighter crops (about 30 % larger text), band label right-aligned inside safe area.",
+ "r3_note": "r2 review: OCR safe-area fail (card text reached x 46-1034), table cells for vehicle/other off screen when spoken, jaywalking pill too long to read. r3: cards 0.86 wide, on-screen cells (-4.2 s Vehicle, -3.8..-2.7 s other), short pill."
 }
