@@ -1,0 +1,48 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rates": [
+  "+0%",
+  "+3%",
+  "+6%"
+ ],
+ "candidates": {
+  "P1": [
+   "A self-driving Uber first saw a woman 5.6 seconds before hitting her.",
+   "Tempe, Arizona, March 2018: she was walking her bike across the road.",
+   "But it kept relabeling her: vehicle, other, bicycle.",
+   "Each new label erased her movement history, so it never predicted her path.",
+   "It flagged an emergency 1.2 seconds before impact, then held the brakes a second: a built-in pause against false alarms.",
+   "Volvo's own emergency braking was off, since the radars could interfere.",
+   "The backup was a safety driver, and she was streaming a TV show.",
+   "The NTSB, the US crash investigator, cited Uber's inadequate safety culture."
+  ],
+  "P2": [
+   "A self-driving Uber first saw a woman 5.6 seconds before hitting her.",
+   "Tempe, Arizona, March 2018: she was walking her bike across the road.",
+   "But it kept relabeling her: vehicle, other, bicycle.",
+   "Each new label erased her movement history, so it never predicted her path.",
+   "It flagged an emergency 1.2 seconds before impact, then paused braking a second to avoid false alarms.",
+   "Volvo's own emergency braking was off, to avoid radar interference.",
+   "Its backup, a safety driver, was streaming a TV show.",
+   "The NTSB, the US crash investigator, cited Uber's inadequate safety culture."
+  ],
+  "P3": [
+   "In March 2018, a self-driving Uber in Tempe, Arizona, first saw a woman walking her bike 5.6 seconds before it hit her.",
+   "But it kept relabeling her: vehicle, other, bicycle.",
+   "Each new label erased her movement history, so it never predicted her path.",
+   "It flagged an emergency 1.2 seconds before impact, then paused braking a second to avoid false alarms.",
+   "Volvo's own emergency braking was off, to avoid radar interference.",
+   "Its backup, a safety driver, was streaming a TV show.",
+   "US crash investigators linked these failures to Uber's inadequate safety culture."
+  ],
+  "P4": [
+   "A self-driving Uber first saw a woman 5.6 seconds before hitting her.",
+   "Tempe, Arizona, March 2018: she was walking her bike across the road.",
+   "But it kept relabeling her: vehicle, other, bicycle.",
+   "Each new label erased her movement history, so it never predicted her path.",
+   "It flagged an emergency 1.2 seconds before impact, then paused braking a second to avoid false alarms.",
+   "Volvo's own emergency braking was off, and its backup, a safety driver, was streaming TV.",
+   "US crash investigators cited Uber's inadequate safety culture."
+  ]
+ }
+}

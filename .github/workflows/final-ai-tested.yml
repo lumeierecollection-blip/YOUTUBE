@@ -1,0 +1,99 @@
+# Issue #41: final AI Tested Short, built on the APPROVED issue #37 HyperFrames benchmark (same components and look, longer script).
+# Self-hosted HyperFrames CLI on a GitHub-hosted Linux runner. Runs only on the final/ai-tested branch.
+# Uploads nothing to YouTube, schedules nothing, changes no production setting.
+# The repo is PUBLIC: outputs leave the runner only SEALED on seven-data (platform/seven/seal.sh); the Actions artifact is a convenience copy.
+name: final-ai-tested
+on:
+  push:
+    branches: [final/ai-tested]
+    paths: ["bench/ai-tested/**", ".github/workflows/final-ai-tested.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write   # publish-data.sh pushes the sealed copy to the seven-data branch
+concurrency:
+  group: final-ai-tested
+  cancel-in-progress: false
+env:
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  DO_NOT_TRACK: "1"
+  HF_VERSION: "0.10.75"
+  FINAL: "bench/ai-tested/narration-final.json"
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install (free tools only)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg time
+          pip install -q "edge-tts>=7" numpy pillow pymupdf opencv-python-headless rapidocr onnxruntime
+          mkdir -p work/out
+          (ffmpeg -version | head -1; python -c "import pymupdf;print('pymupdf',pymupdf.VersionBind)"; node -v) | tee work/out/versions.txt
+      - name: Primary sources (NTSB, public domain)
+        run: python bench/ai-tested/tools/prep.py work/src
+      - name: Voice probe (candidate scripts measured with the locked voice)
+        if: hashFiles('bench/ai-tested/probe.json') != ''
+        run: python bench/ai-tested/tools/probe.py bench/ai-tested/probe.json work/out/probe
+      - name: Narration (edge-tts, word timings; UNVERIFIED until the owner listens)
+        if: hashFiles('bench/ai-tested/narration-final.json') != ''
+        run: python bench/ai-tested/tools/voice.py "$FINAL" work/src
+      - name: Build the HyperFrames project
+        if: hashFiles('bench/ai-tested/narration-final.json') != ''
+        run: |
+          mkdir -p work/project && (cd work/project && npm init -y >/dev/null && npm i --no-audit --no-fund "hyperframes@${HF_VERSION}" gsap@3.15.1 @fontsource/space-grotesk@5 @fontsource/jetbrains-mono@5 2>&1 | tail -2)
+          python bench/ai-tested/tools/build.py bench/ai-tested/project work/src work/project
+          (cd work/project && npm ls --depth=0 2>/dev/null | tee -a ../out/versions.txt)
+          cd work/project
+          npx hyperframes --version | tee -a ../out/versions.txt
+          npx hyperframes lint . 2>&1 | tee ../out/lint.txt || true
+      - name: Render (timed, memory sampled)
+        if: hashFiles('bench/ai-tested/narration-final.json') != ''
+        run: |
+          cd work/project
+          npx hyperframes browser ensure 2>&1 | tail -2 || true
+          ( while true; do echo "$(date +%s) $(free -m | awk '/Mem:/{print $3}')"; sleep 1; done ) > ../out/mem-samples.txt &
+          MP=$!
+          /usr/bin/time -v -o ../out/time.txt npx hyperframes render . --output ../out/ait-final.mp4 --fps 30 --quality looks --workers auto 2>&1 | tail -40 | tee ../out/render-log.txt
+          kill $MP || true
+          grep -E "Elapsed|Maximum resident" ../out/time.txt
+          awk 'NR==1{b=$2} {if($2>m)m=$2} END{print "system_used_mb_start",b; print "system_used_mb_peak",m}' ../out/mem-samples.txt | tee ../out/mem-peak.txt
+      - name: Thumbnails (same components, rendered as single frames)
+        if: hashFiles('bench/ai-tested/thumb/index.html') != '' && hashFiles('bench/ai-tested/narration-final.json') != ''
+        run: |
+          python bench/ai-tested/tools/thumbs.py bench/ai-tested/thumb work/src work/project work/out
+      - name: Technical QC and contact sheet
+        if: hashFiles('bench/ai-tested/narration-final.json') != ''
+        run: |
+          V=work/out/ait-final.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate,pix_fmt,channels,sample_rate -of json "$V" > work/out/probe.json
+          ffmpeg -nostats -i "$V" -af ebur128=peak=true -f null - 2> work/out/loudness.txt || true
+          ffmpeg -nostats -i "$V" -vf blackdetect=d=0.3:pix_th=0.1 -an -f null - 2> work/out/black.txt || true
+          ffmpeg -nostats -i "$V" -vf freezedetect=n=0.003:d=1.0 -an -f null - 2> work/out/freeze.txt || true
+          python tools/visual-qc/visual_clean.py "$V" --report work/out/visual-clean.json > /dev/null || echo "VISUAL CHECK FAILED"
+          python bench/ai-tested/tools/sheet.py "$V" work/out
+          python bench/ai-tested/tools/qc.py work/out > work/out/technical-qc.json; cat work/out/technical-qc.json
+      - name: Seal outputs (public repo) and publish to seven-data
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          O=work/sealed-src; mkdir -p "$O"
+          cp -r work/out/. "$O/" 2>/dev/null || true
+          cp work/src/recon.json work/src/hits.json work/src/provenance.json "$O/" 2>/dev/null || true
+          cp work/src/words.json work/src/voice.mp3 "$O/" 2>/dev/null || true
+          mkdir -p "$O/pages"; cp work/src/assets/*.png "$O/pages/" 2>/dev/null || true
+          cp work/project/index.html "$O/index.built.html" 2>/dev/null || true
+          cp work/project/data.js "$O/data.built.js" 2>/dev/null || true
+          echo "${{ github.sha }} run ${{ github.run_id }}" > "$O/run.txt"
+          bash platform/seven/seal.sh "$O" work/sealed ait-final
+          bash platform/seven/publish-data.sh work/sealed "final/ai-tested/${{ github.run_id }}" "final ai-tested run ${{ github.run_id }} (sealed)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ait-final-${{ github.run_id }}
+          path: work/out
+          retention-days: 14

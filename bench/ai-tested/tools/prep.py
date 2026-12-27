@@ -20,12 +20,23 @@ UA = "Rebuild Research admin@rebuild-research.invalid"
 PDF = "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf"
 PHOTO = "https://www.ntsb.gov/investigations/PublishingImages/HWY18MH010-img.jpg"
 # PDF page index (1-based) -> name. Printed page N = PDF page N+12 (checked by AIT-S2, evidence.md).
-PAGES = {8: "page-v", 25: "page-13", 27: "page-15", 28: "page-16", 29: "page-17"}
-RENDER = {8, 27, 28}
+PAGES = {8: "page-v", 9: "page-vi", 13: "page-1", 25: "page-13", 27: "page-15", 28: "page-16", 29: "page-17", 34: "page-22"}
+RENDER = {8, 9, 13, 25, 27, 28, 34}
 PHRASES = ["The ADS detected the pedestrian 5.6 seconds before impact", "detected the pedestrian 5.6 seconds",
            "Selected parameters recorded", "Classification", "Vehicle", "Other", "Bicycle",
            "1-second period", "action suppression", "Action suppression", "emergency situation", "Highway Accident Report",
-           "Collision Between Vehicle Controlled", "Executive Summary"]
+           "Collision Between Vehicle Controlled", "Executive Summary",
+           # final Short (issue #41): sentences shown on screen, each line box measured from the PDF
+           "pushing a bicycle by her side", "the pedestrian began walking across N. Mill Avenue where there was no crosswalk",
+           "On March 18, 2018, at 9:58 p.m.", "in Tempe, Arizona",
+           "it no longer considered the tracking history of that object when generating a new trajectory",
+           "If the perception process changed the classification of a detected object",
+           "ATG stated that it implemented action suppression because of concerns about false alarms",
+           "all the Volvo ADAS components were automatically deactivated",
+           "radars because they operated on the same frequencies",
+           "the design of the system relied on the vehicle operator to take control of the vehicle",
+           "streaming a television show using an application on her phone",
+           "all a consequence of its inadequate safety culture", "inadequate safety culture"]
 
 
 def get(url):
