@@ -7,42 +7,45 @@
   "voice": "bm_george",
   "speed": 1.0,
   "auditions": [
-   "bm_george",
-   "bm_fable",
-   "bm_lewis",
-   "bf_emma"
+   "bm_george"
   ],
-  "why": "Free, local, Apache-2.0 model with British English voices. Owner rejected edge-tts Ryan on Gray Matter as robotic; this benchmark tries Kokoro instead. Unheard: the owner's listening decides."
+  "why": "Locked channel voice from the approved benchmark (#38, run 52040061444): Kokoro-82M bm_george at speed 1.0, no fallback. Unheard by the owner until they listen."
  },
  "lead_s": 0.25,
  "gap_s": 0.22,
- "tail_s": 0.55,
- "max_total_s": 15.0,
+ "tail_s": 1.0,
+ "max_total_s": 34.0,
  "sentences": [
   {
    "id": "s1",
-   "text": "World Cup final. Fifty-ninth minute.",
-   "claim": "France v Croatia, 15 July 2018; Pogba's pass at 2H 798.7 s and goal at 2H 816.2 s (58:19 and 58:36 on the match clock), the 59th minute"
+   "text": "Pogba's pass shows how France won a World Cup final with far less of the ball.",
+   "claim": "France 4-2 Croatia, World Cup final, 15 July 2018 (Wyscout match 2058017 label; FIFA full-time report). Possession: France 34% (Sky Sports), 35% (FBref/Opta), 39% (ESPN); Wyscout open-play pass events France 241, Croatia 518."
   },
   {
    "id": "s2",
-   "text": "Pogba, from his own half, finds Mbappé.",
-   "claim": "event 263885020, Pogba smart pass from x=31 (own half) to (86,80); the next France event 263885012 is Mbappé at (86,80)"
+   "text": "Moscow, 2018. France lead Croatia two-one.",
+   "claim": "Luzhniki Stadium, Moscow (FIFA report; Wyscout venue). Score before the move 2-1 (Mandzukic OG 18', Perisic 28', Griezmann pen 38'; FIFA/ESPN); HT 2-1 in Wyscout teamsData scoreHT."
   },
   {
    "id": "s3",
-   "text": "Seventeen seconds later, Pogba scores.",
-   "claim": "goal event 263885027 at 816.15 s, 17.4 s after the pass at 798.72 s; tag 101 goal"
+   "text": "From his own half, Pogba finds Mbappé, more than half the pitch away.",
+   "claim": "Wyscout event 263885020, P. Pogba Smart pass, accurate (tag 1801), from x=31 (own half) to x=86, y 27->80: 55 points of the 0-100 pitch length. Next France event 263885012 is K. Mbappé at (86,80)."
   },
   {
    "id": "s4",
-   "text": "Croatia passed more than twice as often.",
-   "claim": "whole match, Wyscout log: Croatia 518 pass events, France 241 (2.15x)"
+   "text": "Seventeen seconds later, Pogba scores.",
+   "pause_after": 0.85,
+   "claim": "Goal event 263885027 (tag 101) at 2H 816.15 s, 17.4 s after the pass at 798.72 s. Score 3-1 (59', ESPN/FBref)."
   },
   {
    "id": "s5",
-   "text": "France won, four two.",
-   "claim": "match label France - Croatia, 4 - 2"
+   "text": "All match, counting every open-play pass, completed or not: Croatia, five hundred and eighteen. France, two hundred and forty-one.",
+   "claim": "Wyscout eventName 'Pass' (simple, high, head, smart, launch, cross, hand pass), whole match: Croatia 518 (429 accurate), France 241 (186 accurate). Throw-ins, goal kicks, free kicks, corners and penalties are a separate 'Free Kick' event and are not counted."
+  },
+  {
+   "id": "s6",
+   "text": "Croatia kept the ball. France made seventeen seconds count.",
+   "claim": "Croatia possession 61-66% by every source checked; the 17.4 s pass-to-goal of event 263885020 -> 263885027; France won 4-2."
   }
  ]
 }

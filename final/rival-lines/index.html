@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<!-- Rival Lines benchmark (issue #38). HyperFrames composition, 1080x1920. Every line, arrow and ball move is one logged
+<!-- Rival Lines final Short (issue #41), approved visual system of the #38 benchmark. HyperFrames composition, 1080x1920. Every line, arrow and ball move is one logged
      event from the Wyscout public dataset (CC BY 4.0), origin to destination. Nothing between logged events is invented:
      a gap the data does not record is drawn as a thin grey dashed link and labelled. Voice only: no music, crowd or effects. -->
 <script src="assets/gsap.min.js"></script>
@@ -27,7 +27,7 @@
   #score .num { position: relative; display: inline-block; width: 26px; height: 52px; overflow: hidden; text-align: center; }
   #score .num span { position: absolute; left: 0; width: 100%; line-height: 52px; }
   #clock { font: 700 26px Inter, sans-serif; color: #cfe; margin-left: 8px; }
-  #src { top: 372px; font: 400 22px Inter, sans-serif; color: rgba(255,255,255,0.85); text-shadow: 0 2px 6px #000; max-width: 760px; }
+  #src { top: 372px; font: 400 24px Inter, sans-serif; color: rgba(255,255,255,0.85); text-shadow: 0 2px 6px #000; max-width: 760px; }
   #title { top: 470px; }
   #title .w { display: block; overflow: hidden; height: 160px; }
   #title .w span { display: block; font: 900 150px/160px Oswald, sans-serif; letter-spacing: 0.01em; text-shadow: 0 6px 24px rgba(0,0,0,0.5); }
@@ -36,7 +36,8 @@
   #timer { top: 410px; display: flex; align-items: baseline; gap: 10px; background: var(--panel); border: 3px solid var(--gold); border-radius: 14px; padding: 8px 20px; }
   #timer b { font: 900 76px Oswald, sans-serif; color: var(--gold); min-width: 120px; }
   #timer i { font: 700 24px Inter, sans-serif; font-style: normal; letter-spacing: 0.08em; }
-  #key { top: 1180px; font: 400 22px Inter, sans-serif; display: flex; gap: 22px; background: var(--panel); padding: 10px 16px; border-radius: 10px; }
+  #key { top: 1180px; width: 700px; font: 400 24px Inter, sans-serif; display: flex; flex-wrap: wrap; gap: 8px 22px; background: var(--panel); padding: 10px 16px; border-radius: 10px; }
+  #key em { display: inline-block; width: 46px; height: 0; border-top: 5px solid var(--cro); vertical-align: middle; margin-right: 8px; }
   #key s { display: inline-block; width: 46px; height: 0; border-top: 4px dashed #c9d3cf; vertical-align: middle; margin-right: 8px; text-decoration: none; }
   #key u { display: inline-block; width: 46px; height: 0; border-top: 5px solid var(--gold); vertical-align: middle; margin-right: 8px; text-decoration: none; }
   #stats { top: 860px; width: 660px; background: var(--panel); border-radius: 18px; padding: 26px 28px 22px; }
@@ -46,13 +47,13 @@
   .bar { position: relative; height: 62px; }
   .bar .fill { position: absolute; left: 0; top: 0; height: 62px; width: 460px; border-radius: 8px; transform-origin: 0 50%; }
   .bar .v { position: absolute; top: 4px; font: 900 48px Oswald, sans-serif; text-shadow: 0 2px 8px #000; }
-  #stats .foot { font: 400 21px Inter, sans-serif; color: rgba(255,255,255,0.8); }
+  #stats .foot { font: 400 24px/32px Inter, sans-serif; color: rgba(255,255,255,0.85); }
   #card { top: 520px; width: 680px; }
   #photo { width: 290px; height: 290px; border-radius: 50%; overflow: hidden; border: 6px solid var(--gold); background: #000; }
   #photo img { width: 290px; height: 427px; object-fit: cover; object-position: 50% 0%; display: block; }
   #card .who { position: absolute; left: 320px; top: 60px; font: 900 64px/68px Oswald, sans-serif; }
   #card .who small { display: block; font: 700 26px Inter, sans-serif; color: var(--gold); letter-spacing: 0.1em; margin-top: 8px; }
-  #credit { top: 830px; font: 400 20px Inter, sans-serif; color: rgba(255,255,255,0.85); max-width: 660px; text-shadow: 0 2px 6px #000; }
+  #credit { top: 830px; font: 400 24px Inter, sans-serif; color: rgba(255,255,255,0.85); max-width: 660px; text-shadow: 0 2px 6px #000; }
   #won { top: 880px; font: 900 132px/140px Oswald, sans-serif; text-shadow: 0 8px 30px rgba(0,0,0,0.55); }
   #won .line2 { display: block; font: 700 36px Inter, sans-serif; color: var(--gold); letter-spacing: 0.04em; }
 </style>
@@ -65,6 +66,7 @@
       <svg id="ink" width="1680" height="2955" viewBox="0 0 1680 2955">
         <defs>
           <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffd23f"/></marker>
+          <marker id="ahr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/></marker>
           <marker id="ahw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff"/></marker>
         </defs>
         <g id="half"></g><g id="lines"></g><g id="marks"></g><circle id="ball" r="15" fill="#fff" stroke="#111" stroke-width="4" opacity="0"/>
@@ -77,11 +79,11 @@
       <span class="num"><span id="f2">2</span><span id="f3" style="top:52px">3</span></span>–<span class="num"><span>1</span></span>
       CROATIA<span class="chip" style="background:var(--cro)"></span><span id="clock"></span></div>
     <div id="src" class="t">Positions: Wyscout public dataset (Pappalardo et al. 2019, CC BY 4.0). Each line is one logged event.</div>
-    <div id="title" class="t"><div class="w"><span id="tw1">WORLD CUP</span></div><div class="w"><span id="tw2">FINAL 2018</span></div><div class="sub" id="tsub">France v Croatia · Luzhniki, Moscow</div></div>
+    <div id="title" class="t"><div class="w"><span id="tw1">WORLD CUP</span></div><div class="w"><span id="tw2">FINAL 2018</span></div><div class="sub" id="tsub">France v Croatia · Luzhniki, Moscow</div><div class="sub" id="tdate">15 July 2018 · France lead 2–1</div></div>
     <div id="halfTag" class="t eyebrow">France's own half</div>
     <div id="timer" class="t"><b id="tnum">0</b><i>SECONDS FROM POGBA'S PASS</i></div>
-    <div id="key" class="t"><span><u></u>logged event</span><span><s></s>ball moved, route not logged</span></div>
-    <div id="stats" class="t"><h3>Passes, whole match</h3>
+    <div id="key" class="t"><span><u></u>logged France event</span><span><em></em>logged Croatia touch</span><span><s></s>ball moved, route not logged</span></div>
+    <div id="stats" class="t"><h3>Open-play passes, whole match</h3>
       <div class="row"><div class="n">CROATIA</div><div class="bar"><div class="fill" id="bc" style="background:var(--cro)"></div><div class="v" id="vc">0</div></div></div>
       <div class="row"><div class="n">FRANCE</div><div class="bar"><div class="fill" id="bf" style="background:var(--fra)"></div><div class="v" id="vf">0</div></div></div>
       <div class="foot" id="sfoot"></div></div>
@@ -122,7 +124,12 @@
   function seg(x0, y0, x1, y1, style) {
     const [a, b] = P(x0, y0), [c, d] = P(x1, y1);
     const s = { gold: { stroke: "#ffd23f", "stroke-width": 12, "marker-end": "url(#ah)" }, thin: { stroke: "#ffffff", "stroke-width": 7, "marker-end": "url(#ahw)", opacity: 0.85 },
-                run: { stroke: "#ffd23f", "stroke-width": 9, "stroke-dasharray": "18 14" }, gap: { stroke: "#c9d3cf", "stroke-width": 6, "stroke-dasharray": "10 12", opacity: 0.9 } }[style];
+                duel: { stroke: "#ffd23f", "stroke-width": 8, "marker-end": "url(#ah)" },
+                cro: { stroke: "#e5484d", "stroke-width": 8, "marker-end": "url(#ahr)" },
+                goaldash: { stroke: "#ffd23f", "stroke-width": 10, "stroke-dasharray": "16 12", "marker-end": "url(#ah)" },
+                gap: { stroke: "#c9d3cf", "stroke-width": 6, "stroke-dasharray": "10 12", opacity: 0.9 },
+                guide: { stroke: "#ffffff", "stroke-width": 4, "stroke-dasharray": "2 12", opacity: 0.75 },
+                measure: { stroke: "#ffd23f", "stroke-width": 5, opacity: 0.95 } }[style];
     const e = el("line", Object.assign({ x1: a, y1: b, x2: a, y2: b, "stroke-linecap": "round", visibility: "hidden" }, s), lines);
     return { e, a, b, c, d };
   }
@@ -133,74 +140,87 @@
   }
   const surname = n => n.split(" ").slice(-1)[0].toUpperCase();
   const B = builds.map(c => seg(c.x0, c.y0, c.x1, c.y1, "thin"));
+  // every solid line is one logged event; dashed lines are gaps the data does not record
   const S = {
     pass: seg(C.pass.x0, C.pass.y0, C.pass.x1, C.pass.y1, "gold"),
-    duel: seg(C.duel.x0, C.duel.y0, C.duel.x1, C.duel.y1, "run"),
-    g1: seg(C.duel.x1, C.duel.y1, C.p2.x0, C.p2.y0, "gap"),
+    duel: seg(C.duel.x0, C.duel.y0, C.duel.x1, C.duel.y1, "duel"),
+    t1: seg(C.t1.x0, C.t1.y0, C.t1.x1, C.t1.y1, "cro"),
     p2: seg(C.p2.x0, C.p2.y0, C.p2.x1, C.p2.y1, "gold"),
     p3: seg(C.p3.x0, C.p3.y0, C.p3.x1, C.p3.y1, "gold"),
-    g2: seg(C.blocked.x0, C.blocked.y0, C.goal.x0, C.goal.y0, "gap"),
-    shot: seg(C.goal.x0, C.goal.y0, 100, 50, "gold")   // shot end point is not in the data: drawn to the goal mouth, labelled on screen
+    g2: seg(C.blocked.x0, C.blocked.y0, C.t2.x0, C.t2.y0, "gap"),
+    t2: seg(C.t2.x0, C.t2.y0, C.t2.x1, C.t2.y1, "cro"),
+    shot: seg(C.goal.x0, C.goal.y0, 100, 50, "goaldash")   // the shot is logged but its end point is not: dashed to the goal mouth
   };
+  // "more than half the pitch": dotted guides across the pitch at the pass's start and end, gold measure between them
+  const MY0 = 35, G = { a: seg(C.pass.x0, 0, C.pass.x0, 100, "guide"), b: seg(C.pass.x1, 0, C.pass.x1, 100, "guide"), m: seg(C.pass.x0, MY0, C.pass.x1, MY0, "measure") };
+  const lMeasure = label((C.pass.x0 + C.pass.x1) / 2, MY0, Math.round(D.pass_gain) + "% OF THE PITCH'S LENGTH", "mate");
   const rPogba = ring(C.pass.x0, C.pass.y0), rMbappe = ring(C.pass.x1, C.pass.y1, "#3d7bff"), rBlock = ring(C.blocked.x0, C.blocked.y0, "#e5484d"), rGoal = ring(100, 50);
   const [bxa, bya] = P(C.blocked.x0, C.blocked.y0);
   const xMark = el("text", { x: bxa + 26, y: bya + 12, fill: "#e5484d", "font-family": "Oswald", "font-weight": 900, "font-size": 46, opacity: 0 }, marks); xMark.textContent = "✕ BLOCKED";
   const lPogba = label(C.pass.x0, C.pass.y0, surname(C.pass.player)), lMbappe = label(C.pass.x1, C.pass.y1, surname(C.duel.player), "mate");
   const lGriez = label(C.p3.x0, C.p3.y0, surname(C.p3.player), "mate"), lGoal = label(C.goal.x0, C.goal.y0, surname(C.goal.player) + " · GOAL");
   const ball = document.getElementById("ball");
-  document.getElementById("clock").textContent = D.clock.goal ? "· " + D.clock.pass : "";
-  document.getElementById("sfoot").textContent = `Wyscout event log, accurate passes ${D.accurate.Croatia} v ${D.accurate.France}`;
+  document.getElementById("clock").textContent = "· " + D.clock.pass;
+  document.getElementById("sfoot").textContent = `Wyscout event log. Every pass event, completed or not. Throw-ins, goal kicks, free kicks and corners are logged separately and not counted.`;
   document.getElementById("credit").textContent = D.photo.credit;
 
-  // camera: keep the window inside the world so only grass is ever behind the pitch
   const camTo = (cx, cy, s) => { let x = 540 - s * cx, y = 960 - s * cy; x = Math.min(0, Math.max(1080 - WW * s, x)); y = Math.min(0, Math.max(1920 - WH * s, y)); return { x, y, scale: s }; };
   const at = (x, y) => P(x, y);
-  const [t1, t2, t3, t4, t5] = T.map(s => s.start);
+  const st_ = T.map(s => s.start), en_ = T.map(s => s.end);
+  const [t1, t2, t3, t4, t5, t6] = st_, d5 = en_[4] - t5, d6 = en_[5] - t6;
   const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
   const cam = "#cam", full = camTo(M + PW / 2, MY + PH / 2, 1.0);
-  const fly = (s, dur, pos) => { const r = s.a !== undefined ? s : null; return tl.to(s.e, { attr: { x2: s.c, y2: s.d }, duration: dur, ease: "power1.inOut" }, pos); };
+  const fly = (s, dur, pos) => tl.to(s.e, { attr: { x2: s.c, y2: s.d }, duration: dur, ease: "power1.inOut" }, pos);
   const show = (s, pos) => tl.set(s.e, { visibility: "visible" }, pos);
   const ballGo = (s, dur, pos) => { tl.set(ball, { attr: { cx: s.a, cy: s.b }, opacity: 1 }, pos); tl.to(ball, { attr: { cx: s.c, cy: s.d }, duration: dur, ease: "power1.inOut" }, pos); };
   const pulse = (r, pos, rmax) => { tl.fromTo(r, { attr: { r: 10 }, opacity: 1 }, { attr: { r: rmax || 70 }, opacity: 0.0, duration: 0.7, ease: "power2.out", immediateRender: false }, pos); };
   const pop = (lab, pos) => tl.fromTo(lab, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, pos);
 
-  // B0 establishing: full pitch, kinetic title, recorded build-up headers
+  // S1 hook + S2 scene: full pitch, kinetic title; on "Moscow, 2018" the date line and the 2-1 score; the logged headers before the move
   tl.set(cam, full, 0);
-  tl.to(cam, Object.assign(camTo(...at(30, 22), 1.12), { duration: Math.max(1, t2 - 0.4), ease: "sine.inOut" }), 0.05);
+  tl.to(cam, Object.assign(camTo(...at(30, 22), 1.12), { duration: Math.max(1, t3 - 0.4), ease: "sine.inOut" }), 0.05);
   tl.fromTo("#score", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
   tl.fromTo("#src", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.3);
   tl.fromTo("#tw1", { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, 0.15);
   tl.fromTo("#tw2", { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, 0.32);
   tl.fromTo("#tsub", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45 }, 0.6);
   tl.set("#halfTag,#timer,#key,#stats,#card,#credit,#won", { opacity: 0 }, 0);
-  B.forEach((s, i) => { const p = t1 + 0.9 + i * 0.32; show(s, p); fly(s, 0.3, p); ballGo(s, 0.3, p); });
-  tl.to("#title", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, t2 - 0.25);
+  tl.fromTo("#tdate", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45 }, t2);
+  tl.fromTo("#score", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0% 50%", immediateRender: false }, t2 + 0.9);
+  B.forEach((s, i) => { const p = t2 + 0.2 + i * 0.32; show(s, p); fly(s, 0.3, p); ballGo(s, 0.3, p); });
+  tl.to("#title", { opacity: 0, y: -40, duration: 0.35, ease: "power2.in" }, t3 - 0.25);
 
-  // B1 the pass: push in on Pogba in his own half, then track the ball to Mbappe while pulling back
-  tl.to(cam, Object.assign(camTo(...at(C.pass.x0, C.pass.y0), 1.9), { duration: 0.7, ease: "power3.inOut" }), t2 - 0.2);
-  tl.to(ownTint, { opacity: 0.16, duration: 0.35 }, t2); tl.to(halfGlow, { opacity: 1, duration: 0.3 }, t2);
-  tl.fromTo("#halfTag", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3 }, t2 + 0.1);
-  pop(lPogba, t2 + 0.15); pulse(rPogba, t2 + 0.2);
-  const passAt = t2 + 0.75, passDur = Math.max(1.0, (t3 - 0.1) - passAt);
+  // S3 the pass: push in on Pogba in his own half, track the ball to Mbappe while pulling back; measure the distance
+  tl.to(cam, Object.assign(camTo(...at(C.pass.x0, C.pass.y0), 1.9), { duration: 0.7, ease: "power3.inOut" }), t3 - 0.2);
+  tl.to(ownTint, { opacity: 0.16, duration: 0.35 }, t3); tl.to(halfGlow, { opacity: 1, duration: 0.3 }, t3);
+  tl.fromTo("#halfTag", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3 }, t3 + 0.1);
+  pop(lPogba, t3 + 0.15); pulse(rPogba, t3 + 0.2);
+  const passAt = t3 + 0.75, passDur = Math.max(1.0, (t4 - 0.6) - passAt);
   show(S.pass, passAt); fly(S.pass, passDur, passAt); ballGo(S.pass, passDur, passAt);
+  show(G.a, passAt); tl.fromTo(G.a.e, { attr: { x2: G.a.a } }, { attr: { x2: G.a.c }, duration: 0.5, immediateRender: false }, passAt);
+  show(G.m, passAt); tl.to(G.m.e, { attr: { x2: G.m.c, y2: G.m.d }, duration: passDur, ease: "power1.inOut" }, passAt);
   const mid = at((C.pass.x0 + C.pass.x1) / 2, (C.pass.y0 + C.pass.y1) / 2);
   tl.to(cam, Object.assign(camTo(mid[0], mid[1] - 120, 1.18), { duration: passDur, ease: "power1.inOut" }), passAt);
   tl.to([ownTint, halfGlow, "#halfTag"], { opacity: 0, duration: 0.4 }, passAt + 0.5);
   pop(lMbappe, passAt + passDur - 0.15); pulse(rMbappe, passAt + passDur - 0.1, 80);
+  show(G.b, passAt + passDur - 0.1); tl.fromTo(G.b.e, { attr: { x2: G.b.a } }, { attr: { x2: G.b.c }, duration: 0.4, immediateRender: false }, passAt + passDur - 0.1);
+  pop(lMeasure, passAt + passDur - 0.05);
+  tl.to([G.a.e, G.b.e, G.m.e, lMeasure], { opacity: 0, duration: 0.35 }, t4 + 0.15);
 
-  // B2 seventeen seconds: the logged chain to the goal, match-time counter, score flips
-  tl.to(cam, Object.assign(camTo(...at(88, 60), 1.5), { duration: 0.6, ease: "power3.inOut" }), t3 - 0.1);
-  tl.to(cam, Object.assign(camTo(...at(89, 58), 1.62), { duration: Math.max(1, t4 + 0.25 - (t3 + 0.5)), ease: "none" }), t3 + 0.5);
-  tl.to("#src", { opacity: 0, duration: 0.2 }, t3 - 0.15); tl.to("#src", { opacity: 1, duration: 0.3 }, t4 + 0.5);
-  tl.fromTo("#timer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, t3);
-  tl.fromTo("#key", { opacity: 0 }, { opacity: 1, duration: 0.3 }, t3 + 0.1);
-  const chainDur = Math.max(1.8, (t4 - 0.35) - (t3 + 0.25)), st = chainDur / 7.5;
-  let p = t3 + 0.25;
+  // S4 seventeen seconds: the logged chain to the goal, match-time counter, score flips
+  tl.to(cam, Object.assign(camTo(...at(88, 60), 1.5), { duration: 0.6, ease: "power3.inOut" }), t4 - 0.1);
+  tl.to(cam, Object.assign(camTo(...at(89, 58), 1.62), { duration: Math.max(1, t5 + 0.25 - (t4 + 0.5)), ease: "none" }), t4 + 0.5);
+  tl.to("#src", { opacity: 0, duration: 0.2 }, t4 - 0.15); tl.to("#src", { opacity: 1, duration: 0.3 }, t5 + 0.5);
+  tl.fromTo("#timer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, t4);
+  tl.fromTo("#key", { opacity: 0 }, { opacity: 1, duration: 0.3 }, t4 + 0.1);
+  const chainDur = Math.max(2.4, (t5 - 0.4) - (t4 + 0.25)), st = chainDur / 8.6;
+  let p = t4 + 0.25;
   tl.fromTo("#tnum", { textContent: 0 }, { textContent: Math.floor(D.gap_s), snap: { textContent: 1 }, duration: chainDur, ease: "none" }, p);
   tl.set("#tnum", { textContent: D.gap_s.toFixed(1) }, p + chainDur);
-  [["duel"], ["g1"], ["p2"], ["p3"]].forEach(([k]) => { show(S[k], p); fly(S[k], st * 0.9, p); ballGo(S[k], st * 0.9, p); if (k === "p3") pop(lGriez, p); p += st; });
+  ["duel", "t1", "p2", "p3"].forEach(k => { show(S[k], p); fly(S[k], st * 0.9, p); ballGo(S[k], st * 0.9, p); if (k === "p3") pop(lGriez, p); p += st; });
   pulse(rBlock, p); tl.to(xMark, { opacity: 1, duration: 0.2 }, p); tl.set(ball, { opacity: 0 }, p); p += st;
   show(S.g2, p); fly(S.g2, st * 0.8, p); p += st;
+  show(S.t2, p); fly(S.t2, st * 0.8, p); ballGo(S.t2, st * 0.8, p); p += st;
   show(S.shot, p); fly(S.shot, st * 0.8, p); ballGo(S.shot, st * 0.8, p); pop(lGoal, p);
   const goalT = p + st * 0.8;
   tl.fromTo(goalFlash, { opacity: 0 }, { opacity: 0.9, duration: 0.12, yoyo: true, repeat: 3, ease: "none" }, goalT);
@@ -208,29 +228,38 @@
   tl.to("#f2", { yPercent: -100, duration: 0.35, ease: "power3.inOut" }, goalT); tl.to("#f3", { yPercent: -100, duration: 0.35, ease: "power3.inOut" }, goalT);
   tl.set("#clock", { textContent: "· " + D.clock.goal }, goalT);
 
-  // B3 comparison: pull back to the whole pitch, pass-count race
-  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH / 2, 1.0), { duration: 0.9, ease: "power2.inOut" }), t4 + 0.25);
-  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH * 0.47, 1.05), { duration: Math.max(0.8, t5 - 0.2 - (t4 + 1.15)), ease: "none" }), t4 + 1.15);
-  tl.to(["#timer", "#key", xMark, ball], { opacity: 0, duration: 0.3 }, t4 + 0.25);
-  tl.to([lPogba, lMbappe, lGriez, lGoal], { opacity: 0, duration: 0.3 }, t4 + 0.25);
-  tl.fromTo("#stats", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t4 + 0.45);
-  const mx = Math.max(D.passes.Croatia, D.passes.France), race = Math.max(1.2, (t5 - 0.4) - (t4 + 0.6));
-  tl.fromTo("#bc", { scaleX: 0 }, { scaleX: D.passes.Croatia / mx, duration: race, ease: "power2.out" }, t4 + 0.6);
-  tl.fromTo("#bf", { scaleX: 0 }, { scaleX: D.passes.France / mx, duration: race, ease: "power2.out" }, t4 + 0.6);
-  tl.fromTo("#vc", { textContent: 0, x: 0 }, { textContent: D.passes.Croatia, x: 460 * D.passes.Croatia / mx - 120, snap: { textContent: 1 }, duration: race, ease: "power2.out" }, t4 + 0.6);
-  tl.fromTo("#vf", { textContent: 0, x: 0 }, { textContent: D.passes.France, x: 460 * D.passes.France / mx + 16, snap: { textContent: 1 }, duration: race, ease: "power2.out" }, t4 + 0.6);
+  // S5 the whole match: pull back to the full pitch; definition first, then each count as it is spoken
+  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH / 2, 1.0), { duration: 0.9, ease: "power2.inOut" }), t5 + 0.1);
+  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH * 0.47, 1.05), { duration: Math.max(0.8, t6 - 0.2 - (t5 + 1.0)), ease: "none" }), t5 + 1.0);
+  tl.to(["#timer", "#key", xMark, ball], { opacity: 0, duration: 0.3 }, t5 + 0.1);
+  tl.to([lPogba, lMbappe, lGriez, lGoal], { opacity: 0, duration: 0.3 }, t5 + 0.1);
+  tl.to("#lines", { opacity: 0.55, duration: 0.4 }, t5 + 0.1);
+  tl.fromTo("#stats", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t5 + 0.2);
+  tl.fromTo("#sfoot", { opacity: 0 }, { opacity: 1, duration: 0.4 }, t5 + 0.7);
+  tl.set(["#bc", "#bf"], { scaleX: 0 }, 0);
+  const mx = Math.max(D.passes.Croatia, D.passes.France);
+  const rc0 = t5 + 0.40 * d5, rc1 = t5 + 0.70 * d5, rf1 = en_[4] + 0.1;
+  tl.fromTo("#bc", { scaleX: 0 }, { scaleX: D.passes.Croatia / mx, duration: rc1 - rc0, ease: "power2.out", immediateRender: false }, rc0);
+  tl.fromTo("#vc", { textContent: 0, x: 0 }, { textContent: D.passes.Croatia, x: 460 * D.passes.Croatia / mx - 120, snap: { textContent: 1 }, duration: rc1 - rc0, ease: "power2.out", immediateRender: false }, rc0);
+  tl.fromTo("#bf", { scaleX: 0 }, { scaleX: D.passes.France / mx, duration: rf1 - rc1, ease: "power2.out", immediateRender: false }, rc1);
+  tl.fromTo("#vf", { textContent: 0, x: 0 }, { textContent: D.passes.France, x: 460 * D.passes.France / mx + 16, snap: { textContent: 1 }, duration: rf1 - rc1, ease: "power2.out", immediateRender: false }, rc1);
 
-  // B4 conclusion: the move replays as a sweep, photo reveal, result
-  tl.to("#stats", { opacity: 0, y: 40, duration: 0.3, ease: "power2.in" }, t5 - 0.25);
-  tl.fromTo("#photo", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(50% at 50% 50%)", duration: 0.55, ease: "power3.out" }, t5);
-  tl.fromTo("#card", { opacity: 0 }, { opacity: 1, duration: 0.01 }, t5);
-  tl.fromTo("#who", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4 }, t5 + 0.15);
-  tl.fromTo("#credit", { opacity: 0 }, { opacity: 1, duration: 0.3 }, t5 + 0.2);
-  tl.fromTo("#won", { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, t5 + 0.3);
+  // S6 the point: "Croatia kept the ball" on the Croatia bar; "France made seventeen seconds count": the move again, the 17.4 s, the scorer, the result
+  tl.fromTo("#bc", { filter: "brightness(1)" }, { filter: "brightness(1.6)", duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t6 + 0.1);
+  const c2 = t6 + 0.42 * d6;
+  tl.to("#stats", { opacity: 0, y: 40, duration: 0.3, ease: "power2.in" }, c2 - 0.3);
+  tl.to("#lines", { opacity: 1, duration: 0.3 }, c2 - 0.2);
   const sweep = [S.pass, S.duel, S.p2, S.p3, S.shot].map(s => s.e);
-  tl.fromTo(sweep, { attr: { "stroke-width": 12 } }, { attr: { "stroke-width": 22 }, duration: 0.25, stagger: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, t5 + 0.1);
-  tl.to("#lines", { opacity: 0.45, duration: 0.4 }, t5 + 0.9);
-  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH * 0.42, 1.06), { duration: Math.max(0.8, DUR - t5), ease: "sine.inOut" }), t5);
+  tl.fromTo(sweep, { attr: { "stroke-width": 12 } }, { attr: { "stroke-width": 22 }, duration: 0.25, stagger: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, c2 - 0.1);
+  tl.to("#src", { opacity: 0, duration: 0.2 }, c2 - 0.2);
+  tl.fromTo("#timer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, c2);
+  tl.fromTo("#photo", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(50% at 50% 50%)", duration: 0.55, ease: "power3.out" }, c2 + 0.1);
+  tl.fromTo("#card", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, c2 + 0.1);
+  tl.fromTo("#who", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4 }, c2 + 0.25);
+  tl.fromTo("#credit", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, c2 + 0.3);
+  tl.fromTo("#won", { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)", immediateRender: false }, c2 + 0.45);
+  tl.to("#lines", { opacity: 0.45, duration: 0.4 }, c2 + 1.0);
+  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH * 0.42, 1.06), { duration: Math.max(0.8, DUR - c2), ease: "sine.inOut" }), c2);
   tl.set({}, {}, DUR);
   window.__timelines = window.__timelines || {};
   window.__timelines["main"] = tl;
