@@ -54,6 +54,7 @@ def build_passage(lock, S, out):
     else:
         meta.update(T.gemini(lock["voice"], lock.get("style", ""), text, raw, lock.get("model", T.GEMINI_MODEL)))
         toks = T.whisper_words(raw)
+        T.check_no_extra_speech(text, toks)
         meta["timing_source"] = "faster-whisper base.en word timestamps"
     times = T.sentence_times([s["text"] for s in S["sentences"]], toks)
     lead = os.path.join(d, "lead.wav"); T.silence(lead, LEAD)

@@ -4,10 +4,10 @@
  "voice": "Rasalgethi",
  "model": "gemini-3.8-flash-tts",
  "mode": "passage",
- "style": "Read this as a calm science teacher explaining something to one curious person, in a natural British English accent, at a natural conversational pace of about 150 words a minute (not slow): warm and clear, real variation in pitch, a short breath at each comma, a clear stop at each full stop, and gentle weight on the one word in each sentence that matters. Never rushed, never dragging, never flat, never sing-song.",
+ "style": "In a natural British English accent, like a calm, warm science teacher talking to one curious person, at an easy conversational pace, say",
  "wpm_window": [
   60,
   200
  ],
- "why": "Style note is the one used for audition clip I. Pace window is wide ON PURPOSE until the full-script test shows what pace Rasalgethi reads at; the 35 s limit still applies. Same Gemini keys the pipeline holds for Red Space Facts; one fixed model, no fallback to another model or voice."
+ "why": "Clip I in the first audition began with Gemini reading the whole style paragraph aloud before the lines (run 52037669939); the style is now a short spoken direction ending in a colon, and the run fails if the audio holds more words than the script. Pace window is wide until the full-script test shows Rasalgethi's pace; the 35 s limit stays. Same Gemini keys the pipeline holds for Red Space Facts; one fixed model, no fallback."
 }

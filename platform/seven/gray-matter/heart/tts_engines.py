@@ -143,6 +143,13 @@ def whisper_words(wav):
     return [{"text": w.word, "start": w.start, "end": w.end} for sg in segs for w in (sg.words or [])]
 
 
+def check_no_extra_speech(text, heard_words, ratio=1.25):
+    """Fail if the audio holds clearly more words than the text (e.g. the model read its instructions aloud)."""
+    n, h = len(words(text)), sum(len(words(t["text"])) for t in heard_words)
+    if h > ratio * n:
+        raise RuntimeError(f"the audio holds {h} words for a {n}-word text: the engine spoke more than the script (instructions read aloud?)")
+
+
 def sentence_times(sentences, tokens):
     """Map each sentence to (start, end) from word tokens, matching words in order. Raises if the words don't line up,
     so a wrong timeline never reaches the visuals."""
@@ -187,7 +194,10 @@ def gemini(voice, style, text, wav_path, model=GEMINI_MODEL):
     keys = gemini_keys()
     if not keys:
         raise RuntimeError("gemini: no GEMINI_API_KEY* secret in this job")
-    body = json.dumps({"contents": [{"parts": [{"text": f"{style}\n\n{text}" if style else text}]}],
+    # The style is a short spoken-direction prefix ending in a colon ("Say in a ... voice: <text>"). A paragraph of
+    # instructions before the text was READ ALOUD by gemini-3.8-flash-tts (bench run 52037669939, audition clip I).
+    prompt = f"{style.rstrip(': ')}: {text}" if style else text
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"responseModalities": ["AUDIO"],
                                             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}).encode()
     last = None

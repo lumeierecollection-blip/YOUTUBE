@@ -86,7 +86,7 @@ jobs:
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: |
-          python3 -c "import json;L=json.load(open('$GM/voice-lock.json'));L['style']=L['style'].replace('at a natural conversational pace of about 150 words a minute (not slow)','at a brisk, lively pace of about 170 words a minute, like a good science presenter on a short video');json.dump(L,open('brisk-lock.json','w'))"
+          python3 -c "import json;L=json.load(open('$GM/voice-lock.json'));L['style']=L['style'].replace('at an easy conversational pace','at a brisk, lively pace, like a good science presenter on a short video');json.dump(L,open('brisk-lock.json','w'))"
           GM_VOICE_LOCK=brisk-lock.json python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" variant-brisk > variant-brisk.log 2>&1 || true
           tail -3 variant-brisk.log
       - name: Collect
