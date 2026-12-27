@@ -86,18 +86,6 @@ jobs:
         run: |
           if python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" lock-full > lock-full.log 2>&1; then echo "fits" > lock-full.result; else echo "does not fit" > lock-full.result; fi
           cat lock-full.log | tail -3; cat lock-full.result
-      - name: Variant - full GM-S1, same voice, brisker style note (diagnostic, wide window, not the lock)
-        continue-on-error: true
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
-        run: |
-          python3 -c "import json;L=json.load(open('$GM/voice-lock.json'));L['style']=L['style'].replace('Pace: easy and conversational, never rushed, never dragging.','Pace: brisk and lively, like a good science presenter on a short video.');json.dump(L,open('brisk-lock.json','w'))"
-          GM_VOICE_LOCK=brisk-lock.json python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" variant-brisk > variant-brisk.log 2>&1 || true
-          tail -3 variant-brisk.log
       - name: Collect
         if: always()
         run: |
