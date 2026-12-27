@@ -1,0 +1,6 @@
+# media and fetched assets stay on the runner (public repo)
+projects/*/assets/
+work-*
+provenance.json
+*.mp4
+.hyperframes/

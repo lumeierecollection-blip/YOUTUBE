@@ -1,0 +1,195 @@
+name: bench-hyperframes
+
+# Issue 35: self-hosted HyperFrames (Apache-2.0, CLI + local Chrome + ffmpeg) measured against the repo's renderers.
+# Renders three 12 s 1080x1920 30 fps compositions from bench/hyperframes/projects (catalog block, hand-written GSAP
+# document scene with real footage, word-timed captions with audio), the document scene twice for determinism and once
+# with one worker, and the existing Remotion IF-24 Short (frames 0-359) on the same runner for speed and memory.
+# No HeyGen account, cloud render, Lambda or credits. Nothing is published; outputs leave only as an artifact and a
+# sealed copy on seven-data (the repo is public).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["bench/hyperframes"]
+    paths: ["bench/hyperframes/**", ".github/workflows/bench-hyperframes.yml"]
+
+permissions:
+  contents: write   # pushes the SEALED outputs to the seven-data branch only
+
+concurrency:
+  group: bench-hyperframes
+  cancel-in-progress: false
+
+env:
+  HF_VERSION: "0.10.75"
+  GSAP_VERSION: "3.13.0"
+  B: bench/hyperframes
+  OUT: ${{ github.workspace }}/out
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: System packages and runner facts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg time jq tcpdump
+          pip install -q pymupdf
+          mkdir -p "$OUT/logs" "$OUT/net" "$OUT/qc" "$OUT/video" "$OUT/check"
+          { echo "node $(node --version)"; nproc; free -m; lscpu | grep -E 'Model name|^CPU\(s\)'; ffmpeg -version | head -1; } | tee "$OUT/logs/runner.txt"
+
+      - name: Install HyperFrames (pinned) with a DNS capture
+        run: |
+          set -euo pipefail
+          sudo tcpdump -i any -n -l udp port 53 > "$OUT/net/install.dns.txt" 2>/dev/null & echo $! > /tmp/tcpd
+          sleep 2
+          /usr/bin/time -v -o "$OUT/logs/install.time.txt" npm i -g "hyperframes@${HF_VERSION}" 2>&1 | tail -3
+          /usr/bin/time -v -o "$OUT/logs/browser.time.txt" hyperframes browser ensure 2>&1 | tee "$OUT/logs/browser.txt" | tail -5
+          du -sb ~/.cache/hyperframes 2>/dev/null | tee "$OUT/logs/chrome-size.txt" || true
+          (cd /tmp && npm pack "gsap@${GSAP_VERSION}" --silent && tar xzf gsap-*.tgz)
+          for p in doc captions; do mkdir -p "$B/projects/$p/assets"; cp /tmp/package/dist/gsap.min.js "$B/projects/$p/assets/"; done
+          hyperframes --version | tee "$OUT/logs/hf-version.txt"
+          hyperframes doctor --json > "$OUT/logs/doctor.json" || true
+          sudo kill "$(cat /tmp/tcpd)"; sleep 1
+
+      - name: Does "skills update" or any step need an account? (default telemetry, DNS capture)
+        run: |
+          set +e
+          sudo tcpdump -i any -n -l udp port 53 > "$OUT/net/skills-and-catalog.dns.txt" 2>/dev/null & echo $! > /tmp/tcpd
+          sleep 2
+          mkdir -p /tmp/skilltest && cd /tmp/skilltest
+          timeout 300 hyperframes skills update < /dev/null > "$OUT/logs/skills-update.txt" 2>&1; echo "exit $?" >> "$OUT/logs/skills-update.txt"
+          timeout 120 hyperframes telemetry status > "$OUT/logs/telemetry-status.txt" 2>&1
+          # Catalog install on the runner: does `add` work unattended, and is the registry item the one this bench adapted?
+          hyperframes init cat --skip-skills --non-interactive --resolution portrait > /dev/null 2>&1
+          cd cat && timeout 120 hyperframes add data-chart --json > "$OUT/logs/catalog-add.json" 2>&1; echo "exit $?" >> "$OUT/logs/catalog-add.json"
+          sha256sum compositions/data-chart.html | tee "$OUT/logs/catalog-sha256.txt"
+          sudo kill "$(cat /tmp/tcpd)"; sleep 1
+          exit 0
+
+      - name: Assets with provenance
+        run: python "$B/scripts/prep_assets.py" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/$B" | tee "$OUT/logs/prep.txt"
+
+      - name: HyperFrames lint and check (gate report only)
+        env: { HYPERFRAMES_NO_TELEMETRY: "1" }
+        run: |
+          set +e
+          for p in chart doc captions; do
+            (cd "$B/projects/$p" && timeout 600 hyperframes check --json > "$OUT/check/$p.check.json" 2> "$OUT/check/$p.check.err"; echo "$p check exit $?")
+          done
+          exit 0
+
+      - name: Render with HyperFrames (telemetry off, DNS capture, /usr/bin/time -v)
+        env: { HYPERFRAMES_NO_TELEMETRY: "1" }
+        run: |
+          set -euo pipefail
+          sudo tcpdump -i any -n -l udp port 53 > "$OUT/net/render.dns.txt" 2>/dev/null & echo $! > /tmp/tcpd
+          sleep 2
+          # Peak memory of the whole machine during a render, minus the idle level just before it (Chrome workers are
+          # separate processes, so /usr/bin/time's max RSS covers only the largest single process).
+          memwatch() { local base=$(free -m | awk '/Mem:/ {print $3}'); local peak=$base
+            while [ -f /tmp/memwatch.on ]; do u=$(free -m | awk '/Mem:/ {print $3}'); [ "$u" -gt "$peak" ] && peak=$u; echo "$base $peak" > /tmp/memwatch.out; sleep 0.25; done; }
+          r() { # name project extra-args...
+            local n=$1 p=$2; shift 2
+            touch /tmp/memwatch.on; memwatch & local mw=$!
+            local t0=$(date +%s.%N)
+            (cd "$B/projects/$p" && /usr/bin/time -v -o "$OUT/logs/$n.time.txt" hyperframes render --quality looks --fps 30 -o "$OUT/video/$n.mp4" "$@" 2>&1 | tee "$OUT/logs/$n.render.txt" | tail -4)
+            local t1=$(date +%s.%N); rm -f /tmp/memwatch.on; wait $mw || true
+            read base peak < /tmp/memwatch.out
+            echo "$n wall $(awk "BEGIN{printf \"%.1f\", $t1-$t0}") s, machine memory peak $((peak-base)) MB over idle ($base MB idle)" | tee -a "$OUT/logs/walls.txt"
+          }
+          r hf-chart chart
+          r hf-doc-a doc
+          r hf-doc-b doc
+          r hf-doc-w1 doc --workers 1
+          r hf-captions captions
+          sudo kill "$(cat /tmp/tcpd)"; sleep 1
+
+      - name: Offline render test (all outbound traffic from this user rejected, loopback allowed)
+        env: { HYPERFRAMES_NO_TELEMETRY: "1" }
+        run: |
+          set +e
+          sudo iptables -I OUTPUT 1 -m owner --uid-owner "$(id -u)" ! -o lo -j REJECT
+          (cd "$B/projects/captions" && timeout 600 hyperframes render --quality looks --fps 30 -o "$OUT/video/offline-captions.mp4" > "$OUT/logs/offline-captions.txt" 2>&1; echo "exit $?" >> "$OUT/logs/offline-captions.txt")
+          (cd "$B/projects/chart" && timeout 600 hyperframes render --quality looks --fps 30 -o "$OUT/video/offline-chart.mp4" > "$OUT/logs/offline-chart.txt" 2>&1; echo "exit $?" >> "$OUT/logs/offline-chart.txt")
+          sudo iptables -D OUTPUT 1
+          tail -3 "$OUT/logs/offline-captions.txt" "$OUT/logs/offline-chart.txt"
+          exit 0
+
+      - name: Remotion on the same runner (existing IF-24 Short, Remotion 4.0.507, frames 0-359)
+        run: |
+          set -euo pipefail
+          node "$B/scripts/remotion_props.mjs" "$OUT/logs/remotion-props.json"
+          cd data/ai-tested/shorts-v5/render
+          /usr/bin/time -v -o "$OUT/logs/remotion-install.time.txt" npm ci --no-audit --no-fund 2>&1 | tail -2
+          npx remotion browser ensure 2>&1 | tail -2
+          memwatch() { local base=$(free -m | awk '/Mem:/ {print $3}'); local peak=$base
+            while [ -f /tmp/memwatch.on ]; do u=$(free -m | awk '/Mem:/ {print $3}'); [ "$u" -gt "$peak" ] && peak=$u; echo "$base $peak" > /tmp/memwatch.out; sleep 0.25; done; }
+          touch /tmp/memwatch.on; memwatch & mw=$!
+          t0=$(date +%s.%N)
+          /usr/bin/time -v -o "$OUT/logs/remotion.time.txt" npx remotion render src/index.ts IF-24 "$OUT/video/remotion-if24-12s.mp4" \
+            --props="$OUT/logs/remotion-props.json" --frames=0-359 --codec=h264 --pixel-format=yuv420p --crf=17 --log=info 2>&1 | tail -6 | tee "$OUT/logs/remotion.render.txt"
+          t1=$(date +%s.%N); rm -f /tmp/memwatch.on; wait $mw || true; read base peak < /tmp/memwatch.out
+          echo "remotion-if24-12s wall $(awk "BEGIN{printf \"%.1f\", $t1-$t0}") s, machine memory peak $((peak-base)) MB over idle ($base MB idle)" | tee -a "$OUT/logs/walls.txt"
+          npx remotion versions 2>&1 | head -5 > "$OUT/logs/remotion-versions.txt" || true
+
+      - name: Technical QC, contact sheets, determinism
+        run: |
+          set -euo pipefail
+          for f in "$OUT"/video/*.mp4; do bash "$B/scripts/qc.sh" "$f" "$OUT/qc" "$(basename "$f" .mp4)" > /dev/null; done
+          python3 - <<'EOF'
+          import json, os, re, glob
+          out = os.environ["OUT"]
+          def md5s(n):
+              return [l.split(",")[-1].strip() for l in open(f"{out}/qc/{n}.framemd5") if not l.startswith("#")]
+          det = {}
+          a, b, w = md5s("hf-doc-a"), md5s("hf-doc-b"), md5s("hf-doc-w1")
+          det["doc_a_vs_b"] = {"frames": [len(a), len(b)], "identical_frames": sum(x == y for x, y in zip(a, b))}
+          det["doc_a_vs_workers1"] = {"frames": [len(a), len(w)], "identical_frames": sum(x == y for x, y in zip(a, w))}
+          def tv(n):
+              t = open(f"{out}/logs/{n}.time.txt").read()
+              g = lambda k: re.search(k + r":\s*(.+)", t).group(1).strip()
+              return {"elapsed": g("Elapsed \\(wall clock\\) time \\(h:mm:ss or m:ss\\)"), "max_rss_kb_largest_process": int(g("Maximum resident set size \\(kbytes\\)")),
+                      "user_s": float(g("User time \\(seconds\\)")), "sys_s": float(g("System time \\(seconds\\)")), "cpu": g("Percent of CPU this job got")}
+          summary = {"determinism": det, "time": {}, "qc": {}}
+          for f in glob.glob(f"{out}/logs/*.time.txt"):
+              n = os.path.basename(f)[:-9]
+              try: summary["time"][n] = tv(n)
+              except Exception as e: summary["time"][n] = str(e)
+          for f in glob.glob(f"{out}/qc/*.qc.json"):
+              summary["qc"][os.path.basename(f)[:-8]] = json.load(open(f))
+          summary["walls"] = open(f"{out}/logs/walls.txt").read().splitlines()
+          json.dump(summary, open(f"{out}/summary.json", "w"), indent=1)
+          print(json.dumps({"determinism": det, "walls": summary["walls"]}, indent=1))
+          EOF
+          for f in "$OUT"/net/*.dns.txt; do echo "== $(basename "$f")"; grep -oE '(A|AAAA)\? [^ ]+' "$f" | awk '{print $2}' | sed 's/\.$//' | sort | uniq -c | sort -rn | head -30; done | tee "$OUT/net/hosts.txt"
+          cp "$B/provenance.json" "$OUT/"
+
+      - name: Peak memory of the whole job tree (cgroup)
+        if: always()
+        run: |
+          cat /sys/fs/cgroup/memory.peak 2>/dev/null | tee "$OUT/logs/cgroup-memory-peak.txt" || echo "no cgroup memory.peak"
+          free -m | tee -a "$OUT/logs/runner.txt"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-hyperframes-${{ github.run_id }}
+          retention-days: 3
+          path: out/
+
+      - name: Seal outputs (public repo) and push to seven-data
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          set -euo pipefail
+          bash platform/seven/seal.sh "$OUT" /tmp/sealed "hf-bench"
+          bash platform/seven/publish-data.sh /tmp/sealed "bench/hyperframes/${{ github.run_id }}" "bench hyperframes run ${{ github.run_id }} (sealed)"

@@ -1,0 +1,414 @@
+<!-- hyperframes-registry-item: data-chart -->
+<!-- Apache-2.0, HyperFrames registry block "data-chart" (installed sha256 de7c9925...6a5c). Modified for the issue-35 bench:
+     portrait 1080x1920, NTSB HAR-19/03 timing values instead of the sample data, line series removed,
+     added emphasis on the last two bars, a bracket and a camera push. See bench/hyperframes/provenance.json. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Data Chart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Libre+Franklin:wght@300;400;600&display=block"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background-color: #faf9f6;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="data-chart"
+      data-composition-id="data-chart"
+      data-width="1080"
+      data-height="1920"
+      data-start="0"
+      data-duration="12"
+    >
+      <div class="chart-container">
+        <!-- Header Section -->
+        <div class="header">
+          <h1 class="headline">How long before impact each step came</h1>
+          <p class="subtitle">Uber test car, Tempe, Arizona, 18 March 2018. Seconds before impact.</p>
+          <div class="key">
+            <div class="key-item">
+              <div class="key-box revenue-box"></div>
+              <span class="key-text">Seconds before impact</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Chart Area -->
+        <svg class="chart-svg" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet">
+          <!-- Gridlines Group -->
+          <g class="gridlines"></g>
+
+          <!-- X-Axis Labels -->
+          <g class="x-axis-labels"></g>
+
+          <!-- Bars Group (Revenue) -->
+          <g class="bars-group"></g>
+
+          <!-- Bar Labels Group -->
+          <g class="bar-labels-group"></g>
+
+          <!-- Line Group (Conversion Rate) -->
+          <g class="line-group">
+            <path class="conversion-path" fill="none" stroke="#326FA8" stroke-width="1.5" />
+            <circle class="line-dot" r="5" fill="#326FA8" style="opacity: 0" />
+          </g>
+
+          <!-- Line Labels Group -->
+          <g class="line-labels-group"></g>
+
+          <!-- Baseline -->
+          <line x1="60" y1="760" x2="940" y2="760" stroke="black" stroke-width="2" />
+          <g class="bracket" style="opacity: 0"><path class="bracket-path" fill="none" stroke="#b3261e" stroke-width="4" /><text class="bracket-text"></text></g>
+        </svg>
+
+        <!-- Source Line -->
+        <div class="source">Source: NTSB, Highway Accident Report HAR-19/03, pp. v and 13 to 17 (public domain)</div>
+      </div>
+
+      <style>
+        [data-composition-id="data-chart"] {
+          width: 1080px;
+          height: 1920px;
+          background-color: #faf9f6;
+          font-family: "Libre Franklin", sans-serif;
+          color: #333;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          overflow: hidden;
+        }
+
+        [data-composition-id="data-chart"] .chart-container {
+          width: 840px;
+          display: flex;
+          flex-direction: column;
+          position: relative;
+          margin-top: -100px;
+          transform-origin: center center;
+        }
+
+        [data-composition-id="data-chart"] .header {
+          margin-bottom: 40px;
+          text-align: left;
+        }
+
+        [data-composition-id="data-chart"] .headline {
+          font-family: "Libre Baskerville", serif;
+          font-size: 56px;
+          line-height: 1.2;
+          margin: 0;
+          padding: 0;
+          clip-path: inset(0 100% 0 0);
+        }
+
+        [data-composition-id="data-chart"] .subtitle {
+          font-size: 30px;
+          line-height: 1.3;
+          color: #444;
+          margin: 16px 0 20px 0;
+          clip-path: inset(0 100% 0 0);
+        }
+
+        [data-composition-id="data-chart"] .key {
+          display: flex;
+          gap: 24px;
+          opacity: 0;
+        }
+
+        [data-composition-id="data-chart"] .key-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        [data-composition-id="data-chart"] .key-box {
+          width: 22px;
+          height: 22px;
+          background-color: #5c5c5c;
+        }
+
+        [data-composition-id="data-chart"] .key-line {
+          width: 16px;
+          height: 1.5px;
+          background-color: #326fa8;
+        }
+
+        [data-composition-id="data-chart"] .key-text {
+          font-size: 28px;
+          color: #444;
+        }
+
+        [data-composition-id="data-chart"] .chart-svg {
+          width: 100%;
+          height: 756px;
+          overflow: visible;
+        }
+
+        [data-composition-id="data-chart"] .source {
+          position: static;
+          margin-top: 36px;
+          font-size: 28px;
+          color: #444;
+          opacity: 0;
+        }
+
+        [data-composition-id="data-chart"] .grid-line {
+          stroke: #e8e8e8;
+          stroke-width: 0.5px;
+          opacity: 0;
+        }
+
+        [data-composition-id="data-chart"] .axis-label {
+          font-size: 31px;
+          fill: #333;
+          text-anchor: middle;
+        }
+
+        [data-composition-id="data-chart"] .bar {
+          fill: #5c5c5c;
+        }
+
+        [data-composition-id="data-chart"] .bar-label {
+          font-size: 42px;
+          font-weight: 600;
+          fill: #222;
+          text-anchor: middle;
+          opacity: 0;
+        }
+
+        [data-composition-id="data-chart"] .bracket-text {
+          font-size: 38px;
+          font-weight: 600;
+          fill: #b3261e;
+          text-anchor: middle;
+        }
+
+        [data-composition-id="data-chart"] .line-label {
+          font-size: 14px;
+          fill: #326fa8;
+          font-weight: 600;
+          text-anchor: middle;
+          opacity: 0;
+        }
+      </style>
+
+      <script>
+        (function () {
+          const svg = document.querySelector('[data-composition-id="data-chart"] .chart-svg');
+          const tl = gsap.timeline({ paused: true });
+
+          // Data
+          // NTSB HAR-19/03: detected 5.6 s, relabelled other 5.2 s, bicycle 2.6 s, emergency recognised 1.2 s,
+          // 1 s braking suppression ended 0.2 s before impact.
+          const months = ["Detected", "Other", "Bicycle", "Emergency", "Hold ends"];
+          const revenueData = [5.6, 5.2, 2.6, 1.2, 0.2];
+          const conversionData = [];
+
+          // Chart Dimensions
+          const chartWidth = 880;
+          const chartHeight = 640;
+          const startX = 60;
+          const startY = 760;
+          const barWidth = 120;
+          const spacing = (chartWidth - barWidth * months.length) / (months.length + 1);
+
+          // Scales
+          const maxRevenue = 6;
+          const maxConversion = 5;
+
+          const getBarY = (val) => startY - (val / maxRevenue) * chartHeight;
+          const getLineY = (val) => startY - (val / maxConversion) * chartHeight;
+          const getX = (i) => startX + spacing + i * (barWidth + spacing) + barWidth / 2;
+
+          // Setup Elements
+          const gridGroup = svg.querySelector(".gridlines");
+          const xAxisGroup = svg.querySelector(".x-axis-labels");
+          const barsGroup = svg.querySelector(".bars-group");
+          const barLabelsGroup = svg.querySelector(".bar-labels-group");
+          const lineLabelsGroup = svg.querySelector(".line-labels-group");
+          const conversionPath = svg.querySelector(".conversion-path");
+          const lineDot = svg.querySelector(".line-dot");
+
+          // Create Gridlines
+          for (let i = 1; i <= 6; i++) {
+            const y = startY - i * (chartHeight / 6);
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", startX);
+            line.setAttribute("y1", y);
+            line.setAttribute("x2", startX + chartWidth);
+            line.setAttribute("y2", y);
+            line.setAttribute("class", "grid-line");
+            gridGroup.appendChild(line);
+          }
+
+          // Create X-Axis Labels & Bars & Bar Labels
+          const linePoints = [];
+          months.forEach((month, i) => {
+            const x = getX(i);
+
+            const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            label.setAttribute("x", x);
+            label.setAttribute("y", startY + 44);
+            label.setAttribute("class", "axis-label");
+            label.textContent = month;
+            xAxisGroup.appendChild(label);
+
+            const barHeight = (revenueData[i] / maxRevenue) * chartHeight;
+            const bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            bar.setAttribute("x", x - barWidth / 2);
+            bar.setAttribute("y", startY);
+            bar.setAttribute("width", barWidth);
+            bar.setAttribute("height", 0);
+            bar.setAttribute("class", "bar");
+            barsGroup.appendChild(bar);
+
+            const barLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            barLabel.setAttribute("x", x);
+            barLabel.setAttribute("y", getBarY(revenueData[i]) - 16);
+            barLabel.setAttribute("class", "bar-label");
+            barLabel.textContent = `${revenueData[i]} s`;
+            barLabelsGroup.appendChild(barLabel);
+
+            if (conversionData.length === 0) return;
+            linePoints.push(`${x},${getLineY(conversionData[i])}`);
+
+            const lineLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            lineLabel.setAttribute("x", x);
+            lineLabel.setAttribute("y", getLineY(conversionData[i]) - 15);
+            lineLabel.setAttribute("class", "line-label");
+            lineLabel.textContent = `${conversionData[i]}%`;
+            lineLabelsGroup.appendChild(lineLabel);
+          });
+
+          // Set Path Data
+          if (linePoints.length) conversionPath.setAttribute("d", `M ${linePoints.join(" L ")}`);
+          const pathLength = conversionPath.getTotalLength();
+          conversionPath.style.strokeDasharray = pathLength;
+          conversionPath.style.strokeDashoffset = pathLength;
+
+          // --- ANIMATION TIMELINE ---
+
+          tl.to(
+            '[data-composition-id="data-chart"] .headline',
+            {
+              clipPath: "inset(0 0% 0 0)",
+              duration: 1.2,
+              ease: "power1.inOut",
+            },
+            0,
+          );
+
+          tl.to(
+            '[data-composition-id="data-chart"] .subtitle',
+            {
+              clipPath: "inset(0 0% 0 0)",
+              duration: 1.2,
+              ease: "power1.inOut",
+            },
+            0.2,
+          );
+
+          tl.to(
+            '[data-composition-id="data-chart"] .key',
+            {
+              opacity: 1,
+              duration: 0.4,
+              ease: "power2.out",
+            },
+            1.0,
+          );
+
+          tl.to(
+            '[data-composition-id="data-chart"] .grid-line',
+            {
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.25,
+              ease: "power2.out",
+            },
+            0.5,
+          );
+
+          // Bars
+          const bars = barsGroup.querySelectorAll(".bar");
+          const barLabels = barLabelsGroup.querySelectorAll(".bar-label");
+
+          bars.forEach((bar, i) => {
+            const barHeight = (revenueData[i] / maxRevenue) * chartHeight;
+            const startTime = 1.5 + i * 0.5;
+
+            tl.to(
+              bar,
+              {
+                attr: { height: barHeight, y: startY - barHeight },
+                duration: 0.8,
+                ease: "power2.out",
+              },
+              startTime,
+            );
+
+            tl.to(
+              barLabels[i],
+              {
+                opacity: 1,
+                duration: 0.3,
+                ease: "power2.out",
+              },
+              startTime + 0.8,
+            );
+          });
+
+          // Bench additions (line series removed): emphasis, bracket for the 1 s braking hold, camera push
+          const lastBars = [bars[3], bars[4]];
+          tl.to(bars, { fill: "#c9c9c9", duration: 0.4 }, 4.8);
+          tl.to(lastBars, { fill: "#b3261e", duration: 0.4 }, 4.8);
+          const bx0 = getX(3), bx1 = getX(4), by = getBarY(1.2) - 70;
+          const bp = svg.querySelector(".bracket-path"), bt = svg.querySelector(".bracket-text");
+          bp.setAttribute("d", `M ${bx0} ${by + 22} L ${bx0} ${by} L ${bx1} ${by} L ${bx1} ${by + 22}`);
+          bt.setAttribute("x", (bx0 + bx1) / 2); bt.setAttribute("y", by - 18); bt.textContent = "braking held 1 s";
+          const bl = bp.getTotalLength(); bp.style.strokeDasharray = bl; bp.style.strokeDashoffset = bl;
+          tl.to(svg.querySelector(".bracket"), { opacity: 1, duration: 0.01 }, 5.4);
+          tl.to(bp, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 5.4);
+          tl.from(bt, { opacity: 0, y: 10, duration: 0.35, ease: "power2.out" }, 5.9);
+          const cc = document.querySelector('[data-composition-id="data-chart"] .chart-container');
+          tl.to(cc, { scale: 1.25, x: -160, y: -60, transformOrigin: "50% 50%", duration: 2.2, ease: "power2.inOut" }, 6.6);
+          tl.to(cc, { scale: 1, x: 0, y: 0, duration: 1.6, ease: "power2.inOut" }, 9.6);
+
+          // Source Line
+          tl.to(
+            '[data-composition-id="data-chart"] .source',
+            {
+              opacity: 1,
+              duration: 0.5,
+              ease: "power2.out",
+            },
+            4.6,
+          );
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["data-chart"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

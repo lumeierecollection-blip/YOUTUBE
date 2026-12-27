@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- HyperFrames bench (issue 35): audio + word-timed captions from an existing repo narration and its word VTT
+     (data/ai-tested/shorts-v5/if/audio/24.mp3 + 24.vtt, first 10.9 s). 1080x1920, 30 fps, 12 s.
+     Captions are driven only by the VTT word times (assets/words.js, written by scripts/prep_assets.py).
+     Facts on screen: TweakTown, 10 Nov 2026 (Saltline, a browser FPS made with Fable 5.2 from a one-shot prompt,
+     without human feedback). Clean white AI Tested editorial look; no purple, no memes. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/words.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fbfbf9; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter", sans-serif; color: #111; }
+      .rule { position: absolute; left: 120px; width: 768px; height: 2px; background: #111; transform-origin: 0 50%; }
+      #label { position: absolute; left: 120px; top: 300px; font-size: 28px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+      #label span { color: #0a7d55; }
+      .card { position: absolute; left: 120px; top: 380px; width: 768px; height: 420px; }
+      .box { position: absolute; border: 4px solid #111; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 46px; }
+      #b1 { left: 0; top: 90px; width: 300px; height: 200px; }
+      #b2 { left: 468px; top: 90px; width: 300px; height: 200px; }
+      #arrow { position: absolute; left: 300px; top: 140px; overflow: visible; }
+      #salt { font-size: 150px; font-weight: 700; letter-spacing: -0.04em; position: absolute; left: 0; top: 90px; white-space: nowrap; }
+      #salt span { display: inline-block; }
+      #saltrule { top: 300px; height: 10px; background: #0a7d55; left: 0; width: 640px; }
+      #saltsub { position: absolute; left: 0; top: 340px; font-size: 34px; color: #444; }
+      #fab .k { font-size: 34px; color: #444; position: absolute; left: 0; top: 90px; }
+      #fab .v { font-size: 104px; font-weight: 700; letter-spacing: -0.03em; position: absolute; left: 0; top: 150px; white-space: nowrap; }
+      #zero .n { font-size: 260px; font-weight: 700; position: absolute; left: 0; top: 20px; line-height: 1; color: #0a7d55; }
+      #zero .k { font-size: 40px; font-weight: 700; position: absolute; left: 220px; top: 120px; width: 540px; line-height: 1.2; }
+      /* caption block */
+      #cap { position: absolute; left: 120px; top: 900px; width: 768px; height: 300px; }
+      #capline { position: relative; font-size: 64px; font-weight: 700; line-height: 1.25; }
+      #capline .cw { display: inline-block; position: relative; z-index: 1; margin-right: 0.24em; }
+      #mark { position: absolute; left: 0; top: 0; height: 80px; background: #ffe14d; border-radius: 6px; z-index: 0; }
+      #src { position: absolute; left: 120px; top: 1200px; width: 768px; font-size: 28px; color: #3e3e3e; }
+      #end { position: absolute; left: 120px; top: 520px; width: 768px; font-size: 52px; font-weight: 700; line-height: 1.2; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/narration.mp3" data-start="0" data-duration="10.9" data-media-start="0" data-fade-out="0.3"></audio>
+      <div class="rule" id="r1" style="top: 280px"></div>
+      <div id="label">AI Tested <span>· one prompt</span></div>
+      <div class="card" id="diag">
+        <div class="box" id="b1">1 prompt</div>
+        <svg id="arrow" width="168" height="100" viewBox="0 0 168 100"><path id="ap" d="M10 50 L150 50 M128 28 L152 50 L128 72" fill="none" stroke="#0a7d55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="box" id="b2">3D shooter</div>
+      </div>
+      <div class="card" id="saltc"><div id="salt"></div><div class="rule" id="saltrule"></div><div id="saltsub">A shooter you play in the browser</div></div>
+      <div class="card" id="fab"><div class="k">Made with</div><div class="v">Claude Fable 5.2</div></div>
+      <div class="card" id="zero"><div class="n">0</div><div class="k">human feedback during the build</div></div>
+      <div id="cap"><div id="mark"></div><div id="capline"></div></div>
+      <div id="src">Source: TweakTown, 10 Nov 2026</div>
+      <div id="end">Captions timed from the existing word VTT, not re-transcribed.</div>
+    </div>
+    <script>
+      (function () {
+        const W = window.WORDS;
+        // phrases: break on a pause over 0.3 s or after 5 words
+        const phrases = []; let cur = [];
+        W.forEach((w, i) => { if (cur.length && (w.s - W[i - 1].e > 0.3 || cur.length >= 5)) { phrases.push(cur); cur = []; } cur.push(w); });
+        if (cur.length) phrases.push(cur);
+        const line = document.getElementById("capline"), mark = document.getElementById("mark");
+        const tl = gsap.timeline({ paused: true });
+        gsap.set("#saltc, #fab, #zero, #end, #src, #mark", { opacity: 0 });
+        document.getElementById("salt").innerHTML = "Saltline".split("").map((c) => `<span>${c}</span>`).join("");
+        const ap = document.getElementById("ap"), apl = ap.getTotalLength(); ap.style.strokeDasharray = apl; ap.style.strokeDashoffset = apl;
+
+        // build every phrase's words once; show/hide per phrase so layout is measured, not guessed
+        const groups = phrases.map((p, pi) => {
+          const g = document.createElement("div"); g.style.position = "absolute"; g.style.left = "0"; g.style.top = "0"; g.style.width = "768px"; g.style.opacity = 0;
+          g.innerHTML = p.map((w, wi) => `<span class="cw" id="w${pi}_${wi}">${w.w}</span>`).join(""); line.appendChild(g); return g;
+        });
+        phrases.forEach((p, pi) => {
+          const g = groups[pi], t0 = p[0].s, t1 = pi + 1 < phrases.length ? phrases[pi + 1][0].s : 10.9;
+          tl.set(g, { opacity: 1 }, t0);
+          tl.set(g, { opacity: 0 }, t1);
+          p.forEach((w, wi) => {
+            const el = document.getElementById(`w${pi}_${wi}`);
+            tl.fromTo(el, { opacity: 0.18, y: 18 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, w.s);
+            // the marker moves to the spoken word: measured position of the word box
+            const x = el.offsetLeft - 10, y = el.offsetTop - 2, ww = el.offsetWidth + 20;
+            tl.to(mark, { x, y, width: ww, opacity: 1, duration: Math.min(0.14, w.e - w.s), ease: "power2.out" }, w.s);
+          });
+        });
+        tl.to(mark, { opacity: 0, duration: 0.2 }, 10.7);
+
+        // visual beats keyed to word times
+        const at = (word, n = 0) => W.filter((w) => w.w.toLowerCase() === word)[n].s;
+        tl.from("#r1", { scaleX: 0, duration: 0.5, ease: "power3.out" }, 0);
+        tl.from("#label", { y: 20, opacity: 0, duration: 0.4 }, 0.05);
+        tl.from("#b1", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, at("prompt"));
+        tl.to(ap, { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, at("built"));
+        tl.from("#b2", { x: -60, opacity: 0, duration: 0.35, ease: "power3.out" }, at("three"));
+        tl.to("#diag", { y: -40, opacity: 0, duration: 0.3, ease: "power2.in" }, at("it") - 0.2);
+        tl.to("#saltc", { opacity: 1, duration: 0.01 }, at("saltline") - 0.05);
+        tl.from("#salt span", { yPercent: 100, opacity: 0, duration: 0.3, stagger: 0.04, ease: "power3.out" }, at("saltline") - 0.05);
+        tl.from("#saltrule", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, at("saltline") + 0.3);
+        tl.from("#saltsub", { opacity: 0, y: 14, duration: 0.3 }, at("browser"));
+        tl.to("#saltc", { opacity: 0, x: -60, duration: 0.3, ease: "power2.in" }, at("generated") - 0.1);
+        tl.fromTo("#fab", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, at("claude") - 0.15);
+        tl.to("#fab", { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, at("from") - 0.15);
+        tl.set("#b2", { textContent: "1 game" }, at("from") - 0.1);
+        tl.to("#diag", { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, at("from") - 0.1);
+        tl.to("#diag", { opacity: 0, duration: 0.25 }, at("with") - 0.1);
+        tl.fromTo("#zero", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, at("no"));
+        tl.to("#src", { opacity: 1, duration: 0.3 }, 2.6);
+        tl.to("#zero, #cap", { opacity: 0, duration: 0.3 }, 10.9);
+        tl.fromTo("#end", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 11.0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

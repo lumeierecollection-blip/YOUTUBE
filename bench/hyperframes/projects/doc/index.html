@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- HyperFrames bench (issue 35), hand-written GSAP composition. 1080x1920, 30 fps, 12 s.
+     Layers: paper ground, 3D camera over two real NTSB report pages (PyMuPDF boxes put the highlights on the real words),
+     kinetic type, an animated evidence timeline, and a real footage clip in a layered frame with a moving highlight.
+     Assets are fetched on the runner by scripts/prep_assets.py; nothing here is committed media. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/doc-hits.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f3f0e8; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter", sans-serif; color: #141414; }
+      .grain { position: absolute; inset: 0; background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.018) 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at 50% 40%, #f8f6f0 0%, #ebe6da 100%); }
+      /* kinetic header */
+      #kicker { position: absolute; left: 120px; top: 300px; font-size: 28px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a2b1d; font-weight: 700; }
+      #headline { position: absolute; left: 120px; top: 340px; width: 768px; font-family: "EB Garamond", serif; font-size: 60px; line-height: 1.2; font-weight: 700; }
+      #headline .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+      #headline .w span { display: inline-block; }
+      /* camera viewport over the documents */
+      #viewport { position: absolute; left: 0; top: 510px; width: 1080px; height: 1080px; overflow: hidden; perspective: 2200px; }
+      #cam { position: absolute; left: 0; top: 0; width: 2600px; height: 1700px; transform-origin: 0 0; transform-style: preserve-3d; }
+      .page { position: absolute; background: #fff; box-shadow: 0 30px 60px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.15); }
+      .page img { display: block; }
+      .hl { position: absolute; background: rgba(255, 214, 0, 0.55); mix-blend-mode: multiply; transform-origin: 0 50%; }
+      .box { position: absolute; border: 6px solid #c0392b; border-radius: 6px; }
+      #vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 120px rgba(40,30,10,0.25); }
+      /* big number */
+      #count { position: absolute; left: 120px; top: 520px; font-family: "EB Garamond", serif; font-weight: 700; font-size: 170px; color: #8a2b1d; line-height: 1; }
+      #countlabel { position: absolute; left: 470px; top: 610px; font-size: 32px; color: #3e3e3e; letter-spacing: 0.04em; }
+      /* timeline */
+      #tl { position: absolute; left: 120px; top: 730px; width: 660px; height: 500px; }
+      #tl svg { overflow: visible; }
+      .ev text { font-size: 28px; fill: #222; }
+      .ev .t { font-weight: 700; fill: #8a2b1d; }
+      /* footage frame */
+      #foot { position: absolute; left: 120px; top: 560px; width: 768px; height: 500px; background: #111; padding: 12px; box-shadow: 0 40px 80px rgba(0,0,0,0.35); }
+      #foot video { width: 744px; height: 418px; object-fit: cover; display: block; }
+      #footcap { color: #eee; font-size: 24px; width: 700px; margin-top: 12px; line-height: 1.25; }
+      #vwrap { position: relative; width: 744px; height: 418px; overflow: hidden; }
+      #scan { position: absolute; left: 0; top: 0; width: 220px; height: 150px; border: 5px solid #ffd600; border-radius: 4px; box-shadow: 0 0 0 2000px rgba(0,0,0,0.28); }
+      #src { position: absolute; left: 120px; top: 1196px; font-size: 28px; color: #222; background: rgba(255,255,255,0.92); padding: 6px 12px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+      <div class="grain"></div>
+      <div id="kicker">NTSB report HAR-19/03</div>
+      <div id="headline" data-layout-allow-overflow></div>
+      <div id="viewport" data-layout-allow-overflow>
+        <div id="cam">
+          <div class="page" id="pg1"><img id="img1" src="assets/ntsb-p1.png" /></div>
+          <div class="page" id="pg2"><img id="img2" src="assets/ntsb-p2.png" /></div>
+        </div>
+        <div id="vignette"></div>
+      </div>
+      <div id="count">5.6s</div>
+      <div id="countlabel">before impact</div>
+      <div id="tl"></div>
+      <div id="foot">
+        <div id="vwrap">
+          <video id="clip" class="clip" src="assets/traffic.mp4" muted playsinline data-start="8.8" data-duration="3.2" data-media-start="0"></video>
+          <div id="scan"></div>
+        </div>
+        <div id="footcap">Footage test: Chicago traffic (Sea Cow, CC BY-SA 4.0). Not the Tempe crash.</div>
+      </div>
+      <div id="src">Source: NTSB report HAR-19/03 (public domain)</div>
+    </div>
+    <script>
+      (function () {
+        const D = window.DOC;
+        const P1 = D.p1, P2 = D.p2;
+        const pg1 = document.getElementById("pg1"), pg2 = document.getElementById("pg2");
+        pg1.style.left = "0px"; pg1.style.top = "0px";
+        const P2X = P1.width + 110, P2Y = 70;
+        pg2.style.left = P2X + "px"; pg2.style.top = P2Y + "px";
+
+        // highlights on the real words (boxes from PyMuPDF at render scale 2)
+        function mark(page, boxes, cls) {
+          return boxes.map((b) => {
+            const el = document.createElement("div");
+            el.className = cls;
+            const pad = cls === "box" ? 10 : 4;
+            Object.assign(el.style, { left: b.x - pad + "px", top: b.y - pad + "px", width: b.w + 2 * pad + "px", height: b.h + 2 * pad + "px" });
+            page.appendChild(el); return el;
+          });
+        }
+        const hl1 = mark(pg1, P1.boxes, "hl");
+        const order = ["Classification: Vehicle", "Action suppression begins", "Action suppression ends"];
+        const b2 = order.map((p) => P2.boxes.find((b) => b.phrase === p)).filter(Boolean);
+        const box2 = mark(pg2, b2, "box");
+
+        // camera helper: frame a rect (cam space) inside the 1080x860 viewport
+        const VW = 1080, VH = 1080, CY = 330; // CY: where a close-up is centred inside the viewport (abs y 840, inside the safe band)
+        function frame(r, s, cy) { const c = cy === undefined ? VH / 2 : cy; return { x: -r.x * s + (VW - r.w * s) / 2, y: -r.y * s + c - (r.h * s) / 2, scale: s }; }
+        const c1 = P1.boxes[0];
+        const wide = frame({ x: 0, y: 0, w: P1.width, h: P1.height }, VH / P1.height * 0.9);
+        const close1 = frame({ x: c1.x - 40, y: c1.y - 120, w: Math.max(c1.w, 900) + 80, h: c1.h + 240 }, 0.98, CY);
+        const b2u = b2.reduce((u, b) => ({ x0: Math.min(u.x0, b.x), y0: Math.min(u.y0, b.y), x1: Math.max(u.x1, b.x + b.w), y1: Math.max(u.y1, b.y + b.h) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
+        const close2 = frame({ x: P2X + b2u.x0 - 60, y: P2Y + b2u.y0 - 80, w: b2u.x1 - b2u.x0 + 120, h: b2u.y1 - b2u.y0 + 160 }, Math.min(0.9, VW / (b2u.x1 - b2u.x0 + 200)), CY);
+        const both = frame({ x: 0, y: 0, w: P2X + P2.width, h: Math.max(P1.height, P2Y + P2.height) }, 0.36);
+
+        // headline words for kinetic type
+        const words = "The car saw her 5.6 seconds before impact".split(" ");
+        const hd = document.getElementById("headline");
+        hd.innerHTML = words.map((w) => `<span class="w"><span>${w}</span></span>`).join(" ");
+
+        // timeline (values from NTSB HAR-19/03 pp. 13-17)
+        const ev = [
+          { t: -5.6, a: "Detected: vehicle (radar)" }, { t: -5.2, a: "Relabelled: other (lidar)" },
+          { t: -2.6, a: "Relabelled: bicycle (lidar)" }, { t: -1.2, a: "Emergency; braking held 1 s" },
+          { t: -0.2, a: "Braking hold ends" }, { t: 0, a: "Impact" } ];
+        const H = 440, Y = (t) => 20 + ((t + 6) / 6) * H, AX = 30;
+        let svg = `<svg width="660" height="500" viewBox="0 0 660 500"><line id="axis" x1="${AX}" y1="20" x2="${AX}" y2="${20 + H}" stroke="#141414" stroke-width="4"/>`;
+        ev.forEach((e, i) => {
+          const ly = 34 + i * 76, y = Y(e.t);
+          svg += `<g class="ev" id="ev${i}"><path d="M${AX} ${y} L${AX + 40} ${ly - 9} L${AX + 56} ${ly - 9}" fill="none" stroke="#8a2b1d" stroke-width="2"/><circle cx="${AX}" cy="${y}" r="9" fill="#8a2b1d"/>`
+              + `<text x="${AX + 66}" y="${ly}"><tspan class="t">${e.t.toFixed(1)} s</tspan>  ${e.a}</text></g>`;
+        });
+        svg += `<g id="head"><line x1="${AX - 26}" y1="0" x2="${AX + 26}" y2="0" stroke="#ffb400" stroke-width="7"/></g></svg>`;
+        document.getElementById("tl").innerHTML = svg;
+        const axis = document.getElementById("axis");
+        axis.style.strokeDasharray = H; axis.style.strokeDashoffset = H;
+
+        const tl = gsap.timeline({ paused: true });
+        const cam = "#cam";
+        // 0-1.6 s: header kinetic reveal; page arrives from depth
+        gsap.set("#count, #countlabel, #tl, #foot, #src", { opacity: 0 });
+        tl.from("#kicker", { y: 30, opacity: 0, duration: 0.5, ease: "power3.out" }, 0);
+        tl.from("#headline .w span", { yPercent: 110, duration: 0.55, stagger: 0.07, ease: "power4.out" }, 0.15);
+        tl.fromTo(cam, { x: wide.x, y: wide.y + 260, scale: wide.scale * 0.8, rotationX: 18, opacity: 0 },
+                       { x: wide.x, y: wide.y, scale: wide.scale, rotationX: 0, opacity: 1, duration: 1.2, ease: "power3.out" }, 0.1);
+        // 1.4-3.4 s: camera pushes into the clause; highlight sweeps across it
+        tl.to(cam, { x: close1.x, y: close1.y, scale: close1.scale, duration: 1.5, ease: "power2.inOut" }, 1.3);
+        tl.fromTo(hl1, { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power1.inOut", stagger: 0.35 }, 2.5);
+        tl.to("#src", { opacity: 1, duration: 0.4 }, 2.6);
+        // 3.6-6.2 s: pull back across both pages, then into the timing table on the second page
+        tl.to(cam, { x: both.x, y: both.y, scale: both.scale, rotationY: -6, duration: 1.1, ease: "power2.inOut" }, 3.7);
+        tl.to(cam, { x: close2.x, y: close2.y, scale: close2.scale, rotationY: 0, duration: 1.2, ease: "power2.inOut" }, 4.8);
+        tl.fromTo(box2, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.3, ease: "back.out(2)" }, 5.6);
+        // 6.4-8.6 s: evidence timeline, playhead and countdown
+        tl.to("#count, #countlabel, #tl", { opacity: 1, duration: 0.3 }, 6.3);
+        tl.to(axis, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, 6.4);
+        tl.set("#head", { y: Y(-5.6) }, 6.4);
+        const cnt = { v: 5.6 }, countEl = document.getElementById("count");
+        tl.to(cnt, { v: 0, duration: 2.0, ease: "none", onUpdate: () => (countEl.textContent = cnt.v.toFixed(1) + "s") }, 6.7);
+        tl.to("#head", { y: Y(0), duration: 2.0, ease: "none" }, 6.7);
+        ev.forEach((e, i) => tl.from(`#ev${i}`, { opacity: 0, x: -20, duration: 0.25, ease: "power2.out" }, 6.7 + ((e.t + 5.6) / 5.6) * 2.0));
+        tl.to("#viewport", { opacity: 0, duration: 0.4 }, 6.1);
+        tl.to("#src", { opacity: 0, duration: 0.3 }, 6.1);
+        tl.to("#count, #countlabel, #tl", { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" }, 8.6);
+        // 8.4-12 s: real footage in a layered frame with a moving highlight
+        tl.fromTo("#foot", { opacity: 0, y: 80, rotation: -2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: "power3.out" }, 8.8);
+        tl.fromTo("#scan", { x: 30, y: 40 }, { x: 500, y: 240, duration: 2.8, ease: "sine.inOut" }, 9.1);
+        tl.to("#headline .w span", { yPercent: -110, duration: 0.4, stagger: 0.03, ease: "power2.in" }, 10.9);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
