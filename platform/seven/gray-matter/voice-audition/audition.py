@@ -24,8 +24,8 @@ import tts_engines as T  # noqa: E402
 TARGET_WPM = 155
 LINES = ["s1", "s4", "s8"]
 GB_STYLE = ("Read this as a calm science teacher explaining something to one curious person, in a natural British English "
-            "accent: unhurried, warm and clear, real variation in pitch, a short breath at each comma, a clear stop at each "
-            "full stop, and gentle weight on the one word in each sentence that matters. Never rushed, never flat, never sing-song.")
+            "accent, at a natural conversational pace of about 150 words a minute (not slow): warm and clear, real variation in pitch, a short breath at each comma, a clear stop at each "
+            "full stop, and gentle weight on the one word in each sentence that matters. Never rushed, never dragging, never flat, never sing-song.")
 CANDIDATES = [
     {"id": "A", "name": "ryan-as-gm-s1", "engine": "edge-tts", "voice": "en-GB-RyanNeural", "rate": "-10%", "mode": "sentence", "note": "exactly what GM-S1 used (baseline)"},
     {"id": "B", "name": "ryan-slower-sentence", "engine": "edge-tts", "voice": "en-GB-RyanNeural", "mode": "sentence", "note": "same method as GM-S1, slower pace only"},
@@ -88,8 +88,8 @@ def main():
         r = dict(c); r.pop("style", None)
         d = os.path.abspath(os.path.join(out, "work", c["id"])); os.makedirs(d, exist_ok=True)
         try:
-            if c["engine"] == "edge-tts" and not T.edge_voice_exists(c["voice"]):
-                raise RuntimeError(f"{c['voice']} not offered by edge-tts today")
+            if c["engine"] == "edge-tts":
+                r["edge_voice_list"] = T.edge_voice_list_note(c["voice"])
             rate, speed = c.get("rate"), None
             wav, meta = synth_once(c, lines, d, "first", rate=rate)
             first_wpm = round(n / T.speech_seconds(wav) * 60, 1)

@@ -66,9 +66,16 @@ def edge(voice, text, path, rate="+0%"):
     raise RuntimeError(f"edge-tts {voice} failed after retries: {err}")
 
 
-def edge_voice_exists(voice):
-    import edge_tts
-    return any(v["ShortName"] == voice for v in asyncio.run(edge_tts.list_voices()))
+def edge_voice_list_note(voice):
+    """Diagnostic only. The voice list endpoint can answer without the GB voices from a runner (bench run 52037029031:
+    Ryan, Sonia and Libby all missing) while synthesis still works, so it is never used as a gate: a voice that does not
+    exist fails at synthesis (no audio received), which is the fail-closed check."""
+    try:
+        import edge_tts
+        vs = asyncio.run(edge_tts.list_voices())
+        return {"voices_listed": len(vs), "listed": any(v.get("ShortName") == voice for v in vs)}
+    except Exception as e:  # noqa: BLE001
+        return {"voice_list_error": str(e)[:200]}
 
 
 # ---------------------------------------------------------------- kokoro

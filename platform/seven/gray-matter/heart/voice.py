@@ -50,8 +50,7 @@ def build(lock, S, out):
     ext = ".mp3" if eng == "edge-tts" else ".wav"
     raws = [os.path.join(d, f"{s['id']}.raw{ext}") for s in S["sentences"]]
     if eng == "edge-tts":
-        if not T.edge_voice_exists(voice):
-            raise SystemExit(f"locked voice {voice} is not offered by edge-tts today: failing, not switching voice")
+        meta = {"edge_voice_list": T.edge_voice_list_note(voice)}
         for s, raw in zip(S["sentences"], raws):
             T.edge(voice, tts_text(s, eng), raw, lock.get("rate", "+0%"))
     elif eng == "kokoro":
@@ -90,6 +89,7 @@ def main():
         "model": meta.get("model") or {"kokoro": "hexgrad/Kokoro-82M", "edge-tts": "Microsoft Edge online read-aloud (no model id exposed)"}.get(lock["engine"]),
         "package_version": {"edge-tts": T.pkg_version("edge-tts"), "kokoro": T.pkg_version("kokoro")}.get(lock["engine"]),
         "lock_file": os.path.relpath(lock_path), "lock_status": lock.get("status"), "fallback": "none (fail-closed)",
+        "edge_voice_list": meta.get("edge_voice_list"),
         "words": n_words, "speech_s": round(speech, 2), "narration_s": round(total, 2), "wpm": wpm, "wpm_window": [lo, hi],
         "audio_status": "UNVERIFIED: needs the owner's listening review",
     }
