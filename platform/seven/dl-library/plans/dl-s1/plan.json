@@ -1,0 +1,64 @@
+{
+  "_doc": "DL-S1 (the spotlight effect) re-expressed as a scene plan: the same shots, cues and text as production/seven/dl-s1/film.mjs @ e514f98 (seven/dopamine-loop-s1). Rendered by platform/seven/dl-library/engine.mjs with no film code of its own.",
+  "production_id": "DL-S1",
+  "name": "spotlight-effect",
+  "narration": "narration.txt",
+  "voice": { "engine": "edge-tts", "voice": "en-US-EmmaNeural", "rate": "-8%" },
+  "shots": [
+    { "scene": "stage", "start": 0,
+      "params": { "eyeLines": { "win": ["noticed-0.15", 0.45] }, "guides": { "win": ["psychologists-0.05", 0.5] } },
+      "layers": [
+        { "layer": "label", "text": "HALF THE ROOM?", "y": 330, "size": 78, "font": "serif", "track": 2, "rev": { "win": ["half-0.05", 0.45] } },
+        { "layer": "label", "text": "Gilovich, Medvec & Savitsky", "y": 1290, "size": 40, "font": "sansBold", "color": "blue", "rev": { "win": ["psychologists+0.1", 0.5] } },
+        { "layer": "label", "text": "Journal of Personality and Social Psychology, 2000", "y": 1345, "size": 30, "rev": { "win": ["psychologists+0.3", 0.6] } }
+      ] },
+    { "scene": "closeup", "start": "cornell-0.08",
+      "params": { "object": "shirt", "pull": { "win": ["pulled-0.05", 0.7] }, "dims": { "width": "21 cm", "height": "24 cm", "show": { "win": ["manilow-0.1", 0.5] } } },
+      "layers": [
+        { "layer": "label", "text": "STUDY 1", "y": 300, "size": 40, "font": "sansBold", "color": "amber", "track": 4, "rev": { "win": ["@start+0.05", 0.35] } },
+        { "layer": "label", "text": "Cornell students", "y": 362, "size": 46, "font": "serif", "rev": { "win": ["@start+0.2", 0.5] } },
+        { "layer": "label", "text": "a shirt pre-tested as embarrassing", "y": 1400, "size": 34, "rev": { "win": ["embarrassing-0.05", 0.6] } }
+      ] },
+    { "scene": "room", "start": "walked-0.1",
+      "params": { "walkIn": { "win": ["@start", { "len": -0.25, "min": 1.2 }] } },
+      "layers": [ { "layer": "label", "text": "a room of seated peers", "y": 330, "size": 44, "font": "serif", "rev": { "win": ["seated-0.1", 0.5] } } ] },
+    { "scene": "room", "start": "afterwards-0.06",
+      "params": {
+        "ghosts": [0, { "win": ["guessed-0.1", 0.45], "fall": ["only", 0.35] }, { "win": ["guessed-0.1", 0.45], "fall": ["only", 0.35] }, 0],
+        "ups": [0, 0, { "win": ["twentythree-0.1", 0.4], "ease": "out" }, 0], "looks": [0, 0, -1, 0],
+        "push": { "win": ["@start", "@len"], "range": [1.1, 1.13] }, "cam": [540, 1150] },
+      "layers": [ { "layer": "bars",
+        "rows": [ { "title": "THEY GUESSED", "value": 46, "color": "amber", "show": { "win": ["fortysix-0.1", 0.7] } },
+                  { "title": "COULD NAME THE FACE", "value": 23, "color": "blue", "show": { "win": ["twentythree-0.1", 0.7] } } ],
+        "bracket": { "text": "about half", "show": { "win": ["half#1-0.08", 0.3] } } } ] },
+    { "scene": "scale", "start": "why-0.06",
+      "params": {
+        "draw": { "win": ["@start+0.2", { "until": "anchor-0.4", "min": 0.5 }] },
+        "anchor": { "at": "anchor", "label": ["your own vivid", "experience of you"], "labelShow": { "win": ["vivid-0.1", 0.4] } },
+        "guess": { "at": "adjust", "value": 46, "label": "guess 46%" },
+        "actual": { "at": "enough", "value": 23, "label": "actual 23%", "gapLabel": "not far enough", "gapShow": { "win": ["everyone-0.1", 0.4] } } },
+      "layers": [ { "layer": "label", "text": "ANCHOR, THEN ADJUST", "y": 300, "size": 58, "font": "serif", "track": 1, "rev": { "win": ["@start+0.05", 0.6] } } ] },
+    { "scene": "room", "start": "so-0.06",
+      "params": { "ups": [0, 0, 1, 0], "looks": [0, 0, -1, 0],
+        "spot": { "win": ["@start", 1.6], "ease": "io", "range": [1, 0.15] }, "drop": { "win": ["@start", 1.6], "ease": "io", "range": [0, 0.12] },
+        "push": { "win": ["@start", 1.6], "ease": "io", "range": [1.1, 1.02] }, "cam": [540, 1150] },
+      "layers": [
+        { "layer": "label", "text": "THE SPOTLIGHT EFFECT", "x": 520, "y": 340, "size": 58, "font": "serif", "track": 2, "rev": { "win": ["just-0.1", 0.7] } },
+        { "layer": "label", "text": "Gilovich, Medvec & Savitsky (2000)", "y": 400, "size": 30, "color": "blue", "alpha": { "win": ["many", 0.5] } }
+      ] }
+  ],
+  "thumbnail": {
+    "frame": { "shot": 0, "t": "half-0.2", "maxT": 1.0, "d": 1.0 },
+    "vertical": [
+      { "box": [0, 170, 1080, 300] },
+      { "text": "46%", "x": 330, "y": 360, "size": 150, "font": "serif", "color": "amber" }, { "line": [[200, 318], [460, 318]], "width": 12, "color": "red" },
+      { "text": "23%", "x": 760, "y": 380, "size": 190, "font": "serif", "color": "blue" },
+      { "text": "guessed", "x": 330, "y": 430, "size": 40 }, { "text": "noticed", "x": 760, "y": 440, "size": 40 }
+    ],
+    "wide": { "crop": [150, 360, 780, 1180], "items": [
+      { "text": "46%", "x": 830, "y": 250, "size": 150, "font": "serif", "color": "amber" }, { "line": [[690, 200], [970, 200]], "width": 12, "color": "red" },
+      { "text": "they guessed", "x": 830, "y": 310, "size": 38 },
+      { "text": "23%", "x": 900, "y": 540, "size": 210, "font": "serif", "color": "blue" },
+      { "text": "actually noticed", "x": 900, "y": 610, "size": 42 } ] }
+  }
+}

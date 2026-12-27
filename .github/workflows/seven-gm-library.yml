@@ -1,0 +1,124 @@
+# Gray Matter figure library (issue #45): render Shorts from timeline plans (platform/seven/gm-library/plans/<plan>/plan.json)
+# with the shared figures; no scene code per video. Same accepted route as GM-S1: Anima kit at the reviewed commit, page
+# captured frame by frame in Chromium at 30 fps, narration ONLY from the locked voice (voice-lock.json: Gemini Rasalgethi,
+# plain script text, one request, fail-closed, no fallback) checked word for word by two recognisers.
+# Push to seven/dl-gm-library or dispatch only; never scheduled. QC: ffprobe, ebur128 loudness + true peak, black/freeze/
+# silence detect, safe areas; contact sheets. Outputs leave the runner only SEALED on seven-data:gm-library/<plan>/<run_id>/.
+# No YouTube credentials, no upload step.
+name: seven-gm-library
+on:
+  push:
+    branches: [seven/dl-gm-library]
+    paths:
+      - platform/seven/gm-library/**
+      - .github/workflows/seven-gm-library.yml
+  workflow_dispatch:
+    inputs:
+      plans: { description: "JSON list of plan folders (voiced Shorts)", default: '["gm-s1","gm-lungs"]' }
+permissions:
+  contents: write
+concurrency: { group: "seven-gm-library-${{ github.sha }}", cancel-in-progress: false }
+env:
+  ANIMA_REPO: https://github.com/Garinmckayl/anima
+  ANIMA_COMMIT: 688e6b611868b8a87cb6146442fb5d8c0711d5af
+  GM: platform/seven/gm-library
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1        # one locked-voice job at a time (shared Gemini keys)
+      matrix:
+        plan: ${{ fromJSON(github.event.inputs.plans || '["gm-s1","gm-lungs"]') }}
+    env:
+      P: platform/seven/gm-library/plans/${{ matrix.plan }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+      - name: Voice tools (faster-whisper for timings and the transcript check)
+        run: pip install --quiet edge-tts faster-whisper "av==15.1.0"
+      - name: Anima at the reviewed commit (MIT)
+        run: |
+          git clone -q "$ANIMA_REPO" /tmp/anima && git -C /tmp/anima checkout -q "$ANIMA_COMMIT"
+          test "$(git -C /tmp/anima rev-parse HEAD)" = "$ANIMA_COMMIT"
+      - name: Playwright Chromium
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Narration (locked voice only, fail-closed, script text only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: python3 "$GM/voice/final_voice.py" "$P/script.json" out 3
+      - name: Transcribe the narration and match it to the script word for word
+        run: python3 "$GM/voice/verify_transcript.py" "$P/script.json" out/narration.wav out/transcript-check.json
+      - name: Build the page from the plan
+        run: node "$GM/build-page.mjs" --anima /tmp/anima --plan "$P/plan.json" --timeline out/timeline.json --out out/page
+      - name: Capture frame by frame in Chromium (30 fps)
+        run: |
+          cp "$GM/capture.mjs" /tmp/pw/capture.mjs
+          (cd /tmp/pw && node capture.mjs "$GITHUB_WORKSPACE/out/page/short.html" "$GITHUB_WORKSPACE/out" 30)
+      - name: Mux
+        run: |
+          SLUG=$(python3 -c "import json;print(json.load(open('$P/plan.json'))['slug'])"); echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+          TOTAL=$(python3 -c "import json;print(json.load(open('out/timeline.json'))['total'])")
+          ffmpeg -y -v error -i out/silent.mp4 -i out/narration.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -af apad -t "$TOTAL" -movflags +faststart "out/$SLUG.mp4"
+          ffmpeg -y -v error -i out/thumbnail.png -q:v 2 out/thumbnail.jpg
+          ffmpeg -y -v error -i out/thumbnail-vertical.png -q:v 2 out/thumbnail-vertical.jpg
+      - name: Technical QC
+        run: python3 "$GM/qc.py" "out/$SLUG.mp4" out out/timeline.json out/capture.json
+      - name: Contact sheet at 2 fps
+        if: always()
+        run: |
+          [ -f "out/$SLUG.mp4" ] || exit 0
+          N=$(python3 -c "import json,math;print(math.ceil(json.load(open('out/timeline.json'))['total']*2))"); ROWS=$(( (N + 9) / 10 ))
+          ffmpeg -y -v error -i "out/$SLUG.mp4" -vf "fps=2,scale=216:384,tile=10x${ROWS}:padding=4:color=white" -frames:v 1 -q:v 3 out/contact-sheet-2fps.jpg
+      - name: Seal and publish to seven-data
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p deliver
+          for f in "$SLUG.mp4" narration.mp3 thumbnail.jpg thumbnail-vertical.jpg contact-sheet.jpg contact-sheet-2fps.jpg technical-qc.json timeline.json voice-test.json capture.json transcript-check.json voice-attempts.json; do [ -f "out/$f" ] && cp "out/$f" deliver/; done
+          [ -d out/frames ] && cp -r out/frames deliver/
+          [ -f out/page/short.html ] && cp out/page/short.html deliver/
+          cp "$GM/voice-lock.json" "$P/script.json" "$P/plan.json" deliver/
+          echo "{\"run_id\":\"$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\",\"plan\":\"${{ matrix.plan }}\",\"anima_commit\":\"$ANIMA_COMMIT\"}" > deliver/run.json
+          ls -la deliver
+          bash platform/seven/seal.sh deliver sealed "${{ matrix.plan }}"
+          bash platform/seven/publish-data.sh sealed "gm-library/${{ matrix.plan }}/$GITHUB_RUN_ID" "gm-library ${{ matrix.plan }} run $GITHUB_RUN_ID (sealed)"
+  gallery:
+    # every figure and view, from plans/gallery (fixed timeline, no narration): visual check of the library in Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Tools, Anima, Chromium
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          git clone -q "$ANIMA_REPO" /tmp/anima && git -C /tmp/anima checkout -q "$ANIMA_COMMIT"
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+      - name: Build, capture, sheet
+        run: |
+          node "$GM/build-page.mjs" --anima /tmp/anima --plan "$GM/plans/gallery/plan.json" --timeline "$GM/plans/gallery/timeline.json" --out out/page
+          cp "$GM/capture.mjs" /tmp/pw/capture.mjs && (cd /tmp/pw && node capture.mjs "$GITHUB_WORKSPACE/out/page/short.html" "$GITHUB_WORKSPACE/out" 30)
+          ffmpeg -y -v error -i out/silent.mp4 -vf "fps=1,scale=216:384,tile=10x3:padding=4:color=white" -frames:v 1 -q:v 3 out/gallery-sheet.jpg
+          mkdir -p out/frames && for t in 1.5 4.5 7.5 10.5 13.5 16.5 19.5 22.5 25.5 28.5; do ffmpeg -y -v error -ss $t -i out/silent.mp4 -frames:v 1 -q:v 2 out/frames/g-$t.jpg; done
+          python3 -c "import json;c=json.load(open('out/capture.json'));print('page errors',c['page_errors'],'text issues',len(c['text_issues']))"
+      - name: Seal and publish to seven-data
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p deliver && cp out/gallery-sheet.jpg out/capture.json out/thumbnail*.png deliver/ 2>/dev/null || true; cp -r out/frames deliver/ 2>/dev/null || true
+          bash platform/seven/seal.sh deliver sealed gallery
+          bash platform/seven/publish-data.sh sealed "gm-library/gallery/$GITHUB_RUN_ID" "gm-library gallery run $GITHUB_RUN_ID (sealed)"

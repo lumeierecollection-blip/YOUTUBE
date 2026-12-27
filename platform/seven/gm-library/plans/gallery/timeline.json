@@ -1,0 +1,13 @@
+{ "voice": "none (gallery: fixed 3 s per figure, no narration)",
+  "sentences": [
+    { "id": "s1", "text": "heart section", "start": 0.0, "end": 2.8 },
+    { "id": "s2", "text": "heart valve plane", "start": 3.0, "end": 5.8 },
+    { "id": "s3", "text": "torso", "start": 6.0, "end": 8.8 },
+    { "id": "s4", "text": "lungs", "start": 9.0, "end": 11.8 },
+    { "id": "s5", "text": "digestive tract", "start": 12.0, "end": 14.8 },
+    { "id": "s6", "text": "kidneys", "start": 15.0, "end": 17.8 },
+    { "id": "s7", "text": "arm skeleton and muscle", "start": 18.0, "end": 20.8 },
+    { "id": "s8", "text": "skin", "start": 21.0, "end": 23.8 },
+    { "id": "s9", "text": "immune cells", "start": 24.0, "end": 26.8 },
+    { "id": "s10", "text": "brain", "start": 27.0, "end": 29.8 }
+  ], "total": 30.0 }

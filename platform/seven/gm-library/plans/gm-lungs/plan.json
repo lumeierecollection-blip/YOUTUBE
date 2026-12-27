@@ -1,0 +1,43 @@
+{
+  "_doc": "GM-L1 lab sample (issue #45): how breathing in works. A new topic rendered from this plan only, with the library's figures (torso, lungs). Facts and sources: evidence.md.",
+  "production_id": "GM-L1",
+  "slug": "your-lungs-dont-pull-air-in",
+  "script": "script.json",
+  "figures": { "lungs": { "box": [40, 40, -80, -80], "breath": { "ramp": ["s3:contracts", "s6.end"], "fall": ["s7", "s7.end"] } } },
+  "status": { "chip": "ESTABLISHED", "source": "OpenStax A&P 2e, sec. 22.3" },
+  "scenes": [
+    { "sentences": ["s1"], "kicker": "GRAY MATTER · THE LUNGS", "title": "Lungs don't pull air", "fig": "Fig 1", "cardTitle": "The lungs, in the chest", "readout": "Breathing, from the outside",
+      "figure": { "name": "torso", "view": "body", "organ": "lungs", "heart": false, "hot": { "ramp": ["@p0.35", "@p0.7"] } },
+      "labels": [ { "anchor": "leftLung", "x": 930, "y": 1040, "text": "LUNGS", "align": "end", "show": { "ramp": ["@u0.1", "@u0.5"] } } ] },
+    { "sentences": ["s2"], "kicker": "THE SURPRISE", "title": "Lungs are passive", "fig": "Fig 2", "cardTitle": "Chest, front section", "fadeIn": true, "readout": "No pull from the lungs themselves",
+      "figure": { "name": "lungs", "view": "chest", "hot": { "lungs": { "ramp": ["@p0.2", "@p0.5"] } } },
+      "labels": [ { "anchor": "rightLung", "x": 92, "y": "-210", "text": "RIGHT LUNG", "show": { "ramp": ["@p0.1", "@p0.3"] } },
+                  { "anchor": "leftLung", "x": 990, "y": "-210", "text": "LEFT LUNG", "align": "end", "show": { "ramp": ["@p0.2", "@p0.4"] } } ] },
+    { "sentences": ["s3"], "kicker": "STEP 1 · BREATHING IN", "title": "Diaphragm pulls down", "fig": "Fig 3", "cardTitle": "Chest, front section", "readout": "model",
+      "figure": { "name": "lungs", "view": "chest", "air": 0.35, "diaphragmHot": { "ramp": ["s3:diaphragm-0.2", "s3:contracts"] },
+        "phases": [["s3", "Diaphragm relaxed · dome up"], ["s3:contracts", "Diaphragm contracts · flattens"]] },
+      "labels": [ { "anchor": "diaphragm", "x": 92, "y": "+150", "text": "DIAPHRAGM", "hot": true, "show": { "ramp": ["s3:diaphragm-0.3", "s3:diaphragm"] } } ] },
+    { "sentences": ["s4"], "kicker": "STEP 2 · THE RIBS", "title": "Ribs lift up and out", "fig": "Fig 3", "cardTitle": "Chest, front section", "readout": "Chest volume rising",
+      "figure": { "name": "lungs", "view": "chest", "air": 0.45, "ribArrows": { "ramp": ["s4:lift-0.2", "s4:lift+0.2"] }, "hot": { "ribs": { "ramp": ["s4:muscles", "s4:ribs"] } } },
+      "labels": [ { "anchor": "ribs", "x": 92, "y": "-170", "text": "RIB MUSCLES", "hot": true, "show": { "ramp": ["s4:muscles-0.2", "s4:ribs"] } } ] },
+    { "sentences": ["s5"], "kicker": "BOYLE'S LAW", "title": "More room, less pressure", "fig": "Fig 3", "cardTitle": "Chest, front section", "readout": "Inside pressure < outside",
+      "figure": { "name": "lungs", "view": "chest", "air": 0.5, "hot": { "lungs": { "ramp": ["s5:lower", "s5:pressure"] } } },
+      "labels": [ { "anchor": "leftLung", "x": 990, "y": "-210", "text": "LOWER PRESSURE", "align": "end", "hot": true, "show": { "ramp": ["s5:lower-0.2", "s5:pressure"] } } ] },
+    { "sentences": ["s6"], "kicker": "STEP 3 · AIR FLOWS IN", "title": "Air pushes in", "fig": "Fig 3", "cardTitle": "Chest, front section", "readout": "Air moves high -> low pressure",
+      "figure": { "name": "lungs", "view": "chest", "air": { "ramp": ["@p0", "@p0.3"], "from": 0.5, "to": 1 } },
+      "labels": [ { "anchor": "trachea", "x": 600, "y": "+20", "text": "OUTSIDE AIR IN", "hot": true, "show": { "ramp": ["s6:flows-0.3", "s6:flows"] } } ] },
+    { "sentences": ["s7"], "kicker": "BREATHING OUT", "title": "Out is just recoil", "fig": "Fig 4", "cardTitle": "Chest, front section", "readout": "Quiet breathing out: passive",
+      "figure": { "name": "lungs", "view": "chest", "air": 0.9 },
+      "labels": [ { "anchor": "leftLung", "x": 990, "y": "-210", "text": "ELASTIC RECOIL", "align": "end", "hot": true, "show": { "ramp": ["s7:recoils-0.4", "s7:recoils"] } } ] }
+  ],
+  "thumbnail": {
+    "wide": {
+      "figures": [ { "name": "lungs", "view": "chest", "box": [730, 20, 520, 680], "breath": 1, "hot": { "diaphragm": 1 } } ],
+      "texts": [ { "text": "YOUR LUNGS", "x": 60, "y": 250, "size": 112, "color": "ink", "id": "t1" }, { "text": "don't pull air in.", "x": 66, "y": 360, "size": 64, "color": "muted", "id": "t2" } ],
+      "chip": { "x": 66, "y": 430, "w": 520, "h": 70, "r": 8, "ty": 478, "text": "THE DIAPHRAGM DOES", "size": 38, "id": "t3" } },
+    "vertical": {
+      "figures": [ { "name": "lungs", "view": "chest", "box": [90, 520, 900, 920], "breath": 1, "hot": { "diaphragm": 1 } } ],
+      "texts": [ { "text": "YOUR LUNGS", "x": 540, "y": 290, "size": 150, "color": "ink", "align": "middle", "id": "v1" }, { "text": "don't pull air in.", "x": 540, "y": 400, "size": 66, "color": "muted", "align": "middle", "id": "v2" } ],
+      "chip": { "x": 240, "y": 1500, "w": 600, "h": 90, "r": 10, "ty": 1561, "text": "THE DIAPHRAGM DOES", "size": 46, "id": "v3" } }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "_doc": "GM-S1 (why your heart goes lub-dub) as a timeline plan: the same scenes, figures, labels, status chips and timing rules as platform/seven/gray-matter/heart/scene.mjs on final/gray-matter @ 709e4a6, rendered by the gm-library engine with no scene code of its own.",
+  "production_id": "GM-S1",
+  "slug": "why-your-heart-goes-lub-dub",
+  "script": "script.json",
+  "cues": {
+    "contract": "s4:contract", "pushBack": "s4:pushes back", "avShut": "s4:tricuspid", "avShutEnd": "s4:valves.",
+    "relax": "s6:relax", "fallBack": "s6:falling back", "slShut": "s6:pulmonary", "slShutEnd": "s6:shut."
+  },
+  "figures": {
+    "heart": { "cycle": { "s4": "s4", "s6": "s6", "s7": "s7", "s7end": "s7.end", "contract": "$contract", "pushBack": "$pushBack", "avShut": "$avShut", "avShutEnd": "$avShutEnd",
+                          "relax": "$relax", "fallBack": "$fallBack", "slShut": "$slShut", "slShutEnd": "$slShutEnd" } }
+  },
+  "status": { "chip": "ESTABLISHED", "source": "LibreTexts A&P (Zingg) 10.8, CC BY-SA" },
+  "scenes": [
+    { "sentences": ["s1"], "kicker": "GRAY MATTER · THE HEART", "title": "Lub-dub isn't muscle", "fig": "Fig 1", "cardTitle": "The heart, in the chest", "readout": "Two sounds per beat",
+      "figure": { "name": "torso", "view": "body", "beats": [0.35, 0.75, 1.75, 2.15, 3.15, 3.55, 4.55, 4.95], "glow": 0.25, "lubdub": { "lub": [0, 2, 4], "dub": [1, 3, 5], "dx": 150 } },
+      "labels": [ { "anchor": "heart", "x": 150, "y": 1040, "text": "HEART", "show": { "ramp": ["@u0.1", "@u0.5"] } } ] },
+    { "sentences": ["s2"], "kicker": "THE SOURCE", "title": "It's valves closing", "fig": "Fig 2", "cardTitle": "Four-chamber section", "fadeIn": true,
+      "readout": [["@p0", "Valves open"], ["@p0.4913", "Valves shut · sound"]],
+      "figure": { "name": "heart", "view": "section", "box": [60, 10, -120, -20], "av": { "ramp": ["@p0.25", "@p0.55"] }, "sl": 1,
+        "hot": { "tricuspid": 1, "mitral": 1, "pulmonary": 1, "aortic": 1 },
+        "ripples": [ { "at": "@p0.55", "valves": ["tricuspid", "mitral"], "rx": 90, "ry": 50 } ] } },
+    { "sentences": ["s3"], "kicker": "ANATOMY", "title": "Four one-way valves", "fig": "Fig 3", "cardTitle": "Valve plane, from above", "fadeIn": true, "readout": "4 valves · blood moves one way",
+      "status": { "chip": "ESTABLISHED", "source": "NHLBI, How the Heart Works (2025)" },
+      "figure": { "name": "heart", "view": "valvePlane", "box": [0, 30, 0, -60], "av": { "ramp": ["@p0.15", "@p0.4"] }, "sl": { "ramp": ["@p0.45", "@p0.7"], "from": 1, "to": 0.15 },
+        "hot": { "tricuspid": { "ramp": ["@p0.15", "@p0.4"] }, "mitral": { "ramp": ["@p0.15", "@p0.4"] } },
+        "azimuth": { "ramp": ["@p0", "@p1"], "from": 96, "to": 80 }, "elevation": { "ramp": ["@p0", "@p1"], "from": 50, "to": 60 } },
+      "labels": [
+        { "anchor": "pulmonary", "x": 120, "y": 520, "text": "PULMONARY", "align": "start", "size": 30, "show": { "ramp": ["@p0.05", "@p0.2"] } },
+        { "anchor": "aortic", "x": 940, "y": 520, "text": "AORTIC", "align": "end", "size": 30, "show": { "ramp": ["@p0.17", "@p0.32"] } },
+        { "anchor": "tricuspid", "x": 110, "y": 1080, "text": "TRICUSPID", "align": "start", "size": 30, "show": { "ramp": ["@p0.29", "@p0.44"] } },
+        { "anchor": "mitral", "x": 930, "y": 1080, "text": "MITRAL", "align": "end", "size": 30, "show": { "ramp": ["@p0.41", "@p0.56"] } }
+      ] },
+    { "sentences": ["s4"], "kicker": "STEP 1 · VENTRICLES CONTRACT", "title": "Tricuspid + mitral shut", "fig": "Fig 4", "cardTitle": "Four-chamber section", "fadeIn": true, "readout": "model",
+      "status": { "chip": "ESTABLISHED", "source": "OpenStax A&P 2e, sec. 19.3" },
+      "figure": { "name": "heart", "view": "section", "box": [40, -20, -80, -150], "strip": "live",
+        "hot": { "tricuspid": { "ramp": ["$avShut-0.2", "$avShut+0.1"] }, "mitral": { "ramp": ["$avShut-0.2", "$avShut+0.1"] } },
+        "ripples": [ { "at": "$avShutEnd", "valves": ["tricuspid", "mitral"], "rx": 80, "ry": 46 }, { "at": "$slShutEnd", "valves": ["pulmonary", "aortic"], "rx": 60, "ry": 34 } ] },
+      "labels": [
+        { "anchor": "tricuspid", "x": 92, "y": "+120", "text": "TRICUSPID", "hot": true, "show": { "ramp": ["$avShut-0.3", "$avShut"] } },
+        { "anchor": "mitral", "x": 930, "y": "+150", "text": "MITRAL", "align": "end", "hot": true, "show": { "ramp": ["$avShut-0.1", "$avShut+0.2"] } },
+        { "anchor": "RV", "x": 92, "y": "+170", "text": "RIGHT VENTRICLE", "show": { "ramp": ["$contract-0.2", "$contract+0.3"], "fall": ["$avShut-0.4", "$avShut-0.1"] } },
+        { "anchor": "LV", "x": 930, "y": "+150", "text": "LEFT VENTRICLE", "align": "end", "show": { "ramp": ["$contract-0.2", "$contract+0.3"], "fall": ["$avShut-0.4", "$avShut-0.1"] } }
+      ] },
+    { "sentences": ["s5"], "kicker": "FIRST SOUND · S1", "title": "That's the lub", "fig": "Fig 4", "cardTitle": "Four-chamber section", "readout": "model",
+      "status": { "chip": "ESTABLISHED", "source": "OpenStax A&P 2e, sec. 19.3" },
+      "figure": { "name": "heart", "view": "section", "box": [40, -20, -80, -150], "strip": "live",
+        "hot": { "tricuspid": { "ramp": ["@p0.8", "@p1"], "from": 1, "to": 0 }, "mitral": { "ramp": ["@p0.8", "@p1"], "from": 1, "to": 0 } },
+        "ripples": [ { "at": "$avShutEnd", "valves": ["tricuspid", "mitral"], "rx": 80, "ry": 46 }, { "at": "$slShutEnd", "valves": ["pulmonary", "aortic"], "rx": 60, "ry": 34 } ] },
+      "labels": [
+        { "anchor": "tricuspid", "x": 92, "y": "+120", "text": "TRICUSPID", "hot": true, "show": { "ramp": ["$avShut-0.3", "$avShut"] } },
+        { "anchor": "mitral", "x": 930, "y": "+150", "text": "MITRAL", "align": "end", "hot": true, "show": { "ramp": ["$avShut-0.1", "$avShut+0.2"] } },
+        { "anchor": "RV", "x": 92, "y": "+170", "text": "RIGHT VENTRICLE", "show": { "ramp": ["$contract-0.2", "$contract+0.3"], "fall": ["$avShut-0.4", "$avShut-0.1"] } },
+        { "anchor": "LV", "x": 930, "y": "+150", "text": "LEFT VENTRICLE", "align": "end", "show": { "ramp": ["$contract-0.2", "$contract+0.3"], "fall": ["$avShut-0.4", "$avShut-0.1"] } }
+      ],
+      "texts": [ { "text": "LUB", "x": 990, "y": 532, "size": 80, "color": "tealText", "align": "end", "show": { "ramp": ["@u0", "@u0.15"] } } ] },
+    { "sentences": ["s6"], "kicker": "STEP 2 · VENTRICLES RELAX", "title": "Pulmonary + aortic shut", "fig": "Fig 4", "cardTitle": "Four-chamber section", "readout": "model",
+      "status": { "chip": "ESTABLISHED", "source": "OpenStax A&P 2e, sec. 19.3" },
+      "figure": { "name": "heart", "view": "section", "box": [40, -20, -80, -150], "strip": "live",
+        "hot": { "pulmonary": { "ramp": ["$slShut-0.2", "$slShut+0.1"] }, "aortic": { "ramp": ["$slShut-0.2", "$slShut+0.1"] } },
+        "ripples": [ { "at": "$avShutEnd", "valves": ["tricuspid", "mitral"], "rx": 80, "ry": 46 }, { "at": "$slShutEnd", "valves": ["pulmonary", "aortic"], "rx": 60, "ry": 34 } ] },
+      "labels": [
+        { "anchor": "pulmonary", "x": 92, "y": "-10", "text": "PULMONARY", "hot": true, "show": { "ramp": ["$slShut-0.3", "$slShut"] } },
+        { "anchor": "aortic", "x": 990, "y": "-10", "text": "AORTIC", "align": "end", "hot": true, "show": { "ramp": ["$slShut-0.1", "$slShut+0.2"] } }
+      ] },
+    { "sentences": ["s7"], "kicker": "SECOND SOUND · S2", "title": "That's the dub", "fig": "Fig 4", "cardTitle": "Four-chamber section", "readout": "model",
+      "status": { "chip": "ESTABLISHED", "source": "OpenStax A&P 2e, sec. 19.3" },
+      "figure": { "name": "heart", "view": "section", "box": [40, -20, -80, -150], "strip": "live",
+        "hot": { "pulmonary": { "ramp": ["@p0.8", "@p1"], "from": 1, "to": 0 }, "aortic": { "ramp": ["@p0.8", "@p1"], "from": 1, "to": 0 } },
+        "ripples": [ { "at": "$avShutEnd", "valves": ["tricuspid", "mitral"], "rx": 80, "ry": 46 }, { "at": "$slShutEnd", "valves": ["pulmonary", "aortic"], "rx": 60, "ry": 34 } ] },
+      "labels": [
+        { "anchor": "pulmonary", "x": 92, "y": "-10", "text": "PULMONARY", "hot": true, "show": { "ramp": ["$slShut-0.3", "$slShut"] } },
+        { "anchor": "aortic", "x": 990, "y": "-10", "text": "AORTIC", "align": "end", "hot": true, "show": { "ramp": ["$slShut-0.1", "$slShut+0.2"] } },
+        { "anchor": "RA", "x": 92, "y": "+40", "text": "RIGHT ATRIUM", "show": { "ramp": ["@p0.3", "@p0.6"] } },
+        { "anchor": "LA", "x": 990, "y": "+70", "text": "LEFT ATRIUM", "align": "end", "show": { "ramp": ["@p0.3", "@p0.6"] } }
+      ],
+      "texts": [ { "text": "DUB", "x": 990, "y": 532, "size": 80, "color": "tealText", "align": "end", "show": { "ramp": ["@u0", "@u0.15"] } } ] },
+    { "sentences": ["s8"], "kicker": "WHAT YOU HEAR", "title": "Vibrations, not squeezes", "fig": "Fig 5", "cardTitle": "Listening at the chest", "fadeIn": true, "readout": "Blood + heart tissue vibrate",
+      "figures": [
+        { "name": "torso", "view": "body", "box": [0, 0, 0, -170], "beats": [0.5, 0.9, 1.9, 2.3, 3.3, 3.7], "glow": 0.22, "steth": { "ramp": ["@u0.05", "@u0.6"] } },
+        { "name": "heart", "view": "strip", "mode": "full" }
+      ],
+      "labels": [ { "anchor": "chest", "x": 800, "y": 470, "text": "STETHOSCOPE", "align": "end", "show": { "ramp": ["@u0.5", "@u0.9"] } } ] }
+  ],
+  "thumbnail": {
+    "wide": {
+      "figures": [ { "name": "heart", "view": "section", "box": [730, 30, 530, 660], "model": "static", "av": 1, "sl": 1, "hot": { "tricuspid": 1, "mitral": 1, "pulmonary": 1, "aortic": 1 } } ],
+      "texts": [ { "text": "LUB-DUB", "x": 60, "y": 290, "size": 132, "color": "ink", "id": "t1" }, { "text": "isn't your heart", "x": 66, "y": 400, "size": 64, "color": "muted", "id": "t2" }, { "text": "muscle.", "x": 66, "y": 476, "size": 64, "color": "muted", "id": "t3" } ],
+      "chip": { "x": 66, "y": 540, "w": 400, "h": 70, "r": 8, "ty": 588, "text": "IT'S 4 VALVES", "size": 40, "id": "t4" } },
+    "vertical": {
+      "figures": [ { "name": "heart", "view": "section", "box": [90, 560, 900, 880], "model": "static", "av": 1, "sl": 1, "hot": { "tricuspid": 1, "mitral": 1, "pulmonary": 1, "aortic": 1 } } ],
+      "texts": [ { "text": "LUB-DUB", "x": 540, "y": 300, "size": 190, "color": "ink", "align": "middle", "id": "v1" }, { "text": "isn't your heart muscle.", "x": 540, "y": 410, "size": 66, "color": "muted", "align": "middle", "id": "v2" } ],
+      "chip": { "x": 290, "y": 1500, "w": 500, "h": 90, "r": 10, "ty": 1561, "text": "IT'S 4 VALVES", "size": 50, "id": "v3" } }
+  }
+}

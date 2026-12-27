@@ -1,0 +1,64 @@
+{
+  "_doc": "DL-L1 lab sample (issue #45): the illusion of transparency (Gilovich, Savitsky & Medvec 1998, JPSP 75(2) 332-346, Study 1a). A new topic rendered from this plan only, with the library's scenes. Facts and sources: evidence.md.",
+  "production_id": "DL-L1",
+  "name": "illusion-of-transparency",
+  "narration": "narration.txt",
+  "voice": { "engine": "edge-tts", "voice": "en-US-EmmaNeural", "rate": "-8%" },
+  "shots": [
+    { "scene": "spotlight", "start": 0,
+      "params": { "podium": { "w": 330 }, "eyeLines": { "win": ["face-0.15", 0.45] } },
+      "layers": [
+        { "layer": "label", "text": "WRITTEN ON YOUR FACE?", "y": 330, "size": 64, "font": "serif", "track": 1, "rev": { "win": ["written-0.05", 0.5] } },
+        { "layer": "label", "text": "Gilovich, Savitsky & Medvec", "y": 1290, "size": 40, "font": "sansBold", "color": "blue", "rev": { "win": ["psychologists+0.1", 0.5] } },
+        { "layer": "label", "text": "Journal of Personality and Social Psychology, 1998", "y": 1345, "size": 30, "rev": { "win": ["psychologists+0.3", 0.6] } }
+      ] },
+    { "scene": "closeup", "start": "cornell-0.08",
+      "params": { "object": "card", "card": { "w": 520, "h": 320, "lines": [
+          { "text": "ANSWER ALOUD", "y": 0.16, "size": 26, "font": "sans", "color": "#5A5048" },
+          { "text": "TRUTH", "y": 0.66, "size": 96, "font": "serif", "color": "#2B2420", "show": { "win": ["@start", 0.2], "fall": ["lie#1-0.1", 0.15] } },
+          { "text": "LIE", "y": 0.66, "size": 110, "font": "serif", "color": "#A8322A", "show": { "win": ["lie#1-0.1", 0.2] } } ] },
+        "dims": { "width": "index card", "height": "1 per turn", "show": 0 } },
+      "layers": [
+        { "layer": "label", "text": "STUDY 1A", "y": 300, "size": 40, "font": "sansBold", "color": "amber", "track": 4, "rev": { "win": ["@start+0.05", 0.35] } },
+        { "layer": "label", "text": "Cornell students", "y": 362, "size": 46, "font": "serif", "rev": { "win": ["@start+0.2", 0.5] } },
+        { "layer": "label", "text": "each round: one card said lie", "y": 1400, "size": 34, "rev": { "win": ["round-0.05", 0.6] } }
+      ] },
+    { "scene": "room", "start": "afterwards-0.06",
+      "params": {
+        "ghosts": [0, { "win": ["guessed-0.1", 0.45], "fall": ["only", 0.35] }, { "win": ["guessed-0.1", 0.45], "fall": ["only", 0.35] }, 0],
+        "ups": [0, 0, { "win": ["twentysix-0.1", 0.4], "ease": "out" }, 0], "looks": [0, 0, -1, 0],
+        "push": { "win": ["@start", "@len"], "range": [1.1, 1.13] }, "cam": [540, 1150] },
+      "layers": [ { "layer": "bars",
+        "rows": [ { "title": "LIARS GUESSED", "value": 48.8, "color": "amber", "show": { "win": ["fortynine-0.1", 0.7] } },
+                  { "title": "ACTUALLY CAUGHT THEM", "value": 25.6, "color": "blue", "show": { "win": ["twentysix-0.1", 0.7] } } ],
+        "marker": { "value": 25, "label": "chance: 1 in 4", "show": { "win": ["chance-0.1", 0.4] } } } ] },
+    { "scene": "scale", "start": "why-0.06",
+      "params": {
+        "draw": { "win": ["@start+0.2", { "until": "anchor-0.4", "min": 0.5 }] },
+        "anchor": { "at": "anchor", "label": ["your own nerves,", "felt from inside"], "labelShow": { "win": ["vivid-0.1", 0.4] } },
+        "guess": { "at": "adjust", "value": 48.8, "label": "guess 49%" },
+        "actual": { "at": "enough", "value": 25.6, "label": "actual 26%", "gapLabel": "not far enough", "gapShow": { "win": ["everyone-0.1", 0.4] } } },
+      "layers": [ { "layer": "label", "text": "ANCHOR, THEN ADJUST", "y": 300, "size": 58, "font": "serif", "track": 1, "rev": { "win": ["@start+0.05", 0.6] } } ] },
+    { "scene": "endcard", "start": "your#3-0.06",
+      "params": { "down": false },
+      "layers": [
+        { "layer": "label", "text": "THE ILLUSION OF", "y": 330, "size": 58, "font": "serif", "track": 2, "rev": { "win": ["@start+0.05", 0.6] } },
+        { "layer": "label", "text": "TRANSPARENCY", "y": 404, "size": 58, "font": "serif", "track": 2, "rev": { "win": ["@start+0.3", 0.6] } },
+        { "layer": "label", "text": "Gilovich, Savitsky & Medvec (1998)", "y": 462, "size": 30, "color": "blue", "alpha": { "win": ["feel", 0.5] } }
+      ] }
+  ],
+  "thumbnail": {
+    "frame": { "shot": 0, "t": "face", "maxT": 2.0, "d": 1.0 },
+    "vertical": [
+      { "box": [0, 170, 1080, 300] },
+      { "text": "49%", "x": 330, "y": 360, "size": 150, "font": "serif", "color": "amber" }, { "line": [[200, 318], [460, 318]], "width": 12, "color": "red" },
+      { "text": "26%", "x": 760, "y": 380, "size": 190, "font": "serif", "color": "blue" },
+      { "text": "guessed", "x": 330, "y": 430, "size": 40 }, { "text": "caught them", "x": 760, "y": 440, "size": 40 }
+    ],
+    "wide": { "crop": [150, 360, 780, 1180], "items": [
+      { "text": "49%", "x": 830, "y": 250, "size": 150, "font": "serif", "color": "amber" }, { "line": [[690, 200], [970, 200]], "width": 12, "color": "red" },
+      { "text": "liars guessed", "x": 830, "y": 310, "size": 38 },
+      { "text": "26%", "x": 900, "y": 540, "size": 210, "font": "serif", "color": "blue" },
+      { "text": "actually caught them", "x": 900, "y": 610, "size": 42 } ] }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "production_id": "GM-L1",
+  "channel": "gray-matter",
+  "topic": "Your lungs don't pull air in: the diaphragm and rib muscles enlarge the chest, pressure falls, air flows in; quiet breathing out is elastic recoil",
+  "sentences": [
+    { "id": "s1", "text": "Your lungs don't pull air in on their own.", "claims": ["C1"] },
+    { "id": "s2", "text": "The lungs themselves are passive during breathing.", "claims": ["C1"] },
+    { "id": "s3", "text": "When you breathe in, the diaphragm, a sheet of muscle under them, contracts and moves down.", "claims": ["C2"] },
+    { "id": "s4", "text": "Muscles between your ribs lift them up and out, so your chest gets bigger.", "claims": ["C3"] },
+    { "id": "s5", "text": "More room means lower pressure inside the lungs.", "claims": ["C4"] },
+    { "id": "s6", "text": "Outside air is at higher pressure, so it flows in.", "claims": ["C5"] },
+    { "id": "s7", "text": "Breathing out at rest needs no effort: stretched lung tissue simply recoils.", "claims": ["C6"] }
+  ]
+}
