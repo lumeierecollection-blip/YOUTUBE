@@ -51,8 +51,8 @@ registerFigure("lungs", (() => {
     // motion cues and air
     const dv = rate(C, p.breath ?? 0, t);
     let over = "";
-    const airIn = p.air !== undefined ? C.ev(p.air, t) * (dv >= 0 ? 1 : 0) : clamp(dv * 1.6);
-    const airOut = p.air !== undefined ? C.ev(p.air, t) * (dv < 0 ? 1 : 0) : clamp(-dv * 1.6);
+    const airIn = p.air !== undefined ? C.ev(p.air, t) * (dv > 0.005 ? 1 : 0) : clamp(dv * 1.6);
+    const airOut = p.air !== undefined ? C.ev(p.air, t) * (dv < -0.005 ? 1 : 0) : clamp(-dv * 1.6);
     for (const s of [-1, 1]) {
       over += stream(S, t, [[0, -200], [0, -104], [s * 22, -86], [s * 40, -66], [s * 58, -40]], PAL.blue, airIn, 0.8, 8, 7);
       over += stream(S, t, [[s * 58, -40], [s * 40, -66], [s * 22, -86], [0, -104], [0, -200]], "#7C8894", airOut, 0.8, 8, 7);
