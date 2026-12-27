@@ -1,0 +1,92 @@
+{
+ "schema_version": 1,
+ "status": "failed",
+ "request_id": "2026-12-28-hidden-past-evening",
+ "channel": "hidden-past",
+ "format": "short",
+ "slot": {
+  "date": "2026-12-28",
+  "kind": "evening"
+ },
+ "timing": {
+  "release_utc": "2026-12-28T16:00:00.000Z",
+  "release_sast": "2026-12-28T18:00:00+02:00",
+  "ready_by_utc": "2026-12-28T04:00:00.000Z",
+  "checked_at_utc": "2026-12-27T22:42:03.456Z",
+  "on_time": true
+ },
+ "topic_id": "caprivi-strip-victoria-falls-myth",
+ "topic": "The Caprivi Strip (Namibia) and the Victoria Falls myth",
+ "title": "[TEST private] Why Namibia Has This Strange Arm",
+ "test": true,
+ "failed_stage": "duplicate_slot",
+ "reason": "slot 2026-12-28 evening already has a review package for hidden-past (status uploaded_private, request 2026-12-28-hidden-past-evening); not made again; topic_id caprivi-strip-victoria-falls-myth is already in the hidden-past topic log (2026-12-28-hidden-past-evening: uploaded_private)",
+ "uploaded": false,
+ "slip": {
+  "rule": "calendar.json slip_rule: not released for this slot; moves to the channel's next slot",
+  "slipped_to": {
+   "date": "2026-12-29",
+   "kind": "morning"
+  }
+ },
+ "checks": {
+  "request": {
+   "pass": true,
+   "warnings": [],
+   "errors": []
+  },
+  "script": null,
+  "route": null,
+  "qc": null
+ },
+ "sources": [
+  {
+   "id": "F2",
+   "title": "Anglo-German Treaty (Heligoland-Zanzibar Treaty), 1 July 1890",
+   "publisher": "German History in Documents and Images (GHI Washington)",
+   "url": "https://germanhistorydocs.org/en/wilhelmine-germany-and-the-first-world-war-1890-1918/anglo-german-treaty-heligoland-zanzibar-treaty-july-1-1890"
+  },
+  {
+   "id": "F7",
+   "title": "Memorial of the Republic of Namibia, Kasikili/Sedudu Island (Botswana/Namibia), 28 Feb 1997",
+   "publisher": "International Court of Justice",
+   "url": "https://icj-cij.org/sites/default/files/case-related/98/8574.pdf"
+  },
+  {
+   "id": "F11",
+   "title": "Kasikili/Sedudu Island (Botswana/Namibia)",
+   "publisher": "International Court of Justice",
+   "url": "https://icj-cij.org/node/104327"
+  },
+  {
+   "id": "F1",
+   "title": "Caprivi: IRIN background report, 31 Mar 1999",
+   "publisher": "IRIN (UN OCHA) / The New Humanitarian",
+   "url": "https://www.thenewhumanitarian.org/news/1999/03/31/caprivi-irin-background-report-caprivi-strip"
+  },
+  {
+   "id": "F5",
+   "title": "1911 Encyclopaedia Britannica, Zambezi",
+   "publisher": "Wikisource",
+   "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Zambezi"
+  },
+  {
+   "id": "F6",
+   "title": "J. Arrowsmith, Map to illustrate Dr. Livingstone's Route across Africa (1857)",
+   "publisher": "Stanford University Libraries",
+   "url": "https://purl.stanford.edu/kp844pk3662"
+  },
+  {
+   "id": "F4",
+   "title": "Caprivi Strip (popular account, cited as the claim questioned)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Caprivi_Strip"
+  }
+ ],
+ "sealed_bundle": null,
+ "run": {
+  "id": "52182602834",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52182602834"
+ },
+ "recorded_at": "2026-12-27T22:42:03.456Z"
+}

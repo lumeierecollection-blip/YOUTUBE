@@ -16,7 +16,23 @@
    "run_id": "52181151985",
    "recorded_at": "2026-12-27T22:37:21.769Z",
    "test": true
+  },
+  {
+   "topic_id": "caprivi-strip-victoria-falls-myth",
+   "topic": "The Caprivi Strip (Namibia) and the Victoria Falls myth",
+   "title": "[TEST private] Why Namibia Has This Strange Arm",
+   "request_id": "2026-12-28-hidden-past-evening",
+   "slot": {
+    "date": "2026-12-28",
+    "kind": "evening"
+   },
+   "status": "failed",
+   "failed_stage": "duplicate_slot",
+   "record": "test/failures/2026-12-28/hidden-past/evening-52182602834.json",
+   "run_id": "52182602834",
+   "recorded_at": "2026-12-27T22:42:03.456Z",
+   "test": true
   }
  ],
- "updated_at": "2026-12-27T22:37:21.769Z"
+ "updated_at": "2026-12-27T22:42:03.456Z"
 }
