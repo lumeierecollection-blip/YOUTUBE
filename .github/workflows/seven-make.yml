@@ -1,0 +1,140 @@
+name: seven-make
+# Seven-channel orchestration (issue #44): committed request -> script check -> channel route -> technical QC + contact sheet
+# -> sealed outputs on seven-data -> PRIVATE upload (channel-title check, duplicate guard, read-back "private") -> review record
+# + per-channel topic log on seven-data. Never public, never publishAt: release is only through seven-approve.yml.
+# Slip rule: any failed stage writes a failure record (failures/<date>/<channel>/<kind>-<run>.json) and the upload step never runs.
+# Request layout and schema: platform/seven/orchestrator/README.md and request.schema.json.
+on:
+  push:
+    branches: ["daily/**", "long/**"]
+    paths: ["seven-requests/**/request.json"]
+  workflow_dispatch:
+    inputs:
+      request: { description: "Path of one request.json on this ref (seven-requests/<date>/<channel>/<kind>/request.json)", required: true }
+permissions: { contents: write }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { requests: "${{ steps.find.outputs.requests }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Requests added or changed in this push
+        id: find
+        env: { BEFORE: "${{ github.event.before }}", INPUT: "${{ inputs.request }}" }
+        run: |
+          if [ -n "$INPUT" ]; then list="$INPUT"
+          else
+            base=HEAD~1
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git fetch -q --depth=1 origin "$BEFORE" 2>/dev/null; then base=$BEFORE; fi
+            list=$(git diff --name-only --diff-filter=AM "$base" HEAD -- 'seven-requests/*/request.json')
+          fi
+          json=$(printf '%s\n' $list | jq -R . | jq -sc 'map(select(length>0))')
+          echo "requests: $json"; echo "requests=$json" >> "$GITHUB_OUTPUT"
+
+  make:
+    needs: plan
+    if: needs.plan.outputs.requests != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: { request: "${{ fromJSON(needs.plan.outputs.requests) }}" }
+    env: { O: platform/seven/orchestrator, REQ: "${{ matrix.request }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install QC tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q jsonschema numpy pillow opencv-python-headless rapidocr onnxruntime
+          mkdir -p work/checks work/pre
+
+      - name: 1 Request check (schema, slot, route, files)
+        id: req
+        run: python $O/check_request.py "$REQ" work/checks/request.json "$GITHUB_OUTPUT"
+
+      - name: 2 Slot and topic guard (against seven-data)
+        run: |
+          R="${{ steps.req.outputs.data_root }}"; C="${{ steps.req.outputs.channel }}"
+          git fetch -q --depth=1 origin seven-data
+          git show "FETCH_HEAD:${R}review/${{ steps.req.outputs.date }}/$C/${{ steps.req.outputs.kind }}.json" > work/pre/review.json 2>/dev/null || rm -f work/pre/review.json
+          git show "FETCH_HEAD:${R}topics/$C.json" > work/pre/topics.json 2>/dev/null || rm -f work/pre/topics.json
+          node $O/preflight.mjs "$REQ" work/pre/review.json work/pre/topics.json work/checks/slot.json
+
+      - name: 3 Script check (Script Writer validator)
+        run: |
+          if grep -q "export function resolveWpm" src/skills/script-writer/validate.js 2>/dev/null; then cp src/skills/script-writer/validate.js work/validate.js
+          else git fetch -q --depth=1 origin seven/script-writer-validation && git show FETCH_HEAD:src/skills/script-writer/validate.js > work/validate.js; fi
+          node $O/check_script.mjs "$REQ" work/validate.js work/checks/script.json
+
+      - name: 4 Route (dispatch to the channel's adapter)
+        run: bash $O/routes/dispatch.sh "$REQ" work/out work/checks/route.json
+
+      - name: 5 Technical QC and contact sheet
+        run: bash $O/qc.sh work/out/video.mp4 "${{ steps.req.outputs.format }}" work/out "${{ steps.req.outputs.visual_clean_blocking }}" work/checks/qc.json
+
+      - name: 6 Seal outputs to seven-data (the repo is public; nothing leaves the runner unencrypted)
+        if: always() && steps.req.outputs.request_id != ''
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          ID="${{ steps.req.outputs.request_id }}"; S=work/seal-src; mkdir -p "$S/request"
+          [ -d work/out ] && cp -r work/out/. "$S/"
+          cp -r work/checks "$S/checks"; cp -r "$(dirname "$REQ")"/. "$S/request/"
+          bash platform/seven/seal.sh "$S" work/sealed "$ID"
+          # GitHub refuses files over 100 MB (long-form): split; reassemble with  cat $ID.tar.enc.part-* > $ID.tar.enc
+          if [ "$(stat -c%s "work/sealed/$ID.tar.enc")" -gt 95000000 ]; then split -b 95m -d "work/sealed/$ID.tar.enc" "work/sealed/$ID.tar.enc.part-"; rm "work/sealed/$ID.tar.enc"; fi
+          DEST="${{ steps.req.outputs.data_root }}make/${{ steps.req.outputs.channel }}/$ID/${{ github.run_id }}"
+          bash platform/seven/publish-data.sh work/sealed "$DEST" "make $ID run ${{ github.run_id }} (sealed)"
+          jq -n --arg path "$DEST" --arg name "$ID" --argjson video "$([ -s work/out/video.mp4 ] && echo true || echo false)" \
+            '{stage:"seal", pass:$video, path:$path, name:$name, reason:(if $video then null else "no video to seal (outputs of the failed run are sealed for diagnosis)" end)}' > work/checks/seal.json
+          cat work/checks/seal.json; [ -s work/out/video.mp4 ]
+
+      - name: 7 Upload PRIVATE (only when every stage passed)
+        if: success() && steps.req.outputs.upload_enabled == 'true'
+        env:
+          P: "${{ steps.req.outputs.secret_prefix }}"
+          CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+          CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+          CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+          CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+          CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+          DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+          DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+          DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+          RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+          RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+          RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+        run: |
+          v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+          TH=""; if [ "${{ steps.req.outputs.custom_thumbnail }}" = true ] && [ -s work/out/thumb.jpg ]; then TH=work/out/thumb.jpg; fi
+          node $O/upload_private.mjs work/out/video.mp4 "$REQ" "${{ steps.req.outputs.expect_channel }}" "${{ steps.req.outputs.category }}" work/checks work/checks/upload.json $TH
+
+      - name: 8 Review package or failure record, topic log (seven-data)
+        if: always() && steps.req.outputs.channel != '' && steps.req.outputs.date != '' && steps.req.outputs.kind != ''
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash $O/data_commit.sh "make ${{ steps.req.outputs.request_id }} run ${{ github.run_id }}: record + topic log" \
+            node "$PWD/$O/records.mjs" "$PWD/work/checks" "$PWD/$REQ" "${{ github.run_id }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Summary (no video id in the public log)
+        if: always()
+        run: |
+          {
+            echo "### ${{ steps.req.outputs.request_id || matrix.request }}"
+            for s in request slot script route qc seal upload; do
+              f=work/checks/$s.json; if [ -f "$f" ]; then echo "- $s: $(jq -r 'if .pass then "pass" else "FAIL: \(.reason // (.errors|tostring))" end' "$f")"; else echo "- $s: not reached"; fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

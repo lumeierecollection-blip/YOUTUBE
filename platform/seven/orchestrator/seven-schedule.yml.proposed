@@ -1,0 +1,40 @@
+# PROPOSED schedule for owner review (issue #44). NOT a live workflow: it sits outside .github/workflows, so nothing fires.
+# To enable after review: copy to .github/workflows/seven-schedule.yml on the DEFAULT branch (main). GitHub only fires
+# `schedule:` triggers from the default branch; on any other branch this file would never run.
+#
+# What it runs: platform/seven/orchestrator/slot_check.mjs against seven-data. It renders nothing, uploads nothing and
+# publishes nothing. For each slot that should already be private and ready, it records a slip (slips/<date>/<channel>/<kind>.json)
+# when no review package exists, so a late video is skipped, never released late (calendar.json slip rule).
+# Rendering stays push-triggered: the writer (a Claude scheduled task set up from the main chat) commits requests to daily/<date> or
+# long/<date>, which fires seven-make.yml. Release stays owner-only: seven-approve.yml, one approval file per video.
+#
+# Times. South Africa (SAST) is UTC+2 all year (no daylight saving); cron is UTC.
+#   Shorts release 07:00 SAST (05:00 UTC) and 18:00 SAST (16:00 UTC); ready and private 12 h before:
+#     evening slot ready-by 06:00 SAST = 04:00 UTC same day   -> check at 04:05 UTC (06:05 SAST)
+#     morning slot ready-by 19:00 SAST = 17:00 UTC day before -> check at 17:05 UTC (19:05 SAST)
+#   Long-form release 22:00 SAST (20:00 UTC) on the weekly map; private upload 24 h before:
+#     ready-by 22:00 SAST = 20:00 UTC day before              -> check at 20:05 UTC (22:05 SAST)
+#   The suggested writer times (Claude scheduled task, not this file) leave room for a ~30-75 min render before each ready-by:
+#     morning Shorts: commit by 15:30 UTC (17:30 SAST) the day before; evening Shorts: by 02:30 UTC (04:30 SAST) the same day;
+#     long-form: by 18:00 UTC (20:00 SAST) two days before release for a 48 h render/QC stage (calendar.json stages).
+name: seven-schedule
+on:
+  schedule:
+    - cron: "5 4 * * *"    # 06:05 SAST: evening Shorts ready-by check
+    - cron: "5 17 * * *"   # 19:05 SAST: next-morning Shorts ready-by check
+    - cron: "5 20 * * *"   # 22:05 SAST: next-day long-form private-upload check
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: seven-schedule, cancel-in-progress: false }
+jobs:
+  slot-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Record slips for slots with no review package
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash platform/seven/orchestrator/data_commit.sh "slot check $(date -u +%FT%H:%MZ)" node "$PWD/platform/seven/orchestrator/slot_check.mjs"

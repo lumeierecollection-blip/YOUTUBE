@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "platform/seven/orchestrator/request.schema.json",
+  "title": "Seven-channel make request",
+  "description": "One video. Committed as seven-requests/<date>/<channel>/<slot>/request.json on a daily/<date> (Shorts) or long/<date> (long-form) branch. Paths in 'files' are relative to the request's folder. See README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "channel", "format", "slot", "topic_id", "topic", "files", "sources", "upload"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "request_id": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z-]+-(morning|evening|long)$",
+      "description": "<date>-<channel>-<slot kind>; must match the request's folder and fields."
+    },
+    "channel": { "enum": ["hidden-past", "ai-tested", "the-last-clause", "rival-lines", "dopamine-loop", "red-space-facts", "gray-matter"] },
+    "format": { "enum": ["short", "long"] },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "kind"],
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "SAST calendar date of release" },
+        "kind": { "enum": ["morning", "evening", "long"], "description": "morning 07:00 SAST (05:00 UTC), evening 18:00 SAST (16:00 UTC), long 22:00 SAST (20:00 UTC)" }
+      }
+    },
+    "topic_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,80}$", "description": "Stable slug used by the per-channel topic log to avoid repeats." },
+    "topic": { "type": "string", "minLength": 3 },
+    "route": {
+      "enum": ["hidden-past-geo", "hf-library", "dl-library", "gm-library", "solsys-kit"],
+      "description": "Optional. Defaults to the channel's route in channels.json; if given it must equal it."
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["script", "route_spec"],
+      "properties": {
+        "script": { "type": "string", "description": "script.json: beats[].sentences[] (produce.yml form) or sections[].voiceover (Script Writer form)" },
+        "evidence": { "type": "string", "description": "evidence.md mapping every claim to a source" },
+        "route_spec": {
+          "type": "object",
+          "description": "Role -> file. hidden-past-geo needs geo_spec and plan_events (assets, packaging optional); hf-library, dl-library and gm-library need scene_plan; solsys-kit needs claims.",
+          "additionalProperties": { "type": "string" },
+          "propertyNames": { "enum": ["geo_spec", "plan_events", "assets", "packaging", "scene_plan", "claims"] },
+          "minProperties": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string", "minLength": 3 },
+          "url": { "type": "string", "pattern": "^https://" },
+          "publisher": { "type": "string" },
+          "date": { "type": "string" }
+        }
+      }
+    },
+    "upload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "description"],
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 4990 },
+        "tags": { "type": "array", "items": { "type": "string" }, "maxItems": 30 },
+        "category": { "type": "string", "pattern": "^\\d+$" }
+      }
+    },
+    "voice_wpm": { "type": "number", "exclusiveMinimum": 60, "maximum": 260, "description": "Measured pace of the locked voice; overrides channels.json." },
+    "test": { "type": "boolean", "description": "Test request: upload.title must start with '[TEST private]'; records go under test/ on seven-data; can never be approved." },
+    "notes": { "type": "string" }
+  }
+}

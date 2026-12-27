@@ -1,0 +1,70 @@
+{
+  "_doc": "Seven-channel orchestrator registry. One entry per approved channel: route, upload login (secret NAME prefix only, never values), the substring the login's own YouTube channel title must contain, and measured voice pace. Routes marked ready:false are fail-closed adapter stubs until their library lands (see routes/README in ../README.md).",
+  "channels": {
+    "hidden-past": {
+      "display": "Hidden Past", "route": "hidden-past-geo",
+      "upload": { "enabled": true, "secret_prefix": "CHANNEL_01", "expect_channel": "Hidden Past", "category": "27", "custom_thumbnail": true },
+      "voice_wpm": 164, "voice_wpm_source": "HP-S3b final, produce run 52064228472: 88 words over 32.2 s of speech (en-US-AndrewNeural +8%)",
+      "visual_clean_blocking": false
+    },
+    "ai-tested": {
+      "display": "AI Tested", "route": "hf-library",
+      "upload": { "enabled": true, "secret_prefix": "CHANNEL_02", "expect_channel": "AI Tested", "category": "28", "custom_thumbnail": false, "custom_thumbnail_note": "thumbnails/set returned 403 on 2026-12-27 (account not verified for custom thumbnails)" },
+      "voice_wpm": null, "visual_clean_blocking": false
+    },
+    "the-last-clause": {
+      "display": "The Last Clause", "route": "hf-library",
+      "upload": { "enabled": true, "secret_prefix": "CHANNEL_03", "expect_channel": "The Last Clause", "category": "27", "custom_thumbnail": true },
+      "voice_wpm": null, "visual_clean_blocking": false
+    },
+    "rival-lines": {
+      "display": "Rival Lines", "route": "hf-library",
+      "upload": { "enabled": true, "secret_prefix": "CHANNEL_04", "expect_channel": "Rival lines", "category": "17", "custom_thumbnail": true },
+      "voice_wpm": null, "visual_clean_blocking": false
+    },
+    "dopamine-loop": {
+      "display": "Dopamine Loop", "route": "dl-library",
+      "upload": { "enabled": true, "secret_prefix": "DOPAMINE_LOOP", "expect_channel": "Dopamine", "category": "27", "custom_thumbnail": false, "custom_thumbnail_note": "thumbnails/set returned 403 on 2026-12-27" },
+      "voice_wpm": null, "visual_clean_blocking": false
+    },
+    "red-space-facts": {
+      "display": "Red Space Facts", "route": "solsys-kit",
+      "upload": { "enabled": true, "secret_prefix": "RED_SPACE_FACTS", "expect_channel": "Red Space Facts", "category": "28", "custom_thumbnail": false, "custom_thumbnail_note": "thumbnails/set returned 403 on 2026-12-27" },
+      "voice_wpm": null, "visual_clean_blocking": false,
+      "audio_rule": "voice only, no background sound (owner 2026-12-27); Gemini Charon locked to script text"
+    },
+    "gray-matter": {
+      "display": "Gray Matter", "route": "gm-library",
+      "upload": { "enabled": false, "reason": "Gray Matter has no YouTube channel or login yet: render and seal only, upload skipped" },
+      "voice_wpm": null, "visual_clean_blocking": false
+    }
+  },
+  "routes": {
+    "hidden-past-geo": {
+      "ready": true, "script": "routes/hidden-past-geo.sh",
+      "tools_ref": "949cf4878da2e08b73b81b561c5d76b953f3b6ae",
+      "tools_ref_note": "seven/hidden-past-s1 at HP-S3b r1 (the approved Hidden Past look: geo page, voice-led mix, designed thumbnail). Tools are read from this commit so the look cannot drift.",
+      "required_specs": ["geo_spec", "plan_events"], "optional_specs": ["assets", "packaging"]
+    },
+    "hf-library": {
+      "ready": false, "script": "routes/not-ready.sh",
+      "reason": "HyperFrames JSON scene library (platform/seven/hf-library on branch seven/hf-library) is still being built; no route adapter yet",
+      "required_specs": ["scene_plan"], "optional_specs": []
+    },
+    "dl-library": {
+      "ready": false, "script": "routes/not-ready.sh",
+      "reason": "Dopamine Loop scene library (branch seven/dl-gm-library) is still being built; no route adapter yet",
+      "required_specs": ["scene_plan"], "optional_specs": []
+    },
+    "gm-library": {
+      "ready": false, "script": "routes/not-ready.sh",
+      "reason": "Gray Matter figure library (branch seven/dl-gm-library) is still being built; no route adapter yet",
+      "required_specs": ["scene_plan"], "optional_specs": []
+    },
+    "solsys-kit": {
+      "ready": false, "script": "routes/not-ready.sh",
+      "reason": "Red Space Facts SOLSYS kit (branch seven/red-space-facts-s1) has no JSON-driven entry point wired to this orchestrator yet",
+      "required_specs": ["claims"], "optional_specs": ["scene_plan"]
+    }
+  }
+}

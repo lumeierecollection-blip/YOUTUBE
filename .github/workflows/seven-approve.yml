@@ -1,0 +1,96 @@
+name: seven-approve
+# Approval gate (issue #44). The ONLY trigger is a committed approval file, seven-approvals/<video_id>.json, on an approve/** branch.
+# An approval file is committed only on the owner's explicit yes for that one video (quoted in owner_yes); never by a schedule,
+# a writer task, or on anyone else's word. No workflow_dispatch, no schedule.
+# Per file: schema check -> the slot's review record on seven-data must name the same video, be uploaded_private and not a test
+# -> not already approved -> re-read the video on its channel -> Shorts: public; long-form: publishAt <date>T20:00:00Z (22:00 SAST)
+# -> read back -> approval record + topic log on seven-data.
+on:
+  push:
+    branches: ["approve/**"]
+    paths: ["seven-approvals/*.json"]
+permissions: { contents: write }
+concurrency: { group: seven-approve, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { files: "${{ steps.find.outputs.files }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: find
+        env: { BEFORE: "${{ github.event.before }}" }
+        run: |
+          base=HEAD~1
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git fetch -q --depth=1 origin "$BEFORE" 2>/dev/null; then base=$BEFORE; fi
+          json=$(git diff --name-only --diff-filter=A "$base" HEAD -- 'seven-approvals/*.json' | jq -R . | jq -sc 'map(select(length>0))')
+          echo "approval files added: $json"; echo "files=$json" >> "$GITHUB_OUTPUT"
+  approve:
+    needs: plan
+    if: needs.plan.outputs.files != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: { file: "${{ fromJSON(needs.plan.outputs.files) }}" }
+    env: { O: platform/seven/orchestrator, AP: "${{ matrix.file }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Check the approval file
+        id: ap
+        run: |
+          pip install -q jsonschema
+          python - "$AP" <<'PY'
+          import json, sys, jsonschema, pathlib
+          ap = json.load(open(sys.argv[1]))
+          schema = json.load(open("platform/seven/orchestrator/approval.schema.json"))
+          jsonschema.Draft202012Validator(schema).validate(ap)
+          if pathlib.Path(sys.argv[1]).stem != ap["video_id"]:
+              sys.exit("file name must be <video_id>.json")
+          PY
+          C=$(jq -r .channel "$AP"); echo "channel=$C" >> "$GITHUB_OUTPUT"
+          echo "prefix=$(jq -r --arg c "$C" '.channels[$c].upload.secret_prefix // empty' $O/channels.json)" >> "$GITHUB_OUTPUT"
+          echo "expect=$(jq -r --arg c "$C" '.channels[$c].upload.expect_channel // empty' $O/channels.json)" >> "$GITHUB_OUTPUT"
+          echo "date=$(jq -r .slot.date "$AP")" >> "$GITHUB_OUTPUT"; echo "kind=$(jq -r .slot.kind "$AP")" >> "$GITHUB_OUTPUT"
+      - name: Review record and not-yet-approved check (seven-data)
+        run: |
+          git fetch -q --depth=1 origin seven-data
+          P="${{ steps.ap.outputs.date }}/${{ steps.ap.outputs.channel }}/${{ steps.ap.outputs.kind }}.json"
+          git show "FETCH_HEAD:review/$P" > record.json || { echo "no review record for this slot"; exit 1; }
+          if git cat-file -e "FETCH_HEAD:approvals/$P" 2>/dev/null; then echo "this slot was already approved; not run again"; exit 1; fi
+      - name: Re-read, release, read back
+        env:
+          P: "${{ steps.ap.outputs.prefix }}"
+          CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+          CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+          CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+          CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+          CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+          DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+          DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+          DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+          RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+          RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+          RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+        run: |
+          [ -n "$P" ] || { echo "channel has no upload login"; exit 1; }
+          v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+          node $O/approve.mjs "$AP" record.json "${{ steps.ap.outputs.expect }}" approve-out.json
+      - name: Approval record + topic log (seven-data)
+        if: always() && steps.ap.outputs.channel != ''
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          OUT=-; [ -f approve-out.json ] && OUT="$PWD/approve-out.json"
+          bash $O/data_commit.sh "approve ${{ steps.ap.outputs.date }} ${{ steps.ap.outputs.channel }} ${{ steps.ap.outputs.kind }} run ${{ github.run_id }}" \
+            node "$PWD/$O/approve_record.mjs" "$PWD/$AP" "$OUT" "${{ github.run_id }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
