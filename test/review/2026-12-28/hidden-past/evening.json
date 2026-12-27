@@ -1,0 +1,183 @@
+{
+ "schema_version": 1,
+ "status": "uploaded_private",
+ "request_id": "2026-12-28-hidden-past-evening",
+ "channel": "hidden-past",
+ "format": "short",
+ "slot": {
+  "date": "2026-12-28",
+  "kind": "evening"
+ },
+ "timing": {
+  "release_utc": "2026-12-28T16:00:00.000Z",
+  "release_sast": "2026-12-28T18:00:00+02:00",
+  "ready_by_utc": "2026-12-28T04:00:00.000Z",
+  "checked_at_utc": "2026-12-27T22:37:21.769Z",
+  "on_time": true
+ },
+ "topic_id": "caprivi-strip-victoria-falls-myth",
+ "topic": "The Caprivi Strip (Namibia) and the Victoria Falls myth",
+ "title": "[TEST private] Why Namibia Has This Strange Arm",
+ "test": true,
+ "video": {
+  "video_id": "HmmfdHvdByc",
+  "url": "https://youtu.be/HmmfdHvdByc",
+  "channel": "Hidden Past",
+  "privacy_verified": "private",
+  "publish_at": null,
+  "thumbnail": "set",
+  "uploaded_at": "2026-12-27T22:35:43.831Z"
+ },
+ "approval": {
+  "state": "never: test video (seven-approve.yml refuses test records)"
+ },
+ "checks": {
+  "request": {
+   "pass": true,
+   "warnings": [],
+   "errors": []
+  },
+  "script": {
+   "pass": true,
+   "words": 88,
+   "estimated_seconds": 32.2,
+   "wpm": 164,
+   "wpm_source": "channels.json: HP-S3b final, produce run 52064228472: 88 words over 32.2 s of speech (en-US-AndrewNeural +8%)",
+   "errors": [],
+   "warnings": [
+    "Shorts narration near the limit: 32.2 s estimated from 88 words (aim 25-32 s, hard limit 35.0 s). Measure the rendered narration."
+   ]
+  },
+  "route": {
+   "pass": true,
+   "route": "hidden-past-geo",
+   "reason": null,
+   "tools_ref": "949cf4878da2e08b73b81b561c5d76b953f3b6ae"
+  },
+  "qc": {
+   "pass": true,
+   "duration_s": 33.193,
+   "technical": {
+    "pass": true,
+    "critical_failures": [],
+    "gates": [
+     {
+      "gate": "duration",
+      "pass": true,
+      "value": 33.19
+     },
+     {
+      "gate": "resolution",
+      "pass": true,
+      "value": "1080x1920"
+     },
+     {
+      "gate": "frame_rate",
+      "pass": true,
+      "value": 30
+     },
+     {
+      "gate": "video_codec",
+      "pass": true,
+      "value": "h264"
+     },
+     {
+      "gate": "pixel_format",
+      "pass": true,
+      "value": "yuv420p"
+     },
+     {
+      "gate": "loudness",
+      "pass": true,
+      "value": -17.9
+     },
+     {
+      "gate": "true_peak",
+      "pass": true,
+      "value": -2.4
+     },
+     {
+      "gate": "silence_gap",
+      "pass": true,
+      "value": 0
+     },
+     {
+      "gate": "black_frames",
+      "pass": true,
+      "value": []
+     },
+     {
+      "gate": "frozen_frames",
+      "pass": true,
+      "value": []
+     }
+    ]
+   },
+   "visual_clean": {
+    "pass": false,
+    "blocking": false,
+    "checks": {
+     "persistent_hard_edges": true,
+     "text_safe_area": false,
+     "black_segments": true
+    }
+   },
+   "audio_subjective": "UNVERIFIED until the owner listens"
+  }
+ },
+ "sources": [
+  {
+   "id": "F2",
+   "title": "Anglo-German Treaty (Heligoland-Zanzibar Treaty), 1 July 1890",
+   "publisher": "German History in Documents and Images (GHI Washington)",
+   "url": "https://germanhistorydocs.org/en/wilhelmine-germany-and-the-first-world-war-1890-1918/anglo-german-treaty-heligoland-zanzibar-treaty-july-1-1890"
+  },
+  {
+   "id": "F7",
+   "title": "Memorial of the Republic of Namibia, Kasikili/Sedudu Island (Botswana/Namibia), 28 Feb 1997",
+   "publisher": "International Court of Justice",
+   "url": "https://icj-cij.org/sites/default/files/case-related/98/8574.pdf"
+  },
+  {
+   "id": "F11",
+   "title": "Kasikili/Sedudu Island (Botswana/Namibia)",
+   "publisher": "International Court of Justice",
+   "url": "https://icj-cij.org/node/104327"
+  },
+  {
+   "id": "F1",
+   "title": "Caprivi: IRIN background report, 31 Mar 1999",
+   "publisher": "IRIN (UN OCHA) / The New Humanitarian",
+   "url": "https://www.thenewhumanitarian.org/news/1999/03/31/caprivi-irin-background-report-caprivi-strip"
+  },
+  {
+   "id": "F5",
+   "title": "1911 Encyclopaedia Britannica, Zambezi",
+   "publisher": "Wikisource",
+   "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Zambezi"
+  },
+  {
+   "id": "F6",
+   "title": "J. Arrowsmith, Map to illustrate Dr. Livingstone's Route across Africa (1857)",
+   "publisher": "Stanford University Libraries",
+   "url": "https://purl.stanford.edu/kp844pk3662"
+  },
+  {
+   "id": "F4",
+   "title": "Caprivi Strip (popular account, cited as the claim questioned)",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Caprivi_Strip"
+  }
+ ],
+ "sealed_bundle": {
+  "path": "test/make/hidden-past/2026-12-28-hidden-past-evening/52181151985",
+  "files": "2026-12-28-hidden-past-evening.tar.enc + 2026-12-28-hidden-past-evening.key.enc",
+  "contact_sheet": "sheet.jpg inside the bundle",
+  "open_with": "bash platform/seven/unseal.sh <owner private.pem> <dir> <name> <dest>"
+ },
+ "run": {
+  "id": "52181151985",
+  "url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52181151985"
+ },
+ "recorded_at": "2026-12-27T22:37:21.769Z"
+}
