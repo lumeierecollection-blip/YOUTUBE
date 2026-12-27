@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "request_id": "2026-12-28-gray-matter-morning",
+  "channel": "gray-matter",
+  "format": "short",
+  "slot": { "date": "2026-12-28", "kind": "morning" },
+  "topic_id": "heart-sounds-valves-closing",
+  "topic": "Why the heart goes lub-dub: heart sounds come from valves closing",
+  "files": { "script": "script.json", "route_spec": { "scene_plan": "scene-plan.json" } },
+  "sources": [
+    { "title": "Anatomy and Physiology 2e, 19.3 Cardiac Cycle", "publisher": "OpenStax", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle" },
+    { "title": "How Blood Flows through the Heart", "publisher": "NHLBI (NIH)", "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow" }
+  ],
+  "upload": { "title": "[TEST private] Why your heart goes lub-dub", "description": "Fail-closed route test (issue #44). Gray Matter has no channel: never uploaded." },
+  "test": true,
+  "notes": "Fail-closed test: gm-library route is a stub and Gray Matter has no upload login. Expected: failure record at stage route, nothing rendered or uploaded. Script is GM-S1 from seven/gray-matter-s1, unchanged."
+}
