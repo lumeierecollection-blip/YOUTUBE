@@ -3,12 +3,14 @@
  "channel": "ai-tested",
  "layout": "portrait",
  "script": "script.json",
+ "note": "NEW plan (issue #43 acceptance 2): NTSB HAR-20/01, Tesla Model X, Mountain View, 23 Mar 2018. Library scene types only.",
  "sources": [
   {
    "id": "har2001",
    "title": "NTSB Highway Accident Report NTSB/HAR-20/01, Collision Between a Sport Utility Vehicle Operating With Partial Driving Automation and a Crash Attenuator, Mountain View, California, March 23, 2018",
    "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR2001.pdf",
-   "publisher": "National Transportation Safety Board"
+   "publisher": "National Transportation Safety Board",
+   "licence": "Public domain (US federal government work, 17 USC 105): National Transportation Safety Board"
   }
  ],
  "assets": {
@@ -16,32 +18,564 @@
    "kind": "pdf",
    "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR2001.pdf",
    "source": "har2001",
+   "title": "NTSB/HAR-20/01",
    "creator": "National Transportation Safety Board",
    "licence": "Public domain (US federal government work, 17 USC 105): National Transportation Safety Board",
    "zoom": 4
   },
-  "fig5": {
+  "fig13": {
    "kind": "pdf_image",
    "doc": "ntsb",
-   "page": 25,
-   "xref": 440,
-   "shows": "NTSB Figure 5: movement of the Tesla during the 10 seconds before the crash"
-  },
-  "fig12": {
-   "kind": "pdf_image",
-   "doc": "ntsb",
-   "page": 40,
-   "xref": 472,
-   "shows": "NTSB Figure 12: last Autopilot segment, hands-off warnings"
-  },
-  "cover": {
-   "kind": "pdf_image",
-   "doc": "ntsb",
-   "page": 1,
-   "xref": 21,
-   "shows": "report cover image"
+   "page": 42,
+   "xref": 477,
+   "credit": "Image: NTSB video drive-through, 27 Mar 2018",
+   "shows": "NTSB Figure 13: southbound US-101 approaching the gore, 685 ft from the crash attenuator (NTSB video drive-through)"
   }
  },
- "phrases": {},
- "scenes": []
+ "phrases": {
+  "steer": {
+   "doc": "ntsb",
+   "find": "Autosteer initiated a left steering input (5.6 degrees at the steering wheel) toward the neutral area of the gore",
+   "page": 26
+  },
+  "accel": {
+   "doc": "ntsb",
+   "find": "the SUV began accelerating from a speed of 61.9 mph to the preset cruise speed of 75 mph",
+   "page": 26
+  },
+  "num59": {
+   "doc": "ntsb",
+   "find": "When the Tesla was about 5.9 seconds and about 560 feet from the crash attenuator",
+   "page": 26,
+   "take": {
+    "starts": [
+     "59"
+    ]
+   }
+  },
+  "game": {
+   "doc": "ntsb",
+   "find": "was the frontmost application on his phone when the crash occurred",
+   "page": 39
+  },
+  "eleven": {
+   "doc": "ntsb",
+   "find": "because of a previous crash, which had occurred 11 days earlier, on March 12, 2018",
+   "page": 14
+  },
+  "survive": {
+   "doc": "ntsb",
+   "find": "the Tesla driver most likely would have survived the collision",
+   "page": 15
+  }
+ },
+ "checks": [
+  {
+   "doc": "ntsb",
+   "page": 87,
+   "texts": [
+    "9.9 secs",
+    "65.65 mph",
+    "8.9 secs",
+    "64.6 mph",
+    "7.9 secs",
+    "64.3 mph",
+    "6.9 secs",
+    "64.2 mph",
+    "5.9 secs",
+    "64.05 mph",
+    "4.9 secs",
+    "63.1 mph",
+    "3.9 secs",
+    "61.9 mph",
+    "2.9 secs",
+    "62.35 mph",
+    "1.9 secs",
+    "65.25 mph",
+    "0.9 secs",
+    "68.4 mph",
+    "70.84 mph"
+   ]
+  },
+  {
+   "doc": "ntsb",
+   "page": 26,
+   "texts": [
+    "about 5.9 seconds",
+    "5.6 degrees",
+    "61.9 mph",
+    "75 mph",
+    "did not provide an alert"
+   ]
+  },
+  {
+   "doc": "ntsb",
+   "page": 40,
+   "texts": [
+    "About 6 seconds before the crash, no driver-applied steering wheel torque was detected"
+   ]
+  },
+  {
+   "doc": "ntsb",
+   "page": 15,
+   "texts": [
+    "the forward collision warning",
+    "system did not provide an alert and the automatic emergency braking did not activate"
+   ]
+  },
+  {
+   "doc": "ntsb",
+   "page": 12,
+   "texts": [
+    "2017 Tesla Model X P100D",
+    "Mountain View"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "A",
+   "type": "photo_reveal",
+   "beats": [
+    "s0"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "NTSB drive-through still of the lanes splitting at the gore; kicker and vehicle lines",
+   "start": 0,
+   "end": "b:s0:e-0.1",
+   "image": "fig13",
+   "kicker": "NTSB investigation · Mountain View, California · 23 March 2018",
+   "specs": [
+    "2017 Tesla Model X P100D",
+    "Autopilot: cruise control + Autosteer"
+   ]
+  },
+  {
+   "id": "B",
+   "type": "document",
+   "beats": [
+    "s1"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "p. 6 tilts in; the left steering input read with the highlighter",
+   "start": "b:s0:e-0.1",
+   "end": "b:s1:e+0.15",
+   "intro": "page",
+   "tag": "NTSB/HAR-20/01 · OPERATIONAL DATA · P. 6",
+   "scale": 2.5,
+   "cy": 650,
+   "exit": "blur",
+   "reads": [
+    {
+     "phrase": "steer",
+     "from": "w:autosteer@s1",
+     "to": "b:s1:e",
+     "cam_at": "scene:s+0.6",
+     "cam_dur": 0.75
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "type": "chart",
+   "kind": "series",
+   "beats": [
+    "s2"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "recorded speed for the last 10 s (table 3): the dip, then the climb to 71 mph after the lead car is gone",
+   "start": "b:s1:e+0.35",
+   "end": "b:s3-0.35",
+   "title": "What the Tesla's speed did",
+   "subtitle": "Carlog data · NTSB table 3, p. 67",
+   "readout_label": "SPEED",
+   "unit": "mph",
+   "domain": [
+    -10,
+    0
+   ],
+   "range": [
+    55,
+    80
+   ],
+   "gridlines": [
+    60,
+    65,
+    70,
+    75
+   ],
+   "points": [
+    [
+     -9.9,
+     65.65
+    ],
+    [
+     -8.9,
+     64.6
+    ],
+    [
+     -7.9,
+     64.3
+    ],
+    [
+     -6.9,
+     64.2
+    ],
+    [
+     -5.9,
+     64.05
+    ],
+    [
+     -4.9,
+     63.1
+    ],
+    [
+     -3.9,
+     61.9
+    ],
+    [
+     -2.9,
+     62.35
+    ],
+    [
+     -1.9,
+     65.25
+    ],
+    [
+     -0.9,
+     68.4
+    ],
+    [
+     0,
+     70.84
+    ]
+   ],
+   "ticks": [
+    -10,
+    -8,
+    -6,
+    -4,
+    -2,
+    0
+   ],
+   "axis_caption": "seconds before the crash",
+   "end_label": "CRASH",
+   "playhead": [
+    [
+     "scene:s+0.5",
+     -9.9
+    ],
+    [
+     "w:car@s2",
+     -3.9
+    ],
+    [
+     "b:s2:e",
+     0
+    ]
+   ],
+   "markers": [
+    {
+     "t": -5.9,
+     "label": "<b>−5.9 s</b> Autosteer turns left",
+     "at": "scene:s+0.9"
+    },
+    {
+     "t": -3.9,
+     "label": "<b>−3.9 s</b> no car ahead",
+     "at": "w:car@s2"
+    }
+   ],
+   "bands": [
+    {
+     "from": -3.9,
+     "to": 0,
+     "at": "w:cruise@s2"
+    }
+   ],
+   "notes": [
+    {
+     "html": "Lead car gone: cruise control heads for its set <span class=\"acc\">75 mph</span>.",
+     "at": "w:cruise@s2"
+    }
+   ],
+   "source": "NTSB HAR-20/01, p. 6; table 3, p. 67",
+   "drift": true
+  },
+  {
+   "id": "D",
+   "type": "system_diagram",
+   "beats": [
+    "s3"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "three safety layers: detection, warning, braking; each goes dashed/off as spoken",
+   "start": "b:s3-0.35",
+   "end": "b:s5-0.35",
+   "layout": {
+    "y": 300,
+    "w": 280,
+    "gap": 48,
+    "panel": true
+   },
+   "nodes": [
+    {
+     "title": "Crash cushion detected",
+     "sub": "not designed to"
+    },
+    {
+     "title": "Collision warning",
+     "sub": "no alert"
+    },
+    {
+     "title": "Emergency braking",
+     "sub": "did not activate"
+    }
+   ],
+   "states": [
+    {
+     "node": 0,
+     "state": "show",
+     "at": "b:s3-0.2"
+    },
+    {
+     "node": 1,
+     "state": "show",
+     "at": "b:s3+0.1"
+    },
+    {
+     "node": 2,
+     "state": "show",
+     "at": "b:s3+0.3"
+    },
+    {
+     "node": 0,
+     "state": "off",
+     "at": "w:never@s3"
+    },
+    {
+     "node": 1,
+     "state": "off",
+     "at": "w:warning@s3"
+    },
+    {
+     "node": 2,
+     "state": "off",
+     "at": "w:braking@s3"
+    }
+   ],
+   "pulse": [
+    {
+     "to": "below:0",
+     "at": "b:s3+0.2"
+    },
+    {
+     "to": "out:0",
+     "at": "b:s3+0.4",
+     "dur": 0.35
+    },
+    {
+     "to": "in:1",
+     "at": "w:warning@s3-0.3",
+     "dur": 0.3
+    },
+    {
+     "to": "out:1",
+     "at": "w:warning@s3",
+     "dur": 0.35
+    },
+    {
+     "to": "in:2",
+     "at": "w:braking@s3-0.3",
+     "dur": 0.3,
+     "hide": true
+    }
+   ],
+   "note": {
+    "text": "Finding 5: not designed to, and did not, detect the crash attenuator (pp. xi–xii)",
+    "at": "w:ahead@s3",
+    "x": 72,
+    "until": "b:s4-0.3"
+   }
+  },
+  {
+   "id": "E",
+   "type": "system_diagram",
+   "beats": [
+    "s4"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "the human backup: hands not detected; a game in front on the phone",
+   "start": "b:s4-0.35",
+   "end": "b:s5-0.35",
+   "layout": {
+    "y": 684,
+    "w": 452,
+    "gap": 32,
+    "panel": false
+   },
+   "connectors": false,
+   "nodes": [
+    {
+     "label": "THE DRIVER",
+     "title": "Hands on the wheel",
+     "sub": "not detected, last ~6 s (p. 20)"
+    },
+    {
+     "label": "THE PHONE",
+     "title": "Game app",
+     "sub": "frontmost at the crash (p. 19)"
+    }
+   ],
+   "states": [
+    {
+     "node": 0,
+     "state": "show",
+     "at": "b:s4-0.2"
+    },
+    {
+     "node": 1,
+     "state": "ghost",
+     "at": "b:s4"
+    },
+    {
+     "node": 0,
+     "state": "off",
+     "at": "w:detected@s4"
+    },
+    {
+     "node": 1,
+     "state": "full",
+     "at": "w:game@s4-0.2"
+    },
+    {
+     "node": 1,
+     "state": "lit",
+     "at": "w:game@s4"
+    }
+   ]
+  },
+  {
+   "id": "d39",
+   "type": "document",
+   "beats": [
+    "s4"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "p. 19: the game was the frontmost application when the crash occurred",
+   "start": "w:game@s4-0.4",
+   "end": "b:s5-0.35",
+   "window": {
+    "l": 72,
+    "t": 900,
+    "w": 936,
+    "h": 520
+   },
+   "scale": 2.0,
+   "tag": "NTSB/HAR-20/01 · CELL PHONE DATA · P. 19",
+   "reads": [
+    {
+     "phrase": "game",
+     "from": "w:game@s4",
+     "to": "b:s4:e"
+    }
+   ]
+  },
+  {
+   "id": "dxi",
+   "type": "document",
+   "beats": [
+    "s5"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "p. xi: the attenuator damaged 11 days earlier",
+   "start": "b:s5-0.2",
+   "end": "w:repaired@s5-0.3",
+   "window": {
+    "l": 72,
+    "t": 150,
+    "w": 936,
+    "h": 1040
+   },
+   "scale": 2.5,
+   "cy": 360,
+   "tag": "NTSB/HAR-20/01 · SAFETY ISSUES · P. XI",
+   "reads": [
+    {
+     "phrase": "eleven",
+     "from": "w:damaged@s5",
+     "to": "w:earlier@s5:e"
+    }
+   ]
+  },
+  {
+   "id": "dxii",
+   "type": "document",
+   "beats": [
+    "s5"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "Finding 14: most likely would have survived",
+   "start": "w:repaired@s5-0.3",
+   "end": "end",
+   "window": {
+    "l": 72,
+    "t": 150,
+    "w": 936,
+    "h": 1040
+   },
+   "scale": 2.5,
+   "cy": 360,
+   "tag": "NTSB/HAR-20/01 · FINDING 14 · P. XII",
+   "exit": "none",
+   "reads": [
+    {
+     "phrase": "survive",
+     "from": "w:most@s5",
+     "to": "speech_end-0.1"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "type": "end_card",
+   "beats": [
+    "s5"
+   ],
+   "sources": [
+    "har2001"
+   ],
+   "visual": "the finding tied back to the hook",
+   "start": "w:repaired@s5-0.3",
+   "end": "end",
+   "hook": {
+    "text": "Autosteer turned into the gore 5.9 s out",
+    "at": "w:repaired@s5"
+   },
+   "line": {
+    "html": "Repaired in time, the NTSB found, <span class=\"acc\">he most likely would have survived</span>.",
+    "at": "w:most@s5"
+   },
+   "source": {
+    "text": "Source: NTSB Highway Accident Report HAR-20/01 (2020), pp. ix–xii, 6, 19–20, 67. Image: NTSB video drive-through. US federal works, public domain.",
+    "at": "w:survived@s5"
+   }
+  }
+ ]
 }

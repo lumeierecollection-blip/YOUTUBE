@@ -1,0 +1,52 @@
+{
+ "id": "rl-belgium-counter",
+ "channel": "rival-lines",
+ "title": "Belgium's Winner Went Box to Box in 8.8 Seconds",
+ "formula": "research/reference-library/rival-lines/shorts/FORMULA.md (hook names the figure and the tactical idea, 3-6 beats, ends on the last point, no CTA) + platform/seven/SCRIPT-STANDARD.md",
+ "voice": {
+  "engine": "kokoro",
+  "model": "hexgrad/Kokoro-82M",
+  "package": "kokoro==0.9.4",
+  "lang_code": "b",
+  "name": "bm_george",
+  "speed": 1.0,
+  "lead_s": 0.25,
+  "gap_s": 0.22,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "s1",
+   "text": "Courtois's throw shows how Belgium scored from their own box in under nine seconds.",
+   "claim": "Wyscout match 2058007 (Belgium - Japan, 3 - 2): event 261447487 T. Courtois hand pass from x=13 (inside his own penalty area, 0-15.7) at 2H 2916.27 s; goal event 261447496 N. Chadli shot, tag 101, at 2925.10 s: 8.83 s."
+  },
+  {
+   "id": "s2",
+   "text": "Rostov, 2018, the last sixteen. Two-all in the ninety-fourth minute.",
+   "claim": "Wyscout venue Rostov Arena, date 2 July 2018 (round of 16 per FIFA). Goals in the log before the move: Haraguchi 2H 139 s, Inui 395 s (Japan), Vertonghen 1435 s, Fellaini 1706 s (Belgium): 2-2. Shot at 2H 2925 s = 93:45, the 94th minute."
+  },
+  {
+   "id": "s3",
+   "text": "Courtois rolls it out to De Bruyne, who runs nearly a third of the pitch.",
+   "claim": "261447487 Hand pass (13,57)->(29,67); 261447488 K. De Bruyne 'Others on the ball / Acceleration' (29,67)->(58,53): 29 points of the 0-100 pitch length."
+  },
+  {
+   "id": "s4",
+   "text": "De Bruyne finds Meunier, Meunier plays it across, Lukaku touches it on, and Chadli scores.",
+   "pause_after": 0.6,
+   "claim": "261447493 De Bruyne pass (58,53)->(82,83); 261534737 T. Meunier pass (82,83)->(90,54); 261447495 R. Lukaku touch (90,54)->(91,42); 261447496 N. Chadli shot from (91,42), goal tag 101."
+  },
+  {
+   "id": "s5",
+   "text": "Over the match, Belgium took twenty-four shots to Japan's eight.",
+   "claim": "Wyscout 'Shot' events, whole match: Belgium 24, Japan 8 (prep stats shots_bel, shots_jpn)."
+  },
+  {
+   "id": "s6",
+   "text": "This one took five players and eight point eight seconds.",
+   "claim": "Players in the move: Courtois, De Bruyne, Meunier, Lukaku, Chadli; 2925.10 - 2916.27 = 8.83 s."
+  }
+ ],
+ "tail_s": 1.0,
+ "max_total_s": 34.0
+}

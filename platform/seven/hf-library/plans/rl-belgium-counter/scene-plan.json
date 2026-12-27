@@ -3,13 +3,27 @@
  "channel": "rival-lines",
  "layout": "portrait",
  "script": "script.json",
+ "note": "NEW plan (issue #43 acceptance 2): Belgium 3-2 Japan, World Cup 2018 round of 16, the 94th-minute counter. Only real logged Wyscout events are drawn.",
  "sources": [
   {
    "id": "wyscout",
-   "title": "Pappalardo et al. (2019), Scientific Data 6:236; figshare collection 4415000",
+   "title": "Pappalardo et al. (2019), A public data set of spatio-temporal match events in soccer competitions, Scientific Data 6:236; figshare collection 4415000",
    "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v2",
-   "publisher": "figshare",
+   "publisher": "figshare / Springer Nature",
    "licence": "CC BY 4.0"
+  },
+  {
+   "id": "fifa",
+   "title": "FIFA World Cup 2018, round of 16, Belgium 3-2 Japan, Rostov Arena, 2 July 2018",
+   "url": "https://www.fifa.com/",
+   "publisher": "FIFA",
+   "note": "round name; score, venue and date are also in the Wyscout match record"
+  },
+  {
+   "id": "commons",
+   "title": "Wikimedia Commons (photo found by file search; licence re-read from the Commons API at build time)",
+   "url": "https://commons.wikimedia.org/",
+   "publisher": "Wikimedia Commons"
   }
  ],
  "assets": {
@@ -17,49 +31,89 @@
    "kind": "wyscout",
    "source": "wyscout",
    "competition": "World_Cup",
-   "match": null,
-   "match_label": "Belgium - Japan"
+   "match": 2058007,
+   "expect_label": "Belgium - Japan, 3 - 2"
   },
   "chadli": {
    "kind": "commons",
-   "source": "wyscout",
-   "search": "Nacer Chadli 2018 World Cup",
+   "source": "commons",
+   "search": "Nacer Chadli",
    "shows": "Nacer Chadli"
-  },
-  "courtois": {
-   "kind": "commons",
-   "source": "wyscout",
-   "search": "Thibaut Courtois 2018",
-   "shows": "Thibaut Courtois"
   }
  },
  "football": {
   "asset": "wc",
   "attacking_team": "Belgium",
-  "events": [],
-  "discover_windows": [
+  "events": [
    {
-    "period": "2H",
-    "from": 2700,
-    "to": 3200
+    "id": 261447487,
+    "as": "hand",
+    "expect": {
+     "event": "Pass",
+     "player": "T. Courtois",
+     "team": "Belgium",
+     "period": "2H"
+    }
    },
    {
-    "period": "2H",
-    "from": 0,
-    "to": 1500
+    "id": 261447488,
+    "as": "run",
+    "expect": {
+     "event": "Others on the ball",
+     "player": "K. De Bruyne",
+     "team": "Belgium",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 261447493,
+    "as": "kdb",
+    "expect": {
+     "event": "Pass",
+     "player": "K. De Bruyne",
+     "team": "Belgium",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 261534737,
+    "as": "meu",
+    "expect": {
+     "event": "Pass",
+     "player": "T. Meunier",
+     "team": "Belgium",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 261447495,
+    "as": "luk",
+    "expect": {
+     "event": "Others on the ball",
+     "player": "R. Lukaku",
+     "team": "Belgium",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 261447496,
+    "as": "goal",
+    "expect": {
+     "event": "Shot",
+     "player": "N. Chadli",
+     "team": "Belgium",
+     "period": "2H"
+    }
+   }
+  ],
+  "complete": [
+   {
+    "team": "Belgium",
+    "from": 261447487,
+    "to": 261447496
    }
   ],
   "stats": [
-   {
-    "id": "pass_bel",
-    "team": "Belgium",
-    "metric": "pass_events"
-   },
-   {
-    "id": "pass_jpn",
-    "team": "Japan",
-    "metric": "pass_events"
-   },
    {
     "id": "shots_bel",
     "team": "Belgium",
@@ -72,5 +126,333 @@
    }
   ]
  },
- "scenes": []
+ "chrome": {
+  "colors": {
+   "a": "#e5484d",
+   "b": "#3d7bff"
+  },
+  "score": {
+   "a": {
+    "name": "BELGIUM",
+    "score": 2
+   },
+   "b": {
+    "name": "JAPAN",
+    "score": 2
+   },
+   "flip": {
+    "side": "a",
+    "to": 3
+   },
+   "clock_event": "hand",
+   "bump_at": [
+    "w:two@s2+0.3"
+   ]
+  },
+  "src": {
+   "text": "Positions: Wyscout public dataset (Pappalardo et al. 2019, CC BY 4.0). Each line is one logged event.",
+   "hide": [
+    [
+     "b:s4-0.15",
+     "b:s5+0.5"
+    ],
+    [
+     "b:s6-0.2",
+     null
+    ]
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "pitch",
+   "type": "pitch_board",
+   "beats": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "sources": [
+    "wyscout"
+   ],
+   "visual": "pitch under a camera; each line one logged Wyscout event, origin to destination",
+   "start": 0,
+   "end": "end",
+   "camera": [
+    {
+     "at": 0.05,
+     "until": "b:s3-0.35",
+     "pitch": [
+      22,
+      55
+     ],
+     "zoom": 1.12,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:s3-0.2",
+     "dur": 0.7,
+     "event": "hand",
+     "end": "from",
+     "zoom": 1.9,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "b:s3@0.3",
+     "until": "b:s3:e",
+     "event": "run",
+     "end": "mid",
+     "dy": -80,
+     "zoom": 1.3,
+     "ease": "power1.inOut"
+    },
+    {
+     "at": "b:s4-0.1",
+     "dur": 0.6,
+     "pitch": [
+      84,
+      62
+     ],
+     "zoom": 1.5,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "b:s4+0.5",
+     "until": "b:s5+0.25",
+     "pitch": [
+      88,
+      55
+     ],
+     "zoom": 1.62,
+     "ease": "none"
+    },
+    {
+     "at": "b:s5+0.1",
+     "dur": 0.9,
+     "full": true,
+     "zoom": 1.0,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:s5+1.0",
+     "until": "b:s6-0.2",
+     "full": true,
+     "frac_y": 0.45,
+     "zoom": 1.09,
+     "ease": "none"
+    },
+    {
+     "at": "b:s6",
+     "until": "end",
+     "full": true,
+     "frac_y": 0.42,
+     "zoom": 1.06,
+     "ease": "sine.inOut"
+    }
+   ],
+   "groups": [
+    {
+     "kind": "move",
+     "event": "hand",
+     "style": "gold",
+     "at": "w:rolls@s3",
+     "until": "b:s3@0.4",
+     "zone": {
+      "at": "b:s3",
+      "until": "b:s3@0.5",
+      "label": "Belgium's own half"
+     },
+     "from_label": {
+      "text": "{surname}",
+      "at": "b:s3+0.1"
+     },
+     "to_label": {
+      "event": "run"
+     }
+    },
+    {
+     "kind": "move",
+     "event": "run",
+     "style": "gold",
+     "at": "w:runs@s3",
+     "until": "b:s3:e",
+     "ball": true,
+     "measure": {
+      "y": 82,
+      "label": "{gain}% OF THE PITCH'S LENGTH",
+      "label_frac": 0.6,
+      "hide_at": "b:s4-0.2"
+     }
+    },
+    {
+     "kind": "sequence",
+     "at": "b:s4+0.15",
+     "until": "b:s4:e-0.1",
+     "slack": 0.4,
+     "items": [
+      {
+       "event": "kdb",
+       "style": "gold"
+      },
+      {
+       "event": "meu",
+       "style": "gold",
+       "label": "{surname}"
+      },
+      {
+       "event": "luk",
+       "style": "gold",
+       "label": "{surname}"
+      },
+      {
+       "event": "goal",
+       "style": "goaldash",
+       "to_goal": true,
+       "label": "{surname} · GOAL",
+       "label_primary": true,
+       "goal": {}
+      }
+     ]
+    }
+   ],
+   "timer": {
+    "from_event": "hand",
+    "to_event": "goal",
+    "label": "SECONDS FROM COURTOIS'S THROW",
+    "reshow_at": "b:s6"
+   },
+   "key": {
+    "items": [
+     {
+      "style": "gold",
+      "text": "logged Belgium event (shot: end point not logged)"
+     }
+    ]
+   },
+   "hide": [
+    {
+     "at": "b:s5+0.1",
+     "what": [
+      "timer",
+      "key",
+      "ball",
+      "labels"
+     ]
+    }
+   ],
+   "lines_opacity": [
+    [
+     "b:s5+0.1",
+     0.55
+    ],
+    [
+     "b:s6-0.2",
+     1
+    ],
+    [
+     "b:s6+1.0",
+     0.45
+    ]
+   ],
+   "sweep": {
+    "at": "b:s6-0.1",
+    "events": [
+     "hand",
+     "run",
+     "kdb",
+     "meu",
+     "luk",
+     "goal"
+    ]
+   }
+  },
+  {
+   "id": "title",
+   "type": "kinetic_headline",
+   "beats": [
+    "s1",
+    "s2"
+   ],
+   "sources": [
+    "fifa",
+    "wyscout"
+   ],
+   "start": 0,
+   "end": "b:s3-0.25",
+   "lines": [
+    "WORLD CUP",
+    "LAST 16, 2018"
+   ],
+   "subs": [
+    {
+     "text": "Belgium v Japan · Rostov Arena",
+     "at": 0.6
+    },
+    {
+     "text": "2 July 2018 · 2–2, 94th minute",
+     "at": "b:s2"
+    }
+   ]
+  },
+  {
+   "id": "stats",
+   "type": "stat_race",
+   "kind": "bars",
+   "beats": [
+    "s5"
+   ],
+   "sources": [
+    "wyscout"
+   ],
+   "start": "b:s5+0.2",
+   "end": "b:s6-0.3",
+   "title": "Shots, whole match",
+   "rows": [
+    {
+     "label": "BELGIUM",
+     "stat": "shots_bel",
+     "color": "a",
+     "from": "b:s5@0.3",
+     "to": "b:s5@0.6"
+    },
+    {
+     "label": "JAPAN",
+     "stat": "shots_jpn",
+     "color": "b",
+     "from": "b:s5@0.6",
+     "to": "b:s5:e+0.1"
+    }
+   ],
+   "foot": "Wyscout event log: every shot event, on target or not."
+  },
+  {
+   "id": "close",
+   "type": "end_card",
+   "beats": [
+    "s6"
+   ],
+   "sources": [
+    "commons",
+    "wyscout"
+   ],
+   "start": "b:s6+0.1",
+   "end": "end",
+   "photo": {
+    "image": "chadli",
+    "focus": "50% 15%"
+   },
+   "name": [
+    "NACER",
+    "CHADLI"
+   ],
+   "small": "SCORER, 3–2",
+   "result": {
+    "line1": "BELGIUM 3–2",
+    "line2": "Round of 16, 2 July 2018"
+   }
+  }
+ ]
 }

@@ -117,7 +117,7 @@ jobs:
           cp work/voice/words.json work/voice/voice.wav $O/ 2>/dev/null || true
           cp work/prep/prepared.json work/prep/provenance.json $O/ 2>/dev/null || true
           cp -r work/prep/text work/prep/football $O/ 2>/dev/null || true
-          if [ "$MODE" = prep ]; then mkdir -p $O/assets && cp work/prep/assets/* $O/assets/ 2>/dev/null || true; fi
+          mkdir -p $O/assets && cp work/prep/assets/* $O/assets/ 2>/dev/null || true
           if [ -f work/mix/film.mp4 ]; then cp work/mix/film.mp4 $O/$ID.mp4; cp work/mix/levels.json $O/ 2>/dev/null || true; fi
           cp work/hf/index.html work/hf/hf-plan.json work/hf/data.js $O/ 2>/dev/null || true
           printf '{"run_id":"%s","commit":"%s","plan":"%s","mode":"%s","renderer":"hyperframes@%s (self-hosted CLI)","gsap":"3.15.0 (vendored)","node":"%s"}\n' \
