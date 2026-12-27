@@ -191,6 +191,7 @@
   // B2 seventeen seconds: the logged chain to the goal, match-time counter, score flips
   tl.to(cam, Object.assign(camTo(...at(88, 60), 1.5), { duration: 0.6, ease: "power3.inOut" }), t3 - 0.1);
   tl.to(cam, Object.assign(camTo(...at(89, 58), 1.62), { duration: Math.max(1, t4 + 0.25 - (t3 + 0.5)), ease: "none" }), t3 + 0.5);
+  tl.to("#src", { opacity: 0, duration: 0.2 }, t3 - 0.15); tl.to("#src", { opacity: 1, duration: 0.3 }, t4 + 0.5);
   tl.fromTo("#timer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, t3);
   tl.fromTo("#key", { opacity: 0 }, { opacity: 1, duration: 0.3 }, t3 + 0.1);
   const chainDur = Math.max(1.8, (t4 - 0.35) - (t3 + 0.25)), st = chainDur / 7.5;
