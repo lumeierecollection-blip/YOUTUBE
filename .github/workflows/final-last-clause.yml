@@ -13,7 +13,7 @@ concurrency: { group: final-last-clause, cancel-in-progress: false }
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     env: { HF_VERSION: "0.10.75", HYPERFRAMES_SKIP_SKILLS: "1", HYPERFRAMES_NO_TELEMETRY: "1", DO_NOT_TRACK: "1" }
     steps:
       - uses: actions/checkout@v4
@@ -86,8 +86,10 @@ jobs:
           cp work/render-time.txt work/render.txt work/check.txt work-prep.txt $O/ || true
           mkdir -p $O/assets && cp work/hf/assets/*.png work/hf/assets/*.jpg $O/assets/
           printf '{"run_id":"%s","commit":"%s","renderer":"hyperframes@%s (self-hosted CLI, local mode)","node":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$HF_VERSION" "$(node -v)" > $O/run.json
+          du -ah $O | sort -h | tail -12
           bash platform/seven/seal.sh $O work/sealed TLC-FINAL-1
-          bash platform/seven/publish-data.sh work/sealed "final/the-last-clause/$GITHUB_RUN_ID" "tlc final run $GITHUB_RUN_ID (sealed)"
+          ls -la work/sealed
+          timeout 1200 bash platform/seven/publish-data.sh work/sealed "final/the-last-clause/$GITHUB_RUN_ID" "tlc final run $GITHUB_RUN_ID (sealed)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
