@@ -12,7 +12,12 @@
   "rate": "+0%",
   "why": "Natural rate (channel rule: voice speed never altered). Measured on this script on the runner (seven-lookup run 52026839489): 71 words, 2.50 words/s, about 29.9 s with gaps. en-GB-ThomasNeural returned the same audio as Ryan on this endpoint (waveform correlation 0.998, same length and pitch), so it is not a real alternative here."
  },
- "audio": {"music": false, "sfx": false, "ambience": false, "note": "Rival Lines: voice only unless separately approved (spec sections 3 and 9)."},
+ "audio": {
+  "music": false,
+  "sfx": false,
+  "ambience": false,
+  "note": "Rival Lines: voice only unless separately approved (spec sections 3 and 9)."
+ },
  "timing": {
   "within_beat_gap_s": 0.12,
   "between_beat_gap_s": 0.18,
@@ -21,17 +26,87 @@
  },
  "architecture": {
   "hook_type": "myth challenge (named figure + claim, no question)",
-  "beat_functions_in_order": ["hook", "context", "evidence", "reveal", "escalation", "payoff"],
+  "beat_functions_in_order": [
+   "hook",
+   "context",
+   "evidence",
+   "reveal",
+   "escalation",
+   "payoff"
+  ],
   "ending_pattern": "contrast sting: the idea versus the trophies; no CTA",
   "evidence_presentation": "photos of the named people where a free licence exists, original diagrams and cards for the law, the numbers, the results and the shapes"
  },
  "beats": [
-  {"id": "b1", "function": "hook", "sentences": ["Herbert Chapman gets credit for inventing the centre-back.", "The story has holes."], "facts": ["F1", "F9"]},
-  {"id": "b2", "function": "context", "sentences": ["In 1925, offside went from three defenders to two, and top-flight goals jumped by 511."], "facts": ["F2", "F3"]},
-  {"id": "b3", "function": "evidence", "sentences": ["Then Arsenal lost seven-nil at Newcastle, and captain Charlie Buchan said the centre-half must drop back."], "facts": ["F4", "F5"]},
-  {"id": "b4", "function": "reveal", "sentences": ["Two days later, Arsenal won four-nil at West Ham."], "facts": ["F6", "F7"]},
-  {"id": "b5", "function": "escalation", "sentences": ["Buchan claimed the idea, and historians say stoppers existed years before."], "facts": ["F8", "F9"]},
-  {"id": "b6", "function": "payoff", "sentences": ["The idea may not be Chapman's.", "The trophies were."], "facts": ["F9", "F10"]}
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "Herbert Chapman gets credit for inventing the centre-back.",
+    "The story has holes."
+   ],
+   "facts": [
+    "F1",
+    "F9"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "context",
+   "sentences": [
+    "In 1925, offside went from three defenders to two, and top-flight goals jumped by 511."
+   ],
+   "facts": [
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "evidence",
+   "sentences": [
+    "Then Arsenal lost seven-nil at Newcastle, and captain Charlie Buchan said the centre-half must drop back."
+   ],
+   "facts": [
+    "F4",
+    "F5"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "reveal",
+   "sentences": [
+    "Two days later, Arsenal won four-nil at West Ham."
+   ],
+   "facts": [
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "escalation",
+   "sentences": [
+    "Buchan claimed the idea, and historians say stoppers existed years before."
+   ],
+   "facts": [
+    "F8",
+    "F9"
+   ]
+  },
+  {
+   "id": "b6",
+   "function": "payoff",
+   "sentences": [
+    "The idea may not be Chapman's.",
+    "The trophies were."
+   ],
+   "facts": [
+    "F9",
+    "F10"
+   ]
+  }
  ],
- "revision": 0
+ "revision": 1,
+ "r1_note": "Review r0 (run 52028037115): pill overlays unreadable (stills.html stroke bug: canvas ignores lineWidth 0), honours timeline years 30 px from the edge (outside the 54 px safe margin), b6 statue silhouetted -> daylight statue photo."
 }

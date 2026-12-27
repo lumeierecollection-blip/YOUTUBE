@@ -220,7 +220,7 @@ def trophies():
     im, d = canvas()
     header(d, "HERBERT CHAPMAN'S ARSENAL", "WHAT THE NEW SHAPE WON")
     rows = [("1925", "ARSENAL ADOPT A THIRD BACK", GREY), ("1930", "FA CUP", YEL), ("1931", "LEAGUE CHAMPIONS", YEL), ("1933", "LEAGUE CHAMPIONS", YEL)]
-    x = 250; ytop = 560; step = 190
+    x = 330; ytop = 560; step = 190
     d.line([(x, ytop), (x, ytop + step * (len(rows) - 1))], fill=(70, 78, 92), width=8)
     for i, (yr, lab, col) in enumerate(rows):
         y = ytop + i * step
