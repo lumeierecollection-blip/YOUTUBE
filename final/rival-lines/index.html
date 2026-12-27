@@ -48,13 +48,18 @@
   .bar .fill { position: absolute; left: 0; top: 0; height: 62px; width: 460px; border-radius: 8px; transform-origin: 0 50%; }
   .bar .v { position: absolute; top: 4px; font: 900 48px Oswald, sans-serif; text-shadow: 0 2px 8px #000; }
   #stats .foot { font: 400 24px/32px Inter, sans-serif; color: rgba(255,255,255,0.85); }
-  #card { top: 520px; width: 680px; }
+  #share { top: 960px; width: 840px; }
+  #share .eyebrow { margin-bottom: 14px; }
+  #share .sbar { display: flex; height: 84px; border-radius: 12px; overflow: hidden; background: rgba(4,22,15,0.6); }
+  #share .seg { height: 84px; display: flex; align-items: center; padding: 0 18px; font: 900 40px Oswald, sans-serif; white-space: nowrap; overflow: hidden; }
+  #keep { margin-top: 6px; margin-bottom: 14px; font: 800 30px Inter, sans-serif; color: var(--gold); }
+  #card { top: 580px; width: 680px; }
   #photo { width: 290px; height: 290px; border-radius: 50%; overflow: hidden; border: 6px solid var(--gold); background: #000; }
   #photo img { width: 290px; height: 427px; object-fit: cover; object-position: 50% 0%; display: block; }
   #card .who { position: absolute; left: 320px; top: 60px; font: 900 64px/68px Oswald, sans-serif; }
   #card .who small { display: block; font: 700 26px Inter, sans-serif; color: var(--gold); letter-spacing: 0.1em; margin-top: 8px; }
-  #credit { top: 830px; font: 400 24px Inter, sans-serif; color: rgba(255,255,255,0.85); max-width: 660px; text-shadow: 0 2px 6px #000; }
-  #won { top: 880px; font: 900 132px/140px Oswald, sans-serif; text-shadow: 0 8px 30px rgba(0,0,0,0.55); }
+  #credit { top: 890px; font: 400 24px Inter, sans-serif; color: rgba(255,255,255,0.85); max-width: 660px; text-shadow: 0 2px 6px #000; }
+  #won { top: 950px; font: 900 132px/140px Oswald, sans-serif; text-shadow: 0 8px 30px rgba(0,0,0,0.55); }
   #won .line2 { display: block; font: 700 36px Inter, sans-serif; color: var(--gold); letter-spacing: 0.04em; }
 </style>
 </head>
@@ -80,13 +85,14 @@
       CROATIA<span class="chip" style="background:var(--cro)"></span><span id="clock"></span></div>
     <div id="src" class="t">Positions: Wyscout public dataset (Pappalardo et al. 2019, CC BY 4.0). Each line is one logged event.</div>
     <div id="title" class="t"><div class="w"><span id="tw1">WORLD CUP</span></div><div class="w"><span id="tw2">FINAL 2018</span></div><div class="sub" id="tsub">France v Croatia · Luzhniki, Moscow</div><div class="sub" id="tdate">15 July 2018 · France lead 2–1</div></div>
+    <div id="share" class="t"><div class="eyebrow">Who had the ball · share of open-play passes</div><div class="sbar"><div class="seg" id="segF" style="background:var(--fra)"></div><div class="seg" id="segC" style="background:var(--cro)"></div></div></div>
     <div id="halfTag" class="t eyebrow">France's own half</div>
     <div id="timer" class="t"><b id="tnum">0</b><i>SECONDS FROM POGBA'S PASS</i></div>
     <div id="key" class="t"><span><u></u>logged France event</span><span><em></em>logged Croatia touch</span><span><s></s>ball moved, route not logged</span></div>
     <div id="stats" class="t"><h3>Open-play passes, whole match</h3>
       <div class="row"><div class="n">CROATIA</div><div class="bar"><div class="fill" id="bc" style="background:var(--cro)"></div><div class="v" id="vc">0</div></div></div>
       <div class="row"><div class="n">FRANCE</div><div class="bar"><div class="fill" id="bf" style="background:var(--fra)"></div><div class="v" id="vf">0</div></div></div>
-      <div class="foot" id="sfoot"></div></div>
+      <div id="keep"></div><div class="foot" id="sfoot"></div></div>
     <div id="card" class="t"><div id="photo"><img id="pimg" src="assets/pogba.jpg" alt="Paul Pogba, 15 July 2018"></div><div class="who" id="who">PAUL<br>POGBA<small>SCORER, 3–1</small></div></div>
     <div id="credit" class="t"></div>
     <div id="won" class="t"><span id="won1">FRANCE 4–2</span><span class="line2" id="won2">World champions, 15 July 2018</span></div>
@@ -163,6 +169,9 @@
   document.getElementById("clock").textContent = "· " + D.clock.pass;
   document.getElementById("sfoot").textContent = `Wyscout event log. Every pass event, completed or not. Throw-ins, goal kicks, free kicks and corners are logged separately and not counted.`;
   document.getElementById("credit").textContent = D.photo.credit;
+  const shF = Math.round(100 * D.passes.France / (D.passes.France + D.passes.Croatia)), shC = 100 - shF;
+  document.getElementById("segF").textContent = "FRANCE " + shF + "%"; document.getElementById("segC").textContent = "CROATIA " + shC + "%";
+  document.getElementById("keep").textContent = "Croatia: " + shC + "% of the match's open-play passes";
 
   const camTo = (cx, cy, s) => { let x = 540 - s * cx, y = 960 - s * cy; x = Math.min(0, Math.max(1080 - WW * s, x)); y = Math.min(0, Math.max(1920 - WH * s, y)); return { x, y, scale: s }; };
   const at = (x, y) => P(x, y);
@@ -184,7 +193,12 @@
   tl.fromTo("#tw1", { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, 0.15);
   tl.fromTo("#tw2", { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, 0.32);
   tl.fromTo("#tsub", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45 }, 0.6);
-  tl.set("#halfTag,#timer,#key,#stats,#card,#credit,#won", { opacity: 0 }, 0);
+  tl.set("#halfTag,#timer,#key,#stats,#card,#credit,#won,#share,#keep", { opacity: 0 }, 0);
+  // hook: "far less of the ball" shown as each side's share of the match's open-play passes
+  tl.fromTo("#share", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4 }, t1 + 1.4);
+  tl.fromTo("#segF", { width: 0 }, { width: 840 * shF / 100, duration: 0.9, ease: "power2.out" }, t1 + 1.7);
+  tl.fromTo("#segC", { width: 0 }, { width: 840 * shC / 100, duration: 1.4, ease: "power2.out" }, t1 + 1.9);
+  tl.to("#share", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, t2 - 0.15);
   tl.fromTo("#tdate", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45 }, t2);
   tl.fromTo("#score", { scale: 1 }, { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0% 50%", immediateRender: false }, t2 + 0.9);
   B.forEach((s, i) => { const p = t2 + 0.2 + i * 0.32; show(s, p); fly(s, 0.3, p); ballGo(s, 0.3, p); });
@@ -204,8 +218,8 @@
   tl.to([ownTint, halfGlow, "#halfTag"], { opacity: 0, duration: 0.4 }, passAt + 0.5);
   pop(lMbappe, passAt + passDur - 0.15); pulse(rMbappe, passAt + passDur - 0.1, 80);
   show(G.b, passAt + passDur - 0.1); tl.fromTo(G.b.e, { attr: { x2: G.b.a } }, { attr: { x2: G.b.c }, duration: 0.4, immediateRender: false }, passAt + passDur - 0.1);
-  pop(lMeasure, passAt + passDur - 0.05);
-  tl.to([G.a.e, G.b.e, G.m.e, lMeasure], { opacity: 0, duration: 0.35 }, t4 + 0.15);
+  pop(lMeasure, passAt + passDur * 0.55);
+  tl.to([G.a.e, G.b.e, G.m.e, lMeasure], { opacity: 0, duration: 0.3 }, t4 - 0.35);
 
   // S4 seventeen seconds: the logged chain to the goal, match-time counter, score flips
   tl.to(cam, Object.assign(camTo(...at(88, 60), 1.5), { duration: 0.6, ease: "power3.inOut" }), t4 - 0.1);
@@ -230,7 +244,8 @@
 
   // S5 the whole match: pull back to the full pitch; definition first, then each count as it is spoken
   tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH / 2, 1.0), { duration: 0.9, ease: "power2.inOut" }), t5 + 0.1);
-  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH * 0.47, 1.05), { duration: Math.max(0.8, t6 - 0.2 - (t5 + 1.0)), ease: "none" }), t5 + 1.0);
+  const c2 = t6 + 0.42 * d6;
+  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH * 0.45, 1.09), { duration: Math.max(0.8, c2 - 0.2 - (t5 + 1.0)), ease: "none" }), t5 + 1.0);
   tl.to(["#timer", "#key", xMark, ball], { opacity: 0, duration: 0.3 }, t5 + 0.1);
   tl.to([lPogba, lMbappe, lGriez, lGoal], { opacity: 0, duration: 0.3 }, t5 + 0.1);
   tl.to("#lines", { opacity: 0.55, duration: 0.4 }, t5 + 0.1);
@@ -246,7 +261,8 @@
 
   // S6 the point: "Croatia kept the ball" on the Croatia bar; "France made seventeen seconds count": the move again, the 17.4 s, the scorer, the result
   tl.fromTo("#bc", { filter: "brightness(1)" }, { filter: "brightness(1.6)", duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t6 + 0.1);
-  const c2 = t6 + 0.42 * d6;
+  tl.fromTo("#keep", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, immediateRender: false }, t6 + 0.1);
+  tl.fromTo("#sfoot", { opacity: 1 }, { opacity: 0.35, duration: 0.3, immediateRender: false }, t6 + 0.1);
   tl.to("#stats", { opacity: 0, y: 40, duration: 0.3, ease: "power2.in" }, c2 - 0.3);
   tl.to("#lines", { opacity: 1, duration: 0.3 }, c2 - 0.2);
   const sweep = [S.pass, S.duel, S.p2, S.p3, S.shot].map(s => s.e);

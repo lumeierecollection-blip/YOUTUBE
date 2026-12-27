@@ -16,8 +16,8 @@
   .txt { position: absolute; }
   .big { font: 900 150px/0.95 Oswald, "DejaVu Sans Condensed", sans-serif; letter-spacing: 0.01em; text-shadow: 0 6px 24px rgba(0,0,0,0.55); }
   .big .f { color: #6f9bff; } .big .c { color: #ff6b70; } .big .v { color: #fff; font-size: 0.55em; vertical-align: middle; padding: 0 0.12em; }
-  .lab { font: 800 34px Inter, sans-serif; letter-spacing: 0.12em; color: #ffd23f; text-transform: uppercase; }
-  .won { font: 900 92px/1 Oswald, "DejaVu Sans Condensed", sans-serif; text-shadow: 0 6px 24px rgba(0,0,0,0.55); }
+  .lab { white-space: nowrap; font: 800 30px Inter, sans-serif; letter-spacing: 0.12em; color: #ffd23f; text-transform: uppercase; }
+  .won { white-space: nowrap; font: 900 80px/1 Oswald, "DejaVu Sans Condensed", sans-serif; text-shadow: 0 6px 24px rgba(0,0,0,0.55); }
   .photo { position: absolute; border-radius: 50%; overflow: hidden; border: 6px solid #ffd23f; background: #000; }
   .photo img { width: 100%; height: 147%; object-fit: cover; object-position: 50% 0%; display: block; }
   .cred { position: absolute; font: 400 15px Inter, sans-serif; color: rgba(255,255,255,0.8); }
@@ -26,7 +26,7 @@
 <body>
 <svg id="s"></svg>
 <div class="photo" id="ph"><img src="pogba.jpg" alt="Paul Pogba, 15 July 2018"></div>
-<div class="txt" id="tx"><div class="lab">Passes, whole match</div><div class="big"><span class="f" id="nf"></span><span class="v">v</span><span class="c" id="nc"></span></div><div class="won">FRANCE WON 4–2</div></div>
+<div class="txt" id="tx"><div class="lab">Open-play passes · France v Croatia</div><div class="big"><span class="f" id="nf"></span><span class="v">v</span><span class="c" id="nc"></span></div><div class="won">FRANCE WON 4–2</div></div>
 <div class="cred" id="cr"></div>
 <script>
 (function () {
@@ -58,7 +58,7 @@
   document.getElementById("cr").textContent = "Data: Wyscout public dataset, Pappalardo et al. 2019, CC BY 4.0 · " + D.photo.credit;
   const ph = document.getElementById("ph").style, tx = document.getElementById("tx").style, cr = document.getElementById("cr").style;
   if (V) {
-    Object.assign(ph, { left: "640px", top: "170px", width: "340px", height: "340px" });
+    Object.assign(ph, { left: "90px", top: "160px", width: "330px", height: "330px" });
     Object.assign(tx, { left: "70px", top: "1240px", padding: "28px 34px", background: "rgba(4,22,15,0.9)", borderRadius: "22px" });
     document.querySelector(".big").style.fontSize = "190px"; document.querySelector(".won").style.fontSize = "110px";
     Object.assign(cr, { left: "70px", top: "1860px", width: "940px" });
