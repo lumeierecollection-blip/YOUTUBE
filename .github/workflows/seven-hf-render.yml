@@ -17,7 +17,7 @@ on:
         default: 'full'
 permissions:
   contents: write   # publish-data.sh pushes the sealed outputs to the seven-data branch
-concurrency: { group: seven-hf-render-${{ github.ref }}, cancel-in-progress: false }
+concurrency: { group: "seven-hf-render-${{ github.ref }}", cancel-in-progress: false }
 env:
   HF_VERSION: "0.10.75"
   HYPERFRAMES_NO_TELEMETRY: "1"
