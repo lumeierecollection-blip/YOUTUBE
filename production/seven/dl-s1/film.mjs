@@ -344,7 +344,12 @@ function sceneG(ctx, t, d, S, pen) {                 // anchor on yourself, adju
 // ------------------------------------------------------------------ film
 const FILM = {
   name: "dl-s1", W, H, fps: FPS, dur: DUR, out: process.env.DL_OUT || path.join(HERE, "work/out"), background: "#1E1A17", sheetScale: +(process.env.SHEET_SCALE || .3), crf: 17,
-  setup() {
+  setup(ctx) {
+    // The harness reads every frame with ctx.getImageData(0, 0, W, H); in @napi-rs/canvas that ImageData's native memory is not
+    // reclaimed (measured: ~2.6 GB after 300 full frames, OOM on a runner). canvas.data() returns the same RGBA bytes as a copy
+    // that is freed normally, so full-frame reads are routed through it. Partial reads keep the original method.
+    if (ctx && ctx.canvas && typeof ctx.canvas.data === "function") { const orig = ctx.getImageData.bind(ctx);
+      ctx.getImageData = (x0, y0, w, h) => (x0 === 0 && y0 === 0 && w === W && h === H) ? { data: ctx.canvas.data() } : orig(x0, y0, w, h); }
     const wall = plaster(W, H, "#3A332C", "#1F1B18", 9);
     return {
       wall, room: roomSet(), beamA: beamTex(70, 330, 1600), beamR: beamTex(80, 260, 1700), beamG: beamTex(60, 300, 2000), finish: filmFinish(W, H, { grain: .1, flicker: .015, vignette: .32 }),
@@ -357,7 +362,9 @@ const FILM = {
   },
   frame(ctx, t, i, S) {
     const d = exposure(t, [{ at: 0, on: 2 }], FPS);     // drawings on twos; light, camera and guides on ones
-    const pen = new Pen(ctx);
+    // one Pen for the whole film (a Pen per frame allocates a native grain canvas each time -> OOM); marks stay seeded by name
+    const pen = S.pen && S.pen.ctx === ctx ? S.pen : (S.pen = new Pen(ctx));
+    if (globalThis.gc && i % 6 === 0) globalThis.gc();   // native canvas objects (gradients, paths) are invisible to V8's heap pressure
     if (t < CUT.B) sceneA(ctx, t, d, S, pen);
     else if (t < CUT.C) sceneB(ctx, t, d, S, pen);
     else if (t < CUT.D) {                              // walking in

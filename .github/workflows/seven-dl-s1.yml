@@ -62,7 +62,7 @@ jobs:
         run: |
           node "$P/film.mjs" verify
           SHEET_SCALE=.25 node "$P/film.mjs" sheet 0.5,3,6,9,12,15,18,21,24,27,30,32 && mv work/out/sheet.png work/review/storyboard-sheet.png
-          node "$P/film.mjs" render
+          node --expose-gc "$P/film.mjs" render
           node "$P/film.mjs" thumb
           ls -la work/out
       - name: Voice-only mix to -18 LUFS (two-pass loudnorm, TP -1.5) and mux
