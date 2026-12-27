@@ -46,7 +46,7 @@ const END = WORDS[WORDS.length - 1].end;
 const T = {
   half: at0("half"), noticed: at0("noticed"), psych: at0("psychologists"), cornell: at0("cornell"), pulled: at0("pulled"), embarr: at0("embarrassing"),
   manilow: at0("manilow"), walked: at0("walked"), seated: at0("seated"), after: at0("afterwards"), guessed: at0("guessed"), fortysix: at0("fortysix"),
-  only: at0("only"), twentythree: at0("twentythree"), face: at0("face"), halfB: at0("half", 1), expl: at0("why"),   // DL-S1 final (#41): the explanation shot starts on "Why?" anchor: at0("anchor"), vivid: at0("vivid"),
+  only: at0("only"), twentythree: at0("twentythree"), face: at0("face"), halfB: at0("half", 1), expl: at0("why"), anchor: at0("anchor"), vivid: at0("vivid"),   // DL-S1 final (#41): the explanation shot starts on "Why?"
   adjust: at0("adjust"), enough: at0("enough"), everyone: at0("everyone"), so: at0("so"), someone: at0("someone"), just: at0("just"), many: at0("many"), insists: at0("insists"),
 };
 const DUR = Math.min(34.6, END + 1.0);
@@ -310,7 +310,7 @@ function sceneG(ctx, t, d, S, pen) {                 // anchor on yourself, adju
   beam(ctx, S.beamG, 300, -40, 1960, .33);
   label(ctx, "ANCHOR, THEN ADJUST", 540, 300, { size: 58, font: "DLSerif", rev: win(t, CUT.G + .05, .6), track: 1 });
   const sx = 790, yTop = 520, yBot = 1380, yOf = (p) => lerp(yBot, yTop, p / 100);
-  const k0 = win(t, CUT.G + .2, .5);
+  const k0 = win(t, CUT.G + .2, Math.max(.5, T.anchor - CUT.G - .6));   // the scale draws on until the anchor line (no held frame after "Why?")
   // the scale
   ctx.save(); ctx.globalAlpha = k0; line(ctx, [[sx, yBot], [sx, lerp(yBot, yTop, eOut(k0))]], 4, CREAM);
   for (const p of [0, 25, 50, 75, 100]) { line(ctx, [[sx - 16, yOf(p)], [sx + 16, yOf(p)]], 3, CREAM); label(ctx, `${p}%`, sx + 28, yOf(p) + 12, { size: 30, align: "left", alpha: k0 }); }
