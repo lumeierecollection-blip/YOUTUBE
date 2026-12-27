@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "request_id": "2026-12-28-hidden-past-evening",
+  "channel": "hidden-past",
+  "format": "short",
+  "slot": { "date": "2026-12-28", "kind": "evening" },
+  "topic_id": "caprivi-strip-victoria-falls-myth",
+  "topic": "The Caprivi Strip (Namibia) and the Victoria Falls myth",
+  "route": "hidden-past-geo",
+  "files": {
+    "script": "script.json",
+    "evidence": "evidence.md",
+    "route_spec": { "geo_spec": "geo-spec.json", "plan_events": "plan-events.json", "assets": "assets.json", "packaging": "packaging.json" }
+  },
+  "sources": [
+    { "id": "F2", "title": "Anglo-German Treaty (Heligoland-Zanzibar Treaty), 1 July 1890", "publisher": "German History in Documents and Images (GHI Washington)", "url": "https://germanhistorydocs.org/en/wilhelmine-germany-and-the-first-world-war-1890-1918/anglo-german-treaty-heligoland-zanzibar-treaty-july-1-1890" },
+    { "id": "F7", "title": "Memorial of the Republic of Namibia, Kasikili/Sedudu Island (Botswana/Namibia), 28 Feb 1997", "publisher": "International Court of Justice", "url": "https://icj-cij.org/sites/default/files/case-related/98/8574.pdf" },
+    { "id": "F11", "title": "Kasikili/Sedudu Island (Botswana/Namibia)", "publisher": "International Court of Justice", "url": "https://icj-cij.org/node/104327" },
+    { "id": "F1", "title": "Caprivi: IRIN background report, 31 Mar 1999", "publisher": "IRIN (UN OCHA) / The New Humanitarian", "url": "https://www.thenewhumanitarian.org/news/1999/03/31/caprivi-irin-background-report-caprivi-strip" },
+    { "id": "F5", "title": "1911 Encyclopaedia Britannica, Zambezi", "publisher": "Wikisource", "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Zambezi" },
+    { "id": "F6", "title": "J. Arrowsmith, Map to illustrate Dr. Livingstone's Route across Africa (1857)", "publisher": "Stanford University Libraries", "url": "https://purl.stanford.edu/kp844pk3662" },
+    { "id": "F4", "title": "Caprivi Strip (popular account, cited as the claim questioned)", "publisher": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Caprivi_Strip" }
+  ],
+  "upload": {
+    "title": "[TEST private] Why Namibia Has This Strange Arm",
+    "description": "TEST upload by the seven-channel orchestrator (issue #44). Private test copy of the approved HP-S3b inputs; not for release. The owner can delete it.\n\nNamibia's Caprivi Strip came from the Anglo-German treaty of 1 July 1890 (Art. III: free access to the Zambezi by a strip at least 20 English miles wide). Sources: Anglo-German Treaty, 1 July 1890 (GHDI, GHI Washington); Memorial of the Republic of Namibia, Kasikili/Sedudu Island, ICJ, 28 Feb 1997, paras 98-100; IRIN/UN OCHA background report, 31 Mar 1999; Encyclopaedia Britannica 1911, 'Zambezi'.\nImagery: NASA EOSDIS GIBS / Worldview (Landsat WELD, NASA/USGS). Map data: Natural Earth. Map: J. Arrowsmith (1857), Stanford University Libraries, public domain.",
+    "tags": ["test"],
+    "category": "27"
+  },
+  "test": true,
+  "notes": "End-to-end orchestrator test (issue #44): HP-S3b inputs from seven/hidden-past-s1 949cf48, unchanged except this request. One private upload to Hidden Past is allowed by the brief."
+}

@@ -1,0 +1,109 @@
+{
+ "video_id": "HP-S3b",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "reference_id": "Hidden Past Shorts formula (4 references), research/reference-library/hidden-past/shorts/FORMULA.md",
+ "reference_role": "structure only (FORMULA.md): one map claim in the first sentence, background, the popular answer, one reveal (the falls were on the map decades earlier; Namibia argued the negotiators knew), short payoff, no recap, no CTA; continuous satellite-map animation; captions on every speech frame. Continuity rules: platform/seven/SCRIPT-STANDARD.md (seven-channel/setup).",
+ "subject": "The Caprivi Strip (Namibia) and the Victoria Falls myth",
+ "title_draft": "Why Namibia Has This Strange Arm",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "why": "Locked Hidden Past voice (HP-S3 audition, run 52027488360, measurements only). Same voice and rate as the delivered HP-S3 cut; no new audition."
+ },
+ "music": {
+  "enabled": false,
+  "note": "No music bed (owner rule 2026-12-25). Voice-led; two original whooshes, only on the two largest map moves (pull-out to the continent, dive to the falls)."
+ },
+ "timing": {
+  "within_beat_gap_s": 0.1,
+  "between_beat_gap_s": 0.16,
+  "tail_s": 0.9,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "map claim with a concrete place, name and number (Namibia, Caprivi Strip, 450 km); the central question 'why does this arm exist?' is implied and matches the title",
+  "central_question": "Why does Namibia have this arm, and was it a German blunder about Victoria Falls?",
+  "beat_functions_in_order": [
+   "hook",
+   "background",
+   "popular_answer",
+   "reveal_evidence",
+   "reveal_attributed_argument",
+   "payoff"
+  ],
+  "ending_pattern": "payoff from the primary text (Art. III: access to the Zambezi), with German motives labelled as debated; no recap, no CTA"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "function": "hook",
+   "sentences": [
+    "Namibia has a strange arm: the Caprivi Strip, 450 kilometers long."
+   ],
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "id": "b2",
+   "function": "background",
+   "sentences": [
+    "In 1890, Germany, then ruling Namibia, traded territory with Britain and got this corridor to the Zambezi River."
+   ],
+   "facts": [
+    "F9",
+    "F2",
+    "F10",
+    "F3"
+   ]
+  },
+  {
+   "id": "b3",
+   "function": "popular_answer",
+   "sentences": [
+    "The popular story: Germany wanted a river route east, not knowing Victoria Falls blocked the way."
+   ],
+   "facts": [
+    "F4",
+    "F5"
+   ]
+  },
+  {
+   "id": "b4",
+   "function": "reveal_evidence",
+   "sentences": [
+    "But explorer David Livingstone's maps showed the falls by 1857."
+   ],
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "id": "b5",
+   "function": "reveal_attributed_argument",
+   "sentences": [
+    "In 1997, disputing a river island with Botswana at the UN's top court, Namibia argued the negotiators knew about the falls."
+   ],
+   "facts": [
+    "F11",
+    "F12",
+    "F7"
+   ]
+  },
+  {
+   "id": "b6",
+   "function": "payoff",
+   "sentences": [
+    "Whatever Germany hoped, the strip's stated purpose was access to the river."
+   ],
+   "facts": [
+    "F3",
+    "F8"
+   ]
+  }
+ ],
+ "revision": 0,
+ "s3b_note": "HP-S3b = HP-S3 visual system (geo page, imagery, components, look) re-planned to a rewritten script (owner 2026-12-27: approved visuals; script felt disconnected). Script changes: background first (German South West Africa, 1890 treaty that also traded Heligoland), length said once, popular story then evidence, the ICJ case explained (river-island dispute with Botswana), payoff from the treaty text."
+}
