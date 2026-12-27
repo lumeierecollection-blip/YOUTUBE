@@ -5,7 +5,7 @@ name: seven-hf-render
 # Self-hosted HyperFrames CLI 0.10.75 (Apache-2.0) and vendored GSAP 3.15.0. Free tools only. Never scheduled; uploads nothing.
 on:
   push:
-    branches: [seven/hf-library]
+    branches: [seven/hf-library, seven/am-2026-12-28-hf]
     paths: ['platform/seven/hf-library/**', '.github/workflows/seven-hf-render.yml']
   workflow_dispatch:
     inputs:

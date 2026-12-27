@@ -1,0 +1,25 @@
+{
+ "id": "rl-mbappe-argentina",
+ "channel": "rival-lines",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "PREP (discovery) for the 7 AM 2026-12-28 Short: France 4-3 Argentina, World Cup 2018 round of 16.",
+ "sources": [
+  {"id": "wyscout", "title": "Pappalardo et al. (2019), A public data set of spatio-temporal match events in soccer competitions, Scientific Data 6:236; figshare collection 4415000", "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v2", "publisher": "figshare / Springer Nature", "licence": "CC BY 4.0"}
+ ],
+ "assets": {
+  "wc": {"kind": "wyscout", "source": "wyscout", "competition": "World_Cup", "match_label": "France - Argentina, 4 - 3"},
+  "mbappe": {"kind": "commons", "source": "wyscout", "search": "Kylian Mbappé 2018", "shows": "Kylian Mbappe"}
+ },
+ "football": {
+  "asset": "wc",
+  "attacking_team": "France",
+  "events": [],
+  "discover_windows": [{"period": "1H", "from": 400, "to": 900}, {"period": "2H", "from": 0, "to": 1500}],
+  "stats": [
+   {"id": "shots_fra", "team": "France", "metric": "shots"},
+   {"id": "shots_arg", "team": "Argentina", "metric": "shots"}
+  ]
+ },
+ "scenes": []
+}
