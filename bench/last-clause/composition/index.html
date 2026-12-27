@@ -238,7 +238,7 @@
   pop(nB, C.node3);
   // Courthouse photo: card slides in, the photo inside moves slower (parallax).
   const card = add(tli, `<div class="card" style="left:${TX}px;top:${NB + 100}px;width:800px;height:330px"><img src="${B.court.src}" style="width:880px;left:-40px;top:-180px"></div>`);
-  const credit = add(tli, `<div class="mono abs" data-layout-ignore style="left:${TX}px;top:${NB + 440}px;font-size:20px;color:rgba(200,205,215,.7);white-space:nowrap">${B.court.credit.slice(0, 78)}</div>`);
+  const credit = add(tli, `<div class="mono abs" data-layout-ignore style="left:${TX}px;top:${NB + 440}px;width:780px;font-size:20px;line-height:1.3;color:rgba(200,205,215,.7);white-space:normal">${B.court.credit}</div>`);
   tl.from(card, { x: 420, opacity: 0, duration: 0.55, ease: "power3.out" }, C.node3 + 0.05);
   tl.fromTo(card.querySelector("img"), { x: 90, scale: 1.12 }, { x: 0, scale: 1.0, duration: TOTAL - C.node3, ease: "none" }, C.node3 + 0.05);
   tl.from(credit, { opacity: 0, duration: 0.3 }, C.node3 + 0.3);
@@ -296,10 +296,10 @@
   const s2 = add(ui, `<div class="src">SOURCES: STIPULATED ORDER (US GOV. WORK); ASSOCIATED PRESS</div>`);
   tl.to(s2, { opacity: 1, duration: 0.3 }, T1);
 
-  // Closing beat: the camera pushes onto the stamped no-admission line (the case ends on the clause, not on the number).
+  // Closing beat: everything but the order fades back and the stamped no-admission line pushes forward (the case ends on the clause).
   tl.to([yr], { opacity: 0, duration: 0.3 }, C.scroll[0]);
   tl.to([nB.d, nB.dt, nB.tt, card, credit, "#spine"], { opacity: 0.12, duration: 0.6, ease: "sine.inOut" }, C.stamp + 0.45);
-  tl.to("#scene", { scale: 1.06, x: 0, y: -100, transformOrigin: "50% 70%", duration: TOTAL - C.stamp - 0.5, ease: "power2.inOut" }, C.stamp + 0.45);
+  tl.to([ocard, stamp], { scale: 1.03, transformOrigin: "50% 50%", duration: TOTAL - C.stamp - 0.5, ease: "power2.inOut" }, C.stamp + 0.45);
 
   // ---------- Captions: 2-3 words, one yellow keyword ----------
   const caps = document.getElementById("caps");
