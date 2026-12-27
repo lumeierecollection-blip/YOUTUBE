@@ -10,7 +10,7 @@ Usage: build.py TEMPLATE_DIR SRC_DIR OUT_DIR [NARRATION_JSON]   (OUT_DIR must al
 import json, os, pathlib, re, shutil, sys
 
 MAX_S = 35.0    # Shorts hard limit (rendered)
-TAIL_S = 1.0
+TAIL_S = 0.9
 
 # phrases drawn on each page: name -> (page, phrase searched in the PDF by prep.py, which occurrence: "all" lines or "first" line)
 PHRASES = {
