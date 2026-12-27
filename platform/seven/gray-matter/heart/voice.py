@@ -32,8 +32,11 @@ def sh(*a):
 def dur(path):
     return float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path).strip())
 
-def tts_text(s):
-    return s.get("tts", s["text"]).replace("lub-dub", "lub dub")
+def tts_text(s, engine="edge-tts"):
+    t = s.get("tts", s["text"]).replace("lub-dub", "lub dub")
+    if engine == "kokoro":  # misaki inline phonemes: an ASR test heard Kokoro's default "aortic" as "yordic"
+        t = t.replace("aortic", "[aortic](/eɪˈɔɹtɪk/)")
+    return t
 
 async def _edge(voice, text, path, rate):
     import edge_tts
@@ -85,7 +88,7 @@ def build(c):
     parts.append(lead)
     raws = [os.path.join(d, f"{s['id']}.raw" + (".mp3" if c["engine"] == "edge-tts" else ".wav")) for s in S["sentences"]]
     if c["engine"] == "kokoro":
-        kokoro_batch(c["voice"], [[tts_text(s), r] for s, r in zip(S["sentences"], raws)])
+        kokoro_batch(c["voice"], [[tts_text(s, "kokoro"), r] for s, r in zip(S["sentences"], raws)])
     for i, s in enumerate(S["sentences"]):
         raw = raws[i]
         if c["engine"] == "edge-tts":

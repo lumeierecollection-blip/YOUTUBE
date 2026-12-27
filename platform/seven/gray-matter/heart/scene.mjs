@@ -74,8 +74,8 @@ export function heartModel(t, T) {
   const sl = clamp(1 - slOpen + slClose);
   const eject = clamp(slOpen - slClose * 1.2);
   const fill = clamp(avOpen);
-  const backAV = clamp(ease((t - K.pushBack) / 0.5) - avClose * 0.9);
-  const backSL = clamp(ease((t - K.fallBack) / 0.5) - slClose * 0.9);
+  const backAV = clamp(ease((t - K.pushBack) / 0.5) * (1 - avClose) * (1 - squeezeDown));
+  const backSL = clamp(ease((t - K.fallBack) / 0.5) * (1 - slClose));
   let phase = "Relaxed · filling";
   if (squeeze > 0.05 && av < 0.95) phase = "Ventricles contracting";
   if (av >= 0.95 && sl > 0.5 && squeeze > 0.5) phase = "AV valves shut · S1";
@@ -150,7 +150,7 @@ const VALVES = {
   aortic: { c: [18, -118], half: 10.5, kind: "sl", dir: -1, side: "left" },
 };
 function sectionGeometry(squeeze) {
-  const k = 1 - 0.16 * squeeze;
+  const k = 1 - 0.2 * squeeze;
   return {
     RA: { c: [-62, -44], rx: 30, ry: 31, rot: 0.1 },
     LA: { c: [58, -56], rx: 31, ry: 22, rot: -0.1 },
@@ -178,6 +178,9 @@ function drawSection(box, t, T, M, opts = {}) {
   out += chan([[30, 20], [22, -40], [18, -110], [18, -144]], 17, "#C9B5B1");
   out += chan([[-34, 18], [-20, -40], [-15, -100], [-15, -138]], 12.5, blood.right);
   out += chan([[30, 20], [22, -40], [18, -110], [18, -144]], 14.5, blood.left);
+  // venous inflow into the atria (superior vena cava -> RA, pulmonary veins -> LA)
+  out += chan([[-76, -88], [-68, -62]], 11, blood.right);
+  out += chan([[98, -65], [72, -58]], 10, blood.left);
   // AV orifices
   out += chan([[-60, -30], [-56, 10]], 30, blood.right);
   out += chan([[56, -44], [50, -8]], 26, blood.left);
@@ -210,11 +213,11 @@ function leaflets(name, v, S, shut, hot) {
   // two leaflets hinged at the annulus ends; open = swung along the flow, shut = meeting in the middle
   const [cx, cy] = v.c, h = v.half;
   const flowDir = v.kind === "av" ? 1 : -1; // av: blood flows down (+y) when open; sl: blood flows up (-y)
-  const len = h * 1.08;
+  const len = h * 1.12;
   const openAng = Math.PI / 2 * 0.86, shutAng = v.kind === "av" ? -0.18 : -0.32; // shut leaflets bow back against the flow
   const a = lerp(openAng, shutAng, shut);
   const col = hot > 0.01 ? PAL.teal : PAL.ink;
-  const wdt = 5 + hot * 4;
+  const wdt = 7.5 + hot * 4;
   let out = "";
   for (const s of [-1, 1]) {
     const hx = cx + s * h, hy = cy;
@@ -226,7 +229,7 @@ function leaflets(name, v, S, shut, hot) {
   }
   if (hot > 0.01) {
     const c = S([cx, cy]);
-    out = `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(h * 6.2)}" ry="${f1(h * 3.4)}" fill="${PAL.teal}" opacity="${f1(hot * 16) / 100}"/>` + out;
+    out = `<ellipse cx="${f1(c[0])}" cy="${f1(c[1])}" rx="${f1(h * 6.2)}" ry="${f1(h * 3.4)}" fill="${PAL.teal}" opacity="${f1(hot * 11) / 100}"/>` + out;
   }
   return out;
 }
@@ -252,6 +255,8 @@ function particles(S, t, M, g) {
   };
   out += stream([[-46, 40], [-34, 10], [-20, -40], [-15, -100], [-15, -138]], PAL.blue, M.eject, 0.9);
   out += stream([[44, 50], [30, 10], [22, -40], [18, -110], [18, -144]], PAL.red, M.eject, 0.9);
+  out += stream([[-76, -88], [-68, -62], [-62, -44]], PAL.blue, 0.85, 0.55, 4);
+  out += stream([[98, -65], [72, -58], [58, -56]], PAL.red, 0.85, 0.55, 4);
   out += stream([[-64, -60], [-60, -30], [-56, 8], [-46, 40]], PAL.blue, Math.max(M.fill, 0), 0.7, 6);
   out += stream([[60, -64], [56, -44], [50, -8], [44, 40]], PAL.red, Math.max(M.fill, 0), 0.7, 6);
   return out;
@@ -264,10 +269,10 @@ const PLANE = {
   tricuspid: { c: [-48, 24], r: 23, n: 3, rot: -0.3, side: "right" },
   mitral: { c: [40, 24], r: 21, n: 2, rot: 0.25, side: "left" },
 };
-function drawValvePlane(box, t, shutAV, shutSL, hot = {}) {
+function drawValvePlane(box, t, shutAV, shutSL, hot = {}, cam = { azimuth: 90, elevation: 52 }) {
   const plateRing = wob([-6, -4], 84, 66, 0, 0.05, 48, 0.05, 1.3);
   const pts = plateRing.map(([x, y]) => [x, y, 0]); for (const v of Object.values(PLANE)) for (const p of circleRing(v.c[0], v.c[1], v.r + 6, 24)) pts.push([p[0], p[1], 0], [p[0], p[1], 6]);
-  const P = fitProjection(pts, box.w, box.h, { pad: 20, azimuth: 90, elevation: 52 });
+  const P = fitProjection(pts, box.w, box.h, { pad: 20, azimuth: cam.azimuth, elevation: cam.elevation });
   P.origin = [P.origin[0] + box.x, P.origin[1] + box.y];
   let out = "";
   // the fibrous skeleton the rings sit in (one blob plate)
@@ -394,8 +399,13 @@ export function captionChunks(T) {
   const out = [];
   for (const s of T.sentences) {
     const words = s.text.split(" "); const chunks = []; let line = "";
-    for (const w of words) { if (`${line} ${w}`.trim().length > 26) { chunks.push(line); line = w; } else line = `${line} ${w}`.trim(); }
+    const n = Math.ceil(s.text.length / 26), target = s.text.length / n;
+    for (const w of words) {
+      const next = `${line} ${w}`.trim();
+      if (line && (next.length > 26 || (line.length >= target * 0.9 && chunks.length < n - 1))) { chunks.push(line); line = w; } else line = next;
+    }
     if (line) chunks.push(line);
+    if (chunks.length > 1 && chunks[chunks.length - 1].length <= 9 && (chunks[chunks.length - 2] + " " + chunks[chunks.length - 1]).length <= 28) chunks.splice(-2, 2, chunks[chunks.length - 2] + " " + chunks[chunks.length - 1]);
     const total = chunks.reduce((a, c) => a + c.length + 1, 0);
     let t0 = s.start;
     for (const c of chunks) { const d = ((c.length + 1) / total) * (s.end - s.start); out.push({ text: c, from: t0, to: t0 + d, sid: s.id }); t0 += d; }
@@ -405,7 +415,7 @@ export function captionChunks(T) {
 function captions(t, T, chunks) {
   const cur = chunks.find((c) => t >= c.from && t < c.to + 0.12) || null;
   if (!cur) return "";
-  return `<rect x="56" y="1340" width="${Math.min(890, cur.text.length * 31 + 50)}" height="104" rx="12" fill="${PAL.ink}"/>` + text(82, 1414, cur.text, { size: 58, weight: 700, fill: "#FFFFFF", id: "caption" });
+  return `<rect x="56" y="1340" width="${Math.min(884, cur.text.length * 29.5 + 56)}" height="100" rx="12" fill="${PAL.ink}"/>` + text(82, 1411, cur.text, { size: 54, weight: 700, fill: "#FFFFFF", id: "caption" });
 }
 
 /* ---------- scenes ---------- */
@@ -447,9 +457,9 @@ export function frameSvg(t, T, { chunks = captionChunks(T), thumb = null } = {})
     kicker = "ANATOMY"; title = "Four one-way valves"; fig = "Fig 3"; ctitle = "Valve plane, from above"; src = SRC.nhlbi;
     const cyc = (sc.u % 1.6) / 1.6;
     const shutAV = ramp(sc.p, 0.15, 0.4), shutSL = 1 - ramp(sc.p, 0.45, 0.7) * 0.85;
-    const V = drawValvePlane({ x: inner.x, y: inner.y + 30, w: inner.w, h: inner.h - 60 }, t, shutAV, shutSL, { tricuspid: shutAV, mitral: shutAV });
+    const V = drawValvePlane({ x: inner.x, y: inner.y + 30, w: inner.w, h: inner.h - 60 }, t, shutAV, shutSL, { tricuspid: shutAV, mitral: shutAV }, { azimuth: 96 - 16 * ease(sc.p), elevation: 50 + 10 * ease(sc.p) });
     body += `<g opacity="${f1(fadeIn * 100) / 100}">${V.svg}</g>`;
-    const L = [["pulmonary", "PULMONARY", 120, 520, "start"], ["aortic", "AORTIC", 940, 520, "end"], ["tricuspid", "TRICUSPID", 110, 1080, "start"], ["mitral", "MITRAL", 950, 1080, "end"]];
+    const L = [["pulmonary", "PULMONARY", 120, 520, "start"], ["aortic", "AORTIC", 940, 520, "end"], ["tricuspid", "TRICUSPID", 110, 1080, "start"], ["mitral", "MITRAL", 930, 1080, "end"]];
     L.forEach(([k, s, x, y, a], i) => { body += label(V.anchor[k], x, y, s, { op: ramp(sc.p, 0.05 + i * 0.12, 0.2 + i * 0.12), anchor: a, size: 30 }); });
     readout = "4 valves · blood moves one way";
     void cyc;
@@ -465,9 +475,9 @@ export function frameSvg(t, T, { chunks = captionChunks(T), thumb = null } = {})
     const lab = (k, s, x, y, a, op, hot) => label(X.anchor[k], x, y, s, { op, anchor: a, hot, size: 26 });
     if (id === "s4" || id === "s5") {
       body += lab("tricuspid", "TRICUSPID", 92, X.anchor.tricuspid[1] + 120, "start", ramp(t, K.avShut - 0.3, K.avShut), true);
-      body += lab("mitral", "MITRAL", 990, X.anchor.mitral[1] + 150, "end", ramp(t, K.avShut - 0.1, K.avShut + 0.2), true);
+      body += lab("mitral", "MITRAL", 930, X.anchor.mitral[1] + 150, "end", ramp(t, K.avShut - 0.1, K.avShut + 0.2), true);
       body += lab("RV", "RIGHT VENTRICLE", 92, X.anchor.RV[1] + 170, "start", ramp(t, K.contract - 0.2, K.contract + 0.3) * (1 - ramp(t, K.avShut - 0.4, K.avShut - 0.1)), false);
-      body += lab("LV", "LEFT VENTRICLE", 990, X.anchor.LV[1] + 150, "end", ramp(t, K.contract - 0.2, K.contract + 0.3) * (1 - ramp(t, K.avShut - 0.4, K.avShut - 0.1)), false);
+      body += lab("LV", "LEFT VENTRICLE", 930, X.anchor.LV[1] + 150, "end", ramp(t, K.contract - 0.2, K.contract + 0.3) * (1 - ramp(t, K.avShut - 0.4, K.avShut - 0.1)), false);
       kicker = id === "s4" ? "STEP 1 · VENTRICLES CONTRACT" : "FIRST SOUND · S1"; title = id === "s4" ? "Tricuspid + mitral shut" : "That's the lub";
     } else {
       body += lab("pulmonary", "PULMONARY", 92, X.anchor.pulmonary[1] - 10, "start", ramp(t, K.slShut - 0.3, K.slShut), true);
