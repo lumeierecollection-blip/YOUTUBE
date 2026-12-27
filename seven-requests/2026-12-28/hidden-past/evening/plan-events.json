@@ -1,0 +1,162 @@
+{
+ "note": "HP-S3b: HP-S3 event vocabulary re-planned to the rewritten narration. A new visual about every 1.5-2.5 s, fired on spoken words. Two original whooshes, on the two largest camera moves only.",
+ "events": [
+  {
+   "name": "t0",
+   "at_beat_start": "b1",
+   "offset": 0.0
+  },
+  {
+   "name": "namibia",
+   "beat": "b1",
+   "word": "namibia"
+  },
+  {
+   "name": "arm",
+   "beat": "b1",
+   "word": "arm"
+  },
+  {
+   "name": "km450",
+   "beat": "b1",
+   "word": "450"
+  },
+  {
+   "name": "caprivi",
+   "beat": "b1",
+   "word": "caprivi"
+  },
+  {
+   "name": "y1890",
+   "at_beat_start": "b2",
+   "offset": -0.05
+  },
+  {
+   "name": "germany",
+   "beat": "b2",
+   "word": "germany"
+  },
+  {
+   "name": "ruling",
+   "beat": "b2",
+   "word": "ruling"
+  },
+  {
+   "name": "traded",
+   "beat": "b2",
+   "word": "traded"
+  },
+  {
+   "name": "britain",
+   "beat": "b2",
+   "word": "britain"
+  },
+  {
+   "name": "corridor",
+   "beat": "b2",
+   "word": "corridor"
+  },
+  {
+   "name": "zambezi",
+   "beat": "b2",
+   "word": "zambezi"
+  },
+  {
+   "name": "wide",
+   "at_beat_start": "b3",
+   "offset": -0.1,
+   "sfx": "whoosh"
+  },
+  {
+   "name": "route",
+   "beat": "b3",
+   "word": "route"
+  },
+  {
+   "name": "east",
+   "beat": "b3",
+   "word": "east"
+  },
+  {
+   "name": "victoria",
+   "beat": "b3",
+   "word": "victoria",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "falls",
+   "beat": "b3",
+   "word": "falls"
+  },
+  {
+   "name": "card",
+   "at_beat_start": "b4",
+   "offset": -0.05
+  },
+  {
+   "name": "falls5",
+   "beat": "b4",
+   "word": "falls"
+  },
+  {
+   "name": "y1857",
+   "beat": "b4",
+   "word": "1857"
+  },
+  {
+   "name": "court",
+   "at_beat_start": "b5",
+   "offset": -0.05
+  },
+  {
+   "name": "island",
+   "beat": "b5",
+   "word": "island"
+  },
+  {
+   "name": "botswana",
+   "beat": "b5",
+   "word": "botswana"
+  },
+  {
+   "name": "un",
+   "beat": "b5",
+   "word": "un's"
+  },
+  {
+   "name": "argued",
+   "beat": "b5",
+   "word": "argued"
+  },
+  {
+   "name": "negotiators",
+   "beat": "b5",
+   "word": "negotiators"
+  },
+  {
+   "name": "falls6",
+   "beat": "b5",
+   "word": "falls"
+  },
+  {
+   "name": "out",
+   "at_beat_start": "b6",
+   "offset": -0.05
+  },
+  {
+   "name": "hoped",
+   "beat": "b6",
+   "word": "hoped"
+  },
+  {
+   "name": "purpose",
+   "beat": "b6",
+   "word": "purpose"
+  },
+  {
+   "name": "river",
+   "beat": "b6",
+   "word": "river"
+  }
+ ]
+}

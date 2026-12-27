@@ -1,0 +1,693 @@
+{
+ "proj_lat": -18.0,
+ "data_bbox": [
+  -2,
+  -46,
+  54,
+  12
+ ],
+ "countries": [
+  "NAM",
+  "BWA",
+  "ZMB",
+  "ZWE",
+  "AGO",
+  "ZAF",
+  "MOZ",
+  "TZA",
+  "MWI",
+  "COD"
+ ],
+ "highlights": {
+  "nam": {
+   "country": "NAM",
+   "within": [
+    11.0,
+    -29.5,
+    25.6,
+    -16.8
+   ]
+  },
+  "strip": {
+   "country": "NAM",
+   "clip": [
+    21.0,
+    -18.7,
+    25.6,
+    -17.0
+   ]
+  }
+ },
+ "rivers": [
+  {
+   "name": "Zambezi",
+   "at": 0,
+   "hl_at": "zambezi",
+   "hl_until": "end",
+   "width": 4,
+   "hide": [
+    "victoria",
+    "court"
+   ]
+  }
+ ],
+ "imagery": [
+  {
+   "id": "continent",
+   "bbox": [
+    -2,
+    -46,
+    54,
+    12
+   ],
+   "w": 3200,
+   "h": 3480,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "time": "2004-08-01"
+  },
+  {
+   "id": "region",
+   "bbox": [
+    18.5,
+    -21.5,
+    28.0,
+    -14.5
+   ],
+   "w": 3600,
+   "h": 2800,
+   "feather": 90
+  },
+  {
+   "id": "falls",
+   "bbox": [
+    25.62,
+    -18.2,
+    26.1,
+    -17.62
+   ],
+   "w": 2000,
+   "h": 2540,
+   "feather": 100
+  }
+ ],
+ "dim": 0.14,
+ "caption_y": 1400,
+ "scale_from": "km450",
+ "credit": {
+  "from": "out",
+  "text": "IMAGERY: NASA EOSDIS GIBS (BLUE MARBLE, LANDSAT WELD) · MAP DATA: NATURAL EARTH, MODERN BORDERS · ROUTE ILLUSTRATIVE"
+ },
+ "cams": [
+  {
+   "at": "t0",
+   "bbox": [
+    9,
+    -31,
+    30,
+    -12
+   ]
+  },
+  {
+   "at": "arm",
+   "bbox": [
+    16.5,
+    -24,
+    28.5,
+    -12
+   ]
+  },
+  {
+   "at": "km450",
+   "bbox": [
+    20.2,
+    -19.5,
+    26.0,
+    -16.0
+   ]
+  },
+  {
+   "at": "germany",
+   "bbox": [
+    9.5,
+    -30,
+    30.5,
+    -13
+   ]
+  },
+  {
+   "at": "corridor",
+   "bbox": [
+    20.2,
+    -19.6,
+    26.4,
+    -16.0
+   ]
+  },
+  {
+   "at": "wide",
+   "bbox": [
+    12,
+    -32,
+    44,
+    -1
+   ]
+  },
+  {
+   "at": "victoria",
+   "bbox": [
+    25.7,
+    -18.0,
+    26.0,
+    -17.85
+   ]
+  },
+  {
+   "at": "card",
+   "bbox": [
+    25.66,
+    -18.02,
+    26.04,
+    -17.83
+   ]
+  },
+  {
+   "at": "court",
+   "bbox": [
+    24.75,
+    -18.15,
+    25.85,
+    -17.5
+   ]
+  },
+  {
+   "at": "argued",
+   "bbox": [
+    25.0,
+    -18.2,
+    26.1,
+    -17.5
+   ]
+  },
+  {
+   "at": "out",
+   "bbox": [
+    19.0,
+    -21.0,
+    28.0,
+    -14.5
+   ]
+  }
+ ],
+ "fills": [
+  {
+   "id": "nam",
+   "color": "#ffffff",
+   "alpha": 0.22,
+   "at": "namibia",
+   "until": "km450"
+  },
+  {
+   "id": "nam",
+   "color": "#ffffff",
+   "alpha": 0.22,
+   "at": "germany",
+   "until": "corridor"
+  },
+  {
+   "id": "strip",
+   "color": "#ffb020",
+   "at": "arm",
+   "until": "end",
+   "pulse": [
+    "purpose",
+    "end"
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "lon": 25.857,
+   "lat": -17.924,
+   "at": "falls",
+   "until": "card",
+   "kind": "x",
+   "color": "#ff4d4d"
+  },
+  {
+   "lon": 25.133,
+   "lat": -17.817,
+   "at": "island",
+   "until": "argued",
+   "color": "#7fd6ff"
+  },
+  {
+   "lon": 25.26,
+   "lat": -17.79,
+   "at": "negotiators",
+   "until": "out",
+   "color": "#ffd23f"
+  },
+  {
+   "lon": 25.857,
+   "lat": -17.924,
+   "at": "falls6",
+   "until": "end",
+   "color": "#ff6b6b"
+  }
+ ],
+ "lines": [
+  {
+   "id": "span",
+   "measure": "span",
+   "of": "strip",
+   "lat": -17.85,
+   "color": "#ffd23f",
+   "width": 10,
+   "at": "km450",
+   "until": "y1890",
+   "dur": 1.0,
+   "label": "{km} KM · {mi} MI",
+   "labelAt": 0.5,
+   "ldy": -56,
+   "labelSize": 40
+  },
+  {
+   "id": "route",
+   "pts": [
+    [
+     23.25,
+     -17.6
+    ],
+    [
+     24.3,
+     -17.5
+    ],
+    [
+     25.26,
+     -17.79
+    ],
+    [
+     25.857,
+     -17.924
+    ],
+    [
+     26.9,
+     -17.6
+    ],
+    [
+     27.8,
+     -17.0
+    ],
+    [
+     28.8,
+     -16.6
+    ],
+    [
+     30.4,
+     -15.6
+    ],
+    [
+     31.5,
+     -15.6
+    ],
+    [
+     32.6,
+     -15.6
+    ],
+    [
+     33.6,
+     -16.15
+    ],
+    [
+     34.6,
+     -17.3
+    ],
+    [
+     35.5,
+     -18.0
+    ],
+    [
+     36.3,
+     -18.8
+    ]
+   ],
+   "color": "#7fd6ff",
+   "width": 9,
+   "dash": true,
+   "mover": true,
+   "at": "route",
+   "until": "victoria",
+   "dur": 1.6,
+   "label": "HOPED-FOR ROUTE (ILLUSTRATIVE)",
+   "labelAt": 0.55,
+   "ldy": -60,
+   "labelSize": 32
+  },
+  {
+   "id": "gap",
+   "measure": "length",
+   "pts": [
+    [
+     25.26,
+     -17.79
+    ],
+    [
+     25.857,
+     -17.924
+    ]
+   ],
+   "round": 5,
+   "color": "#ff6b6b",
+   "width": 9,
+   "dash": true,
+   "at": "negotiators",
+   "until": "out",
+   "dur": 1.2,
+   "label": "{km} KM · {mi} MI",
+   "labelAt": 0.5,
+   "ldy": -70,
+   "labelSize": 40
+  }
+ ],
+ "labels": [
+  {
+   "text": "NAMIBIA",
+   "lon": 17.6,
+   "lat": -22.3,
+   "size": 76,
+   "color": "#ffffff",
+   "at": "namibia",
+   "until": "km450"
+  },
+  {
+   "text": "CAPRIVI STRIP",
+   "lon": 23.2,
+   "lat": -17.55,
+   "size": 48,
+   "color": "#ffd9a0",
+   "at": "caprivi",
+   "until": "germany",
+   "dy": -70
+  },
+  {
+   "text": "ANGOLA",
+   "lon": 20.6,
+   "lat": -15.9,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "caprivi",
+   "until": "germany"
+  },
+  {
+   "text": "ZAMBIA",
+   "lon": 24.6,
+   "lat": -15.4,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "caprivi",
+   "until": "germany"
+  },
+  {
+   "text": "BOTSWANA",
+   "lon": 23.4,
+   "lat": -19.9,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "caprivi",
+   "until": "germany"
+  },
+  {
+   "text": "GERMAN SOUTH WEST AFRICA",
+   "lon": 17.6,
+   "lat": -21.6,
+   "size": 50,
+   "color": "#ffffff",
+   "at": "ruling",
+   "until": "corridor"
+  },
+  {
+   "text": "(TODAY: NAMIBIA)",
+   "lon": 17.6,
+   "lat": -21.6,
+   "size": 36,
+   "color": "#ffffff",
+   "at": "ruling",
+   "until": "corridor",
+   "dy": 62
+  },
+  {
+   "text": "BRITISH SPHERE",
+   "lon": 25.0,
+   "lat": -24.8,
+   "size": 42,
+   "color": "#d6e6ff",
+   "at": "britain",
+   "until": "corridor"
+  },
+  {
+   "text": "CAPRIVI STRIP",
+   "lon": 23.2,
+   "lat": -17.55,
+   "size": 48,
+   "color": "#ffd9a0",
+   "at": "corridor",
+   "until": "wide",
+   "dy": -70
+  },
+  {
+   "text": "ANGOLA",
+   "lon": 20.6,
+   "lat": -15.9,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "corridor",
+   "until": "wide"
+  },
+  {
+   "text": "ZAMBIA",
+   "lon": 24.6,
+   "lat": -15.4,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "corridor",
+   "until": "wide"
+  },
+  {
+   "text": "BOTSWANA",
+   "lon": 23.4,
+   "lat": -19.9,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "corridor",
+   "until": "wide"
+  },
+  {
+   "text": "ZAMBEZI RIVER",
+   "lon": 23.6,
+   "lat": -16.5,
+   "size": 40,
+   "color": "#bfe6ff",
+   "at": "zambezi",
+   "until": "wide",
+   "dx": 170
+  },
+  {
+   "text": "NAMIBIA",
+   "lon": 17.6,
+   "lat": -21.5,
+   "size": 44,
+   "color": "#ffffff",
+   "at": "wide",
+   "until": "victoria"
+  },
+  {
+   "text": "GERMAN EAST AFRICA (1890)",
+   "lon": 34.5,
+   "lat": -6.0,
+   "size": 38,
+   "color": "#ffd9a0",
+   "at": "east",
+   "until": "victoria"
+  },
+  {
+   "text": "INDIAN OCEAN",
+   "lon": 41.0,
+   "lat": -21.0,
+   "size": 38,
+   "color": "#bfe6ff",
+   "at": "east",
+   "until": "victoria"
+  },
+  {
+   "text": "VICTORIA FALLS",
+   "lon": 25.857,
+   "lat": -17.924,
+   "size": 46,
+   "color": "#ffd6d6",
+   "at": "falls",
+   "until": "card",
+   "dy": -80
+  },
+  {
+   "text": "KASIKILI / SEDUDU ISLAND",
+   "lon": 25.133,
+   "lat": -17.817,
+   "size": 40,
+   "color": "#bfe6ff",
+   "at": "island",
+   "until": "argued",
+   "dy": -70
+  },
+  {
+   "text": "NAMIBIA",
+   "lon": 24.95,
+   "lat": -17.64,
+   "size": 40,
+   "color": "#ffd9a0",
+   "at": "island",
+   "until": "argued"
+  },
+  {
+   "text": "BOTSWANA",
+   "lon": 25.25,
+   "lat": -18.0,
+   "size": 40,
+   "color": "#d6e6ff",
+   "at": "botswana",
+   "until": "argued"
+  },
+  {
+   "text": "STRIP ENDS",
+   "lon": 25.26,
+   "lat": -17.79,
+   "size": 38,
+   "color": "#ffd9a0",
+   "at": "negotiators",
+   "until": "out",
+   "dy": -60
+  },
+  {
+   "text": "VICTORIA FALLS",
+   "lon": 25.857,
+   "lat": -17.924,
+   "size": 38,
+   "color": "#ffd6d6",
+   "at": "falls6",
+   "until": "end",
+   "dy": 60,
+   "dx": -70
+  },
+  {
+   "text": "ZAMBEZI",
+   "lon": 27.0,
+   "lat": -17.15,
+   "size": 38,
+   "color": "#bfe6ff",
+   "at": "out",
+   "until": "end",
+   "dy": -40
+  },
+  {
+   "text": "NAMIBIA",
+   "lon": 20.0,
+   "lat": -19.8,
+   "size": 44,
+   "color": "#ffffff",
+   "at": "out",
+   "until": "end"
+  }
+ ],
+ "cards": [
+  {
+   "src": "assets/card_livingstone1857.jpg",
+   "at": "card",
+   "until": "court",
+   "box": [
+    0.32,
+    0.17,
+    0.45,
+    0.81
+   ],
+   "box2": [
+    0.46,
+    0.665,
+    0.16,
+    0.29
+   ],
+   "w": 0.88,
+   "h": 860,
+   "top": 400,
+   "credit": "J. ARROWSMITH, MAP OF DR. LIVINGSTONE'S ROUTE (LONDON, 1857) · STANFORD UNIV. LIBRARIES, PUBLIC DOMAIN",
+   "dur": 1.6,
+   "rings": [
+    {
+     "at": "falls5",
+     "fx": 0.537,
+     "fy": 0.815,
+     "rx": 140,
+     "ry": 78,
+     "label": "“VICTORIA FALLS”",
+     "ldy": -120,
+     "size": 38
+    }
+   ]
+  }
+ ],
+ "pills": [
+  {
+   "text": "ANGLO-GERMAN TREATY · 1 JULY 1890",
+   "at": "y1890",
+   "until": "traded"
+  },
+  {
+   "text": "ALSO: HELIGOLAND TO GERMANY",
+   "at": "traded",
+   "until": "corridor"
+  },
+  {
+   "text": "ART. III: FREE ACCESS TO THE ZAMBEZI",
+   "at": "corridor",
+   "until": "wide"
+  },
+  {
+   "text": "THE POPULAR STORY",
+   "at": "wide",
+   "until": "victoria"
+  },
+  {
+   "text": "VICTORIA FALLS · ZAMBEZI RIVER",
+   "at": "victoria",
+   "until": "card"
+  },
+  {
+   "text": "LIVINGSTONE'S MAP · LONDON, 1857",
+   "at": "card",
+   "until": "court"
+  },
+  {
+   "text": "1997 · ISLAND DISPUTE WITH BOTSWANA",
+   "at": "court",
+   "until": "un"
+  },
+  {
+   "text": "UN'S TOP COURT: THE ICJ",
+   "at": "un",
+   "until": "argued"
+  },
+  {
+   "text": "NAMIBIA'S CASE: “SURELY KNEW”",
+   "at": "argued",
+   "until": "out"
+  },
+  {
+   "text": "GERMAN MOTIVES: STILL DEBATED",
+   "at": "out",
+   "until": "purpose"
+  },
+  {
+   "text": "STATED AIM: ACCESS TO THE ZAMBEZI",
+   "at": "purpose",
+   "until": "end"
+  }
+ ]
+}
