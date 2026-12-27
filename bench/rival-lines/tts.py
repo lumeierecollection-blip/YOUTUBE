@@ -43,7 +43,7 @@ def build(voice, tag):
 timing, total = build(V["voice"], "voice-raw")
 json.dump({"engine": V["engine"], "model": V["model"], "package": V["package"], "voice": V["voice"], "speed": V["speed"], "lang_code": V["lang_code"],
            "sentences": timing, "duration": total, "fallback": "none (a failure stops the run)"}, open(f"{OUT}/timing.json", "w"), indent=1)
-print("narration", V["voice"], total, "s")
+print("narration", V["voice"], total, "s", json.dumps(timing))
 if total > N["max_total_s"]:
     raise SystemExit(f"narration {total} s is over the {N['max_total_s']} s benchmark limit")
 for v in V["auditions"]:
