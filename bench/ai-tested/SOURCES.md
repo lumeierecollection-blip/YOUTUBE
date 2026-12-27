@@ -36,7 +36,7 @@ Printed page N = PDF page N+12.
 | File | Source | Creator | Licence | Restrictions |
 |---|---|---|---|---|
 | photo.jpg | https://www.ntsb.gov/investigations/PublishingImages/HWY18MH010-img.jpg (page https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx) | NTSB | Public domain, US federal work | none; credited on screen |
-| page-v.png | HAR-19/03 PDF page 8, rendered by PyMuPDF at 3x | NTSB | Public domain, US federal work | none |
+| page-v.png | HAR-19/03 PDF page 8, rendered by PyMuPDF at 4x | NTSB | Public domain, US federal work | none |
 | Space Grotesk, JetBrains Mono | npm `@fontsource/space-grotesk`, `@fontsource/jetbrains-mono` | Florian Karsten; JetBrains | SIL Open Font License 1.1 | none |
 | GSAP 3.15.1 | npm `gsap` | GreenSock / Webflow | GSAP Standard "no charge" licence (free, commercial use allowed; not OSI open source) | must not be used to build a competing no-code animation tool |
 | Voice | edge-tts (unofficial Microsoft Edge read-aloud endpoint, no key) | Microsoft neural voice | not a licensed API; disclosed | voice UNVERIFIED, owner listens |

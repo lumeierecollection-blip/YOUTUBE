@@ -6,7 +6,7 @@ Sources (both US federal government works, public domain, 17 USC 105):
   - NTSB investigative photo HWY18MH010 (same file AIT-S2 used, see production/AIT-S2/assets.json on seven/ai-tested-s1)
 
 Writes to OUT:
-  assets/photo.jpg, assets/page-v.png, assets/page-15.png, assets/page-16.png   (page renders at 3x)
+  assets/photo.jpg, assets/page-v.png, assets/page-15.png, assets/page-16.png   (page renders at 4x)
   recon.json   every word with its box (fractions of the page) for the pages used, plus the page text,
                so every highlight and every chart value can be checked against the report itself
   hits.json    boxes of the exact phrases the benchmark highlights
@@ -63,7 +63,7 @@ def main(out):
                 hits.setdefault(ph, []).append({"page": name, "box": [round(r.x0 / W, 4), round(r.y0 / H, 4),
                                                                        round(r.width / W, 4), round(r.height / H, 4)]})
         if p in RENDER:
-            pg.get_pixmap(matrix=pymupdf.Matrix(3, 3), alpha=False).save(str(out / "assets" / f"{name}.png"))
+            pg.get_pixmap(matrix=pymupdf.Matrix(4, 4), alpha=False).save(str(out / "assets" / f"{name}.png"))
     (out / "recon.json").write_text(json.dumps(recon, indent=1), encoding="utf-8")
     (out / "hits.json").write_text(json.dumps(hits, indent=1), encoding="utf-8")
     pd_lic = "Public domain (US federal government work, 17 USC 105): National Transportation Safety Board"
@@ -75,7 +75,7 @@ def main(out):
     ] + [
         {"id": name, "file": f"assets/{name}.png", "source_url": PDF, "pdf_page": p,
          "creator": "National Transportation Safety Board", "licence": pd_lic, "downloaded": today,
-         "sha256_pdf": recon["sha256"], "restrictions": "none", "use": "report page rendered by PyMuPDF at 3x"}
+         "sha256_pdf": recon["sha256"], "restrictions": "none", "use": "report page rendered by PyMuPDF at 4x"}
         for p, name in PAGES.items() if p in RENDER
     ]
     (out / "provenance.json").write_text(json.dumps(prov, indent=1), encoding="utf-8")

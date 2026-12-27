@@ -30,9 +30,9 @@
   .spec span { display: block; }
   .rule { left: 72px; width: 936px; height: 2px; background: var(--stroke); transform-origin: 0 50%; }
   /* scene B: the report page */
-  #sceneB { left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1800px; }
+  #sceneB { left: 0; top: 0; width: 1080px; height: 1920px; perspective: 1800px; clip-path: inset(150px 60px 360px 60px); }
   #cam { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
-  #page { left: 40px; top: 250px; width: 1000px; background: #fff; box-shadow: 0 30px 80px rgba(17,24,39,.16), 0 0 0 1px var(--stroke); transform-origin: 50% 0; }
+  #page { left: 70px; top: 250px; width: 940px; background: #fff; box-shadow: 0 30px 80px rgba(17,24,39,.16), 0 0 0 1px var(--stroke); transform-origin: 50% 0; }
   #page img { display: block; width: 100%; }
   #hl { background: var(--accent); opacity: .24; mix-blend-mode: multiply; width: 0; }
   #pageTag { left: 60px; top: 160px; font-size: 22px; letter-spacing: .06em; background: var(--bg); padding: 10px 12px; box-shadow: 0 0 0 1px var(--stroke); }
@@ -47,24 +47,24 @@
   #sensor { left: 72px; top: 548px; font-size: 24px; }
   .rowlab { left: 72px; font-size: 34px; font-weight: 500; }
   .tick { font-size: 24px; left: 0; }
-  #axisCap { left: 260px; top: 1196px; font-size: 22px; }
-  #impLab { left: 0; top: 668px; font-size: 22px; letter-spacing: .1em; }
-  #head { left: 0; top: 700px; width: 3px; height: 412px; background: var(--ink); }
+  #axisCap { left: 260px; top: 1322px; font-size: 22px; }
+  #impLab { left: 0; top: 724px; font-size: 22px; letter-spacing: .1em; }
+  #head { left: 0; top: 760px; width: 3px; height: 480px; background: var(--ink); }
   #headDot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 4px solid var(--bg); box-sizing: content-box; left: 0; top: 0; }
   #emLab { font-size: 24px; white-space: nowrap; }
   #holdLab { font-size: 26px; font-weight: 700; color: var(--accent); white-space: nowrap; }
   #counter { line-height: 76px; font-size: 64px; font-weight: 700; color: var(--accent); }
   /* scene D: system diagram, built from section 1.5.5.3 and the ADS table */
-  .node { width: 280px; height: 150px; border: 2px solid var(--stroke); background: var(--bg); box-sizing: border-box; padding: 18px 20px; }
-  .node .t { font-size: 31px; font-weight: 600; line-height: 1.08; }
-  .node .s { font-size: 21px; margin-top: 10px; }
+  .node { width: 280px; height: 170px; border: 2px solid var(--stroke); background: var(--bg); box-sizing: border-box; padding: 18px 20px; }
+  .node .t { font-size: 34px; font-weight: 600; line-height: 1.08; }
+  .node .s { font-size: 22px; margin-top: 12px; }
   .node .fill { position: absolute; left: 0; bottom: 0; height: 8px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
   .gate { width: 6px; height: 44px; background: var(--ink); }
   .conn { height: 3px; background: var(--stroke); transform-origin: 0 50%; }
   #pulse { left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); }
-  #noAlert { left: 400px; top: 480px; width: 600px; font-size: 21px; }
-  #payoff { left: 72px; top: 1262px; width: 936px; font-size: 40px; font-weight: 600; }
-  #source { left: 72px; top: 1436px; width: 936px; font-size: 19px; line-height: 1.4; }
+  #noAlert { left: 400px; top: 572px; width: 600px; font-size: 21px; }
+  #payoff { left: 72px; top: 1384px; width: 936px; font-size: 40px; font-weight: 600; }
+  #source { left: 72px; top: 1452px; width: 936px; font-size: 19px; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -83,6 +83,7 @@
 
   <!-- B: the report page -->
   <div id="sceneB" class="abs">
+    <div id="win" class="abs" style="left:60px;top:150px;width:960px;height:1410px;box-shadow:inset 0 0 0 2px var(--stroke);z-index:2;pointer-events:none"></div>
     <div id="cam" class="abs">
       <div id="page" class="abs"><img src="assets/page-v.png" alt=""><div id="hl" class="abs"></div></div>
     </div>
@@ -97,26 +98,26 @@
     <div id="tileLab" class="abs mono dim">CLASSIFIED AS</div>
     <div id="tileWin" class="abs"><div id="tileStack" class="abs"><div>&nbsp;</div><div>Vehicle</div><div>Other</div><div>Vehicle</div><div>Bicycle</div><div>Other</div><div>Bicycle</div></div></div>
     <div id="sensor" class="abs mono dim"><span class="abs" style="white-space:nowrap">by radar</span><span class="abs" style="white-space:nowrap">by lidar</span><span class="abs" style="white-space:nowrap">alternating: vehicle / other · by lidar</span></div>
-    <div class="abs rowlab" id="lv" style="top:738px">Vehicle</div>
-    <div class="abs rowlab" id="lo" style="top:858px">Other</div>
-    <div class="abs rowlab" id="lb" style="top:978px">Bicycle</div>
+    <div class="abs rowlab" id="lv" style="top:798px">Vehicle</div>
+    <div class="abs rowlab" id="lo" style="top:948px">Other</div>
+    <div class="abs rowlab" id="lb" style="top:1098px">Bicycle</div>
     <svg id="plot" class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
       <defs>
         <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="14" fill="var(--accent)" opacity=".35"/></pattern>
-        <clipPath id="plotClip"><rect x="252" y="600" width="760" height="530"/></clipPath>
-        <clipPath id="reveal"><rect id="revealRect" x="0" y="600" width="260" height="560"/></clipPath>
+        <clipPath id="plotClip"><rect x="252" y="660" width="760" height="590"/></clipPath>
+        <clipPath id="reveal"><rect id="revealRect" x="0" y="660" width="260" height="600"/></clipPath>
       </defs>
       <g clip-path="url(#plotClip)"><g id="zoomG">
         <g id="rows"></g>
-        <rect id="band" y="700" height="412" fill="var(--accent)" opacity=".14"/>
+        <rect id="band" y="760" height="480" fill="var(--accent)" opacity=".14"/>
         <g clip-path="url(#reveal)">
-          <rect id="alt" y="760" height="120" fill="url(#hatch)"/>
+          <rect id="alt" y="820" height="150" fill="url(#hatch)"/>
           <path id="trace" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
         </g>
-        <line id="emLine" y1="700" y2="1110" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/>
-        <line id="impLine" y1="690" y2="1110" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 8" vector-effect="non-scaling-stroke"/>
+        <line id="emLine" y1="760" y2="1240" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+        <line id="impLine" y1="750" y2="1240" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 8" vector-effect="non-scaling-stroke"/>
       </g></g>
-      <line x1="260" x2="1000" y1="1110" y2="1110" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="260" x2="1000" y1="1240" y2="1240" stroke="var(--ink)" stroke-width="2"/>
     </svg>
     <div id="ticks"></div>
     <div id="axisCap" class="abs mono dim">seconds before impact</div>
@@ -131,12 +132,12 @@
 
   <!-- D: system diagram -->
   <div id="sceneD" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-    <div class="abs conn" id="c1" style="left:352px;top:344px;width:48px"></div>
-    <div class="abs conn" id="c2" style="left:680px;top:344px;width:48px"></div>
-    <div class="abs node" id="n1" style="left:72px;top:270px"><div class="t">Emergency recognized</div><div class="s mono dim">−1.2 s</div></div>
-    <div class="abs node" id="n2" style="left:400px;top:270px"><div class="t">Action suppression</div><div class="s mono dim">braking held 1 s</div><div class="fill" id="n2fill"></div></div>
-    <div class="abs node" id="n3" style="left:728px;top:270px"><div class="t">Slowdown planned</div><div class="s mono dim">alert at −0.2 s</div></div>
-    <div class="abs gate" id="g1" style="left:388px;top:323px"></div>
+    <div class="abs conn" id="c1" style="left:352px;top:384px;width:48px"></div>
+    <div class="abs conn" id="c2" style="left:680px;top:384px;width:48px"></div>
+    <div class="abs node" id="n1" style="left:72px;top:300px"><div class="t">Emergency recognized</div><div class="s mono dim">−1.2 s</div></div>
+    <div class="abs node" id="n2" style="left:400px;top:300px"><div class="t">Action suppression</div><div class="s mono dim">braking held 1 s</div><div class="fill" id="n2fill"></div></div>
+    <div class="abs node" id="n3" style="left:728px;top:300px"><div class="t">Slowdown planned</div><div class="s mono dim">alert at −0.2 s</div></div>
+    <div class="abs gate" id="g1" style="left:388px;top:363px"></div>
     <div id="pulse" class="abs"></div>
     <div id="noAlert" class="abs mono dim">No alert to the operator while braking is held (p. 13)</div>
   </div>
@@ -157,7 +158,7 @@
   // ---- chart geometry (data time t in seconds before impact, from the NTSB table) ----
   const X0 = 260, X1 = 990, T0 = -6, T1 = 0;
   const x = (t) => X0 + (t - T0) / (T1 - T0) * (X1 - X0);
-  const ROW = { vehicle: 760, other: 880, bicycle: 1000 };
+  const ROW = { vehicle: 820, other: 970, bicycle: 1120 };
   // Changes in classification as the table reports them (p. 15-16). -3.8 to -2.7 "alternates between vehicle and other":
   // the switch times are not published, so that span is drawn as a hatched band, not as invented steps.
   const SEG = [[-5.6, -5.2, "vehicle"], [-5.2, -4.2, "other"], [-4.2, -3.8, "vehicle"], [-2.7, -2.6, "other"],
@@ -178,20 +179,23 @@
   const xz = (t) => ZTX + SX * x(t);
   // ticks: coarse (whole seconds) before the zoom, fine (0.2 s) after it; both are placed by the same camera
   const ticks = $("#ticks"), coarse = [], fine = [];
-  const mk = (t, label, arr) => { const e = document.createElement("div"); e.className = "abs tick mono dim"; e.style.top = "1128px"; e.textContent = label; ticks.appendChild(e); arr.push([e, t]); };
+  const mk = (t, label, arr) => { const e = document.createElement("div"); e.className = "abs tick mono dim"; e.style.top = "1258px"; e.textContent = label; ticks.appendChild(e); arr.push([e, t]); };
   for (let t = -6; t <= 0; t++) mk(t, t === 0 ? "0" : "−" + Math.abs(t), coarse);
   for (const t of [-1.6, -1.2, -0.8, -0.4]) mk(t, "−" + Math.abs(t).toFixed(1), fine);
   gsap.set("#impLab", { x: x(0), xPercent: -100 });
-  $("#altLab").style.left = (x(-3.8) + 4) + "px"; $("#altLab").style.top = "820px";
+  $("#altLab").style.left = (x(-3.8) + 4) + "px"; $("#altLab").style.top = "884px";
 
   // report page geometry
-  const PW = 1000, PH = PW * B.page.aspect, PL = 40, PT = 250;
+  const PW = 940, PH = PW * B.page.aspect, PL = 70, PT = 250;
   $("#page").style.height = PH + "px";
   const [sx0, sy0, sw, sh] = B.page.sentence;
   Object.assign($("#hl").style, { left: sx0 * PW - 6 + "px", top: sy0 * PH - 4 + "px", height: sh * PH + 8 + "px" });
-  const S = Math.min(2.05, 940 / (sw * PW));
-  const ccx = PL + (sx0 + sw / 2) * PW, ccy = PT + (sy0 + sh / 2) * PH;
-  const CTX = 540 - S * ccx, CTY = 820 - S * ccy;
+  // the camera frames the start of the sentence, then tracks along it as it is read (sentence wider than the window)
+  const S = 2.5;
+  const ccy = PT + (sy0 + sh / 2) * PH;
+  const CTY = 800 - S * ccy;
+  const CTX0 = 96 - S * (PL + sx0 * PW), CTX1 = 984 - S * (PL + (sx0 + sw) * PW);
+  const CTX = CTX1;
   const [nx, ny, nw, nh] = B.page.num;  // the "5.6" printed in the report
   const numScreen = { x: CTX + S * (PL + nx * PW), y: CTY + S * (PT + (ny + nh / 2) * PH), size: S * nh * PH * 0.86 };
 
@@ -212,17 +216,18 @@
   tl.to("#photoWrap", { y: -380, scale: 0.42, opacity: 0, filter: "blur(10px)", duration: 0.55, ease: "power3.in", transformOrigin: "50% 0%" }, tB);
   tl.to(["#kicker", "#credit", "#r1", "#sp1", "#sp2"], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, tB);
   tl.fromTo("#page", { y: 700, rotationX: 24, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.75, ease: "expo.out", immediateRender: true }, tB + 0.2);
-  tl.fromTo("#pageTag", { opacity: 0 }, { opacity: 1, duration: 0.25 }, tB + 0.45);
+  tl.fromTo(["#pageTag", "#win"], { opacity: 0 }, { opacity: 1, duration: 0.25 }, tB + 0.45);
   // camera pushes in to the exact sentence (box measured from the PDF on the runner)
   const tPush = tB + 0.8;
-  tl.fromTo("#cam", { x: 0, y: 0, scale: 1 }, { x: CTX, y: CTY, scale: S, duration: 0.8, ease: "power2.inOut", immediateRender: true }, tPush);
-  // highlight sweeps across the sentence while it is spoken
-  const tHl = tPush + 0.65, hlEnd = Math.max(tHl + 0.6, C.impact_end);
-  tl.fromTo("#hl", { width: 0 }, { width: sw * PW + 12, duration: hlEnd - tHl, ease: "none" }, tHl);
+  tl.fromTo("#cam", { x: 0, y: 0, scale: 1 }, { x: CTX0, y: CTY, scale: S, duration: 0.8, ease: "power2.inOut", immediateRender: true }, tPush);
+  // highlight sweeps across the sentence while it is spoken, and the camera reads along with it
+  const tHl = tPush + 0.7, hlEnd = Math.max(tHl + 0.8, C.impact_end);
+  tl.fromTo("#hl", { width: 0 }, { width: sw * PW + 12, duration: hlEnd - tHl, ease: "power1.inOut" }, tHl);
+  tl.fromTo("#cam", { x: CTX0 }, { x: CTX1, duration: hlEnd - tHl, ease: "power1.inOut", immediateRender: false }, tHl);
 
   // ===== B -> C: the printed "5.6" lifts off the page and becomes the start of the time axis =====
   const tLift = hlEnd + 0.05;
-  const tokenEnd = { x: x(-5.6) - 12, y: 640, size: 34 };
+  const tokenEnd = { x: x(-5.6) - 12, y: 700, size: 34 };
   gsap.set("#token", { opacity: 0, transformOrigin: "0% 0%", scale: numScreen.size / 36, x: numScreen.x, y: numScreen.y - numScreen.size * 0.5 });
   tl.set("#token", { opacity: 1 }, tLift);
   tl.to("#token", { x: tokenEnd.x, y: tokenEnd.y, scale: tokenEnd.size / 36, duration: 0.7, ease: "power3.inOut" }, tLift + 0.05);
@@ -230,8 +235,8 @@
   // chart builds behind the travelling number
   const tC = tLift + 0.38;
   tl.fromTo("#sceneC", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, tC);
-  tl.fromTo("#rows line", { attr: { x2: X0 } }, { attr: { x2: X1 }, duration: 0.6, stagger: 0.06, ease: "expo.out" }, tC);
-  tl.fromTo(".rowlab", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.06, ease: "expo.out" }, tC + 0.1);
+  tl.fromTo("#rows line", { attr: { x2: X0 } }, { attr: { x2: X1 }, duration: 0.7, stagger: 0.16, ease: "expo.out" }, tC);
+  tl.fromTo(".rowlab", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.16, ease: "expo.out" }, tC + 0.1);
   coarse.forEach(([e, t], i) => { gsap.set(e, { x: x(t), xPercent: -50 }); tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.2 }, tC + 0.2 + i * 0.03); });
   fine.forEach(([e, t]) => gsap.set(e, { x: x(t), xPercent: -50, opacity: 0 }));
   tl.fromTo(["#axisCap", "#impLab"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, tC + 0.4);
@@ -241,7 +246,8 @@
 
   // ===== C. the trace draws with a playhead; the label rolls to each recorded class =====
   // playhead keyframes map narration time -> data time so each class lands on its spoken word
-  const K = [[tLift + 0.75, -5.6], [C.veh1, -5.45], [C.other, -5.0], [C.bic, -2.45], [C.s1_end + 0.15, -1.62]];
+  // the label flips while "kept relabeling her" is spoken; the head passes the bicycle change on "bicycle"
+  const K = [[Math.max(tLift + 0.75, C.s1 - 0.05), -5.6], [C.veh1, -3.95], [C.bic, -2.45], [C.s1_end + 0.15, -1.62]];
   for (let i = 0; i < K.length; i++) { if (K[i][0] <= (i ? K[i - 1][0] : 0) + 0.05) K[i][0] = (i ? K[i - 1][0] : 0) + 0.2; }
   const timeAtData = (td) => { for (let i = 1; i < K.length; i++) if (td <= K[i][1]) { const [a, ta] = K[i - 1], [b, tb] = K[i]; return a + (b - a) * (td - ta) / (tb - ta); } return K[K.length - 1][0]; };
   gsap.set("#head", { x: x(-5.6) - 1.5, opacity: 0 });
@@ -288,29 +294,35 @@
 
   // D. emergency at -1.2 s
   gsap.set("#emLine", { opacity: 0 });
-  gsap.set("#emLab", { left: xz(-1.2) + 14, top: 664, opacity: 0 });
+  gsap.set("#emLab", { left: xz(-1.2) + 14, top: 722, opacity: 0 });
   const dEm = Math.max(0.2, C.n12 - (tZ + zd));
   tl.to("#head", { x: xz(-1.2) - 1.5, duration: dEm, ease: "power1.out" }, tZ + zd);
   tl.to("#headDot", { x: xz(-1.2), duration: dEm, ease: "power1.out" }, tZ + zd);
-  tl.to("#emLine", { opacity: 1, duration: 0.12 }, C.n12);
-  tl.fromTo("#emLab", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, C.emerg);
+  tl.fromTo("#emLine", { opacity: 1, scaleY: 0, svgOrigin: `${x(-1.2)} 1240` }, { scaleY: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, C.n12);
+  tl.fromTo("#emLab", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, C.n12 + 0.25);
   // diagram nodes
-  gsap.set("#sceneD", { autoAlpha: 0 }); tl.set("#sceneD", { autoAlpha: 1 }, C.emerg - 0.1);
-  tl.fromTo("#n1", { opacity: 0, scale: 0.92, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, C.emerg - 0.1);
-  tl.fromTo(["#c1", "#c2"], { scaleX: 0 }, { scaleX: 1, duration: 0.35, stagger: 0.12, ease: "expo.out" }, C.emerg + 0.1);
-  tl.fromTo("#n2", { opacity: 0, scale: 0.92, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, C.design - 0.15);
-  tl.fromTo("#n3", { opacity: 0 }, { opacity: 0.32, duration: 0.3 }, C.design);
-  gsap.set("#pulse", { x: 356, y: 345.5, xPercent: -50, yPercent: -50, opacity: 0 });
-  tl.to("#pulse", { opacity: 1, duration: 0.1 }, C.emerg + 0.15);
-  tl.to("#pulse", { x: 378, duration: Math.max(0.3, C.held - C.emerg - 0.2), ease: "power2.inOut" }, C.emerg + 0.2);
+  const tN1 = C.n12 + 0.35;
+  gsap.set("#sceneD", { autoAlpha: 0 }); tl.set("#sceneD", { autoAlpha: 1 }, tN1);
+  tl.fromTo("#n1", { opacity: 0, scale: 0.92, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, tN1);
+  tl.fromTo(["#c1", "#c2"], { scaleX: 0 }, { scaleX: 1, duration: 0.35, stagger: 0.15, ease: "expo.out" }, tN1 + 0.35);
+  tl.to("#n1", { borderColor: P.accent, duration: 0.2 }, C.emerg);
+  tl.fromTo("#n2", { opacity: 0, scale: 0.92, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, C.emerg + 0.1);
+  tl.fromTo("#n3", { opacity: 0 }, { opacity: 0.32, duration: 0.3 }, C.emerg + 0.35);
+  gsap.set("#pulse", { x: xz(-1.2), y: 760, xPercent: -50, yPercent: -50, opacity: 0 });
+  // the emergency found in the recorded data travels up into the system diagram, then on to the suppression gate
+  const tP = C.n12 + 0.6;
+  tl.fromTo("#pulse", { x: xz(-1.2), y: 760, opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, tP);
+  tl.to("#pulse", { x: 212, y: 470, duration: Math.max(0.5, C.emerg - tP - 0.1), ease: "power2.inOut" }, tP + 0.05);
+  tl.to("#pulse", { x: 356, y: 385.5, duration: 0.35, ease: "power2.out" }, C.emerg);
+  tl.to("#pulse", { x: 378, duration: Math.max(0.2, C.held - C.emerg - 0.4), ease: "power2.inOut" }, C.emerg + 0.35);
   tl.fromTo("#g1", { scaleY: 0 }, { scaleY: 1, duration: 0.18, ease: "power3.out" }, C.held - 0.05);
   tl.to("#n2", { borderColor: P.accent, duration: 0.15 }, C.held);
   // hold: braking suppressed for 1 s of data time; band, counter, node fill and playhead move together
-  const hold0 = C.held, hold1 = Math.max(C.held + 0.9, C.second_end);
+  const hold0 = C.held, hold1 = Math.min(Math.max(C.held + 0.9, C.second_end - 0.35), B.duration - 1.4);
   const hd = hold1 - hold0;
   const bx0 = xz(-1.2), bx1 = xz(-0.2);
-  gsap.set("#holdLab", { left: 0, top: 1032, x: (bx0 + bx1) / 2, xPercent: -50, opacity: 0 });
-  gsap.set("#counter", { left: 0, top: 856, x: (bx0 + bx1) / 2, xPercent: -50, opacity: 0 });
+  gsap.set("#holdLab", { left: 0, top: 1160, x: (bx0 + bx1) / 2, xPercent: -50, opacity: 0 });
+  gsap.set("#counter", { left: 0, top: 1016, x: (bx0 + bx1) / 2, xPercent: -50, opacity: 0 });
   tl.fromTo("#band", { attr: { width: 0 } }, { attr: { width: x(-0.2) - x(-1.2) }, duration: hd, ease: "none" }, hold0);
   tl.to("#head", { x: bx1 - 1.5, duration: hd, ease: "none" }, hold0);
   tl.to("#head", { opacity: 0, duration: 0.15 }, hold0);   // only the dot runs during the hold, so the counter stays readable
