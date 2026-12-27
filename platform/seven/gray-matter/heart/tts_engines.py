@@ -134,6 +134,15 @@ def kokoro_passage(voice, text, wav_path, speed=1.0):
     return json.load(open(tok_path))
 
 
+def whisper_words(wav):
+    """Word start/end seconds heard by faster-whisper (base.en). For engines that return no timestamps (Gemini); the
+    times are the recogniser's estimate, typically within ~50-100 ms (same method as src/utils/tts_gemini.py)."""
+    from faster_whisper import WhisperModel
+    m = WhisperModel("base.en", device="cpu", compute_type="int8")
+    segs, _ = m.transcribe(wav, beam_size=5, language="en", word_timestamps=True)
+    return [{"text": w.word, "start": w.start, "end": w.end} for sg in segs for w in (sg.words or [])]
+
+
 def sentence_times(sentences, tokens):
     """Map each sentence to (start, end) from word tokens, matching words in order. Raises if the words don't line up,
     so a wrong timeline never reaches the visuals."""

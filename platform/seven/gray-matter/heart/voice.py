@@ -42,12 +42,19 @@ def load_lock():
 
 
 def build_passage(lock, S, out):
-    """Kokoro reads all sentences in one go (what the owner heard in audition clip H); sentence times come from Kokoro's
-    own word timestamps, not from cutting the audio."""
+    """All sentences in ONE request, as the owner heard in the audition. Sentence times: Kokoro's own word timestamps,
+    or for Gemini (no timestamps) the words faster-whisper hears. Fails if the words don't line up."""
     d = os.path.abspath(os.path.join(out, "voice")); os.makedirs(d, exist_ok=True)
-    text = " ".join(tts_text(s, "kokoro") for s in S["sentences"])
+    eng = lock["engine"]
+    text = " ".join(tts_text(s, eng) for s in S["sentences"])
     raw = os.path.join(d, "passage.raw.wav")
-    toks = T.kokoro_passage(lock["voice"], text, raw, float(lock.get("speed", 1.0)))
+    meta = {"mode": "passage"}
+    if eng == "kokoro":
+        toks = T.kokoro_passage(lock["voice"], text, raw, float(lock.get("speed", 1.0)))
+    else:
+        meta.update(T.gemini(lock["voice"], lock.get("style", ""), text, raw, lock.get("model", T.GEMINI_MODEL)))
+        toks = T.whisper_words(raw)
+        meta["timing_source"] = "faster-whisper base.en word timestamps"
     times = T.sentence_times([s["text"] for s in S["sentences"]], toks)
     lead = os.path.join(d, "lead.wav"); T.silence(lead, LEAD)
     body = os.path.join(d, "passage.wav")   # trailing silence only: trimming the start would shift every timestamp
@@ -55,13 +62,13 @@ def build_passage(lock, S, out):
          "-ar", "48000", "-ac", "1", body)
     full = os.path.join(d, "full.wav"); T.concat([lead, body], full)
     timeline = [{"id": s["id"], "text": s["text"], "start": round(LEAD + a, 3), "end": round(LEAD + b, 3)} for s, (a, b) in zip(S["sentences"], times)]
-    return full, timeline, round(T.dur(full), 3), {"mode": "passage"}
+    return full, timeline, round(T.dur(full), 3), meta
 
 
 def build(lock, S, out):
     if lock.get("mode") == "passage":
-        if lock["engine"] != "kokoro":
-            raise SystemExit("mode passage is built for kokoro only")
+        if lock["engine"] not in ("kokoro", "gemini"):
+            raise SystemExit("mode passage is built for kokoro and gemini only")
         return build_passage(lock, S, out)
     d = os.path.abspath(os.path.join(out, "voice")); os.makedirs(d, exist_ok=True)
     eng, voice = lock["engine"], lock["voice"]
@@ -107,7 +114,7 @@ def main():
     lo, hi = lock.get("wpm_window", [145, 165])
     record = {
         "engine": lock["engine"], "voice": lock["voice"], "rate": lock.get("rate"), "speed": lock.get("speed"), "mode": lock.get("mode", "sentence"),
-        "model": meta.get("model") or {"kokoro": "hexgrad/Kokoro-82M", "edge-tts": "Microsoft Edge online read-aloud (no model id exposed)"}.get(lock["engine"]),
+        "timing_source": meta.get("timing_source"), "model": meta.get("model") or {"kokoro": "hexgrad/Kokoro-82M", "edge-tts": "Microsoft Edge online read-aloud (no model id exposed)"}.get(lock["engine"]),
         "package_version": {"edge-tts": T.pkg_version("edge-tts"), "kokoro": T.pkg_version("kokoro")}.get(lock["engine"]),
         "lock_file": os.path.relpath(lock_path), "lock_status": lock.get("status"), "fallback": "none (fail-closed)",
         "edge_voice_list": meta.get("edge_voice_list"),

@@ -1,10 +1,13 @@
 {
-  "status": "OWNER'S PICK 2026-12-27: audition clip H (Kokoro bf_emma), 'H but at 160' words a minute. Audio stays unverified until the owner listens to the full read.",
-  "engine": "kokoro",
-  "voice": "bf_emma",
-  "model": "hexgrad/Kokoro-82M",
-  "speed": 0.77,
-  "mode": "passage",
-  "wpm_window": [155, 165],
-  "why": "Clip H read at 155.7 wpm with speed 0.75; 0.77 aims at 160. Kokoro runs on the runner with pinned weights (kokoro==0.9.4), so the voice cannot be swapped underneath us. A missing voice fails the run (no fallback)."
+ "status": "OWNER'S PICK 2026-12-27 01:38 UTC: audition clip I, Gemini Rasalgethi ('I is actually the best, perfect actually'); replaces the earlier pick of clip H. Audio stays unverified until the owner listens to a full read.",
+ "engine": "gemini",
+ "voice": "Rasalgethi",
+ "model": "gemini-3.8-flash-tts",
+ "mode": "passage",
+ "style": "Read this as a calm science teacher explaining something to one curious person, in a natural British English accent, at a natural conversational pace of about 150 words a minute (not slow): warm and clear, real variation in pitch, a short breath at each comma, a clear stop at each full stop, and gentle weight on the one word in each sentence that matters. Never rushed, never dragging, never flat, never sing-song.",
+ "wpm_window": [
+  60,
+  200
+ ],
+ "why": "Style note is the one used for audition clip I. Pace window is wide ON PURPOSE until the full-script test shows what pace Rasalgethi reads at; the 35 s limit still applies. Same Gemini keys the pipeline holds for Red Space Facts; one fixed model, no fallback to another model or voice."
 }

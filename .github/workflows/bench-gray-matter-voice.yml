@@ -38,6 +38,7 @@ jobs:
           pip install --quiet "kokoro==0.9.4" "misaki[en]" soundfile "torch==2.5.1" "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
           pip freeze | grep -iE '^(edge-tts|kokoro|misaki|torch|faster-whisper)==' | tee versions.txt
       - name: Audition (same three lines, every candidate)
+        if: ${{ !contains(github.event.head_commit.message, '[no-audition]') }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -46,18 +47,48 @@ jobs:
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: /usr/bin/time -v -o audition-time.txt python3 "$GM/voice-audition/audition.py" "$GM/gm-s1/script.json" aud
       - name: Lock test 1 - the locked voice reads the three lines (must pass)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: |
           python3 -c "import json;S=json.load(open('$GM/gm-s1/script.json'));S['sentences']=[s for s in S['sentences'] if s['id'] in ('s1','s4','s8')];json.dump(S,open('three.json','w'))"
           python3 "$GM/heart/voice.py" three.json lock-ok
       - name: Lock test 2 - a voice that does not exist must FAIL, not fall back
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: |
           python3 -c "import json;L=json.load(open('$GM/voice-lock.json'));L['voice']='en-GB-NoSuchVoiceNeural';json.dump(L,open('bad-lock.json','w'))"
           if GM_VOICE_LOCK=bad-lock.json python3 "$GM/heart/voice.py" three.json lock-bad > lock-bad.log 2>&1; then echo "UNEXPECTED PASS"; cat lock-bad.log; exit 1; fi
           echo "failed as required:"; tail -2 lock-bad.log
       - name: Lock test 3 - full GM-S1 script at the locked pace (records whether 82 words fit; may fail by design)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: |
           if python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" lock-full > lock-full.log 2>&1; then echo "fits" > lock-full.result; else echo "does not fit" > lock-full.result; fi
           cat lock-full.log | tail -3; cat lock-full.result
+      - name: Variant - full GM-S1, same voice, brisker style note (diagnostic, wide window, not the lock)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: |
+          python3 -c "import json;L=json.load(open('$GM/voice-lock.json'));L['style']=L['style'].replace('at a natural conversational pace of about 150 words a minute (not slow)','at a brisk, lively pace of about 170 words a minute, like a good science presenter on a short video');json.dump(L,open('brisk-lock.json','w'))"
+          GM_VOICE_LOCK=brisk-lock.json python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" variant-brisk > variant-brisk.log 2>&1 || true
+          tail -3 variant-brisk.log
       - name: Collect
         if: always()
         run: |
@@ -68,7 +99,9 @@ jobs:
           [ -f lock-ok/narration.mp3 ] && cp lock-ok/narration.mp3 deliver/lock-tests/lock-ok-narration.mp3
           [ -f lock-full/narration.mp3 ] && cp lock-full/narration.mp3 deliver/lock-tests/gm-s1-full-narration.mp3
           [ -f lock-full/timeline.json ] && cp lock-full/timeline.json deliver/lock-tests/gm-s1-full-timeline.json
-          for f in lock-bad.log lock-full.log lock-full.result; do [ -f "$f" ] && cp "$f" deliver/lock-tests/; done
+          [ -f variant-brisk/narration.mp3 ] && cp variant-brisk/narration.mp3 deliver/lock-tests/gm-s1-full-brisk-narration.mp3
+          [ -f variant-brisk/voice-test.json ] && cp variant-brisk/voice-test.json deliver/lock-tests/variant-brisk-voice-test.json
+          for f in lock-bad.log lock-full.log lock-full.result variant-brisk.log; do [ -f "$f" ] && cp "$f" deliver/lock-tests/; done
           echo "{\"run_id\":\"$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\"}" > deliver/run.json
           ls -laR deliver
       - uses: actions/upload-artifact@v4
