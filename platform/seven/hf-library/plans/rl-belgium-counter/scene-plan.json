@@ -183,6 +183,14 @@
    "end": "end",
    "camera": [
     {
+     "at": 0.2,
+     "until": "b:s2",
+     "full": true,
+     "frac_y": 0.5,
+     "zoom": 1.07,
+     "ease": "none"
+    },
+    {
      "at": "b:s2",
      "until": "b:s3-0.35",
      "pitch": [
@@ -266,8 +274,8 @@
      ],
      "style": "thin",
      "at": "b:s1+1.0",
-     "step": 0.3,
-     "dur": 0.28
+     "step": 0.6,
+     "dur": 0.55
     },
     {
      "kind": "move",
