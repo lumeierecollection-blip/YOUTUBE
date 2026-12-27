@@ -17,7 +17,7 @@ const EARTH_ROT = Math.PI / 2 - (2 * Math.PI * (LON_FACE + 180)) / 360;
 
 function fmtKm(n) { return `${Math.round(n).toLocaleString("en-US")} km`; }
 
-function LiveReadout({ row, top = 1290 }) {
+function LiveReadout({ row, top = 500 }) {
   if (!row) return null;
   const [view, date, alt] = row;
   return (
@@ -65,7 +65,7 @@ export function ApophisShort({ scenes, words, track, hasClip }) {
       {inS("s1") && (
         <>
           <Hook lines={[{ text: "Friday 13 April 2029", red: true }, { text: "closer than our" }, { text: "highest satellites" }]} top={170} size={88} />
-          {hasClip && <div style={{ position: "absolute", left: 48, right: 48, top: 1290, textAlign: "center", fontFamily: MONOF, fontSize: 22, color: P.text_dim, textShadow: "0 2px 8px #000" }}>NASA visualization: Apophis (white path) and active satellites (cyan)</div>}
+          {hasClip && <div style={{ position: "absolute", left: 48, right: 48, top: 1290, textAlign: "center", fontFamily: MONOF, fontSize: 22, color: P.text_dim, textShadow: "0 2px 8px #000" }}>NASA visualization: Apophis (white), OSIRIS-APEX spacecraft (orange), active satellites (cyan)</div>}
         </>
       )}
       {inS("s2") && (
@@ -78,7 +78,6 @@ export function ApophisShort({ scenes, words, track, hasClip }) {
         <>
           <Chip status="observation" note="NASA: ~32,000 km up; geosynchronous ~36,000 km; ESA: inside the ring" top={140} />
           <BigStat value="32,000 km" label="above the surface at closest approach" top={240} size={116} color={P.orbit_focus} />
-          <PanelLabel text="GEOSYNCHRONOUS SATELLITES: ~36,000 km" top={500} color={P.status.observation} />
         </>
       )}
       {inS("s4") && (
@@ -100,8 +99,8 @@ export function ApophisShort({ scenes, words, track, hasClip }) {
           <PanelLabel text="EASTERN HEMISPHERE · WEATHER PERMITTING (NASA)" top={320} color={P.text} />
         </>
       )}
-      {(inS("s2") || inS("s3") || inS("s4") || inS("s5")) && <LiveReadout row={row} />}
-      <WordCaptions words={words} hideBeforeS={by.s2 ? by.s2.from / 30 : 0} top={1440} />
+      {(inS("s2") || inS("s3") || inS("s5")) && <LiveReadout row={row} />}
+      <WordCaptions words={words} hideBeforeS={by.s2 ? by.s2.from / 30 : 0} top={1440} size={60} />
       <div style={{ position: "absolute", left: 48, right: 48, top: 1745, fontFamily: MONOF, fontSize: 19, color: P.text_dim, textAlign: "center", lineHeight: 1.3 }}>
         {inS("s1") ? "Opening visualization: NASA's Scientific Visualization Studio. Not endorsed by NASA." : inS("s6") ? "3D Earth: Solar System Scope texture (CC BY 4.0). Not a photo." : "Positions: JPL Horizons data, drawn with SOLSYS (MIT). Earth and distances to scale; Apophis dot enlarged."}
       </div>

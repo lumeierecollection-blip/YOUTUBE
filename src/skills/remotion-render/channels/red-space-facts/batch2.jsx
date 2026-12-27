@@ -36,7 +36,7 @@ const fmtClock = (sec) => {
 /* ---------------- shared 2D pieces ---------------- */
 
 /** Word-by-word captions from the measured voice (absolute seconds). Up to four words on screen; the spoken word is red. */
-export function WordCaptions({ words, hideBeforeS = 0, top = 1360 }) {
+export function WordCaptions({ words, hideBeforeS = 0, top = 1360, size = 70 }) {
   const f = useCurrentFrame();
   const t = f / 30;
   if (!words || !words.length || t < hideBeforeS) return null;
@@ -55,7 +55,7 @@ export function WordCaptions({ words, hideBeforeS = 0, top = 1360 }) {
       {group.map((w) => {
         const on = w.k === i;
         return (
-          <span key={w.k} style={{ fontFamily: SANS, fontWeight: 700, fontSize: 70, lineHeight: 1.15, color: on ? ACC() : P.text, transform: `scale(${on ? 1 + 0.08 * popIn : 1})`, display: "inline-block", textTransform: "uppercase", WebkitTextStroke: "3px #000", paintOrder: "stroke fill", textShadow: "0 6px 18px #000c" }}>
+          <span key={w.k} style={{ fontFamily: SANS, fontWeight: 700, fontSize: size, lineHeight: 1.15, color: on ? ACC() : P.text, transform: `scale(${on ? 1 + 0.08 * popIn : 1})`, display: "inline-block", textTransform: "uppercase", WebkitTextStroke: "3px #000", paintOrder: "stroke fill", textShadow: "0 6px 18px #000c" }}>
             {String(w.text).replace(/[.,!?;:]+$/, "")}
           </span>
         );

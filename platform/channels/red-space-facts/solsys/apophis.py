@@ -197,9 +197,9 @@ axG = fig.add_axes((0, 0, 1, 1)); axG.set_facecolor("#04060d"); axG.set_aspect("
 starsG = axG.scatter([], [], s=[], c="#dfe6f5", linewidths=0, zorder=0)
 th = np.linspace(0, 2 * np.pi, 721)
 geoRing, = axG.plot(R_GEO * np.cos(th), R_GEO * np.sin(th), color="#7fd6ff", lw=2.2, ls=(0, (6, 5)), alpha=0.0, zorder=2)
-geoLbl = axG.text(0, -R_GEO - 4200, "GEOSYNCHRONOUS ORBIT\n35,786 km UP", color="#7fd6ff", fontsize=17, fontweight="bold", ha="center", va="top", family=MONO, alpha=0.0, zorder=4)
+geoLbl = axG.text(0, -R_GEO + 2600, "GEOSYNCHRONOUS ORBIT\n35,786 km UP", color="#7fd6ff", fontsize=17, fontweight="bold", ha="center", va="bottom", family=MONO, alpha=0.0, zorder=4)
 moonRing, = axG.plot(R_MOON * np.cos(th), R_MOON * np.sin(th), color="#aab1c2", lw=1.6, ls=(0, (3, 6)), alpha=0.0, zorder=2)
-moonLbl = axG.text(0, -R_MOON - 22000, "MOON'S AVERAGE DISTANCE\n384,400 km", color="#aab1c2", fontsize=17, ha="center", va="top", family=MONO, alpha=0.0, zorder=4)
+moonLbl = axG.text(R_MOON * 0.80, -R_MOON * 0.58, "MOON'S AVERAGE\nDISTANCE\n384,400 km", color="#aab1c2", fontsize=17, ha="right", va="center", family=MONO, alpha=0.0, zorder=4)
 for rr, al in ((R_EARTH * 1.9, 0.06), (R_EARTH * 1.45, 0.12), (R_EARTH * 1.18, 0.22)):
     axG.add_patch(plt.Circle((0, 0), rr, color="#5aa2e0", alpha=al, lw=0, zorder=3))
 axG.add_patch(plt.Circle((0, 0), R_EARTH, color="#2f6fb0", lw=0, zorder=4))
@@ -241,7 +241,8 @@ def labelAt(xs, ys, dy):
 
 
 newLbl.set_position(labelAt(axx, axy, 0.10))
-k = int(np.argmin(bx)); oldLbl.set_position((bx[k] + 0.06, by[k])); oldLbl.set_ha("left"); oldLbl.set_va("center"); oldLbl.set_text(f"BEFORE:\n{before['period_d'] / 365.25:.2f}-YEAR\nORBIT")
+k = int(np.argmin(np.hypot(bx, by))); _u = -np.array([bx[k], by[k]]) / math.hypot(bx[k], by[k])
+oldLbl.set_position((bx[k] + 0.30 * _u[0], by[k] + 0.30 * _u[1])); oldLbl.set_ha("center"); oldLbl.set_va("center"); oldLbl.set_text(f"BEFORE:\n{before['period_d'] / 365.25:.2f}-YEAR\nORBIT")
 k = int(np.argmin(ex)); earthOrbLbl.set_position((ex[k] - 0.02, ey[k] + 0.05)); earthOrbLbl.set_ha("right")
 
 
@@ -299,9 +300,9 @@ for f in range(nFrames):
         fl = max(0.0, 1 - abs(d) / 12)
         cx_, cy_ = rot(hE[iE, 0], hE[iE, 1])
         flash.set_center((cx_, cy_)); flash.set_radius(0.05 + 0.18 * (1 - fl)); flash.set_alpha(fl)
-        hw = 1.50 - 0.05 * p
+        hw = 1.78 - 0.05 * p
         starsH.set_offsets(np.column_stack([sx * 2.6, sy * 2.6])); starsH.set_sizes(ss); starsH.set_facecolors(cols)
-        axH.set_xlim(-hw, hw); cyH = -0.08; axH.set_ylim(cyH - hw * H / W, cyH + hw * H / W)
+        axH.set_xlim(-hw, hw); cyH = 0.0; axH.set_ylim(cyH - hw * H / W, cyH + hw * H / W)
         when = ht[0] + timedelta(days=float(d - hdays[0]))
         track.append({"view": "helio", "date": when.strftime("%d %b %Y").upper(), "alt_km": None})
     else:
@@ -311,7 +312,7 @@ for f in range(nFrames):
         h = h0 + (h1 - h0) * e
         x, y, dd = geoAt(h)
         hw = w0 + (w1 - w0) * smooth(p)
-        cyG = 0.18 * hw if sid in ("s1", "s2", "s3") else -0.15 * hw
+        cyG = 0.055 * hw if sid in ("s1", "s2", "s3") else -0.15 * hw
         axG.set_xlim(-hw, hw); axG.set_ylim(cyG - hw * H / W, cyG + hw * H / W)
         starsG.set_offsets(np.column_stack([sx * hw, cyG + sy * hw])); starsG.set_sizes(ss); starsG.set_facecolors(cols)
         m = (hours >= h - 1.2) & (hours <= h)
@@ -346,7 +347,7 @@ def thumbPlate(path, w, h, cx, cy, hw, geoLabel=True):
     m = (hours >= -1.6) & (hours <= 0.0)
     trail.set_data(gx[m], gy[m]); dotA.set_offsets([[x, y]]); glow.set_offsets([[x, y]]); glow.set_sizes([1400]); dotA.set_sizes([260])
     lblA.set_position((x + 0.04 * hw, y + 0.03 * hw)); lblA.set_fontsize(26)
-    geoRing.set_alpha(0.95); geoLbl.set_alpha(1.0 if geoLabel else 0.0); geoLbl.set_fontsize(22); geoLbl.set_text("GEOSYNCHRONOUS\nSATELLITES")
+    geoRing.set_alpha(0.95); geoLbl.set_alpha(1.0); geoLbl.set_fontsize(22 if geoLabel else 20); geoLbl.set_text("GEOSYNCHRONOUS\nSATELLITES")
     caMark.set_alpha(0.0); caLbl.set_alpha(0.0); moonRing.set_alpha(0.0); moonLbl.set_alpha(0.0); earthLbl.set_alpha(0.0)
     asp = h / w
     axG.set_xlim(cx - hw, cx + hw); axG.set_ylim(cy - hw * asp, cy + hw * asp)

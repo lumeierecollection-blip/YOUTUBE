@@ -158,6 +158,12 @@ async function one({ tools, slug, drone }) {
   w("scene-plan.json", { slug, composition: sample.composition, scenes: sample.scenes.map((s, i) => ({ ...s, start_s: timing[i].start_s, end_s: timing[i].end_s })) });
 
   const video = tools.renderComposition({ id: sample.composition, props: { scenes, words, track: track ? track.frames.map((x) => [x.date, x.r_mkm, x.v_kms]) : null, ...extra }, output: `${slug}/${slug}.mp4`, audio, durationInFrames: frames });
+  if (sample.loudnorm) {
+    // platform-safe pixel format (Remotion writes yuvj420p); audio copied untouched
+    const fixed = video.replace(/\.mp4$/, ".yuv.mp4");
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p", "-color_range", "tv", "-c:a", "copy", "-movflags", "+faststart", fixed]);
+    renameSync(fixed, video);
+  }
   if (statSync(video).size > 60e6) {
     const small = video.replace(/\.mp4$/, ".small.mp4");
     execFileSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "14M", "-bufsize", "28M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", small]);
