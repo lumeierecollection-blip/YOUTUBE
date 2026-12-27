@@ -65,7 +65,11 @@ export function heartModel(t, T) {
   if (t < s4) return { squeeze: 0, av: 0, sl: 1, eject: 0, fill: 0, backAV: 0, backSL: 0, atria: 0, phase: "Relaxed · filling" };
   const s6 = T.sentences.find((x) => x.id === "s6").start;
   // contraction builds from the start of s4 to just after the word "contract"; relaxation from s6 to just after "relax"
-  const squeezeUp = ease((t - (s4 + 0.25)) / Math.max(1.2, K.contract + 1.0 - s4 - 0.25));
+  // final GM-S1 retime (issue 41): tension reaches 0.6 just after "contract", then keeps rising steadily until the AV valves
+  // are shut (pressure builds while blood pushes back), so the faster locked read leaves no still stretch in s4
+  const upA = ease((t - (s4 + 0.25)) / Math.max(1.2, K.contract + 1.0 - s4 - 0.25));
+  const upB = clamp((t - (K.contract + 1.0)) / Math.max(0.6, K.avShutEnd - K.contract - 1.0));
+  const squeezeUp = 0.6 * upA + 0.4 * upB;
   const squeezeDown = ease((t - (s6 + 0.15)) / Math.max(1.2, K.relax + 1.3 - s6 - 0.15));
   // tension: the muscle contracts and pressure rises (shape change only while all valves are shut);
   // volume: the cavities shrink only while blood is ejected (semilunar valves open) and refill once the AV valves reopen
