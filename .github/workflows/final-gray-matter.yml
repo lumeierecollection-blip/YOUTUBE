@@ -1,0 +1,99 @@
+name: Final - Gray Matter GM-S1 (Anima, locked Gemini voice)
+
+# Final GM-S1 for issue 41. The ACCEPTED Anima visual route of seven-gray-matter.yml (run 52031756927) unchanged: same kit
+# commit, page builder, scene code, Chromium frame capture and QC. Only the narration changes: the owner's voice lock
+# (voice-lock.json: Gemini Rasalgethi, gemini-3.8-flash-tts, plain text, one request, no fallback; issue 39), and scenes
+# retime to it through timeline.json. The narration is transcribed on the runner and checked word for word against the script.
+# Holds no YouTube credentials and has no upload step. Outputs leave the runner only SEALED (platform/seven/seal.sh)
+# on the orphan branch seven-data; nothing plain is committed or kept as an artifact.
+on:
+  push:
+    branches: ["final/gray-matter"]
+    paths: ["platform/seven/gray-matter/**", ".github/workflows/final-gray-matter.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: final-gray-matter
+  cancel-in-progress: false
+
+env:
+  ANIMA_REPO: https://github.com/Garinmckayl/anima
+  ANIMA_COMMIT: 688e6b611868b8a87cb6146442fb5d8c0711d5af
+  PID: GM-S1
+  SLUG: why-your-heart-goes-lub-dub
+  GM: platform/seven/gray-matter
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+      - name: Voice tools (edge-tts, faster-whisper)
+        run: pip install --quiet edge-tts faster-whisper "av==15.1.0"   # faster-whisper calls av.open(metadata_errors=...), gone after PyAV 15
+      - name: Anima at the reviewed commit (MIT)
+        run: |
+          git clone -q "$ANIMA_REPO" /tmp/anima
+          git -C /tmp/anima checkout -q "$ANIMA_COMMIT"
+          test "$(git -C /tmp/anima rev-parse HEAD)" = "$ANIMA_COMMIT"
+          head -3 /tmp/anima/LICENSE
+      - name: Playwright Chromium
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Narration (locked voice only, fail-closed, loudness)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: |
+          python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" out
+          cp out/voice/passage.raw.wav out/narration-raw-gemini.wav
+      - name: Transcribe the narration and match it to the script word for word
+        run: python3 "$GM/heart/verify_transcript.py" "$GM/gm-s1/script.json" out/narration.wav out/transcript-check.json
+      - name: Build the Anima page
+        run: node "$GM/heart/build-page.mjs" --anima /tmp/anima --timeline out/timeline.json --out out/page
+      - name: Capture frame by frame in Chromium
+        run: |
+          cp "$GM/heart/capture.mjs" /tmp/pw/capture.mjs
+          (cd /tmp/pw && node capture.mjs "$GITHUB_WORKSPACE/out/page/heart.html" "$GITHUB_WORKSPACE/out" 30)
+      - name: Mux
+        run: |
+          TOTAL=$(python3 -c "import json;print(json.load(open('out/timeline.json'))['total'])")
+          ffmpeg -y -v error -i out/silent.mp4 -i out/narration.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -af apad -t "$TOTAL" -movflags +faststart "out/$SLUG.mp4"
+          ffmpeg -y -v error -i out/thumbnail.png -q:v 2 out/thumbnail.jpg
+          ffmpeg -y -v error -i out/thumbnail-vertical.png -q:v 2 out/thumbnail-vertical.jpg
+      - name: Technical QC
+        run: python3 "$GM/heart/qc.py" "out/$SLUG.mp4" out out/timeline.json out/capture.json
+      - name: Contact sheet at 2 fps
+        if: always()
+        run: |
+          [ -f "out/$SLUG.mp4" ] || exit 0
+          N=$(python3 -c "import json,math;print(math.ceil(json.load(open('out/timeline.json'))['total']*2))")
+          ROWS=$(( (N + 9) / 10 ))
+          ffmpeg -y -v error -i "out/$SLUG.mp4" -vf "fps=2,scale=216:384,tile=10x${ROWS}:padding=4:color=white" -frames:v 1 -q:v 3 out/contact-sheet-2fps.jpg
+      - name: Seal and publish to seven-data
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p deliver
+          for f in "$SLUG.mp4" narration.mp3 narration.wav thumbnail.jpg thumbnail-vertical.jpg thumbnail.png thumbnail-vertical.png contact-sheet.jpg contact-sheet-2fps.jpg technical-qc.json timeline.json voice-test.json capture.json transcript-check.json narration-raw-gemini.wav; do [ -f "out/$f" ] && cp "out/$f" deliver/; done
+          [ -d out/frames ] && cp -r out/frames deliver/
+          [ -f out/page/heart.html ] && cp out/page/heart.html deliver/
+          cp "$GM/voice-lock.json" "$GM/gm-s1/script.json" deliver/
+          echo "{\"run_id\":\"$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\",\"ref\":\"$GITHUB_REF_NAME\",\"anima_commit\":\"$ANIMA_COMMIT\"}" > deliver/run.json
+          ls -la deliver
+          bash platform/seven/seal.sh deliver sealed "$PID"
+          bash platform/seven/publish-data.sh sealed "final/gray-matter/$GITHUB_RUN_ID" "final gray-matter $PID run $GITHUB_RUN_ID (sealed)"
