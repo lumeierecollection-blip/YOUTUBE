@@ -1,0 +1,21 @@
+name: bench-rl-photos
+# Rival Lines benchmark (issue #38): Commons photo candidates, sealed to seven-data for review (the repo is public).
+on:
+  push:
+    branches: ['bench/rival-lines']
+    paths: ['bench/rival-lines/photos.py', '.github/workflows/bench-rl-photos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bench/rival-lines/photos.py work/photos
+      - name: Seal and publish to seven-data
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          bash platform/seven/seal.sh work/photos work/sealed RL-BENCH-PHOTOS
+          bash platform/seven/publish-data.sh work/sealed "bench/rival-lines/photos/${{ github.run_id }}" "RL bench photo candidates ${{ github.run_id }}"
