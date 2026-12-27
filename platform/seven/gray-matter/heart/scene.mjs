@@ -62,28 +62,38 @@ export function keyTimes(T) {
 export function heartModel(t, T) {
   const K = keyTimes(T);
   const s4 = T.sentences.find((x) => x.id === "s4").start;
-  if (t < s4) return { squeeze: 0, av: 0, sl: 1, eject: 0, fill: 0, backAV: 0, backSL: 0, phase: "Relaxed · filling" };
-  const squeezeUp = ease((t - K.contract) / 1.1);
-  const squeezeDown = ease((t - K.relax) / 1.2);
-  const squeeze = clamp(squeezeUp - squeezeDown);
-  const avClose = ease((t - K.avShut) / Math.max(0.35, K.avShutEnd - K.avShut));
+  if (t < s4) return { squeeze: 0, av: 0, sl: 1, eject: 0, fill: 0, backAV: 0, backSL: 0, atria: 0, phase: "Relaxed · filling" };
+  const s6 = T.sentences.find((x) => x.id === "s6").start;
+  // contraction builds from the start of s4 to just after the word "contract"; relaxation from s6 to just after "relax"
+  const squeezeUp = ease((t - (s4 + 0.25)) / Math.max(1.2, K.contract + 1.0 - s4 - 0.25));
+  const squeezeDown = ease((t - (s6 + 0.15)) / Math.max(1.2, K.relax + 1.3 - s6 - 0.15));
+  // tension: the muscle contracts and pressure rises (shape change only while all valves are shut);
+  // volume: the cavities shrink only while blood is ejected (semilunar valves open) and refill once the AV valves reopen
+  const tension = clamp(squeezeUp - squeezeDown);
+  const ejStart = K.avShutEnd + 0.05;
+  const ejected = clamp(ease((t - ejStart) / Math.max(0.8, s6 - ejStart)) - ease((t - (K.s7 + 0.2)) / 1.0));
+  const squeeze = clamp(0.35 * tension + 0.65 * ejected);
+  // the push starts the leaflets swinging; they are fully shut by the end of "...mitral valves"
+  const avClose = ease((t - (K.pushBack + 0.2)) / Math.max(0.5, K.avShutEnd - K.pushBack - 0.2));
   const avOpen = ease((t - (K.s7 + 0.15)) / 0.45);
   const av = clamp(avClose - avOpen);
   const slOpen = ease((t - (K.avShutEnd + 0.05)) / 0.4);
-  const slClose = ease((t - K.slShut) / Math.max(0.35, K.slShutEnd - K.slShut));
+  const slClose = ease((t - (K.fallBack + 0.2)) / Math.max(0.5, K.slShutEnd - K.fallBack - 0.2));
   const sl = clamp(1 - slOpen + slClose);
   const eject = clamp(slOpen - slClose * 1.2);
   const fill = clamp(avOpen);
+  // the atria keep filling from the veins while the AV valves are shut, then empty into the ventricles
+  const atria = clamp(ease((t - K.avShutEnd) / Math.max(1, K.s7 + 0.15 - K.avShutEnd)) - ease((t - (K.s7 + 0.2)) / 0.9));
   const backAV = clamp(ease((t - K.pushBack) / 0.5) * (1 - avClose) * (1 - squeezeDown));
   const backSL = clamp(ease((t - K.fallBack) / 0.5) * (1 - slClose));
   let phase = "Relaxed · filling";
-  if (squeeze > 0.05 && av < 0.95) phase = "Ventricles contracting";
-  if (av >= 0.95 && sl > 0.5 && squeeze > 0.5) phase = "AV valves shut · S1";
+  if (tension > 0.05 && av < 0.95) phase = "Ventricles contracting";
+  if (av >= 0.95 && sl > 0.5 && tension > 0.5) phase = "AV valves shut · S1";
   if (eject > 0.2) phase = "Ejecting into arteries";
   if (squeezeDown > 0.05 && sl < 0.95) phase = "Ventricles relaxing";
   if (sl >= 0.95 && squeezeDown > 0.5) phase = "Semilunar valves shut · S2";
   if (fill > 0.2) phase = "AV valves open · filling";
-  return { squeeze, av, sl, eject, fill, backAV, backSL, phase };
+  return { squeeze, tension, av, sl, eject, fill, backAV, backSL, atria, phase };
 }
 
 /* ---------- shared drawing helpers ---------- */
@@ -125,11 +135,11 @@ function arrowHead(x, y, ang, size, color) {
   const a1 = ang + 2.6, a2 = ang - 2.6;
   return `<path d="M${f1(x)} ${f1(y)}L${f1(x + Math.cos(a1) * size)} ${f1(y + Math.sin(a1) * size)}L${f1(x + Math.cos(a2) * size)} ${f1(y + Math.sin(a2) * size)}Z" fill="${color}"/>`;
 }
-function flowArrow(a, b, color, op, width = 7) {
+function flowArrow(a, b, color, op, width = 10) {
   if (op <= 0.01) return "";
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
   const bb = [b[0] - Math.cos(ang) * 10, b[1] - Math.sin(ang) * 10];
-  return `<g opacity="${f1(op * 100) / 100}"><path d="M${f1(a[0])} ${f1(a[1])}L${f1(bb[0])} ${f1(bb[1])}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>${arrowHead(b[0], b[1], ang, 22, color)}</g>`;
+  return `<g opacity="${f1(op * 100) / 100}"><path d="M${f1(a[0])} ${f1(a[1])}L${f1(bb[0])} ${f1(bb[1])}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>${arrowHead(b[0], b[1], ang, 28, color)}</g>`;
 }
 function ripple(c, t0, t, color, { rx = 60, ry = 40, n = 3, span = 1.1 } = {}) {
   let out = "";
@@ -149,11 +159,11 @@ const VALVES = {
   pulmonary: { c: [-15, -112], half: 9.5, kind: "sl", dir: -1, side: "right" },
   aortic: { c: [18, -118], half: 10.5, kind: "sl", dir: -1, side: "left" },
 };
-function sectionGeometry(squeeze) {
-  const k = 1 - 0.2 * squeeze;
+function sectionGeometry(squeeze, atria = 0) {
+  const k = 1 - 0.2 * squeeze, a = 1 + 0.13 * atria;
   return {
-    RA: { c: [-62, -44], rx: 30, ry: 31, rot: 0.1 },
-    LA: { c: [58, -56], rx: 31, ry: 22, rot: -0.1 },
+    RA: { c: [-62, -44], rx: 30 * a, ry: 31 * a, rot: 0.1 },
+    LA: { c: [58, -56], rx: 31 * a, ry: 22 * a, rot: -0.1 },
     RV: { c: [-46, 40], rx: 34 * k, ry: 40 * k, rot: 0.35 },
     LV: { c: [44, 50], rx: 27 * k, ry: 55 * k, rot: -0.38 },
   };
@@ -164,7 +174,7 @@ function drawSection(box, t, T, M, opts = {}) {
   const P = fitProjection([...OUTER.map(([x, y]) => [x, y, 0]), ...OUTER.map(([x, y]) => [x, y, ZT])], box.w, box.h, { pad: 18, azimuth: 90, elevation: 64 });
   P.origin = [P.origin[0] + box.x, P.origin[1] + box.y];
   const S = (p) => iso([p[0], p[1], p[2] ?? ZT], P);
-  const g = sectionGeometry(M.squeeze);
+  const g = sectionGeometry(M.squeeze, M.atria || 0);
   let out = "";
   // the slab: myocardium cut surface (Anima extrude, concave ring)
   const slab = extrude(OUTER, 0, ZT, P, { convex: false });
@@ -191,18 +201,21 @@ function drawSection(box, t, T, M, opts = {}) {
     out += `<path d="${wall.d}" fill="#D9C3BF"/>`;
     const floor = wob([c.c[0], c.c[1] - 3], c.rx * 0.93, c.ry * 0.9, ZT, c.rot, 44, 0.035, name.length);
     out += `<path d="${blobOf(floor, P).d}" fill="${blood[side]}"/>`;
-    out += `<path d="${wall.d}" fill="none" stroke="${PAL.ink}" stroke-width="1.6" opacity="0.55"/>`;
+    const ten = name.endsWith("V") ? (M.tension || 0) : 0;
+    out += `<path d="${wall.d}" fill="none" stroke="${ten > 0.02 ? "#8E2A1B" : PAL.ink}" stroke-width="${f1(1.6 + 5 * ten)}" opacity="${f1((0.55 + 0.4 * ten) * 100) / 100}"/>`;
   }
   // blood particles
   out += particles(S, t, M, g);
   // valves (leaflets in the cut plane)
   const hot = opts.hot || {};
   for (const [name, v] of Object.entries(VALVES)) out += leaflets(name, v, S, v.kind === "av" ? (opts.av ?? M.av) : (opts.sl ?? M.sl), hot[name] || 0);
-  // pressure arrows
-  out += flowArrow(S([-50, 52]), S([-57, 6]), PAL.blue, M.backAV * 0.95);
-  out += flowArrow(S([42, 58]), S([51, -12]), PAL.red, M.backAV * 0.95);
-  out += flowArrow(S([-15, -140]), S([-15, -120]), PAL.blue, M.backSL * 0.95);
-  out += flowArrow(S([18, -146]), S([18, -126]), PAL.red, M.backSL * 0.95);
+  // pressure arrows, pulsing along the direction of the push
+  const pl = 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 0.8);
+  const push = (a, b, k) => [S([a[0] + (b[0] - a[0]) * k * 0.25, a[1] + (b[1] - a[1]) * k * 0.25]), S([b[0] + (b[0] - a[0]) * k * 0.12, b[1] + (b[1] - a[1]) * k * 0.12])];
+  out += flowArrow(...push([-50, 52], [-57, 6], pl), PAL.blue, M.backAV * 0.95);
+  out += flowArrow(...push([42, 58], [51, -12], pl), PAL.red, M.backAV * 0.95);
+  out += flowArrow(...push([-15, -140], [-15, -120], pl), PAL.blue, M.backSL * 0.95);
+  out += flowArrow(...push([18, -146], [18, -126], pl), PAL.red, M.backSL * 0.95);
   const anchor = {};
   for (const [name, v] of Object.entries(VALVES)) anchor[name] = S(v.c);
   for (const n of ["RA", "LA", "RV", "LV"]) anchor[n] = S(g[n].c);
@@ -235,7 +248,7 @@ function leaflets(name, v, S, shut, hot) {
 }
 function particles(S, t, M, g) {
   let out = "";
-  const dot = (p, col, op) => { const q = S(p); return `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="6.5" fill="${col}" opacity="${f1(op * 100) / 100}"/>`; };
+  const dot = (p, col, op) => { const q = S(p); return `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="8" fill="${col}" opacity="${f1(op * 100) / 100}"/>`; };
   const along = (pts, q) => {
     const L = []; let tot = 0;
     for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; }
@@ -243,11 +256,11 @@ function particles(S, t, M, g) {
     for (let i = 0; i < L.length; i++) { if (s <= L[i]) { const k = s / L[i]; return [lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k)]; } s -= L[i]; }
     return pts[pts.length - 1];
   };
-  const stream = (pts, col, amount, speed, n = 7) => {
+  const stream = (pts, col, amount, speed, n = 9) => {
     if (amount <= 0.02) return "";
     let o = "";
     for (let k = 0; k < n; k++) {
-      const q = ((t * speed + k / n) % 1 + 1) % 1;
+      const q = ((t * speed + k / n + 0.35 * Math.sin(k * 2.3 + 0.7) / n) % 1 + 1) % 1;
       const fade = Math.sin(q * Math.PI);
       o += dot(along(pts, q), col, amount * fade);
     }
@@ -255,8 +268,8 @@ function particles(S, t, M, g) {
   };
   out += stream([[-46, 40], [-34, 10], [-20, -40], [-15, -100], [-15, -138]], PAL.blue, M.eject, 0.9);
   out += stream([[44, 50], [30, 10], [22, -40], [18, -110], [18, -144]], PAL.red, M.eject, 0.9);
-  out += stream([[-76, -88], [-68, -62], [-62, -44]], PAL.blue, 0.85, 0.55, 4);
-  out += stream([[98, -65], [72, -58], [58, -56]], PAL.red, 0.85, 0.55, 4);
+  out += stream([[-76, -88], [-68, -62], [-62, -44]], PAL.blue, 0.85, 0.72, 6);
+  out += stream([[98, -65], [72, -58], [58, -56]], PAL.red, 0.85, 0.72, 6);
   out += stream([[-64, -60], [-60, -30], [-56, 8], [-46, 40]], PAL.blue, Math.max(M.fill, 0), 0.7, 6);
   out += stream([[60, -64], [56, -44], [50, -8], [44, 40]], PAL.red, Math.max(M.fill, 0), 0.7, 6);
   return out;
