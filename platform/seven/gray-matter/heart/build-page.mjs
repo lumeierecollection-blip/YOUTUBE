@@ -32,7 +32,7 @@ if (TL) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Gray Matter GM-S1: why your heart goes lub-dub (Anima figure)</title><style>${css}</style></head>
 <body class="iso" data-theme="light"><div id="stage"></div>
 <script type="module">
-${code}
+${code.replace(/<\/script/gi, "<\\/script")}
 const T = ${JSON.stringify(T)};
 const CH = captionChunks(T);
 const st = document.createElement("style"); st.textContent = ISO_CSS + EXTRA_CSS; document.head.appendChild(st);
