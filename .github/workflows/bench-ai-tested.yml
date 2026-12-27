@@ -40,8 +40,10 @@ jobs:
       - name: Build the HyperFrames project
         if: hashFiles('bench/ai-tested/project/index.html') != ''
         run: |
+          mkdir -p work/project && (cd work/project && npm init -y >/dev/null && npm i --no-audit --no-fund "hyperframes@${HF_VERSION}" gsap@3.15.1 @fontsource/space-grotesk@5 @fontsource/jetbrains-mono@5 2>&1 | tail -2)
           python bench/ai-tested/tools/build.py bench/ai-tested/project work/src work/project
-          cd work/project && npm init -y >/dev/null && npm i --no-audit --no-fund "hyperframes@${HF_VERSION}" 2>&1 | tail -2
+          (cd work/project && npm ls --depth=0 2>/dev/null | tee -a ../out/versions.txt)
+          cd work/project
           npx hyperframes --version | tee -a ../out/versions.txt
           npx hyperframes lint . 2>&1 | tee ../out/lint.txt || true
       - name: Render (timed, memory sampled)
