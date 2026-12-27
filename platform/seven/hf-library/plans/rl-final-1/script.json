@@ -1,0 +1,51 @@
+{
+ "id": "rl-final-1",
+ "channel": "rival-lines",
+ "title": "Pogba's Pass: France Won Without the Ball",
+ "voice": {
+  "engine": "kokoro",
+  "model": "hexgrad/Kokoro-82M",
+  "package": "kokoro==0.9.4",
+  "lang_code": "b",
+  "name": "bm_george",
+  "speed": 1.0,
+  "lead_s": 0.25,
+  "gap_s": 0.22,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "s1",
+   "text": "Pogba's pass shows how France won a World Cup final with far less of the ball.",
+   "claim": "France 4-2 Croatia, World Cup final, 15 July 2018 (Wyscout match 2058017 label; FIFA full-time report). Possession: France 34% (Sky Sports), 35% (FBref/Opta), 39% (ESPN); Wyscout open-play pass events France 241, Croatia 518."
+  },
+  {
+   "id": "s2",
+   "text": "Moscow, 2018. France lead Croatia two-one.",
+   "claim": "Luzhniki Stadium, Moscow (FIFA report; Wyscout venue). Score before the move 2-1 (Mandzukic OG 18', Perisic 28', Griezmann pen 38'; FIFA/ESPN); HT 2-1 in Wyscout teamsData scoreHT."
+  },
+  {
+   "id": "s3",
+   "text": "From his own half, Pogba finds Mbappé, more than half the pitch away.",
+   "claim": "Wyscout event 263885020, P. Pogba Smart pass, accurate (tag 1801), from x=31 (own half) to x=86, y 27->80: 55 points of the 0-100 pitch length. Next France event 263885012 is K. Mbappé at (86,80)."
+  },
+  {
+   "id": "s4",
+   "text": "Seventeen seconds later, Pogba scores.",
+   "claim": "Goal event 263885027 (tag 101) at 2H 816.15 s, 17.4 s after the pass at 798.72 s. Score 3-1 (59', ESPN/FBref).",
+   "pause_after": 0.85
+  },
+  {
+   "id": "s5",
+   "text": "All match, counting every open-play pass, completed or not: Croatia, five hundred and eighteen. France, two hundred and forty-one.",
+   "claim": "Wyscout eventName 'Pass' (simple, high, head, smart, launch, cross, hand pass), whole match: Croatia 518 (429 accurate), France 241 (186 accurate). Throw-ins, goal kicks, free kicks, corners and penalties are a separate 'Free Kick' event and are not counted."
+  },
+  {
+   "id": "s6",
+   "text": "Croatia kept the ball. France made seventeen seconds count.",
+   "claim": "Croatia possession 61-66% by every source checked; the 17.4 s pass-to-goal of event 263885020 -> 263885027; France won 4-2."
+  }
+ ],
+ "tail_s": 1.0,
+ "max_total_s": 34.0
+}

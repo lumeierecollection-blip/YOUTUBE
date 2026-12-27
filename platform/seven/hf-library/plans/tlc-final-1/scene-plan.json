@@ -1,0 +1,145 @@
+{
+ "id": "tlc-final-1",
+ "channel": "the-last-clause",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "Re-render of the approved TLC-FINAL-1 (final/the-last-clause, run 52070579654) from a scene plan.",
+ "sources": [
+  {
+   "id": "complaint",
+   "title": "FTC v. Amazon.com, Inc., amended complaint (redacted), W.D. Wash. 2:23-cv-00932, Dkt. 67",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2023-09-20-067-AmendedComplaint(redacted).pdf",
+   "publisher": "U.S. Federal Trade Commission"
+  },
+  {
+   "id": "order",
+   "title": "Stipulated order, FTC v. Amazon.com, Inc., 25 Sep 2025",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-ROSCA-Order-Filed_0.pdf",
+   "publisher": "U.S. Federal Trade Commission"
+  },
+  {
+   "id": "ap",
+   "title": "Associated Press, Amazon settles FTC Prime case for $2.5 billion (Sep 2025)",
+   "url": "https://apnews.com/",
+   "publisher": "Associated Press",
+   "note": "trial timing (settled days into the trial) as in the final's evidence.md"
+  }
+ ],
+ "assets": {
+  "complaint": {
+   "kind": "pdf",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2023-09-20-067-AmendedComplaint(redacted).pdf",
+   "source": "complaint",
+   "title": "FTC amended complaint",
+   "creator": "U.S. Federal Trade Commission / U.S. District Court W.D. Wash. (court filing)",
+   "licence": "Public domain (US federal government work, 17 USC 105)",
+   "zoom": 3,
+   "pages": [
+    1
+   ]
+  },
+  "order": {
+   "kind": "pdf",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-ROSCA-Order-Filed_0.pdf",
+   "source": "order",
+   "title": "Stipulated order",
+   "creator": "U.S. District Court W.D. Wash. (stipulated order filed by the FTC)",
+   "licence": "Public domain (US federal government work, 17 USC 105)",
+   "zoom": 3
+  },
+  "court": {
+   "kind": "commons",
+   "titles": [
+    "File:U.S. Courthouse, Seattle.jpg",
+    "File:U.S. Courthouse, Seattle - from Olive Way.jpg"
+   ],
+   "shows": "United States Courthouse, Seattle (W.D. Wash.), real photograph"
+  }
+ },
+ "phrases": {
+  "s7": {
+   "doc": "complaint",
+   "find": "named that process Iliad which refers to Homers epic about the long arduous Trojan War",
+   "para": 7
+  },
+  "iliad7": {
+   "doc": "complaint",
+   "find": "named that process Iliad which refers to Homers epic about the long arduous Trojan War",
+   "take": {
+    "starts": [
+     "iliad"
+    ]
+   }
+  },
+  "war7": {
+   "doc": "complaint",
+   "find": "named that process Iliad which refers to Homers epic about the long arduous Trojan War",
+   "take": {
+    "from": "long"
+   }
+  },
+  "trojan7": {
+   "doc": "complaint",
+   "find": "named that process Iliad which refers to Homers epic about the long arduous Trojan War",
+   "take": {
+    "starts": [
+     "trojan",
+     "war"
+    ]
+   }
+  },
+  "renew": {
+   "doc": "complaint",
+   "find": "automatically-renewing Prime subscriptions",
+   "para": 2
+  },
+  "price": {
+   "doc": "complaint",
+   "find": "Consumers pay $139 per year or $14.99 monthly to subscribe to Prime",
+   "para": 29
+  },
+  "duped": {
+   "doc": "complaint",
+   "find": "duped millions of consumers into unknowingly enrolling",
+   "para": 2
+  },
+  "clause": {
+   "doc": "complaint",
+   "find": "four-page, six-click, fifteen-option cancellation process",
+   "para": 128
+  },
+  "oneortwo": {
+   "doc": "complaint",
+   "find": "customers could enroll in Prime with one or two clicks",
+   "same_page_as": "clause",
+   "take": {
+    "last": 4
+   }
+  },
+  "ftc": {
+   "doc": "complaint",
+   "find": "FEDERAL TRADE COMMISSION",
+   "page": 1
+  },
+  "amazon": {
+   "doc": "complaint",
+   "find": "AMAZON.COM, INC.",
+   "page": 1
+  },
+  "caseno": {
+   "doc": "complaint",
+   "find": "2:23-cv-00932",
+   "page": 1
+  },
+  "noadmit": {
+   "doc": "order",
+   "find": "neither admit nor deny any of the allegations in the Complaint"
+  }
+ },
+ "redact": {
+  "doc": "complaint",
+  "starts": "iliad",
+  "label": "NAME"
+ },
+ "scenes": []
+}

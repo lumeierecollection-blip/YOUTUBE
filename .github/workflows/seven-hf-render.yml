@@ -1,0 +1,127 @@
+name: seven-hf-render
+# Issue #43: the shared HyperFrames scene library (platform/seven/hf-library). Renders any scene plan with no hand-written HTML:
+# narration with word timing -> assets measured from their sources -> plan compiled to one HyperFrames composition -> render ->
+# loudness mix -> technical QC + contact sheet -> outputs SEALED to seven-data at hf-library/<plan-id>/<run_id>/ (the repo is public).
+# Self-hosted HyperFrames CLI 0.10.75 (Apache-2.0) and vendored GSAP 3.15.0. Free tools only. Never scheduled; uploads nothing.
+on:
+  push:
+    branches: [seven/hf-library]
+    paths: ['platform/seven/hf-library/**', '.github/workflows/seven-hf-render.yml']
+  workflow_dispatch:
+    inputs:
+      plans:
+        description: 'Comma-separated plan ids (folders under platform/seven/hf-library/plans), or "on-push" to use plans/ON-PUSH'
+        default: 'on-push'
+      mode:
+        description: 'full (render + QC) or prep (narration + assets + text dumps only, for writers)'
+        default: 'full'
+permissions:
+  contents: write   # publish-data.sh pushes the sealed outputs to the seven-data branch
+concurrency: { group: seven-hf-render-${{ github.ref }}, cancel-in-progress: false }
+env:
+  HF_VERSION: "0.10.75"
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  HYPERFRAMES_SKIP_SKILLS: "1"
+  DO_NOT_TRACK: "1"
+  L: platform/seven/hf-library
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env: { IN_PLANS: "${{ github.event.inputs.plans }}", IN_MODE: "${{ github.event.inputs.mode }}" }
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          L = os.environ["L"]; p = (os.environ.get("IN_PLANS") or "on-push").strip(); mode = (os.environ.get("IN_MODE") or "full").strip()
+          if p == "on-push":
+              rows = [l.split() for l in open(f"{L}/plans/ON-PUSH") if l.strip() and not l.startswith("#")]
+              inc = [{"plan": r[0], "mode": r[1] if len(r) > 1 else "full"} for r in rows]
+          else:
+              inc = [{"plan": x.strip(), "mode": mode} for x in p.split(",") if x.strip()]
+          for i in inc:
+              assert os.path.isfile(f"{L}/plans/{i['plan']}/scene-plan.json"), i
+              assert i["mode"] in ("full", "prep"), i
+          print("matrix=" + json.dumps({"include": inc}))
+          PY
+          cat "$GITHUB_OUTPUT"
+  render:
+    needs: list
+    if: ${{ fromJSON(needs.list.outputs.matrix).include[0] != null }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: "${{ fromJSON(needs.list.outputs.matrix) }}" }
+    env: { P: "platform/seven/hf-library/plans/${{ matrix.plan }}", MODE: "${{ matrix.mode }}", ID: "${{ matrix.plan }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install (free tools only)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg time espeak-ng >/dev/null
+          pip install -q "edge-tts>=7" numpy pymupdf soundfile jsonschema pillow opencv-python-headless rapidocr onnxruntime
+          mkdir -p work/out
+          echo "$(sha256sum $L/vendor/gsap-3.15.0.min.js | cut -c1-64)" | grep -qx 92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb || { echo "vendored GSAP hash mismatch"; exit 1; }
+          ENGINE=$(python3 -c "import json;print(json.load(open('$P/script.json'))['voice']['engine'])" 2>/dev/null || echo none)
+          echo "ENGINE=$ENGINE" >> "$GITHUB_ENV"
+      - name: Kokoro (only for plans whose locked voice is Kokoro)
+        if: env.ENGINE == 'kokoro'
+        run: |
+          pip install --quiet "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "kokoro==0.9.4" soundfile numpy "torch==2.5.1" "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Narration with word timing (voice.py; UNVERIFIED until the owner listens)
+        if: env.ENGINE != 'none'
+        run: python $L/tools/voice.py $P/script.json work/voice | tee work/out/voice-log.txt
+      - name: Assets measured from their sources (prep.py)
+        run: |
+          [ "$MODE" = prep ] && export PREP_DUMP=1
+          python $L/tools/prep.py $P work/prep | tee work/out/prep-log.txt
+      - name: Compile the plan to a HyperFrames project (build.py; no hand-written HTML)
+        if: env.MODE == 'full'
+        run: |
+          mkdir -p work/hf && (cd work/hf && npm init -y >/dev/null && npm i --no-audit --no-fund -s "hyperframes@$HF_VERSION")
+          python $L/tools/build.py $P work/voice work/prep work/hf | tee work/out/build-log.txt
+          cd work/hf && npx hyperframes --version | tee ../out/hyperframes-version.txt
+      - name: HyperFrames lint and check
+        if: env.MODE == 'full'
+        working-directory: work/hf
+        run: |
+          npx hyperframes browser ensure 2>&1 | tail -2
+          npx hyperframes lint . > ../out/lint.txt 2>&1 || echo "LINT REPORTED ISSUES"
+          npx hyperframes check --json > ../out/check.json 2>&1 || echo "CHECK REPORTED ISSUES"
+          tail -c 1500 ../out/lint.txt
+      - name: Render (timed, peak memory)
+        if: env.MODE == 'full'
+        working-directory: work/hf
+        run: |
+          set -o pipefail
+          /usr/bin/time -v -o ../out/render-time.txt npx hyperframes render . -o ../raw.mp4 --fps "$(python3 -c "import json;print(json.load(open('hf-plan.json'))['fps'])")" --quality looks 2>&1 | tail -30 | tee ../out/render-log.txt
+          grep -E "Elapsed|Maximum resident" ../out/render-time.txt
+      - name: Audio mix (-18 LUFS, TP <= -1.5 dBTP; stems levelled separately)
+        if: env.MODE == 'full'
+        run: bash $L/tools/mix.sh work/raw.mp4 work/hf/stems work/mix
+      - name: Technical QC and contact sheet
+        if: env.MODE == 'full'
+        run: |
+          python $L/tools/qc.py work/mix/film.mp4 work/out --plan $P --hf work/hf | tee work/out/qc-log.txt
+      - name: Collect, seal and publish to seven-data (hf-library/<plan-id>/<run_id>/)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          O=work/out
+          cp $P/*.json $O/ 2>/dev/null || true; cp $P/*.md $O/ 2>/dev/null || true
+          cp work/voice/words.json work/voice/voice.wav $O/ 2>/dev/null || true
+          cp work/prep/prepared.json work/prep/provenance.json $O/ 2>/dev/null || true
+          cp -r work/prep/text work/prep/football $O/ 2>/dev/null || true
+          if [ "$MODE" = prep ]; then mkdir -p $O/assets && cp work/prep/assets/* $O/assets/ 2>/dev/null || true; fi
+          if [ -f work/mix/film.mp4 ]; then cp work/mix/film.mp4 $O/$ID.mp4; cp work/mix/levels.json $O/ 2>/dev/null || true; fi
+          cp work/hf/index.html work/hf/hf-plan.json work/hf/data.js $O/ 2>/dev/null || true
+          printf '{"run_id":"%s","commit":"%s","plan":"%s","mode":"%s","renderer":"hyperframes@%s (self-hosted CLI)","gsap":"3.15.0 (vendored)","node":"%s"}\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "$ID" "$MODE" "$HF_VERSION" "$(node -v)" > $O/run.json
+          du -ah $O | sort -h | tail -8
+          bash platform/seven/seal.sh $O work/sealed "$ID-$MODE"
+          timeout 1200 bash platform/seven/publish-data.sh work/sealed "hf-library/$ID/$GITHUB_RUN_ID" "hf-library $ID $MODE run $GITHUB_RUN_ID (sealed)"

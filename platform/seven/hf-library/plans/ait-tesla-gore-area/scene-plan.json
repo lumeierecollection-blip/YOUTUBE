@@ -1,0 +1,26 @@
+{
+ "id": "ait-tesla-gore-area",
+ "channel": "ai-tested",
+ "layout": "portrait",
+ "script": "script.json",
+ "sources": [
+  {
+   "id": "har2001",
+   "title": "NTSB Highway Accident Report NTSB/HAR-20/01, Collision Between a Sport Utility Vehicle Operating With Partial Driving Automation and a Crash Attenuator, Mountain View, California, March 23, 2018",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR2001.pdf",
+   "publisher": "National Transportation Safety Board"
+  }
+ ],
+ "assets": {
+  "ntsb": {
+   "kind": "pdf",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR2001.pdf",
+   "source": "har2001",
+   "creator": "National Transportation Safety Board",
+   "licence": "Public domain (US federal government work, 17 USC 105): National Transportation Safety Board",
+   "zoom": 4
+  }
+ },
+ "phrases": {},
+ "scenes": []
+}

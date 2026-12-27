@@ -1,0 +1,90 @@
+{
+ "id": "ait-final-1",
+ "channel": "ai-tested",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "Re-render of the approved AI Tested final (final/ai-tested, run 52067617411) from a scene plan.",
+ "sources": [
+  {
+   "id": "har1903",
+   "title": "NTSB Highway Accident Report NTSB/HAR-19/03, Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona, March 18, 2018",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf",
+   "publisher": "National Transportation Safety Board"
+  },
+  {
+   "id": "photo",
+   "title": "NTSB investigative photo HWY18MH010",
+   "url": "https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx",
+   "publisher": "National Transportation Safety Board"
+  }
+ ],
+ "assets": {
+  "ntsb": {
+   "kind": "pdf",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf",
+   "source": "har1903",
+   "title": "NTSB/HAR-19/03",
+   "creator": "National Transportation Safety Board",
+   "licence": "Public domain (US federal government work, 17 USC 105): National Transportation Safety Board",
+   "zoom": 4
+  },
+  "photo": {
+   "kind": "image",
+   "url": "https://www.ntsb.gov/investigations/PublishingImages/HWY18MH010-img.jpg",
+   "page_url": "https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx",
+   "source": "photo",
+   "creator": "National Transportation Safety Board",
+   "licence": "Public domain (US federal government work, 17 USC 105): National Transportation Safety Board",
+   "credit": "Photo: NTSB",
+   "shows": "the Uber ATG test vehicle after the crash (NTSB)"
+  }
+ },
+ "phrases": {
+  "bike": {
+   "doc": "ntsb",
+   "find": "pushing a bicycle by her side",
+   "page": 8
+  },
+  "p56": {
+   "doc": "ntsb",
+   "find": "The ADS detected the pedestrian 5.6 seconds before impact",
+   "page": 8
+  },
+  "num56": {
+   "doc": "ntsb",
+   "find": "The ADS detected the pedestrian 5.6 seconds before impact",
+   "page": 8,
+   "take": {
+    "starts": [
+     "56"
+    ]
+   }
+  },
+  "deact": {
+   "doc": "ntsb",
+   "find": "all the Volvo ADAS components were automatically deactivated",
+   "page": 34
+  },
+  "radar": {
+   "doc": "ntsb",
+   "find": "radars because they operated on the same frequencies",
+   "page": 34
+  },
+  "relied": {
+   "doc": "ntsb",
+   "find": "the design of the system relied on the vehicle operator to take control of the vehicle",
+   "page": 13
+  },
+  "stream": {
+   "doc": "ntsb",
+   "find": "streaming a television show using an application on her phone",
+   "page": 13
+  },
+  "culture": {
+   "doc": "ntsb",
+   "find": "all a consequence of its inadequate safety culture",
+   "page": 9
+  }
+ },
+ "scenes": []
+}

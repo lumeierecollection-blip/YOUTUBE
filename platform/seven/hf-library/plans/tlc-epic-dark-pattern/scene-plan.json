@@ -1,0 +1,40 @@
+{
+ "id": "tlc-epic-dark-pattern",
+ "channel": "the-last-clause",
+ "layout": "portrait",
+ "script": "script.json",
+ "sources": [
+  {
+   "id": "complaint",
+   "title": "In the Matter of Epic Games, Inc., FTC administrative complaint, matter 192-3203",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/1923203EpicGamesComplaint.pdf",
+   "publisher": "U.S. Federal Trade Commission"
+  },
+  {
+   "id": "order",
+   "title": "In the Matter of Epic Games, Inc., Decision and Order, Docket C-4790, issued 13 Mar 2023",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/1923203epicgamesfinalconsent.pdf",
+   "publisher": "U.S. Federal Trade Commission"
+  }
+ ],
+ "assets": {
+  "complaint": {
+   "kind": "pdf",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/1923203EpicGamesComplaint.pdf",
+   "source": "complaint",
+   "creator": "U.S. Federal Trade Commission",
+   "licence": "Public domain (US federal government work, 17 USC 105)",
+   "zoom": 3
+  },
+  "order": {
+   "kind": "pdf",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/1923203epicgamesfinalconsent.pdf",
+   "source": "order",
+   "creator": "U.S. Federal Trade Commission",
+   "licence": "Public domain (US federal government work, 17 USC 105)",
+   "zoom": 3
+  }
+ },
+ "phrases": {},
+ "scenes": []
+}

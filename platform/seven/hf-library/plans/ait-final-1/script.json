@@ -1,0 +1,52 @@
+{
+ "id": "ait-final-1",
+ "channel": "ai-tested",
+ "title": "Uber's Self-Driving Car Saw Her 5.6 Seconds Before It Hit Her",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "mode": "sentences",
+  "rates": [
+   "+3%",
+   "+6%"
+  ],
+  "pause_s": 0.25,
+  "max_speech_end_s": 31.4,
+  "hard_max_speech_end_s": 33.6,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "s0",
+   "role": "hook: what it saw and when",
+   "text": "In 2018, a self-driving Uber in Tempe, Arizona, first saw a woman walking her bike 5.6 seconds before it hit her."
+  },
+  {
+   "id": "s1",
+   "role": "why it never predicted her path",
+   "text": "But it kept relabeling her, and each new label erased her movement history, so it never predicted her path."
+  },
+  {
+   "id": "s2",
+   "role": "the emergency and the one-second hold",
+   "text": "Just 1.2 seconds before impact, it flagged an emergency, then paused braking a second to avoid false alarms."
+  },
+  {
+   "id": "s3",
+   "role": "layer 2: Volvo braking off",
+   "text": "Its Volvo emergency braking was off to avoid radar interference."
+  },
+  {
+   "id": "s4",
+   "role": "layer 3: the backup driver",
+   "text": "That left the backup driver, streaming a TV show."
+  },
+  {
+   "id": "s5",
+   "role": "finding: safety culture",
+   "text": "Seeing her wasn't enough: investigators cited Uber's inadequate safety culture."
+  }
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 35.0
+}

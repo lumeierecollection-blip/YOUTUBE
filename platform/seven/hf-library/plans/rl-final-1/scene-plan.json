@@ -1,0 +1,183 @@
+{
+ "id": "rl-final-1",
+ "channel": "rival-lines",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "Re-render of the approved Rival Lines final (final/rival-lines, run 52064461167) from a scene plan.",
+ "sources": [
+  {
+   "id": "wyscout",
+   "title": "Pappalardo et al. (2019), A public data set of spatio-temporal match events in soccer competitions, Scientific Data 6:236; figshare collection 4415000",
+   "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v2",
+   "publisher": "figshare / Springer Nature",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "id": "fifa",
+   "title": "FIFA World Cup 2018 final, France 4-2 Croatia, match report",
+   "url": "https://www.fifa.com/",
+   "publisher": "FIFA"
+  },
+  {
+   "id": "photo",
+   "title": "Wikimedia Commons, File:Paul Pogba in 2018.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Paul_Pogba_in_2018.jpg",
+   "publisher": "Wikimedia Commons"
+  }
+ ],
+ "assets": {
+  "wc": {
+   "kind": "wyscout",
+   "source": "wyscout",
+   "competition": "World_Cup",
+   "match": 2058017,
+   "expect_label": "France - Croatia, 4 - 2"
+  },
+  "pogba": {
+   "kind": "commons",
+   "source": "photo",
+   "titles": [
+    "File:Paul Pogba in 2018.jpg"
+   ],
+   "original": true,
+   "credit": "Photo: {author} / soccer.ru, {licence}, via Wikimedia Commons",
+   "shows": "Paul Pogba, 2018"
+  }
+ },
+ "football": {
+  "asset": "wc",
+  "attacking_team": "France",
+  "events": [
+   {
+    "id": 263885016,
+    "as": "b1",
+    "expect": {
+     "event": "Pass",
+     "player": "O. Giroud",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885018,
+    "as": "b2",
+    "expect": {
+     "event": "Pass",
+     "player": "S. N'Zonzi",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885019,
+    "as": "b3",
+    "expect": {
+     "event": "Pass",
+     "player": "A. Griezmann",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885020,
+    "as": "pass",
+    "expect": {
+     "event": "Pass",
+     "player": "P. Pogba",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885012,
+    "as": "duel",
+    "expect": {
+     "event": "Duel",
+     "player": "K. Mbappé",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885031,
+    "as": "p2",
+    "expect": {
+     "event": "Pass",
+     "player": "K. Mbappé",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885024,
+    "as": "p3",
+    "expect": {
+     "event": "Pass",
+     "player": "A. Griezmann",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885025,
+    "as": "blocked",
+    "expect": {
+     "event": "Shot",
+     "player": "P. Pogba",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885027,
+    "as": "goal",
+    "expect": {
+     "event": "Shot",
+     "player": "P. Pogba",
+     "team": "France",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885017,
+    "as": "t1",
+    "expect": {
+     "event": "Others on the ball",
+     "player": "I. Strinić",
+     "team": "Croatia",
+     "period": "2H"
+    }
+   },
+   {
+    "id": 263885021,
+    "as": "t2",
+    "expect": {
+     "event": "Others on the ball",
+     "player": "D. Lovren",
+     "team": "Croatia",
+     "period": "2H"
+    }
+   }
+  ],
+  "complete": [
+   {
+    "team": "France",
+    "from": 263885020,
+    "to": 263885027
+   }
+  ],
+  "stats": [
+   {
+    "id": "pass_cro",
+    "team": "Croatia",
+    "metric": "pass_events"
+   },
+   {
+    "id": "pass_fra",
+    "team": "France",
+    "metric": "pass_events"
+   }
+  ]
+ },
+ "scenes": []
+}

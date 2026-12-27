@@ -1,0 +1,47 @@
+{
+ "id": "tlc-final-1",
+ "channel": "the-last-clause",
+ "title": "Amazon Named Prime's Exit After a War",
+ "formula": "research/reference-library/the-last-clause/shorts/FORMULA.md (claim hook naming the target, escalating evidence chain, sting) + platform/seven/SCRIPT-STANDARD.md",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "whole",
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "hook: claim naming the target, opens the question (which war, and why name an exit after one?)",
+   "text": "Amazon named Prime's way out after a long, exhausting war."
+  },
+  {
+   "id": "b2",
+   "role": "background: what Prime is and why its exit matters",
+   "text": "Prime, a paid membership, renews until you cancel."
+  },
+  {
+   "id": "b3",
+   "role": "evidence 1: who sued, when, and the two allegations (getting in, getting out)",
+   "text": "In 2023, the U.S. Federal Trade Commission sued, alleging Amazon enrolled people without their knowledge, then made leaving a maze:"
+  },
+  {
+   "id": "b4",
+   "role": "evidence 2 (escalation): the maze in the complaint's own numbers",
+   "text": "one or two clicks to join, four pages, six clicks and fifteen options to cancel."
+  },
+  {
+   "id": "b5",
+   "role": "payoff: what was paid, kept apart from what was never proven",
+   "text": "Days into the trial, Amazon settled: a billion-dollar penalty, one and a half billion in refunds, admitting no wrongdoing."
+  },
+  {
+   "id": "b6",
+   "role": "sting: answers the hook, attributed",
+   "text": "The complaint says Amazon called that exit Iliad: Homer's epic of the Trojan War."
+  }
+ ],
+ "tail_s": 1.2,
+ "max_total_s": 35.0
+}

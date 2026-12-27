@@ -1,0 +1,64 @@
+{
+ "id": "rl-belgium-counter",
+ "channel": "rival-lines",
+ "layout": "portrait",
+ "script": "script.json",
+ "sources": [
+  {
+   "id": "wyscout",
+   "title": "Pappalardo et al. (2019), Scientific Data 6:236; figshare collection 4415000",
+   "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v2",
+   "publisher": "figshare",
+   "licence": "CC BY 4.0"
+  }
+ ],
+ "assets": {
+  "wc": {
+   "kind": "wyscout",
+   "source": "wyscout",
+   "competition": "World_Cup",
+   "match": null,
+   "match_label": "Belgium - Japan"
+  }
+ },
+ "football": {
+  "asset": "wc",
+  "attacking_team": "Belgium",
+  "events": [],
+  "discover_windows": [
+   {
+    "period": "2H",
+    "from": 2700,
+    "to": 3200
+   },
+   {
+    "period": "2H",
+    "from": 0,
+    "to": 1500
+   }
+  ],
+  "stats": [
+   {
+    "id": "pass_bel",
+    "team": "Belgium",
+    "metric": "pass_events"
+   },
+   {
+    "id": "pass_jpn",
+    "team": "Japan",
+    "metric": "pass_events"
+   },
+   {
+    "id": "shots_bel",
+    "team": "Belgium",
+    "metric": "shots"
+   },
+   {
+    "id": "shots_jpn",
+    "team": "Japan",
+    "metric": "shots"
+   }
+  ]
+ },
+ "scenes": []
+}
