@@ -1,0 +1,21 @@
+name: final-rival-lines-stats
+# Rival Lines final (issue #41): compute the script's numbers from the Wyscout public dataset (CC BY 4.0). Output sealed to seven-data.
+on:
+  push:
+    branches: ['final/rival-lines']
+    paths: ['final/rival-lines/stats.py', '.github/workflows/final-rival-lines-stats.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 final/rival-lines/stats.py out && echo "run ${{ github.run_id }} commit ${{ github.sha }}" > out/run.txt
+      - name: Seal and publish to seven-data
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          bash platform/seven/seal.sh out work/sealed RL-FINAL-STATS
+          bash platform/seven/publish-data.sh work/sealed "final/rival-lines/stats/${{ github.run_id }}" "RL final stats ${{ github.run_id }}"
