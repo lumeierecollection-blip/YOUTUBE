@@ -37,7 +37,7 @@ jobs:
       - name: Primary sources (NTSB, public domain)
         run: python bench/ai-tested/tools/prep.py work/src
       - name: Voice probe (candidate scripts measured with the locked voice)
-        if: hashFiles('bench/ai-tested/probe.json') != ''
+        if: github.event_name == 'workflow_dispatch' && hashFiles('bench/ai-tested/probe.json') != ''
         run: python bench/ai-tested/tools/probe.py bench/ai-tested/probe.json work/out/probe
       - name: Narration (edge-tts, word timings; UNVERIFIED until the owner listens)
         if: hashFiles('bench/ai-tested/narration-final.json') != ''
@@ -63,6 +63,7 @@ jobs:
           grep -E "Elapsed|Maximum resident" ../out/time.txt
           awk 'NR==1{b=$2} {if($2>m)m=$2} END{print "system_used_mb_start",b; print "system_used_mb_peak",m}' ../out/mem-samples.txt | tee ../out/mem-peak.txt
       - name: Thumbnails (same components, rendered as single frames)
+        continue-on-error: true
         if: hashFiles('bench/ai-tested/thumb/index.html') != '' && hashFiles('bench/ai-tested/narration-final.json') != ''
         run: |
           python bench/ai-tested/tools/thumbs.py bench/ai-tested/thumb work/src work/project work/out

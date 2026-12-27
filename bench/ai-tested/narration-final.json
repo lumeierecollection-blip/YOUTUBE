@@ -1,0 +1,43 @@
+{
+ "note": "Final AI Tested Short (issue #41). Every clause traces to NTSB/HAR-19/03 (US federal work, public domain); see SOURCES.md and the evidence map. Voice is UNVERIFIED until the owner listens.",
+ "voice": "en-US-AndrewNeural",
+ "rates": ["+3%", "+6%"],
+ "max_speech_end_s": 32.4,
+ "hard_max_speech_end_s": 33.9,
+ "pause_s": 0.3,
+ "sentences": [
+  "In 2018, a self-driving Uber in Tempe, Arizona, first saw a woman walking her bike 5.6 seconds before it hit her.",
+  "But it kept relabeling her, and each new label erased her movement history, so it never predicted her path.",
+  "Just 1.2 seconds before impact, it flagged an emergency, then paused braking a second to avoid false alarms.",
+  "Its Volvo emergency braking was off, to avoid radar interference.",
+  "That left the backup driver, who was streaming a TV show.",
+  "Seeing her wasn't enough: US crash investigators cited Uber's inadequate safety culture."
+ ],
+ "cues": {
+  "detected": [0, "^first", 1, "s"],
+  "bike0": [0, "^walking", 1, "s"],
+  "bike1": [0, "^bike", 1, "e"],
+  "n56": [0, "5", 1, "s"],
+  "impact_end": "S0_end",
+  "s1": "S1",
+  "each": [1, "^each", 1, "s"],
+  "hist_e": [1, "^history", 1, "e"],
+  "never": [1, "^never", 1, "s"],
+  "s1_end": "S1_end",
+  "n12": [2, "^1", 1, "s"],
+  "emerg": [2, "^emergency", 1, "s"],
+  "held": [2, "^paused", 1, "s"],
+  "second_end": [2, "^second\\W*$", 1, "e"],
+  "false": [2, "^false", 1, "s"],
+  "volvo": "S3",
+  "volvo_off": [3, "^off", 1, "s"],
+  "volvo_radar": [3, "^radar", 1, "s"],
+  "volvo_end": "S3_end",
+  "drv": "S4",
+  "drv_safety": [4, "^backup", 1, "s"],
+  "drv_stream": [4, "^streaming", 1, "s"],
+  "drv_end": "S4_end",
+  "ntsb": "S5",
+  "ntsb_inad": [5, "^inadequate", 1, "s"]
+ }
+}

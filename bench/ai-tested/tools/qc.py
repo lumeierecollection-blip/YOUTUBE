@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect the technical QC for the issue #37 benchmark into one JSON (stdout). Usage: qc.py OUT_DIR"""
+"""Collect the technical QC for the final AI Tested Short (issue #41; built on the issue #37 benchmark) into one JSON (stdout). Usage: qc.py OUT_DIR"""
 import json, pathlib, re, sys
 
 o = pathlib.Path(sys.argv[1])
@@ -18,7 +18,7 @@ vc = json.loads((o / "visual-clean.json").read_text()) if (o / "visual-clean.jso
 dur = float(probe["format"]["duration"]); fps = eval(v["r_frame_rate"])
 lufs = float(I.group(1)) if I else None; tp = float(TP.group(1)) if TP else None
 res = {
-    "duration_s": round(dur, 3), "duration_ok_10_15": 10.0 <= dur <= 15.05,
+    "duration_s": round(dur, 3), "duration_ok_15_35": 15.0 <= dur <= 35.0, "duration_in_aim_25_32": 25.0 <= dur <= 32.0,
     "resolution": f'{v["width"]}x{v["height"]}', "resolution_ok": (v["width"], v["height"]) == (1080, 1920),
     "fps": round(fps, 3), "codec": v["codec_name"], "pix_fmt": v.get("pix_fmt"),
     "audio": {"codec": a["codec_name"], "channels": a["channels"], "sample_rate": a["sample_rate"]} if a else None,

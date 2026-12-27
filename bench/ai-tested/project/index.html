@@ -65,6 +65,26 @@
   #noAlert { left: 400px; top: 498px; width: 600px; font-size: 21px; }
   #payoff { left: 72px; top: 1384px; width: 936px; font-size: 40px; font-weight: 600; }
   #source { left: 72px; top: 1452px; width: 936px; font-size: 19px; line-height: 1.4; }
+
+  /* final Short (issue #41): same components, more beats */
+  .hlx { position: absolute; background: var(--accent); opacity: .24; mix-blend-mode: multiply; width: 0; }
+  .hnote { left: 72px; width: 936px; font-size: 36px; font-weight: 600; line-height: 1.15; }
+  .doc { left: 0; top: 0; width: 1080px; height: 1920px; }
+  .doc .dwin { position: absolute; box-shadow: inset 0 0 0 2px var(--stroke); z-index: 2; pointer-events: none; }
+  .doc .dcam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .doc .dpage { position: absolute; left: 0; top: 0; width: 940px; background: #fff; box-shadow: 0 30px 80px rgba(17,24,39,.16), 0 0 0 1px var(--stroke); }
+  .doc .dpage img { display: block; width: 100%; }
+  .doc .dtag { position: absolute; font-size: 22px; letter-spacing: .06em; background: var(--bg); padding: 10px 12px; box-shadow: 0 0 0 1px var(--stroke); z-index: 3; white-space: nowrap; }
+  .lab { font-size: 22px; letter-spacing: .1em; white-space: nowrap; }
+  .node2 { width: 452px; height: 170px; border: 2px solid var(--stroke); background: var(--bg); box-sizing: border-box; padding: 18px 20px; }
+  .node2 .t { font-size: 34px; font-weight: 600; line-height: 1.08; position: relative; display: inline-block; }
+  .node2 .s { font-size: 22px; margin-top: 12px; }
+  .strike { position: absolute; left: -4px; right: -4px; top: 52%; height: 4px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+  #ring { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--accent); box-sizing: border-box; left: 0; top: 0; opacity: 0; }
+  .rmark { width: 26px; height: 26px; border-radius: 50%; border: 4px solid var(--accent); background: var(--bg); box-sizing: border-box; left: 0; top: 0; opacity: 0; }
+  #endHook { left: 72px; top: 1236px; width: 936px; font-size: 24px; letter-spacing: .08em; }
+  #endLine { left: 72px; top: 1280px; width: 936px; font-size: 46px; font-weight: 600; line-height: 1.12; }
+  #endSrc { left: 72px; top: 1404px; width: 936px; font-size: 19px; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -106,6 +126,7 @@
         <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="14" fill="var(--accent)" opacity=".35"/></pattern>
         <clipPath id="plotClip"><rect x="252" y="660" width="760" height="590"/></clipPath>
         <clipPath id="reveal"><rect id="revealRect" x="0" y="660" width="260" height="600"/></clipPath>
+        <clipPath id="dimClip"><rect id="dimRect" x="0" y="660" width="0" height="600"/></clipPath>
       </defs>
       <g clip-path="url(#plotClip)"><g id="zoomG">
         <g id="rows"></g>
@@ -113,6 +134,7 @@
         <g clip-path="url(#reveal)">
           <rect id="alt" y="820" height="150" fill="url(#hatch)"/>
           <path id="trace" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          <path id="traceDim" clip-path="url(#dimClip)" fill="none" stroke="var(--stroke)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
         </g>
         <line id="emLine" y1="760" y2="1240" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke"/>
         <line id="impLine" y1="750" y2="1240" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 8" vector-effect="non-scaling-stroke"/>
@@ -127,6 +149,10 @@
     <div id="headDot" class="abs"></div>
     <div id="emLab" class="abs mono"><b>−1.2 s</b> emergency recognized</div>
     <div id="holdLab" class="abs">BRAKING HELD</div>
+    <div id="marks"></div>
+    <div id="hn1" class="abs hnote" style="top:1384px">Each new label discarded her tracking history,</div>
+    <div id="hn2" class="abs hnote" style="top:1434px">so it <span style="color:var(--accent)">never predicted her path</span>.</div>
+    <div id="hnSrc" class="abs mono dim" style="left:72px;top:1500px;font-size:19px">NTSB HAR-19/03, pp. v, 13</div>
     <div id="counter" class="abs mono"><div id="cntWin" style="height:76px;overflow:hidden;position:relative"><div id="cntStack"></div></div></div>
   </div>
 
@@ -140,11 +166,23 @@
     <div class="abs node" id="n3" style="left:728px;top:300px"><div class="t">Slowdown planned</div><div class="s mono dim">alert at −0.2 s</div></div>
     <div class="abs gate" id="g1" style="left:388px;top:363px"></div>
     <div id="pulse" class="abs"></div>
-    <div id="noAlert" class="abs mono dim">No alert to the operator while braking is held (p. 13)</div>
+    <div id="noAlert" class="abs mono dim">Built in because of concerns about false alarms (p. 13)</div>
+    <div id="ring" class="abs"></div>
   </div>
 
+  <!-- E: the other safety layers (section 1.6.3, p. 22; section 1.1, p. 1) -->
+  <div id="layers" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="lab1" class="abs lab mono dim" style="left:72px;top:236px">LAYER 1 · UBER'S DRIVING SOFTWARE</div>
+    <div id="lab2" class="abs lab mono dim" style="left:72px;top:648px">LAYER 2 · VOLVO'S OWN SYSTEM</div>
+    <div id="lab3" class="abs lab mono dim" style="left:556px;top:648px">LAYER 3 · THE HUMAN BACKUP</div>
+    <div class="abs node2" id="n4" style="left:72px;top:684px"><div class="t" id="n4t">Volvo emergency braking</div><div class="s mono dim" id="n4s">off in self-driving mode</div></div>
+    <div class="abs node2" id="n5" style="left:556px;top:684px"><div class="t">Safety driver</div><div class="s mono dim" id="n5s">relied on to take over</div></div>
+  </div>
+  <div id="docs"></div>
+  <div id="endHook" class="abs mono dim">It saw her 5.6 s before impact</div>
+  <div id="endLine" class="abs">The NTSB's finding: Uber's <span style="color:var(--accent)">inadequate safety culture</span>.</div>
   <div id="payoff" class="abs">Suppression ended <span style="color:var(--accent)">0.2 s</span> before impact.</div>
-  <div id="source" class="abs mono dim">Source: NTSB Highway Accident Report HAR-19/03 (2019), pp. v, 13, 15–16. Photo: NTSB. US federal works, public domain.</div>
+  <div id="source" class="abs mono dim">Source: NTSB Highway Accident Report HAR-19/03 (2019), pp. v–vi, 1, 13, 15–16, 22. Photo: NTSB. US federal works, public domain.</div>
 </div>
 
 <script>
@@ -218,11 +256,20 @@
   tl.to(["#kicker", "#credit", "#r1", "#sp1", "#sp2"], { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, tB);
   tl.fromTo("#page", { y: 700, rotationX: 24, opacity: 0 }, { y: 0, rotationX: 0, opacity: 1, duration: 0.75, ease: "expo.out", immediateRender: true }, tB + 0.2);
   tl.fromTo(["#pageTag", "#win"], { opacity: 0 }, { opacity: 1, duration: 0.25 }, tB + 0.45);
-  // camera pushes in to the exact sentence (box measured from the PDF on the runner)
-  const tPush = tB + 0.8;
-  tl.fromTo("#cam", { x: 0, y: 0, scale: 1 }, { x: CTX0, y: CTY, scale: S, duration: 0.8, ease: "power2.inOut", immediateRender: true }, tPush);
+  // camera pushes in to the bicycle line ("pushing a bicycle by her side"), then reads the 5.6 s sentence below it
+  // (boxes measured from the PDF on the runner)
+  const PB = B.boxes;
+  const mkHl = (box) => { const e = document.createElement("div"); e.className = "hlx"; Object.assign(e.style, { left: box[0] * PW - 6 + "px", top: box[1] * PH - 4 + "px", height: box[3] * PH + 8 + "px" }); $("#page").appendChild(e); return e; };
+  const camFor = (bs) => { const x0 = Math.min(...bs.map(b => b[0])), x1 = Math.max(...bs.map(b => b[0] + b[2])), y0 = Math.min(...bs.map(b => b[1])), y1 = Math.max(...bs.map(b => b[1] + b[3]));
+    return { x: 540 - S * (PL + (x0 + x1) / 2 * PW), y: 800 - S * (PT + (y0 + y1) / 2 * PH), scale: S }; };
+  const tPush = tB + 0.6;
+  tl.fromTo("#cam", { x: 0, y: 0, scale: 1 }, { ...camFor(PB.bike), duration: 0.75, ease: "power2.inOut", immediateRender: true }, tPush);
+  const tBk0 = Math.max(tPush + 0.6, C.bike0), tBk1 = Math.max(tBk0 + 0.5, C.bike1);
+  const bTot = PB.bike.reduce((a, b) => a + b[2], 0); let tb = tBk0;
+  PB.bike.forEach((b) => { const dd = Math.max(0.2, (tBk1 - tBk0) * b[2] / bTot); tl.fromTo(mkHl(b), { width: 0 }, { width: b[2] * PW + 12, duration: dd, ease: "power1.inOut" }, tb); tb += dd; });
+  tl.to("#cam", { x: CTX0, y: CTY, scale: S, duration: 0.45, ease: "power2.inOut" }, tBk1);
   // highlight sweeps across the sentence while it is spoken, and the camera reads along with it
-  const tHl = tPush + 0.7, hlEnd = Math.max(tHl + 0.8, C.impact_end);
+  const tHl = tBk1 + 0.4, hlEnd = Math.max(tHl + 0.8, C.impact_end);
   tl.fromTo("#hl", { width: 0 }, { width: sw * PW + 12, duration: hlEnd - tHl, ease: "power1.inOut" }, tHl);
   tl.fromTo("#cam", { x: CTX0 }, { x: CTX1, duration: hlEnd - tHl, ease: "power1.inOut", immediateRender: false }, tHl);
 
@@ -247,8 +294,8 @@
 
   // ===== C. the trace draws with a playhead; the label rolls to each recorded class =====
   // playhead keyframes map narration time -> data time so each class lands on its spoken word
-  // the label flips while "kept relabeling her" is spoken; the head passes the bicycle change on "bicycle"
-  const K = [[Math.max(tLift + 0.75, C.s1 - 0.05), -5.6], [C.veh1, -3.95], [C.bic, -2.45], [C.s1_end + 0.15, -1.62]];
+  // the label flips while "kept relabeling her" is spoken; the head passes the bicycle change during "each new label erased her movement history"
+  const K = [[Math.max(tLift + 0.75, C.s1 - 0.05), -5.6], [C.each, -3.6], [C.hist_e, -1.62]];
   for (let i = 0; i < K.length; i++) { if (K[i][0] <= (i ? K[i - 1][0] : 0) + 0.05) K[i][0] = (i ? K[i - 1][0] : 0) + 0.2; }
   const timeAtData = (td) => { for (let i = 1; i < K.length; i++) if (td <= K[i][1]) { const [a, ta] = K[i - 1], [b, tb] = K[i]; return a + (b - a) * (td - ta) / (tb - ta); } return K[K.length - 1][0]; };
   gsap.set("#head", { x: x(-5.6) - 1.5, opacity: 0 });
@@ -281,6 +328,24 @@
   });
   tl.fromTo("#altLab", { opacity: 0 }, { opacity: 1, duration: 0.2 }, timeAtData(-3.7));
 
+  // ===== C2. why relabeling mattered: at each recorded change the history behind it is discarded (NTSB p. 13), so the trace
+  // behind every change goes grey as the playhead passes it, and a reset mark appears where the new label starts =====
+  $("#traceDim").setAttribute("d", d);
+  const RESETS = [[-5.2, "other"], [-4.2, "vehicle"], [-3.8, null], [-2.6, "bicycle"]];
+  RESETS.forEach(([td, cls]) => {
+    const t = timeAtData(td) + 0.04;
+    tl.to("#dimRect", { attr: { width: x(td) }, duration: 0.22, ease: "power2.out" }, t);
+    if (td === -2.6) tl.to("#alt", { opacity: 0.25, duration: 0.25 }, t);
+    if (cls) {
+      const m = document.createElement("div"); m.className = "abs rmark"; $("#marks").appendChild(m);
+      gsap.set(m, { x: x(td), y: ROW[cls], xPercent: -50, yPercent: -50 });
+      tl.fromTo(m, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    }
+  });
+  tl.fromTo(["#hn1", "#hnSrc"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, C.each - 0.05);
+  tl.fromTo("#hn2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, C.never - 0.1);
+  tl.fromTo("#headDot", { scale: 1 }, { scale: 1.35, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, C.never);
+
   // ===== C -> D: camera move along the time axis into the last 1.6 s; the title area becomes the diagram =====
   const tZ = C.s1_end + 0.15, zd = Math.max(0.55, Math.min(0.85, C.n12 - tZ - 0.05));
   tl.to("#zoomG", { x: ZTX, scaleX: SX, svgOrigin: "0 0", duration: zd, ease: "power2.inOut" }, tZ);
@@ -290,6 +355,9 @@
   tl.to("#headDot", { x: xz(-1.62), duration: zd, ease: "power2.inOut" }, tZ);
   tl.to("#impLab", { x: xz(0), duration: zd, ease: "power2.inOut" }, tZ);
   tl.to("#altLab", { opacity: 0, duration: 0.15 }, tZ);
+  tl.to(["#marks", "#hn1", "#hn2", "#hnSrc"], { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, tZ);
+  // a slow drift keeps the frame alive while the emergency builds (benchmark weak spot: low motion at the emergency)
+  tl.fromTo(["#sceneC", "#sceneD"], { scale: 1 }, { scale: 1.03, transformOrigin: "50% 40%", duration: Math.max(1, C.volvo - 0.3 - tZ), ease: "none" }, tZ);
   tl.to(["#cTitle", "#cSub", "#tileLab", "#tileWin", "#sensor"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, tZ);
   tl.to("#revealRect", { attr: { width: 2000 }, duration: 0.01 }, tZ + zd);   // the zoom group carries the clip; open it for the rest
 
@@ -301,6 +369,8 @@
   tl.to("#headDot", { x: xz(-1.2), duration: dEm, ease: "power1.out" }, tZ + zd);
   tl.fromTo("#emLine", { opacity: 1, scaleY: 0, svgOrigin: `${x(-1.2)} 1240` }, { scaleY: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, C.n12);
   tl.fromTo("#emLab", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, C.n12 + 0.25);
+  gsap.set("#ring", { x: xz(-1.2), y: 1120, xPercent: -50, yPercent: -50 });
+  tl.fromTo("#ring", { scale: 0.4, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: 0.8, ease: "power2.out", repeat: 2 }, C.n12 + 0.05);
   // diagram nodes
   const tN1 = C.n12 + 0.35;
   gsap.set("#sceneD", { autoAlpha: 0 }); tl.set("#sceneD", { autoAlpha: 1 }, tN1);
@@ -320,7 +390,7 @@
   tl.fromTo("#g1", { scaleY: 0 }, { scaleY: 1, duration: 0.18, ease: "power3.out" }, C.held - 0.05);
   tl.to("#n2", { borderColor: P.accent, duration: 0.15 }, C.held);
   // hold: braking suppressed for 1 s of data time; band, counter, node fill and playhead move together
-  const hold0 = C.held, hold1 = Math.min(Math.max(C.held + 0.9, C.second_end - 0.35), B.duration - 1.4);
+  const hold0 = C.held, hold1 = Math.max(C.held + 0.9, C.second_end - 0.2);
   const hd = hold1 - hold0;
   const bx0 = xz(-1.2), bx1 = xz(-0.2);
   gsap.set("#holdLab", { left: 0, top: 1160, x: (bx0 + bx1) / 2, xPercent: -50, opacity: 0 });
@@ -336,7 +406,7 @@
   const cs = $("#cntStack");
   for (let i = 0; i <= 10; i++) { const e = document.createElement("div"); e.textContent = (i / 10).toFixed(1) + " s"; cs.appendChild(e); }
   tl.fromTo(cs, { y: 0 }, { y: -76 * 10, duration: hd, ease: "steps(10)" }, hold0);
-  tl.fromTo("#noAlert", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, hold0 + 0.15);
+  tl.fromTo("#noAlert", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, C.false - 0.15);
   // release: gate opens, pulse reaches the slowdown node, playhead runs out to impact (payoff)
   tl.to("#g1", { scaleY: 0, duration: 0.15, ease: "power3.in" }, hold1);
   tl.to("#pulse", { x: 724, duration: 0.3, ease: "power3.in" }, hold1);
@@ -347,7 +417,85 @@
   tl.to("#impLine", { strokeDasharray: "0 0", duration: 0.01 }, hold1 + 0.4);
   tl.fromTo("#impLab", { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, hold1 + 0.4);
   tl.fromTo("#payoff", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, hold1 + 0.45);
-  tl.fromTo("#source", { opacity: 0 }, { opacity: 1, duration: 0.3 }, hold1 + 0.6);
+
+  // ===== documents shown in a framed window (the same page component as scene B, in other windows) =====
+  function makeDoc(page, tag, win, sc) {
+    const pg = B.pages[page], PWd = 940, PHd = PWd * pg.aspect;
+    const r = document.createElement("div"); r.className = "abs doc";
+    r.style.clipPath = `inset(${win.t}px ${1080 - win.l - win.w}px ${1920 - win.t - win.h}px ${win.l}px)`;
+    r.innerHTML = `<div class="dcam"><div class="dpage" style="height:${PHd}px"><img src="${pg.img}" alt=""></div></div>` +
+      `<div class="dwin" style="left:${win.l}px;top:${win.t}px;width:${win.w}px;height:${win.h}px"></div>` +
+      `<div class="dtag mono dim" style="left:${win.l}px;top:${win.t + 10}px">${tag}</div>`;
+    $("#docs").appendChild(r);
+    const cam = r.querySelector(".dcam"), pageEl = r.querySelector(".dpage");
+    const cx = win.l + win.w / 2, cy = win.t + win.h / 2 + 24;
+    const frame = (b, a) => {
+      const bx = a === "l" ? b[0] * PWd : a === "r" ? (b[0] + b[2]) * PWd : (b[0] + b[2] / 2) * PWd;
+      const sx = a === "l" ? win.l + 44 : a === "r" ? win.l + win.w - 44 : cx;
+      return { x: sx - sc * bx, y: cy - sc * (b[1] + b[3] / 2) * PHd, scale: sc };
+    };
+    const hl = (b) => { const e = document.createElement("div"); e.className = "hlx"; Object.assign(e.style, { left: b[0] * PWd - 6 + "px", top: b[1] * PHd - 4 + "px", height: b[3] * PHd + 8 + "px" }); pageEl.appendChild(e); return e; };
+    gsap.set(r, { opacity: 0 });
+    return { r, cam, frame, hl, sc, PWd, win };
+  }
+  function docIn(D, t, firstBox) {
+    const f = firstBox[2] * D.PWd * D.sc <= D.win.w - 110 ? D.frame(firstBox, "c") : D.frame(firstBox, "l");
+    gsap.set(D.cam, f);
+    tl.fromTo(D.r, { y: 640, rotationX: 22, opacity: 0, transformPerspective: 1800, transformOrigin: "50% 0%" },
+      { y: 0, rotationX: 0, opacity: 1, duration: 0.7, ease: "expo.out", immediateRender: false }, t);
+  }
+  function docOut(D, t) { tl.to(D.r, { opacity: 0, y: -60, filter: "blur(12px)", duration: 0.35, ease: "power3.in" }, t); }
+  // reads a phrase line by line: each line box is swept in time with the voice and the camera follows it
+  function readPhrase(D, rects, t0, t1) {
+    const tot = rects.reduce((a, b) => a + b[2], 0); let t = t0;
+    rects.forEach((b) => {
+      const dd = Math.max(0.25, (t1 - t0) * b[2] / tot);
+      const fits = b[2] * D.PWd * D.sc <= D.win.w - 110;
+      const fA = fits ? D.frame(b, "c") : D.frame(b, "l"), fB = D.frame(b, "r");
+      tl.to(D.cam, { ...fA, duration: 0.32, ease: "power2.inOut" }, t - 0.3);
+      if (!fits) tl.to(D.cam, { x: fB.x, duration: dd, ease: "power1.inOut" }, t);
+      tl.fromTo(D.hl(b), { width: 0 }, { width: b[2] * D.PWd + 12, duration: dd, ease: "power1.inOut" }, t);
+      t += dd;
+    });
+  }
+
+  // ===== E. the other two safety layers: Volvo's own braking (off) and the safety driver (p. 22, p. 1) =====
+  const tE = C.volvo - 0.35;
+  tl.to(["#sceneC", "#payoff"], { opacity: 0, y: 50, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, tE);
+  tl.to(["#noAlert", "#ring"], { opacity: 0, duration: 0.25 }, tE);
+  gsap.set("#layers", { autoAlpha: 0 }); tl.set("#layers", { autoAlpha: 1 }, tE);
+  tl.fromTo(["#lab1", "#lab2", "#lab3"], { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.12, ease: "expo.out" }, tE + 0.05);
+  tl.fromTo("#n4", { opacity: 0, scale: 0.92, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, tE + 0.15);
+  tl.fromTo("#n5", { opacity: 0 }, { opacity: 0.32, duration: 0.3 }, tE + 0.35);
+  tl.set("#n4", { borderStyle: "dashed" }, C.volvo_off);
+  tl.to("#n4", { borderColor: P.ink, duration: 0.2 }, C.volvo_off);
+  tl.to("#n4t", { color: P.dim, duration: 0.25 }, C.volvo_off);
+  tl.to("#n4s", { color: P.accent, fontWeight: 700, duration: 0.25 }, C.volvo_off);
+  const WS = { l: 60, t: 900, w: 960, h: 520 };
+  const d22 = makeDoc("page-22", "NTSB/HAR-19/03 · VOLVO SYSTEMS · P. 22", WS, 2.0);
+  docIn(d22, tE + 0.25, PB.deact[0]);
+  readPhrase(d22, PB.deact, C.volvo_off - 0.05, Math.max(C.volvo_off + 0.8, C.volvo_radar - 0.35));
+  readPhrase(d22, PB.radar, C.volvo_radar - 0.05, Math.max(C.volvo_radar + 0.8, C.volvo_end));
+  // layer 3
+  const tDrv = C.drv - 0.3;
+  docOut(d22, tDrv);
+  tl.to("#n5", { opacity: 1, duration: 0.25 }, tDrv);
+  tl.to("#n5", { borderColor: P.accent, duration: 0.2 }, C.drv_safety);
+  const d1 = makeDoc("page-1", "NTSB/HAR-19/03 · CRASH EVENTS · P. 1", WS, 2.0);
+  docIn(d1, tDrv + 0.15, PB.relied[0]);
+  readPhrase(d1, PB.relied, C.drv_safety - 0.05, Math.max(C.drv_safety + 0.8, C.drv_stream - 0.35));
+  readPhrase(d1, PB.stream, C.drv_stream - 0.05, Math.max(C.drv_stream + 0.8, C.drv_end));
+
+  // ===== F. the finding, tied back to the hook =====
+  const tF = C.ntsb - 0.35;
+  docOut(d1, tF);
+  tl.to(["#layers", "#sceneD"], { opacity: 0, y: -50, filter: "blur(10px)", duration: 0.35, ease: "power3.in" }, tF);
+  const dvi = makeDoc("page-vi", "NTSB/HAR-19/03 · PROBABLE CAUSE · P. VI", { l: 60, t: 150, w: 960, h: 1040 }, 2.5);
+  docIn(dvi, tF + 0.15, PB.culture[0]);
+  readPhrase(dvi, PB.culture, Math.max(tF + 0.9, C.ntsb_inad - 0.6), Math.max(C.ntsb_inad + 0.8, C.speech_end));
+  tl.fromTo("#endHook", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, tF + 0.5);
+  tl.fromTo("#endLine", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, C.ntsb_inad - 0.1);
+  tl.fromTo("#source", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.ntsb_inad + 0.3);
   tl.to({}, { duration: 0.01 }, B.duration - 0.01);
 
   window.__timelines = window.__timelines || {};
