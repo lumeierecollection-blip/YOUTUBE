@@ -75,11 +75,11 @@ jobs:
           pip install --quiet "kokoro==0.9.4" soundfile numpy "torch==2.5.1" "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Narration with word timing (voice.py; UNVERIFIED until the owner listens)
         if: env.ENGINE != 'none'
-        run: python $L/tools/voice.py $P/script.json work/voice | tee work/out/voice-log.txt
+        run: set -o pipefail; python $L/tools/voice.py $P/script.json work/voice 2>&1 | tee work/out/voice-log.txt
       - name: Assets measured from their sources (prep.py)
         run: |
           [ "$MODE" = prep ] && export PREP_DUMP=1
-          python $L/tools/prep.py $P work/prep | tee work/out/prep-log.txt
+          set -o pipefail; python $L/tools/prep.py $P work/prep 2>&1 | tee work/out/prep-log.txt
       - name: Compile the plan to a HyperFrames project (build.py; no hand-written HTML)
         if: env.MODE == 'full'
         run: |

@@ -13,7 +13,10 @@ Writes OUT_DIR/prepared.json, OUT_DIR/assets/*, OUT_DIR/provenance.json
 import datetime, hashlib, io, json, pathlib, re, sys, time, urllib.parse, urllib.request, zipfile
 
 DUMP = bool(__import__("os").environ.get("PREP_DUMP"))
-UA = "seven-hf-library/1.0 (GitHub Actions build; public research use; contact via repository issues)"
+# Identify honestly as a build bot. ftc.gov refused the first wording with 403 (run 52181260358); the second is the wording the
+# approved TLC final used successfully (run 52070579654), the third a standard "compatible" bot form.
+UAS = ["SevenHF/1.0 (production build; contact via repository issues)",
+       "Mozilla/5.0 (compatible; SevenHF/1.0; +https://github.com/lumeierecollection-blip/YOUTUBE)"]
 FREE = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? [\d.]+)", re.I)
 NOW = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
@@ -27,9 +30,9 @@ def get(url, tries=8):
         raise SystemExit("StatsBomb data is not allowed in public work")
     variants = [url] + ([urllib.parse.quote(url, safe=":/?=&%")] if "(" in url else [])
     for i in range(tries):
-        u = variants[i % len(variants)]
+        u = variants[i % len(variants)]; ua = UAS[(i // len(variants)) % len(UAS)]
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "*/*"}), timeout=180) as r:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua, "Accept": "*/*"}), timeout=180) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
             if i == tries - 1:
@@ -38,7 +41,7 @@ def get(url, tries=8):
             if getattr(e, "code", None) == 429:
                 ra = e.headers.get("Retry-After") if getattr(e, "headers", None) else None
                 wait = max(20 * (i + 1), int(ra) if ra and ra.isdigit() else 0)
-            print(f"retry in {wait}s {u}: {e}", file=sys.stderr); time.sleep(min(wait, 120))
+            print(f"retry in {wait}s {u} (UA {ua[:20]}): {e}", file=sys.stderr); time.sleep(min(wait, 120))
 
 
 def sha(p):
@@ -134,6 +137,12 @@ def documents(plan, out, prov, srcs):
                         except Exception:  # noqa: BLE001
                             pass
                     fh.write(f"\n===== PDF PAGE {pi + 1} images: {ims}\n" + pg.get_text("text"))
+    for c in plan.get("checks", []):  # every number the plan types (chart values, labels) must be printed on the cited page
+        txt = letters(opened[c["doc"]][c["page"] - 1].get_text("text"))
+        for t in c["texts"]:
+            if letters(t) not in txt:
+                raise SystemExit(f"check failed: {t!r} is not printed on {c['doc']} PDF page {c['page']}")
+        print(f"checks ok: {len(c['texts'])} strings on {c['doc']} p{c['page']}")
     red = plan.get("redact")  # e.g. a red tape over every printed occurrence of a word, removed on screen later
     for k, d in opened.items():
         z = docs[k]["zoom"]
@@ -153,7 +162,13 @@ def documents(plan, out, prov, srcs):
 
 # ---------------------------------------------------------------- images
 def commons(k, a, out, prov):
-    for title in a["titles"]:
+    titles = list(a.get("titles", []))
+    if a.get("search"):  # Commons file search (namespace 6); the first result with a free licence is used, and its licence re-read below
+        q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": a["search"], "srnamespace": 6, "srlimit": 20, "format": "json"})
+        found = [r["title"] for r in json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["search"]]
+        print(f"commons search {a['search']!r}: {found[:10]}")
+        titles += [t for t in found if re.search(r"\.(jpe?g|png)$", t, re.I)]
+    for title in titles:
         q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url|size|sha1|extmetadata",
                                     "iiurlwidth": a.get("width", 1280), "format": "json"})
         js = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
@@ -180,7 +195,7 @@ def commons(k, a, out, prov):
                      "licence": lic, "licence_url": val("LicenseUrl"), "retrieved_at": NOW, "shows": a.get("shows", title),
                      "restrictions": "attribution required (credited on screen and here); share-alike applies to adaptations if BY-SA", "sha256": sha(out / "assets" / f)})
         return {"src": f"assets/{f}", "credit": credit, "licence": lic, "title": title}
-    raise SystemExit(f"image {k}: no Commons file with a free licence among {a['titles']}")
+    raise SystemExit(f"image {k}: no Commons file with a free licence among {titles}")
 
 
 def image_url(k, a, out, prov):
