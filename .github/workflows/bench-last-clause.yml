@@ -1,0 +1,87 @@
+name: bench-last-clause
+# Issue #36: The Last Clause motion benchmark, rendered with the self-hosted HyperFrames CLI (Apache-2.0).
+# Free tools only, GitHub-hosted Linux runner. Media is fetched at build time and never committed.
+# Outputs leave the runner as a short-lived artifact and a sealed copy on the seven-data branch (the repo is public).
+on:
+  push:
+    branches: [bench/last-clause]
+    paths: ['bench/last-clause/**', '.github/workflows/bench-last-clause.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: bench-last-clause, cancel-in-progress: false }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { HF_VERSION: "0.10.75", HYPERFRAMES_SKIP_SKILLS: "1", HYPERFRAMES_NO_TELEMETRY: "1", DO_NOT_TRACK: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg time
+          pip install -q "edge-tts>=7" numpy pymupdf opencv-python-headless rapidocr onnxruntime
+          node -v; ffmpeg -version | head -1
+      - name: Prepare assets, narration and timing (prep.py)
+        run: python bench/last-clause/prep.py bench/last-clause work/hf/assets | tee work-prep.txt
+      - name: Assemble HyperFrames project
+        run: |
+          B=bench/last-clause; H=work/hf
+          cp -r $B/composition/. $H/
+          TOTAL=$(python -c "import json,re;print(json.loads(re.sub(r'^window.BENCH = |;\s*$','',open('$H/assets/data.js').read()))['cues']['total'])")
+          sed -i "s/__TOTAL__/$TOTAL/g" $H/index.html
+          cd $H && npm init -y >/dev/null && npm install --no-audit --no-fund -s hyperframes@$HF_VERSION gsap@3.15.0 @fontsource/archivo-black@5 @fontsource/ibm-plex-mono@5
+          mkdir -p vendor fonts
+          cp node_modules/gsap/dist/gsap.min.js vendor/
+          cp node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2 fonts/archivo-black.woff2
+          cp node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2 fonts/plex-mono-500.woff2
+          printf '{"id":"bench-tlc","name":"BENCH-TLC"}\n' > meta.json
+          printf '{"paths":{"blocks":"compositions","components":"compositions/components","assets":"assets"}}\n' > hyperframes.json
+          npx hyperframes --version
+      - name: HyperFrames check (lint, runtime, layout)
+        working-directory: work/hf
+        run: npx hyperframes check 2>&1 | tee ../check.txt || echo "CHECK REPORTED ISSUES"
+      - name: Render (timed, peak memory)
+        working-directory: work/hf
+        run: |
+          npx hyperframes browser ensure
+          /usr/bin/time -v -o ../render-time.txt npx hyperframes render -o ../raw.mp4 --fps 30 -q looks 2>&1 | tee ../render.txt
+          grep -E "Elapsed|Maximum resident" ../render-time.txt
+          nproc; free -m
+      - name: Stem mix (-18 LUFS, voice, generated drone and SFX levelled separately)
+        run: bash tools/audio-mix/mix_stems.sh work/raw.mp4 work/hf/assets/stem_voice.wav work/hf/assets/stem_music.wav work/hf/assets/stem_sfx.wav work/mix
+      - name: Technical QC
+        run: |
+          mkdir -p work/out; F=work/mix/film.mp4
+          python qc/technical_gates.py $F --format shorts --report work/out/gates.json > /dev/null || echo "GATES REPORTED FAILURES"
+          python tools/visual-qc/visual_clean.py $F --report work/out/visual-clean.json > /dev/null || echo "VISUAL CHECK REPORTED FAILURES"
+          ffprobe -v error -print_format json -show_format -show_streams $F > work/out/probe.json
+          ffmpeg -nostats -i $F -vf "blackdetect=d=0.2:pix_th=0.10,freezedetect=n=-60dB:d=0.5" -an -f null - 2> work/out/black-freeze.txt || true
+          ffmpeg -nostats -i $F -af ebur128=peak=true -f null - 2>&1 | tail -16 > work/out/loudness.txt
+          ffmpeg -v error -y -i $F -vf "fps=2,scale=216:-2,tile=6x5:padding=4:color=0x202020" -frames:v 1 work/out/contact-sheet.jpg
+          ffmpeg -v error -y -i $F -vf "fps=2,scale=216:-2,tile=6x5:padding=4:color=0x202020" -start_number 0 work/out/contact-%02d.jpg
+          for t in 0.4 1.5 3 4.5 6 7.5 9 10.5 12; do ffmpeg -v error -y -ss $t -i $F -frames:v 1 -q:v 3 work/out/frame-$t.jpg || true; done
+      - name: Collect and seal
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          O=work/out
+          cp work/mix/film.mp4 $O/bench-tlc.mp4; cp work/mix/levels.json work/mix/voice.mp3 $O/
+          cp work/hf/assets/provenance.json work/hf/assets/words.json work/hf/assets/data.js $O/
+          cp work/render-time.txt work/render.txt work/check.txt work-prep.txt $O/ || true
+          mkdir -p $O/assets && cp work/hf/assets/*.png work/hf/assets/*.jpg $O/assets/
+          printf '{"run_id":"%s","commit":"%s","renderer":"hyperframes@%s (self-hosted CLI, local mode)","node":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$HF_VERSION" "$(node -v)" > $O/run.json
+          bash platform/seven/seal.sh $O work/sealed BENCH-TLC
+          bash platform/seven/publish-data.sh work/sealed "bench/last-clause/$GITHUB_RUN_ID" "bench-tlc run $GITHUB_RUN_ID (sealed)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-tlc-${{ github.run_id }}
+          retention-days: 7
+          path: |
+            work/out/
+            work/render.txt
+            work/check.txt

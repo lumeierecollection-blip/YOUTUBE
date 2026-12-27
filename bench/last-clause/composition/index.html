@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- BENCH-TLC (issue #36): The Last Clause motion benchmark. A rebuild of the posted videos' scene vocabulary
+     (highlighted document page, count-up number with red chip, case-file labels, lower-thirds), not a restore:
+     the original renderer was never in Git (docs/the-last-clause/recovery/LAST-KNOWN-GOOD-PRODUCTION.md).
+     All positions of highlights come from assets/data.js, which prep.py builds from the PDFs' own text layer. -->
+<script src="assets/data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Archivo Black"; src: url("fonts/archivo-black.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; src: url("fonts/plex-mono-500.woff2") format("woff2"); font-weight: 500; }
+  :root { --ground: #07090d; --ink: #f4f1ea; --red: #e01b24; --hl: #ffd21f; --mute: #8b93a1; --font-display: "Archivo Black", sans-serif; --mono: "Plex Mono", monospace; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); color: var(--ink); }
+  .clip { position: absolute; inset: 0; }
+  .abs { position: absolute; left: 0; top: 0; }
+  #grid { position: absolute; left: -400px; top: -400px; width: 1880px; height: 2720px; opacity: .55;
+    background-image: linear-gradient(rgba(70,110,190,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(70,110,190,.16) 1px, transparent 1px);
+    background-size: 90px 90px; }
+  #glow { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 42%, rgba(40,70,140,.28), transparent 70%); }
+  #camwrap { position: absolute; inset: 0; }
+  #cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .page { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; background: #fff;
+    box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 12px 30px rgba(0,0,0,.5); }
+  .page img { display: block; width: 100%; height: 100%; }
+  .paper { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55;
+    background: #efe8d8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .35 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"); }
+  .hl { position: absolute; background: var(--hl); mix-blend-mode: multiply; transform-origin: 0 50%; transform: scaleX(0); border-radius: 3px; }
+  .dim { position: absolute; left: 0; top: 0; opacity: 0; }
+  svg.ink { position: absolute; left: 0; top: 0; overflow: visible; }
+  svg.ink path { fill: none; stroke: var(--red); stroke-linecap: round; }
+  #ui, #tl { position: absolute; inset: 0; }
+  .chip { display: inline-block; background: var(--red); color: #fff; font-size: 34px; letter-spacing: .04em; padding: 10px 20px 8px; line-height: 1; }
+  .chip.hlc { background: var(--hl); color: #111; }
+  .chip.ghost { background: transparent; color: var(--ink); border: 3px solid var(--ink); }
+  .mono { font-family: var(--mono); font-weight: 500; letter-spacing: .02em; }
+  .kicker { position: absolute; left: 70px; font-family: var(--mono); font-size: 30px; color: var(--ink); white-space: nowrap; }
+  #strip { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; opacity: 0; background: #fff;
+    box-shadow: 0 30px 70px rgba(0,0,0,.7); outline: 3px solid rgba(255,210,31,.0); }
+  #strip img { position: absolute; left: 0; top: 0; }
+  .node { position: absolute; left: 0; top: 0; }
+  .dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--ground); border: 7px solid var(--ink); transform: scale(0); }
+  .dot.red { border-color: var(--red); }
+  .date { position: absolute; font-family: var(--mono); font-weight: 500; font-size: 38px; color: var(--ink); white-space: nowrap; }
+  .ttl { position: absolute; font-size: 52px; line-height: 1.02; text-transform: uppercase; white-space: nowrap; }
+  #spine { position: absolute; left: 0; top: 0; overflow: visible; }
+  #spine path { fill: none; stroke: rgba(244,241,234,.85); stroke-width: 6; }
+  .reel { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; line-height: 1em; }
+  .reel > span { display: block; }
+  #big { position: absolute; font-size: 210px; line-height: 1em; letter-spacing: -.02em; white-space: nowrap; }
+  .card { position: absolute; overflow: hidden; background: #111; box-shadow: 0 30px 70px rgba(0,0,0,.7); }
+  .card img { position: absolute; }
+  .bar { position: absolute; height: 64px; transform-origin: 0 50%; transform: scaleX(0); }
+  .blab { position: absolute; font-family: var(--mono); font-weight: 500; font-size: 28px; white-space: nowrap; opacity: 0; }
+  #stamp { position: absolute; border: 8px solid var(--red); color: var(--red); font-size: 48px; line-height: 1.05; padding: 14px 22px 10px; text-align: center;
+    background: rgba(7,9,13,.82); transform: rotate(-7deg) scale(1.8); opacity: 0; white-space: nowrap; }
+  #caps { position: absolute; left: 60px; right: 60px; top: 1470px; height: 120px; }
+  .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 66px; text-transform: uppercase; opacity: 0;
+    text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 24px rgba(0,0,0,.8); white-space: nowrap; }
+  .cap .k { color: var(--hl); }
+  #mark { position: absolute; right: 80px; top: 150px; font-size: 30px; letter-spacing: .18em; color: rgba(200,205,215,.55); }
+  .src { position: absolute; left: 70px; top: 1625px; font-family: var(--mono); font-size: 22px; color: rgba(200,205,215,.7); white-space: nowrap; opacity: 0; }
+  #vig { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 85% at 50% 45%, transparent 55%, rgba(0,0,0,.75) 100%),
+      linear-gradient(90deg, rgba(0,0,0,.85), transparent 70px, transparent 1010px, rgba(0,0,0,.85)),
+      linear-gradient(180deg, rgba(0,0,0,.85), transparent 80px, transparent 1840px, rgba(0,0,0,.85)); }
+  #grain { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; pointer-events: none; opacity: .07; mix-blend-mode: screen;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' seed='3'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>"); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920" data-fps="30">
+  <div id="stage" class="clip" data-start="0" data-duration="__TOTAL__" data-track-index="0">
+    <div id="grid"></div><div id="glow"></div>
+    <div id="camwrap"><div id="cam"></div></div>
+    <div id="tl"><div id="tlInner" class="abs" style="width:1080px;height:2400px"></div></div>
+    <div id="strip"></div>
+    <div id="ui"></div>
+    <div id="caps"></div>
+    <div id="grain"></div>
+    <div id="vig"></div>
+    <div id="mark">CLAUSE</div>
+  </div>
+</div>
+<script>
+(function () {
+  const B = window.BENCH, C = B.cues, P = B.pages, TOTAL = C.total;
+  const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+  const add = (parent, h) => { const el = $(h); (typeof parent === "string" ? document.getElementById(parent) : parent).appendChild(el); return el; };
+  const tl = gsap.timeline({ paused: true });
+  const union = (bs, pad = 0) => { const x0 = Math.min(...bs.map(b => b.x)) - pad, y0 = Math.min(...bs.map(b => b.y)) - pad;
+    const x1 = Math.max(...bs.map(b => b.x + b.w)) + pad, y1 = Math.max(...bs.map(b => b.y + b.h)) + pad; return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; };
+  const lines = (bs) => { const m = {}; bs.forEach(b => (m[b.line] = m[b.line] || []).push(b)); return Object.values(m); };
+  const median = (a) => { const s = [...a].sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
+  const cam = document.getElementById("cam");
+  const frame = (cx, cy, s, sx = 540, sy = 900) => ({ x: sx - cx * s, y: sy - cy * s, scale: s });
+
+  // ---------- World: two real pages of the FTC amended complaint ----------
+  const p = P.p128, cv = P.cover;
+  const COVER_X = p.w + 320, COVER_Y = 520;
+  const pageEl = (pg, x, y) => { const el = add(cam, `<div class="page" style="width:${pg.w}px;height:${pg.h}px"><img src="${pg.src}"><div class="paper"></div></div>`);
+    gsap.set(el, { x, y }); return el; };
+  const coverEl = pageEl(cv, COVER_X, COVER_Y);
+  const pEl = pageEl(p, 0, 0);
+
+  // Dim everything on page 128 except the clause lines (holes come from the PDF word boxes).
+  const holes = lines(p.clause).map(l => union(l, 12));
+  const dim = add(pEl, `<svg class="dim" width="${p.w}" height="${p.h}" viewBox="0 0 ${p.w} ${p.h}"><defs><mask id="m1"><rect width="${p.w}" height="${p.h}" fill="#fff"/>${
+    holes.map(h => `<rect x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="6" fill="#000"/>`).join("")}</mask></defs>
+    <rect width="${p.w}" height="${p.h}" fill="rgba(6,8,12,.7)" mask="url(#m1)"/></svg>`);
+  // Word-timed highlighter: one stroke per clause word, timed to the spoken word that names it.
+  p.clause.forEach(b => { const el = add(pEl, `<div class="hl" style="left:${b.x - 6}px;top:${b.y - 4}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`);
+    tl.to(el, { scaleX: 1, duration: Math.max(0.06, b.t1 - b.t0), ease: "none" }, b.t0); });
+
+  // Cover page marks: red ellipse around FEDERAL TRADE COMMISSION, underline under the case number, highlight on AMAZON.COM, INC.
+  const fU = union(cv.ftc, 26), cU = union(cv.caseno, 10);
+  const ink = add(coverEl, `<svg class="ink" width="${cv.w}" height="${cv.h}" viewBox="0 0 ${cv.w} ${cv.h}">
+    <path id="ell" pathLength="1" stroke-width="9" stroke-dasharray="1" stroke-dashoffset="1"
+      d="M ${fU.x + fU.w / 2} ${fU.y - 6} C ${fU.x + fU.w * 1.08} ${fU.y - 4}, ${fU.x + fU.w * 1.08} ${fU.y + fU.h + 4}, ${fU.x + fU.w / 2} ${fU.y + fU.h + 4}
+         C ${fU.x - fU.w * 0.08} ${fU.y + fU.h + 4}, ${fU.x - fU.w * 0.08} ${fU.y - 4}, ${fU.x + fU.w * 0.56} ${fU.y - 10}"/>
+    <path id="und" pathLength="1" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1" d="M ${cU.x} ${cU.y + cU.h + 6} L ${cU.x + cU.w} ${cU.y + cU.h + 2}"/></svg>`);
+  const amzHl = cv.amazon.map(b => add(coverEl, `<div class="hl" style="left:${b.x - 6}px;top:${b.y - 4}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`));
+
+  // ---------- Camera ----------
+  const fullS = 940 / p.w;
+  const hMed = median(p.clause.map(b => b.h));
+  const sClose = Math.max(0.9, Math.min(1.7, 46 / hMed));
+  gsap.set(cam, frame(p.w / 2, p.h / 2, fullS, 540, 930));
+  // 1) Page enters as an object: tilted in depth, lands with weight.
+  tl.from(pEl, { rotationX: 52, rotationZ: -9, y: 1100, scale: 0.82, transformPerspective: 2400, opacity: 0, duration: 0.85, ease: "power3.out" }, 0);
+  tl.from(coverEl, { y: COVER_Y + 900, rotationZ: 8, opacity: 0, duration: 1.0, ease: "power3.out" }, 0.1);
+  tl.to(pEl, { rotationZ: -0.8, duration: 0.6, ease: "sine.out" }, 0.75);
+  // 2) Push in to the paragraph, then track the highlighter head word by word.
+  const cl = p.clause;
+  const first = cl[0];
+  const pushTo = frame(first.x + Math.min(380 / sClose, union(cl).w / 2), first.y + first.h / 2, sClose);
+  tl.to(cam, { ...pushTo, duration: C.push[1] - C.push[0], ease: "power2.inOut" }, C.push[0]);
+  tl.to(dim, { opacity: 1, duration: 0.35, ease: "sine.out" }, C.hl[0] - 0.25);
+  let last = pushTo;
+  cl.forEach((b, i) => { if (i === 0) return;
+    const viewW = 1080 / sClose, cx = Math.max(b.x + b.w / 2, (b.x + b.w / 2)) ;
+    const target = frame(Math.max(cx, cl.filter(o => o.line === b.line)[0].x + viewW * 0.42), b.y + b.h / 2, sClose);
+    tl.to(cam, { ...target, duration: Math.max(0.2, b.t1 - b.t0 + 0.15), ease: "sine.inOut" }, b.t0 - 0.05);
+    last = target; });
+
+  // ---------- The highlighted clause lifts off as an exhibit strip ----------
+  const sb = union(cl, 16), strip = document.getElementById("strip");
+  strip.style.width = sb.w + "px"; strip.style.height = sb.h + "px";
+  add(strip, `<img src="${p.src}" style="width:${p.w}px;height:${p.h}px;left:${-sb.x}px;top:${-sb.y}px">`);
+  cl.forEach(b => add(strip, `<div class="hl" style="transform:scaleX(1);left:${b.x - 6 - sb.x}px;top:${b.y - 4 - sb.y}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`));
+  const liftAt = { x: last.x + sb.x * last.scale, y: last.y + sb.y * last.scale, scale: last.scale };
+  const dockS = Math.min(940 / sb.w, 1.25), dock = { x: 540 - sb.w * dockS / 2, y: 240, scale: dockS };
+  gsap.set(strip, liftAt);
+  tl.set(strip, { opacity: 1 }, C.pan[0]);
+  tl.to(strip, { ...dock, duration: 0.75, ease: "power3.inOut" }, C.pan[0]);
+  tl.fromTo(strip, { outlineColor: "rgba(255,210,31,0)" }, { outlineColor: "rgba(255,210,31,.9)", duration: 0.3 }, C.pan[0] + 0.5);
+
+  // ---------- Camera travels to the supporting evidence (caption page), with parallax ----------
+  const capBox = union([...cv.ftc, ...cv.amazon, ...cv.caseno], 40);
+  const sCov = Math.min(1.1, 900 / capBox.w);
+  const covFrame = frame(COVER_X + capBox.x + capBox.w / 2, COVER_Y + capBox.y + capBox.h / 2, sCov, 540, 880);
+  const panD = Math.max(0.9, C.pan[1] - C.pan[0]);
+  tl.to(cam, { ...covFrame, duration: panD, ease: "power3.inOut" }, C.pan[0]);
+  tl.fromTo(coverEl, { x: COVER_X + 520, y: COVER_Y + 260, rotationZ: 6 }, { x: COVER_X, y: COVER_Y, rotationZ: 0, duration: panD, ease: "power3.inOut", immediateRender: false }, C.pan[0]);
+  tl.to(pEl, { rotationY: -14, transformPerspective: 2400, opacity: 0.55, duration: panD, ease: "power2.in" }, C.pan[0]);
+  tl.to("#grid", { x: -260, y: -160, duration: panD, ease: "power3.inOut" }, C.pan[0]);
+  tl.to("#ell", { strokeDashoffset: 0, duration: Math.max(0.5, C.circle_ftc[1] - C.circle_ftc[0]), ease: "power2.inOut" }, C.circle_ftc[0]);
+  amzHl.forEach((el, i) => tl.to(el, { scaleX: 1, duration: 0.25, ease: "none" }, C.circle_ftc[1] + i * 0.12));
+  tl.to("#und", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, C.chip_2023 - 0.2);
+  tl.to(cam, { x: "-=24", y: "-=30", scale: sCov * 1.035, duration: C.trans[0] - C.pan[1] + 0.2, ease: "none" }, C.pan[1]);
+
+  // ---------- Screen-space labels for scenes 1-2 ----------
+  const ui = document.getElementById("ui");
+  const k1 = add(ui, `<div class="kicker" style="top:1330px">FTC AMENDED COMPLAINT &middot; &para;128</div>`);
+  const c1 = add(ui, `<div class="abs" style="left:70px;top:1385px"><span class="chip">ALLEGED</span></div>`);
+  tl.from(k1, { clipPath: "inset(0 100% 0 0)", duration: 0.45, ease: "power2.out" }, C.push[0] + 0.2);
+  tl.from(c1, { scale: 0.4, opacity: 0, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2.5)" }, C.hl[0]);
+  tl.to([k1, c1], { opacity: 0, y: -20, duration: 0.25 }, C.pan[0]);
+  const k2 = add(ui, `<div class="kicker" style="top:1330px">CASE NO. 2:23-cv-00932 &middot; W.D. WASH.</div>`);
+  const c2 = add(ui, `<div class="abs" style="left:70px;top:1385px;transform-style:preserve-3d"><span class="chip ghost">FILED 20 SEP 2023</span></div>`);
+  tl.from(k2, { clipPath: "inset(0 100% 0 0)", duration: 0.45, ease: "power2.out" }, C.pan[0] + 0.45);
+  tl.from(c2, { rotationX: -90, transformPerspective: 800, transformOrigin: "50% 0%", opacity: 0, duration: 0.4, ease: "back.out(1.8)" }, C.chip_2023);
+  const s1 = add(ui, `<div class="src">SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)</div>`);
+  tl.to(s1, { opacity: 1, duration: 0.3 }, 0.6);
+
+  // ---------- Transition: the evidence world recedes, the exhibit strip becomes the first timeline node ----------
+  const T0 = C.trans[0], T1 = C.trans[1];
+  tl.to("#camwrap", { opacity: 0, scale: 0.9, filter: "blur(12px)", transformOrigin: "50% 45%", duration: T1 - T0, ease: "power2.in" }, T0);
+  tl.to([k2, c2, s1], { opacity: 0, duration: 0.25 }, T0);
+  const SX = 120, NA = 330, NB = 860, NC = 1400, TX = 182;
+  const thumbW = 800, thumbS = thumbW / sb.w;
+  tl.to(strip, { x: TX, y: NA + 66, scale: thumbS, duration: T1 - T0 + 0.1, ease: "power3.inOut" }, T0);
+  tl.to("#grid", { x: -320, y: -420, duration: TOTAL - T0, ease: "none" }, T0);
+
+  // ---------- Timeline ----------
+  const tli = document.getElementById("tlInner");
+  add(tli, `<svg id="spine" width="1080" height="2400"><path id="sp1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M ${SX} ${NA} L ${SX} ${NB}"/>
+    <path id="sp2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M ${SX} ${NB} L ${SX} ${NC}"/></svg>`);
+  const node = (y, date, title, red) => {
+    const g = add(tli, `<div class="node"></div>`);
+    const d = add(g, `<div class="dot${red ? " red" : ""}" style="left:${SX - 17}px;top:${y - 17}px"></div>`);
+    const dt = add(g, `<div class="date" style="left:${TX}px;top:${y - 26}px">${date}</div>`);
+    const tt = title ? add(g, `<div class="ttl" style="left:${TX}px;top:${y + 26}px">${title}</div>`) : null;
+    return { d, dt, tt };
+  };
+  const nA = node(NA, "20 SEP 2023 &middot; FTC COMPLAINT", null, false);
+  const nB = node(NB, "SEP 2025", "TRIAL OPENS, SEATTLE", false);
+  const nC = node(NC, "25 SEP 2025", "COURT ORDER", true);
+  const pop = (n, t) => { tl.to(n.d, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t);
+    tl.from(n.dt, { clipPath: "inset(0 100% 0 0)", duration: 0.4, ease: "power2.out" }, t + 0.05);
+    if (n.tt) tl.from(n.tt, { y: 30, opacity: 0, duration: 0.35, ease: "power3.out" }, t + 0.12); };
+  pop(nA, T1 - 0.1);
+  const cA = add(tli, `<div class="abs" style="left:${TX}px;top:${NA + 66 + sb.h * thumbS + 18}px"><span class="chip">ALLEGED</span></div>`);
+  tl.from(cA, { scale: 0.4, opacity: 0, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2.5)" }, T1 + 0.1);
+  // Spine draws through two years; the year rolls 2023 -> 2025 beside it.
+  tl.to("#sp1", { strokeDashoffset: 0, duration: C.node3 - C.node2, ease: "power1.inOut" }, C.node2);
+  const yr = add(tli, `<div class="mono abs" style="left:${SX + 40}px;top:${(NA + NB) / 2 + 40}px;font-size:46px;color:rgba(200,205,215,.8)">202<span class="reel"><span id="yreel">${[3, 4, 5].map(n => `<span>${n}</span>`).join("")}</span></span></div>`);
+  tl.from(yr, { opacity: 0, x: -20, duration: 0.25 }, C.node2);
+  tl.to("#yreel", { y: "-2em", duration: C.node3 - C.node2, ease: "power2.inOut" }, C.node2);
+  pop(nB, C.node3);
+  // Courthouse photo: card slides in, the photo inside moves slower (parallax).
+  const card = add(tli, `<div class="card" style="left:${TX}px;top:${NB + 100}px;width:800px;height:330px"><img src="${B.court.src}" style="width:880px;left:-40px;top:-180px"></div>`);
+  const credit = add(tli, `<div class="mono abs" style="left:${TX}px;top:${NB + 440}px;font-size:20px;color:rgba(200,205,215,.7);white-space:nowrap">${B.court.credit.slice(0, 78)}</div>`);
+  tl.from(card, { x: 420, opacity: 0, duration: 0.55, ease: "power3.out" }, C.node3 + 0.05);
+  tl.fromTo(card.querySelector("img"), { x: 90, scale: 1.12 }, { x: 0, scale: 1.0, duration: TOTAL - C.node3, ease: "none" }, C.node3 + 0.05);
+  tl.from(credit, { opacity: 0, duration: 0.3 }, C.node3 + 0.3);
+  // Camera scrolls down the timeline to the order.
+  tl.to(tli, { y: -560, duration: C.scroll[1] - C.scroll[0] + 0.2, ease: "power2.inOut" }, C.scroll[0]);
+  tl.to(strip, { y: `-=560`, duration: C.scroll[1] - C.scroll[0] + 0.2, ease: "power2.inOut" }, C.scroll[0]);
+  tl.to("#sp2", { strokeDashoffset: 0, duration: C.scroll[1] - C.scroll[0] + 0.1, ease: "power2.inOut" }, C.scroll[0]);
+  pop(nC, C.scroll[1]);
+  tl.to(tli, { y: -590, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
+  tl.to(strip, { y: `-=30`, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
+
+  // Count-up: odometer reels, $0.0B -> $2.5B over the spoken amount.
+  const tenths = Array.from({ length: 26 }, (_, i) => i % 10);
+  const big = add(tli, `<div id="big" style="left:${TX - 8}px;top:${NC + 96}px">$<span class="reel"><span id="r1">${[0, 1, 2].map(n => `<span>${n}</span>`).join("")}</span></span>.<span class="reel"><span id="r2">${tenths.map(n => `<span>${n}</span>`).join("")}</span></span>B</div>`);
+  const cd = Math.max(1.0, C.count[1] - C.count[0]);
+  tl.from(big, { opacity: 0, y: 40, duration: 0.25 }, C.count[0] - 0.1);
+  tl.to("#r2", { y: "-25em", duration: cd, ease: "none" }, C.count[0]);
+  tl.to("#r1", { y: "-1em", duration: 0.12, ease: "power2.inOut" }, C.count[0] + cd * 10 / 25 - 0.06);
+  tl.to("#r1", { y: "-2em", duration: 0.12, ease: "power2.inOut" }, C.count[0] + cd * 20 / 25 - 0.06);
+  const cC = add(tli, `<div class="abs" style="left:${TX + 610}px;top:${NC + 150}px"><span class="chip">PROVEN</span><div class="mono" style="font-size:24px;margin-top:10px;color:rgba(230,230,230,.85)">COURT ORDER</div></div>`);
+  tl.from(cC, { scale: 0.4, opacity: 0, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2.5)" }, C.count[1] - 0.05);
+  // Composition of the $2.5B: $1.0B civil penalty + $1.5B refunds (stipulated order sec. VII).
+  const BY = NC + 340, BW = 800;
+  const b1 = add(tli, `<div class="bar" style="left:${TX}px;top:${BY}px;width:${BW * 0.4}px;background:var(--red)"></div>`);
+  const b2 = add(tli, `<div class="bar" style="left:${TX + BW * 0.4 + 6}px;top:${BY}px;width:${BW * 0.6 - 6}px;background:var(--ink)"></div>`);
+  const l1 = add(tli, `<div class="blab" style="left:${TX}px;top:${BY + 76}px">$1.0B PENALTY</div>`);
+  const l2 = add(tli, `<div class="blab" style="left:${TX + BW * 0.4 + 6}px;top:${BY + 76}px">$1.5B REFUNDS</div>`);
+  const bd = C.bars[1] - C.bars[0];
+  tl.to(b1, { scaleX: 1, duration: bd * 0.45, ease: "power2.out" }, C.bars[0]);
+  tl.to(b2, { scaleX: 1, duration: bd * 0.55, ease: "power2.out" }, C.bars[0] + bd * 0.45);
+  tl.to(l1, { opacity: 1, duration: 0.2 }, C.bars[0] + 0.2);
+  tl.to(l2, { opacity: 1, duration: 0.2 }, C.bars[0] + bd * 0.6);
+
+  // ---------- The order's own no-admission line, highlighted as it is spoken, then stamped ----------
+  const o = P.order, oU = union(o.noadmit, 0), oh = median(o.noadmit.map(b => b.h));
+  const oS = 34 / oh, CW = 940, CH = 210;
+  const ocard = add(ui, `<div class="card" style="left:70px;top:1190px;width:${CW}px;height:${CH}px;background:#fff"></div>`);
+  const oin = add(ocard, `<div class="abs" style="transform-origin:0 0"></div>`);
+  add(oin, `<img src="${o.src}" style="position:absolute;left:0;top:0;width:${o.w}px;height:${o.h}px">`);
+  o.noadmit.forEach(b => { const el = add(oin, `<div class="hl" style="left:${b.x - 5}px;top:${b.y - 4}px;width:${b.w + 10}px;height:${b.h + 8}px"></div>`);
+    tl.to(el, { scaleX: 1, duration: Math.max(0.05, b.t1 - b.t0), ease: "none" }, b.t0); });
+  add(ocard, `<div class="paper" style="opacity:.35"></div>`);
+  add(ocard, `<div class="abs" style="width:${CW}px;height:${CH}px;background:linear-gradient(180deg, rgba(7,9,13,.55), transparent 28%, transparent 72%, rgba(7,9,13,.55))"></div>`);
+  const firstO = o.noadmit[0], oLines = lines(o.noadmit);
+  const ox0 = 30 - firstO.x * oS, oy0 = CH / 2 - (oLines.length > 1 ? (oU.y + oU.h / 2) : (firstO.y + firstO.h / 2)) * oS;
+  const oxEnd = Math.min(ox0, CW - 30 - Math.max(...oLines[0].map(b => b.x + b.w)) * oS);
+  gsap.set(oin, { x: ox0, y: oy0, scale: oS });
+  tl.from(ocard, { y: 300, opacity: 0, rotation: 2, duration: 0.45, ease: "power3.out" }, C.order[0]);
+  tl.to(oin, { x: oxEnd, duration: Math.max(0.3, C.order[1] - C.order[0]), ease: "sine.inOut" }, C.order[0] + 0.3);
+  const ok = add(ui, `<div class="kicker" style="top:1140px;font-size:24px;color:rgba(220,222,228,.85)">STIPULATED ORDER, 25 SEP 2025 &middot; P.${o.page}</div>`);
+  tl.from(ok, { clipPath: "inset(0 100% 0 0)", duration: 0.35 }, C.order[0] + 0.15);
+  const stamp = add(ui, `<div id="stamp" style="left:520px;top:1050px">UNRESOLVED<br><span style="font-size:30px">NO ADMISSION &middot; NO VERDICT</span></div>`);
+  tl.to(stamp, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, C.stamp);
+  tl.to(stamp, { x: 6, y: -4, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, C.stamp + 0.18);
+  const s2 = add(ui, `<div class="src">SOURCES: STIPULATED ORDER (US GOV. WORK); ASSOCIATED PRESS</div>`);
+  tl.to(s2, { opacity: 1, duration: 0.3 }, T1);
+
+  // ---------- Captions: 2-3 words, one yellow keyword ----------
+  const caps = document.getElementById("caps");
+  B.captions.forEach((c, i) => {
+    const el = add(caps, `<div class="cap">${c.words.map(w => `<span class="${w.key ? "k" : ""}">${w.text.replace(/[.,]$/, "")}</span>`).join(" ")}</div>`);
+    const nx = i + 1 < B.captions.length ? B.captions[i + 1].t0 : TOTAL;
+    tl.fromTo(el, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.09, ease: "power2.out", immediateRender: false }, c.t0);
+    tl.set(el, { opacity: 0 }, Math.min(nx, c.t1 + 0.35));
+  });
+
+  // Grain drifts in steps (never a frozen frame).
+  tl.to("#grain", { x: 120, y: 80, duration: TOTAL, ease: "steps(" + Math.round(TOTAL * 12) + ")" }, 0);
+  tl.set({}, {}, TOTAL);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

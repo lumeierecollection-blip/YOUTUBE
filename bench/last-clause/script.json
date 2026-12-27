@@ -1,0 +1,9 @@
+{
+ "id": "BENCH-TLC",
+ "channel": "the-last-clause",
+ "purpose": "Issue #36 motion benchmark (10-15 s, 1080x1920). Not a production Short; nothing is uploaded.",
+ "facts_from": "production/TLC-S2/evidence.md on branch seven/the-last-clause-s1 (FTC v. Amazon), plus the dates listed in evidence.md here",
+ "voice": {"engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)", "name": "en-US-AndrewNeural", "rate": "+8%", "status": "UNVERIFIED until the owner listens"},
+ "text": "Leaving Prime took four pages, six clicks and fifteen options, the Federal Trade Commission alleged in 2023. Days into the trial, Amazon settled for two and a half billion dollars, admitting no wrongdoing.",
+ "max_total_s": 15.0
+}
