@@ -9,8 +9,8 @@ has_audio=$(echo "$probe" | jq '[.streams[] | select(.codec_type=="audio")] | le
 lufs=null; tp=null
 if [ "$has_audio" -gt 0 ]; then
   ffmpeg -hide_banner -nostats -i "$F" -map 0:a -af ebur128=peak=true -f null - 2> "$O/$N.ebur128.txt" || true
-  lufs=$(grep -A12 "Summary" "$O/$N.ebur128.txt" | awk '/I:/ {print $2; exit}')
-  tp=$(grep -A12 "Summary" "$O/$N.ebur128.txt" | awk '/Peak:/ {print $2; exit}')
+  lufs=$(grep -A30 "Summary" "$O/$N.ebur128.txt" | awk '/I:/ {print $2; exit}')
+  tp=$(grep -A30 "Summary" "$O/$N.ebur128.txt" | awk '/Peak:/ {print $2; exit}')
 fi
 ffmpeg -hide_banner -nostats -i "$F" -vf "blackdetect=d=0.25:pix_th=0.10" -an -f null - 2> "$O/$N.black.txt" || true
 ffmpeg -hide_banner -nostats -i "$F" -vf "freezedetect=n=0.003:d=1.0" -an -f null - 2> "$O/$N.freeze.txt" || true

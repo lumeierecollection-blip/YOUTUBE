@@ -100,7 +100,8 @@
         const c1 = P1.boxes[0];
         const wide = frame({ x: 0, y: 0, w: P1.width, h: P1.height }, VH / P1.height * 0.9);
         const close1 = frame({ x: c1.x - 40, y: c1.y - 120, w: Math.max(c1.w, 900) + 80, h: c1.h + 240 }, 0.98, CY);
-        const b2u = b2.reduce((u, b) => ({ x0: Math.min(u.x0, b.x), y0: Math.min(u.y0, b.y), x1: Math.max(u.x1, b.x + b.w), y1: Math.max(u.y1, b.y + b.h) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
+        const b2f = b2.filter((b) => b.phrase !== "Classification: Vehicle").length ? b2.filter((b) => b.phrase !== "Classification: Vehicle") : b2;
+        const b2u = b2f.reduce((u, b) => ({ x0: Math.min(u.x0, b.x), y0: Math.min(u.y0, b.y), x1: Math.max(u.x1, b.x + b.w), y1: Math.max(u.y1, b.y + b.h) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
         const close2 = frame({ x: P2X + b2u.x0 - 60, y: P2Y + b2u.y0 - 80, w: b2u.x1 - b2u.x0 + 120, h: b2u.y1 - b2u.y0 + 160 }, Math.min(0.9, VW / (b2u.x1 - b2u.x0 + 200)), CY);
         const both = frame({ x: 0, y: 0, w: P2X + P2.width, h: Math.max(P1.height, P2Y + P2.height) }, 0.36);
 
