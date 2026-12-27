@@ -1,0 +1,18 @@
+name: bench-rl-lookup
+# Rival Lines benchmark (issue #38): print the CC BY 4.0 event data and Commons photo candidates the benchmark uses.
+on:
+  push:
+    branches: ['bench/rival-lines']
+    paths: ['bench/rival-lines/lookup.py', '.github/workflows/bench-rl-lookup.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bench/rival-lines/lookup.py work
+      - uses: actions/upload-artifact@v4
+        with: { name: rl-bench-lookup, path: work/lookup.json, retention-days: 14 }
