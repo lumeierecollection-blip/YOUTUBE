@@ -66,6 +66,8 @@ jobs:
           for f in aud/audition.json audition-time.txt versions.txt; do [ -f "$f" ] && cp "$f" deliver/; done
           for d in lock-ok lock-full; do [ -f "$d/voice-test.json" ] && cp "$d/voice-test.json" "deliver/lock-tests/$d-voice-test.json"; done
           [ -f lock-ok/narration.mp3 ] && cp lock-ok/narration.mp3 deliver/lock-tests/lock-ok-narration.mp3
+          [ -f lock-full/narration.mp3 ] && cp lock-full/narration.mp3 deliver/lock-tests/gm-s1-full-narration.mp3
+          [ -f lock-full/timeline.json ] && cp lock-full/timeline.json deliver/lock-tests/gm-s1-full-timeline.json
           for f in lock-bad.log lock-full.log lock-full.result; do [ -f "$f" ] && cp "$f" deliver/lock-tests/; done
           echo "{\"run_id\":\"$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\"}" > deliver/run.json
           ls -laR deliver

@@ -102,6 +102,62 @@ def kokoro_batch(voice, jobs, speed=1.0):
         raise RuntimeError("kokoro: " + r.stderr[-1500:])
 
 
+KOKORO_PASSAGE_WORKER = r"""
+import sys, json, traceback
+try:
+    import numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    voice, speed, text, path, tok_path = sys.argv[1], float(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
+    lang = "b" if voice[:2] in ("bf", "bm") else "a"
+    kp = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+    audio, toks, offset = [], [], 0.0
+    for r in kp(text, voice=voice, speed=speed, split_pattern=None):
+        a = r.audio.numpy() if hasattr(r.audio, "numpy") else r.audio
+        for t in (r.tokens or []):
+            if t.start_ts is not None and t.end_ts is not None:
+                toks.append({"text": t.text, "start": offset + t.start_ts, "end": offset + t.end_ts})
+        audio.append(a); offset += len(a) / 24000
+    sf.write(path, np.concatenate(audio), 24000)
+    json.dump(toks, open(tok_path, "w"))
+except Exception:
+    traceback.print_exc(); sys.exit(1)
+"""
+
+
+def kokoro_passage(voice, text, wav_path, speed=1.0):
+    """The whole text in ONE read (the voice's own phrasing between sentences, as in the audition clips).
+    Returns Kokoro's word tokens with start/end seconds in the written wav."""
+    tok_path = wav_path + ".tokens.json"
+    r = subprocess.run([sys.executable, "-c", KOKORO_PASSAGE_WORKER, voice, str(speed), text, wav_path, tok_path], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("kokoro: " + r.stderr[-1500:])
+    return json.load(open(tok_path))
+
+
+def sentence_times(sentences, tokens):
+    """Map each sentence to (start, end) from word tokens, matching words in order. Raises if the words don't line up,
+    so a wrong timeline never reaches the visuals."""
+    tw = [(w, t) for t in tokens for w in words(t["text"])]
+    i, out = 0, []
+    for s in sentences:
+        sw = words(s)
+        if not sw:
+            raise RuntimeError(f"empty sentence: {s!r}")
+        start = end = None; hit = 0
+        for w in sw:
+            j = i
+            while j < len(tw) and tw[j][0] != w and j - i < 4:   # tolerate a split/merged token or two
+                j += 1
+            if j >= len(tw) or tw[j][0] != w:
+                continue
+            start = tw[j][1]["start"] if start is None else start
+            end = tw[j][1]["end"]; i = j + 1; hit += 1
+        if start is None or end is None or hit < 0.8 * len(sw):
+            raise RuntimeError(f"could not place sentence in the audio: {s!r}")
+        out.append((start, end))
+    return out
+
+
 def kokoro_text(t):
     # misaki inline phonemes: an ASR test heard Kokoro's default "aortic" as "yordic" (GM-S1, voice.py)
     return t.replace("aortic", "[aortic](/eɪˈɔɹtɪk/)")

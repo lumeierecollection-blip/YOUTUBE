@@ -41,7 +41,28 @@ def load_lock():
     return path, lock
 
 
+def build_passage(lock, S, out):
+    """Kokoro reads all sentences in one go (what the owner heard in audition clip H); sentence times come from Kokoro's
+    own word timestamps, not from cutting the audio."""
+    d = os.path.abspath(os.path.join(out, "voice")); os.makedirs(d, exist_ok=True)
+    text = " ".join(tts_text(s, "kokoro") for s in S["sentences"])
+    raw = os.path.join(d, "passage.raw.wav")
+    toks = T.kokoro_passage(lock["voice"], text, raw, float(lock.get("speed", 1.0)))
+    times = T.sentence_times([s["text"] for s in S["sentences"]], toks)
+    lead = os.path.join(d, "lead.wav"); T.silence(lead, LEAD)
+    body = os.path.join(d, "passage.wav")   # trailing silence only: trimming the start would shift every timestamp
+    T.sh("ffmpeg", "-y", "-v", "error", "-i", raw, "-af", "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse",
+         "-ar", "48000", "-ac", "1", body)
+    full = os.path.join(d, "full.wav"); T.concat([lead, body], full)
+    timeline = [{"id": s["id"], "text": s["text"], "start": round(LEAD + a, 3), "end": round(LEAD + b, 3)} for s, (a, b) in zip(S["sentences"], times)]
+    return full, timeline, round(T.dur(full), 3), {"mode": "passage"}
+
+
 def build(lock, S, out):
+    if lock.get("mode") == "passage":
+        if lock["engine"] != "kokoro":
+            raise SystemExit("mode passage is built for kokoro only")
+        return build_passage(lock, S, out)
     d = os.path.abspath(os.path.join(out, "voice")); os.makedirs(d, exist_ok=True)
     eng, voice = lock["engine"], lock["voice"]
     gap = os.path.join(d, "gap.wav"); T.silence(gap, GAP)
@@ -81,11 +102,11 @@ def main():
     except Exception as e:  # noqa: BLE001
         raise SystemExit(f"locked voice {lock['engine']}/{lock['voice']} failed: {type(e).__name__}: {e}. No fallback by design (issue 39).")
     n_words = len(T.words(" ".join(s["text"] for s in S["sentences"])))
-    speech = sum(x["end"] - x["start"] for x in tl)
+    speech = T.speech_seconds(full) if meta.get("mode") == "passage" else sum(x["end"] - x["start"] for x in tl)
     wpm = round(n_words / speech * 60, 1)
     lo, hi = lock.get("wpm_window", [145, 165])
     record = {
-        "engine": lock["engine"], "voice": lock["voice"], "rate": lock.get("rate"), "speed": lock.get("speed"),
+        "engine": lock["engine"], "voice": lock["voice"], "rate": lock.get("rate"), "speed": lock.get("speed"), "mode": lock.get("mode", "sentence"),
         "model": meta.get("model") or {"kokoro": "hexgrad/Kokoro-82M", "edge-tts": "Microsoft Edge online read-aloud (no model id exposed)"}.get(lock["engine"]),
         "package_version": {"edge-tts": T.pkg_version("edge-tts"), "kokoro": T.pkg_version("kokoro")}.get(lock["engine"]),
         "lock_file": os.path.relpath(lock_path), "lock_status": lock.get("status"), "fallback": "none (fail-closed)",

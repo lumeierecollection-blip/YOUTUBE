@@ -1,8 +1,10 @@
 {
-  "status": "PROVISIONAL: the owner has not picked a voice yet. Replace engine/voice/rate with the clip they choose from the issue 39 audition.",
-  "engine": "edge-tts",
-  "voice": "en-GB-RyanNeural",
-  "rate": "-22%",
-  "wpm_window": [145, 165],
-  "why": "Ryan is the voice GM-S1 used; -22% instead of -10% brings his ~200 wpm default to about 155 wpm. A missing voice fails the run (no fallback)."
+  "status": "OWNER'S PICK 2026-12-27: audition clip H (Kokoro bf_emma), 'H but at 160' words a minute. Audio stays unverified until the owner listens to the full read.",
+  "engine": "kokoro",
+  "voice": "bf_emma",
+  "model": "hexgrad/Kokoro-82M",
+  "speed": 0.77,
+  "mode": "passage",
+  "wpm_window": [155, 165],
+  "why": "Clip H read at 155.7 wpm with speed 0.75; 0.77 aims at 160. Kokoro runs on the runner with pinned weights (kokoro==0.9.4), so the voice cannot be swapped underneath us. A missing voice fails the run (no fallback)."
 }
