@@ -27,7 +27,7 @@
   #score .num { position: relative; display: inline-block; width: 26px; height: 52px; overflow: hidden; text-align: center; }
   #score .num span { position: absolute; left: 0; width: 100%; line-height: 52px; }
   #clock { font: 700 26px Inter, sans-serif; color: #cfe; margin-left: 8px; }
-  #src { top: 372px; font: 400 19px Inter, sans-serif; color: rgba(255,255,255,0.85); text-shadow: 0 2px 6px #000; max-width: 760px; }
+  #src { top: 372px; font: 400 22px Inter, sans-serif; color: rgba(255,255,255,0.85); text-shadow: 0 2px 6px #000; max-width: 760px; }
   #title { top: 470px; }
   #title .w { display: block; overflow: hidden; height: 160px; }
   #title .w span { display: block; font: 900 150px/160px Oswald, sans-serif; letter-spacing: 0.01em; text-shadow: 0 6px 24px rgba(0,0,0,0.5); }
@@ -36,7 +36,7 @@
   #timer { top: 410px; display: flex; align-items: baseline; gap: 10px; background: var(--panel); border: 3px solid var(--gold); border-radius: 14px; padding: 8px 20px; }
   #timer b { font: 900 76px Oswald, sans-serif; color: var(--gold); min-width: 120px; }
   #timer i { font: 700 24px Inter, sans-serif; font-style: normal; letter-spacing: 0.08em; }
-  #key { top: 1180px; font: 400 20px Inter, sans-serif; display: flex; gap: 22px; background: var(--panel); padding: 10px 16px; border-radius: 10px; }
+  #key { top: 1180px; font: 400 22px Inter, sans-serif; display: flex; gap: 22px; background: var(--panel); padding: 10px 16px; border-radius: 10px; }
   #key s { display: inline-block; width: 46px; height: 0; border-top: 4px dashed #c9d3cf; vertical-align: middle; margin-right: 8px; text-decoration: none; }
   #key u { display: inline-block; width: 46px; height: 0; border-top: 5px solid var(--gold); vertical-align: middle; margin-right: 8px; text-decoration: none; }
   #stats { top: 860px; width: 660px; background: var(--panel); border-radius: 18px; padding: 26px 28px 22px; }
@@ -46,13 +46,13 @@
   .bar { position: relative; height: 62px; }
   .bar .fill { position: absolute; left: 0; top: 0; height: 62px; width: 460px; border-radius: 8px; transform-origin: 0 50%; }
   .bar .v { position: absolute; top: 4px; font: 900 48px Oswald, sans-serif; text-shadow: 0 2px 8px #000; }
-  #stats .foot { font: 400 18px Inter, sans-serif; color: rgba(255,255,255,0.8); }
+  #stats .foot { font: 400 21px Inter, sans-serif; color: rgba(255,255,255,0.8); }
   #card { top: 520px; width: 680px; }
   #photo { width: 290px; height: 290px; border-radius: 50%; overflow: hidden; border: 6px solid var(--gold); background: #000; }
   #photo img { width: 290px; height: 427px; object-fit: cover; object-position: 50% 0%; display: block; }
   #card .who { position: absolute; left: 320px; top: 60px; font: 900 64px/68px Oswald, sans-serif; }
   #card .who small { display: block; font: 700 26px Inter, sans-serif; color: var(--gold); letter-spacing: 0.1em; margin-top: 8px; }
-  #credit { top: 830px; font: 400 17px Inter, sans-serif; color: rgba(255,255,255,0.85); max-width: 660px; text-shadow: 0 2px 6px #000; }
+  #credit { top: 830px; font: 400 20px Inter, sans-serif; color: rgba(255,255,255,0.85); max-width: 660px; text-shadow: 0 2px 6px #000; }
   #won { top: 880px; font: 900 132px/140px Oswald, sans-serif; text-shadow: 0 8px 30px rgba(0,0,0,0.55); }
   #won .line2 { display: block; font: 700 36px Inter, sans-serif; color: var(--gold); letter-spacing: 0.04em; }
 </style>
@@ -161,7 +161,7 @@
   const fly = (s, dur, pos) => { const r = s.a !== undefined ? s : null; return tl.to(s.e, { attr: { x2: s.c, y2: s.d }, duration: dur, ease: "power1.inOut" }, pos); };
   const show = (s, pos) => tl.set(s.e, { visibility: "visible" }, pos);
   const ballGo = (s, dur, pos) => { tl.set(ball, { attr: { cx: s.a, cy: s.b }, opacity: 1 }, pos); tl.to(ball, { attr: { cx: s.c, cy: s.d }, duration: dur, ease: "power1.inOut" }, pos); };
-  const pulse = (r, pos, rmax) => { tl.fromTo(r, { attr: { r: 10 }, opacity: 1 }, { attr: { r: rmax || 70 }, opacity: 0.0, duration: 0.7, ease: "power2.out" }, pos); };
+  const pulse = (r, pos, rmax) => { tl.fromTo(r, { attr: { r: 10 }, opacity: 1 }, { attr: { r: rmax || 70 }, opacity: 0.0, duration: 0.7, ease: "power2.out", immediateRender: false }, pos); };
   const pop = (lab, pos) => tl.fromTo(lab, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, pos);
 
   // B0 establishing: full pitch, kinetic title, recorded build-up headers
@@ -190,9 +190,10 @@
 
   // B2 seventeen seconds: the logged chain to the goal, match-time counter, score flips
   tl.to(cam, Object.assign(camTo(...at(88, 60), 1.5), { duration: 0.6, ease: "power3.inOut" }), t3 - 0.1);
+  tl.to(cam, Object.assign(camTo(...at(89, 58), 1.62), { duration: Math.max(1, t4 + 0.25 - (t3 + 0.5)), ease: "none" }), t3 + 0.5);
   tl.fromTo("#timer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, t3);
   tl.fromTo("#key", { opacity: 0 }, { opacity: 1, duration: 0.3 }, t3 + 0.1);
-  const chainDur = Math.max(1.8, (t4 - 0.35) - (t3 + 0.25)), st = chainDur / 6;
+  const chainDur = Math.max(1.8, (t4 - 0.35) - (t3 + 0.25)), st = chainDur / 7.5;
   let p = t3 + 0.25;
   tl.fromTo("#tnum", { textContent: 0 }, { textContent: Math.floor(D.gap_s), snap: { textContent: 1 }, duration: chainDur, ease: "none" }, p);
   tl.set("#tnum", { textContent: D.gap_s.toFixed(1) }, p + chainDur);
@@ -207,15 +208,16 @@
   tl.set("#clock", { textContent: "· " + D.clock.goal }, goalT);
 
   // B3 comparison: pull back to the whole pitch, pass-count race
-  tl.to(cam, Object.assign(full, { duration: 1.0, ease: "power2.inOut" }), t4 - 0.15);
-  tl.to(["#timer", "#key", xMark, ball], { opacity: 0, duration: 0.3 }, t4 - 0.1);
-  tl.to([lPogba, lMbappe, lGriez, lGoal], { opacity: 0, duration: 0.3 }, t4 - 0.1);
-  tl.fromTo("#stats", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t4 + 0.05);
-  const mx = Math.max(D.passes.Croatia, D.passes.France), race = Math.max(1.2, (t5 - 0.4) - (t4 + 0.3));
-  tl.fromTo("#bc", { scaleX: 0 }, { scaleX: D.passes.Croatia / mx, duration: race, ease: "power2.out" }, t4 + 0.3);
-  tl.fromTo("#bf", { scaleX: 0 }, { scaleX: D.passes.France / mx, duration: race, ease: "power2.out" }, t4 + 0.3);
-  tl.fromTo("#vc", { textContent: 0, x: 0 }, { textContent: D.passes.Croatia, x: 460 * D.passes.Croatia / mx - 120, snap: { textContent: 1 }, duration: race, ease: "power2.out" }, t4 + 0.3);
-  tl.fromTo("#vf", { textContent: 0, x: 0 }, { textContent: D.passes.France, x: 460 * D.passes.France / mx + 16, snap: { textContent: 1 }, duration: race, ease: "power2.out" }, t4 + 0.3);
+  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH / 2, 1.0), { duration: 0.9, ease: "power2.inOut" }), t4 + 0.25);
+  tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH * 0.47, 1.05), { duration: Math.max(0.8, t5 - 0.2 - (t4 + 1.15)), ease: "none" }), t4 + 1.15);
+  tl.to(["#timer", "#key", xMark, ball], { opacity: 0, duration: 0.3 }, t4 + 0.25);
+  tl.to([lPogba, lMbappe, lGriez, lGoal], { opacity: 0, duration: 0.3 }, t4 + 0.25);
+  tl.fromTo("#stats", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, t4 + 0.45);
+  const mx = Math.max(D.passes.Croatia, D.passes.France), race = Math.max(1.2, (t5 - 0.4) - (t4 + 0.6));
+  tl.fromTo("#bc", { scaleX: 0 }, { scaleX: D.passes.Croatia / mx, duration: race, ease: "power2.out" }, t4 + 0.6);
+  tl.fromTo("#bf", { scaleX: 0 }, { scaleX: D.passes.France / mx, duration: race, ease: "power2.out" }, t4 + 0.6);
+  tl.fromTo("#vc", { textContent: 0, x: 0 }, { textContent: D.passes.Croatia, x: 460 * D.passes.Croatia / mx - 120, snap: { textContent: 1 }, duration: race, ease: "power2.out" }, t4 + 0.6);
+  tl.fromTo("#vf", { textContent: 0, x: 0 }, { textContent: D.passes.France, x: 460 * D.passes.France / mx + 16, snap: { textContent: 1 }, duration: race, ease: "power2.out" }, t4 + 0.6);
 
   // B4 conclusion: the move replays as a sweep, photo reveal, result
   tl.to("#stats", { opacity: 0, y: 40, duration: 0.3, ease: "power2.in" }, t5 - 0.25);
@@ -226,6 +228,7 @@
   tl.fromTo("#won", { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, t5 + 0.3);
   const sweep = [S.pass, S.duel, S.p2, S.p3, S.shot].map(s => s.e);
   tl.fromTo(sweep, { attr: { "stroke-width": 12 } }, { attr: { "stroke-width": 22 }, duration: 0.25, stagger: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, t5 + 0.1);
+  tl.to("#lines", { opacity: 0.45, duration: 0.4 }, t5 + 0.9);
   tl.to(cam, Object.assign(camTo(M + PW / 2, MY + PH * 0.42, 1.06), { duration: Math.max(0.8, DUR - t5), ease: "sine.inOut" }), t5);
   tl.set({}, {}, DUR);
   window.__timelines = window.__timelines || {};

@@ -46,7 +46,7 @@ jobs:
           echo "$M"
           II=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_i'])"); TP=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_tp'])")
           LR=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_lra'])"); TH=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['input_thresh'])")
-          ffmpeg -v error -y -i work/voice-raw.wav -af "loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=$II:measured_TP=$TP:measured_LRA=$LR:measured_thresh=$TH:linear=true" -ar 48000 -ac 1 work/voice.wav
+          ffmpeg -v error -y -i work/voice-raw.wav -af "loudnorm=I=-18:TP=-1.5:LRA=11:measured_I=$II:measured_TP=$TP:measured_LRA=$LR:measured_thresh=$TH:linear=true" -ar 48000 -ac 2 work/voice.wav
           for f in work/voice.wav work/audition-*.wav; do ffmpeg -v error -y -i "$f" -b:a 128k "out/$(basename "${f%.wav}").mp3"; done
           cp work/timing.json out/
       - name: Build the HyperFrames project (data, photo, provenance)
@@ -87,7 +87,7 @@ jobs:
                 "black_segments": open("out/black.txt").read().count("black_start"), "freeze_segments": open("out/freeze.txt").read().count("freeze_start"),
                 "pitch_fill": {k: json.load(open("out/pitch-fill.json")).get(k) for k in ("min", "mean", "pass", "floor")}}
           try:
-              c = json.load(open("out/check.json")); qc["hyperframes_check"] = {k: c.get(k) for k in ("ok", "errorCount", "warningCount") if k in c}
+              s = open("out/check.json").read(); c = json.JSONDecoder().raw_decode(s[s.index("{"):])[0]; qc["hyperframes_check"] = {k: {"ok": v.get("ok"), "errors": v.get("errorCount"), "warnings": v.get("warningCount"), "codes": sorted({f.get("code") for f in v.get("findings", [])})} for k, v in c.items() if isinstance(v, dict) and "findings" in v}
           except Exception as e:
               qc["hyperframes_check"] = "unparsed: " + str(e)
           tv = open("out/time-v.txt").read()
