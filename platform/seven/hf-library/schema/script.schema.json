@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lumeierecollection-blip/YOUTUBE/platform/seven/hf-library/schema/script.schema.json",
+  "title": "HF scene library: script",
+  "description": "Beat-mapped narration (formula per channel + platform/seven/SCRIPT-STANDARD.md). tools/voice.py makes the narration with word timing from it; the locked channel voice is never swapped for another.",
+  "type": "object",
+  "required": ["id", "channel", "title", "voice", "beats"],
+  "properties": {
+    "id": { "type": "string" }, "channel": { "type": "string" }, "title": { "type": "string" }, "formula": { "type": "string" },
+    "format": { "enum": ["shorts", "long"], "default": "shorts" },
+    "voice": {
+      "type": "object", "required": ["engine", "name"],
+      "properties": {
+        "engine": { "enum": ["edge-tts", "kokoro"] },
+        "name": { "type": "string", "description": "edge-tts voice (en-US-AndrewNeural for TLC and AIT) or Kokoro voice (bm_george for Rival Lines)" },
+        "mode": { "enum": ["whole", "sentences"], "description": "edge-tts: whole text in one call, or one call per beat joined with pause_s" },
+        "rate": { "type": "string", "pattern": "^[+-]\\d+%$" }, "rates": { "type": "array", "items": { "type": "string", "pattern": "^[+-]\\d+%$" } },
+        "pause_s": { "type": "number" }, "max_speech_end_s": { "type": "number" }, "hard_max_speech_end_s": { "type": "number" },
+        "model": { "type": "string" }, "package": { "type": "string" }, "lang_code": { "type": "string" }, "speed": { "type": "number" },
+        "lead_s": { "type": "number" }, "gap_s": { "type": "number" }, "status": { "type": "string" }
+      }
+    },
+    "beats": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "required": ["id", "text"], "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_\\-]+$" }, "text": { "type": "string", "minLength": 1 }, "role": { "type": "string" },
+        "claim": { "type": "string", "description": "the evidence behind the sentence" }, "sources": { "type": "array", "items": { "type": "string" } },
+        "pause_after": { "type": "number" } } }
+    },
+    "tail_s": { "type": "number" }, "max_total_s": { "type": "number", "maximum": 35.0 }
+  }
+}

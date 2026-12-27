@@ -332,7 +332,7 @@
     const keys = new Set((C.keywords || []).map(HF.letters)), caps = [], ws = D.words; let cur = [];
     ws.forEach((x, j) => { cur.push(x);
       const brk = cur.length === (C.max_words || 3) || /[,.:;?!]$/.test(x.text) || (j + 1 < ws.length && ws[j + 1].start - x.end > 0.18);
-      if (brk || j === ws.length - 1) { caps.push({ t0: cur[0].start, t1: cur[cur.length - 1].end, words: cur.map(y => ({ text: y.text, key: keys.has(HF.letters(y.text)) })) }); cur = []; } });
+      if (brk || j === ws.length - 1) { caps.push({ t0: cur[0].start, t1: cur[cur.length - 1].end, words: cur.map(y => ({ text: y.text, key: keys.has(HF.letters(y.text)) || y.text.split(/\s+/).some(p => keys.has(HF.letters(p))) })) }); cur = []; } });
     const box = document.getElementById("caps");
     caps.forEach((c, j) => {
       const n = c.words.map(w => w.text).join(" ").length, fs = Math.min(66, Math.floor((W - 140) / (n * 0.78)));

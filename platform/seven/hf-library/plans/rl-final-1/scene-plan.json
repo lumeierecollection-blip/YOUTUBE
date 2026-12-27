@@ -179,5 +179,389 @@
    }
   ]
  },
- "scenes": []
+ "scenes": [
+  {
+   "id": "pitch",
+   "type": "pitch_board",
+   "beats": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "sources": [
+    "wyscout"
+   ],
+   "visual": "the pitch under a camera; every line one logged Wyscout event",
+   "start": 0,
+   "end": "end",
+   "camera": [
+    {
+     "at": 0.05,
+     "until": "b:s3-0.35",
+     "pitch": [
+      30,
+      22
+     ],
+     "zoom": 1.12,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:s3-0.2",
+     "dur": 0.7,
+     "event": "pass",
+     "end": "from",
+     "zoom": 1.9,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "b:s3+0.75",
+     "until": "b:s4-0.6",
+     "event": "pass",
+     "end": "mid",
+     "dy": -120,
+     "zoom": 1.18,
+     "ease": "power1.inOut"
+    },
+    {
+     "at": "b:s4-0.1",
+     "dur": 0.6,
+     "pitch": [
+      88,
+      60
+     ],
+     "zoom": 1.5,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "b:s4+0.5",
+     "until": "b:s5+0.25",
+     "pitch": [
+      89,
+      58
+     ],
+     "zoom": 1.62,
+     "ease": "none"
+    },
+    {
+     "at": "b:s5+0.1",
+     "dur": 0.9,
+     "full": true,
+     "zoom": 1.0,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:s5+1.0",
+     "until": "b:s6@0.42-0.2",
+     "full": true,
+     "frac_y": 0.45,
+     "zoom": 1.09,
+     "ease": "none"
+    },
+    {
+     "at": "b:s6@0.42",
+     "until": "end",
+     "full": true,
+     "frac_y": 0.42,
+     "zoom": 1.06,
+     "ease": "sine.inOut"
+    }
+   ],
+   "groups": [
+    {
+     "kind": "chain",
+     "events": [
+      "b1",
+      "b2",
+      "b3"
+     ],
+     "style": "thin",
+     "at": "b:s2+0.2",
+     "step": 0.32,
+     "dur": 0.3
+    },
+    {
+     "kind": "move",
+     "event": "pass",
+     "style": "gold",
+     "at": "b:s3+0.75",
+     "until": "b:s4-0.6",
+     "zone": {
+      "at": "b:s3",
+      "until": "b:s3+1.25",
+      "label": "France's own half"
+     },
+     "from_label": {
+      "text": "{surname}",
+      "at": "b:s3+0.15"
+     },
+     "to_label": {
+      "event": "duel"
+     },
+     "measure": {
+      "y": 35,
+      "label": "{gain}% OF THE PITCH'S LENGTH",
+      "label_frac": 0.55,
+      "hide_at": "b:s4-0.35"
+     }
+    },
+    {
+     "kind": "sequence",
+     "at": "b:s4+0.25",
+     "until": "b:s5-0.4",
+     "slack": 0.6,
+     "items": [
+      {
+       "event": "duel",
+       "style": "duel"
+      },
+      {
+       "event": "t1",
+       "style": "opp"
+      },
+      {
+       "event": "p2",
+       "style": "gold"
+      },
+      {
+       "event": "p3",
+       "style": "gold",
+       "label": "{surname}"
+      },
+      {
+       "mark": "blocked",
+       "event": "blocked"
+      },
+      {
+       "gap": [
+        "blocked",
+        "t2"
+       ]
+      },
+      {
+       "event": "t2",
+       "style": "opp"
+      },
+      {
+       "event": "goal",
+       "style": "goaldash",
+       "to_goal": true,
+       "label": "{surname} · GOAL",
+       "label_primary": true,
+       "goal": {}
+      }
+     ]
+    }
+   ],
+   "timer": {
+    "from_event": "pass",
+    "to_event": "goal",
+    "label": "SECONDS FROM POGBA'S PASS",
+    "reshow_at": "b:s6@0.42"
+   },
+   "key": {
+    "items": [
+     {
+      "style": "gold",
+      "text": "logged France event"
+     },
+     {
+      "style": "opp",
+      "text": "logged Croatia touch"
+     },
+     {
+      "style": "gap",
+      "text": "ball moved, route not logged"
+     }
+    ]
+   },
+   "hide": [
+    {
+     "at": "b:s5+0.1",
+     "what": [
+      "timer",
+      "key",
+      "marks",
+      "ball",
+      "labels"
+     ]
+    }
+   ],
+   "lines_opacity": [
+    [
+     "b:s5+0.1",
+     0.55
+    ],
+    [
+     "b:s6@0.42-0.2",
+     1
+    ],
+    [
+     "b:s6@0.42+1.0",
+     0.45
+    ]
+   ],
+   "sweep": {
+    "at": "b:s6@0.42-0.1",
+    "events": [
+     "pass",
+     "duel",
+     "p2",
+     "p3",
+     "goal"
+    ]
+   }
+  },
+  {
+   "id": "title",
+   "type": "kinetic_headline",
+   "beats": [
+    "s1",
+    "s2"
+   ],
+   "sources": [
+    "fifa"
+   ],
+   "start": 0,
+   "end": "b:s3-0.25",
+   "lines": [
+    "WORLD CUP",
+    "FINAL 2018"
+   ],
+   "subs": [
+    {
+     "text": "France v Croatia · Luzhniki, Moscow",
+     "at": 0.6
+    },
+    {
+     "text": "15 July 2018 · France lead 2–1",
+     "at": "b:s2"
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "type": "stat_race",
+   "kind": "share",
+   "beats": [
+    "s1"
+   ],
+   "sources": [
+    "wyscout"
+   ],
+   "start": "b:s1+1.4",
+   "end": "b:s2-0.15",
+   "title": "Who had the ball · share of open-play passes",
+   "a": {
+    "label": "FRANCE",
+    "stat": "pass_fra"
+   },
+   "b": {
+    "label": "CROATIA",
+    "stat": "pass_cro"
+   }
+  },
+  {
+   "id": "stats",
+   "type": "stat_race",
+   "kind": "bars",
+   "beats": [
+    "s5",
+    "s6"
+   ],
+   "sources": [
+    "wyscout"
+   ],
+   "start": "b:s5+0.2",
+   "end": "b:s6@0.42-0.3",
+   "title": "Open-play passes, whole match",
+   "rows": [
+    {
+     "label": "CROATIA",
+     "stat": "pass_cro",
+     "color": "b",
+     "from": "b:s5@0.40",
+     "to": "b:s5@0.70"
+    },
+    {
+     "label": "FRANCE",
+     "stat": "pass_fra",
+     "color": "a",
+     "from": "b:s5@0.70",
+     "to": "b:s5:e+0.1"
+    }
+   ],
+   "foot": "Wyscout event log. Every pass event, completed or not. Throw-ins, goal kicks, free kicks and corners are logged separately and not counted.",
+   "keep": {
+    "row": 0,
+    "at": "b:s6+0.1",
+    "text": "Croatia: {share}% of the match's open-play passes"
+   }
+  },
+  {
+   "id": "close",
+   "type": "end_card",
+   "beats": [
+    "s6"
+   ],
+   "sources": [
+    "photo",
+    "fifa"
+   ],
+   "start": "b:s6@0.42+0.1",
+   "end": "end",
+   "photo": {
+    "image": "pogba",
+    "focus": "50% 0%"
+   },
+   "name": [
+    "PAUL",
+    "POGBA"
+   ],
+   "small": "SCORER, 3–1",
+   "result": {
+    "line1": "FRANCE 4–2",
+    "line2": "World champions, 15 July 2018"
+   }
+  }
+ ],
+ "chrome": {
+  "colors": {
+   "a": "#3d7bff",
+   "b": "#e5484d"
+  },
+  "score": {
+   "a": {
+    "name": "FRANCE",
+    "score": 2
+   },
+   "b": {
+    "name": "CROATIA",
+    "score": 1
+   },
+   "flip": {
+    "side": "a",
+    "to": 3
+   },
+   "clock_event": "pass",
+   "bump_at": [
+    "b:s2+0.9"
+   ]
+  },
+  "src": {
+   "text": "Positions: Wyscout public dataset (Pappalardo et al. 2019, CC BY 4.0). Each line is one logged event.",
+   "hide": [
+    [
+     "b:s4-0.15",
+     "b:s5+0.5"
+    ],
+    [
+     "b:s6@0.42-0.2",
+     null
+    ]
+   ]
+  }
+ }
 }

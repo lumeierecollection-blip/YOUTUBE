@@ -60,7 +60,15 @@ def find_phrase(page, phrase, occurrence=1):
         if k < 0:
             return None
     idx = sorted(set(owner[k:k + len(target)]))
-    return [words[i] for i in idx]
+    ws = [list(words[i]) for i in idx]
+    # a match that starts or ends inside a printed word ("complacency—all"): trim that box by the share of letters outside the match
+    first_off = k - owner.index(idx[0]); n0 = owner.count(idx[0])
+    if first_off > 0 and n0:
+        ws[0][0] += (ws[0][2] - ws[0][0]) * first_off / n0
+    last_end = (k + len(target)) - owner.index(idx[-1]); n1 = owner.count(idx[-1])
+    if 0 < last_end < n1:
+        ws[-1][2] = ws[-1][0] + (ws[-1][2] - ws[-1][0]) * last_end / n1 if len(idx) > 1 or first_off == 0 else ws[-1][2] - (ws[-1][2] - ws[-1][0]) * (n1 - last_end) / max(1, n1 - first_off)
+    return [tuple(w) for w in ws]
 
 
 def take(ws, spec):
@@ -165,7 +173,10 @@ def commons(k, a, out, prov):
     titles = list(a.get("titles", []))
     if a.get("search"):  # Commons file search (namespace 6); the first result with a free licence is used, and its licence re-read below
         q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": a["search"], "srnamespace": 6, "srlimit": 20, "format": "json"})
-        found = [r["title"] for r in json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["search"]]
+        js = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
+        if "query" not in js:
+            raise SystemExit(f"Commons search refused: {str(js)[:300]}")
+        found = [r["title"] for r in js["query"]["search"]]
         print(f"commons search {a['search']!r}: {found[:10]}")
         titles += [t for t in found if re.search(r"\.(jpe?g|png)$", t, re.I)]
     for title in titles:

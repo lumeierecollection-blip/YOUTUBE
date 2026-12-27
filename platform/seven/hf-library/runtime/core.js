@@ -40,7 +40,8 @@
       anc.sort((a, b) => a[0] - b[0]); xs = anc.map(a => a[0]); ts = anc.map(a => a[1]);
     }
     const interp = (x) => { for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ts[i - 1] + (ts[i] - ts[i - 1]) * (x - xs[i - 1]) / ((xs[i] - xs[i - 1]) || 1); return ts[ts.length - 1]; };
-    let acc = 0; return bs.map((b, i) => { const r = { ...b, t0: +interp(acc).toFixed(3) }; acc += L[i]; r.t1 = +interp(acc).toFixed(3); return r; });
+    let acc = 0; const out = bs.map((b, i) => { const r = { ...b, t0: +interp(acc).toFixed(3) }; acc += L[i]; r.t1 = +interp(acc).toFixed(3); return r; });
+    return Object.assign(out, { doc: bs.doc, page: bs.page, key: bs.key });
   };
   HF.wordsIn = (t0, t1) => D.words.filter(w => w.start >= t0 - 1e-3 && w.end <= t1 + 1e-3);
   HF.fmt = (tpl, vars) => String(tpl).replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : "{" + k + "}"));

@@ -1,0 +1,53 @@
+/* Rival Lines theme CSS: taken from final/rival-lines/index.html (approved #38/#41 look). Fonts Inter and Oswald come from the HyperFrames bundle, as in the final. */
+  :root { --grass: #0f4a33; --grass2: #12553a; --line: rgba(255,255,255,0.7); --gold: #ffd23f; --fra: #3d7bff; --cro: #e5484d; --ink: #ffffff; --panel: rgba(4,22,15,0.92); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: {{W}}px; height: {{H}}px; overflow: hidden; background: var(--grass); }
+#root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; font-family: Inter, sans-serif; color: var(--ink); }
+#scene, #hud { position: absolute; left: 0; top: 0; width: {{W}}px; height: {{H}}px; }
+#cam { position: absolute; left: 0; top: 0; width: 1680px; height: 2955px; transform-origin: 0 0; }
+#cam svg { position: absolute; left: 0; top: 0; }
+.wl { position: absolute; width: 0; height: 0; }
+.wl > span { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; white-space: nowrap; font: 900 30px Oswald, sans-serif; letter-spacing: 0.04em;
+             padding: 4px 12px; border-radius: 8px; background: rgba(4,22,15,0.88); border: 3px solid var(--gold); color: #fff; translate: -50% -26px; opacity: 0; }
+.wl > span.mate { border-color: var(--fra); }
+.t { position: absolute; left: {{rl.pad_x}}px; }
+.eyebrow { font: 700 26px Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+#score { top: 292px; display: flex; align-items: center; gap: 14px; font: 900 40px Oswald, sans-serif; background: var(--panel); padding: 10px 18px; border-radius: 12px; }
+#score .chip { width: 16px; height: 34px; border-radius: 4px; }
+#score .num { position: relative; display: inline-block; width: 26px; height: 52px; overflow: hidden; text-align: center; }
+#score .num span { position: absolute; left: 0; width: 100%; line-height: 52px; }
+#clock { font: 700 26px Inter, sans-serif; color: #cfe; margin-left: 8px; }
+#src { top: 372px; font: 400 24px Inter, sans-serif; color: rgba(255,255,255,0.85); text-shadow: 0 2px 6px #000; max-width: 760px; }
+#title { top: 470px; }
+#title .w { display: block; overflow: hidden; height: 160px; }
+#title .w span { display: block; font: 900 150px/160px Oswald, sans-serif; letter-spacing: 0.01em; text-shadow: 0 6px 24px rgba(0,0,0,0.5); }
+#title .sub { font: 700 40px Inter, sans-serif; margin-top: 18px; color: var(--gold); }
+#halfTag { top: 1120px; }
+#timer { top: 410px; display: flex; align-items: baseline; gap: 10px; background: var(--panel); border: 3px solid var(--gold); border-radius: 14px; padding: 8px 20px; }
+#timer b { font: 900 76px Oswald, sans-serif; color: var(--gold); min-width: 120px; }
+#timer i { font: 700 24px Inter, sans-serif; font-style: normal; letter-spacing: 0.08em; }
+#key { top: 1180px; width: 700px; font: 400 24px Inter, sans-serif; display: flex; flex-wrap: wrap; gap: 8px 22px; background: var(--panel); padding: 10px 16px; border-radius: 10px; }
+#key em { display: inline-block; width: 46px; height: 0; border-top: 5px solid var(--cro); vertical-align: middle; margin-right: 8px; }
+#key s { display: inline-block; width: 46px; height: 0; border-top: 4px dashed #c9d3cf; vertical-align: middle; margin-right: 8px; text-decoration: none; }
+#key u { display: inline-block; width: 46px; height: 0; border-top: 5px solid var(--gold); vertical-align: middle; margin-right: 8px; text-decoration: none; }
+#stats { top: 860px; width: 660px; background: var(--panel); border-radius: 18px; padding: 26px 28px 22px; }
+#stats h3 { font: 700 24px Inter, sans-serif; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-bottom: 18px; }
+.row { display: grid; grid-template-columns: 150px 1fr; align-items: center; margin-bottom: 16px; }
+.row .n { font: 900 34px Oswald, sans-serif; letter-spacing: 0.04em; }
+.bar { position: relative; height: 62px; }
+.bar .fill { position: absolute; left: 0; top: 0; height: 62px; width: 460px; border-radius: 8px; transform-origin: 0 50%; }
+.bar .v { position: absolute; top: 4px; font: 900 48px Oswald, sans-serif; text-shadow: 0 2px 8px #000; }
+#stats .foot { font: 400 24px/32px Inter, sans-serif; color: rgba(255,255,255,0.85); }
+#share { top: 960px; width: 840px; }
+#share .eyebrow { margin-bottom: 14px; }
+#share .sbar { display: flex; height: 84px; border-radius: 12px; overflow: hidden; background: rgba(4,22,15,0.6); }
+#share .seg { height: 84px; display: flex; align-items: center; padding: 0 18px; font: 900 40px Oswald, sans-serif; white-space: nowrap; overflow: hidden; }
+#keep { margin-top: 6px; margin-bottom: 14px; font: 800 30px Inter, sans-serif; color: var(--gold); }
+#card { top: 580px; width: 680px; }
+#photo { width: 290px; height: 290px; border-radius: 50%; overflow: hidden; border: 6px solid var(--gold); background: #000; }
+#photo img { width: 290px; height: 427px; object-fit: cover; object-position: 50% 0%; display: block; }
+#card .who { position: absolute; left: 320px; top: 60px; font: 900 64px/68px Oswald, sans-serif; }
+#card .who small { display: block; font: 700 26px Inter, sans-serif; color: var(--gold); letter-spacing: 0.1em; margin-top: 8px; }
+#credit { top: 890px; font: 400 24px Inter, sans-serif; color: rgba(255,255,255,0.85); max-width: 660px; text-shadow: 0 2px 6px #000; }
+#won { top: 950px; font: 900 132px/140px Oswald, sans-serif; text-shadow: 0 8px 30px rgba(0,0,0,0.55); }
+#won .line2 { display: block; font: 700 36px Inter, sans-serif; color: var(--gold); letter-spacing: 0.04em; }

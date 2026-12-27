@@ -86,5 +86,584 @@
    "page": 9
   }
  },
- "scenes": []
+ "scenes": [
+  {
+   "id": "A",
+   "type": "photo_reveal",
+   "beats": [
+    "s0"
+   ],
+   "sources": [
+    "photo"
+   ],
+   "visual": "NTSB photo of the test vehicle, mask reveal and push; kicker and spec lines",
+   "start": 0,
+   "end": "w:first@s0-0.35",
+   "image": "photo",
+   "kicker": "NTSB investigation · Tempe, Arizona · 18 March 2018",
+   "specs": [
+    "Uber ATG test vehicle",
+    "2017 Volvo XC90 · developmental ADS"
+   ]
+  },
+  {
+   "id": "B",
+   "type": "document",
+   "beats": [
+    "s0"
+   ],
+   "sources": [
+    "har1903"
+   ],
+   "visual": "executive summary page tilts in; 'pushing a bicycle by her side', then the 5.6 s sentence read with the highlighter",
+   "start": "w:first@s0-0.35",
+   "end": "b:s0:e+0.1",
+   "intro": "page",
+   "tag": "NTSB/HAR-19/03 · EXECUTIVE SUMMARY · P. V",
+   "scale": 2.5,
+   "cy": 650,
+   "exit": "blur",
+   "reads": [
+    {
+     "phrase": "bike",
+     "from": "w:walking@s0",
+     "to": "w:bike@s0:e",
+     "cam_at": "scene:s+0.6",
+     "cam_dur": 0.75
+    },
+    {
+     "phrase": "p56",
+     "from": "w:bike@s0:e+0.4",
+     "to": "b:s0:e",
+     "cam_at": "w:bike@s0:e",
+     "cam_dur": 0.45
+    }
+   ],
+   "token": {
+    "phrase": "num56",
+    "text": "5.6 s"
+   }
+  },
+  {
+   "id": "C",
+   "type": "chart",
+   "kind": "state_trace",
+   "beats": [
+    "s1",
+    "s2"
+   ],
+   "sources": [
+    "har1903"
+   ],
+   "visual": "the printed 5.6 lifts off onto the time axis; recorded classes drawn with a playhead; zoom into the last 1.6 s; emergency and the 1 s hold",
+   "start": "b:s0:e+0.43",
+   "end": "b:s3-0.35",
+   "carry": {
+    "scene": "B",
+    "at": "b:s0:e+0.05"
+   },
+   "title": "How the car classified her",
+   "subtitle": "Recorded by the driving system · NTSB table, pp. 15–16",
+   "tile_label": "CLASSIFIED AS",
+   "tile": [
+    "Vehicle",
+    "Other",
+    "Vehicle",
+    "Bicycle",
+    "Other",
+    "Bicycle"
+   ],
+   "sensors": [
+    "by radar",
+    "by lidar",
+    "alternating: vehicle / other · by lidar"
+   ],
+   "rows": [
+    {
+     "id": "vehicle",
+     "label": "Vehicle"
+    },
+    {
+     "id": "other",
+     "label": "Other"
+    },
+    {
+     "id": "bicycle",
+     "label": "Bicycle"
+    }
+   ],
+   "domain": [
+    -6,
+    0
+   ],
+   "segments": [
+    [
+     -5.6,
+     -5.2,
+     "vehicle"
+    ],
+    [
+     -5.2,
+     -4.2,
+     "other"
+    ],
+    [
+     -4.2,
+     -3.8,
+     "vehicle"
+    ],
+    [
+     -2.7,
+     -2.6,
+     "other"
+    ],
+    [
+     -2.6,
+     -1.5,
+     "bicycle"
+    ],
+    [
+     -1.5,
+     -1.2,
+     "other"
+    ],
+    [
+     -1.2,
+     0,
+     "bicycle"
+    ]
+   ],
+   "hatch": [
+    [
+     -3.8,
+     -2.7,
+     "alternates"
+    ]
+   ],
+   "axis_caption": "seconds before impact",
+   "end_label": "IMPACT",
+   "playhead": [
+    [
+     "b:s1-0.05",
+     -5.6
+    ],
+    [
+     "w:each@s1",
+     -3.6
+    ],
+    [
+     "w:history@s1:e",
+     -1.62
+    ]
+   ],
+   "changes": [
+    {
+     "t": -5.6,
+     "row": "vehicle",
+     "tile": 1,
+     "sensor": 0
+    },
+    {
+     "t": -5.2,
+     "row": "other",
+     "tile": 2,
+     "sensor": 1
+    },
+    {
+     "t": -4.2,
+     "row": "vehicle",
+     "tile": 3,
+     "sensor": 1
+    },
+    {
+     "t": -3.8,
+     "sensor": 2
+    },
+    {
+     "t": -2.6,
+     "row": "bicycle",
+     "tile": 4,
+     "sensor": 1
+    },
+    {
+     "t": -1.5,
+     "row": "other",
+     "tile": 5,
+     "sensor": 1
+    },
+    {
+     "t": -1.2,
+     "row": "bicycle",
+     "tile": 6,
+     "sensor": 1,
+     "at": "w:1@s2"
+    }
+   ],
+   "resets": [
+    {
+     "t": -5.2,
+     "row": "other"
+    },
+    {
+     "t": -4.2,
+     "row": "vehicle"
+    },
+    {
+     "t": -3.8
+    },
+    {
+     "t": -2.6,
+     "row": "bicycle",
+     "fade_hatch": true
+    }
+   ],
+   "notes": {
+    "lines": [
+     "Each new label discarded her tracking history,",
+     "so it <span style=\"color:var(--accent)\">never predicted her path</span>."
+    ],
+    "at": [
+     "w:each@s1-0.05",
+     "w:never@s1-0.1"
+    ],
+    "source": "NTSB HAR-19/03, pp. v, 13",
+    "pulse_at": "w:never@s1"
+   },
+   "zoom": {
+    "from": -1.6,
+    "at": "b:s1:e+0.15",
+    "ticks": [
+     -1.6,
+     -1.2,
+     -0.8,
+     -0.4
+    ]
+   },
+   "marker": {
+    "t": -1.2,
+    "label": "<b>−1.2 s</b> emergency recognized",
+    "at": "w:1@s2",
+    "row": "bicycle"
+   },
+   "hold": {
+    "at": "w:paused@s2",
+    "until": "w:=second@s2:e-0.2",
+    "to_t": -0.2,
+    "label": "BRAKING HELD",
+    "counter": {
+     "to": 1.0,
+     "step": 0.1,
+     "suffix": " s"
+    }
+   },
+   "payoff": {
+    "html": "Suppression ended <span style=\"color:var(--accent)\">0.2 s</span> before impact."
+   },
+   "drift": {
+    "from": "b:s1",
+    "until": "b:s3-0.3"
+   }
+  },
+  {
+   "id": "D",
+   "type": "system_diagram",
+   "beats": [
+    "s2"
+   ],
+   "sources": [
+    "har1903"
+   ],
+   "visual": "emergency -> action suppression (gate, 1 s fill) -> slowdown; the pulse travels from the chart's emergency marker",
+   "start": "w:1@s2+0.35",
+   "end": "b:s5-0.35",
+   "layout": {
+    "y": 300,
+    "w": 280,
+    "gap": 48,
+    "panel": true
+   },
+   "nodes": [
+    {
+     "title": "Emergency recognized",
+     "sub": "−1.2 s"
+    },
+    {
+     "title": "Action suppression",
+     "sub": "braking held 1 s",
+     "fill": {
+      "from": "w:paused@s2",
+      "to": "w:=second@s2:e-0.2"
+     }
+    },
+    {
+     "title": "Slowdown planned",
+     "sub": "alert at −0.2 s"
+    }
+   ],
+   "gate": {
+    "before": 1,
+    "close_at": "w:paused@s2",
+    "open_at": "w:=second@s2:e-0.2"
+   },
+   "states": [
+    {
+     "node": 0,
+     "state": "show",
+     "at": "w:1@s2+0.35"
+    },
+    {
+     "node": 0,
+     "state": "lit",
+     "at": "w:emergency@s2"
+    },
+    {
+     "node": 1,
+     "state": "show",
+     "at": "w:emergency@s2+0.1"
+    },
+    {
+     "node": 2,
+     "state": "ghost",
+     "at": "w:emergency@s2+0.35"
+    },
+    {
+     "node": 1,
+     "state": "lit",
+     "at": "w:paused@s2"
+    },
+    {
+     "node": 2,
+     "state": "lit",
+     "at": "w:=second@s2:e+0.15"
+    }
+   ],
+   "note": {
+    "text": "Built in because of concerns about false alarms (p. 13)",
+    "at": "w:false@s2-0.15",
+    "x": 400,
+    "until": "b:s3-0.35"
+   },
+   "pulse": [
+    {
+     "to": "marker:C",
+     "at": "w:1@s2+0.6"
+    },
+    {
+     "to": "below:0",
+     "at": "w:1@s2+0.65",
+     "dur": 0.6
+    },
+    {
+     "to": "out:0",
+     "at": "w:emergency@s2",
+     "dur": 0.35,
+     "ease": "power2.out"
+    },
+    {
+     "to": "gate",
+     "at": "w:emergency@s2+0.35",
+     "dur": 0.4
+    },
+    {
+     "to": "in:2",
+     "at": "w:=second@s2:e-0.2",
+     "dur": 0.3,
+     "ease": "power3.in",
+     "hide": true
+    }
+   ],
+   "drift": {
+    "from": "b:s1",
+    "until": "b:s3-0.3"
+   }
+  },
+  {
+   "id": "E",
+   "type": "system_diagram",
+   "beats": [
+    "s3",
+    "s4"
+   ],
+   "sources": [
+    "har1903"
+   ],
+   "visual": "the other two safety layers: Volvo braking goes dashed/off; the safety driver lights up",
+   "start": "b:s3-0.35",
+   "end": "b:s5-0.35",
+   "layout": {
+    "y": 684,
+    "w": 452,
+    "gap": 32,
+    "panel": false
+   },
+   "connectors": false,
+   "labels": [
+    {
+     "text": "LAYER 1 · UBER'S DRIVING SOFTWARE",
+     "x": 72,
+     "y": 236
+    }
+   ],
+   "nodes": [
+    {
+     "label": "LAYER 2 · VOLVO'S OWN SYSTEM",
+     "title": "Volvo emergency braking",
+     "sub": "off in self-driving mode"
+    },
+    {
+     "label": "LAYER 3 · THE HUMAN BACKUP",
+     "title": "Safety driver",
+     "sub": "relied on to take over"
+    }
+   ],
+   "states": [
+    {
+     "node": 0,
+     "state": "show",
+     "at": "b:s3-0.2"
+    },
+    {
+     "node": 1,
+     "state": "ghost",
+     "at": "b:s3"
+    },
+    {
+     "node": 0,
+     "state": "off",
+     "at": "w:off@s3"
+    },
+    {
+     "node": 1,
+     "state": "full",
+     "at": "b:s4-0.3"
+    },
+    {
+     "node": 1,
+     "state": "lit",
+     "at": "w:backup@s4"
+    }
+   ]
+  },
+  {
+   "id": "d22",
+   "type": "document",
+   "beats": [
+    "s3"
+   ],
+   "sources": [
+    "har1903"
+   ],
+   "visual": "p. 22: Volvo ADAS deactivated; radar frequencies",
+   "start": "b:s3-0.1",
+   "end": "b:s4-0.3",
+   "window": {
+    "l": 72,
+    "t": 900,
+    "w": 936,
+    "h": 520
+   },
+   "scale": 2.0,
+   "tag": "NTSB/HAR-19/03 · VOLVO SYSTEMS · P. 22",
+   "reads": [
+    {
+     "phrase": "deact",
+     "from": "b:s3+0.35",
+     "to": "w:radar@s3-0.3"
+    },
+    {
+     "phrase": "radar",
+     "from": "w:radar@s3-0.05",
+     "to": "b:s3:e"
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "type": "document",
+   "beats": [
+    "s4"
+   ],
+   "sources": [
+    "har1903"
+   ],
+   "visual": "p. 1: relied on the operator; streaming a TV show",
+   "start": "b:s4-0.15",
+   "end": "b:s5-0.35",
+   "window": {
+    "l": 72,
+    "t": 900,
+    "w": 936,
+    "h": 520
+   },
+   "scale": 2.0,
+   "tag": "NTSB/HAR-19/03 · CRASH EVENTS · P. 1",
+   "reads": [
+    {
+     "phrase": "relied",
+     "from": "b:s4+0.1",
+     "to": "w:streaming@s4-0.3"
+    },
+    {
+     "phrase": "stream",
+     "from": "w:streaming@s4-0.05",
+     "to": "b:s4:e"
+    }
+   ]
+  },
+  {
+   "id": "dvi",
+   "type": "document",
+   "beats": [
+    "s5"
+   ],
+   "sources": [
+    "har1903"
+   ],
+   "visual": "p. vi: 'all a consequence of its inadequate safety culture'",
+   "start": "b:s5-0.2",
+   "window": {
+    "l": 72,
+    "t": 150,
+    "w": 936,
+    "h": 1040
+   },
+   "scale": 2.5,
+   "cy": 360,
+   "tag": "NTSB/HAR-19/03 · PROBABLE CAUSE · P. VI",
+   "exit": "none",
+   "reads": [
+    {
+     "phrase": "culture",
+     "from": "b:s5+0.65",
+     "to": "speech_end-0.2"
+    }
+   ],
+   "end": "end"
+  },
+  {
+   "id": "F",
+   "type": "end_card",
+   "beats": [
+    "s5"
+   ],
+   "sources": [
+    "har1903",
+    "photo"
+   ],
+   "visual": "finding tied back to the hook",
+   "start": "b:s5",
+   "hook": {
+    "text": "It saw her 5.6 s before impact",
+    "at": "b:s5+0.15"
+   },
+   "line": {
+    "html": "The NTSB's finding: Uber's <span class=\"acc\">inadequate safety culture</span>.",
+    "at": "w:inadequate@s5-0.1"
+   },
+   "source": {
+    "text": "Source: NTSB Highway Accident Report HAR-19/03 (2019), pp. v–vi, 1, 13, 15–16, 22. Photo: NTSB. US federal works, public domain.",
+    "at": "w:inadequate@s5+0.3"
+   }
+  }
+ ]
 }
