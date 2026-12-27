@@ -106,8 +106,8 @@ camera pushes), `tag`, `reads` [{phrase, from, to, cam_at?, cam_dur?}] (line by 
 (a printed number the next chart lifts onto its axis), `drift`, `exit` (`up` | `blur` | `none`).
 **AIT `chart`** `state_trace`: title, subtitle, tile_label, tile, sensors, rows, domain, segments, hatch, playhead
 [[anchor, data time]], changes, resets, notes, zoom, marker, hold {at, until, to_t, label, counter}, payoff, carry, drift.
-`series`: title, subtitle, readout_label, unit, domain, range, gridlines, points [[t, v]], ticks, playhead, markers, bands, notes,
-source. `bars`: rows [{label, value, at, until}]. **`system_diagram`**: nodes [{title, sub, label?, fill?}], layout {x, y, w, h, gap,
+`series`: title, subtitle, readout_label, unit, domain, range, gridlines, points [[t, v]], ticks, playhead, markers [{t, label, at,
+side left|right}], bands, notes, source, drift, clear_top_at (fades title/readout/notes so a diagram can sit above the plot). `bars`: rows [{label, value, at, until}]. **`system_diagram`**: nodes [{title, sub, label?, fill?}], layout {x, y, w, h, gap,
 panel}, connectors, gate {before, close_at, open_at}, states [{node, state show|ghost|full|lit|off|strike, at}], pulse waypoints
 (`marker:<chart>`, `below:i`, `out:i`, `gate`, `in:i` or [x, y]), note, labels, drift. **`end_card`**: hook, line (html), source.
 

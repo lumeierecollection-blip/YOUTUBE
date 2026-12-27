@@ -178,12 +178,12 @@
    "sources": [
     "wyscout"
    ],
-   "visual": "pitch under a camera; each line one logged Wyscout event, origin to destination",
+   "visual": "pitch under a camera; each line one logged Wyscout event, origin to destination; the whole logged move previewed in thin white on the hook",
    "start": 0,
    "end": "end",
    "camera": [
     {
-     "at": 0.05,
+     "at": "b:s2",
      "until": "b:s3-0.35",
      "pitch": [
       22,
@@ -255,6 +255,21 @@
    ],
    "groups": [
     {
+     "kind": "chain",
+     "events": [
+      "hand",
+      "run",
+      "kdb",
+      "meu",
+      "luk",
+      "goal"
+     ],
+     "style": "thin",
+     "at": "b:s1+1.0",
+     "step": 0.3,
+     "dur": 0.28
+    },
+    {
      "kind": "move",
      "event": "hand",
      "style": "gold",
@@ -281,7 +296,7 @@
      "until": "b:s3:e",
      "ball": true,
      "measure": {
-      "y": 82,
+      "y": 30,
       "label": "{gain}% OF THE PITCH'S LENGTH",
       "label_frac": 0.6,
       "hide_at": "b:s4-0.2"

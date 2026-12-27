@@ -8,7 +8,7 @@
   const P = (x, y) => [M + (y / 100) * PW, MY + (1 - x / 100) * PH];  // Wyscout x: 0-100 towards goal (attacking upward); y: 0-100 to the right
   const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
   const E = (k) => { const e = FB.events[k]; if (!e) throw new Error("event alias not in prepared data: " + k); return e; };
-  const surname = (n) => n.split(" ").slice(-1)[0].toUpperCase();
+  const surname = (n) => n.replace(/^([A-Z][a-z]?\.\s*)+/, "").toUpperCase();  // Wyscout short names: "K. De Bruyne" -> "DE BRUYNE"
   const camTo = (cx, cy, s) => { let x = W / 2 - s * cx, y = H / 2 - s * cy; x = Math.min(0, Math.max(W - WW * s, x)); y = Math.min(0, Math.max(H - WH * s, y)); return { x, y, scale: s }; };
   const ST = { cam: "#cam" };
   const chrome = D.plan.chrome || {}, teams = chrome.teams || {};

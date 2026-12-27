@@ -357,7 +357,7 @@
    "sources": [
     "order"
    ],
-   "visual": "caption page: the Commission circled in red ink, then Epic highlighted; docket and date on the chip",
+   "visual": "caption page: the Commission circled in red ink; date and docket on the chip",
    "start": "b:b3-0.35",
    "page": {
     "doc": "order",
@@ -381,23 +381,11 @@
      "dur": 1.0
     },
     {
-     "op": "frame",
-     "phrases": [
-      "epic"
-     ],
-     "pad": 40,
-     "max_scale": 1.45,
-     "fit": 880,
-     "sy": 880,
-     "at": "w:alleged-0.3",
-     "dur": 0.6
-    },
-    {
      "op": "drift",
-     "dx": -20,
-     "dy": -24,
-     "zoom": 1.03,
-     "at": "w:alleged+0.3",
+     "dx": -24,
+     "dy": -30,
+     "zoom": 1.035,
+     "at": "scene:s+1.0",
      "until": "scene:e"
     }
    ],
@@ -407,13 +395,6 @@
      "phrase": "ftc",
      "at": "w:federal",
      "to": "w:commission:e"
-    }
-   ],
-   "marks": [
-    {
-     "phrase": "epic",
-     "at": "w:alleged",
-     "stagger": 0.12
     }
    ],
    "labels": {
@@ -667,23 +648,22 @@
     {
      "op": "frame",
      "phrases": [
-      "spring",
-      "q35"
+      "dark35[1:]"
      ],
-     "pad": 20,
+     "pad": 24,
      "fit": 960,
-     "sy": 860,
-     "at": "w:pattern@b6-0.6",
-     "dur": 0.9
+     "sy": 880,
+     "at": "w:bit@b6-0.25",
+     "dur": 0.5
     },
     {
      "op": "drift",
      "zoom": 1.04,
      "anchor": [
       520,
-      860
+      880
      ],
-     "at": "w:pattern@b6+0.3",
+     "at": "w:bit@b6+0.3",
      "until": "end"
     }
    ],
