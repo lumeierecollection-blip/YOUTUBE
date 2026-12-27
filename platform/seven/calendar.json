@@ -1,13 +1,13 @@
 {
-  "_doc": "Seven-channel production calendar (owner's master prompt, 2026-12-27). All times are SAST (UTC+2, no daylight saving); cron is UTC. Defaults marked 'proposed' can be changed by the owner.",
+  "_doc": "Seven-channel production calendar (owner's master prompt, 2026-12-27). All times are SAST (UTC+2, no daylight saving); cron is UTC. Shorts times confirmed by the owner on 2026-12-28 (7 AM and 6 PM SAST).",
   "timezone": "Africa/Johannesburg",
   "utc_offset_hours": 2,
   "channels": ["hidden-past", "ai-tested", "rival-lines", "the-last-clause", "dopamine-loop", "red-space-facts", "gray-matter"],
   "shorts": {
     "per_channel_per_day": 2,
     "slots": [
-      { "name": "morning", "release_sast": "07:00", "release_utc": "05:00", "status": "proposed" },
-      { "name": "evening", "release_sast": "18:00", "release_utc": "16:00", "status": "proposed" }
+      { "name": "morning", "release_sast": "07:00", "release_utc": "05:00", "status": "confirmed by owner 2026-12-28" },
+      { "name": "evening", "release_sast": "18:00", "release_utc": "16:00", "status": "confirmed by owner 2026-12-28" }
     ],
     "lead_time_hours": 12,
     "note": "Each Short is scripted, rendered, QC'd and uploaded PRIVATE at least lead_time_hours before its slot. It goes public only through the approval gate."

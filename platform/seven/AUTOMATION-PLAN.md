@@ -35,4 +35,4 @@ HyperFrames, so a 10-minute film needs about 10-20 minutes of runner time, chunk
   (after review). The legacy timers stay off.
 - **The writer is a Claude scheduled task**, set up from the main chat.
 - **Gray Matter needs a YouTube channel and login.**
-- **Morning and evening Shorts times** (proposed 07:00 and 18:00 SAST).
+- Morning and evening Shorts times: 07:00 and 18:00 SAST (05:00 and 16:00 UTC), confirmed 2026-12-28.
