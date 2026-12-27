@@ -90,6 +90,35 @@ async function voice(sample, outDir) {
   return n;
 }
 
+/**
+ * Sentence starts from speech recognition can land early when the first word is misheard (RSF-S1 run 52063400459: "Apophis"
+ * heard as "a poppus" put sentence 2 at 4.80 s while the audio pause ran 5.23-5.71 s, so the scene cut and captions came ~0.9 s
+ * early). Each sentence start after the first is snapped to the end of the audio pause that overlaps it (pause begins no later
+ * than 0.5 s after the aligned start, ends within -0.3..+1.2 s of it), and that sentence's word times are re-mapped linearly onto
+ * the corrected span. Sentences whose aligned start already sits on a pause barely move.
+ */
+function snapToPauses(narr) {
+  const log = execFileSync("bash", ["-c", `ffmpeg -hide_banner -nostats -i "$0" -af silencedetect=n=-40dB:d=0.15 -f null - 2>&1 || true`, narr.mp3]).toString();
+  const sil = [];
+  for (const m of log.matchAll(/silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)/g)) sil.push([+m[1], +m[2]]);
+  const moves = [];
+  narr.sentences.forEach((s, i) => {
+    if (i === 0) return;
+    const cands = sil.filter(([a, b]) => a <= s.start + 0.5 && b >= s.start - 0.3 && b <= s.start + 1.2);
+    if (!cands.length) return;
+    const [, end] = cands.reduce((x, y) => (Math.abs(y[1] - s.start) < Math.abs(x[1] - s.start) ? y : x));
+    const ns = Math.max(0, end - 0.05), os = s.start, oe = s.end;
+    if (Math.abs(ns - os) < 0.08 || ns >= oe - 0.3) return;
+    for (const w of narr.words.filter((x) => x.sentence === i)) {
+      const k = (t) => ns + ((t - os) / Math.max(0.01, oe - os)) * (oe - ns);
+      w.start = Math.round(k(w.start) * 1000) / 1000; w.end = Math.round(k(Math.min(w.end, oe)) * 1000) / 1000;
+    }
+    moves.push({ sentence: i, from: os, to: ns });
+    s.start = ns;
+  });
+  return moves;
+}
+
 async function one({ tools, slug, drone }) {
   const sample = JSON.parse(readFileSync(join(here, "batch2", `${slug}.json`), "utf8"));
   const sub = join(tools.outDir, slug);
@@ -99,6 +128,7 @@ async function one({ tools, slug, drone }) {
 
   const narr = await voice(sample, sub);
   console.log(`${slug}: voice ${narr.seconds.toFixed(2)} s (${narr.engine})`);
+  if (sample.snap_sentences_to_pauses) { const moves = snapToPauses(narr); console.log(`${slug}: sentence starts snapped to pauses: ${JSON.stringify(moves)}`); w("sentence-snap.json", moves); }
   const ids = sample.scenes.map((s) => s.scene_id);
   const totalS = Math.ceil((narr.seconds + TAIL_S) * FPS) / FPS;
   const timing = narr.sentences.map((s, i) => ({ id: ids[i], start_s: i === 0 ? 0 : s.start, end_s: i + 1 < ids.length ? narr.sentences[i + 1].start : totalS, voice_s: s.end - s.start, text: sample.scenes[i].narration }));

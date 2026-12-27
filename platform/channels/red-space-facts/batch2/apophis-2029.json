@@ -324,5 +324,6 @@
     "max_extra_ratio": 1.2,
     "fallback": "none (fail)",
     "why": "Same voice and model as the approved RSF-S1 narration; issue #39 showed Gemini speaks any style text aloud."
-  }
+  },
+  "snap_sentences_to_pauses": true
 }

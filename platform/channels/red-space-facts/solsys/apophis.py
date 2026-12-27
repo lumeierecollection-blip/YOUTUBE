@@ -197,7 +197,7 @@ axG = fig.add_axes((0, 0, 1, 1)); axG.set_facecolor("#04060d"); axG.set_aspect("
 starsG = axG.scatter([], [], s=[], c="#dfe6f5", linewidths=0, zorder=0)
 th = np.linspace(0, 2 * np.pi, 721)
 geoRing, = axG.plot(R_GEO * np.cos(th), R_GEO * np.sin(th), color="#7fd6ff", lw=2.2, ls=(0, (6, 5)), alpha=0.0, zorder=2)
-geoLbl = axG.text(0, -R_GEO + 2600, "GEOSYNCHRONOUS ORBIT\n35,786 km UP · 1 LAP A DAY", color="#7fd6ff", fontsize=17, fontweight="bold", ha="center", va="bottom", family=MONO, alpha=0.0, zorder=4)
+geoLbl = axG.text(0, -R_GEO + 2600, "GEOSYNCHRONOUS ORBIT\n35,786 km UP\n1 LAP A DAY", color="#7fd6ff", fontsize=17, fontweight="bold", ha="center", va="bottom", family=MONO, alpha=0.0, zorder=4)
 moonRing, = axG.plot(R_MOON * np.cos(th), R_MOON * np.sin(th), color="#aab1c2", lw=1.6, ls=(0, (3, 6)), alpha=0.0, zorder=2)
 moonLbl = axG.text(R_MOON * 0.80, -R_MOON * 0.58, "MOON'S AVERAGE\nDISTANCE\n384,400 km", color="#aab1c2", fontsize=17, ha="right", va="center", family=MONO, alpha=0.0, zorder=4)
 for rr, al in ((R_EARTH * 1.9, 0.06), (R_EARTH * 1.45, 0.12), (R_EARTH * 1.18, 0.22)):
