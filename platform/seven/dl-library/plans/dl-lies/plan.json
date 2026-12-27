@@ -15,8 +15,8 @@
     { "scene": "closeup", "start": "cornell-0.08",
       "params": { "object": "card", "card": { "w": 520, "h": 320, "lines": [
           { "text": "ANSWER ALOUD", "y": 0.16, "size": 26, "font": "sans", "color": "#5A5048" },
-          { "text": "TRUTH", "y": 0.66, "size": 96, "font": "serif", "color": "#2B2420", "show": { "win": ["@start", 0.2], "fall": ["lie#1-0.1", 0.15] } },
-          { "text": "LIE", "y": 0.66, "size": 110, "font": "serif", "color": "#A8322A", "show": { "win": ["lie#1-0.1", 0.2] } } ] },
+          { "text": "TRUTH", "y": 0.66, "size": 96, "font": "serif", "color": "#2B2420", "show": { "win": ["@start", 0.2], "fall": ["round-0.1", 0.15] } },
+          { "text": "LIE", "y": 0.66, "size": 110, "font": "serif", "color": "#A8322A", "show": { "win": ["round-0.1", 0.2] } } ] },
         "dims": { "width": "index card", "height": "1 per turn", "show": 0 } },
       "layers": [
         { "layer": "label", "text": "STUDY 1A", "y": 300, "size": 40, "font": "sansBold", "color": "amber", "track": 4, "rev": { "win": ["@start+0.05", 0.35] } },
