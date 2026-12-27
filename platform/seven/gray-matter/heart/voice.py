@@ -52,7 +52,7 @@ def build_passage(lock, S, out):
     if eng == "kokoro":
         toks = T.kokoro_passage(lock["voice"], text, raw, float(lock.get("speed", 1.0)))
     else:
-        meta.update(T.gemini(lock["voice"], lock.get("style", ""), text, raw, lock.get("model", T.GEMINI_MODEL)))
+        meta.update(T.gemini(lock["voice"], lock.get("style", ""), text, raw, lock.get("model", T.GEMINI_MODEL), lock.get("style_format", "director")))
         toks = T.whisper_words(raw)
         T.check_no_extra_speech(text, toks)
         meta["timing_source"] = "faster-whisper base.en word timestamps"
@@ -86,7 +86,7 @@ def build(lock, S, out):
         T.kokoro_batch(voice, [[tts_text(s, eng), r] for s, r in zip(S["sentences"], raws)], float(lock.get("speed", 1.0)))
     else:
         for s, raw in zip(S["sentences"], raws):
-            meta = T.gemini(voice, lock.get("style", ""), tts_text(s, eng), raw, lock.get("model", T.GEMINI_MODEL))
+            meta = T.gemini(voice, lock.get("style", ""), tts_text(s, eng), raw, lock.get("model", T.GEMINI_MODEL), lock.get("style_format", "director"))
     for i, (s, raw) in enumerate(zip(S["sentences"], raws)):
         wav = os.path.join(d, f"{s['id']}.wav"); T.trim(raw, wav)
         L = T.dur(wav)
@@ -115,7 +115,7 @@ def main():
     lo, hi = lock.get("wpm_window", [145, 165])
     record = {
         "engine": lock["engine"], "voice": lock["voice"], "rate": lock.get("rate"), "speed": lock.get("speed"), "mode": lock.get("mode", "sentence"),
-        "timing_source": meta.get("timing_source"), "model": meta.get("model") or {"kokoro": "hexgrad/Kokoro-82M", "edge-tts": "Microsoft Edge online read-aloud (no model id exposed)"}.get(lock["engine"]),
+        "timing_source": meta.get("timing_source"), "style_format": meta.get("style_format"), "model": meta.get("model") or {"kokoro": "hexgrad/Kokoro-82M", "edge-tts": "Microsoft Edge online read-aloud (no model id exposed)"}.get(lock["engine"]),
         "package_version": {"edge-tts": T.pkg_version("edge-tts"), "kokoro": T.pkg_version("kokoro")}.get(lock["engine"]),
         "lock_file": os.path.relpath(lock_path), "lock_status": lock.get("status"), "fallback": "none (fail-closed)",
         "edge_voice_list": meta.get("edge_voice_list"),

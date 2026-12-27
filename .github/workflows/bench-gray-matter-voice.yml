@@ -46,6 +46,15 @@ jobs:
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: /usr/bin/time -v -o audition-time.txt python3 "$GM/voice-audition/audition.py" "$GM/gm-s1/script.json" aud
+      - name: Gemini style formats (diagnostic)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: python3 "$GM/voice-audition/gemini-formats.py" "$GM/gm-s1/script.json" "$GM/voice-lock.json" gformats
       - name: Lock test 1 - the locked voice reads the three lines (must pass)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -86,7 +95,7 @@ jobs:
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: |
-          python3 -c "import json;L=json.load(open('$GM/voice-lock.json'));L['style']=L['style'].replace('at an easy conversational pace','at a brisk, lively pace, like a good science presenter on a short video');json.dump(L,open('brisk-lock.json','w'))"
+          python3 -c "import json;L=json.load(open('$GM/voice-lock.json'));L['style']=L['style'].replace('Pace: easy and conversational, never rushed, never dragging.','Pace: brisk and lively, like a good science presenter on a short video.');json.dump(L,open('brisk-lock.json','w'))"
           GM_VOICE_LOCK=brisk-lock.json python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" variant-brisk > variant-brisk.log 2>&1 || true
           tail -3 variant-brisk.log
       - name: Collect
@@ -101,6 +110,7 @@ jobs:
           [ -f lock-full/timeline.json ] && cp lock-full/timeline.json deliver/lock-tests/gm-s1-full-timeline.json
           [ -f variant-brisk/narration.mp3 ] && cp variant-brisk/narration.mp3 deliver/lock-tests/gm-s1-full-brisk-narration.mp3
           [ -f variant-brisk/voice-test.json ] && cp variant-brisk/voice-test.json deliver/lock-tests/variant-brisk-voice-test.json
+          mkdir -p deliver/gemini-formats && cp gformats/*.mp3 gformats/formats.json deliver/gemini-formats/ 2>/dev/null || true
           for f in lock-bad.log lock-full.log lock-full.result variant-brisk.log; do [ -f "$f" ] && cp "$f" deliver/lock-tests/; done
           echo "{\"run_id\":\"$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\"}" > deliver/run.json
           ls -laR deliver

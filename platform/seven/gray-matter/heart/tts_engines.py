@@ -189,17 +189,29 @@ def gemini_keys():
     return out
 
 
-def gemini(voice, style, text, wav_path, model=GEMINI_MODEL):
+def gemini(voice, style, text, wav_path, model=GEMINI_MODEL, style_format="director"):
     """24 kHz mono wav at wav_path. Tries each key the pipeline holds, but only this one model and this one voice."""
     keys = gemini_keys()
     if not keys:
         raise RuntimeError("gemini: no GEMINI_API_KEY* secret in this job")
-    # The style is a short spoken-direction prefix ending in a colon ("Say in a ... voice: <text>"). A paragraph of
-    # instructions before the text was READ ALOUD by gemini-3.8-flash-tts (bench run 52037669939, audition clip I).
-    prompt = f"{style.rstrip(': ')}: {text}" if style else text
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                       "generationConfig": {"responseModalities": ["AUDIO"],
-                                            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}).encode()
+    # How the style reaches the model. gemini-3.8-flash-tts READ ALOUD both a paragraph of instructions before the text
+    # (bench run 52037669939, audition clip I) and a short "In a ... accent, say:" prefix (run 52040279536). Formats:
+    #   director  Google's structured TTS prompt: notes under "### DIRECTOR'S NOTES", words to speak under "### TRANSCRIPT"
+    #   system    style in systemInstruction, only the text in contents
+    #   prefix    "<style>: <text>"            plain  text only, no style
+    # voice.py checks the result with speech recognition and fails if more words were spoken than the script holds.
+    req_body = {"generationConfig": {"responseModalities": ["AUDIO"],
+                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    if not style or style_format == "plain":
+        prompt = text
+    elif style_format == "system":
+        prompt = text; req_body["systemInstruction"] = {"parts": [{"text": style}]}
+    elif style_format == "prefix":
+        prompt = f"{style.rstrip(': ')}: {text}"
+    else:
+        prompt = f"### DIRECTOR'S NOTES\n{style}\n\n### TRANSCRIPT\n{text}"
+    req_body["contents"] = [{"parts": [{"text": prompt}]}]
+    body = json.dumps(req_body).encode()
     last = None
     for i, key in enumerate(keys):
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
@@ -214,7 +226,7 @@ def gemini(voice, style, text, wav_path, model=GEMINI_MODEL):
             src = ["-f", "s16le", "-ar", m.group(1) if m else "24000", "-ac", "1"] if ("l16" in mime.lower() or "pcm" in mime.lower()) else []
             sh("ffmpeg", "-y", "-v", "error", *src, "-i", raw, "-ar", "24000", "-ac", "1", wav_path)
             os.unlink(raw)
-            return {"model": model, "key_slot": i}
+            return {"model": model, "key_slot": i, "style_format": style_format if style else "plain"}
         except urllib.error.HTTPError as e:
             last = f"HTTP {e.code} {e.read()[:160]!r}"
         except Exception as e:  # noqa: BLE001
