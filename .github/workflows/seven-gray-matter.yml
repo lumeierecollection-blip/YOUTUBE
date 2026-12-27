@@ -41,7 +41,7 @@ jobs:
         continue-on-error: true
         run: |
           pip install --quiet "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu   # newer torch drops torch.jit.script, which Kokoro deps call
-          pip install --quiet "kokoro==0.9.4" soundfile "torch==2.5.1" --extra-index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "kokoro==0.9.4" soundfile "torch==2.5.1" "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Anima at the reviewed commit (MIT)
         run: |
           git clone -q "$ANIMA_REPO" /tmp/anima

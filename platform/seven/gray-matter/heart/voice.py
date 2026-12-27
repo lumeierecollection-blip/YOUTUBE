@@ -18,9 +18,10 @@ GAP = 0.24          # silence between sentences
 LEAD = 0.15         # silence before the first word
 MAX_NARRATION = 33.4  # leaves room for a 0.6 s tail inside 35.0 s
 CANDIDATES = [
-    {"id": "edge-andrew", "engine": "edge-tts", "voice": "en-US-AndrewNeural", "why": "warm, conversational US male; fits a friendly science narrator"},
-    {"id": "edge-ava", "engine": "edge-tts", "voice": "en-US-AvaNeural", "why": "bright, friendly US female"},
-    {"id": "edge-ryan", "engine": "edge-tts", "voice": "en-GB-RyanNeural", "why": "the voice the earlier Gray Matter previews used"},
+    {"id": "edge-ryan-r10", "engine": "edge-tts", "voice": "en-GB-RyanNeural", "rate": "-10%", "why": "clear GB male, the voice of the earlier Gray Matter previews; engine rate -10% because its default measured ~200 wpm"},
+    {"id": "edge-andrew-r12", "engine": "edge-tts", "voice": "en-US-AndrewNeural", "rate": "-12%", "why": "warm, conversational US male; engine rate -12% (default measured ~202 wpm)"},
+    {"id": "edge-ava", "engine": "edge-tts", "voice": "en-US-AvaNeural", "why": "bright, friendly US female (default measured ~173 wpm)"},
+    {"id": "edge-ryan", "engine": "edge-tts", "voice": "en-GB-RyanNeural", "why": "Ryan at the engine's default rate"},
     {"id": "kokoro-heart", "engine": "kokoro", "voice": "af_heart", "why": "Kokoro (Apache-2.0, local), its best-rated US voice"},
     {"id": "kokoro-michael", "engine": "kokoro", "voice": "am_michael", "why": "Kokoro US male"},
 ]
@@ -34,15 +35,15 @@ def dur(path):
 def tts_text(s):
     return s.get("tts", s["text"]).replace("lub-dub", "lub dub")
 
-async def _edge(voice, text, path):
+async def _edge(voice, text, path, rate):
     import edge_tts
-    await edge_tts.Communicate(text, voice).save(path)
+    await edge_tts.Communicate(text, voice, rate=rate).save(path)
 
-def edge(voice, text, path):
+def edge(voice, text, path, rate="+0%"):
     import time
     for attempt in range(4):
         try:
-            asyncio.run(_edge(voice, text, path))
+            asyncio.run(_edge(voice, text, path, rate))
             if os.path.getsize(path) > 1000:
                 return
         except Exception as e:
@@ -88,7 +89,7 @@ def build(c):
     for i, s in enumerate(S["sentences"]):
         raw = raws[i]
         if c["engine"] == "edge-tts":
-            edge(c["voice"], tts_text(s), raw)
+            edge(c["voice"], tts_text(s), raw, c.get("rate", "+0%"))
         wav = os.path.join(d, f"{s['id']}.wav"); trim(raw, wav)
         L = dur(wav)
         timeline.append({"id": s["id"], "text": s["text"], "start": round(t, 3), "end": round(t + L, 3)})
@@ -139,7 +140,8 @@ def main():
     pick = next((r for r in fit if r["id"] == force), None) if force else None
     if pick is None:
         order = {c["id"]: i for i, c in enumerate(CANDIDATES)}
-        pick = sorted(fit, key=lambda r: (round(r["wer"], 2), -sum(r["key_terms"].values()), order[r["id"]]))[0]
+        paced = [r for r in fit if 140 <= r["wpm"] <= 185] or fit   # a clear explainer pace, not a rush
+        pick = sorted(paced, key=lambda r: (round(r["wer"], 2), -sum(r["key_terms"].values()), order[r["id"]]))[0]
     # loudness: two-pass loudnorm to -18 LUFS integrated, TP -1.5
     m = subprocess.run(["ffmpeg", "-hide_banner", "-i", pick["file"], "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
@@ -150,7 +152,7 @@ def main():
     sh("ffmpeg", "-y", "-v", "error", "-i", wav, "-c:a", "libmp3lame", "-b:a", "192k", os.path.join(OUT, "narration.mp3"))
     total = round(pick["narration_s"] + 0.6, 3)
     json.dump({"voice": pick["id"], "sentences": pick["timeline"], "total": total}, open(os.path.join(OUT, "timeline.json"), "w"), indent=1)
-    json.dump({"picked": pick["id"], "rule": "lowest ASR word error rate among candidates whose natural-speed narration fits 33.4 s; ties: more key terms recognised, then preference order" + (f"; forced by GM_VOICE={force}" if force else ""),
+    json.dump({"picked": pick["id"], "rule": "candidates whose narration fits 33.4 s and whose pace is 140-185 wpm (engine rate setting allowed, no time-stretching); lowest ASR word error rate; ties: more key terms recognised, then preference order" + (f"; forced by GM_VOICE={force}" if force else ""),
                "candidates": [{k: v for k, v in r.items() if k not in ("timeline", "file")} for r in results],
                "loudnorm_first_pass": j, "audio_status": "UNVERIFIED: needs the owner's listening review"},
               open(os.path.join(OUT, "voice-test.json"), "w"), indent=1)

@@ -31,7 +31,7 @@ if (TL) {
   // ISO_CSS and BIO_CSS come from the kit itself (inlined below and injected at load)
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Gray Matter GM-S1: why your heart goes lub-dub (Anima figure)</title><style>${css}</style></head>
 <body class="iso" data-theme="light"><div id="stage"></div>
-<script>
+<script type="module">
 ${code}
 const T = ${JSON.stringify(T)};
 const CH = captionChunks(T);

@@ -18,7 +18,8 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
 await page.goto(pathToFileURL(resolve(page_)).href);
-await page.waitForFunction(() => window.READY === true, null, { timeout: 30000 });
+try { await page.waitForFunction(() => window.READY === true, null, { timeout: 30000 }); }
+catch (e) { console.error("page never became ready; page errors:", errors); throw e; }
 if (errors.length) throw new Error("page errors: " + errors.join(" | "));
 const total = await page.evaluate(() => window.TOTAL);
 const N = Math.ceil(total * FPS);
