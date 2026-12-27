@@ -380,7 +380,7 @@ const FILM = {
     else {                                             // release
       const k = eIO(clamp((t - CUT.H) / 1.6));
       room(ctx, t, d, S, pen, { ups: [0, 0, 1, 0], looks: [0, 0, -1, 0], spot: 1 - k * .85, drop: .12 * k, push: 1.1 - .08 * k, cam: [540, 1150] });
-      label(ctx, "THE SPOTLIGHT EFFECT", 540, 340, { size: 66, font: "DLSerif", rev: win(t, T.just - .1, .7), track: 2 });
+      label(ctx, "THE SPOTLIGHT EFFECT", 520, 340, { size: 58, font: "DLSerif", rev: win(t, T.just - .1, .7), track: 2 });
       label(ctx, "Gilovich, Medvec & Savitsky (2000)", 540, 400, { size: 30, color: BLUE, alpha: win(t, T.fewer, .5) });
     }
     S.finish(ctx, i);
