@@ -1,0 +1,32 @@
+{
+  "_doc": "Seven-channel production calendar (owner's master prompt, 2026-12-27). All times are SAST (UTC+2, no daylight saving); cron is UTC. Defaults marked 'proposed' can be changed by the owner.",
+  "timezone": "Africa/Johannesburg",
+  "utc_offset_hours": 2,
+  "channels": ["hidden-past", "ai-tested", "rival-lines", "the-last-clause", "dopamine-loop", "red-space-facts", "gray-matter"],
+  "shorts": {
+    "per_channel_per_day": 2,
+    "slots": [
+      { "name": "morning", "release_sast": "07:00", "release_utc": "05:00", "status": "proposed" },
+      { "name": "evening", "release_sast": "18:00", "release_utc": "16:00", "status": "proposed" }
+    ],
+    "lead_time_hours": 12,
+    "note": "Each Short is scripted, rendered, QC'd and uploaded PRIVATE at least lead_time_hours before its slot. It goes public only through the approval gate."
+  },
+  "longform": {
+    "release_sast": "22:00",
+    "release_utc": "20:00",
+    "cron_utc_note": "22:00 SAST = 20:00 UTC every day of the year (South Africa has no daylight saving).",
+    "weekly": {
+      "monday": ["hidden-past", "ai-tested"],
+      "tuesday": ["rival-lines", "the-last-clause"],
+      "wednesday": ["dopamine-loop", "gray-matter"],
+      "thursday": ["red-space-facts", "hidden-past"],
+      "friday": ["ai-tested", "rival-lines"],
+      "saturday": ["the-last-clause", "dopamine-loop"],
+      "sunday": ["gray-matter", "red-space-facts"]
+    },
+    "stages_before_release_hours": { "topic_and_research": 96, "script_and_visual_plan": 72, "render_and_technical_qc": 48, "review_package_ready": 36, "private_upload": 24 },
+    "slip_rule": "If a video is not ready or fails QC, it is NOT released to keep the calendar. It moves to the channel's next long-form slot and the reason is recorded."
+  },
+  "approval_gate": "Nothing becomes public or scheduled-public without the owner's yes for that video. Uploads are private and read back first."
+}
