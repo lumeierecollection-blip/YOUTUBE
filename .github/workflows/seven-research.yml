@@ -1,0 +1,57 @@
+name: seven-research
+# Read-only: own-channel view counts and competitor Shorts per niche. Results are analytics, so they are SEALED (repo is public).
+on:
+  push:
+    branches: ["seven/research"]
+    paths: ["platform/seven/research/**", ".github/workflows/seven-research.yml"]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: seven-research, cancel-in-progress: false }
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Read views and competitors
+        run: |
+          mkdir -p out; fail=0
+          run() { P=$1; L=$2; Q=$3
+            v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+            node platform/seven/research/views.mjs "$L" "out/$L.json" "$Q" || { echo "::warning::$L failed"; fail=1; }; }
+          run CHANNEL_01 hidden-past "history facts shorts|why does this country map look like this|history you were never taught"
+          run CHANNEL_02 ai-tested "AI fail|self driving car crash explained|AI went wrong"
+          run CHANNEL_03 the-last-clause "terms and conditions hidden clause|lawsuit explained|fine print they hide"
+          run CHANNEL_04 rival-lines "football tactics explained|football stats you didn't know|why this team lost"
+          run DOPAMINE_LOOP dopamine-loop "psychology facts|social psychology experiment|why your brain does this"
+          run RED_SPACE_FACTS red-space-facts "space facts|asteroid will pass earth|scary space facts"
+          # Gray Matter has no channel; read its niche with another token (search only, own list ignored)
+          run CHANNEL_02 gray-matter-niche "human body facts|anatomy facts you didn't know|what happens to your body when"
+          echo "fail=$fail" >> $GITHUB_ENV
+      - name: Seal results
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash platform/seven/seal.sh out sealed research
+          bash platform/seven/publish-data.sh sealed "research/views/${{ github.run_id }}" "sealed view and competitor research, run ${{ github.run_id }}"
+      - run: '[ "$fail" = 0 ]'
