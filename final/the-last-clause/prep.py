@@ -95,11 +95,12 @@ def commons(out):
         lic = md.get("LicenseShortName", {}).get("value", "")
         if not OK_LICENCES.match(lic.strip()):
             print(f"skip {title}: licence {lic!r}"); continue
-        dl = ii.get("thumburl") or ii["url"]
+        # Wikimedia now appends utm_* tracking parameters; requests carrying them are refused (429) from runners. Use the bare file URL.
+        dl = (ii.get("thumburl") or ii["url"]).split("?")[0]
         try:
-            out.write_bytes(get(dl))
+            out.write_bytes(get(dl, 4))
         except Exception as e:  # thumbnail refused: fall back to the original file, same licence record
-            print(f"thumb failed ({e}); trying original", file=sys.stderr); dl = ii["url"]; out.write_bytes(get(dl))
+            print(f"thumb failed ({e}); trying original", file=sys.stderr); dl = ii["url"].split("?")[0]; out.write_bytes(get(dl, 4))
         ii["thumburl"] = dl
         artist = re.sub(r"<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip()
         return {"title": title, "licence": lic, "licence_url": md.get("LicenseUrl", {}).get("value", ""), "author": artist,
