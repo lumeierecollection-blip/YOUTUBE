@@ -357,7 +357,7 @@
   tl.to("#altLab", { opacity: 0, duration: 0.15 }, tZ);
   tl.to(["#marks", "#hn1", "#hn2", "#hnSrc"], { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, tZ);
   // a slow drift keeps the frame alive while the emergency builds (benchmark weak spot: low motion at the emergency)
-  tl.fromTo(["#sceneC", "#sceneD"], { scale: 1 }, { scale: 1.03, transformOrigin: "50% 40%", duration: Math.max(1, C.volvo - 0.3 - tZ), ease: "none" }, tZ);
+  tl.fromTo(["#sceneC", "#sceneD"], { scale: 1 }, { scale: 1.045, transformOrigin: "50% 40%", duration: Math.max(1, C.volvo - 0.3 - C.s1), ease: "none" }, C.s1);
   tl.to(["#cTitle", "#cSub", "#tileLab", "#tileWin", "#sensor"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, tZ);
   tl.to("#revealRect", { attr: { width: 2000 }, duration: 0.01 }, tZ + zd);   // the zoom group carries the clip; open it for the rest
 
@@ -445,6 +445,7 @@
       { y: 0, rotationX: 0, opacity: 1, duration: 0.7, ease: "expo.out", immediateRender: false }, t);
   }
   function docOut(D, t) { tl.to(D.r, { opacity: 0, y: -60, filter: "blur(12px)", duration: 0.35, ease: "power3.in" }, t); }
+  function docDrift(D, t0, t1) { tl.fromTo(D.r, { scale: 1 }, { scale: 1.03, transformOrigin: "50% 50%", duration: Math.max(0.5, t1 - t0), ease: "none", immediateRender: false }, t0); }
   // reads a phrase line by line: each line box is swept in time with the voice and the camera follows it
   function readPhrase(D, rects, t0, t1) {
     const tot = rects.reduce((a, b) => a + b[2], 0); let t = t0;
@@ -471,10 +472,11 @@
   tl.to("#n4", { borderColor: P.ink, duration: 0.2 }, C.volvo_off);
   tl.to("#n4t", { color: P.dim, duration: 0.25 }, C.volvo_off);
   tl.to("#n4s", { color: P.accent, fontWeight: 700, duration: 0.25 }, C.volvo_off);
-  const WS = { l: 60, t: 900, w: 960, h: 520 };
+  const WS = { l: 72, t: 900, w: 936, h: 520 };
   const d22 = makeDoc("page-22", "NTSB/HAR-19/03 · VOLVO SYSTEMS · P. 22", WS, 2.0);
   docIn(d22, tE + 0.25, PB.deact[0]);
-  readPhrase(d22, PB.deact, C.volvo_off - 0.05, Math.max(C.volvo_off + 0.8, C.volvo_radar - 0.35));
+  docDrift(d22, tE + 0.25, C.drv - 0.3);
+  readPhrase(d22, PB.deact, C.volvo + 0.35, Math.max(C.volvo + 1.2, C.volvo_radar - 0.3));
   readPhrase(d22, PB.radar, C.volvo_radar - 0.05, Math.max(C.volvo_radar + 0.8, C.volvo_end));
   // layer 3
   const tDrv = C.drv - 0.3;
@@ -483,16 +485,18 @@
   tl.to("#n5", { borderColor: P.accent, duration: 0.2 }, C.drv_safety);
   const d1 = makeDoc("page-1", "NTSB/HAR-19/03 · CRASH EVENTS · P. 1", WS, 2.0);
   docIn(d1, tDrv + 0.15, PB.relied[0]);
-  readPhrase(d1, PB.relied, C.drv_safety - 0.05, Math.max(C.drv_safety + 0.8, C.drv_stream - 0.35));
+  docDrift(d1, tDrv + 0.15, C.ntsb - 0.35);
+  readPhrase(d1, PB.relied, C.drv + 0.1, Math.max(C.drv + 0.8, C.drv_stream - 0.3));
   readPhrase(d1, PB.stream, C.drv_stream - 0.05, Math.max(C.drv_stream + 0.8, C.drv_end));
 
   // ===== F. the finding, tied back to the hook =====
   const tF = C.ntsb - 0.35;
   docOut(d1, tF);
   tl.to(["#layers", "#sceneD"], { opacity: 0, y: -50, filter: "blur(10px)", duration: 0.35, ease: "power3.in" }, tF);
-  const dvi = makeDoc("page-vi", "NTSB/HAR-19/03 · PROBABLE CAUSE · P. VI", { l: 60, t: 150, w: 960, h: 1040 }, 2.5);
+  const dvi = makeDoc("page-vi", "NTSB/HAR-19/03 · PROBABLE CAUSE · P. VI", { l: 72, t: 150, w: 936, h: 1040 }, 2.5);
   docIn(dvi, tF + 0.15, PB.culture[0]);
-  readPhrase(dvi, PB.culture, Math.max(tF + 0.9, C.ntsb_inad - 0.6), Math.max(C.ntsb_inad + 0.8, C.speech_end));
+  docDrift(dvi, tF + 0.15, B.duration);
+  readPhrase(dvi, PB.culture, tF + 1.0, Math.max(tF + 2.2, C.speech_end - 0.2));
   tl.fromTo("#endHook", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, tF + 0.5);
   tl.fromTo("#endLine", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, C.ntsb_inad - 0.1);
   tl.fromTo("#source", { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.ntsb_inad + 0.3);
