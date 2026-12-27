@@ -87,8 +87,7 @@
    ],
    "w": 2000,
    "h": 2540,
-   "feather": 100,
-   "match": false
+   "feather": 100
   }
  ],
  "dim": 0.14,
@@ -156,19 +155,19 @@
   {
    "at": "victoria",
    "bbox": [
-    25.66,
-    -18.02,
-    26.06,
-    -17.82
+    25.7,
+    -18.0,
+    26.0,
+    -17.85
    ]
   },
   {
    "at": "card",
    "bbox": [
-    25.64,
-    -18.04,
-    26.08,
-    -17.8
+    25.66,
+    -18.02,
+    26.04,
+    -17.83
    ]
   },
   {
@@ -361,9 +360,9 @@
    "color": "#ff6b6b",
    "width": 9,
    "dash": true,
-   "at": "falls6",
+   "at": "negotiators",
    "until": "out",
-   "dur": 0.9,
+   "dur": 1.2,
    "label": "{km} KM · {mi} MI",
    "labelAt": 0.5,
    "ldy": -70,
@@ -438,8 +437,8 @@
   },
   {
    "text": "BRITISH SPHERE",
-   "lon": 24.2,
-   "lat": -22.6,
+   "lon": 25.0,
+   "lat": -24.8,
    "size": 42,
    "color": "#d6e6ff",
    "at": "britain",
@@ -484,13 +483,13 @@
   },
   {
    "text": "ZAMBEZI RIVER",
-   "lon": 24.9,
-   "lat": -17.45,
+   "lon": 23.6,
+   "lat": -16.5,
    "size": 40,
    "color": "#bfe6ff",
    "at": "zambezi",
    "until": "wide",
-   "dy": -50
+   "dx": 170
   },
   {
    "text": "NAMIBIA",
@@ -641,7 +640,7 @@
    "until": "traded"
   },
   {
-   "text": "SAME TREATY: HELIGOLAND TO GERMANY",
+   "text": "ALSO: HELIGOLAND TO GERMANY",
    "at": "traded",
    "until": "corridor"
   },
