@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- TLC final Short (issue #41). Built from the approved BENCH-TLC composition (issue #36, bench/last-clause/composition):
+     same ground, grid, paper pages, word-timed highlighter, camera push and tracking, parallax pans, red ink strokes,
+     exhibit strip, timeline with odometer count-up and split bar, order card and stamp, 2-3 word captions with one yellow keyword.
+     New scenes reuse those components only. All boxes come from assets/data.js, which prep.py builds from the PDFs' own text layer. -->
+<script src="assets/data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Archivo Black"; src: url("fonts/archivo-black.woff2") format("woff2"); }
+  @font-face { font-family: "Plex Mono"; src: url("fonts/plex-mono-500.woff2") format("woff2"); font-weight: 500; }
+  :root { --ground: #07090d; --ink: #f4f1ea; --red: #e01b24; --hl: #ffd21f; --mute: #8b93a1; --font-display: "Archivo Black", sans-serif; --mono: "Plex Mono", monospace; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); color: var(--ink); }
+  .clip { position: absolute; inset: 0; }
+  .abs { position: absolute; left: 0; top: 0; }
+  #grid { position: absolute; left: -400px; top: -400px; width: 1880px; height: 2720px; opacity: .55;
+    background-image: linear-gradient(rgba(70,110,190,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(70,110,190,.16) 1px, transparent 1px);
+    background-size: 90px 90px; }
+  #glow { position: absolute; inset: 0; background: radial-gradient(60% 40% at 50% 42%, rgba(40,70,140,.28), transparent 70%); }
+  #camwrap { position: absolute; inset: 0; }
+  #cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .page { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; background: #fff;
+    box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 12px 30px rgba(0,0,0,.5); }
+  .page img { display: block; width: 100%; height: 100%; }
+  .paper { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55;
+    background: #efe8d8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .42  0 0 0 .35 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"); }
+  .hl { position: absolute; background: var(--hl); mix-blend-mode: multiply; transform-origin: 0 50%; transform: scaleX(0); border-radius: 3px; }
+  .dim { position: absolute; left: 0; top: 0; opacity: 0; }
+  .tape { position: absolute; background: var(--red); color: #fff; font-family: var(--mono); font-weight: 500; display: flex; align-items: center; justify-content: center;
+    letter-spacing: .08em; box-shadow: 0 6px 14px rgba(0,0,0,.35); transform: rotate(-2.5deg); transform-origin: 50% 50%; white-space: nowrap; }
+  svg.ink { position: absolute; left: 0; top: 0; overflow: visible; }
+  svg.ink path { fill: none; stroke: var(--red); stroke-linecap: round; }
+  #ui, #tl { position: absolute; inset: 0; }
+  .chip { display: inline-block; background: var(--red); color: #fff; font-size: 34px; letter-spacing: .04em; padding: 10px 20px 8px; line-height: 1; vertical-align: top; }
+  .chip.hlc { background: var(--hl); color: #111; }
+  .chip.ghost { background: rgba(7,9,13,.88); color: var(--ink); border: 3px solid var(--ink); }
+  .mono { font-family: var(--mono); font-weight: 500; letter-spacing: .02em; }
+  .kicker { position: absolute; left: 70px; font-family: var(--mono); font-size: 30px; color: var(--ink); white-space: nowrap; background: rgba(7,9,13,.88); padding: 8px 14px 6px; }
+  #band { position: absolute; left: 0; right: 0; top: 1240px; height: 680px; background: linear-gradient(180deg, transparent, rgba(5,7,10,.82) 30%, rgba(5,7,10,.9)); pointer-events: none; }
+  #strip { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; opacity: 0; box-shadow: 0 30px 70px rgba(0,0,0,.7); }
+  #strip img { position: absolute; left: 0; top: 0; }
+  .node { position: absolute; left: 0; top: 0; }
+  .dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--ground); border: 7px solid var(--ink); transform: scale(0); }
+  .dot.red { border-color: var(--red); }
+  .date { position: absolute; font-family: var(--mono); font-weight: 500; font-size: 38px; color: var(--ink); white-space: nowrap; }
+  .ttl { position: absolute; font-size: 52px; line-height: 1.02; text-transform: uppercase; white-space: nowrap; }
+  #spine { position: absolute; left: 0; top: 0; overflow: visible; }
+  #spine path { fill: none; stroke: rgba(244,241,234,.85); stroke-width: 6; }
+  .reel { display: block; height: 1em; overflow: hidden; line-height: 1em; }
+  .reel > span { display: block; }
+  .reel > span > span { display: block; height: 1em; }
+  #big, .ynum { position: absolute; display: flex; align-items: flex-start; line-height: 1em; white-space: nowrap; }
+  #big { font-size: 210px; letter-spacing: -.02em; }
+  #big > span, .ynum > span { display: block; height: 1em; line-height: 1em; overflow: hidden; }
+  .card { position: absolute; overflow: hidden; background: #111; box-shadow: 0 30px 70px rgba(0,0,0,.7); }
+  .card img { position: absolute; }
+  .bar { position: absolute; height: 64px; transform-origin: 0 50%; transform: scaleX(0); }
+  .blab { position: absolute; font-family: var(--mono); font-weight: 500; font-size: 28px; white-space: nowrap; opacity: 0; }
+  #stamp { position: absolute; border: 8px solid var(--red); color: var(--red); font-size: 48px; line-height: 1.05; padding: 14px 22px 10px; text-align: center;
+    background: rgba(7,9,13,.82); transform: rotate(-7deg) scale(1.8); opacity: 0; white-space: nowrap; }
+  #caps { position: absolute; left: 60px; right: 60px; top: 1470px; height: 120px; }
+  .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 66px; text-transform: uppercase; opacity: 0;
+    text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 24px rgba(0,0,0,.8); white-space: nowrap; }
+  .cap .k { color: var(--hl); }
+  #mark { position: absolute; right: 80px; top: 100px; font-size: 30px; letter-spacing: .18em; color: rgba(200,205,215,.8); }
+  .src { position: absolute; left: 70px; top: 1625px; font-family: var(--mono); font-size: 22px; color: rgba(200,205,215,.7); white-space: nowrap; opacity: 0; }
+  #vig { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 85% at 50% 45%, transparent 55%, rgba(0,0,0,.75) 100%),
+      linear-gradient(90deg, rgba(0,0,0,.85), transparent 70px, transparent 1010px, rgba(0,0,0,.85)),
+      linear-gradient(180deg, rgba(0,0,0,.85), transparent 80px, transparent 1840px, rgba(0,0,0,.85)); }
+  #grain { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; pointer-events: none; opacity: .07; mix-blend-mode: screen;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' seed='3'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>"); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920" data-fps="30">
+  <div id="stage" class="clip" data-start="0" data-duration="__TOTAL__" data-track-index="0">
+    <div id="grid"></div><div id="glow"></div>
+    <div id="camwrap"><div id="cam"></div></div>
+    <div id="vig"></div>
+    <div id="band"></div>
+    <div id="scene" class="abs" style="width:1080px;height:1920px">
+      <div id="tl"><div id="tlInner" class="abs" style="width:1080px;height:2400px"></div></div>
+      <div id="strip"></div>
+      <div id="ui"></div>
+    </div>
+    <div id="caps"></div>
+    <div id="grain"></div>
+    <div id="mark">CLAUSE</div>
+  </div>
+</div>
+<script>
+(function () {
+  const D = window.TLC, C = D.cues, P = D.pages, SH = D.shots, TOTAL = C.total;
+  const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+  const add = (parent, h) => { const el = $(h); (typeof parent === "string" ? document.getElementById(parent) : parent).appendChild(el); return el; };
+  const tl = gsap.timeline({ paused: true });
+  const union = (bs, pad = 0) => { const x0 = Math.min(...bs.map(b => b.x)) - pad, y0 = Math.min(...bs.map(b => b.y)) - pad;
+    const x1 = Math.max(...bs.map(b => b.x + b.w)) + pad, y1 = Math.max(...bs.map(b => b.y + b.h)) + pad; return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; };
+  const lines = (bs) => { const m = {}; bs.forEach(b => (m[b.line] = m[b.line] || []).push(b)); return Object.values(m); };
+  const median = (a) => { const s = [...a].sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
+  const cam = document.getElementById("cam"), ui = document.getElementById("ui");
+  const frame = (cx, cy, s, sx = 540, sy = 900) => ({ x: sx - cx * s, y: sy - cy * s, scale: s });
+  const para = (n, pg) => n ? `&para;${n}` : `P.${P[pg].page}`;
+
+  // ---------- World: the complaint pages used, laid out in the order the story visits them ----------
+  const order = []; [SH.p7.page, SH.renew.page, SH.cover.page, SH.duped.page, SH.p128.page].forEach(k => { if (!order.includes(k)) order.push(k); });
+  const W = {}; let wx = 0;
+  order.forEach((k, i) => { const pg = P[k];
+    const el = add(cam, `<div class="page" style="width:${pg.w}px;height:${pg.h}px"><img src="${pg.src}"><div class="paper"></div></div>`);
+    W[k] = { el, X: wx, Y: i % 2 ? 520 : 0, pg, seen: i === 0 }; gsap.set(el, { x: wx, y: W[k].Y, opacity: i === 0 ? 1 : 0 }); wx += pg.w + 320; });
+  // Every printed "Iliad" carries a red tape, so the name stays hidden until the last line (an on-screen device, removed at the end).
+  const tapes = {};
+  order.forEach(k => { tapes[k] = P[k].tapes.map(b => add(W[k].el, `<div class="tape" style="left:${b.x - 10}px;top:${b.y - 8}px;width:${b.w + 20}px;height:${b.h + 16}px;font-size:${Math.round(b.h * 0.62)}px">NAME</div>`)); });
+  const hlOn = (k, bs) => bs.map(b => { const el = add(W[k].el, `<div class="hl" style="left:${b.x - 6}px;top:${b.y - 4}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`);
+    tl.to(el, { scaleX: 1, duration: Math.max(0.06, b.t1 - b.t0), ease: "none" }, b.t0); return el; });
+  let maskN = 0;
+  const dimOn = (k, groups, t0, t1) => { const pg = P[k], holes = groups.flatMap(g => lines(g).map(l => union(l, 12))), id = "m" + (maskN++);
+    const el = add(W[k].el, `<svg class="dim" width="${pg.w}" height="${pg.h}" viewBox="0 0 ${pg.w} ${pg.h}"><defs><mask id="${id}"><rect width="${pg.w}" height="${pg.h}" fill="#fff"/>${
+      holes.map(h => `<rect x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="6" fill="#000"/>`).join("")}</mask></defs>
+      <rect width="${pg.w}" height="${pg.h}" fill="rgba(6,8,12,.7)" mask="url(#${id})"/></svg>`);
+    tl.to(el, { opacity: 1, duration: 0.35, ease: "sine.out" }, t0); if (t1 != null) tl.to(el, { opacity: 0, duration: 0.3 }, t1); return el; };
+  const sOf = (bs) => Math.max(1.0, Math.min(1.8, 62 / median(bs.map(b => b.h))));
+  // Camera that tracks a highlighter word by word (bench logic, generalised to any page of the world).
+  const trackWords = (k, bs, s, lead = 0.05) => { const w = W[k]; let last = null;
+    bs.forEach((b, i) => { const viewW = 1080 / s, ln = bs.filter(o => o.line === b.line);
+      const lo = ln[0].x + viewW * 0.42, hi = ln[ln.length - 1].x + ln[ln.length - 1].w - viewW * 0.42;
+      const cx = Math.min(Math.max(b.x + b.w / 2, lo), Math.max(lo, hi + viewW * 0.2));
+      last = frame(w.X + cx, w.Y + b.y + b.h / 2, s);
+      if (i > 0) tl.to(cam, { ...last, duration: Math.max(0.2, b.t1 - b.t0 + 0.15), ease: "sine.inOut" }, b.t0 - lead); });
+    return last; };
+  const startFrame = (k, b, s) => frame(W[k].X + b.x + b.w * 0.5 - (1080 / s) * 0.14, W[k].Y + b.y + b.h / 2, s);
+  let cur = SH.p7.page;
+  const goPage = (k, t, dur) => { if (k !== cur) { tl.to(W[cur].el, { rotationY: -14, transformPerspective: 2400, opacity: 0.0, duration: dur, ease: "power2.in" }, t);
+      const w = W[k];
+      if (!w.seen) { tl.fromTo(w.el, { x: w.X + 520, y: w.Y + 260, rotationZ: 6, opacity: 0 }, { x: w.X, y: w.Y, rotationZ: 0, opacity: 1, duration: dur, ease: "power3.inOut", immediateRender: false }, t); w.seen = true; }
+      else tl.to(w.el, { rotationY: 0, opacity: 1, duration: dur, ease: "power3.inOut" }, t);
+      cur = k; }
+    tl.to("#grid", { x: "-=130", y: "-=80", duration: dur, ease: "power3.inOut" }, t); };
+  // Screen-space labels: kicker + chip row (bench positions), in for one shot.
+  const labels = (kick, chipsHtml, tIn, tOut, tChip) => { const k = add(ui, `<div class="kicker" style="top:1330px">${kick}</div>`);
+    const c = add(ui, `<div class="abs" style="left:70px;top:1385px;white-space:nowrap">${chipsHtml}</div>`);
+    tl.from(k, { clipPath: "inset(0 100% 0 0)", duration: 0.45, ease: "power2.out" }, tIn);
+    tl.from(c, { scale: 0.4, opacity: 0, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2.5)" }, tChip ?? tIn + 0.15);
+    if (tOut != null) tl.to([k, c], { opacity: 0, y: -20, duration: 0.25 }, tOut); return [k, c]; };
+  const srcLine = (txt, tIn, tOut) => { const s = add(ui, `<div class="src">${txt}</div>`); tl.to(s, { opacity: 1, duration: 0.3 }, tIn); if (tOut != null) tl.to(s, { opacity: 0, duration: 0.25 }, tOut); return s; };
+  const SRC_C = "SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)";
+
+  // ================= Shot 1 (b1): para. 7, the exit's name under tape, then "long, arduous Trojan War" =================
+  const A = W[SH.p7.page], s7 = SH.p7;
+  const sA = sOf(s7.war);
+  const pA = A.pg;
+  gsap.set(cam, frame(A.X + pA.w / 2, A.Y + pA.h / 2, 940 / pA.w, 540, 930));
+  tl.from(A.el, { rotationX: 52, rotationZ: -9, y: A.Y + 1100, scale: 0.82, transformPerspective: 2400, opacity: 0, duration: 0.85, ease: "power3.out" }, 0);
+  tl.to(A.el, { rotationZ: -0.8, duration: 0.6, ease: "sine.out" }, 0.75);
+  tl.to(A.el, { rotationZ: 0, duration: 0.3 }, C.s2 - 0.3);
+  const il0 = s7.iliad[0];
+  tl.to(cam, { ...startFrame(SH.p7.page, il0, sA), duration: C.push[1] - C.push[0], ease: "power2.inOut" }, C.push[0]);
+  dimOn(SH.p7.page, [s7.iliad, s7.war], C.push[1] - 0.3, C.s2);
+  const warA = [{ ...il0, t0: C.war[0] - 0.3, t1: C.war[0] }, ...s7.war];
+  hlOn(SH.p7.page, s7.war);
+  trackWords(SH.p7.page, warA, sA);
+  labels(`FTC AMENDED COMPLAINT &middot; ${para(s7.para, SH.p7.page)}`, `<span class="chip">ALLEGED</span>`, 0.6, C.s2, C.push[1]);
+  srcLine(SRC_C, 0.6, null);
+
+  // ================= Shot 2 (b2): what Prime is, in the complaint's own words; price from para. 29 =================
+  const r = SH.renew, sR = sOf(r.hl), dur2 = Math.max(0.8, Math.min(1.0, C.renew[0] - C.s2));
+  goPage(r.page, C.s2, dur2);
+  tl.to(cam, { ...startFrame(r.page, r.hl[0], sR), duration: dur2, ease: "power3.inOut" }, C.s2);
+  dimOn(r.page, [r.hl], C.renew[0] - 0.25, C.s3);
+  hlOn(r.page, r.hl); trackWords(r.page, r.hl, sR);
+  const loop = `<svg width="34" height="34" viewBox="0 0 34 34" style="vertical-align:-6px;margin-right:10px;overflow:visible"><path id="loop" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"
+     d="M 29 17 A 12 12 0 1 1 22 6 M 22 6 L 21 -1 M 22 6 L 15 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
+  labels(`AMAZON PRIME &middot; COMPLAINT ${para(r.para, r.page)}, ${r.price_para ? "&para;" + r.price_para : "P." + r.price_page}`,
+    `<span class="chip ghost" style="font-size:28px">${loop}RENEWS</span> <span class="chip hlc" style="font-size:28px">$139 / YEAR</span> <span class="chip hlc" style="font-size:28px">$14.99 / MONTH</span>`, C.s2 + 0.2, C.s3, C.paid);
+  tl.to("#loop", { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, C.renew[0]);
+
+  // ================= Shot 3 (b3a): the caption page: who sued, against whom, when =================
+  const cv = SH.cover, CV = W[cv.page], pcv = CV.pg;
+  const fU = union(cv.ftc, 44), cU = union(cv.caseno, 10);
+  add(CV.el, `<svg class="ink" width="${pcv.w}" height="${pcv.h}" viewBox="0 0 ${pcv.w} ${pcv.h}">
+    <path id="ell" pathLength="1" stroke-width="9" stroke-dasharray="1" stroke-dashoffset="1"
+      d="M ${fU.x + fU.w / 2} ${fU.y - 6} C ${fU.x + fU.w * 1.1} ${fU.y - 4}, ${fU.x + fU.w * 1.1} ${fU.y + fU.h + 4}, ${fU.x + fU.w / 2} ${fU.y + fU.h + 4}
+         C ${fU.x - fU.w * 0.1} ${fU.y + fU.h + 4}, ${fU.x - fU.w * 0.1} ${fU.y - 4}, ${fU.x + fU.w * 0.56} ${fU.y - 10}"/>
+    <path id="und" pathLength="1" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1" d="M ${cU.x} ${cU.y + cU.h + 6} L ${cU.x + cU.w} ${cU.y + cU.h + 2}"/></svg>`);
+  const amzHl = cv.amazon.map(b => add(CV.el, `<div class="hl" style="left:${b.x - 6}px;top:${b.y - 4}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`));
+  const capBox = union([...cv.ftc, ...cv.amazon], 40), sCov = Math.min(1.45, 880 / capBox.w);
+  const dur3 = Math.max(0.8, Math.min(1.0, C.circle_ftc[0] - C.s3 + 0.3));
+  goPage(cv.page, C.s3, dur3);
+  tl.to(cam, { ...frame(CV.X + capBox.x + capBox.w / 2, CV.Y + capBox.y + capBox.h / 2, sCov, 540, 880), duration: dur3, ease: "power3.inOut" }, C.s3);
+  tl.to(cam, { x: "-=24", y: "-=30", scale: sCov * 1.035, duration: Math.max(0.3, C.s4 - C.s3 - dur3), ease: "none" }, C.s3 + dur3);
+  tl.to("#und", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, C.y2023);
+  tl.to("#ell", { strokeDashoffset: 0, duration: Math.max(0.5, C.circle_ftc[1] - C.circle_ftc[0]), ease: "power2.inOut" }, C.circle_ftc[0]);
+  amzHl.forEach((el, i) => tl.to(el, { scaleX: 1, duration: 0.25, ease: "none" }, C.sued + i * 0.12));
+  labels(`FTC &middot; U.S. CONSUMER-PROTECTION AGENCY`, `<span class="chip ghost" style="font-size:30px">SUED 2023 &middot; CASE 2:23-cv-00932</span>`, C.s3 + 0.3, C.s4, C.y2023 + 0.2);
+
+  // ================= Shot 4 (b3b): enrolment without knowledge =================
+  const du = SH.duped, sD = sOf(du.hl), dur4 = Math.max(0.6, Math.min(0.9, C.duped[0] - C.s4));
+  goPage(du.page, C.s4, dur4);
+  tl.to(cam, { ...startFrame(du.page, du.hl[0], sD), duration: dur4, ease: "power3.inOut" }, C.s4);
+  dimOn(du.page, [du.hl], C.duped[0] - 0.25, C.s5);
+  hlOn(du.page, du.hl); trackWords(du.page, du.hl, sD);
+  labels(`FTC AMENDED COMPLAINT &middot; ${para(du.para, du.page)}`, `<span class="chip">ALLEGED</span>`, C.s4 + 0.15, C.s5, C.duped[0]);
+
+  // ================= Shot 5 (b3c-b4): para. 128, one or two clicks against four pages, six clicks, fifteen options =================
+  const q = SH.p128, Q = W[q.page], sQ = sOf(q.clause), dur5 = Math.max(0.6, Math.min(0.9, C.one[0] - C.s5));
+  goPage(q.page, C.s5, dur5);
+  tl.to(cam, { ...startFrame(q.page, q.one[0], sQ), duration: dur5, ease: "power3.inOut" }, C.s5);
+  dimOn(q.page, [q.one, q.clause], C.one[0] - 0.25, null);
+  hlOn(q.page, q.one); trackWords(q.page, q.one, sQ);
+  tl.to(cam, { ...startFrame(q.page, q.clause[0], sQ), duration: Math.max(0.3, C.hl[0] - C.one[1]), ease: "power2.inOut" }, C.one[1] - 0.05);
+  hlOn(q.page, q.clause);
+  const lastQ = trackWords(q.page, q.clause, sQ);
+  labels(`FTC AMENDED COMPLAINT &middot; ${para(q.para, q.page)}`, `<span class="chip">ALLEGED</span>`, C.s5 + 0.15, C.lift, C.one[0]);
+
+  // ---------- The highlighted clause lifts off as an exhibit strip and becomes the timeline's first node (bench) ----------
+  const strip = document.getElementById("strip"), GAP = 22;
+  const pieces = lines(q.clause).sort((a, b) => a[0].y - b[0].y).map(l => union(l, 14));
+  const SHh = Math.max(...pieces.map(u => u.h)); let xo = 0;
+  pieces.forEach((u, i) => { u.xo = xo; xo += u.w + (i < pieces.length - 1 ? GAP : 0); });
+  const sb = { w: xo, h: SHh };
+  strip.style.width = sb.w + "px"; strip.style.height = sb.h + "px";
+  pieces.forEach(u => { const pc = add(strip, `<div class="abs" style="left:${u.xo}px;top:${(SHh - u.h) / 2}px;width:${u.w}px;height:${u.h}px;overflow:hidden;background:#fff"></div>`);
+    add(pc, `<img src="${Q.pg.src}" style="position:absolute;width:${Q.pg.w}px;height:${Q.pg.h}px;left:${-u.x}px;top:${-u.y}px">`);
+    q.clause.filter(b => b.y >= u.y - 1 && b.y + b.h <= u.y + u.h + 1).forEach(b => add(pc, `<div class="hl" style="transform:scaleX(1);left:${b.x - 6 - u.x}px;top:${b.y - 4 - u.y}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`)); });
+  const lp = pieces[pieces.length - 1];
+  const liftAt = { x: lastQ.x + (Q.X + lp.x - lp.xo) * lastQ.scale, y: lastQ.y + (Q.Y + lp.y - (SHh - lp.h) / 2) * lastQ.scale, scale: lastQ.scale };
+  gsap.set(strip, liftAt);
+  const T0 = Math.max(C.trans[0], C.lift), T1 = Math.max(C.trans[1], T0 + 0.6);
+  const SX = 120, NA = 330, NB = 860, NC = 1400, TX = 182, SCR = 650, thumbS = 800 / sb.w;
+  tl.set(strip, { opacity: 1 }, C.lift);
+  tl.to(strip, { x: TX, y: NA + 66, scale: thumbS, duration: T1 - C.lift + 0.15, ease: "power3.inOut" }, C.lift);
+  tl.to("#camwrap", { opacity: 0, scale: 0.9, filter: "blur(12px)", transformOrigin: "50% 45%", duration: T1 - T0, ease: "power2.in" }, T0);
+  const s1 = srcLine("SOURCES: STIPULATED ORDER (US GOV. WORK); ASSOCIATED PRESS", T1, C.back[0]);
+  tl.to(".src", { opacity: 0, duration: 0.25 }, T0); tl.to(s1, { opacity: 1, duration: 0.3 }, T1);
+  tl.to("#grid", { x: "-=60", y: "-=340", duration: C.back[0] - T0, ease: "none" }, T0);
+
+  // ================= Timeline (b5): trial, settlement, what was paid, what was never proven =================
+  const tli = document.getElementById("tlInner");
+  add(tli, `<svg id="spine" width="1080" height="2400"><path id="sp1" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M ${SX} ${NA} L ${SX} ${NB}"/>
+    <path id="sp2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M ${SX} ${NB} L ${SX} ${NC}"/></svg>`);
+  const node = (y, date, title, red) => { const g = add(tli, `<div class="node"></div>`);
+    const d = add(g, `<div class="dot${red ? " red" : ""}" style="left:${SX - 17}px;top:${y - 17}px"></div>`);
+    const dt = add(g, `<div class="date" style="left:${TX}px;top:${y - 26}px">${date}</div>`);
+    const tt = title ? add(g, `<div class="ttl" style="left:${TX}px;top:${y + 26}px">${title}</div>`) : null; return { d, dt, tt }; };
+  const nA = node(NA, "2023 &middot; FTC SUES", null, false);
+  const nB = node(NB, "SEP 2025", "TRIAL OPENS, SEATTLE", false);
+  const nC = node(NC, "25 SEP 2025", "COURT ORDER", true);
+  const pop = (n, t) => { tl.to(n.d, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t);
+    tl.from(n.dt, { clipPath: "inset(0 100% 0 0)", duration: 0.4, ease: "power2.out" }, t + 0.05);
+    if (n.tt) tl.from(n.tt, { y: 30, opacity: 0, duration: 0.35, ease: "power3.out" }, t + 0.12); };
+  pop(nA, T1 - 0.1);
+  const cA = add(tli, `<div class="abs" style="left:${TX}px;top:${NA + 66 + sb.h * thumbS + 18}px"><span class="chip">ALLEGED</span></div>`);
+  tl.from(cA, { scale: 0.4, opacity: 0, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2.5)" }, T1 + 0.1);
+  const n2 = Math.max(C.node2, T1), n3 = Math.max(C.node3, n2 + 0.4);
+  tl.to("#sp1", { strokeDashoffset: 0, duration: n3 - n2, ease: "power1.inOut" }, n2);
+  const yr = add(tli, `<div class="mono ynum" style="left:${SX + 40}px;top:${(NA + NB) / 2 + 40}px;font-size:46px;color:rgba(200,205,215,.8)"><span>202</span><span class="reel"><span id="yreel">${[3, 4, 5].map(n => `<span>${n}</span>`).join("")}</span></span></div>`);
+  tl.from(yr, { opacity: 0, x: -20, duration: 0.25 }, n2);
+  tl.to("#yreel", { y: "-2em", duration: n3 - n2, ease: "power2.inOut" }, n2);
+  pop(nB, n3);
+  const card = add(tli, `<div class="card" style="left:${TX}px;top:${NB + 100}px;width:800px;height:330px"><img src="${D.court.src}" style="width:880px;left:-40px;top:-180px"></div>`);
+  const credit = add(tli, `<div class="mono abs" data-layout-ignore style="left:${TX}px;top:${NB + 440}px;width:780px;font-size:20px;line-height:1.3;color:rgba(200,205,215,.7);white-space:normal">${D.court.credit}</div>`);
+  tl.from(card, { x: 420, opacity: 0, duration: 0.55, ease: "power3.out" }, n3 + 0.05);
+  tl.fromTo(card.querySelector("img"), { x: 90, scale: 1.12 }, { x: 0, scale: 1.0, duration: C.back[0] - n3, ease: "none" }, n3 + 0.05);
+  tl.from(credit, { opacity: 0, duration: 0.3 }, n3 + 0.3);
+  const scr0 = Math.max(C.scroll[0], n3 + 0.5), scrD = Math.max(0.6, C.scroll[1] - scr0 + 0.2);
+  tl.to(tli, { y: -SCR, duration: scrD, ease: "power2.inOut" }, scr0);
+  tl.to(strip, { y: `-=${SCR}`, duration: scrD, ease: "power2.inOut" }, scr0);
+  tl.to("#sp2", { strokeDashoffset: 0, duration: scrD - 0.1, ease: "power2.inOut" }, scr0);
+  tl.to(yr, { opacity: 0, duration: 0.3 }, scr0);
+  pop(nC, scr0 + scrD - 0.2);
+  tl.to(tli, { y: -SCR - 20, duration: C.back[0] - scr0 - scrD, ease: "none" }, scr0 + scrD);
+  tl.to(strip, { y: `-=20`, duration: C.back[0] - scr0 - scrD, ease: "none" }, scr0 + scrD);
+  // Odometer: $0.0B -> $1.0B on "a billion-dollar penalty", then -> $2.5B on "one and a half billion in refunds" (the total is shown, not said).
+  const tenths = Array.from({ length: 26 }, (_, i) => i % 10);
+  const big = add(tli, `<div id="big" style="left:${TX - 8}px;top:${NC + 96}px"><span>$</span><span class="reel"><span id="r1">${[0, 1, 2].map(n => `<span>${n}</span>`).join("")}</span></span><span>.</span><span class="reel"><span id="r2">${tenths.map(n => `<span>${n}</span>`).join("")}</span></span><span>B</span></div>`);
+  const c1d = Math.max(0.6, C.count1[1] - C.count1[0]), c2d = Math.max(0.8, C.count2[1] - C.count2[0]);
+  tl.from(big, { opacity: 0, y: 40, duration: 0.25 }, C.count1[0] - 0.15);
+  tl.to("#r2", { y: "-10em", duration: c1d, ease: "none" }, C.count1[0]);
+  tl.to("#r1", { y: "-1em", duration: 0.12, ease: "power2.inOut" }, C.count1[0] + c1d - 0.06);
+  tl.to("#r2", { y: "-25em", duration: c2d, ease: "none" }, C.count2[0]);
+  tl.to("#r1", { y: "-2em", duration: 0.12, ease: "power2.inOut" }, C.count2[0] + c2d * 10 / 15 - 0.06);
+  const cC = add(tli, `<div class="abs" style="left:${TX + 450}px;top:${NC + 28}px;white-space:nowrap"><span class="chip">PROVEN</span></div>`);
+  tl.from(cC, { scale: 0.4, opacity: 0, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2.5)" }, C.count2[1] - 0.05);
+  const BY = NC + 330, BW = 800;
+  const b1 = add(tli, `<div class="bar" style="left:${TX}px;top:${BY}px;width:${BW * 0.4}px;background:var(--red)"></div>`);
+  const b2 = add(tli, `<div class="bar" style="left:${TX + BW * 0.4 + 6}px;top:${BY}px;width:${BW * 0.6 - 6}px;background:var(--ink)"></div>`);
+  const l1 = add(tli, `<div class="blab" style="left:${TX}px;top:${BY + 76}px">$1.0B PENALTY</div>`);
+  const l2 = add(tli, `<div class="blab" style="left:${TX + BW * 0.4 + 6}px;top:${BY + 76}px">$1.5B REFUNDS</div>`);
+  tl.to(b1, { scaleX: 1, duration: c1d, ease: "power2.out" }, C.count1[0]);
+  tl.to(l1, { opacity: 1, duration: 0.2 }, C.count1[0] + 0.2);
+  tl.to(b2, { scaleX: 1, duration: c2d, ease: "power2.out" }, C.count2[0]);
+  tl.to(l2, { opacity: 1, duration: 0.2 }, C.count2[0] + 0.3);
+  // The order's own no-admission line, highlighted as it is spoken, then stamped (bench).
+  const o = D.order, oh = median(o.noadmit.map(b => b.h)), oS = 60 / oh, CW = 940, CH = 150;
+  const ocard = add(ui, `<div class="card" style="left:70px;top:1230px;width:${CW}px;height:${CH}px;background:#fff"></div>`);
+  const oin = add(ocard, `<div class="abs" style="transform-origin:0 0"></div>`);
+  add(oin, `<img src="${o.src}" style="position:absolute;left:0;top:0;width:${o.w}px;height:${o.h}px">`);
+  o.noadmit.forEach(b => { const el = add(oin, `<div class="hl" style="left:${b.x - 5}px;top:${b.y - 4}px;width:${b.w + 10}px;height:${b.h + 8}px"></div>`);
+    tl.to(el, { scaleX: 1, duration: Math.max(0.05, b.t1 - b.t0), ease: "none" }, b.t0); });
+  add(ocard, `<div class="paper" style="opacity:.35"></div>`);
+  add(ocard, `<div class="abs" style="width:${CW}px;height:${CH}px;background:linear-gradient(180deg, rgba(7,9,13,.55), transparent 28%, transparent 72%, rgba(7,9,13,.55))"></div>`);
+  const firstO = o.noadmit[0], oLines = lines(o.noadmit);
+  const ox0 = 30 - firstO.x * oS, oy0 = CH * 0.5 - (firstO.y + firstO.h / 2) * oS;
+  const oxEnd = Math.min(ox0, CW - 30 - Math.max(...oLines[0].map(b => b.x + b.w)) * oS);
+  gsap.set(oin, { x: ox0, y: oy0, scale: oS });
+  tl.from(ocard, { y: 300, opacity: 0, rotation: 2, duration: 0.45, ease: "power3.out" }, C.order[0]);
+  tl.to(oin, { x: oxEnd, duration: Math.max(0.3, C.order[1] - C.order[0]), ease: "sine.inOut" }, C.order[0] + 0.3);
+  const ok = add(ui, `<div class="kicker" style="top:1183px;font-size:24px;color:rgba(220,222,228,.85)">STIPULATED ORDER, 25 SEP 2025 &middot; P.${o.page}</div>`);
+  tl.from(ok, { clipPath: "inset(0 100% 0 0)", duration: 0.35 }, C.order[0] + 0.15);
+  const stamp = add(ui, `<div id="stamp" style="left:470px;top:1300px">UNRESOLVED<br><span style="font-size:30px">NO ADMISSION &middot; NO VERDICT</span></div>`);
+  tl.to(stamp, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, C.stamp);
+  tl.to(stamp, { x: 6, y: -4, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, C.stamp + 0.18);
+  tl.to([nB.d, nB.dt, nB.tt, card, credit], { opacity: 0.25, duration: 0.4, ease: "sine.inOut" }, C.stamp + 0.3);
+
+  // ================= Sting (b6): back to para. 7, the tape comes off the name =================
+  const B0 = C.back[0], B1 = C.back[1];
+  tl.to(["#tl", strip, ocard, ok, stamp], { opacity: 0, scale: 0.94, filter: "blur(10px)", transformOrigin: "50% 40%", duration: B1 - B0, ease: "power2.in" }, B0);
+  // While the evidence world is hidden, put it back on page 7's line: only page A visible, camera on the tape.
+  order.forEach(k => tl.set(W[k].el, { opacity: k === SH.p7.page ? 1 : 0, rotationY: 0 }, B0));
+  const sS = sA * 1.08, stingF = startFrame(SH.p7.page, il0, sS);
+  tl.set(cam, { ...stingF, scale: stingF.scale * 0.94, x: stingF.x + 30 }, B0);
+  tl.to(cam, { ...stingF, duration: C.iliad[0] - B0, ease: "power3.out" }, B0);
+  tl.to("#camwrap", { opacity: 1, scale: 1, filter: "blur(0px)", duration: B1 - B0, ease: "power2.out" }, B0 + 0.1);
+  dimOn(SH.p7.page, [s7.iliad, s7.war], B0 + 0.2, null);
+  tapes[SH.p7.page].forEach((tp, i) => tl.to(tp, { x: 240 + i * 30, y: -150, rotation: 32, opacity: 0, duration: 0.32, ease: "power3.in" }, C.iliad[0] - 0.06));
+  hlOn(SH.p7.page, s7.ilhl);
+  const tU = union(s7.trojan, 4);
+  add(A.el, `<svg class="ink" width="${pA.w}" height="${pA.h}" viewBox="0 0 ${pA.w} ${pA.h}"><path id="tund" pathLength="1" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1"
+    d="M ${tU.x} ${tU.y + tU.h + 8} L ${tU.x + tU.w} ${tU.y + tU.h + 4}"/></svg>`);
+  const trF = trackWords(SH.p7.page, [{ ...il0, t0: C.iliad[1], t1: C.iliad[1] + 0.1 }, ...s7.trojan.map((b, i) => ({ ...b, t0: C.trojan[0] - 0.25 + i * 0.25, t1: C.trojan[0] + i * 0.25 }))], sS);
+  tl.to("#tund", { strokeDashoffset: 0, duration: Math.max(0.4, C.trojan[1] - C.trojan[0]), ease: "power2.inOut" }, C.trojan[0]);
+  tl.to(cam, { x: "-=18", y: "-=22", scale: sS * 1.04, duration: Math.max(0.4, TOTAL - C.trojan[1]), ease: "sine.inOut" }, C.trojan[1] + 0.1);
+  labels(`FTC AMENDED COMPLAINT &middot; ${para(s7.para, SH.p7.page)}`, `<span class="chip">ALLEGED</span> <span class="chip ghost">AMAZON'S INTERNAL NAME</span>`, B0 + 0.3, null, C.iliad[0] + 0.1);
+  srcLine(SRC_C, B1, null);
+
+  // ---------- Captions: 2-3 words, one yellow keyword ----------
+  const caps = document.getElementById("caps");
+  D.captions.forEach((c, i) => {
+    const n = c.words.map(w => w.text).join(" ").length, fs = Math.min(66, Math.floor(940 / (n * 0.78)));
+    const el = add(caps, `<div class="cap" style="font-size:${fs}px">${c.words.map(w => `<span class="${w.key ? "k" : ""}">${w.text.replace(/[.,:]$/, "")}</span>`).join(" ")}</div>`);
+    const nx = i + 1 < D.captions.length ? D.captions[i + 1].t0 : TOTAL;
+    tl.fromTo(el, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.09, ease: "power2.out", immediateRender: false }, c.t0);
+    tl.set(el, { opacity: 0 }, Math.min(nx, c.t1 + 0.35));
+  });
+
+  // Grain drifts in steps (never a frozen frame).
+  tl.to("#grain", { x: 120, y: 80, duration: TOTAL, ease: "steps(" + Math.round(TOTAL * 12) + ")" }, 0);
+  tl.set({}, {}, TOTAL);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>
