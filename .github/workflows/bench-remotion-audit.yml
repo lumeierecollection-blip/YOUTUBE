@@ -1,0 +1,157 @@
+name: bench-remotion-audit
+
+# Issue 34: what the repo's existing Remotion engine (src/skills/remotion-render: DirectedShorts -> full-canvas.jsx, the
+# canvas compositions, motion plan and pop compositor) can render today, measured against the rejected Dec 27 AIT-S2
+# (produce.yml -> OpenFilm stills page). One ~10 s clip of three hand-written beats (count-up, line chart, real NTSB
+# document page) through the real renderer via scripts/qa-canvas-render.mjs. No new components.
+#   A = the engine exactly as on main.
+#   B = the same beats with ONE line flipped on the runner copy only (full-canvas.jsx `shotStill = true` -> false), to
+#       show what the existing camera code does when it is not switched off. Not committed; nothing in production changes.
+# Free runner only. Nothing is published; outputs leave as an artifact and a sealed copy on seven-data (the repo is public).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["bench/remotion-audit"]
+    paths: ["bench/remotion-audit/**", ".github/workflows/bench-remotion-audit.yml", "scripts/qa-canvas-render.mjs"]
+
+permissions:
+  contents: write   # pushes the SEALED outputs to the seven-data branch only
+  actions: read     # downloads the AIT-S2 build artifact (run 52029971913) for the motion comparison
+
+concurrency:
+  group: bench-remotion-audit
+  cancel-in-progress: false
+
+env:
+  B: bench/remotion-audit
+  OUT: ${{ github.workspace }}/out
+  FC: src/skills/remotion-render/visual/full-canvas.jsx
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - name: System packages and runner facts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg time jq fonts-dejavu-core
+          pip install -q pymupdf numpy opencv-python-headless rapidocr onnxruntime
+          mkdir -p "$OUT/logs" "$OUT/qc" "$OUT/video" "$OUT/motion"
+          { echo "commit $GITHUB_SHA"; echo "node $(node --version)"; nproc; free -m; lscpu | grep -E 'Model name|^CPU\(s\)'; ffmpeg -version | head -1; } | tee "$OUT/logs/runner.txt"
+
+      - name: Install the engine's dependencies (repo lockfiles)
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o "$OUT/logs/npm-root.time.txt" npm ci --no-audit --no-fund 2>&1 | tail -2
+          (cd src/skills/remotion-render && /usr/bin/time -v -o "$OUT/logs/npm-engine.time.txt" npm ci --no-audit --no-fund 2>&1 | tail -2)
+          (cd src/skills/remotion-render && npx remotion versions 2>&1 | head -20) | tee "$OUT/logs/remotion-versions.txt"
+
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+
+      - name: Assets with provenance (NTSB HAR-19/03 page v)
+        run: |
+          python "$B/prep_assets.py" src/skills/remotion-render/public "$OUT/provenance.json"
+          "${{ steps.chrome.outputs.chrome-path }}" --version | tee "$OUT/logs/chrome-version.txt"
+
+      - name: What the engine's own motion table says each beat does (visual/motion-plan.js)
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import { motionsFor } from "./src/skills/remotion-render/visual/motion-plan.js";
+            import { compositionFor } from "./src/skills/remotion-render/visual/canvas-layout.js";
+            const beats = JSON.parse(readFileSync(process.env.B + "/beats.json", "utf8"));
+            beats.forEach((b, i) => { const c = { ...b.c, sentence: b.text }; c.composition = compositionFor(c.visual_type, !!c.photo, { view: c.photo?.view });
+              console.log(JSON.stringify({ beat: i, ...motionsFor(c, i) })); });
+          ' | tee "$OUT/logs/motion-plan.jsonl"
+
+      - name: Render A (engine as on main) and B (camera line flipped on the runner copy)
+        env:
+          REMOTION_CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          set -euo pipefail
+          memwatch() { local base=$(free -m | awk '/Mem:/ {print $3}'); local peak=$base
+            while [ -f /tmp/memwatch.on ]; do u=$(free -m | awk '/Mem:/ {print $3}'); [ "$u" -gt "$peak" ] && peak=$u; echo "$base $peak" > /tmp/memwatch.out; sleep 0.25; done; }
+          r() { # name
+            local n=$1
+            touch /tmp/memwatch.on; memwatch & local mw=$!
+            local t0=$(date +%s.%N)
+            /usr/bin/time -v -o "$OUT/logs/$n.time.txt" node scripts/qa-canvas-render.mjs --out "$OUT/render-$n" --only-extra --extra-beats "$B/beats.json" \
+              --video --video-only --scale 1 --seed issue34 2>&1 | tee "$OUT/logs/$n.render.txt" | tail -8
+            local t1=$(date +%s.%N); rm -f /tmp/memwatch.on; wait $mw || true
+            read base peak < /tmp/memwatch.out
+            cp "$OUT/render-$n/canvas-test.mp4" "$OUT/video/remotion-$n.mp4"
+            echo "remotion-$n wall $(awk "BEGIN{printf \"%.1f\", $t1-$t0}") s (includes bundling), machine memory peak $((peak-base)) MB over idle ($base MB idle)" | tee -a "$OUT/logs/walls.txt"
+          }
+          grep -n "const shotStill = true;" "$FC" | tee "$OUT/logs/shotstill-line.txt"
+          r a
+          sed -i 's/const shotStill = true;/const shotStill = false;/' "$FC"
+          grep -q "const shotStill = false;" "$FC"
+          git diff -- "$FC" | tee "$OUT/logs/variant-b.diff"
+          r b
+          git checkout -- "$FC"
+
+      - name: Fetch the rejected AIT-S2 render (produce.yml run 52029971913) for comparison
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          set +e
+          gh run download 52029971913 -R "$GITHUB_REPOSITORY" -n build-AIT-S2-52029971913 -D /tmp/ait
+          f=$(find /tmp/ait -name '*.mp4' -size +1M | grep -v -i thumb | head -1)
+          echo "AIT-S2 file: $f" | tee "$OUT/logs/ait-s2.txt"
+          find /tmp/ait -maxdepth 3 -type f | head -40 >> "$OUT/logs/ait-s2.txt"
+          [ -n "$f" ] && cp "$f" "$OUT/video/openfilm-ait-s2.mp4"
+          exit 0
+
+      - name: Technical QC, motion measurement, repo visual_clean safe-area gate
+        run: |
+          set +e
+          for f in "$OUT"/video/*.mp4; do n=$(basename "$f" .mp4)
+            bash "$B/qc.sh" "$f" "$OUT/qc" "$n" > /dev/null
+            python "$B/motion.py" "$f" "$OUT/motion/$n.json" > "$OUT/motion/$n.txt" 2> "$OUT/motion/$n.overall.txt"
+            python tools/visual-qc/visual_clean.py "$f" --report "$OUT/qc/$n.visual-clean.json" > "$OUT/qc/$n.visual-clean.txt" 2>&1; echo "exit $?" >> "$OUT/qc/$n.visual-clean.txt"
+            echo "== $n"; cat "$OUT/motion/$n.overall.txt"; tail -2 "$OUT/qc/$n.visual-clean.txt"
+          done
+          python3 - <<'PY'
+          import json, os, re, glob
+          out = os.environ["OUT"]; s = {"time": {}, "qc": {}, "motion": {}, "visual_clean": {}}
+          for f in glob.glob(f"{out}/logs/*.time.txt"):
+              t = open(f).read(); g = lambda k: (re.search(k + r":\s*(.+)", t) or [None, None])[1]
+              s["time"][os.path.basename(f)[:-9]] = {"elapsed": g(r"Elapsed \(wall clock\) time \(h:mm:ss or m:ss\)"), "max_rss_kb_largest_process": g(r"Maximum resident set size \(kbytes\)"), "cpu": g("Percent of CPU this job got")}
+          for f in glob.glob(f"{out}/qc/*.qc.json"): s["qc"][os.path.basename(f)[:-8]] = json.load(open(f))
+          for f in glob.glob(f"{out}/motion/*.json"): s["motion"][os.path.basename(f)[:-5]] = json.load(open(f))["overall"]
+          for f in glob.glob(f"{out}/qc/*.visual-clean.txt"): s["visual_clean"][os.path.basename(f)[:-17]] = open(f).read().strip().splitlines()[-3:]
+          s["walls"] = open(f"{out}/logs/walls.txt").read().splitlines()
+          json.dump(s, open(f"{out}/summary.json", "w"), indent=1); print(json.dumps({k: s[k] for k in ("walls", "motion")}, indent=1))
+          PY
+          exit 0
+
+      - name: Peak memory of the whole job tree (cgroup)
+        if: always()
+        run: cat /sys/fs/cgroup/memory.peak 2>/dev/null | tee "$OUT/logs/cgroup-memory-peak.txt" || echo "no cgroup memory.peak"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-remotion-audit-${{ github.run_id }}
+          retention-days: 3
+          path: out/
+
+      - name: Seal outputs (public repo) and push to seven-data
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          set -euo pipefail
+          rm -rf "$OUT"/render-*/vo.mp3
+          bash platform/seven/seal.sh "$OUT" /tmp/sealed "remotion-audit"
+          bash platform/seven/publish-data.sh /tmp/sealed "bench/remotion-audit/${{ github.run_id }}" "bench remotion-audit run ${{ github.run_id }} (sealed)"

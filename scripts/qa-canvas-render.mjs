@@ -8,7 +8,7 @@
  *   node scripts/qa-canvas-render.mjs --out <dir> [--video] [--accent "#1B7A4D"] [--photo entities/people/x.jpg]
  *
  * Writes <dir>/beat-<i>-<pct>.png stills (and <dir>/canvas-test.mp4 with
- * --video, at 0.5 scale) plus <dir>/plan.json. Captions use made-up word
+ * --video, at 0.5 scale or --scale <n>) plus <dir>/plan.json. Captions use made-up word
  * timings (a test plan has no voiceover); everything else is the real path.
  */
 import { bundle } from "@remotion/bundler";
@@ -181,7 +181,7 @@ for (const [i, pct, frame] of process.argv.includes("--video-only") ? [] : shots
 }
 console.log(`stills: ${shots.length} in ${out}`);
 if (process.argv.includes("--video")) {
-  await renderMedia({ serveUrl, composition, codec: "h264", outputLocation: join(out, "canvas-test.mp4"), inputProps: props, scale: 0.5, concurrency: 2, browserExecutable, puppeteerInstance });
+  await renderMedia({ serveUrl, composition, codec: "h264", outputLocation: join(out, "canvas-test.mp4"), inputProps: props, scale: Number(arg("scale", "0.5")), concurrency: 2, browserExecutable, puppeteerInstance });
   console.log(`video: ${join(out, "canvas-test.mp4")}`);
   // The same canvas fields render.js records, so local-audit.cjs --canvas-only can run on it.
   const { canvasManifest } = await import("../src/skills/remotion-render/visual/canvas-layout.js");

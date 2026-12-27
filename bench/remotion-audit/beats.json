@@ -1,0 +1,16 @@
+[
+  { "seconds": 3.4,
+    "text": "The system first detected the pedestrian five point six seconds before impact.",
+    "c": { "visual_type": "COUNTER", "data": { "value": "5.6", "label": "seconds before impact" }, "headline": "First detection", "motion_tier": "medium" } },
+  { "seconds": 3.4,
+    "text": "Its label changed at five point six, five point two, two point six, and one point two seconds.",
+    "c": { "visual_type": "LINE", "data": { "points": [ { "label": "vehicle", "value": "5.6" }, { "label": "other", "value": "5.2" }, { "label": "bicycle", "value": "2.6" }, { "label": "emergency", "value": "1.2" } ] },
+           "headline": "Seconds left at each label", "motion_tier": "medium",
+           "camera_focus": [ { "at_percent": 0.35, "target": "chart" }, { "at_percent": 0.75, "target": "full" } ] } },
+  { "seconds": 3.4,
+    "text": "The federal report states the system detected the pedestrian five point six seconds before impact.",
+    "c": { "visual_type": "DOCUMENT", "data": { "name": "NTSB Highway Accident Report HAR-19/03" },
+           "photo": { "asset": "bench/ntsb-har1903-pv.jpg", "entity": "NTSB HAR-19/03", "kind": "place", "view": "document", "credit": "NTSB HAR-19/03, p. v (public domain)" },
+           "source_credit": "NTSB HAR-19/03, p. v",
+           "headline": "Detected 5.6 seconds before impact", "motion_tier": "medium" } }
+]
