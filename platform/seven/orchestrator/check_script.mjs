@@ -2,7 +2,7 @@
 // Script check for one request, using the Script Writer validator (src/skills/script-writer/validate.js, branch
 // seven/script-writer-validation; the workflow puts a copy next to this file as validate.js when the repo has none).
 // Usage: node check_script.mjs <request.json> <validate.js> <report.json>
-// Accepts both script forms: produce.yml beats[].sentences[] and Script Writer sections[].voiceover.
+// Accepts produce.yml beats[].sentences[], top-level sentences[] (route kits), and Script Writer sections[].voiceover.
 // Pace: request.voice_wpm > channels.json voice_wpm > generic style WPM (flagged unmeasured, as the validator does).
 // Fails (exit 1) on validator errors (Shorts estimated over 35.0 s), an empty script, or a channel/format mismatch.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -24,6 +24,9 @@ if (Array.isArray(script.beats)) {
     voiceover: (b.sentences || []).join(" "),
   }));
   notes.push("script form: beats[].sentences[] (produce.yml)");
+} else if (Array.isArray(script.sentences)) {
+  sections = script.sentences.map((s, i) => ({ id: i === 0 ? "hook" : s.id || `s${i + 1}`, voiceover: typeof s === "string" ? s : s.text || "" }));
+  notes.push("script form: sentences[] (one sentence per line; first is the hook)");
 } else if (Array.isArray(script.sections)) {
   sections = script.sections.map((s) => ({ id: s.id, voiceover: s.voiceover || "" }));
   notes.push("script form: sections[].voiceover (Script Writer)");

@@ -35,7 +35,7 @@
       "additionalProperties": false,
       "required": ["script", "route_spec"],
       "properties": {
-        "script": { "type": "string", "description": "script.json: beats[].sentences[] (produce.yml form) or sections[].voiceover (Script Writer form)" },
+        "script": { "type": "string", "description": "script.json: beats[].sentences[] (produce.yml form), sentences[] (route kits) or sections[].voiceover (Script Writer form)" },
         "evidence": { "type": "string", "description": "evidence.md mapping every claim to a source" },
         "route_spec": {
           "type": "object",
