@@ -271,6 +271,12 @@ function room(ctx, t, d, S, pen, o) {
     ctx.restore();
     dashed(ctx, [[ob.x, cy + 4], thead], 3, AMBER, [10, 12], .8 * gk, eOut(gk));
   }
+  // real attention: an observer who actually looked up gets a blue eye-line to him (the 23%)
+  for (const [i, ob] of OBS.entries()) {
+    const uk = ups[i]; if (uk < .3) continue; const k = clamp((uk - .3) / .7), cy = TY - 1.85 * OU - .95 * OU;
+    ctx.save(); ctx.globalAlpha = k; ctx.strokeStyle = BLUE; ctx.lineWidth = 3.5; ellipse(ctx, ob.x, cy, .62 * OU, .74 * OU); ctx.stroke(); ctx.restore();
+    dashed(ctx, [[ob.x - 10, cy + 6], thead], 4, BLUE, [12, 10], .95, eOut(k));
+  }
   return thead;
 }
 

@@ -17,7 +17,7 @@ env:
   SKILL_REPO: buildwithhanif/claude-animation-skill
   SKILL_SHA: 4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b   # reviewed 2026-12-27 (MIT, Node + @napi-rs/canvas + ffmpeg, no network at render time)
   VOICE: en-US-EmmaNeural
-  RATE: "-2%"
+  RATE: "-8%"
   P: production/seven/dl-s1
 jobs:
   render:
