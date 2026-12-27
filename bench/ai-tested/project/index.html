@@ -45,7 +45,7 @@
   #tileStack { left: 12px; top: 0; }
   #tileStack div { height: 118px; line-height: 118px; font-size: 100px; font-weight: 700; letter-spacing: -.02em; }
   #sensor { left: 72px; top: 548px; font-size: 24px; }
-  .rowlab { left: 72px; font-size: 34px; font-weight: 500; }
+  .rowlab { left: 80px; font-size: 34px; font-weight: 500; }
   .tick { font-size: 24px; left: 0; }
   #axisCap { left: 260px; top: 1322px; font-size: 22px; }
   #impLab { left: 0; top: 724px; font-size: 22px; letter-spacing: .1em; }
@@ -62,7 +62,7 @@
   .gate { width: 6px; height: 44px; background: var(--ink); }
   .conn { height: 3px; background: var(--stroke); transform-origin: 0 50%; }
   #pulse { left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); }
-  #noAlert { left: 400px; top: 572px; width: 600px; font-size: 21px; }
+  #noAlert { left: 400px; top: 498px; width: 600px; font-size: 21px; }
   #payoff { left: 72px; top: 1384px; width: 936px; font-size: 40px; font-weight: 600; }
   #source { left: 72px; top: 1452px; width: 936px; font-size: 19px; line-height: 1.4; }
 </style>
@@ -132,6 +132,7 @@
 
   <!-- D: system diagram -->
   <div id="sceneD" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="abs" id="diagPanel" style="left:56px;top:276px;width:968px;height:340px;background:var(--surface)"></div>
     <div class="abs conn" id="c1" style="left:352px;top:384px;width:48px"></div>
     <div class="abs conn" id="c2" style="left:680px;top:384px;width:48px"></div>
     <div class="abs node" id="n1" style="left:72px;top:300px"><div class="t">Emergency recognized</div><div class="s mono dim">−1.2 s</div></div>
@@ -236,7 +237,7 @@
   const tC = tLift + 0.38;
   tl.fromTo("#sceneC", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, tC);
   tl.fromTo("#rows line", { attr: { x2: X0 } }, { attr: { x2: X1 }, duration: 0.7, stagger: 0.16, ease: "expo.out" }, tC);
-  tl.fromTo(".rowlab", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.16, ease: "expo.out" }, tC + 0.1);
+  tl.fromTo(".rowlab", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.16, ease: "expo.out" }, tC + 0.1);
   coarse.forEach(([e, t], i) => { gsap.set(e, { x: x(t), xPercent: -50 }); tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: 0.2 }, tC + 0.2 + i * 0.03); });
   fine.forEach(([e, t]) => gsap.set(e, { x: x(t), xPercent: -50, opacity: 0 }));
   tl.fromTo(["#axisCap", "#impLab"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, tC + 0.4);
@@ -303,6 +304,7 @@
   // diagram nodes
   const tN1 = C.n12 + 0.35;
   gsap.set("#sceneD", { autoAlpha: 0 }); tl.set("#sceneD", { autoAlpha: 1 }, tN1);
+  tl.fromTo("#diagPanel", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "expo.out" }, tN1 - 0.15);
   tl.fromTo("#n1", { opacity: 0, scale: 0.92, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, tN1);
   tl.fromTo(["#c1", "#c2"], { scaleX: 0 }, { scaleX: 1, duration: 0.35, stagger: 0.15, ease: "expo.out" }, tN1 + 0.35);
   tl.to("#n1", { borderColor: P.accent, duration: 0.2 }, C.emerg);
