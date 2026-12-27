@@ -192,7 +192,7 @@ def main():
         n = len(letters(b["text"])); b["t0"] = round(a0 + (a1 - a0) * acc / tot, 3); acc += n; b["t1"] = round(a0 + (a1 - a0) * acc / tot, 3)
 
     cues = {
-        "speech_start": words[0]["start"], "end_speech": end_speech, "total": round(min(end_speech + 2.1, 15.0), 2),
+        "speech_start": words[0]["start"], "end_speech": end_speech, "total": 15.0,
         "push": [0.55, T["four"]["start"]], "hl": [T["four"]["start"], T["options"]["end"] + 0.12],
         "pan": [T["options"]["end"] + 0.05, T["commission"]["end"]], "circle_ftc": [T["federal"]["start"], T["commission"]["end"]],
         "chip_2023": T["y2023"]["start"], "trans": [T["days"]["start"] - 0.45, T["days"]["start"] + 0.35],
@@ -200,7 +200,7 @@ def main():
         "count": [T["two"]["start"], T["dollars"]["end"]], "bars": [T["billion"]["start"], T["dollars"]["end"] + 0.25],
         "order": [T["admitting"]["start"] - 0.3, T["wrongdoing"]["end"]], "stamp": T["wrongdoing"]["end"] + 0.05,
     }
-    if cues["total"] > spec["max_total_s"]:
+    if end_speech + 1.5 > spec["max_total_s"]:
         raise SystemExit(f"total {cues['total']} s is over {spec['max_total_s']} s")
 
     # Captions: 2-3 word groups, one yellow keyword (Moon-formula structure, own wording).

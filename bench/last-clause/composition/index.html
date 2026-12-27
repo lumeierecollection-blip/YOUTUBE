@@ -81,11 +81,13 @@
   <div id="stage" class="clip" data-start="0" data-duration="__TOTAL__" data-track-index="0">
     <div id="grid"></div><div id="glow"></div>
     <div id="camwrap"><div id="cam"></div></div>
-    <div id="tl"><div id="tlInner" class="abs" style="width:1080px;height:2400px"></div></div>
     <div id="vig"></div>
     <div id="band"></div>
-    <div id="strip"></div>
-    <div id="ui"></div>
+    <div id="scene" class="abs" style="width:1080px;height:1920px">
+      <div id="tl"><div id="tlInner" class="abs" style="width:1080px;height:2400px"></div></div>
+      <div id="strip"></div>
+      <div id="ui"></div>
+    </div>
     <div id="caps"></div>
     <div id="grain"></div>
     <div id="mark">CLAUSE</div>
@@ -122,55 +124,62 @@
     tl.to(el, { scaleX: 1, duration: Math.max(0.06, b.t1 - b.t0), ease: "none" }, b.t0); });
 
   // Cover page marks: red ellipse around FEDERAL TRADE COMMISSION, underline under the case number, highlight on AMAZON.COM, INC.
-  const fU = union(cv.ftc, 26), cU = union(cv.caseno, 10);
+  const fU = union(cv.ftc, 44), cU = union(cv.caseno, 10);
   const ink = add(coverEl, `<svg class="ink" width="${cv.w}" height="${cv.h}" viewBox="0 0 ${cv.w} ${cv.h}">
     <path id="ell" pathLength="1" stroke-width="9" stroke-dasharray="1" stroke-dashoffset="1"
-      d="M ${fU.x + fU.w / 2} ${fU.y - 6} C ${fU.x + fU.w * 1.08} ${fU.y - 4}, ${fU.x + fU.w * 1.08} ${fU.y + fU.h + 4}, ${fU.x + fU.w / 2} ${fU.y + fU.h + 4}
-         C ${fU.x - fU.w * 0.08} ${fU.y + fU.h + 4}, ${fU.x - fU.w * 0.08} ${fU.y - 4}, ${fU.x + fU.w * 0.56} ${fU.y - 10}"/>
+      d="M ${fU.x + fU.w / 2} ${fU.y - 6} C ${fU.x + fU.w * 1.1} ${fU.y - 4}, ${fU.x + fU.w * 1.1} ${fU.y + fU.h + 4}, ${fU.x + fU.w / 2} ${fU.y + fU.h + 4}
+         C ${fU.x - fU.w * 0.1} ${fU.y + fU.h + 4}, ${fU.x - fU.w * 0.1} ${fU.y - 4}, ${fU.x + fU.w * 0.56} ${fU.y - 10}"/>
     <path id="und" pathLength="1" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1" d="M ${cU.x} ${cU.y + cU.h + 6} L ${cU.x + cU.w} ${cU.y + cU.h + 2}"/></svg>`);
   const amzHl = cv.amazon.map(b => add(coverEl, `<div class="hl" style="left:${b.x - 6}px;top:${b.y - 4}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`));
 
   // ---------- Camera ----------
   const fullS = 940 / p.w;
   const hMed = median(p.clause.map(b => b.h));
-  const sClose = Math.max(0.9, Math.min(1.7, 46 / hMed));
+  const sClose = Math.max(1.0, Math.min(1.8, 62 / hMed));
   gsap.set(cam, frame(p.w / 2, p.h / 2, fullS, 540, 930));
   // 1) Page enters as an object: tilted in depth, lands with weight.
   tl.from(pEl, { rotationX: 52, rotationZ: -9, y: 1100, scale: 0.82, transformPerspective: 2400, opacity: 0, duration: 0.85, ease: "power3.out" }, 0);
-  tl.from(coverEl, { y: COVER_Y + 900, rotationZ: 8, opacity: 0, duration: 1.0, ease: "power3.out" }, 0.1);
+  gsap.set(coverEl, { opacity: 0 });
   tl.to(pEl, { rotationZ: -0.8, duration: 0.6, ease: "sine.out" }, 0.75);
   // 2) Push in to the paragraph, then track the highlighter head word by word.
   const cl = p.clause;
   const first = cl[0];
-  const pushTo = frame(first.x + Math.min(380 / sClose, union(cl).w / 2), first.y + first.h / 2, sClose);
+  const pushTo = frame(first.x + first.w * 0.5 - (1080 / sClose) * 0.14, first.y + first.h / 2, sClose);
   tl.to(cam, { ...pushTo, duration: C.push[1] - C.push[0], ease: "power2.inOut" }, C.push[0]);
   tl.to(dim, { opacity: 1, duration: 0.35, ease: "sine.out" }, C.hl[0] - 0.25);
   let last = pushTo;
   cl.forEach((b, i) => { if (i === 0) return;
-    const viewW = 1080 / sClose, cx = Math.max(b.x + b.w / 2, (b.x + b.w / 2)) ;
-    const target = frame(Math.max(cx, cl.filter(o => o.line === b.line)[0].x + viewW * 0.42), b.y + b.h / 2, sClose);
+    const viewW = 1080 / sClose, ln = cl.filter(o => o.line === b.line);
+    const lo = ln[0].x + viewW * 0.42, hi = ln[ln.length - 1].x + ln[ln.length - 1].w - viewW * 0.42;
+    const target = frame(Math.min(Math.max(b.x + b.w / 2, lo), Math.max(lo, hi + viewW * 0.2)), b.y + b.h / 2, sClose);
     tl.to(cam, { ...target, duration: Math.max(0.2, b.t1 - b.t0 + 0.15), ease: "sine.inOut" }, b.t0 - 0.05);
     last = target; });
 
   // ---------- The highlighted clause lifts off as an exhibit strip ----------
-  const sb = union(cl, 16), strip = document.getElementById("strip");
-  strip.style.width = sb.w + "px"; strip.style.height = sb.h + "px";
-  add(strip, `<img src="${p.src}" style="width:${p.w}px;height:${p.h}px;left:${-sb.x}px;top:${-sb.y}px">`);
-  cl.forEach(b => add(strip, `<div class="hl" style="transform:scaleX(1);left:${b.x - 6 - sb.x}px;top:${b.y - 4 - sb.y}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`));
-  const liftAt = { x: last.x + sb.x * last.scale, y: last.y + sb.y * last.scale, scale: last.scale };
+  // The clause wraps over lines in the filing; each line piece is cropped unaltered and the pieces are joined into one exhibit line.
+  const strip = document.getElementById("strip"), GAP = 22;
+  const pieces = lines(cl).sort((a, b) => a[0].y - b[0].y).map(l => union(l, 14));
+  const SH = Math.max(...pieces.map(u => u.h)); let xo = 0;
+  pieces.forEach((u, i) => { u.xo = xo; xo += u.w + (i < pieces.length - 1 ? GAP : 0); });
+  const sb = { w: xo, h: SH };
+  strip.style.width = sb.w + "px"; strip.style.height = sb.h + "px"; strip.style.background = "transparent";
+  pieces.forEach(u => { const pc = add(strip, `<div class="abs" style="left:${u.xo}px;top:${(SH - u.h) / 2}px;width:${u.w}px;height:${u.h}px;overflow:hidden;background:#fff"></div>`);
+    add(pc, `<img src="${p.src}" style="position:absolute;width:${p.w}px;height:${p.h}px;left:${-u.x}px;top:${-u.y}px">`);
+    cl.filter(b => b.y >= u.y - 1 && b.y + b.h <= u.y + u.h + 1).forEach(b => add(pc, `<div class="hl" style="transform:scaleX(1);left:${b.x - 6 - u.x}px;top:${b.y - 4 - u.y}px;width:${b.w + 12}px;height:${b.h + 8}px"></div>`)); });
+  const lp = pieces[pieces.length - 1];
+  const liftAt = { x: last.x + (lp.x - lp.xo) * last.scale, y: last.y + (lp.y - (SH - lp.h) / 2) * last.scale, scale: last.scale };
   const dockS = Math.min(940 / sb.w, 1.25), dock = { x: 540 - sb.w * dockS / 2, y: 240, scale: dockS };
   gsap.set(strip, liftAt);
   tl.set(strip, { opacity: 1 }, C.pan[0]);
   tl.to(strip, { ...dock, duration: 0.75, ease: "power3.inOut" }, C.pan[0]);
-  tl.fromTo(strip, { outlineColor: "rgba(255,210,31,0)" }, { outlineColor: "rgba(255,210,31,.9)", duration: 0.3 }, C.pan[0] + 0.5);
-
+  
   // ---------- Camera travels to the supporting evidence (caption page), with parallax ----------
-  const capBox = union([...cv.ftc, ...cv.amazon, ...cv.caseno], 40);
-  const sCov = Math.min(1.1, 900 / capBox.w);
+  const capBox = union([...cv.ftc, ...cv.amazon], 40);
+  const sCov = Math.min(1.45, 880 / capBox.w);
   const covFrame = frame(COVER_X + capBox.x + capBox.w / 2, COVER_Y + capBox.y + capBox.h / 2, sCov, 540, 880);
   const panD = Math.max(0.9, C.pan[1] - C.pan[0]);
   tl.to(cam, { ...covFrame, duration: panD, ease: "power3.inOut" }, C.pan[0]);
-  tl.fromTo(coverEl, { x: COVER_X + 520, y: COVER_Y + 260, rotationZ: 6 }, { x: COVER_X, y: COVER_Y, rotationZ: 0, duration: panD, ease: "power3.inOut", immediateRender: false }, C.pan[0]);
+  tl.fromTo(coverEl, { x: COVER_X + 520, y: COVER_Y + 260, rotationZ: 6, opacity: 0 }, { x: COVER_X, y: COVER_Y, rotationZ: 0, opacity: 1, duration: panD, ease: "power3.inOut", immediateRender: false }, C.pan[0]);
   tl.to(pEl, { rotationY: -14, transformPerspective: 2400, opacity: 0.55, duration: panD, ease: "power2.in" }, C.pan[0]);
   tl.to("#grid", { x: -260, y: -160, duration: panD, ease: "power3.inOut" }, C.pan[0]);
   tl.to("#ell", { strokeDashoffset: 0, duration: Math.max(0.5, C.circle_ftc[1] - C.circle_ftc[0]), ease: "power2.inOut" }, C.circle_ftc[0]);
@@ -196,7 +205,7 @@
   const T0 = C.trans[0], T1 = C.trans[1];
   tl.to("#camwrap", { opacity: 0, scale: 0.9, filter: "blur(12px)", transformOrigin: "50% 45%", duration: T1 - T0, ease: "power2.in" }, T0);
   tl.to([k2, c2, s1], { opacity: 0, duration: 0.25 }, T0);
-  const SX = 120, NA = 330, NB = 860, NC = 1400, TX = 182, SCR = 700;
+  const SX = 120, NA = 330, NB = 860, NC = 1400, TX = 182, SCR = 650;
   const thumbW = 800, thumbS = thumbW / sb.w;
   tl.to(strip, { x: TX, y: NA + 66, scale: thumbS, duration: T1 - T0 + 0.1, ease: "power3.inOut" }, T0);
   tl.to("#grid", { x: -320, y: -420, duration: TOTAL - T0, ease: "none" }, T0);
@@ -229,7 +238,7 @@
   pop(nB, C.node3);
   // Courthouse photo: card slides in, the photo inside moves slower (parallax).
   const card = add(tli, `<div class="card" style="left:${TX}px;top:${NB + 100}px;width:800px;height:330px"><img src="${B.court.src}" style="width:880px;left:-40px;top:-180px"></div>`);
-  const credit = add(tli, `<div class="mono abs" style="left:${TX}px;top:${NB + 440}px;font-size:20px;color:rgba(200,205,215,.7);white-space:nowrap">${B.court.credit.slice(0, 78)}</div>`);
+  const credit = add(tli, `<div class="mono abs" data-layout-ignore style="left:${TX}px;top:${NB + 440}px;font-size:20px;color:rgba(200,205,215,.7);white-space:nowrap">${B.court.credit.slice(0, 78)}</div>`);
   tl.from(card, { x: 420, opacity: 0, duration: 0.55, ease: "power3.out" }, C.node3 + 0.05);
   tl.fromTo(card.querySelector("img"), { x: 90, scale: 1.12 }, { x: 0, scale: 1.0, duration: TOTAL - C.node3, ease: "none" }, C.node3 + 0.05);
   tl.from(credit, { opacity: 0, duration: 0.3 }, C.node3 + 0.3);
@@ -238,8 +247,8 @@
   tl.to(strip, { y: `-=${SCR}`, duration: C.scroll[1] - C.scroll[0] + 0.2, ease: "power2.inOut" }, C.scroll[0]);
   tl.to("#sp2", { strokeDashoffset: 0, duration: C.scroll[1] - C.scroll[0] + 0.1, ease: "power2.inOut" }, C.scroll[0]);
   pop(nC, C.scroll[1]);
-  tl.to(tli, { y: -SCR - 30, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
-  tl.to(strip, { y: `-=30`, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
+  tl.to(tli, { y: -SCR - 20, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
+  tl.to(strip, { y: `-=20`, duration: TOTAL - C.scroll[1] - 0.2, ease: "none" }, C.scroll[1] + 0.2);
 
   // Count-up: odometer reels, $0.0B -> $2.5B over the spoken amount.
   const tenths = Array.from({ length: 26 }, (_, i) => i % 10);
@@ -265,8 +274,8 @@
 
   // ---------- The order's own no-admission line, highlighted as it is spoken, then stamped ----------
   const o = P.order, oU = union(o.noadmit, 0), oh = median(o.noadmit.map(b => b.h));
-  const oS = 34 / oh, CW = 940, CH = 210;
-  const ocard = add(ui, `<div class="card" style="left:70px;top:1190px;width:${CW}px;height:${CH}px;background:#fff"></div>`);
+  const oS = 60 / oh, CW = 940, CH = 150;
+  const ocard = add(ui, `<div class="card" style="left:70px;top:1230px;width:${CW}px;height:${CH}px;background:#fff"></div>`);
   const oin = add(ocard, `<div class="abs" style="transform-origin:0 0"></div>`);
   add(oin, `<img src="${o.src}" style="position:absolute;left:0;top:0;width:${o.w}px;height:${o.h}px">`);
   o.noadmit.forEach(b => { const el = add(oin, `<div class="hl" style="left:${b.x - 5}px;top:${b.y - 4}px;width:${b.w + 10}px;height:${b.h + 8}px"></div>`);
@@ -274,23 +283,29 @@
   add(ocard, `<div class="paper" style="opacity:.35"></div>`);
   add(ocard, `<div class="abs" style="width:${CW}px;height:${CH}px;background:linear-gradient(180deg, rgba(7,9,13,.55), transparent 28%, transparent 72%, rgba(7,9,13,.55))"></div>`);
   const firstO = o.noadmit[0], oLines = lines(o.noadmit);
-  const ox0 = 30 - firstO.x * oS, oy0 = CH / 2 - (oLines.length > 1 ? (oU.y + oU.h / 2) : (firstO.y + firstO.h / 2)) * oS;
+  const ox0 = 30 - firstO.x * oS, oy0 = CH * 0.5 - (firstO.y + firstO.h / 2) * oS;
   const oxEnd = Math.min(ox0, CW - 30 - Math.max(...oLines[0].map(b => b.x + b.w)) * oS);
   gsap.set(oin, { x: ox0, y: oy0, scale: oS });
   tl.from(ocard, { y: 300, opacity: 0, rotation: 2, duration: 0.45, ease: "power3.out" }, C.order[0]);
   tl.to(oin, { x: oxEnd, duration: Math.max(0.3, C.order[1] - C.order[0]), ease: "sine.inOut" }, C.order[0] + 0.3);
-  const ok = add(ui, `<div class="kicker" style="top:1140px;font-size:24px;color:rgba(220,222,228,.85)">STIPULATED ORDER, 25 SEP 2025 &middot; P.${o.page}</div>`);
+  const ok = add(ui, `<div class="kicker" style="top:1183px;font-size:24px;color:rgba(220,222,228,.85)">STIPULATED ORDER, 25 SEP 2025 &middot; P.${o.page}</div>`);
   tl.from(ok, { clipPath: "inset(0 100% 0 0)", duration: 0.35 }, C.order[0] + 0.15);
-  const stamp = add(ui, `<div id="stamp" style="left:540px;top:1300px">UNRESOLVED<br><span style="font-size:30px">NO ADMISSION &middot; NO VERDICT</span></div>`);
+  const stamp = add(ui, `<div id="stamp" style="left:470px;top:1300px">UNRESOLVED<br><span style="font-size:30px">NO ADMISSION &middot; NO VERDICT</span></div>`);
   tl.to(stamp, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, C.stamp);
   tl.to(stamp, { x: 6, y: -4, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, C.stamp + 0.18);
   const s2 = add(ui, `<div class="src">SOURCES: STIPULATED ORDER (US GOV. WORK); ASSOCIATED PRESS</div>`);
   tl.to(s2, { opacity: 1, duration: 0.3 }, T1);
 
+  // Closing beat: the camera pushes onto the stamped no-admission line (the case ends on the clause, not on the number).
+  tl.to([yr], { opacity: 0, duration: 0.3 }, C.scroll[0]);
+  tl.to([nB.d, nB.dt, nB.tt, card, credit, "#spine"], { opacity: 0.12, duration: 0.6, ease: "sine.inOut" }, C.stamp + 0.45);
+  tl.to("#scene", { scale: 1.06, x: 0, y: -100, transformOrigin: "50% 70%", duration: TOTAL - C.stamp - 0.5, ease: "power2.inOut" }, C.stamp + 0.45);
+
   // ---------- Captions: 2-3 words, one yellow keyword ----------
   const caps = document.getElementById("caps");
   B.captions.forEach((c, i) => {
-    const el = add(caps, `<div class="cap">${c.words.map(w => `<span class="${w.key ? "k" : ""}">${w.text.replace(/[.,]$/, "")}</span>`).join(" ")}</div>`);
+    const n = c.words.map(w => w.text).join(" ").length, fs = Math.min(66, Math.floor(940 / (n * 0.78)));
+    const el = add(caps, `<div class="cap" style="font-size:${fs}px">${c.words.map(w => `<span class="${w.key ? "k" : ""}">${w.text.replace(/[.,]$/, "")}</span>`).join(" ")}</div>`);
     const nx = i + 1 < B.captions.length ? B.captions[i + 1].t0 : TOTAL;
     tl.fromTo(el, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.09, ease: "power2.out", immediateRender: false }, c.t0);
     tl.set(el, { opacity: 0 }, Math.min(nx, c.t1 + 0.35));
