@@ -5,7 +5,7 @@ No other voice is ever substituted: if every rate fails, the step fails (no sile
 Writes OUT/voice.mp3 (loudness-normalised to -18 LUFS, -1.5 dBTP) and OUT/words.json.
 Usage: voice.py narration.json OUT
 """
-import asyncio, json, pathlib, subprocess, sys
+import asyncio, json, pathlib, subprocess, sys, time
 
 
 async def synth(text, voice, rate, mp3):
@@ -32,7 +32,16 @@ def main(cfg_path, out):
         parts = []
         for i, s in enumerate(cfg["sentences"]):
             m = out / f"s{i}.mp3"
-            ws = asyncio.run(synth(s, cfg["voice"], rate, m))
+            for k in range(6):  # the free endpoint drops connections at times; retry the SAME voice, never another
+                try:
+                    ws = asyncio.run(synth(s, cfg["voice"], rate, m))
+                    if ws:
+                        break
+                except Exception as e:  # noqa: BLE001
+                    print(f"edge-tts attempt {k + 1} failed: {e}", file=sys.stderr)
+                time.sleep(6 * (k + 1))
+            else:
+                raise SystemExit("edge-tts unavailable after 6 attempts; no other voice is substituted")
             p = out / f"s{i}.wav"  # decode once, so durations and joins are sample-exact (no mp3 padding drift)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(m), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(p)], check=True)
             dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]).decode())
