@@ -265,7 +265,7 @@
       <div class="abs mono dim" style="left:${X0}px;top:${yBot + 64}px;font-size:22px">${HF.esc(s.axis_caption || "")}</div>
       <div class="abs mono" style="left:${x(T1)}px;top:${yTop - 76}px;font-size:22px;letter-spacing:.1em;transform:translateX(-100%)">${HF.esc(s.end_label || "")}</div>
       <div class="abs c-head sHead" style="left:0;top:${yTop - 30}px;height:${yBot - yTop + 30}px"></div><div class="abs c-dot sDot"></div>
-      ${(s.markers || []).map((m, j) => `<div class="abs c-em mono sm${j}" style="left:${x(m.t) + 14}px;top:${yTop - 36 + (j % 2) * 34}px">${m.label}</div><div class="abs smk${j}" style="left:${x(m.t) - 1.5}px;top:${yTop - 30}px;width:3px;height:${yBot - yTop + 30}px;background:var(--ink);transform-origin:50% 100%"></div>`).join("")}
+      ${(s.markers || []).map((m, j) => `<div class="abs c-em mono sm${j}" style="left:${x(m.t) + (m.side === "left" ? -14 : 14)}px;top:${yTop - 36 + (j % 2) * 40}px;">${m.label}</div><div class="abs smk${j}" style="left:${x(m.t) - 1.5}px;top:${yTop - 30}px;width:3px;height:${yBot - yTop + 30}px;background:var(--ink);transform-origin:50% 100%"></div>`).join("")}
       ${(s.notes || []).map((n, j) => `<div class="abs hnote sn${j}" style="left:${A.x0}px;width:${A.cw}px;top:${oy + 1384 + j * 50}px">${n.html}</div>`).join("")}
       ${s.source ? `<div class="abs mono dim sSrc" style="left:${A.x0}px;top:${oy + 1384 + (s.notes || []).length * 50 + 16}px;font-size:19px">${HF.esc(s.source)}</div>` : ""}`;
     const q = (c) => root.querySelector(c), qa = (c) => root.querySelectorAll(c), tC = s.start;
@@ -287,11 +287,14 @@
         tl.fromTo(dot, { x: x(a0), y: y(vAt(a0)) }, { x: x(a1), y: y(vAt(a1)), duration: dd, ease: "none", immediateRender: false }, s0);
         tl.fromTo(q(".sRev"), { attr: { width: x(a0) } }, { attr: { width: x(a1) }, duration: dd, ease: "none", immediateRender: false }, s0);
         tl.fromTo(ro, { textContent: Math.round(vAt(a0)) }, { textContent: Math.round(vAt(a1)), snap: { textContent: 1 }, duration: dd, ease: "none", immediateRender: false }, s0); } }
-    (s.markers || []).forEach((m, j) => { tl.fromTo(q(".smk" + j), { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "expo.out" }, m.at);
+    (s.markers || []).forEach((m, j) => { if (m.side === "left") gsap.set(q(".sm" + j), { xPercent: -100 });
+      tl.fromTo(q(".smk" + j), { scaleY: 0 }, { scaleY: 1, duration: 0.45, ease: "expo.out" }, m.at);
       tl.fromTo(q(".sm" + j), { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, m.at + 0.2); });
     (s.bands || []).forEach((b, j) => tl.to(qa(".sband")[j], { opacity: 0.14, duration: 0.3 }, b.at));
     (s.notes || []).forEach((n, j) => tl.fromTo([q(".sn" + j), ...(j === 0 && q(".sSrc") ? [q(".sSrc")] : [])], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, n.at));
     if (s.drift) tl.fromTo(root, { scale: 1 }, { scale: 1.03, transformOrigin: "8% 40%", duration: Math.max(1, s.end - tC), ease: "none" }, tC);
+    // clear the top of the frame (title, readout, notes) so a diagram can sit above the plot, as the AI Tested final does
+    if (s.clear_top_at != null) tl.to([q(".c-title"), q(".c-sub"), q(".c-lab"), ro.parentElement, ...qa(".hnote"), q(".sSrc")].filter(Boolean), { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, s.clear_top_at);
     HF.store[s.id] = { marker: { x: x(T1), y: yTop } };
     tl.to(root, { opacity: 0, y: 50, filter: "blur(10px)", duration: 0.35, ease: "power2.in" }, s.end);
   }

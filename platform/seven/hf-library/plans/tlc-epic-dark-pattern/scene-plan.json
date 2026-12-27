@@ -357,7 +357,7 @@
    "sources": [
     "order"
    ],
-   "visual": "caption page: the Commission circled, docket underlined, Epic highlighted",
+   "visual": "caption page: the Commission circled in red ink, then Epic highlighted; docket and date on the chip",
    "start": "b:b3-0.35",
    "page": {
     "doc": "order",
@@ -371,8 +371,7 @@
     {
      "op": "frame",
      "phrases": [
-      "ftc",
-      "epic"
+      "ftc"
      ],
      "pad": 40,
      "max_scale": 1.45,
@@ -382,20 +381,27 @@
      "dur": 1.0
     },
     {
+     "op": "frame",
+     "phrases": [
+      "epic"
+     ],
+     "pad": 40,
+     "max_scale": 1.45,
+     "fit": 880,
+     "sy": 880,
+     "at": "w:alleged-0.3",
+     "dur": 0.6
+    },
+    {
      "op": "drift",
-     "dx": -24,
-     "dy": -30,
-     "zoom": 1.035,
-     "at": "scene:s+1.0",
+     "dx": -20,
+     "dy": -24,
+     "zoom": 1.03,
+     "at": "w:alleged+0.3",
      "until": "scene:e"
     }
    ],
    "ink": [
-    {
-     "kind": "underline",
-     "phrase": "docket",
-     "at": "w:2023"
-    },
     {
      "kind": "ellipse",
      "phrase": "ftc",
@@ -548,8 +554,8 @@
     "order"
    ],
    "visual": "¶47 lifts off as an exhibit strip; order issued 13 Mar 2023; odometer to $245M; the no-admission line; UNRESOLVED stamp",
-   "start": "b:b5-0.45",
-   "entry_dur": 0.8,
+   "start": "w:charge@b4:e+0.1",
+   "entry_dur": 0.7,
    "lift": {
     "scene": "s6",
     "highlight": 0,
@@ -564,13 +570,12 @@
     },
     {
      "date": "13 MAR 2023",
-     "title": "COMPLAINT AND ORDER ISSUED",
-     "at": "w:agreed@b5",
-     "spine_from": "b:b5+0.35"
+     "title": "ORDER ISSUED",
+     "at": "b:b5+0.1"
     },
     {
      "date": "ORDER, PART III",
-     "title": "MONETARY RELIEF",
+     "title": "PAYMENT",
      "red": true,
      "chip": {
       "text": "ORDERED",
@@ -579,8 +584,8 @@
     }
    ],
    "scroll": {
-    "from": "w:pay@b5",
-    "to": "w:hundred@b5:e"
+    "from": "w:agreed@b5",
+    "to": "w:pay@b5:e"
    },
    "counter": {
     "prefix": "$",
@@ -589,7 +594,7 @@
     "steps": [
      {
       "to": 245,
-      "from": "w:two@b5-0.1",
+      "from": "w:two@b5",
       "until": "w:dollars@b5:e"
      }
     ]

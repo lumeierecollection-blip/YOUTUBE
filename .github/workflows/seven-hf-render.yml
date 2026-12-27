@@ -66,8 +66,9 @@ jobs:
           pip install -q "edge-tts>=7" numpy pymupdf soundfile jsonschema pillow opencv-python-headless rapidocr onnxruntime
           mkdir -p work/out
           echo "$(sha256sum $L/vendor/gsap-3.15.0.min.js | cut -c1-64)" | grep -qx 92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb || { echo "vendored GSAP hash mismatch"; exit 1; }
-          ENGINE=$(python3 -c "import json;print(json.load(open('$P/script.json'))['voice']['engine'])" 2>/dev/null || echo none)
-          echo "ENGINE=$ENGINE" >> "$GITHUB_ENV"
+          SCRIPT=$(python3 -c "import json,os;print(os.path.normpath(os.path.join('$P', json.load(open('$P/scene-plan.json')).get('script','script.json'))))")
+          ENGINE=$(python3 -c "import json;print(json.load(open('$SCRIPT'))['voice']['engine'])" 2>/dev/null || echo none)
+          echo "ENGINE=$ENGINE" >> "$GITHUB_ENV"; echo "SCRIPT=$SCRIPT" >> "$GITHUB_ENV"
       - name: Kokoro (only for plans whose locked voice is Kokoro)
         if: env.ENGINE == 'kokoro'
         run: |
@@ -75,7 +76,7 @@ jobs:
           pip install --quiet "kokoro==0.9.4" soundfile numpy "torch==2.5.1" "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Narration with word timing (voice.py; UNVERIFIED until the owner listens)
         if: env.ENGINE != 'none'
-        run: set -o pipefail; python $L/tools/voice.py $P/script.json work/voice 2>&1 | tee work/out/voice-log.txt
+        run: set -o pipefail; python $L/tools/voice.py $SCRIPT work/voice 2>&1 | tee work/out/voice-log.txt
       - name: Assets measured from their sources (prep.py)
         run: |
           [ "$MODE" = prep ] && export PREP_DUMP=1

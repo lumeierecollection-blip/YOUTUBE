@@ -66,7 +66,7 @@ def main():
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", V, "-frames:v", "1", "-q:v", "3", str(out / "frames" / f"{s['id']}-{t:.1f}.jpg")])
     rep = {"pass": ok, "format": fmt, "gates": G, "lra": float(LRA.group(1)) if LRA else None,
            "shared_technical_gates": {"exit": shared.returncode, "report": "gates.json"},
-           "visual_clean": {"exit": vc.returncode, "summary": {k: vcj.get(k) for k in ("pass", "persistent_hard_edges", "text_safe_area", "black_segments")} if isinstance(vcj, dict) else None,
+           "visual_clean": {"exit": vc.returncode, "summary": dict(pass_=vcj.get("pass"), **{k: (vcj.get("checks", {}).get(k) or {}).get("pass") for k in ("persistent_hard_edges", "text_safe_area", "black_segments")}) if isinstance(vcj, dict) else None,
                             "note": "text_safe_area counts any OCR text near the frame edge, including document text inside full-bleed filing pages (as on the approved TLC final)"}}
     (out / "qc.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps({"pass": ok, **{k: (g["value"], g["pass"]) for k, g in G.items()}, "shared_gates_exit": shared.returncode, "visual_clean_exit": vc.returncode}, indent=1))

@@ -173,7 +173,11 @@ def commons(k, a, out, prov):
     titles = list(a.get("titles", []))
     if a.get("search"):  # Commons file search (namespace 6); the first result with a free licence is used, and its licence re-read below
         q = urllib.parse.urlencode({"action": "query", "list": "search", "srsearch": a["search"], "srnamespace": 6, "srlimit": 20, "format": "json"})
-        js = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
+        for i in range(6):  # CirrusSearch answers "too busy" at times: wait and ask again
+            js = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
+            if "query" in js or "too-busy" not in str(js.get("error", {}).get("code", "")):
+                break
+            print(f"commons search busy, retry in {20 * (i + 1)} s", file=sys.stderr); time.sleep(20 * (i + 1))
         if "query" not in js:
             raise SystemExit(f"Commons search refused: {str(js)[:300]}")
         found = [r["title"] for r in js["query"]["search"]]

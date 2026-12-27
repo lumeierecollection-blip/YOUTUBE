@@ -189,9 +189,9 @@
    "sources": [
     "har2001"
    ],
-   "visual": "recorded speed for the last 10 s (table 3): the dip, then the climb to 71 mph after the lead car is gone",
+   "visual": "recorded speed for the last 10 s (table 3): the dip, then the climb to 71 mph after the lead car is gone; stays under the safety-system diagram during s3",
    "start": "b:s1:e+0.35",
-   "end": "b:s3-0.35",
+   "end": "b:s4-0.35",
    "title": "What the Tesla's speed did",
    "subtitle": "Carlog data · NTSB table 3, p. 67",
    "readout_label": "SPEED",
@@ -284,7 +284,8 @@
     {
      "t": -5.9,
      "label": "<b>−5.9 s</b> Autosteer turns left",
-     "at": "scene:s+0.9"
+     "at": "scene:s+0.9",
+     "side": "left"
     },
     {
      "t": -3.9,
@@ -301,12 +302,13 @@
    ],
    "notes": [
     {
-     "html": "Lead car gone: cruise control heads for its set <span class=\"acc\">75 mph</span>.",
+     "html": "No lead car: it accelerates toward its set <span class=\"acc\">75 mph</span>.",
      "at": "w:cruise@s2"
     }
    ],
    "source": "NTSB HAR-20/01, p. 6; table 3, p. 67",
-   "drift": true
+   "drift": true,
+   "clear_top_at": "b:s3-0.4"
   },
   {
    "id": "D",
@@ -404,6 +406,10 @@
     "at": "w:ahead@s3",
     "x": 72,
     "until": "b:s4-0.3"
+   },
+   "drift": {
+    "from": "b:s3-0.35",
+    "until": "b:s4-0.35"
    }
   },
   {

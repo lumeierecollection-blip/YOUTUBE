@@ -246,7 +246,9 @@
       if (nodes[2].chip) chip(TX + (nodes[2].chip.dx != null ? nodes[2].chip.dx : 450), NC + 28, nodes[2].chip, nodes[2].chip.at != null ? nodes[2].chip.at : nCt + 0.3);
     }
     // ---- odometer: each step rolls the lowest digit continuously; higher digits step at each carry ----
-    if (s.counter) odometer(tli, s.counter, TX - 8, NC + 96);
+    if (s.counter) { const ready = nodes[2] && scr0 != null ? scr0 + scrD - 0.2 : -1;
+      const steps = s.counter.steps.map(st => (st.from < ready ? { ...st, from: ready, until: Math.max(st.until, ready + 0.6) } : st));
+      odometer(tli, { ...s.counter, steps }, TX - 8, NC + 96); }
     if (s.bar) { const BY = NC + 330, BW = W - 280, tot = s.bar.parts.reduce((a, p) => a + p.value, 0); let x = TX;
       s.bar.parts.forEach((p, j) => { const w = BW * p.value / tot - (j ? 6 : 0);
         const b = add(tli, `<div class="bar" style="left:${x}px;top:${BY}px;width:${w}px;background:var(--${p.color === "ink" ? "ink" : "red"})"></div>`);
@@ -262,11 +264,14 @@
       add(ocard, `<div class="paper" style="opacity:.35"></div>`);
       add(ocard, `<div class="abs" style="width:${CW}px;height:${CH}px;background:linear-gradient(180deg, rgba(7,9,13,.55), transparent 28%, transparent 72%, rgba(7,9,13,.55))"></div>`);
       const f0 = bs[0], oL = lines(bs), ox0 = 30 - f0.x * oS, oy0 = CH * 0.5 - (f0.y + f0.h / 2) * oS;
-      const oxEnd = Math.min(ox0, CW - 30 - Math.max(...oL[0].map(b => b.x + b.w)) * oS);
       gsap.set(oin, { x: ox0, y: oy0, scale: oS });
       const a = e.at != null ? e.at : e.from - 0.3;
       tl.from(ocard, { y: 300, opacity: 0, rotation: 2, duration: 0.45, ease: "power3.out" }, a);
-      tl.to(oin, { x: oxEnd, duration: Math.max(0.3, e.to - a), ease: "sine.inOut" }, a + 0.3);
+      // read line by line: pan along each printed line while it is highlighted, then drop to the next line
+      oL.forEach((ln, j) => { const lx0 = 30 - ln[0].x * oS, ly = CH * 0.5 - (ln[0].y + ln[0].h / 2) * oS;
+        const lxEnd = Math.min(lx0, CW - 30 - Math.max(...ln.map(b => b.x + b.w)) * oS), lt0 = ln[0].t0, lt1 = ln[ln.length - 1].t1;
+        if (j > 0) tl.to(oin, { x: lx0, y: ly, duration: 0.25, ease: "power2.inOut" }, lt0 - 0.2);
+        tl.to(oin, { x: lxEnd, duration: Math.max(0.3, (j === oL.length - 1 ? e.to : lt1) - (j === 0 ? a + 0.3 : lt0 + 0.05)), ease: "sine.inOut" }, j === 0 ? a + 0.3 : lt0 + 0.05); });
       ok = add(ui, `<div class="kicker" style="top:${L.tlc.card_y - 47}px;font-size:24px;color:rgba(220,222,228,.85)">${HF.fmt(e.kicker || "", { page: pg.page })}</div>`);
       tl.from(ok, { clipPath: "inset(0 100% 0 0)", duration: 0.35 }, a + 0.15);
     }
