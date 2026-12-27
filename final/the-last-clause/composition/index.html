@@ -162,9 +162,13 @@
   const il0 = s7.iliad[0];
   tl.to(cam, { ...startFrame(SH.p7.page, il0, sA), duration: C.push[1] - C.push[0], ease: "power2.inOut" }, C.push[0]);
   dimOn(SH.p7.page, [s7.iliad, s7.war], C.push[1] - 0.3, C.s2);
-  const warA = [{ ...il0, t0: C.war[0] - 0.3, t1: C.war[0] }, ...s7.war];
+  // Track "long, arduous Trojan" on the name's line, then settle on a frame that holds the taped name and "War." together.
+  const warLast = s7.war[s7.war.length - 1];
+  const warA = [{ ...il0, t0: C.war[0] - 0.3, t1: C.war[0] }, ...s7.war.filter(b => b.line === il0.line && b !== warLast)];
   hlOn(SH.p7.page, s7.war);
   trackWords(SH.p7.page, warA, sA);
+  const unionFrame = (k, bs, s, sy = 900) => { const u = union(bs, 20); return frame(W[k].X + u.x + u.w / 2, W[k].Y + u.y + u.h / 2, Math.min(s, 960 / u.w), 540, sy); };
+  tl.to(cam, { ...unionFrame(SH.p7.page, [il0, warLast], sA), duration: Math.max(0.35, Math.min(0.6, C.s2 - warLast.t0)), ease: "power2.inOut" }, Math.min(warLast.t0, C.s2 - 0.35));
   labels(`FTC AMENDED COMPLAINT &middot; ${para(s7.para, SH.p7.page)}`, `<span class="chip">ALLEGED</span>`, 0.6, C.s2, C.push[1]);
   srcLine(SRC_C, 0.6, null);
 
@@ -330,12 +334,15 @@
   dimOn(SH.p7.page, [s7.iliad, s7.war], B0 + 0.2, null);
   tapes[SH.p7.page].forEach((tp, i) => tl.to(tp, { x: 240 + i * 30, y: -150, rotation: 32, opacity: 0, duration: 0.32, ease: "power3.in" }, C.iliad[0] - 0.06));
   hlOn(SH.p7.page, s7.ilhl);
-  const tU = union(s7.trojan, 4);
-  add(A.el, `<svg class="ink" width="${pA.w}" height="${pA.h}" viewBox="0 0 ${pA.w} ${pA.h}"><path id="tund" pathLength="1" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1"
-    d="M ${tU.x} ${tU.y + tU.h + 8} L ${tU.x + tU.w} ${tU.y + tU.h + 4}"/></svg>`);
-  const trF = trackWords(SH.p7.page, [{ ...il0, t0: C.iliad[1], t1: C.iliad[1] + 0.1 }, ...s7.trojan.map((b, i) => ({ ...b, t0: C.trojan[0] - 0.25 + i * 0.25, t1: C.trojan[0] + i * 0.25 }))], sS);
-  tl.to("#tund", { strokeDashoffset: 0, duration: Math.max(0.4, C.trojan[1] - C.trojan[0]), ease: "power2.inOut" }, C.trojan[0]);
-  tl.to(cam, { x: "-=18", y: "-=22", scale: sS * 1.04, duration: Math.max(0.4, TOTAL - C.trojan[1]), ease: "sine.inOut" }, C.trojan[1] + 0.1);
+  // Underline "Trojan" and "War." line by line (the phrase wraps in the filing).
+  add(A.el, `<svg class="ink" width="${pA.w}" height="${pA.h}" viewBox="0 0 ${pA.w} ${pA.h}">${lines(s7.trojan).map((l, i) => { const u = union(l, 4);
+    return `<path class="tund" id="tund${i}" pathLength="1" stroke-width="8" stroke-dasharray="1" stroke-dashoffset="1" d="M ${u.x} ${u.y + u.h + 8} L ${u.x + u.w} ${u.y + u.h + 4}"/>`; }).join("")}</svg>`);
+  // After the reveal, pull back to the whole sentence: the name, Homer's epic and the war, highlighted together.
+  const pullAt = Math.min(C.iliad[1] + 0.35, C.trojan[0] - 0.9);
+  const whole = unionFrame(SH.p7.page, s7.sentence, sS, 860);
+  tl.to(cam, { ...whole, duration: 0.9, ease: "power2.inOut" }, pullAt);
+  lines(s7.trojan).forEach((l, i) => tl.to(`#tund${i}`, { strokeDashoffset: 0, duration: Math.max(0.3, (C.trojan[1] - C.trojan[0]) / 2), ease: "power2.inOut" }, C.trojan[0] + i * (C.trojan[1] - C.trojan[0]) / 2));
+  tl.to(cam, { x: whole.x - (whole.scale * 0.04) * 520, y: whole.y - (whole.scale * 0.04) * 860, scale: whole.scale * 1.04, duration: Math.max(0.4, TOTAL - pullAt - 0.9), ease: "sine.inOut" }, pullAt + 0.9);
   labels(`FTC AMENDED COMPLAINT &middot; ${para(s7.para, SH.p7.page)}`, `<span class="chip">ALLEGED</span> <span class="chip ghost">AMAZON'S INTERNAL NAME</span>`, B0 + 0.3, null, C.iliad[0] + 0.1);
   srcLine(SRC_C, B1, null);
 

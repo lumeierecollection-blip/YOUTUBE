@@ -32,7 +32,7 @@ def doc_strip(assets, width_src):
     # Window: the line holding "Iliad", centred on it.
     lh = y1 - y0
     left = max(0, int(cx - width_src * 0.42)); right = min(crop.width, left + width_src); left = max(0, right - width_src)
-    top = max(0, int(y0 - lh * 1.4)); bottom = min(crop.height, int(y1 + lh * 1.4))
+    top = max(0, int(y0 - lh * 0.75)); bottom = min(crop.height, int(y1 + lh * 0.75))
     return crop.crop((left, top, right, bottom))
 
 

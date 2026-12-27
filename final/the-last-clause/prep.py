@@ -282,7 +282,7 @@ def main():
         # Shot 1 (b1): para. 7 page enters, push to the taped name, then the war phrase.
         "push": [0.5, max(1.2, S("long") - 0.2)], "war": [S("long"), E("war")],
         # Shot 2 (b2): Prime's own description and price.
-        "s2": S("prime2") - 0.35, "paid": S("paid"), "renew": [S("renews"), E("cancel1")],
+        "s2": S("prime2") - 0.15, "paid": S("paid"), "renew": [S("renews"), E("cancel1")],
         # Shot 3 (b3a): caption page, who sued and when.
         "s3": S("y2023") - 0.35, "y2023": S("y2023"), "circle_ftc": [S("federal"), E("commission")], "sued": S("sued"),
         # Shot 4 (b3b): enrolment allegation.
@@ -308,7 +308,7 @@ def main():
             cur = []
 
     data = {"zoom": ZOOM, "pages": pages,
-            "shots": {"p7": {"page": str(pA), "para": paras["p7"], "iliad": boxes(iliad7), "war": war_b, "ilhl": il_b, "trojan": trj_b},
+            "shots": {"p7": {"page": str(pA), "para": paras["p7"], "iliad": boxes(iliad7), "sentence": boxes(s7), "war": war_b, "ilhl": il_b, "trojan": trj_b},
                       "renew": {"page": str(pB), "para": paras["renew"], "hl": renew_b, "price_para": paras["price"], "price_page": pP + 1},
                       "duped": {"page": str(pE), "para": paras["duped"], "hl": duped_b},
                       "p128": {"page": str(pD), "para": paras["p128"], "clause": cl, "one": one_b},
