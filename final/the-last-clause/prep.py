@@ -23,17 +23,21 @@ ZOOM = 3.0
 SR = 48000
 
 
-def get(url):
+def get(url, tries=8):
     variants = [url] + ([urllib.parse.quote(url, safe=":/?=&%")] if "(" in url else [])
-    for i in range(6):
+    for i in range(tries):
         u = variants[i % len(variants)]
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, "Accept": "*/*"}), timeout=90) as r:
                 return r.read()
         except Exception as e:
-            if i == 5:
+            if i == tries - 1:
                 raise
-            print(f"retry {u}: {e}", file=sys.stderr); time.sleep(3 * (i + 1))
+            wait = 3 * (i + 1)
+            if getattr(e, "code", None) == 429:  # rate limited (Wikimedia): honour Retry-After, else back off hard
+                ra = getattr(e, "headers", {}).get("Retry-After") if getattr(e, "headers", None) else None
+                wait = max(20 * (i + 1), int(ra) if ra and ra.isdigit() else 0)
+            print(f"retry in {wait}s {u}: {e}", file=sys.stderr); time.sleep(min(wait, 120))
 
 
 def letters(s):
@@ -82,7 +86,7 @@ def render(doc, p, out):
 def commons(out):
     for title in COURT_FILES:
         q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url|extmetadata",
-                                    "iiurlwidth": 1600, "format": "json"})
+                                    "iiurlwidth": 1280, "format": "json"})
         js = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
         page = next(iter(js["query"]["pages"].values()))
         if "imageinfo" not in page:
@@ -91,7 +95,12 @@ def commons(out):
         lic = md.get("LicenseShortName", {}).get("value", "")
         if not OK_LICENCES.match(lic.strip()):
             print(f"skip {title}: licence {lic!r}"); continue
-        out.write_bytes(get(ii.get("thumburl") or ii["url"]))
+        dl = ii.get("thumburl") or ii["url"]
+        try:
+            out.write_bytes(get(dl))
+        except Exception as e:  # thumbnail refused: fall back to the original file, same licence record
+            print(f"thumb failed ({e}); trying original", file=sys.stderr); dl = ii["url"]; out.write_bytes(get(dl))
+        ii["thumburl"] = dl
         artist = re.sub(r"<[^>]+>", "", md.get("Artist", {}).get("value", "")).strip()
         return {"title": title, "licence": lic, "licence_url": md.get("LicenseUrl", {}).get("value", ""), "author": artist,
                 "source_url": ii.get("descriptionurl", ""), "download_url": ii.get("thumburl") or ii["url"]}
