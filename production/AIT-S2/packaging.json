@@ -1,0 +1,17 @@
+{
+ "video_id": "AIT-S2",
+ "channel": "AI Tested",
+ "title_options": [
+  "Uber's Self-Driving Car Saw Her 5.6 Seconds Before It Hit Her",
+  "Uber's Robot Car Never Knew She Was a Person",
+  "Why Uber's Self-Driving Car Didn't Stop in Time",
+  "The Self-Driving Car That Wasn't Built for Jaywalkers"
+ ],
+ "title": "Uber's Self-Driving Car Saw Her 5.6 Seconds Before It Hit Her",
+ "title_basis": "Mirrors the hook exactly (no bait): company, the sourced number, the paradox. 62 characters. Option 2 is strong but 'never knew she was a person' paraphrases 'never classified her as a pedestrian' more loosely; option 4 blames the victim's crossing more than the record supports on its own.",
+ "description": "In March 2018 an Uber self-driving test car detected Elaine Herzberg 5.6 seconds before it hit her in Tempe, Arizona. The federal investigation shows why it still didn't avoid her: the software kept changing what it thought she was, threw away her tracking history each time, was not designed for pedestrians outside crosswalks, and held off braking for a second by design. Volvo's own emergency braking was switched off, and the safety driver was streaming a TV show.\n\nSources:\nNTSB, Highway Accident Report HAR-19/03, Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona, March 18, 2018 (adopted Nov 19, 2019): https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf\nNTSB investigation HWY18MH010: https://www.ntsb.gov/investigations/Pages/HWY18MH010.aspx\n\nCredits: report pages, Figure 7 and photo by the National Transportation Safety Board (US federal government works, public domain). Countdown diagram drawn by AI Tested. Narration: synthetic voice (Microsoft Edge TTS).",
+ "tags": ["uber self driving crash", "self-driving car", "autonomous vehicles", "ntsb", "tempe arizona", "uber atg", "ai safety", "lidar", "elaine herzberg", "tech failures"],
+ "thumbnail": {"landscape": "thumbnail.jpg (1280x720)", "vertical": "thumbnail-vertical.jpg (1080x1920)", "concept": "NTSB photo of the damaged test SUV with the bicycle + '5.6 s' + 'SAW HER. STILL HIT HER.'", "made_by": "production/AIT-S2/thumb.py in produce.yml (sealed)"},
+ "published": false,
+ "privacy": "private (not uploaded)"
+}
