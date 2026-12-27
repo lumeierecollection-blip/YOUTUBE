@@ -86,6 +86,13 @@ jobs:
         run: |
           if python3 "$GM/heart/voice.py" "$GM/gm-s1/script.json" lock-full > lock-full.log 2>&1; then echo "fits" > lock-full.result; else echo "does not fit" > lock-full.result; fi
           cat lock-full.log | tail -3; cat lock-full.result
+      - name: Variant - Gemini read slowed by ffmpeg atempo (diagnostic only; Gemini has no rate control)
+        continue-on-error: true
+        run: |
+          mkdir -p slowed
+          [ -f lock-full/narration.wav ] && ffmpeg -y -v error -i lock-full/narration.wav -af atempo=0.88 -c:a libmp3lame -b:a 192k slowed/gm-s1-full-slowed-x0.88.mp3
+          [ -f lock-ok/narration.wav ] && ffmpeg -y -v error -i lock-ok/narration.wav -af atempo=0.85 -c:a libmp3lame -b:a 192k slowed/three-lines-slowed-x0.85.mp3
+          for f in slowed/*.mp3; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; done
       - name: Collect
         if: always()
         run: |
@@ -98,6 +105,7 @@ jobs:
           [ -f lock-full/timeline.json ] && cp lock-full/timeline.json deliver/lock-tests/gm-s1-full-timeline.json
           [ -f variant-brisk/narration.mp3 ] && cp variant-brisk/narration.mp3 deliver/lock-tests/gm-s1-full-brisk-narration.mp3
           [ -f variant-brisk/voice-test.json ] && cp variant-brisk/voice-test.json deliver/lock-tests/variant-brisk-voice-test.json
+          mkdir -p deliver/slowed && cp slowed/*.mp3 deliver/slowed/ 2>/dev/null || true
           mkdir -p deliver/gemini-formats && cp gformats/*.mp3 gformats/formats.json deliver/gemini-formats/ 2>/dev/null || true
           for f in lock-bad.log lock-full.log lock-full.result variant-brisk.log; do [ -f "$f" ] && cp "$f" deliver/lock-tests/; done
           echo "{\"run_id\":\"$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\"}" > deliver/run.json
