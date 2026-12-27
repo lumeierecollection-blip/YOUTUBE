@@ -41,6 +41,15 @@ from tts_words import sentence_spans, ts  # noqa: E402
 # gemini-3.8-flash-tts). gemini-3.1-flash-tts-preview ALSO shuts down Nov 17, 2026 and stays first because a
 # listening test chose it (HUMAN 9/10); re-test the voice on gemini-3.8-flash-tts before that date, do not swap silently.
 MODELS = ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts"]
+# STRICT MODE (opt-in; defaults unchanged). Issue #39 found that Gemini TTS speaks ANY style/direction text it is given (a paragraph,
+# an "In a ... accent, say:" prefix, director's notes) and refuses systemInstruction; only the plain text speaks the script alone.
+#   TTS_GEMINI_PLAIN=1        send the script text only (the style note is dropped, never prepended)
+#   TTS_GEMINI_MODEL=<model>  lock the model: only this one is tried, no silent switch to another
+#   TTS_MAX_EXTRA_RATIO=1.15  fail when speech recognition hears clearly more words than the script holds, and fail (instead of
+#                             trimming) when speech comes before the script's first word
+if os.environ.get("TTS_GEMINI_MODEL"):
+    MODELS = [os.environ["TTS_GEMINI_MODEL"]]
+PLAIN = os.environ.get("TTS_GEMINI_PLAIN") == "1"
 
 
 def keys():
@@ -54,7 +63,7 @@ def keys():
 
 
 def synth(text, voice, style):
-    prompt = f"{style}\n\n{text}" if style else text
+    prompt = f"{style}\n\n{text}" if (style and not PLAIN) else text
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}},
@@ -182,6 +191,7 @@ def align(mp3, text):
     for i in range(1, len(words)):  # monotone
         if words[i]["start"] < words[i - 1]["start"]:
             words[i]["start"] = words[i - 1]["start"]
+    align.heard = heard  # raw recognised words, kept for the transcript check below
     return words, matched, len(script)
 
 
@@ -205,6 +215,13 @@ def main():
     to_mp3(mime, data, a.mp3)
     words, matched, total = align(a.mp3, text)
     cut = lead_cut(words[0]["start"] if words else None, float(os.environ.get("TTS_LEAD_MAX", "2.0") or 0))
+    strict = float(os.environ.get("TTS_MAX_EXTRA_RATIO", "0") or 0)
+    if strict > 0:  # strict mode: extra or leading speech fails the take; nothing is trimmed away
+        n_heard = len(getattr(align, "heard", []))
+        if n_heard > strict * total:
+            raise RuntimeError(f"transcript check: heard {n_heard} words for a {total}-word script (more than {strict}x): extra speech, e.g. a style note read aloud")
+        if cut:
+            raise RuntimeError(f"transcript check: {words[0]['start']:.1f}s of audio before the script's first word")
     if cut:
         print(f"tts_gemini: WARNING the audio had {words[0]['start']:.1f}s before the script's first word (speech that is not the script: the delivery note read aloud?); cutting the first {cut:.1f}s and re-aligning")
         trimmed = a.mp3 + ".lead.mp3"
@@ -239,7 +256,9 @@ def main():
         for i, c in enumerate(cues):
             f.write(f"{i + 1}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n")
     with open(a.words, "w", encoding="utf-8") as f:
+        heard = getattr(align, "heard", [])
         json.dump({"version": 1, "source": f"gemini-tts {model} + faster-whisper alignment ({matched}/{total} words matched)", "voice": a.voice,
+                   "model": model, "plain_text": PLAIN or not a.style, "heard_text": " ".join(h["w"] for h in heard), "heard_words": len(heard),
                    "words": words, "sentences": cues}, f, indent=1)
     print(f"tts_gemini: {model} voice {a.voice}: {len(words)} words ({matched} aligned), {len(cues)} sentences")
     return 0

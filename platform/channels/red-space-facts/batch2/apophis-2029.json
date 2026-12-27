@@ -32,7 +32,7 @@
   ],
   "style_basis": "Dated-event hook with the payoff on frame one (closer than our satellites), one fact per sentence, a live altitude number computed from real JPL Horizons data, the orbit change shown as two real orbits, and a last line the viewer can act on. Built on the SOLSYS reference system (drawing physics) with Horizons data; voice only.",
   "title": "This Asteroid Will Pass Closer Than Our Satellites",
-  "description": "On Friday 13 April 2029, asteroid Apophis (about 340 m wide) will pass about 32,000 km above Earth's surface, closer than satellites in geosynchronous orbit (about 36,000 km up). Earth's gravity will change its orbit around the Sun from about 0.9 years to about 1.2 years. NASA's 2021 analysis rules out any impact for at least 100 years, and observers in the Eastern Hemisphere should see it without a telescope, weather permitting.\n\nSources: NASA Science, 'Apophis: Facts' (updated 23 Dec 2026); NASA/JPL, 'NASA Analysis: Earth Is Safe From Asteroid Apophis for 100-Plus Years' (25 Mar 2021); ESA, 'Earth's gravity will alter Apophis orbit during 2029 flyby' (26 Mar 2021); NASA Science, 'Moon Facts'.\nVisuals: opening visualization by NASA's Scientific Visualization Studio (SVS 5651). Paths and orbits drawn from JPL Horizons data with the SOLSYS physics package (github.com/ThomasAFink/SOLSYS, MIT). Earth texture: Solar System Scope (CC BY 4.0). Not reviewed or endorsed by NASA or ESA.\n\n#space #asteroid #apophis #nasa #shorts",
+  "description": "On 13 April 2029 (a Friday), asteroid Apophis, about 340 m wide and discovered in 2004, will pass about 32,000 km above Earth's surface, inside the ring of geosynchronous satellites (about 36,000 km up, circling once a day). When it was found it looked like a possible impact threat; NASA's 2021 radar-based analysis rules out any impact for at least 100 years. Earth's gravity will widen its orbit around the Sun, so one orbit will take about 1.2 years instead of about 0.9. Observers in the Eastern Hemisphere should see it without a telescope, weather permitting.\n\nSources: NASA Science, 'Apophis: Facts' (updated 23 Dec 2026); NASA/JPL, 'NASA Analysis: Earth Is Safe From Asteroid Apophis for 100-Plus Years' (25 Mar 2021); ESA, 'Apophis' (Planetary Defence) and 'Earth's gravity will alter Apophis orbit during 2029 flyby' (26 Mar 2021); NASA Earth Observatory, 'Catalog of Earth Satellite Orbits'; NASA Science, 'Orbits and Kepler's Laws'; NASA Science, 'Moon Facts'.\nVisuals: opening visualization by NASA's Scientific Visualization Studio (SVS 5651). Paths and orbits drawn from JPL Horizons data with the SOLSYS physics package (github.com/ThomasAFink/SOLSYS, MIT). Earth texture: Solar System Scope (CC BY 4.0). Not reviewed or endorsed by NASA or ESA.\n\n#space #asteroid #apophis #nasa #shorts",
   "sources": [
     {
       "source_id": "nasa-apophis-facts",
@@ -90,6 +90,27 @@
       "url": "https://ssd.jpl.nasa.gov/horizons/",
       "read": "fetched on the runner at render time",
       "note": "geocentric vectors and heliocentric elements of 99942 Apophis; raw answers kept with the render (horizons/*.txt)"
+    },
+    {
+      "source_id": "esa-apophis",
+      "title": "Apophis",
+      "publisher": "ESA Planetary Defence",
+      "url": "https://www.esa.int/Space_Safety/Planetary_Defence/apophis",
+      "read": "2026-12-27"
+    },
+    {
+      "source_id": "nasa-orbits-catalog",
+      "title": "Catalog of Earth Satellite Orbits",
+      "publisher": "NASA Earth Observatory",
+      "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/",
+      "read": "2026-12-27"
+    },
+    {
+      "source_id": "nasa-kepler",
+      "title": "Orbits and Kepler's Laws",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/",
+      "read": "2026-12-27"
     }
   ],
   "claims": [
@@ -191,12 +212,50 @@
       "excerpt": "The Moon is an average of 238,855 miles (384,400 kilometers) away.",
       "confidence": "high",
       "editorial_status": "observation"
+    },
+    {
+      "claim_id": "a11",
+      "claim": "Apophis was discovered in 2004 (19 June 2004, Kitt Peak).",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "Apophis was discovered on June 19, 2004, by astronomers Roy Tucker (1951-2021), David Tholen, and Fabrizio Bernardi",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "a12",
+      "claim": "When found, it looked like a possible impact threat (2029/2036/2068); ESA: 2029 impact odds once rose to 2.7%.",
+      "source_id": "nasa-apophis-facts",
+      "source_url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts",
+      "excerpt": "When it was discovered in 2004, it appeared Apophis might impact Earth in either 2029, 2036, or 2068.",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "ESA Planetary Defence 'Apophis': 'The risk of an impact in 2029 rose as high as 2.7%'. JPL 2021: 'identified as one of the most hazardous asteroids'."
+    },
+    {
+      "claim_id": "a13",
+      "claim": "Geosynchronous satellites (about 36,000 km up) circle Earth once a day, matching its rotation.",
+      "source_id": "nasa-orbits-catalog",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/",
+      "excerpt": "(about 36,000 kilometers from Earth's surface) ... its orbit matches Earth's rotation ... a satellite travels around the Earth exactly once each day",
+      "confidence": "high",
+      "editorial_status": "observation"
+    },
+    {
+      "claim_id": "a14",
+      "claim": "A wider (larger) orbit takes longer to complete (Kepler's third law), so the larger post-flyby orbit has the longer period.",
+      "source_id": "nasa-kepler",
+      "source_url": "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/",
+      "excerpt": "Kepler's third law implies that the period for a planet to orbit the Sun increases rapidly with the radius of its orbit.",
+      "confidence": "high",
+      "editorial_status": "scientific_model",
+      "context": "NASA Apophis facts: the pull will make the orbit 'slightly larger'; ESA: 'the orbit of Apophis will be widened'. Horizons osculating elements: 323.6 d (0.89 yr) before, 423.1 d (1.16 yr) after, rounded by NASA/ESA to 0.9 and 1.2."
     }
   ],
   "scenes": [
     {
       "scene_id": "s1",
-      "narration": "On Friday the 13th, April 2029, an asteroid will fly closer than our highest satellites.",
+      "narration": "In April 2029, an asteroid will fly closer than our highest satellites.",
       "treatment": "NASA SVS flyby clip + hook",
       "visual_objective": "Real NASA visualization of Apophis's path among active satellites; hook text names the date and the payoff.",
       "claim_ids": [
@@ -206,36 +265,40 @@
     },
     {
       "scene_id": "s2",
-      "narration": "Apophis is 340 metres wide.",
+      "narration": "Apophis, a 340-metre rock found in 2004, once looked like a threat.",
       "treatment": "Horizons plate: approach",
-      "visual_objective": "Apophis moving in on its real geocentric path toward a to-scale Earth; 340 m stat; live altitude counter.",
+      "visual_objective": "Apophis moving in on its real geocentric path toward a to-scale Earth; 340 m stat labelled 'found 2004, once a feared impactor'; chip cites NASA (2004) and ESA (2.7% odds once); live altitude counter.",
       "claim_ids": [
-        "a03"
+        "a03",
+        "a11",
+        "a12"
       ]
     },
     {
       "scene_id": "s3",
-      "narration": "It passes 32,000 kilometres up, inside the ring of geosynchronous satellites.",
+      "narration": "It passes 32,000 kilometres up, inside the ring where satellites circle once a day.",
       "treatment": "Horizons plate: closest approach",
-      "visual_objective": "Geosynchronous ring at true distance appears; Apophis crosses inside it; closest-approach marker with the computed altitude.",
+      "visual_objective": "Geosynchronous ring at true distance appears, labelled '35,786 km up, 1 lap a day'; Apophis crosses inside it; closest-approach marker with the computed altitude.",
       "claim_ids": [
         "a04",
-        "a05"
+        "a05",
+        "a13"
       ]
     },
     {
       "scene_id": "s4",
-      "narration": "Earth's gravity will bend its path, stretching its year from 0.9 to 1.2 Earth years.",
+      "narration": "That close, Earth's pull widens its orbit, and a wider orbit takes longer: 1.2 years instead of 0.9.",
       "treatment": "SOLSYS heliocentric plate",
-      "visual_objective": "Old orbit (dashed, from pre-flyby Horizons elements) vs new orbit drawn in red after the encounter flash; real positions of Earth and Apophis move through 2029.",
+      "visual_objective": "Old orbit (dashed, pre-flyby Horizons elements) vs the wider new orbit drawn in red after the encounter flash; label 'wider orbit, longer trip around the Sun'.",
       "claim_ids": [
         "a06",
-        "a07"
+        "a07",
+        "a14"
       ]
     },
     {
       "scene_id": "s5",
-      "narration": "NASA rules out any impact for at least 100 years.",
+      "narration": "But NASA rules out any impact for at least 100 years.",
       "treatment": "Horizons plate: recede",
       "visual_objective": "Camera pulls out as Apophis leaves; Moon's average distance ring gives scale; the safe-pass message.",
       "claim_ids": [
@@ -245,12 +308,21 @@
     },
     {
       "scene_id": "s6",
-      "narration": "And from the Eastern Hemisphere, you won't even need a telescope.",
+      "narration": "From the Eastern Hemisphere, you won't even need a telescope.",
       "treatment": "3D Earth, Eastern Hemisphere",
       "visual_objective": "Textured globe turned to Africa, Europe and Asia; 'no telescope needed, weather permitting'.",
       "claim_ids": [
         "a09"
       ]
     }
-  ]
+  ],
+  "voice_lock": {
+    "engine": "gemini",
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview",
+    "text": "script only, no style note",
+    "max_extra_ratio": 1.2,
+    "fallback": "none (fail)",
+    "why": "Same voice and model as the approved RSF-S1 narration; issue #39 showed Gemini speaks any style text aloud."
+  }
 }

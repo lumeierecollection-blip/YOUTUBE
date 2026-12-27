@@ -24,7 +24,7 @@ function geminiVoice(edgeVoice, gravity, voice = null) {
  * Generates narration at the voice's own pace and returns its word timings. Gemini's TTS is tried first,
  * because the owner judged edge-tts robotic; edge-tts is the fallback and the result says which ran.
  */
-export async function narrate({ text, edgeVoice, outDir, name = "voice-track", gravity = null, style = null, voice = null }) {
+export async function narrate({ text, edgeVoice, outDir, name = "voice-track", gravity = null, style = null, voice = null, fallback = true }) {
   const input = join(outDir, `.${name}.txt`), mp3 = join(outDir, `${name}.mp3`), srt = join(outDir, `.${name}.srt`), wordsFile = join(outDir, `${name}-words.json`);
   writeFileSync(input, text);
   const hasGemini = ["GEMINI_API_KEY_1", "GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4"].some((k) => process.env[k]);
@@ -36,6 +36,8 @@ export async function narrate({ text, edgeVoice, outDir, name = "voice-track", g
     if (r.status === 0 && existsSync(wordsFile)) engine = `gemini:${g.voice}`;
     else notes.push(`gemini tts failed: ${String(r.stderr || r.stdout).trim().split("\n").at(-1).slice(0, 200)}`);
   }
+  // fallback:false (opt-in, e.g. a locked channel voice): a Gemini failure stops here instead of switching to another voice.
+  if (!engine && !fallback) { rmSync(input, { force: true }); rmSync(srt, { force: true }); throw new Error(`locked voice failed, no fallback: ${notes.join(" | ") || "no Gemini key"}`); }
   if (!engine) {
     for (let attempt = 1; attempt <= 4 && !engine; attempt++) {
       const r = spawnSync(process.platform === "win32" ? "python" : "python3", [join(ROOT, "src/utils/tts_words.py"), "--voice", edgeVoice, "--rate", "+0%", "--pitch", "+0Hz", "--file", input, "--mp3", mp3, "--srt", srt, "--words", wordsFile], { encoding: "utf8", timeout: 180000, cwd: ROOT });

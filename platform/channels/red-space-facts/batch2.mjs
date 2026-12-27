@@ -67,11 +67,24 @@ async function voice(sample, outDir) {
   const text = sample.scenes.map((s) => s.narration).join(" ");
   let n = null;
   const MAXS = sample.max_seconds || MAX_S;
+  // Locked voice (sample.voice_lock, issue #41): Gemini Charon on one fixed model, the script text ONLY (issue #39: Gemini speaks any
+  // style note aloud), a transcript check that fails on extra speech, and no fallback to another voice.
+  const lock = sample.voice_lock || null;
+  if (lock) {
+    process.env.TTS_GEMINI_PLAIN = "1";
+    process.env.TTS_GEMINI_MODEL = lock.model;
+    process.env.TTS_MAX_EXTRA_RATIO = String(lock.max_extra_ratio || 1.2);
+  }
+  let lastErr = null;
   for (let take = 1; take <= 3; take++) {
-    n = await narrate({ text, edgeVoice: channel.voice.tts_voice, outDir, name: "voice-track", style: STYLE });
-    console.log(`${sample.slug} voice take ${take}: ${n.seconds.toFixed(2)}s, ${n.wpm} wpm, ${n.sentences.length} sentences`);
+    try {
+      n = await narrate({ text, edgeVoice: channel.voice.tts_voice, outDir, name: "voice-track", style: lock ? null : STYLE, voice: lock ? lock.voice : null, fallback: !lock });
+    } catch (e) { lastErr = e; n = null; console.log(`${sample.slug} voice take ${take} failed: ${String(e.message).slice(0, 300)}`); continue; }
+    if (lock && n.engine !== `gemini:${lock.voice}`) throw new Error(`${sample.slug}: voice ${n.engine} is not the locked ${lock.voice}`);
+    console.log(`${sample.slug} voice take ${take}: ${n.seconds.toFixed(2)}s, ${n.wpm} wpm, ${n.sentences.length} sentences (${n.engine})`);
     if (n.sentences.length === ids.length && n.seconds + TAIL_S <= MAXS - 0.3) break;
   }
+  if (!n) throw lastErr || new Error(`${sample.slug}: no voice`);
   if (n.sentences.length !== ids.length) throw new Error(`${sample.slug}: voice produced ${n.sentences.length} sentences for ${ids.length} scenes`);
   if (n.seconds + TAIL_S > MAXS - 0.3) throw new Error(`${sample.slug}: narration is ${n.seconds.toFixed(2)}s at natural speed; cut words, never speed the voice`);
   return n;

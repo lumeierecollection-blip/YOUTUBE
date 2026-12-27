@@ -70,8 +70,8 @@ export function ApophisShort({ scenes, words, track, hasClip }) {
       )}
       {inS("s2") && (
         <>
-          <Chip status="observation" note="NASA: mean diameter 340 m" top={140} />
-          <BigStat value="340 m" label="Apophis, mean diameter" top={240} size={140} />
+          <Chip status="observation" note="NASA: mean diameter 340 m, found 2004; ESA: 2029 impact odds once rose to 2.7%" top={140} />
+          <BigStat value="340 m" label="Apophis · found 2004 · once a feared impactor" top={240} size={140} />
         </>
       )}
       {inS("s3") && (
@@ -84,7 +84,7 @@ export function ApophisShort({ scenes, words, track, hasClip }) {
         <>
           <Chip status="scientific_model" note="NASA forecast; orbits drawn from JPL Horizons elements" top={140} />
           <Hook lines={[{ text: "0.9 → 1.2 years", red: true }]} top={250} size={104} startF={by.s4.from} />
-          <PanelLabel text="ONE TRIP AROUND THE SUN, BEFORE → AFTER" top={380} />
+          <PanelLabel text="WIDER ORBIT = LONGER TRIP AROUND THE SUN" top={380} />
         </>
       )}
       {inS("s5") && (
