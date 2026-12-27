@@ -1,11 +1,15 @@
 {
  "note": "Issue #37 benchmark narration. Every clause traces to NTSB/HAR-19/03 (US federal work, public domain); see SOURCES.md. Voice is UNVERIFIED until the owner listens.",
  "voice": "en-US-AndrewNeural",
- "rates": ["+5%", "+8%", "+11%", "+14%"],
+ "rates": [
+  "+5%",
+  "+8%",
+  "+11%"
+ ],
  "max_speech_end_s": 13.6,
  "sentences": [
   "Uber's self-driving car detected a pedestrian 5.6 seconds before impact.",
-  "Then it kept relabeling her: vehicle, other, vehicle, bicycle.",
-  "At 1.2 seconds, it recognized the emergency, then, by design, held off braking for a full second."
+  "It kept relabeling her: vehicle, other, bicycle.",
+  "At 1.2 seconds, it recognized the emergency, then held off braking for a full second."
  ]
 }

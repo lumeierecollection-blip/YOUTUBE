@@ -241,7 +241,7 @@
 
   // ===== C. the trace draws with a playhead; the label rolls to each recorded class =====
   // playhead keyframes map narration time -> data time so each class lands on its spoken word
-  const K = [[tLift + 0.75, -5.6], [C.veh1, -5.45], [C.other, -5.0], [C.veh2, -4.0], [C.bic, -2.45], [C.s1_end + 0.15, -1.62]];
+  const K = [[tLift + 0.75, -5.6], [C.veh1, -5.45], [C.other, -5.0], [C.bic, -2.45], [C.s1_end + 0.15, -1.62]];
   for (let i = 0; i < K.length; i++) { if (K[i][0] <= (i ? K[i - 1][0] : 0) + 0.05) K[i][0] = (i ? K[i - 1][0] : 0) + 0.2; }
   const timeAtData = (td) => { for (let i = 1; i < K.length; i++) if (td <= K[i][1]) { const [a, ta] = K[i - 1], [b, tb] = K[i]; return a + (b - a) * (td - ta) / (tb - ta); } return K[K.length - 1][0]; };
   gsap.set("#head", { x: x(-5.6) - 1.5, opacity: 0 });

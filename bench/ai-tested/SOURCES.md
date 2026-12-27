@@ -15,9 +15,9 @@ Printed page N = PDF page N+12.
 | Spoken | Report wording | Page |
 |---|---|---|
 | Uber's self-driving car detected a pedestrian 5.6 seconds before impact. | "The ADS detected the pedestrian 5.6 seconds before impact." The vehicle was operated by the Advanced Technologies Group of Uber Technologies (same page). | v |
-| Then it kept relabeling her: vehicle, other, vehicle, bicycle. | Table "Selected parameters recorded by vehicle's ADS": -5.6 s Vehicle (radar), -5.2 s Other (lidar), -4.2 s Vehicle (lidar), -3.8 to -2.7 s alternates between vehicle and other, -2.6 s Bicycle | 15 |
+| It kept relabeling her: vehicle, other, bicycle. (the chart shows every recorded change, including the return to vehicle at -4.2 s) | Table "Selected parameters recorded by vehicle's ADS": -5.6 s Vehicle (radar), -5.2 s Other (lidar), -4.2 s Vehicle (lidar), -3.8 to -2.7 s alternates between vehicle and other, -2.6 s Bicycle | 15 |
 | At 1.2 seconds, it recognized the emergency, | Table -1.2 s: "situation becomes hazardous (emergency situation). Action suppression begins." | 16 |
-| then, by design, held off braking for a full second. | "When the system detected an emergency situation, it initiated action suppression. That was a 1-second period during which the ADS would suppress braking ..." | 13 |
+| then held off braking for a full second. | "When the system detected an emergency situation, it initiated action suppression. That was a 1-second period during which the ADS would suppress braking ..." | 13 |
 
 "Held off braking" paraphrases "suppress braking".
 
