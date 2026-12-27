@@ -1,0 +1,22 @@
+{
+ "channel": "gray-matter",
+ "entries": [
+  {
+   "topic_id": "heart-sounds-valves-closing",
+   "topic": "Why the heart goes lub-dub: heart sounds come from valves closing",
+   "title": "[TEST private] Why your heart goes lub-dub",
+   "request_id": "2026-12-28-gray-matter-morning",
+   "slot": {
+    "date": "2026-12-28",
+    "kind": "morning"
+   },
+   "status": "failed",
+   "failed_stage": "route",
+   "record": "test/failures/2026-12-28/gray-matter/morning-52181384692.json",
+   "run_id": "52181384692",
+   "recorded_at": "2026-12-27T22:36:08.069Z",
+   "test": true
+  }
+ ],
+ "updated_at": "2026-12-27T22:36:08.069Z"
+}
