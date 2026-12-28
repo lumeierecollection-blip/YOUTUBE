@@ -98,24 +98,28 @@ function BeamSweep({ p }) {
   );
 }
 
-function FreqRuler({ p }) {
-  const y = 860, x0 = 90, x1 = 990, lo = 1420.2, hi = 1420.9;
+function FreqRuler({ p, t = 0 }) {
+  const y = 1060, x0 = 90, x1 = 990, lo = 1420.2, hi = 1420.9;
   const X = (mhz) => x0 + ((mhz - lo) / (hi - lo)) * (x1 - x0);
   const ticks = [1420.2, 1420.4, 1420.6, 1420.8];
-  const h1 = 300 * ramp(p, 0.05, 0.35), h2 = 300 * ramp(p, 0.3, 0.6);
+  const h1 = 420 * ramp(p, 0.04, 0.5), h2 = 420 * ramp(p, 0.42, 0.92);
+  const halo = 26 + 14 * Math.sin(t * 0.35);
   return (
     <>
       <svg width={W} height={1200} style={{ position: "absolute", left: 0, top: 0 }}>
         <line x1={x0} y1={y} x2={x1} y2={y} stroke={P.text_dim} strokeWidth={4} />
         {ticks.map((t) => <line key={t} x1={X(t)} y1={y} x2={X(t)} y2={y + 22} stroke={P.text_dim} strokeWidth={3} />)}
-        <line x1={X(1420.4058)} y1={y} x2={X(1420.4058)} y2={y - 380} stroke={CYAN()} strokeWidth={5} strokeDasharray="12 8" />
+        <line x1={X(1420.4058)} y1={y} x2={X(1420.4058)} y2={y - 520} stroke={CYAN()} strokeWidth={5} strokeDasharray="12 8" />
         <line x1={X(1420.4556)} y1={y} x2={X(1420.4556)} y2={y - h1} stroke={ACC()} strokeWidth={10} strokeLinecap="round" />
         <line x1={X(1420.726)} y1={y} x2={X(1420.726)} y2={y - h2} stroke={ACC()} strokeWidth={6} strokeDasharray="10 8" opacity={0.85} />
+        {h1 > 20 && <circle cx={X(1420.4556)} cy={y - h1} r={halo} fill={ACC()} opacity={0.35} />}
+        {h2 > 20 && <circle cx={X(1420.726)} cy={y - h2} r={halo * 0.8} fill={ACC()} opacity={0.25} />}
+        <circle cx={X(1420.4058)} cy={y - 520} r={halo * 0.7} fill={CYAN()} opacity={0.3} />
       </svg>
       {ticks.map((t) => <div key={t} style={{ position: "absolute", left: X(t) - 80, width: 160, top: y + 30, textAlign: "center", fontFamily: MONOF, fontSize: 24, color: P.text_dim }}>{t.toFixed(1)}</div>)}
-      <div style={{ position: "absolute", left: X(1420.4058) - 300, width: 290, top: y - 430, textAlign: "right", fontFamily: MONOF, fontWeight: 700, fontSize: 26, color: CYAN(), lineHeight: 1.2 }}>HYDROGEN LINE<br />1420.406</div>
-      <div style={{ position: "absolute", left: X(1420.4556) + 18, width: 330, top: y - h1 - 10, fontFamily: MONOF, fontWeight: 700, fontSize: 24, color: ACC(), opacity: ramp(p, 0.25, 0.35), lineHeight: 1.2 }}>WOW! (EHMAN, 1998)<br />1420.456</div>
-      <div style={{ position: "absolute", left: X(1420.726) - 330, width: 316, top: y - h2 + 90, textAlign: "right", fontFamily: MONOF, fontWeight: 700, fontSize: 24, color: ACC(), opacity: 0.85 * ramp(p, 0.5, 0.6), lineHeight: 1.2 }}>2025 RE-ANALYSIS<br />1420.726</div>
+      <div style={{ position: "absolute", left: X(1420.4058) - 300, width: 290, top: y - 575, textAlign: "right", fontFamily: MONOF, fontWeight: 700, fontSize: 26, color: CYAN(), lineHeight: 1.2 }}>HYDROGEN LINE<br />1420.406</div>
+      <div style={{ position: "absolute", left: X(1420.4556) + 18, width: 330, top: y - h1 - 10, fontFamily: MONOF, fontWeight: 700, fontSize: 24, color: ACC(), opacity: ramp(p, 0.2, 0.3), lineHeight: 1.2 }}>WOW! (EHMAN, 1998)<br />1420.456</div>
+      <div style={{ position: "absolute", left: X(1420.726) - 330, width: 316, top: y - h2 + 110, textAlign: "right", fontFamily: MONOF, fontWeight: 700, fontSize: 24, color: ACC(), opacity: 0.85 * ramp(p, 0.6, 0.7), lineHeight: 1.2 }}>2025 RE-ANALYSIS<br />1420.726</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: y + 80, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 28, letterSpacing: 3, color: P.text_dim }}>FREQUENCY (MHz)</div>
     </>
   );
@@ -222,7 +226,9 @@ export function WowShort({ scenes, words }) {
         <>
           <Chip status="observation" note="Ehman 1998: 1420.4556 MHz; 2025 re-analysis: 1420.726 MHz; hydrogen line 1420.406" top={140} />
           <BigStat value="≈1,420 MHz" label="next to hydrogen's natural radio line" top={250} size={112} color={P.text} />
-          <FreqRuler p={pr("s4")} />
+          <div style={{ position: "absolute", inset: 0, transform: `scale(${0.95 + 0.1 * pr("s4")})`, transformOrigin: "40% 55%" }}>
+            <FreqRuler p={pr("s4")} t={at("s4")} />
+          </div>
         </>
       )}
       {inS("s5") && (
