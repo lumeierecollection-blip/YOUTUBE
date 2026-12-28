@@ -104,7 +104,7 @@
       el = add(layer.el, `<div class="w-slot" style="left:${it.x}px;top:${it.y}px"></div>`);
     } else throw new Error(`world item kind ${k}`);
     it.el = el; it.layerId = it.layer || "main";
-    if (it.hidden !== false && !["plate", "photo", "slot"].includes(k)) gsap.set(el, { opacity: 0 });
+    if (it.hidden !== false && !["plate", "photo", "cutout", "slot"].includes(k)) gsap.set(el, { opacity: 0 });
     if (it.hidden === true) gsap.set(el, { opacity: 0 });
     Wd.items[it.id] = it;
   }
@@ -146,7 +146,7 @@
     if (k.fit) { const bs = k.fit.map(id => bbox(Wd.items[id]));
       const u = HF.union(bs, k.pad != null ? k.pad : 60); o.x = u.x + u.w / 2; o.y = u.y + u.h / 2;
       o.scale = Math.min(k.max_scale || 2, (k.view_w || 940) / u.w, (k.view_h || 1220) / u.h); }
-    if (k.dx) o.x += k.dx; if (k.dy) o.y += k.dy;
+    if (k.dx) o.x += k.dx; if (k.dy) o.y += k.dy; if (k.zoom) o.scale *= k.zoom;  // zoom: a slow push relative to the last key
     return o;
   }
   function camAt(Wd, t) {
@@ -282,7 +282,7 @@
     // entry: first visit cuts or rises in; a return visit pulls the world back into focus (the document blurs away over it)
     const ent = s.enter || (first ? { kind: "cut" } : { kind: "focus", dur: 0.7 });
     if (ent.kind === "cut") tl.set(Wd.el, { opacity: 1, filter: "none" }, s.start);
-    else tl.fromTo(Wd.el, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: ent.dur || 0.7, ease: "power2.out", immediateRender: false }, s.start);
+    else tl.fromTo(Wd.el, { opacity: 0, scale: 1.06, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: ent.dur || 0.7, ease: "power2.out", immediateRender: false }, s.start);
     // the document world (#camwrap) gives way when a world scene starts after a document shot
     if (T.P.lastType === "document") { tl.to("#camwrap", { opacity: 0, scale: 0.94, filter: "blur(12px)", transformOrigin: "50% 45%", duration: s.leave_doc_dur || 0.55, ease: "power2.in" }, s.start); T.cutSource(s.start); }
     if (s.carry) carry(Wd, s, s.carry);

@@ -3,21 +3,51 @@
  "channel": "the-last-clause",
  "title": "Your Attention Has a Business Model",
  "formula": "Short A of the attention package (mission 2026-12-28, package-attention/SHORTS-SCRIPTS.md), tightened so every line is provable from Meta's own FY2024 10-K and Q4/FY2024 results release; claim hook naming the target, escalating evidence, sting.",
- "voice": {"engine": "edge-tts", "name": "en-US-AndrewNeural", "rate": "+8%", "mode": "whole", "status": "UNVERIFIED until the owner listens"},
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "whole",
+  "status": "UNVERIFIED until the owner listens"
+ },
  "beats": [
-  {"id": "b1", "role": "hook: claim naming the target", "text": "Meta made a hundred and sixty billion dollars from ads in 2024.",
-   "claim": "Meta 10-K FY2024 (annual report PDF) p.74 and Q4/FY2024 release p.7: Advertising revenue $160,633 million for the year ended 31 Dec 2024 (S4)."},
-  {"id": "b2", "role": "evidence 1: the filing", "text": "Its own annual report says substantially all of its revenue comes from advertising.",
-   "claim": "10-K Item 1A, PDF p.19: 'Substantially all of our revenue is currently generated from marketers advertising on Facebook and Instagram.' (S2)"},
-  {"id": "b3", "role": "turn: the question", "text": "So what are advertisers really buying? Your time.",
-   "claim": "Interpretation of S2 and S3 (10-K p.19 lists 'decreases in user engagement, including time spent on our products' among factors that can reduce ad revenue)."},
-  {"id": "b4", "role": "mechanism", "text": "Meta counts the time you spend as engagement, and engagement becomes space for ads.",
-   "claim": "10-K p.19: 'user engagement, including time spent on our products' (S3); more engagement -> more ad impressions is the release's own metric pairing (S6)."},
-  {"id": "b5", "role": "escalation: the numbers", "text": "In 2024, Meta showed eleven percent more ads, and the average price of each ad rose ten percent.",
-   "claim": "Q4/FY2024 release p.1: 'Ad impressions delivered across our Family of Apps increased by 6% and 11% year-over-year for the fourth quarter and full year 2024'; 'Average price per ad increased by 14% and 10%' (S6)."},
-  {"id": "b6", "role": "sting", "text": "The app is free. The time you just spent here wasn't.",
-   "claim": "Verdict line (interpretation of S2-S6). The on-screen timer shows this Short's own elapsed time (true by construction)."}
+  {
+   "id": "b1",
+   "role": "hook: claim naming the target",
+   "text": "Meta made a hundred and sixty billion dollars from ads in 2024.",
+   "claim": "Meta 10-K FY2024 (annual report PDF) p.74 and Q4/FY2024 release p.7: Advertising revenue $160,633 million for the year ended 31 Dec 2024 (S4)."
+  },
+  {
+   "id": "b2",
+   "role": "evidence 1: the filing",
+   "text": "Its own annual report says substantially all of its revenue comes from advertising.",
+   "claim": "10-K Item 1A, PDF p.19: 'Substantially all of our revenue is currently generated from marketers advertising on Facebook and Instagram.' (S2)"
+  },
+  {
+   "id": "b3",
+   "role": "turn: the question",
+   "text": "So what are advertisers really buying? Your time.",
+   "claim": "Interpretation of S2 and S3 (10-K p.19 lists 'decreases in user engagement, including time spent on our products' among factors that can reduce ad revenue)."
+  },
+  {
+   "id": "b4",
+   "role": "mechanism",
+   "text": "Meta counts the time you spend as engagement, and engagement becomes space for ads.",
+   "claim": "10-K p.19: 'user engagement, including time spent on our products' (S3); more engagement -> more ad impressions is the release's own metric pairing (S6)."
+  },
+  {
+   "id": "b5",
+   "role": "escalation: the numbers",
+   "text": "In 2024, Meta showed eleven percent more ads, and the average price of each ad rose ten percent.",
+   "claim": "Q4/FY2024 release p.1: 'Ad impressions delivered across our Family of Apps increased by 6% and 11% year-over-year for the fourth quarter and full year 2024'; 'Average price per ad increased by 14% and 10%' (S6)."
+  },
+  {
+   "id": "b6",
+   "role": "sting",
+   "text": "The app is free. The time you just spent here wasn't.",
+   "claim": "Verdict line (interpretation of S2-S6). The on-screen timer shows this Short's own elapsed time (true by construction)."
+  }
  ],
- "tail_s": 1.4,
+ "tail_s": 1.8,
  "max_total_s": 32.0
 }

@@ -46,7 +46,9 @@ def main(mix_dir, script, out):
     m = WhisperModel("small.en", device="cpu", compute_type="int8")
     res = {}
     for k in ("mix", "voice"):
-        segs, _ = m.transcribe(str(mix_dir / f"{k}.mp3"), beam_size=5, language="en", vad_filter=False)
+        import subprocess, numpy as np  # decode with ffmpeg (the PyAV on the runner rejects faster-whisper's open() arguments)
+        raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(mix_dir / f"{k}.mp3"), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"])
+        segs, _ = m.transcribe(np.frombuffer(raw, dtype=np.float32), beam_size=5, language="en", vad_filter=False)
         txt = " ".join(s.text.strip() for s in segs)
         res[k] = {"text": txt, "wer_vs_script": round(wer(words_of(ref_text), words_of(txt)), 4)}
     res["script"] = ref_text; res["model"] = "faster-whisper small.en (int8, CPU)"

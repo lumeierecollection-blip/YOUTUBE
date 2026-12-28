@@ -82,6 +82,24 @@
    "id": "54d1af5d-4be2-4ae5-8330-19ab19ee8d71",
    "expect_title": "Light Switch",
    "role": "SFX: a node lights / timer stops"
+  },
+  "m_pulse": {
+   "kind": "openverse_audio",
+   "id": "1252740d-82b0-4bb4-8729-78301de5dda5",
+   "expect_title": "Ambient Piano Loop",
+   "role": "music: curiosity / suspicion (restrained plucked pulse)"
+  },
+  "m_drone": {
+   "kind": "openverse_audio",
+   "id": "e0529c0b-c315-4624-bb70-164316671498",
+   "expect_title": "Drone Sound",
+   "role": "music: unease (low drone)"
+  },
+  "m_pad": {
+   "kind": "openverse_audio",
+   "id": "fa8ea37a-8dfa-4ffa-b6f4-356acb8fc624",
+   "expect_title": "PAD_LightWaves",
+   "role": "music: reflection (soft pad)"
   }
  },
  "phrases": {
@@ -213,18 +231,18 @@
      "id": "kick",
      "kind": "text",
      "style": "kicker",
-     "layer": "front",
-     "x": 90,
-     "y": 250,
+     "layer": "main",
+     "x": 95,
+     "y": 20,
      "text": "META · ADVERTISING REVENUE · 2024"
     },
     {
      "id": "num",
      "kind": "counter",
-     "layer": "front",
-     "x": 80,
-     "y": 1250,
-     "size": 200,
+     "layer": "main",
+     "x": 85,
+     "y": 95,
+     "size": 190,
      "prefix": "$",
      "to": 160.6,
      "decimals": 1,
@@ -234,15 +252,15 @@
    "camera": [
     {
      "x": 540,
-     "y": 930,
-     "scale": 0.84
+     "y": 745,
+     "scale": 0.86
     },
     {
      "at": 0.05,
      "until": "b:b2:s",
-     "focus": "you",
-     "dy": 40,
-     "scale": 0.97,
+     "x": 555,
+     "y": 720,
+     "scale": 0.92,
      "ease": "sine.inOut"
     }
    ],
@@ -456,14 +474,15 @@
        "frac": 0.909,
        "color": "red"
       }
-     ]
+     ],
+     "h": 420
     },
     {
      "id": "barsrc",
      "kind": "text",
      "style": "note",
      "x": 1210,
-     "y": 2380,
+     "y": 2470,
      "text": "META Q4 & FY2024 RESULTS, 29 JAN 2025, P.1"
     },
     {
@@ -541,6 +560,13 @@
      "ease": "power3.inOut"
     },
     {
+     "at": "w:eleven@b5",
+     "until": "w:app@b6-0.2",
+     "zoom": 1.07,
+     "dx": 20,
+     "ease": "sine.inOut"
+    },
+    {
      "at": "w:app@b6-0.2",
      "dur": 1.0,
      "fit": [
@@ -558,12 +584,24 @@
      "at": "w:time@b6-0.1",
      "dur": 1.0,
      "focus": "you",
-     "dy": 120,
-     "scale": 1.05,
+     "dy": 110,
+     "scale": 1.08,
      "ease": "power3.inOut"
     }
    ],
    "events": [
+    {
+     "kind": "hide",
+     "target": "kick",
+     "at": "b:b3:s-0.1",
+     "dur": 0.01
+    },
+    {
+     "kind": "hide",
+     "target": "num",
+     "at": "b:b3:s-0.1",
+     "dur": 0.01
+    },
     {
      "kind": "hide",
      "target": "cut",
@@ -732,6 +770,90 @@
      "sfx": "click",
      "sfx_at": "w:wasn@b6",
      "sfx_gain_db": -3
+    },
+    {
+     "kind": "dim",
+     "target": "eng",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "ads",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "meta",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "l1",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "l2",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "l3",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "slot",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "bars",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "yr",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "barsrc",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "r4",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "dim",
+     "target": "spentnote",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
     }
    ]
   }
@@ -749,7 +871,7 @@
     {
      "from": 0,
      "to": "b:b2:s-0.45",
-     "track": "gen:pulse",
+     "track": "m_pulse",
      "emotion": "curiosity",
      "role": "restrained pulse under the hook",
      "offset_s": 0,
@@ -760,22 +882,21 @@
     {
      "from": "b:b2:s",
      "to": "b:b4:s",
-     "track": "gen:pad",
+     "track": "m_drone",
      "emotion": "unease",
      "role": "dark pad under the filing and the question",
-     "offset_s": 0,
+     "offset_s": 4,
      "gain_db": 0,
      "fade_in": 0.5,
-     "fade_out": 0.6,
-     "lowpass_hz": 1800
+     "fade_out": 0.6
     },
     {
      "from": "b:b4:s-0.3",
      "to": "b:b6:s",
-     "track": "gen:pulse",
+     "track": "m_pulse",
      "emotion": "suspicion",
      "role": "pulse returns as the mechanism runs",
-     "offset_s": 20,
+     "offset_s": 24,
      "gain_db": 0,
      "fade_in": 0.6,
      "fade_out": 0.7
@@ -783,10 +904,10 @@
     {
      "from": "b:b6:s",
      "to": "w:time@b6-0.1",
-     "track": "gen:pad",
+     "track": "m_pad",
      "emotion": "reflection",
      "role": "pad alone for the sting",
-     "offset_s": 30,
+     "offset_s": 10,
      "gain_db": -2,
      "fade_in": 0.4,
      "fade_out": 0.35
