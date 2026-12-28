@@ -1,0 +1,42 @@
+name: hp-long
+# Hidden Past long-form pilot (issue #61). Trigger: commit production/longform/<ID>/build.json on a seven/lf-hidden-past* branch.
+#   {"id": "HP-L1", "mode": "discover" | "render"}
+# discover: Commons search with licence metadata + thumbnails (to pick archival assets). render: prep -> chapter renders in
+# parallel (openfilm film render a-b) -> concat -> stem mix -> QC -> sealed outputs on seven-data under longform/hidden-past/<run>/.
+# Nothing is uploaded or published. Media never enters Git.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["seven/lf-hidden-past*"]
+    paths: ["production/longform/*/build.json"]
+permissions:
+  contents: write
+concurrency:
+  group: hp-long-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  req:
+    runs-on: ubuntu-latest
+    outputs: { id: "${{ steps.r.outputs.id }}", mode: "${{ steps.r.outputs.mode }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: production/longform }
+      - id: r
+        run: |
+          f=$(ls production/longform/*/build.json | head -1)
+          echo "id=$(jq -r .id "$f")" >> "$GITHUB_OUTPUT"; echo "mode=$(jq -r .mode "$f")" >> "$GITHUB_OUTPUT"
+  discover:
+    needs: req
+    if: needs.req.outputs.mode == 'discover'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools/hp-long\nplatform/seven\nproduction/longform" }
+      - run: pip install -q pillow
+      - run: python tools/hp-long/commons.py discover production/longform/${{ needs.req.outputs.id }}/discover.json work/discover
+      - name: Seal and publish
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash platform/seven/seal.sh work/discover work/sealed discover
+          bash platform/seven/publish-data.sh work/sealed "longform/hidden-past/discover-${{ github.run_id }}" "hp-long discover run ${{ github.run_id }} (sealed)"
