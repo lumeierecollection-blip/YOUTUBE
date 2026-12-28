@@ -48,7 +48,7 @@
         <div class="w-frame"></div></div>`);
       it.clip = el.querySelector(".w-clip"); it.img = el.querySelector("img"); it.frameEl = el.querySelector(".w-frame");
       if (it.label) { it.labelEl = add(layer.el, `<div class="w-tag" style="left:${it.left}px;top:${it.top + ih + 18}px">${HF.esc(it.label)}</div>`); }
-      if (it.credit !== false) it.creditEl = add(layer.el, `<div class="w-credit" style="left:${it.left}px;top:${it.top + ih + (it.label ? 70 : 18)}px;width:${iw}px">${HF.esc(it.credit || im.credit || "")}</div>`);
+      if (it.credit !== false) it.creditEl = add(layer.el, `<div class="w-credit" style="left:${it.left}px;top:${it.top + ih + (it.label ? 70 : 18)}px;width:${it.credit_w || iw}px">${HF.esc(it.credit || im.credit || "")}</div>`);
       // the photo's slow life: a push inside its frame (Ken Burns), independent of the camera
       if (it.push) tl.fromTo(it.img, { scale: 1, xPercent: 0 }, { scale: it.push.scale || 1.1, xPercent: it.push.dx || 0, transformOrigin: `${scx * 100}% ${scy * 100}%`, duration: it.push.until - it.push.at, ease: "none", immediateRender: false }, it.push.at);
     } else if (k === "cutout") {  // the subject cut out (prep.py, rembg) and placed in front of its own photo, same geometry
@@ -216,8 +216,11 @@
         tl.fromTo(ch, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: d / Math.max(1, ch.length), immediateRender: false }, a); break; }
       case "rise": { const sp = el.querySelectorAll(".ww > span"); tl.set(el, { opacity: 1 }, a);
         tl.fromTo(sp, { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "power4.out", stagger: e.stagger != null ? e.stagger : 0.12, immediateRender: false }, a); break; }
+      case "rows":  // the chart's frame first (labels and empty tracks), so the bars have somewhere to grow
+        tl.set(el, { opacity: 1 }, a); it.rowsShown = true;
+        tl.fromTo(el.querySelectorAll(".w-row"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12, ease: "power3.out", immediateRender: false }, a); break;
       case "grow": { const row = el.querySelector(`.w-row[data-j="${e.row}"]`); tl.set(el, { opacity: 1 }, a);
-        tl.fromTo(row, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, a - 0.15);
+        if (!it.rowsShown) tl.fromTo(row, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, a - 0.15);
         tl.fromTo(row.querySelector(".w-fill"), { scaleX: 0 }, { scaleX: 1, duration: e.dur || 0.7, ease: "power2.out", immediateRender: false }, a);
         tl.fromTo(row.querySelector(".w-bval"), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, a + (e.dur || 0.7) * 0.7); break; }
       case "stamp": tl.fromTo(el, { opacity: 0, scale: 1.8, rotation: -7 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.18, ease: "power4.in", immediateRender: false }, a);

@@ -219,7 +219,8 @@
       "until": "b:b2:s",
       "scale": 1.06,
       "dx": -1
-     }
+     },
+     "credit_w": 520
     },
     {
      "id": "cut",
@@ -500,6 +501,17 @@
      "align": "center",
      "label": "THIS VIDEO SO FAR",
      "size": 72
+    },
+    {
+     "id": "qrel",
+     "kind": "text",
+     "style": "note",
+     "x": 1210,
+     "y": 2540,
+     "w": 880,
+     "size": 29,
+     "text": "“AD IMPRESSIONS DELIVERED ACROSS OUR FAMILY OF APPS INCREASED BY 6% AND 11% YEAR-OVER-YEAR FOR THE FOURTH QUARTER AND FULL YEAR 2024” · TYPESET FROM THE RELEASE",
+     "h": 170
     }
    ],
    "carry": {
@@ -554,7 +566,8 @@
      "fit": [
       "yr",
       "bars",
-      "barsrc"
+      "barsrc",
+      "qrel"
      ],
      "pad": 50,
      "ease": "power3.inOut"
@@ -587,6 +600,12 @@
      "dy": 110,
      "scale": 1.08,
      "ease": "power3.inOut"
+    },
+    {
+     "at": "w:wasn@b6",
+     "until": "end",
+     "zoom": 1.04,
+     "ease": "sine.out"
     }
    ],
    "events": [
@@ -851,6 +870,26 @@
     {
      "kind": "dim",
      "target": "spentnote",
+     "at": "w:time@b6",
+     "to": 0.22,
+     "dur": 0.6
+    },
+    {
+     "kind": "rows",
+     "target": "bars",
+     "at": "b:b5:s+0.35"
+    },
+    {
+     "kind": "show",
+     "target": "qrel",
+     "at": "w:ads@b5+0.1",
+     "from": {
+      "y": 30
+     }
+    },
+    {
+     "kind": "dim",
+     "target": "qrel",
      "at": "w:time@b6",
      "to": 0.22,
      "dur": 0.6
