@@ -1,0 +1,648 @@
+{
+ "proj_lat": 22.0,
+ "data_bbox": [
+  18,
+  6,
+  46,
+  36
+ ],
+ "countries": [
+  "EGY",
+  "SDN",
+  "BRT",
+  "LBY",
+  "TCD",
+  "SDS",
+  "ERI",
+  "ETH",
+  "SAU",
+  "ISR",
+  "PSX",
+  "JOR",
+  "CAF",
+  "YEM"
+ ],
+ "highlights": {
+  "brt": {
+   "country": "BRT",
+   "within": [
+    33.0,
+    21.6,
+    34.2,
+    22.1
+   ]
+  },
+  "egy": {
+   "country": "EGY",
+   "within": [
+    24.0,
+    21.9,
+    37.5,
+    32.0
+   ]
+  },
+  "sdn": {
+   "country": "SDN",
+   "within": [
+    21.5,
+    8.5,
+    39.0,
+    22.6
+   ]
+  },
+  "halaib": {
+   "country": "EGY",
+   "poly": [
+    [
+     34.084,
+     21.98
+    ],
+    [
+     38.5,
+     21.98
+    ],
+    [
+     38.5,
+     25.2809
+    ]
+   ]
+  }
+ },
+ "rivers": [
+  {
+   "name": "Nile",
+   "at": 0,
+   "width": 3
+  }
+ ],
+ "imagery": [
+  {
+   "id": "continent",
+   "bbox": [
+    10,
+    -2,
+    52,
+    38
+   ],
+   "w": 3000,
+   "h": 3080,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "time": "2004-08-01"
+  },
+  {
+   "id": "region",
+   "bbox": [
+    29.5,
+    17.0,
+    39.5,
+    27.0
+   ],
+   "w": 3400,
+   "h": 3660,
+   "feather": 90
+  },
+  {
+   "id": "close",
+   "bbox": [
+    32.3,
+    20.3,
+    35.0,
+    23.4
+   ],
+   "w": 2400,
+   "h": 2970,
+   "feather": 100
+  }
+ ],
+ "dim": 0.14,
+ "caption_y": 1400,
+ "scale_from": "name",
+ "credit": {
+  "from": "y1902",
+  "text": "IMAGERY: NASA EOSDIS GIBS (BLUE MARBLE, LANDSAT WELD) · MAP DATA: NATURAL EARTH · 1902 LINE SIMPLIFIED"
+ },
+ "cams": [
+  {
+   "at": "t0",
+   "bbox": [
+    32.88,
+    20.37,
+    34.38,
+    22.83
+   ]
+  },
+  {
+   "at": "egypt",
+   "bbox": [
+    30.6,
+    17.0,
+    36.6,
+    27.0
+   ]
+  },
+  {
+   "at": "name",
+   "bbox": [
+    32.88,
+    20.37,
+    34.38,
+    22.83
+   ]
+  },
+  {
+   "at": "y1899",
+   "bbox": [
+    24.5,
+    11.5,
+    38.5,
+    31.5
+   ]
+  },
+  {
+   "at": "parallel",
+   "bbox": [
+    26.0,
+    13.0,
+    38.0,
+    30.0
+   ]
+  },
+  {
+   "at": "y1902",
+   "bbox": [
+    32.6,
+    18.1,
+    37.4,
+    26.3
+   ]
+  },
+  {
+   "at": "claims",
+   "bbox": [
+    32.3,
+    17.7,
+    37.7,
+    26.7
+   ]
+  },
+  {
+   "at": "taking",
+   "bbox": [
+    32.6,
+    19.0,
+    35.6,
+    24.0
+   ]
+  },
+  {
+   "at": "halaib",
+   "bbox": [
+    33.4,
+    18.6,
+    38.6,
+    26.6
+   ]
+  },
+  {
+   "at": "out",
+   "bbox": [
+    32.88,
+    20.37,
+    34.38,
+    22.83
+   ]
+  }
+ ],
+ "fills": [
+  {
+   "id": "brt",
+   "color": "#ffb020",
+   "alpha": 0.6,
+   "at": "t0",
+   "until": "end",
+   "pulse": [
+    "taking",
+    "halaib"
+   ]
+  },
+  {
+   "id": "egy",
+   "color": "#ffffff",
+   "alpha": 0.22,
+   "at": "egypt",
+   "until": "sudan"
+  },
+  {
+   "id": "sdn",
+   "color": "#ffffff",
+   "alpha": 0.22,
+   "at": "sudan",
+   "until": "name"
+  },
+  {
+   "id": "halaib",
+   "color": "#7fd6ff",
+   "alpha": 0.42,
+   "at": "swapped",
+   "until": "end",
+   "pulse": [
+    "halaib",
+    "out"
+   ]
+  }
+ ],
+ "markers": [
+  {
+   "lon": 32.75,
+   "lat": 23.6,
+   "at": "egyptno",
+   "until": "name",
+   "kind": "x",
+   "color": "#ff4d4d"
+  },
+  {
+   "lon": 32.75,
+   "lat": 20.4,
+   "at": "sudanno",
+   "until": "name",
+   "kind": "x",
+   "color": "#ff4d4d"
+  }
+ ],
+ "lines": [
+  {
+   "id": "span",
+   "measure": "span",
+   "of": "brt",
+   "lat": 21.985,
+   "color": "#ffd23f",
+   "width": 10,
+   "at": "size",
+   "until": "y1899",
+   "dur": 0.8,
+   "label": "{km} KM ACROSS",
+   "labelAt": 0.5,
+   "ldy": 95,
+   "labelSize": 40
+  },
+  {
+   "id": "p1899",
+   "parallel": {
+    "from": 24.98,
+    "to": 36.89,
+    "lat": 21.9955
+   },
+   "color": "#ffd23f",
+   "width": 8,
+   "at": "border",
+   "until": "claims",
+   "dur": 1.1,
+   "label": "1899 BORDER · 22°N",
+   "labelAt": 0.3,
+   "ldy": -50,
+   "labelSize": 38
+  },
+  {
+   "id": "l1902",
+   "pts": [
+    [
+     33.181,
+     21.995
+    ],
+    [
+     33.304,
+     21.903
+    ],
+    [
+     33.558,
+     21.711
+    ],
+    [
+     33.999,
+     21.767
+    ],
+    [
+     34.084,
+     21.995
+    ],
+    [
+     35.621,
+     23.139
+    ]
+   ],
+   "color": "#ff6b6b",
+   "width": 8,
+   "dash": true,
+   "mover": true,
+   "at": "line2",
+   "until": "claims",
+   "dur": 1.4,
+   "label": "1902 LINE",
+   "labelAt": 0.8,
+   "ldy": -70,
+   "labelSize": 38
+  },
+  {
+   "id": "c1899",
+   "parallel": {
+    "from": 32.3,
+    "to": 36.89,
+    "lat": 21.9955
+   },
+   "color": "#ffd23f",
+   "width": 12,
+   "at": "eclaim",
+   "until": "taking",
+   "dur": 0.8,
+   "label": "EGYPT'S CLAIM: 1899",
+   "labelAt": 0.25,
+   "ldy": 70,
+   "labelSize": 38
+  },
+  {
+   "id": "c1902",
+   "pts": [
+    [
+     33.181,
+     21.995
+    ],
+    [
+     33.304,
+     21.903
+    ],
+    [
+     33.558,
+     21.711
+    ],
+    [
+     33.999,
+     21.767
+    ],
+    [
+     34.084,
+     21.995
+    ],
+    [
+     35.621,
+     23.139
+    ]
+   ],
+   "color": "#ff6b6b",
+   "width": 12,
+   "dash": true,
+   "at": "sclaim",
+   "until": "taking",
+   "dur": 0.8,
+   "label": "SUDAN'S CLAIM: 1902",
+   "labelAt": 0.85,
+   "ldy": -80,
+   "labelSize": 38
+  }
+ ],
+ "labels": [
+  {
+   "text": "EGYPT",
+   "lon": 31.5,
+   "lat": 23.6,
+   "size": 64,
+   "color": "#ffffff",
+   "at": "egypt",
+   "until": "name"
+  },
+  {
+   "text": "SUDAN",
+   "lon": 31.5,
+   "lat": 20.4,
+   "size": 64,
+   "color": "#ffffff",
+   "at": "sudan",
+   "until": "name"
+  },
+  {
+   "text": "BIR TAWIL",
+   "lon": 33.63,
+   "lat": 21.87,
+   "size": 60,
+   "color": "#ffd9a0",
+   "at": "tawil",
+   "until": "y1899",
+   "dy": -170
+  },
+  {
+   "text": "EGYPT",
+   "lon": 29.0,
+   "lat": 26.0,
+   "size": 56,
+   "color": "#ffffff",
+   "at": "y1899",
+   "until": "y1902"
+  },
+  {
+   "text": "SUDAN",
+   "lon": 29.0,
+   "lat": 18.0,
+   "size": 56,
+   "color": "#ffffff",
+   "at": "y1899",
+   "until": "y1902"
+  },
+  {
+   "text": "RED SEA",
+   "lon": 37.6,
+   "lat": 20.6,
+   "size": 38,
+   "color": "#bfe6ff",
+   "at": "parallel",
+   "until": "y1902"
+  },
+  {
+   "text": "BIR TAWIL",
+   "lon": 33.63,
+   "lat": 21.87,
+   "size": 40,
+   "color": "#ffd9a0",
+   "at": "y1902",
+   "until": "claims",
+   "dy": -70
+  },
+  {
+   "text": "HALAIB TRIANGLE",
+   "lon": 35.75,
+   "lat": 22.5,
+   "size": 40,
+   "color": "#bfe6ff",
+   "at": "swapped",
+   "until": "claims",
+   "dy": 10
+  },
+  {
+   "text": "EGYPT RUNS IT",
+   "lon": 33.63,
+   "lat": 21.5,
+   "size": 34,
+   "color": "#ffd9a0",
+   "at": "pieces",
+   "until": "claims",
+   "dy": 30
+  },
+  {
+   "text": "SUDAN RUNS IT",
+   "lon": 35.75,
+   "lat": 22.5,
+   "size": 34,
+   "color": "#bfe6ff",
+   "at": "pieces",
+   "until": "claims",
+   "dy": 60
+  },
+  {
+   "text": "EGYPT",
+   "lon": 34.6,
+   "lat": 25.0,
+   "size": 50,
+   "color": "#ffffff",
+   "at": "claims",
+   "until": "taking"
+  },
+  {
+   "text": "SUDAN",
+   "lon": 34.0,
+   "lat": 19.4,
+   "size": 50,
+   "color": "#ffffff",
+   "at": "claims",
+   "until": "taking"
+  },
+  {
+   "text": "BIR TAWIL",
+   "lon": 33.63,
+   "lat": 21.87,
+   "size": 50,
+   "color": "#ffd9a0",
+   "at": "taking",
+   "until": "halaib",
+   "dy": -110
+  },
+  {
+   "text": "HALAIB TRIANGLE",
+   "lon": 35.75,
+   "lat": 22.55,
+   "size": 52,
+   "color": "#bfe6ff",
+   "at": "halaib",
+   "until": "out",
+   "dy": -10
+  },
+  {
+   "text": "BIR TAWIL",
+   "lon": 33.63,
+   "lat": 21.87,
+   "size": 36,
+   "color": "#ffd9a0",
+   "at": "halaib",
+   "until": "out",
+   "dy": 70
+  },
+  {
+   "text": "RED SEA",
+   "lon": 37.5,
+   "lat": 21.4,
+   "size": 42,
+   "color": "#bfe6ff",
+   "at": "coast",
+   "until": "out"
+  },
+  {
+   "text": "BIR TAWIL",
+   "lon": 33.63,
+   "lat": 21.87,
+   "size": 60,
+   "color": "#ffd9a0",
+   "at": "out",
+   "until": "end",
+   "dy": -170
+  }
+ ],
+ "pills": [
+  {
+   "text": "NO COUNTRY CLAIMS THIS LAND",
+   "at": "t0",
+   "until": "egypt"
+  },
+  {
+   "text": "EGYPT: NO CLAIM",
+   "at": "egypt",
+   "until": "sudan"
+  },
+  {
+   "text": "SUDAN: NO CLAIM",
+   "at": "sudan",
+   "until": "name"
+  },
+  {
+   "text": "BETWEEN EGYPT AND SUDAN",
+   "at": "name",
+   "until": "size"
+  },
+  {
+   "text": "AREA: OVER 2,000 KM²",
+   "at": "size",
+   "until": "y1899"
+  },
+  {
+   "text": "ANGLO-EGYPTIAN AGREEMENT · 1899",
+   "at": "y1899",
+   "until": "parallel"
+  },
+  {
+   "text": "22°N · LIBYA TO THE RED SEA",
+   "at": "parallel",
+   "until": "y1902"
+  },
+  {
+   "text": "1902 · ADMINISTRATIVE LINE",
+   "at": "y1902",
+   "until": "tribes"
+  },
+  {
+   "text": "DRAWN AROUND TRIBAL LANDS",
+   "at": "tribes",
+   "until": "swapped"
+  },
+  {
+   "text": "TWO PIECES SWAP SIDES",
+   "at": "swapped",
+   "until": "claims"
+  },
+  {
+   "text": "TWO LINES · TWO CLAIMS",
+   "at": "claims",
+   "until": "taking"
+  },
+  {
+   "text": "CLAIM IT = ACCEPT THE OTHER LINE",
+   "at": "taking",
+   "until": "halaib"
+  },
+  {
+   "text": "BOTH WANT HALAIB",
+   "at": "halaib",
+   "until": "ten"
+  },
+  {
+   "text": "HALAIB: ~20,580 KM² · 10× BIGGER",
+   "at": "ten",
+   "until": "coast"
+  },
+  {
+   "text": "HALAIB HAS A RED SEA COAST",
+   "at": "coast",
+   "until": "out"
+  },
+  {
+   "text": "NO COUNTRY CLAIMS THIS LAND",
+   "at": "out",
+   "until": "end"
+  }
+ ]
+}

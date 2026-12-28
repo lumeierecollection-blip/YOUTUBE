@@ -1,0 +1,33 @@
+{
+ "note": "HP-AM28: HP-S3b event vocabulary on the Bir Tawil narration. Something changes about every 1-1.5 s, fired on spoken words. Two original whooshes, on the two largest camera moves only (pull-out to the 1899 border, push to Halaib).",
+ "events": [
+  {"name": "t0", "at_beat_start": "b1", "offset": 0.0},
+  {"name": "land", "beat": "b1", "word": "land"},
+  {"name": "free", "beat": "b1", "word": "free"},
+  {"name": "egypt", "beat": "b1", "word": "egypt"},
+  {"name": "egyptno", "beat": "b1", "word": "want", "nth": 1},
+  {"name": "sudan", "beat": "b1", "word": "sudan"},
+  {"name": "sudanno", "beat": "b1", "word": "want", "nth": 2},
+  {"name": "name", "at_beat_start": "b2", "offset": -0.05},
+  {"name": "tawil", "beat": "b2", "word": "tawil"},
+  {"name": "size", "beat": "b2", "word": "thousand"},
+  {"name": "y1899", "at_beat_start": "b3", "offset": -0.1, "sfx": "whoosh"},
+  {"name": "border", "beat": "b3", "word": "border"},
+  {"name": "parallel", "beat": "b3", "word": "parallel"},
+  {"name": "y1902", "at_beat_start": "b4", "offset": -0.05},
+  {"name": "line2", "beat": "b4", "word": "line"},
+  {"name": "tribes", "beat": "b4", "word": "tribes"},
+  {"name": "swapped", "beat": "b4", "word": "swapped"},
+  {"name": "pieces", "beat": "b4", "word": "pieces"},
+  {"name": "claims", "at_beat_start": "b5", "offset": -0.05},
+  {"name": "eclaim", "beat": "b5", "word": "egypt"},
+  {"name": "sclaim", "beat": "b5", "word": "sudan"},
+  {"name": "taking", "at_beat_start": "b6", "offset": -0.05},
+  {"name": "accepting", "beat": "b6", "word": "accepting"},
+  {"name": "halaib", "beat": "b6", "word": "halaib", "sfx": "whoosh"},
+  {"name": "ten", "beat": "b6", "word": "ten"},
+  {"name": "coast", "beat": "b6", "word": "coast"},
+  {"name": "out", "at_beat_start": "b7", "offset": -0.05},
+  {"name": "free7", "beat": "b7", "word": "free"}
+ ]
+}

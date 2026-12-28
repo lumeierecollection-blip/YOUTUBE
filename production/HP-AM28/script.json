@@ -1,0 +1,41 @@
+{
+ "video_id": "HP-AM28",
+ "channel": "hidden-past",
+ "format": "shorts",
+ "reference_id": "Hidden Past Shorts formula (research/reference-library/hidden-past/shorts/FORMULA.md) + seven-channel am-2026-12-28 BRIEF rules",
+ "reference_role": "structure only: hook spoken and shown in the first second (the strangest concrete fact), background, the twist (two lines), payoff held to the last ~6 s, last line hands back to the hook so the Short loops. Same HP-S3b geo-page visual system and locked voice.",
+ "subject": "Bir Tawil, the land between Egypt and Sudan that neither country claims (1899 vs 1902 lines, Halaib Triangle)",
+ "title_draft": "Why Does No Country Want This Land?",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "why": "Locked Hidden Past voice and rate (HP-S3b, measured 164 wpm). No new audition."
+ },
+ "music": {
+  "enabled": false,
+  "note": "No music bed (owner rule 2026-12-25). Voice-led; two original whooshes on the two largest map moves only."
+ },
+ "timing": {
+  "within_beat_gap_s": 0.1,
+  "between_beat_gap_s": 0.16,
+  "tail_s": 0.9,
+  "max_total_s": 35.0
+ },
+ "architecture": {
+  "hook_type": "concrete oddity: a piece of land two neighbours both refuse",
+  "central_question": "Why does neither Egypt nor Sudan claim Bir Tawil?",
+  "beat_functions_in_order": ["hook", "name_and_size", "background_1899", "background_1902", "the_two_claims", "payoff", "loop"],
+  "ending_pattern": "payoff in the last ~6 s (claiming it means accepting the line that loses the Halaib Triangle), then a 5-word line that hands back to the hook"
+ },
+ "beats": [
+  {"id": "b1", "function": "hook", "sentences": ["This land is free.", "Egypt doesn't want it.", "Sudan doesn't want it."], "facts": ["F1", "F2"]},
+  {"id": "b2", "function": "name_and_size", "sentences": ["It's Bir Tawil, over two thousand square kilometers."], "facts": ["F3", "F4"]},
+  {"id": "b3", "function": "background_1899", "sentences": ["In 1899, the border was set on the 22nd parallel."], "facts": ["F1"]},
+  {"id": "b4", "function": "background_1902", "sentences": ["In 1902, a second line, drawn for local tribes, swapped two pieces."], "facts": ["F1", "F5"]},
+  {"id": "b5", "function": "the_two_claims", "sentences": ["Egypt claims the first line, Sudan the second."], "facts": ["F2", "F5"]},
+  {"id": "b6", "function": "payoff", "sentences": ["Taking it means accepting the line that gives away Halaib, ten times bigger, with a coast."], "facts": ["F2", "F6", "F7"]},
+  {"id": "b7", "function": "loop", "sentences": ["So this land stays free."], "facts": ["F1"]}
+ ],
+ "revision": 0
+}

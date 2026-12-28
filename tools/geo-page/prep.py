@@ -8,6 +8,8 @@ geo-spec.json keys used here:
   states [names]            admin-1 outlines (optional)
   highlights {id: {"country": "USA", "within": [w,s,e,n]}}   polygon parts fully inside a box (e.g. an exclave)
              {id: {"country": "NAM", "clip": [w,s,e,n]}}     polygon parts cut to a box (e.g. a panhandle of a larger polygon)
+             {id: {"country": "EGY", "poly": [[x,y],...]}}  polygon parts cut to a convex polygon given counter-clockwise
+                                                             (e.g. a territory bounded by a line Natural Earth does not carry)
   rivers [{"name": "Zambezi", ...}]                          Natural Earth river centrelines by name (drawn by geo.html)
   lines[].measure                                            "span" | "narrowest" | "length": prep computes the points and
                                                              fills {km} / {mi} in the label from the data (rounded)
@@ -68,6 +70,29 @@ def clip_ring(r, b):
                           (lambda p: p[1] >= b[1], iy(b[1])), (lambda p: p[1] <= b[3], iy(b[3]))):
         if not pts: break
         pts = cut(pts, inside, inter)
+    return pts
+
+
+def clip_poly(r, cp):
+    """Sutherland-Hodgman clip of one ring to the convex polygon cp (counter-clockwise)."""
+    def left(a, b, p):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= 0
+    def inter(p, q, a, b):
+        den = (p[0] - q[0]) * (a[1] - b[1]) - (p[1] - q[1]) * (a[0] - b[0])
+        t = ((p[0] - a[0]) * (a[1] - b[1]) - (p[1] - a[1]) * (a[0] - b[0])) / (den or 1e-12)
+        return [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]
+    pts = [list(p) for p in r]
+    for i in range(len(cp)):
+        a, b = cp[i], cp[(i + 1) % len(cp)]
+        out = []
+        for j in range(len(pts)):
+            p, q = pts[j - 1], pts[j]
+            if left(a, b, q):
+                if not left(a, b, p): out.append(inter(p, q, a, b))
+                out.append(q)
+            elif left(a, b, p): out.append(inter(p, q, a, b))
+        pts = out
+        if not pts: break
     return pts
 
 
@@ -192,6 +217,8 @@ def main():
             if a == h["country"]:
                 if "clip" in h:
                     parts = [rnd(c) for c in (clip_ring(p[0], h["clip"]) for p in polys(f["geometry"]) if touches(p[0], h["clip"])) if len(c) >= 3]
+                elif "poly" in h:
+                    parts = [rnd(c) for c in (clip_poly(p[0], h["poly"]) for p in polys(f["geometry"])) if len(c) >= 3]
                 else:
                     parts = [rnd(p[0]) for p in polys(f["geometry"]) if inside(p[0], h["within"])]
                 if not parts:
