@@ -92,11 +92,8 @@
    "start": "b:s1-0.1",
    "end": "w:suggested@s1-0.1",
    "image": "glue",
-   "kicker": "Google Search · AI Overviews · May 2024",
-   "specs": [
-    "AI-written answers on top of results",
-    "This one: how to make cheese stick"
-   ]
+   "kicker": "Google Search · AI Overviews · AI-written answers",
+   "specs": []
   },
   {
    "id": "B2",
@@ -133,11 +130,8 @@
    "start": "b:s2-0.1",
    "end": "b:s3-0.15",
    "image": "rocks",
-   "kicker": "Another AI Overview · May 2024",
-   "specs": [
-    "Query: “How many rocks should I eat?”",
-    "Answer drawn from satire (Google)"
-   ]
+   "kicker": "Another AI Overview · “How many rocks should I eat?”",
+   "specs": []
   },
   {
    "id": "K1",
