@@ -1,0 +1,30 @@
+name: seven-tlc-discover
+# Issues #58/#59: discovery for the TLC identity test Short (sources, photo candidates, CC0 audio candidates). Runs only on a push that
+# changes platform/seven/hf-library/discover/ on seven/tlc-identity, or by hand. Renders nothing, uploads nothing; outputs sealed to
+# seven-data at tlc-identity/discover/<run_id>/ (the repo is public).
+on:
+  push:
+    branches: [seven/tlc-identity]
+    paths: ['platform/seven/hf-library/discover/**', '.github/workflows/seven-tlc-discover.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          pip install -q pymupdf
+      - run: python platform/seven/hf-library/discover/discover.py platform/seven/hf-library/discover/tlc-identity.json work/out 2>&1 | tail -60
+      - name: Seal and publish
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          du -sh work/out; du -ah work/out | sort -h | tail -5
+          bash platform/seven/seal.sh work/out work/sealed discover
+          timeout 900 bash platform/seven/publish-data.sh work/sealed "tlc-identity/discover/$GITHUB_RUN_ID" "tlc-identity discover run $GITHUB_RUN_ID (sealed)"
