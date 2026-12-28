@@ -30,6 +30,7 @@ jobs:
       chapters: ${{ steps.ch.outputs.chapters }}
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: "/platform/seven/", sparse-checkout-cone-mode: false }   # only what the jobs use (the repo holds large media)
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Tools
@@ -52,6 +53,7 @@ jobs:
         chapter: ${{ fromJSON(needs.prep.outputs.chapters) }}
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: "/platform/seven/", sparse-checkout-cone-mode: false }   # only what the jobs use (the repo holds large media)
       - uses: actions/checkout@v4
         with: { repository: "${{ env.SKILL_REPO }}", ref: "${{ env.SKILL_SHA }}", path: _skill }
       - uses: actions/setup-node@v4
@@ -77,6 +79,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with: { sparse-checkout: "/platform/seven/", sparse-checkout-cone-mode: false }   # only what the jobs use (the repo holds large media)
       - uses: actions/checkout@v4
         with: { repository: "${{ env.SKILL_REPO }}", ref: "${{ env.SKILL_SHA }}", path: _skill }
       - uses: actions/setup-node@v4
