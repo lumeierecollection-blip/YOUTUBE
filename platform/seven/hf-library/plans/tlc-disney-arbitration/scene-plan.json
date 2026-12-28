@@ -354,13 +354,12 @@
      "at": "w:then@b5"
     },
     {
-     "date": "AUG 2024",
-     "title": "ARBITRATION WAIVED",
+     "date": "AUG 2024 · ARBITRATION",
+     "title": "WAIVED",
      "red": true,
      "chip": {
       "text": "TO COURT",
-      "at": "w:waived@b5",
-      "dx": 560
+      "at": "w:waived@b5"
      }
     }
    ],
@@ -384,8 +383,6 @@
    "end": "end",
    "entry": "return",
    "entry_dur": 0.8,
-   "scale_phrase": "nov19",
-   "zoom": 1.08,
    "highlights": [
     {
      "phrase": "disneyplus",
@@ -410,19 +407,25 @@
    ],
    "camera": [
     {
-     "op": "push",
-     "phrase": "disneyplus",
+     "op": "frame",
+     "phrases": [
+      "disneyplus"
+     ],
+     "pad": 24,
+     "fit": 900,
+     "max_scale": 1.5,
+     "sy": 880,
      "at": "scene:s",
-     "to": "w:streaming@b6"
+     "dur": 0.8
     },
     {
      "op": "drift",
-     "zoom": 1.05,
+     "zoom": 1.04,
      "anchor": [
-      520,
+      540,
       880
      ],
-     "at": "w:streaming@b6+0.4",
+     "at": "scene:s+0.8",
      "until": "end"
     }
    ],
