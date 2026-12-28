@@ -21,6 +21,7 @@ if (mode === "try-schedule" || mode === "make-public") {
   if (!v || v.snippet.channelId !== me.id) throw new Error("video not found on this channel");
   if (v.status.privacyStatus === "public") { save(rec, { video_id: vid, note: "already public", privacy_read_back: "public" }); process.exit(0); }
   const st = { ...v.status }; delete st.uploadStatus; delete st.failureReason; delete st.rejectionReason; delete st.madeForKids;
+  st.embeddable = true; st.publicStatsViewable = true; // an earlier status PUT without these fields reset them to false
   if (mode === "try-schedule") { st.privacyStatus = "private"; st.publishAt = new Date(Date.parse(a[2])).toISOString(); }
   else { st.privacyStatus = "public"; delete st.publishAt; }
   const r = await fetch("https://www.googleapis.com/youtube/v3/videos?part=status", { method: "PUT", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ id: vid, status: st }) });
