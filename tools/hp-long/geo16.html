@@ -1,0 +1,300 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<style>html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b2239; } canvas { position: absolute; left: 0; top: 0; }</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="data.js"></script>
+<script src="geo.js"></script>
+<script>
+// Hidden Past long-form page (16:9). The approved HP-S3b geo look (satellite imagery, Natural Earth vectors, white borders, amber
+// highlight, navy pills, heavy haloed labels) laid out for 1920x1080, plus long-form elements:
+//  - keyframed camera with per-move duration and cubic easing; the camera settles (no drift) while a card or document is read
+//  - per-frame local projection (cos of the camera latitude), so one film can travel from the North Sea to Africa
+//  - lines: approx:true = dashed, translucent and labelled APPROXIMATE (approximate borders never look exact); arc:true = curved route
+//  - photo cards: archival photographs are STATIONARY (no scale, no pan, no Ken Burns); only the frame, labels, dates and notes animate
+//  - map cards (historical maps) may push in; doc/quote cards: a transcription revealed line by line, the sentence highlighted, source kept on screen
+//  - timeline band with lateral tracking; inset locator map; chapter titles
+(function () {
+  const TM = window.TIMING, G = window.GEO, SP = window.GEOSPEC;
+  const W = 1920, H = 1080, SAFE = 64;
+  const cv = document.getElementById("c"), g = cv.getContext("2d");
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const backOut = x => { const c = 1.4; x = clamp(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const FONT = '"DejaVu Sans", "Liberation Sans", Arial, sans-serif', SERIF = '"DejaVu Serif", "Liberation Serif", Georgia, serif';
+  const T = r => { if (r === undefined || r === null) return 1e9; if (typeof r === "number") return r; const [k, v] = r.split(":");
+    if (k === "beat") return TM.beats[v].start; if (k === "beatend") return TM.beats[v].end; if (k === "end") return TM.duration;
+    const x = TM.events[v === undefined ? k : v]; if (x === undefined) throw new Error("missing event " + r); return x; };
+  const imgs = {}, ready = [];
+  const load = (key, src) => { if (imgs[key]) return; const im = new Image(); im.src = src; imgs[key] = im; ready.push(new Promise((ok, bad) => { im.onload = ok; im.onerror = () => bad(new Error(src)); })); };
+  for (const t of G.imagery) load(t.id, t.src);
+  for (const c of SP.cards || []) if (c.src) load(c.src, c.src);
+  const span = (b, lat) => Math.max((b[2] - b[0]) * Math.cos(lat * Math.PI / 180) / W, (b[3] - b[1]) / H);
+  const cams = SP.cams.map(c => { const b = c.bbox, cy = (b[1] + b[3]) / 2; return { t: T(c.at), dur: c.dur || 1.6, cx: (b[0] + b[2]) / 2, cy, span: span(b, cy), hold: !!c.hold }; });
+  const holds = (SP.cards || []).map(c => [T(c.at), T(c.until)]);
+  let C, KX;
+  function cam(t) {
+    let i = 0; while (i + 1 < cams.length && t >= cams[i + 1].t) i++;
+    const b = cams[i], a = i ? cams[i - 1] : b, u = i ? ease(clamp((t - b.t) / b.dur)) : 1;
+    const ls = lerp(Math.log(a.span), Math.log(b.span), u);
+    // slow push after a move settles; frozen while a card is on screen (the viewer is reading)
+    let dt = Math.max(0, t - b.t - b.dur); for (const [h0, h1] of holds) if (t > h0) dt -= Math.max(0, Math.min(t, h1) - Math.max(h0, b.t + b.dur));
+    const drift = b.hold ? 1 : 1 - Math.min(0.035, 0.0045 * Math.max(0, dt));
+    return { cx: lerp(a.cx, b.cx, u), cy: lerp(a.cy, b.cy, u), s: Math.exp(ls) * drift };
+  }
+  const P = (lon, lat) => [W / 2 + (lon - C.cx) * KX / C.s, H / 2 - (lat - C.cy) / C.s];
+  function text(str, x, y, size, opt) {
+    opt = opt || {};
+    g.font = `${opt.weight || 800} ${size}px ${opt.font || FONT}`; g.textAlign = opt.align || "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+    g.shadowColor = "rgba(0,0,0,0.85)"; g.shadowBlur = opt.shadow === undefined ? 14 : opt.shadow; g.shadowOffsetY = 4;
+    g.lineWidth = opt.stroke === undefined ? size * 0.16 : opt.stroke; g.strokeStyle = "#06121f";
+    if (g.lineWidth > 0) g.strokeText(str, x, y);
+    g.shadowBlur = 0; g.shadowOffsetY = 0; g.fillStyle = opt.color || "#fff"; g.fillText(str, x, y);
+  }
+  const fit = (s, size, maxw, w, f) => { g.font = `${w || 800} ${size}px ${f || FONT}`; const m = g.measureText(s).width; return m > maxw ? size * maxw / m : size; };
+  const ring = (r) => { g.beginPath(); r.forEach((p, i) => { const [x, y] = P(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); };
+  const lineCache = {};
+  function linePts(l) {
+    if (lineCache[l.id]) return lineCache[l.id];
+    let pts = l.pts;
+    if (l.arc) { const [a, b] = l.pts, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], k = l.arc;
+      const c = [mx - dy * k, my + dx * k]; pts = []; for (let i = 0; i <= 80; i++) { const u = i / 80; pts.push([(1 - u) * (1 - u) * a[0] + 2 * u * (1 - u) * c[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * u * (1 - u) * c[1] + u * u * b[1]]); } }
+    let len = 0; const cum = [0];
+    for (let k = 1; k < pts.length; k++) { len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); cum.push(len); }
+    return (lineCache[l.id] = { pts, cum, len });
+  }
+  function along(L, u) {
+    const d = u * L.len; let k = 1; while (k < L.cum.length - 1 && L.cum[k] < d) k++;
+    const f = (d - L.cum[k - 1]) / Math.max(1e-9, L.cum[k] - L.cum[k - 1]);
+    return [lerp(L.pts[k - 1][0], L.pts[k][0], f), lerp(L.pts[k - 1][1], L.pts[k][1], f), k];
+  }
+  function wrap(str, size, maxw, font, weight) {
+    g.font = `${weight || 400} ${size}px ${font}`; const out = []; let cur = "";
+    for (const w of str.split(" ")) { const s = cur ? cur + " " + w : w; if (g.measureText(s).width > maxw && cur) { out.push(cur); cur = w; } else cur = s; }
+    if (cur) out.push(cur); return out;
+  }
+  function drawMap(t) {
+    g.fillStyle = "#0b2239"; g.fillRect(0, 0, W, H);
+    for (const tile of G.imagery) {
+      const b = tile.bbox, [x0, y0] = P(b[0], b[3]), [x1, y1] = P(b[2], b[1]);
+      if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+      if (tile.maxspan && C.s > tile.maxspan) continue;
+      g.drawImage(imgs[tile.id], x0, y0, x1 - x0, y1 - y0);
+    }
+    g.fillStyle = `rgba(4,14,26,${SP.dim === undefined ? 0.18 : SP.dim})`; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(255,255,255,0.55)"; g.lineWidth = 2.5;
+    for (const a in G.countries) for (const r of G.countries[a]) { ring(r); g.stroke(); }
+    for (const rv of SP.rivers || []) {
+      if (t < T(rv.at || 0) || t > T(rv.until || "end") || !G.rivers || !G.rivers[rv.name]) continue;
+      const hl = rv.hl_at !== undefined && t >= T(rv.hl_at) && t <= T(rv.hl_until || "end");
+      const k = hl ? clamp((t - T(rv.hl_at)) / 0.5) : 0;
+      g.lineCap = "round"; g.lineJoin = "round";
+      const draw = () => { for (const ln of G.rivers[rv.name]) { g.beginPath(); ln.forEach((p, i) => { const [x, y] = P(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); } };
+      if (k > 0) { g.strokeStyle = `rgba(127,214,255,${0.35 * k})`; g.lineWidth = (rv.width || 4) + 14 * k; draw(); }
+      g.strokeStyle = hl ? (rv.hl_color || "#9fe3ff") : (rv.color || "rgba(127,214,255,0.85)"); g.lineWidth = (rv.width || 4) + 3 * k; draw();
+    }
+    for (const f of SP.fills || []) {
+      const a = T(f.at), b = T(f.until); if (t < a || t > b + 0.4) continue;
+      let al = clamp((t - a) / 0.6) * clamp((b + 0.4 - t) / 0.4);
+      if (f.pulse) { const pa = T(f.pulse[0]), pb = T(f.pulse[1]); if (t >= pa && t <= pb) al *= 0.8 + 0.2 * Math.sin((t - pa) * 5); }
+      g.globalAlpha = al * (f.alpha || 0.5); g.fillStyle = f.color;
+      for (const r of G.highlights[f.id]) { ring(r); g.fill(); }
+      g.globalAlpha = al; g.strokeStyle = f.stroke || f.color; g.lineWidth = 4;
+      for (const r of G.highlights[f.id]) { ring(r); g.stroke(); }
+      g.globalAlpha = 1;
+    }
+    for (const l of SP.lines || []) {
+      const a = T(l.at), b = T(l.until); if (t < a || t > b + 0.4) continue;
+      const L = linePts(l), u = ease(clamp((t - a) / (l.dur || 1.6)));
+      const [ex, ey, k] = along(L, u), dash = l.dash || l.approx, wd = l.width || 7;
+      g.globalAlpha = clamp((b + 0.4 - t) / 0.4) * (l.approx ? 0.85 : 1); g.strokeStyle = l.color || "#ffd23f"; g.lineWidth = wd; g.lineCap = "round"; g.lineJoin = "round";
+      if (l.approx) { g.save(); g.strokeStyle = "rgba(255,210,63,0.18)"; g.lineWidth = wd * 4; g.beginPath(); L.pts.slice(0, k).forEach((p, i) => { const [x, y] = P(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); const [qx, qy] = P(ex, ey); g.lineTo(qx, qy); g.stroke(); g.restore(); }
+      g.setLineDash(dash ? [wd * 2.2, wd * 1.8] : []);
+      g.beginPath(); L.pts.slice(0, k).forEach((p, i) => { const [x, y] = P(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+      const [qx, qy] = P(ex, ey); g.lineTo(qx, qy); g.stroke(); g.setLineDash([]);
+      if (l.mover && u < 1) { g.fillStyle = "#fff"; g.beginPath(); g.arc(qx, qy, 12, 0, Math.PI * 2); g.fill(); g.strokeStyle = "#111"; g.lineWidth = 4; g.stroke(); }
+      let lab = l.label; if (lab && l.approx && !/APPROX/.test(lab)) lab += " (APPROXIMATE)";
+      if (lab && u > 0.55) { const p = L.pts[Math.floor((L.pts.length - 1) * (l.labelAt === undefined ? 0.5 : l.labelAt))], [lx, ly] = P(p[0], p[1]);
+        const ls_ = fit(lab, l.labelSize || 30, W - 2 * SAFE - 60); g.font = `800 ${ls_}px ${FONT}`; const lh = g.measureText(lab).width / 2 + 20;
+        g.globalAlpha *= clamp((u - 0.55) / 0.2);
+        text(lab, clamp(lx + (l.ldx || 0), SAFE + lh, W - SAFE - lh), clamp(ly + (l.ldy || -40), SAFE + 120, H - SAFE - 110), ls_, { color: l.color || "#ffd23f" }); }
+      g.globalAlpha = 1;
+    }
+    for (const m of SP.markers || []) {
+      const a = T(m.at), b = T(m.until); if (t < a || t > b + 0.3) continue;
+      const [x, y] = P(m.lon, m.lat), k = backOut((t - a) / 0.45); g.globalAlpha = clamp((b + 0.3 - t) / 0.3);
+      if (m.kind === "x") {
+        g.strokeStyle = m.color || "#ff4d4d"; g.lineWidth = 8; const r = 18 * k;
+        g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke();
+      } else {
+        g.fillStyle = m.color || "#ffd23f"; g.strokeStyle = "#111"; g.lineWidth = 4;
+        g.beginPath(); g.arc(x, y, 14 * k, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.strokeStyle = m.color || "#ffd23f"; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 14 * k + 9 + 6 * Math.sin(t * 4), 0, Math.PI * 2); g.stroke();
+      }
+      g.globalAlpha = 1;
+    }
+    for (const l of SP.labels || []) {
+      const a = T(l.at), b = T(l.until); if (t < a || t > b + 0.3) continue;
+      const [x, y] = P(l.lon, l.lat), size = l.size || 38;
+      g.globalAlpha = clamp((t - a) / 0.35) * clamp((b + 0.3 - t) / 0.3);
+      const s = fit(l.text, size, W - 2 * SAFE - 70);
+      g.font = `800 ${s}px ${FONT}`; const half = g.measureText(l.text).width / 2;
+      text(l.text, clamp(x + (l.dx || 0), SAFE + half + 20, W - SAFE - half - 20), clamp(y + (l.dy || 0), SAFE + 130, H - SAFE - 120), s, { color: l.color || "#fff" });
+      g.globalAlpha = 1;
+    }
+  }
+  function drawInset(t) {
+    for (const ins of SP.insets || []) {
+      const a = T(ins.at), b = T(ins.until); if (t < a || t > b + 0.3) continue;
+      const al = clamp((t - a) / 0.4) * clamp((b + 0.3 - t) / 0.3), [bx, by, bw, bh] = ins.box || [W - SAFE - 380, H - SAFE - 330, 380, 300];
+      const save = [C, KX]; const v = ins.bbox, cy = (v[1] + v[3]) / 2; KX = Math.cos(cy * Math.PI / 180);
+      C = { cx: (v[0] + v[2]) / 2, cy, s: Math.max((v[2] - v[0]) * KX / bw, (v[3] - v[1]) / bh) };
+      const Pi = (lon, lat) => [bx + bw / 2 + (lon - C.cx) * KX / C.s, by + bh / 2 - (lat - C.cy) / C.s];
+      g.save(); g.globalAlpha = al; g.fillStyle = "rgba(6,16,30,0.95)"; g.fillRect(bx - 6, by - 6, bw + 12, bh + 12);
+      g.beginPath(); g.rect(bx, by, bw, bh); g.clip();
+      const tile = G.imagery[0], tb = tile.bbox, [x0, y0] = Pi(tb[0], tb[3]), [x1, y1] = Pi(tb[2], tb[1]); g.drawImage(imgs[tile.id], x0, y0, x1 - x0, y1 - y0);
+      g.fillStyle = "rgba(4,14,26,0.25)"; g.fillRect(bx, by, bw, bh);
+      g.strokeStyle = "rgba(255,255,255,0.5)"; g.lineWidth = 1.2;
+      for (const c in G.countries) for (const r of G.countries[c]) { g.beginPath(); r.forEach((p, i) => { const [x, y] = Pi(p[0], p[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.stroke(); }
+      const m = ins.mark, [mx0, my0] = Pi(m[0], m[3]), [mx1, my1] = Pi(m[2], m[1]), k = ease(clamp((t - a - 0.2) / 0.6));
+      g.strokeStyle = "#ff4d4d"; g.lineWidth = 4; const cx = (mx0 + mx1) / 2, cy2 = (my0 + my1) / 2, hw = Math.max(10, (mx1 - mx0) / 2) * (2.5 - 1.5 * k), hh = Math.max(10, (my1 - my0) / 2) * (2.5 - 1.5 * k);
+      g.strokeRect(cx - hw, cy2 - hh, 2 * hw, 2 * hh);
+      g.restore(); g.save(); g.globalAlpha = al; g.strokeStyle = "rgba(255,255,255,0.8)"; g.lineWidth = 3; g.strokeRect(bx, by, bw, bh);
+      if (ins.label) text(ins.label, bx + bw / 2, by - 26, 24, { weight: 800, stroke: 5 });
+      g.restore(); [C, KX] = save;
+    }
+  }
+  function drawCards(t) {
+    for (const c of SP.cards || []) {
+      const a = T(c.at), b = T(c.until); if (t < a || t > b + 0.35) continue;
+      const fin = clamp((t - a) / 0.45), fout = clamp((b + 0.35 - t) / 0.35), al = fin * fout;
+      g.fillStyle = `rgba(4,10,18,${0.6 * al})`; g.fillRect(0, 0, W, H);
+      if (c.kind === "doc" || c.kind === "quote") { drawDoc(c, t, a, fin, fout); continue; }
+      const im = imgs[c.src], iw = im.naturalWidth, ih = im.naturalHeight;
+      const R = c.rect || [W / 2 - 560, 150, 1120, 720];
+      let box = c.box || [0, 0, 1, 1];
+      if (c.kind === "map" && c.box2) { const u = ease(clamp((t - a) / Math.max(0.1, c.dur || (b - a)))); box = box.map((v, i) => lerp(v, c.box2[i], u)); }
+      let sx = box[0] * iw, sy = box[1] * ih, sw = box[2] * iw, sh = box[3] * ih;
+      // fit the source region inside R without cropping (photos are shown whole within their crop box)
+      const ra = sw / sh; let dw = R[2], dh = R[2] / ra; if (dh > R[3]) { dh = R[3]; dw = R[3] * ra; }
+      const dx = R[0] + (R[2] - dw) / 2, dy = R[1] + (R[3] - dh) / 2;
+      g.save(); g.globalAlpha = al;
+      g.shadowColor = "rgba(0,0,0,0.7)"; g.shadowBlur = 40; g.fillStyle = c.kind === "photo" ? "#0e0e0e" : "#f4efe2"; g.fillRect(dx - 10, dy - 10, dw + 20, dh + 20); g.shadowBlur = 0;
+      g.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      // animated frame around a stationary photograph: corner brackets draw in, then a thin rule runs along the edge
+      const k = ease(clamp((t - a - 0.2) / 0.8)), L = 70 * k; g.strokeStyle = c.accent || "#ffd23f"; g.lineWidth = 5;
+      for (const [x, y, sxn, syn] of [[dx - 22, dy - 22, 1, 1], [dx + dw + 22, dy - 22, -1, 1], [dx - 22, dy + dh + 22, 1, -1], [dx + dw + 22, dy + dh + 22, -1, -1]]) {
+        g.beginPath(); g.moveTo(x + sxn * L, y); g.lineTo(x, y); g.lineTo(x, y + syn * L); g.stroke(); }
+      const run = clamp((t - a - 0.6) / Math.max(1, b - a - 0.6)); g.lineWidth = 3; g.globalAlpha = al * 0.7;
+      g.beginPath(); g.moveTo(dx - 22, dy + dh + 40); g.lineTo(dx - 22 + (dw + 44) * run, dy + dh + 40); g.stroke(); g.globalAlpha = al;
+      for (const r of c.rings || []) {
+        const ra_ = T(r.at); if (t < ra_ || t > T(r.until || c.until)) continue;
+        const x = dx + (r.fx * iw - sx) / sw * dw, y = dy + (r.fy * ih - sy) / sh * dh, kk = ease(clamp((t - ra_) / 0.5));
+        g.strokeStyle = r.color || "#ff4d4d"; g.lineWidth = 6; g.beginPath(); g.ellipse(x, y, (r.rx || 60) * kk, (r.ry || r.rx || 60) * kk, 0, 0, Math.PI * 2); g.stroke();
+        if (r.label) text(r.label, clamp(x, SAFE + 200, W - SAFE - 200), y + (r.ldy || -(r.ry || r.rx || 60) - 30), r.size || 30, { color: r.color || "#ff4d4d" });
+      }
+      if (c.tag) { const tk = ease(clamp((t - a - 0.3) / 0.6)); const ts = 34; g.font = `800 ${ts}px ${FONT}`; const tw = g.measureText(c.tag).width + 40;
+        g.fillStyle = "rgba(10,22,38,0.94)"; g.fillRect(dx - 10 - (1 - tk) * 60, dy - 10, tw * tk, ts + 26); g.save(); g.beginPath(); g.rect(dx - 10, dy - 10, tw * tk, ts + 26); g.clip();
+        text(c.tag, dx + 10, dy + ts / 2 + 3, ts, { align: "left", stroke: 0, shadow: 0, color: c.accent || "#ffd23f" }); g.restore(); }
+      const notes = (c.notes || []).filter(n => t >= T(n.at));
+      notes.forEach((n, i) => { const nk = clamp((t - T(n.at)) / 0.4); g.globalAlpha = al * nk;
+        text(n.text, n.x === undefined ? dx + dw + 40 : n.x, (n.y === undefined ? dy + 60 + i * 64 : n.y) + (1 - nk) * 14, n.size || 34, { align: "left", color: n.color || "#fff" }); });
+      g.globalAlpha = al;
+      if (c.credit) text(c.credit, W / 2, Math.min(H - SAFE - 18, dy + dh + 72), fit(c.credit, 22, W - 2 * SAFE - 60, 700), { weight: 700, stroke: 4 });
+      g.restore();
+    }
+  }
+  function drawDoc(c, t, a, fin, fout) {
+    const R = c.rect || [W / 2 - 620, 120, 1240, 800], pad = 60, size = c.size || 36, lh = size * 1.55;
+    const lines = []; (c.paras || []).forEach((p, pi) => { wrap(p, size, R[2] - 2 * pad, SERIF, 400).forEach(s => lines.push({ s, pi })); lines.push({ s: "", pi: -1 }); });
+    g.save(); g.globalAlpha = fout; const e = ease(fin); g.translate(0, (1 - e) * 30);
+    g.shadowColor = "rgba(0,0,0,0.6)"; g.shadowBlur = 40; g.fillStyle = "#f3ecdb"; g.fillRect(R[0], R[1], R[2], R[3]); g.shadowBlur = 0;
+    g.fillStyle = "#1b2a3a"; g.fillRect(R[0], R[1], R[2], 8);
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#7a5a1c"; g.font = `800 ${24}px ${FONT}`; g.fillText(c.kicker || "", R[0] + pad, R[1] + 62);
+    g.fillStyle = "#1b2a3a"; g.font = `800 ${Math.min(44, fit(c.title || "", 44, R[2] - 2 * pad))}px ${FONT}`; g.fillText(c.title || "", R[0] + pad, R[1] + 118);
+    let y = R[1] + 190; const st = c.stagger || 0.18;
+    lines.forEach((ln, i) => {
+      if (!ln.s) { y += lh * 0.35; return; }
+      const la = clamp((t - a - 0.3 - i * st) / 0.3); if (la <= 0) { y += lh; return; }
+      const hl = (c.hl || []).find(h => h.para === ln.pi);
+      if (hl && t >= T(hl.at)) { g.font = `400 ${size}px ${SERIF}`; const w = g.measureText(ln.s).width, hk = ease(clamp((t - T(hl.at) - 0.12 * i) / 0.5));
+        g.fillStyle = "rgba(255,206,64,0.75)"; g.fillRect(R[0] + pad - 8, y - size * 0.95, (w + 16) * hk, size * 1.3); }
+      g.globalAlpha = fout * la; g.fillStyle = hl && t >= T(hl.at) ? "#0b1520" : (c.hl && c.hl.length && t >= T(c.hl[0].at) ? "rgba(27,42,58,0.55)" : "#1b2a3a");
+      g.font = `400 ${size}px ${SERIF}`; g.fillText(ln.s, R[0] + pad, y); g.globalAlpha = fout; y += lh;
+    });
+    g.fillStyle = "#5a5246"; g.font = `700 ${22}px ${FONT}`; const src = c.source || ""; g.fillText(src.length > 120 ? src.slice(0, 118) + "…" : src, R[0] + pad, R[1] + R[3] - 34);
+    g.restore();
+  }
+  function drawTimeline(t) {
+    const TL = SP.timeline; if (!TL) return;
+    const seg = (TL.show || []).find(s => t >= T(s.at) - 0.01 && t <= T(s.until) + 0.4); if (!seg) return;
+    const al = clamp((t - T(seg.at)) / 0.5) * clamp((T(seg.until) + 0.4 - t) / 0.4);
+    const ys = TL.years.map(y => y.y), y0 = Math.min(...ys), y1 = Math.max(...ys), PX = TL.px || 46;   // px per year
+    const foc = (s) => (typeof s.focus === "number" ? s.focus : y0);
+    const steps = seg.steps || [{ at: seg.at, focus: seg.focus }];
+    let fi = 0; while (fi + 1 < steps.length && t >= T(steps[fi + 1].at)) fi++;
+    const sa = steps[fi], sp = fi ? steps[fi - 1] : sa, u = fi ? ease(clamp((t - T(sa.at)) / 1.4)) : 1, f = lerp(foc(sp), foc(sa), u);
+    const by = TL.y || H - 210, X = yr => W / 2 + (yr - f) * PX;
+    g.save(); g.globalAlpha = al; const grd = g.createLinearGradient(0, by - 120, 0, H); grd.addColorStop(0, "rgba(4,12,22,0)"); grd.addColorStop(0.35, "rgba(4,12,22,0.86)"); grd.addColorStop(1, "rgba(4,12,22,0.95)");
+    g.fillStyle = grd; g.fillRect(0, by - 120, W, H - by + 120);
+    g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 3; g.beginPath(); g.moveTo(X(y0 - 20), by); g.lineTo(X(y1 + 20), by); g.stroke();
+    g.strokeStyle = "#ffd23f"; g.lineWidth = 5; g.beginPath(); g.moveTo(X(y0 - 20), by); g.lineTo(Math.min(W, X(f)), by); g.stroke();
+    for (let d = Math.ceil((y0 - 20) / 10) * 10; d <= y1 + 20; d += 10) { const x = X(d); if (x < -50 || x > W + 50) continue; g.strokeStyle = "rgba(255,255,255,0.3)"; g.lineWidth = 2; g.beginPath(); g.moveTo(x, by - 8); g.lineTo(x, by + 8); g.stroke(); }
+    for (const e of TL.years) {
+      const x = X(e.y); if (x < -300 || x > W + 300) continue; const on = e.y <= f + 0.01, cur = Math.abs(e.y - f) < 0.6;
+      g.fillStyle = on ? "#ffd23f" : "#26405c"; g.strokeStyle = "#06121f"; g.lineWidth = 3; g.beginPath(); g.arc(x, by, cur ? 13 : 9, 0, Math.PI * 2); g.fill(); g.stroke();
+      text(String(e.y), x, by - 42, cur ? 40 : 30, { color: on ? "#fff" : "rgba(255,255,255,0.55)", stroke: 5 });
+      if (e.label) { const ls = cur ? 26 : 20; text(e.label, x, by + 40, fit(e.label, ls, 260), { color: on ? (cur ? "#ffd23f" : "#d6e6ff") : "rgba(214,230,255,0.45)", weight: 800, stroke: 4 }); }
+    }
+    g.restore();
+  }
+  function frame(t) {
+    C = cam(t); KX = Math.cos(C.cy * Math.PI / 180);
+    drawMap(t);
+    drawInset(t);
+    drawTimeline(t);
+    drawCards(t);
+    for (const ch of SP.chapters || []) {
+      const a = T(ch.at), b = T(ch.until || ch.at) ; if (t < a || t > b + 0.5) continue;
+      const al = clamp((t - a) / 0.5) * clamp((b + 0.5 - t) / 0.5), k = ease(clamp((t - a) / 0.9));
+      g.save(); g.globalAlpha = al; g.fillStyle = "rgba(4,10,18,0.45)"; g.fillRect(0, 0, W, H);
+      text(ch.num, W / 2, H / 2 - 70, 30, { color: "#ffd23f", stroke: 6 });
+      g.strokeStyle = "#ffd23f"; g.lineWidth = 4; g.beginPath(); g.moveTo(W / 2 - 160 * k, H / 2 - 36); g.lineTo(W / 2 + 160 * k, H / 2 - 36); g.stroke();
+      text(ch.title, W / 2, H / 2 + 22 + (1 - k) * 16, fit(ch.title, 76, W - 2 * SAFE - 100, 900), { weight: 900, stroke: 12 });
+      g.restore();
+    }
+    const pills = (SP.pills || []).filter(p => t >= T(p.at) && t <= T(p.until));
+    if (pills.length) {
+      const p = pills[pills.length - 1], a = T(p.at), k = backOut((t - a) / 0.4);
+      const size = fit(p.text, 36, W * 0.55);
+      g.font = `800 ${size}px ${FONT}`; const w = g.measureText(p.text).width + 52, h = size + 30;
+      g.save(); g.translate(SAFE + w / 2, SAFE + 122); g.scale(Math.max(0.05, k), Math.max(0.05, k));
+      g.fillStyle = "rgba(10,22,38,0.92)"; g.strokeStyle = p.accent || "#ffd23f"; g.lineWidth = 4;
+      g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 12); g.fill(); g.stroke();
+      text(p.text, 0, 2, size, { stroke: 0, shadow: 0 }); g.restore();
+    }
+    const onCard = (SP.cards || []).some(c => t >= T(c.at) && t <= T(c.until) + 0.3) || (SP.chapters || []).some(c => t >= T(c.at) && t <= T(c.until) + 0.5);
+    const mpp = C.s * 69.05 / KX; const choices = [0.5, 1, 2, 5, 10, 25, 50, 100, 250, 500, 1000]; let best = 0.5; for (const m of choices) if (m / mpp <= 260) best = m;
+    const tlOn = SP.timeline && (SP.timeline.show || []).some(s => t >= T(s.at) && t <= T(s.until) + 0.4);
+    if (!onCard && !tlOn && t > T(SP.scale_from || 0)) {
+      const px = best / mpp, x0 = SAFE + 10, y0 = H - SAFE - 26; g.strokeStyle = "#fff"; g.lineWidth = 5;
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + px, y0); g.moveTo(x0, y0 - 10); g.lineTo(x0, y0 + 10); g.moveTo(x0 + px, y0 - 10); g.lineTo(x0 + px, y0 + 10); g.stroke();
+      text(best + " MI · " + Math.round(best * 1.609344) + " KM", x0 + Math.max(px / 2, 120), y0 - 28, 24, { color: "#fff" });
+    }
+    text("HIDDEN PAST", SAFE + 130, SAFE + 40, 34, { color: "rgba(255,255,255,0.92)", stroke: 6 });
+    const cr = (SP.credits || []).filter(c => t >= T(c.at) && t <= T(c.until || "end")).pop();
+    if (cr && !onCard) { const s = fit(cr.text, 20, W * 0.62, 700); text(cr.text, W - SAFE - 6, H - SAFE + 4, s, { weight: 700, stroke: 4, align: "right" }); }
+  }
+  window.film = { frame, duration: TM.duration, width: W, height: H, ready: Promise.all(ready) };
+  const q = new URLSearchParams(location.search).get("t");
+  if (q !== null) Promise.all(ready).then(() => frame(parseFloat(q)));
+})();
+</script>
+</body>
+</html>

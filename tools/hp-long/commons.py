@@ -14,14 +14,17 @@ FREE = re.compile(r"^(public domain|pd|cc0|cc[ -]by(-sa)?[ -]?\d|cc[ -]by(-sa)?$
 BAD = re.compile(r"\b(nc|nd)\b|non-?commercial|no ?deriv", re.I)
 
 
-def get(url, tries=5):
+def get(url, tries=6, fatal=True):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
-                return r.read()
+                data = r.read(); time.sleep(1.2); return data
         except Exception as e:
-            print(f"retry {i + 1} {url[:90]}: {e}", file=sys.stderr); time.sleep(3 * (i + 1))
-    raise SystemExit(f"failed {url}")
+            wait = (20 if "429" in str(e) else 3) * (i + 1)
+            print(f"retry {i + 1} in {wait}s {url[:90]}: {e}", file=sys.stderr); time.sleep(wait)
+    if fatal:
+        raise SystemExit(f"failed {url}")
+    return None
 
 
 def strip(h):
@@ -48,16 +51,19 @@ def discover(terms_file, out):
     out = pathlib.Path(out); (out / "thumbs").mkdir(parents=True, exist_ok=True)
     terms = json.load(open(terms_file))["terms"]; rec = []; n = 0
     for term in terms:
-        pages = query({"generator": "search", "gsrnamespace": 6, "gsrsearch": term, "gsrlimit": 10, "iiurlwidth": 320})
+        try:
+            pages = query({"generator": "search", "gsrnamespace": 6, "gsrsearch": term, "gsrlimit": 10, "iiurlwidth": 320})
+        except SystemExit as e:
+            print(f"term skipped: {term}: {e}", file=sys.stderr); continue
         for p in sorted(pages.values(), key=lambda p: p.get("index", 0)):
             m = meta(p); m["term"] = term; m["n"] = n
             if m["thumb"]:
                 try:
-                    Image.open(io.BytesIO(get(m["thumb"]))).convert("RGB").save(out / "thumbs" / f"{n:03d}.jpg", quality=80)
-                except Exception as e:
+                    Image.open(io.BytesIO(get(m["thumb"], tries=3, fatal=True))).convert("RGB").save(out / "thumbs" / f"{n:03d}.jpg", quality=80)
+                except (Exception, SystemExit) as e:
                     m["thumb_error"] = str(e)
             rec.append(m); n += 1
-        time.sleep(0.5)
+        time.sleep(4)
     (out / "discover.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False))
     # contact sheets: 6 x 5 per sheet, number + licence under each
     cells = [m for m in rec if (out / "thumbs" / f"{m['n']:03d}.jpg").exists()]
