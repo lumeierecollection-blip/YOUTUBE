@@ -1,92 +1,59 @@
 {
  "id": "tlc-identity-discovery",
  "purpose": "Issue #58/#59: find and verify the sources, a close photo and CC0 music/SFX candidates for the attention-economy test Short. Discovery only; nothing is rendered or uploaded.",
- "filings": [
-  {
-   "id": "tenk",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
-   "kind": "pdf",
-   "find": [
-    "Substantially all of our revenue is currently generated from marketers advertising",
-    "time spent on our products",
-    "ad impressions",
-    "average price per ad",
-    "160,633",
-    "164,501"
-   ]
-  },
-  {
-   "id": "pr",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_news/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results-2025.pdf",
-   "kind": "pdf",
-   "find": [
-    "Ad impressions",
-    "average price per ad",
-    "160,633",
-    "11% year-over-year",
-    "10% year-over-year",
-    "3.35 billion"
-   ]
-  }
- ],
- "commons": [
-  {
-   "q": "hands holding smartphone",
-   "n": 14
-  },
-  {
-   "q": "smartphone in hand scrolling",
-   "n": 10
-  },
-  {
-   "q": "using smartphone close-up",
-   "n": 10
-  },
-  {
-   "q": "person looking at mobile phone screen night",
-   "n": 8
-  }
- ],
+ "filings": [],
+ "commons": [],
  "openverse_audio": [
   {
-   "q": "dark ambient",
-   "category": "music",
-   "n": 12
-  },
-  {
-   "q": "ambient pulse",
-   "category": "music",
+   "q": "dark ambient drone",
    "n": 10
   },
   {
-   "q": "suspense ambient",
-   "category": "music",
+   "q": "ambient pad loop",
    "n": 10
   },
   {
-   "q": "minimal electronic",
-   "category": "music",
+   "q": "suspense drone",
+   "n": 10
+  },
+  {
+   "q": "minimal pulse loop",
+   "n": 10
+  },
+  {
+   "q": "ambient piano",
    "n": 10
   },
   {
    "q": "paper slide",
-   "category": "sound_effect",
-   "n": 8
+   "n": 10
+  },
+  {
+   "q": "page turn",
+   "n": 10
+  },
+  {
+   "q": "clock ticking",
+   "n": 10
   },
   {
    "q": "soft click",
-   "category": "sound_effect",
-   "n": 8
+   "n": 10
   },
   {
-   "q": "whoosh",
-   "category": "sound_effect",
-   "n": 8
+   "q": "ambient",
+   "n": 8,
+   "source": "jamendo"
   },
   {
-   "q": "low thud",
-   "category": "sound_effect",
-   "n": 8
+   "q": "cinematic dark",
+   "n": 8,
+   "source": "jamendo"
+  },
+  {
+   "q": "ambient",
+   "n": 8,
+   "source": "wikimedia_audio"
   }
  ]
 }

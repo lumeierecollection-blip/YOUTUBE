@@ -135,7 +135,9 @@ def commons(cfg, out):
 def openverse(cfg, out):
     d = out / "audio"; d.mkdir(parents=True, exist_ok=True); rows = []; seen = set()
     for s in cfg.get("openverse_audio", []):
-        q = urllib.parse.urlencode({"q": s["q"], "license": "cc0,pdm", "category": s["category"], "page_size": s.get("n", 10)})
+        prm = {"q": s["q"], "license": "cc0,pdm", "page_size": s.get("n", 10)}
+        prm.update({k: s[k] for k in ("category", "source") if s.get(k)})
+        q = urllib.parse.urlencode(prm)
         try:
             js = json.loads(get("https://api.openverse.org/v1/audio/?" + q, tries=4))
         except Exception as e:  # noqa: BLE001
@@ -146,11 +148,13 @@ def openverse(cfg, out):
             if r["id"] in seen:
                 continue
             seen.add(r["id"]); n = len(rows)
-            row = {"n": n, "query": s["q"], "category": s["category"], "id": r["id"], "title": r.get("title"), "creator": r.get("creator"),
+            row = {"n": n, "query": s["q"], "category": r.get("category"), "id": r["id"], "title": r.get("title"), "creator": r.get("creator"),
                    "license": r.get("license"), "license_version": r.get("license_version"), "license_url": r.get("license_url"),
                    "source": r.get("source"), "landing": r.get("foreign_landing_url"), "url": r.get("url"), "duration_ms": r.get("duration"),
                    "filetype": r.get("filetype"), "tags": [t.get("name") for t in (r.get("tags") or [])][:12]}
             try:
+                if (r.get("duration") or 0) > 900000:
+                    raise RuntimeError("longer than 15 min: not downloaded")
                 ext = (r.get("filetype") or "mp3").split("/")[-1][:4]; f = d / f"a{n:02d}.{ext}"; f.write_bytes(get(r["url"]))
                 row["file"] = f.name
                 L = subprocess.run(["ffmpeg", "-nostats", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
