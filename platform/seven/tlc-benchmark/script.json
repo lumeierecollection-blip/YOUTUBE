@@ -1,0 +1,12 @@
+{ "id": "tlc-bench-attention", "channel": "the-last-clause", "format": "benchmark",
+  "title": "Architecture test: How Your Attention Became a Business (10-15 s scene)",
+  "voice": { "engine": "edge-tts", "name": "en-US-AndrewNeural", "rate": "+8%", "mode": "whole" },
+  "beats": [
+    { "id": "b1", "role": "hook", "text": "Every time you open an app like this, something is being counted.",
+      "claim": "Framing line over an illustrative photo (labelled). Meta's 10-K 2024 lists 'decreases in user engagement, including time spent on our products' as a risk to ad revenue, i.e. engagement is measured." },
+    { "id": "b2", "role": "mechanism", "text": "Your attention becomes engagement data. Engagement data becomes ad space.",
+      "claim": "Meta 10-K 2024 Item 1A: 'Substantially all of our revenue is currently generated from marketers advertising on Facebook and Instagram.' FY2024 release: ad impressions +11%, average price per ad +10%." },
+    { "id": "b3", "role": "evidence", "text": "And in 2024, ad space earned Meta more than one hundred and sixty billion dollars.",
+      "claim": "Meta Q4 and FY2024 results (29 Jan 2025), segment table: advertising revenue $160,633 million." }
+  ],
+  "tail_s": 1.0, "max_total_s": 16.0 }

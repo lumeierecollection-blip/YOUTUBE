@@ -1,0 +1,83 @@
+name: seven-tlc-benchmark
+# The Last Clause mission (2026-12-28) section 11: ONE 10-15 s, 1920x1080 documentary architecture-test scene on the approved
+# HyperFrames route, reusing the shared library's voice, mixer and QC (platform/seven/hf-library, issue #43).
+# Never scheduled; uploads nothing. Outputs are SEALED to seven-data at tlc-benchmark/<run_id>/ (the repo is public).
+on:
+  push:
+    branches: [seven/tlc-benchmark]
+    paths: ['platform/seven/tlc-benchmark/**', '.github/workflows/seven-tlc-benchmark.yml']
+  workflow_dispatch:
+    inputs:
+      pin_title: { description: 'Optional Commons file title to pin (File:...)', default: '' }
+permissions: { contents: write }
+concurrency: { group: seven-tlc-benchmark, cancel-in-progress: false }
+env:
+  HF_VERSION: "0.10.75"
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  HYPERFRAMES_SKIP_SKILLS: "1"
+  DO_NOT_TRACK: "1"
+  B: platform/seven/tlc-benchmark
+  L: platform/seven/hf-library
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install (free tools only)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg time >/dev/null
+          pip install -q "edge-tts>=7" numpy soundfile pillow opencv-python-headless
+          echo "$(sha256sum $L/vendor/gsap-3.15.0.min.js | cut -c1-64)" | grep -qx 92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb
+          mkdir -p work/out
+      - name: Narration with word timing (library voice.py; unverified until the owner listens)
+        run: set -o pipefail; python $L/tools/voice.py $B/script.json work/voice 2>&1 | tee work/out/voice-log.txt
+      - name: Documentary photo with licence re-read from Commons
+        env: { PIN_TITLE: "${{ github.event.inputs.pin_title }}" }
+        run: set -o pipefail; python $B/fetch.py work/photo 2>&1 | tee work/out/photo-log.txt
+      - name: Compose the scene and the audio stems
+        run: |
+          mkdir -p work/hf && (cd work/hf && npm init -y >/dev/null && npm i --no-audit --no-fund -s "hyperframes@$HF_VERSION")
+          python $B/compose.py work/voice/words.json work/voice/voice.wav work/photo work/hf | tee work/out/compose-log.txt
+      - name: Lint, check, render (timed)
+        working-directory: work/hf
+        run: |
+          npx hyperframes --version | tee ../out/hyperframes-version.txt
+          npx hyperframes browser ensure 2>&1 | tail -2
+          npx hyperframes lint . > ../out/lint.txt 2>&1 || echo "LINT REPORTED ISSUES"
+          npx hyperframes check --json > ../out/check.json 2>&1 || echo "CHECK REPORTED ISSUES"
+          set -o pipefail
+          /usr/bin/time -v -o ../out/render-time.txt npx hyperframes render . -o ../raw.mp4 --fps 30 --quality looks 2>&1 | tail -30 | tee ../out/render-log.txt
+          grep -E "Elapsed|Maximum resident" ../out/render-time.txt
+      - name: Mix (voice / bed / SFX stems, -18 LUFS, TP -1.5)
+        run: bash tools/audio-mix/mix_stems.sh work/raw.mp4 work/hf/stems/voice.wav work/hf/stems/music.wav work/hf/stems/sfx.wav work/mix
+      - name: Technical QC, contact sheets, full-resolution frames
+        run: |
+          O=work/out; V=work/mix/film.mp4
+          ffprobe -v error -print_format json -show_format -show_streams $V > $O/probe.json
+          ffmpeg -nostats -i $V -vn -af ebur128=peak=true -f null - 2>&1 | tail -14 > $O/loudness.txt
+          ffmpeg -nostats -i $V -vf "blackdetect=d=0.2:pix_th=0.10" -an -f null - 2> $O/black.txt || true
+          ffmpeg -nostats -i $V -vf "freezedetect=n=0.003:d=0.5" -an -f null - 2> $O/freeze.txt || true
+          ffmpeg -v error -y -i $V -vf "fps=2,scale=480:-1,tile=6x5" -frames:v 1 $O/contact-2fps.jpg
+          ffmpeg -v error -y -i $V -vf "fps=10,scale=320:-1,tile=10x15" -frames:v 1 $O/contact-10fps.jpg
+          mkdir -p $O/frames; for s in 0.5 2.0 3.6 4.2 5.0 6.5 8.0 9.5 10.5 11.5 12.5 13.5; do ffmpeg -v error -y -ss $s -i $V -frames:v 1 $O/frames/f-$s.png; done
+          python3 tools/visual-qc/visual_clean.py $V --report $O/visual-clean.json > $O/visual-clean.txt 2>&1 || echo "visual_clean reported issues"
+          grep -E "I:|Peak:|LRA:" $O/loudness.txt; grep -c freeze_start $O/freeze.txt || true
+      - name: Collect, seal, publish (tlc-benchmark/<run_id>/)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          O=work/out
+          cp $B/*.json $B/*.py $O/ 2>/dev/null || true
+          cp work/voice/words.json $O/ 2>/dev/null || true
+          cp work/photo/provenance.json $O/photo-provenance.json 2>/dev/null || true
+          cp work/hf/index.html work/hf/hf-plan.json work/hf/audio-plan.json $O/ 2>/dev/null || true
+          [ -f work/mix/film.mp4 ] && cp work/mix/film.mp4 $O/tlc-bench-attention.mp4 && cp work/mix/levels.json work/mix/*.mp3 $O/ 2>/dev/null || true
+          printf '{"run_id":"%s","commit":"%s","renderer":"hyperframes@%s (self-hosted CLI)","gsap":"3.15.0 (vendored)","node":"%s","python":"%s","ffmpeg":"%s"}\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "$HF_VERSION" "$(node -v)" "$(python3 -V)" "$(ffmpeg -version | head -1 | cut -d' ' -f3)" > $O/run.json
+          bash platform/seven/seal.sh $O work/sealed tlc-bench-attention
+          timeout 1200 bash platform/seven/publish-data.sh work/sealed "tlc-benchmark/$GITHUB_RUN_ID" "tlc benchmark run $GITHUB_RUN_ID (sealed)"
