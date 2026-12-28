@@ -87,7 +87,7 @@ const FILM = {
       maskRoom: SC.lightMask("#80828F", [{ ell: [540, 1000, 820, 420], a: .85, core: .5 }, { ell: [540, 1700, 520, 300], a: .45 }]),
       maskSpot: SC.lightMask("#8C8E9C", [{ ell: [540, 1500, 330, 560], a: 1, core: .3 }, { ell: [540, 1880, 260, 70], a: 1 }]),
       maskG: SC.lightMask("#5E6378", [{ ell: [300, 1000, 380, 700], a: 1, core: .35 }, { ell: [790, 950, 330, 650], a: .55 }]),
-      target: { ...SC.TARGET, ...(cast.target || {}) }, obs: SC.OBS.map((o, i) => ({ ...o, ...((cast.observers || [])[i] || {}) })),
+      target: { ...SC.TARGET, ...(cast.target || {}) }, partner: { ...SC.PARTNER, ...(cast.partner || {}) }, obs: SC.OBS.map((o, i) => ({ ...o, ...((cast.observers || [])[i] || {}) })),
       cache: (k, fn) => cache[k] || (cache[k] = fn()),
     };
   },

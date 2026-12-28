@@ -1,12 +1,13 @@
 # Dopamine Loop scene library (issue #45): render Shorts from scene plans (platform/seven/dl-library/plans/<plan>/plan.json)
 # with the shared scene vocabulary; no film code per video. Same route as DL-S1 (Claude Animation Skill @ pinned SHA, 24 fps,
-# edge-tts en-US-EmmaNeural -8%, voice-only mix at -18 LUFS). Push to seven/dl-gm-library or seven/am-2026-12-28-dl, or dispatch only; never scheduled.
+# edge-tts en-US-EmmaNeural -8%, voice-only mix at -18 LUFS). Push to seven/dl-gm-library, seven/am-2026-12-28-dl or seven/dl-relationships
+# (issue #57 test batch), or dispatch only; never scheduled.
 # QC: ffprobe, ebur128 loudness + true peak, black/freeze detect, repo gates; contact sheet; outputs leave the runner only
 # SEALED (platform/seven/seal.sh) on seven-data:dl-library/<plan>/<run_id>/. No YouTube credentials, no upload step.
 name: seven-dl-library
 on:
   push:
-    branches: [seven/dl-gm-library, seven/am-2026-12-28-dl]
+    branches: [seven/dl-gm-library, seven/am-2026-12-28-dl, seven/dl-relationships]
     paths:
       - platform/seven/dl-library/**
       - .github/workflows/seven-dl-library.yml
@@ -27,8 +28,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # on seven/am-2026-12-28-dl only the new conformity plan renders (7 AM SAST Mon 2026-12-28 Short)
-        plan: ${{ fromJSON(github.event.inputs.plans || (github.ref_name == 'seven/am-2026-12-28-dl' && '["dl-conformity"]') || '["dl-s1","dl-lies"]') }}
+        # on seven/am-2026-12-28-dl only the new conformity plan renders (7 AM SAST Mon 2026-12-28 Short);
+        # on seven/dl-relationships only the issue #57 test batch (relationships direction) renders
+        plan: ${{ fromJSON(github.event.inputs.plans || (github.ref_name == 'seven/am-2026-12-28-dl' && '["dl-conformity"]') || (github.ref_name == 'seven/dl-relationships' && '["dl-r1-maybe","dl-r2-heartbreak","dl-r3-breakup"]') || '["dl-s1","dl-lies"]') }}
     env:
       P: platform/seven/dl-library/plans/${{ matrix.plan }}
     steps:

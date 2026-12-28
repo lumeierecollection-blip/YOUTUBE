@@ -1,0 +1,676 @@
+{
+ "_doc": "DL-R1 (issue #57 test batch, relationships direction): uncertainty and attraction. Whitchurch, Wilson & Gilbert (2011), Psychological Science 22(2) 172-175. Facts and status per sentence: evidence.md.",
+ "production_id": "DL-R1",
+ "name": "maybe-attraction",
+ "narration": "narration.txt",
+ "voice": {
+  "engine": "edge-tts",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%"
+ },
+ "cast": {
+  "target": {
+   "hairStyle": "long",
+   "hair": "#3A2618",
+   "shirt": "#D9D1C1"
+  },
+  "partner": {
+   "hairStyle": "short",
+   "hair": "#15110E",
+   "skin": "#8E5C3E",
+   "shirt": "#3D4A5C",
+   "trousers": "#23262C"
+  }
+ },
+ "shots": [
+  {
+   "scene": "pair",
+   "start": 0,
+   "params": {
+    "gap": 420,
+    "look": [
+     1,
+     {
+      "win": [
+       "might-0.1",
+       0.01
+      ],
+      "range": [
+       -1,
+       1
+      ]
+     }
+    ],
+    "tether": {
+     "win": [
+      "might-0.1",
+      0.5
+     ]
+    },
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.0,
+      1.05
+     ]
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "WHO'S MORE ATTRACTIVE?",
+     "y": 300,
+     "size": 58,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       -0.4,
+       0.4
+      ]
+     },
+     "track": 1
+    },
+    {
+     "layer": "label",
+     "text": "someone who likes you",
+     "y": 380,
+     "size": 40,
+     "font": "sansBold",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "someone-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "or someone who might?",
+     "y": 440,
+     "size": 40,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "someone#1-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "closeup",
+   "start": "in-0.06",
+   "params": {
+    "object": "phone",
+    "phone": {
+     "header": "PROFILES",
+     "tiles": {
+      "n": 4,
+      "show": {
+       "win": [
+        "profiles-0.2",
+        0.8
+       ]
+      },
+      "caption": "students at other universities"
+     },
+     "note": {
+      "text": "they rated your profile",
+      "show": {
+       "win": [
+        "told-0.05",
+        0.4
+       ]
+      },
+      "color": "amber"
+     }
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "A 2011 STUDY",
+     "y": 1330,
+     "size": 56,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.4
+      ]
+     },
+     "track": 2
+    },
+    {
+     "layer": "label",
+     "text": "47 women saw 4 men's profiles",
+     "y": 1390,
+     "size": 36,
+     "font": "sans",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "women-0.05",
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "closeup",
+   "start": "one-0.06",
+   "params": {
+    "object": "phone",
+    "phone": {
+     "header": "GROUP 1",
+     "messages": [
+      {
+       "text": "These are the men who liked you the most.",
+       "side": "in",
+       "show": {
+        "win": [
+         "heard-0.1",
+         0.4
+        ]
+       }
+      }
+     ],
+     "typing": {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "heard-0.15",
+       0.1
+      ]
+     }
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "GROUP 1",
+     "y": 1330,
+     "size": 56,
+     "font": "serif",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.4
+      ]
+     },
+     "track": 2
+    },
+    {
+     "layer": "label",
+     "text": "told: they liked you most",
+     "y": 1392,
+     "size": 38,
+     "font": "sansBold",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "liked-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "closeup",
+   "start": "another-0.06",
+   "params": {
+    "object": "phone",
+    "phone": {
+     "header": "GROUP 2",
+     "messages": [
+      {
+       "text": "These might be the men who liked you most. Or might not.",
+       "side": "in",
+       "show": {
+        "win": [
+         "told#1-0.1",
+         0.4
+        ]
+       }
+      }
+     ],
+     "typing": {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "told#1-0.15",
+       0.1
+      ]
+     }
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "GROUP 2",
+     "y": 1330,
+     "size": 56,
+     "font": "serif",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.4
+      ]
+     },
+     "track": 2
+    },
+    {
+     "layer": "label",
+     "text": "told: maybe",
+     "y": 1392,
+     "size": 42,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "maybe-0.05",
+       0.4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "pair",
+   "start": "winner-0.25",
+   "params": {
+    "gap": {
+     "win": [
+      "@start",
+      1.2
+     ],
+     "ease": "io",
+     "range": [
+      460,
+      380
+     ]
+    },
+    "look": [
+     1,
+     1
+    ],
+    "focus": 0,
+    "tether": {
+     "win": [
+      "thought-0.1",
+      0.5
+     ]
+    },
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.04,
+      1.1
+     ]
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "THE MAYBE MEN",
+     "y": 300,
+     "size": 64,
+     "font": "serif",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "maybe#1-0.05",
+       0.5
+      ]
+     },
+     "track": 2
+    },
+    {
+     "layer": "label",
+     "text": "rated more attractive",
+     "y": 372,
+     "size": 40,
+     "font": "sansBold",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "rated-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "and thought about more",
+     "y": 428,
+     "size": 40,
+     "font": "sansBold",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "thought-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "than the men who 'liked them most'",
+     "y": 484,
+     "size": 32,
+     "font": "sans",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "more#1-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "one small study: 47 women, profiles only",
+     "y": 1400,
+     "size": 30,
+     "font": "sans",
+     "color": "#B9B3A6",
+     "rev": {
+      "win": [
+       "rated",
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "spotlight",
+   "start": "not-0.06",
+   "params": {
+    "crowd": false,
+    "down": 1,
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.02,
+      1.07
+     ]
+    },
+    "height": 900,
+    "ground": 1720
+   },
+   "layers": [
+    {
+     "layer": "loop",
+     "y": 240,
+     "h": 500,
+     "nodes": [
+      {
+       "text": "maybe?",
+       "color": "amber",
+       "show": {
+        "win": [
+         "@start",
+         0.3
+        ]
+       }
+      },
+      {
+       "text": "check",
+       "show": {
+        "win": [
+         "knowing-0.05",
+         0.3
+        ]
+       }
+      },
+      {
+       "text": "think of them",
+       "show": {
+        "win": [
+         "keep-0.1",
+         0.3
+        ]
+       }
+      }
+     ],
+     "draw": {
+      "win": [
+       "knowing",
+       {
+        "until": "them#2",
+        "min": 1.0
+       }
+      ]
+     },
+     "spin": {
+      "win": [
+       "@start",
+       "@len"
+      ],
+      "range": [
+       0,
+       1.6
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "not knowing keeps them on your mind?",
+     "y": 1340,
+     "size": 34,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "keep-0.05",
+       0.6
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "the researchers' tentative explanation",
+     "y": 1395,
+     "size": 30,
+     "font": "sans",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "mind-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "pair",
+   "start": "so-0.06",
+   "params": {
+    "gap": 420,
+    "look": [
+     1,
+     {
+      "win": [
+       "might#1-0.1",
+       0.01
+      ],
+      "range": [
+       -1,
+       1
+      ]
+     }
+    ],
+    "tether": {
+     "win": [
+      "might#1-0.1",
+      0.5
+     ]
+    },
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.05,
+      1.0
+     ]
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "WHO'S MORE ATTRACTIVE?",
+     "y": 300,
+     "size": 58,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "@start",
+       0.4
+      ]
+     },
+     "track": 1
+    },
+    {
+     "layer": "label",
+     "text": "likes you",
+     "y": 380,
+     "size": 40,
+     "font": "sansBold",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "likes#1-0.05",
+       0.4
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "or might?",
+     "y": 440,
+     "size": 40,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "might#1-0.05",
+       0.4
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": {
+   "shot": 0,
+   "t": "might+0.6",
+   "maxT": 6.0,
+   "d": 1.0
+  },
+  "vertical": [
+   {
+    "box": [
+     0,
+     170,
+     1080,
+     420
+    ]
+   },
+   {
+    "text": "LIKES YOU,",
+    "x": 540,
+    "y": 290,
+    "size": 86,
+    "font": "serif"
+   },
+   {
+    "text": "OR MIGHT?",
+    "x": 540,
+    "y": 390,
+    "size": 86,
+    "font": "serif",
+    "color": "amber"
+   },
+   {
+    "text": "the 'maybe' won",
+    "x": 540,
+    "y": 530,
+    "size": 48,
+    "font": "sansBold",
+    "color": "amber"
+   }
+  ],
+  "wide": {
+   "crop": [
+    90,
+    560,
+    900,
+    1200
+   ],
+   "items": [
+    {
+     "text": "LIKES YOU,",
+     "x": 920,
+     "y": 200,
+     "size": 64,
+     "font": "serif"
+    },
+    {
+     "text": "OR MIGHT?",
+     "x": 920,
+     "y": 290,
+     "size": 64,
+     "font": "serif",
+     "color": "amber"
+    },
+    {
+     "text": "the 'maybe' won",
+     "x": 920,
+     "y": 400,
+     "size": 42,
+     "font": "sansBold",
+     "color": "amber"
+    },
+    {
+     "text": "a 2011 attraction study",
+     "x": 920,
+     "y": 620,
+     "size": 32,
+     "color": "blue"
+    }
+   ]
+  }
+ }
+}

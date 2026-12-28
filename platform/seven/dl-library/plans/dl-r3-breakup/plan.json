@@ -1,0 +1,478 @@
+{
+ "_doc": "DL-R3 (issue #57 test batch): mispredicting breakup distress. Eastwick, Finkel, Krishnamurti & Loewenstein (2008), JESP 44, 800-807. The curves panel is a labelled schematic of the reported pattern (same slope, predicted above felt), not a data plot. Facts per sentence: evidence.md.",
+ "production_id": "DL-R3",
+ "name": "breakup-forecast",
+ "narration": "narration.txt",
+ "voice": {
+  "engine": "edge-tts",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%"
+ },
+ "shots": [
+  {
+   "scene": "pair",
+   "start": 0,
+   "params": {
+    "gap": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      400,
+      520
+     ]
+    },
+    "turn": {
+     "win": [
+      "breakup-0.1",
+      0.01
+     ]
+    },
+    "focus": {
+     "win": [
+      "flatten-0.2",
+      1.0
+     ],
+     "ease": "io"
+    },
+    "look": [
+     1,
+     0
+    ],
+    "down": [
+     {
+      "win": [
+       "flatten",
+       0.01
+      ]
+     },
+     0
+    ]
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "A BREAKUP WILL FLATTEN YOU.",
+     "y": 300,
+     "size": 52,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       -0.4,
+       0.4
+      ]
+     },
+     "track": 1
+    },
+    {
+     "layer": "label",
+     "text": "that's the prediction",
+     "y": 362,
+     "size": 36,
+     "font": "sans",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "flatten-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "room",
+   "start": "a#1-0.06",
+   "params": {
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.04,
+      1.1
+     ]
+    },
+    "cam": [
+     540,
+     1150
+    ],
+    "spot": 0.6
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "A 2008 STUDY",
+     "y": 300,
+     "size": 60,
+     "font": "serif",
+     "color": "cream",
+     "track": 2,
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.4
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "69 students, all in relationships",
+     "y": 366,
+     "size": 38,
+     "font": "sans",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "sixtynine-0.05",
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "closeup",
+   "start": "every-0.06",
+   "params": {
+    "object": "phone",
+    "phone": {
+     "header": "CHECK-IN",
+     "messages": [
+      {
+       "text": "If your relationship ended in the next two weeks, how upset would you be?",
+       "side": "in",
+       "show": {
+        "win": [
+         "asking-0.1",
+         0.4
+        ]
+       }
+      }
+     ],
+     "typing": {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "asking-0.15",
+       0.1
+      ]
+     }
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "EVERY 2 WEEKS",
+     "y": 1330,
+     "size": 56,
+     "font": "serif",
+     "color": "cream",
+     "track": 2,
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.4
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "for 38 weeks: predict how upset you'd be",
+     "y": 1392,
+     "size": 34,
+     "font": "sans",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "asking-0.05",
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "pair",
+   "start": "twentysix-0.06",
+   "params": {
+    "gap": {
+     "win": [
+      "@start",
+      1.6
+     ],
+     "ease": "io",
+     "range": [
+      420,
+      700
+     ]
+    },
+    "turn": 1,
+    "focus": {
+     "win": [
+      "@start",
+      1.2
+     ],
+     "ease": "io"
+    },
+    "look": [
+     1,
+     0
+    ],
+    "down": [
+     1,
+     0
+    ]
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "26 OF THEM BROKE UP",
+     "y": 300,
+     "size": 56,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.5
+      ]
+     },
+     "track": 1
+    }
+   ]
+  },
+  {
+   "scene": "spotlight",
+   "start": "and-0.06",
+   "params": {
+    "crowd": false,
+    "height": 860,
+    "ground": 1740,
+    "down": 1
+   },
+   "layers": [
+    {
+     "layer": "curves",
+     "y": 240,
+     "h": 600,
+     "draw": {
+      "win": [
+       "@start",
+       1.6
+      ]
+     },
+     "ticks": [
+      "0",
+      "2",
+      "6",
+      "10"
+     ],
+     "xLabel": "weeks after the breakup",
+     "yLabel": "how upset",
+     "a": {
+      "text": "predicted",
+      "color": "amber",
+      "start": 0.9,
+      "end": 0.56
+     },
+     "b": {
+      "text": "felt",
+      "color": "blue",
+      "start": 0.44,
+      "end": 0.1
+     },
+     "gap": {
+      "text": "softer first hit",
+      "show": {
+       "win": [
+        "softer-0.1",
+        0.5
+       ]
+      }
+     },
+     "note": "schematic of the finding, not data"
+    },
+    {
+     "layer": "label",
+     "text": "less upset than they predicted",
+     "y": 1335,
+     "size": 40,
+     "font": "sansBold",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "less-0.05",
+       0.6
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "same slope: it didn't fade faster",
+     "y": 1395,
+     "size": 34,
+     "font": "sans",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "faded-0.05",
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "pair",
+   "start": "so-0.06",
+   "params": {
+    "gap": 520,
+    "turn": 1,
+    "focus": 1,
+    "look": [
+     1,
+     0
+    ],
+    "down": [
+     {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "less#1-0.1",
+       0.01
+      ]
+     },
+     0
+    ]
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "WILL IT FLATTEN YOU?",
+     "y": 300,
+     "size": 58,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.4
+      ]
+     },
+     "track": 1
+    },
+    {
+     "layer": "label",
+     "text": "maybe less than you'd think",
+     "y": 366,
+     "size": 40,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "maybe-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "one study: 26 students who broke up",
+     "y": 1400,
+     "size": 30,
+     "font": "sans",
+     "color": "#B9B3A6",
+     "rev": {
+      "win": [
+       "less#1",
+       0.5
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": {
+   "shot": 0,
+   "t": 2.6,
+   "maxT": 4.0,
+   "d": 1.0
+  },
+  "vertical": [
+   {
+    "box": [
+     0,
+     170,
+     1080,
+     380
+    ]
+   },
+   {
+    "text": "WILL A BREAKUP",
+    "x": 540,
+    "y": 290,
+    "size": 82,
+    "font": "serif"
+   },
+   {
+    "text": "FLATTEN YOU?",
+    "x": 540,
+    "y": 390,
+    "size": 82,
+    "font": "serif",
+    "color": "amber"
+   },
+   {
+    "text": "less than predicted",
+    "x": 540,
+    "y": 500,
+    "size": 46,
+    "font": "sansBold",
+    "color": "blue"
+   }
+  ],
+  "wide": {
+   "crop": [
+    60,
+    520,
+    960,
+    1240
+   ],
+   "items": [
+    {
+     "text": "WILL A BREAKUP",
+     "x": 920,
+     "y": 210,
+     "size": 60,
+     "font": "serif"
+    },
+    {
+     "text": "FLATTEN YOU?",
+     "x": 920,
+     "y": 300,
+     "size": 60,
+     "font": "serif",
+     "color": "amber"
+    },
+    {
+     "text": "a 2008 study checked",
+     "x": 920,
+     "y": 410,
+     "size": 38,
+     "color": "blue"
+    }
+   ]
+  }
+ }
+}

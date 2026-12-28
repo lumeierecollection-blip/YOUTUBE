@@ -41,6 +41,12 @@ A shot runs from its `start` cue to the next shot's start (the first starts at 0
 | `scale` | anchor-and-adjust diagram beside the lit figure (DL-S1 shot G) | `draw`, `axisLabel`, `anchor: {at,label[],labelShow}`, `guess: {at,value,label,arrowLabel}`, `actual: {at,value,label,gapLabel,gapShow}` |
 | `spotlight` | one figure alone in a hard top light, optional lectern and watching heads | `x`, `height`, `ground`, `push`, `podium: {w,h}`, `crowd`, `eyeLines`, `light`, `down`, `look` |
 | `endcard` | closing title over the dimmed set, small figure in a fading light | `light`, `down` |
+| `pair` | two people in one hard top light (issue #57, relationships): target left, partner right (`cast.partner`) | `gap` (px, the partner walks while it changes), `turn` (>.5 = partner turns away), `focus` (light moves onto the target alone), `tether` (amber dashed pull between heads), `look: [a, b]`, `down: [a, b]`, `mid`, `height`, `ground` |
+
+`closeup` also takes `object: "phone"` (issue #57): the target holds a phone at chest height; the screen is drawn after the light mask
+so it is the one emissive thing in frame. `phone: { header, messages: [{ text, side: "in"|"out", show }], typing, photo: { show, caption, long },
+tiles: { n, show, caption }, note: { text, show, color }, w, h, dy, tilt }`. Photos and tiles are generic halftone portraits (the DL-S1 print
+method), never a likeness.
 
 ## Layers (drawn over the scene, in order)
 - `{ "layer": "label", "text", "x", "y", "size", "font": "serif|sans|sansBold", "color": "cream|amber|blue|#hex", "align", "track", "rev": value, "alpha": value }`
@@ -49,6 +55,18 @@ A shot runs from its `start` cue to the next shot's start (the first starts at 0
   (bar comparison; numbers shown rounded).
 - `{ "layer": "lines", "y", "h", "draw": value, "standard": inches, "comparisons": [ { "id", "len" } ], "standardLabel", "picks": [ { "line", "color", "label", "dash", "dx", "show" } ] }`
   (a line-judgment card on the bars panel: standard line plus comparisons A, B, C growing from a baseline; picks outline a line. Added for `plans/dl-conformity`).
+- `{ "layer": "loop", "y", "h", "nodes": [ { "text", "show", "color" } ], "draw", "spin", "center": { "text", "show" } }` (cycle diagram on the top panel,
+  e.g. a checking / push-pull loop; issue #57).
+- `{ "layer": "overlap", "y", "h", "a": { "text", "color" }, "b": {...}, "merge", "common": { "text", "show" }, "zoom", "zoomA", "zoomB", "zoomMid", "zoomMidShow" }`
+  (two overlapping regions, then a zoom into two different dot patterns: a schematic, not data; issue #57).
+- `{ "layer": "curves", "y", "h", "ticks", "tickX", "xLabel", "yLabel", "a": { "text", "color", "start", "end" }, "b": {...}, "draw", "gap": { "text", "show" }, "note" }`
+  (schematic of two lines over time; always caption it as a schematic with `note`; issue #57).
+- `{ "layer": "glow", "x", "y", "r", "color", "show" }` (soft pulsing light at a point, e.g. heat on a forearm).
+
+## Relationships direction (issue #57)
+Editorial bible and topic framework: `docs/dopamine-loop/`. Test batch plans: `plans/dl-r1-maybe`, `plans/dl-r2-heartbreak`,
+`plans/dl-r3-breakup` (rendered on push to `seven/dl-relationships`). The new scene and layers are additive: `plans/dl-s1` and
+`plans/dl-conformity` storyboard frames are byte-identical before and after the change (checked locally, sheet at 1, 5, 9, 14, 20, 26 s).
 
 ## Proof
 `plans/dl-s1` re-renders DL-S1: locally, frames every 0.375 s (86 frames) and both thumbnails are pixel-identical to the original

@@ -1,0 +1,466 @@
+{
+ "_doc": "DL-R2 (issue #57 test batch): does heartbreak hurt like physical pain? Kross et al. (2011) PNAS 108(15) 6270-6275; Woo et al. (2014) Nature Communications 5:5380 (same lab, finer analysis, distinct patterns). Facts per sentence: evidence.md.",
+ "production_id": "DL-R2",
+ "name": "heartbreak-pain",
+ "narration": "narration.txt",
+ "voice": {
+  "engine": "edge-tts",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%"
+ },
+ "cast": {
+  "target": {
+   "hairStyle": "short"
+  }
+ },
+ "shots": [
+  {
+   "scene": "closeup",
+   "start": 0,
+   "params": {
+    "object": "phone",
+    "phone": {
+     "photo": {
+      "show": {
+       "win": [
+        -0.3,
+        0.4
+       ]
+      },
+      "long": true,
+      "caption": "your ex"
+     }
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "AN EX'S PHOTO",
+     "y": 1330,
+     "size": 58,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       -0.4,
+       0.4
+      ]
+     },
+     "track": 2
+    },
+    {
+     "layer": "label",
+     "text": "lit up the same areas as painful heat",
+     "y": 1392,
+     "size": 36,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "same-0.05",
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "spotlight",
+   "start": "in#1-0.06",
+   "params": {
+    "crowd": false,
+    "down": 1
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "2011: 40 PEOPLE SCANNED",
+     "y": 300,
+     "size": 54,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.5
+      ]
+     },
+     "track": 1
+    },
+    {
+     "layer": "label",
+     "text": "all after an unwanted breakup",
+     "y": 362,
+     "size": 36,
+     "font": "sans",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "unwanted-0.05",
+       0.6
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "brain scans (fMRI)",
+     "y": 1395,
+     "size": 30,
+     "font": "sans",
+     "color": "#B9B3A6",
+     "rev": {
+      "win": [
+       "scanned",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "closeup",
+   "start": "they-0.06",
+   "params": {
+    "object": "phone",
+    "phone": {
+     "photo": {
+      "show": 1,
+      "long": true,
+      "caption": "your ex"
+     }
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "1. LOOK AT YOUR EX",
+     "y": 1330,
+     "size": 54,
+     "font": "serif",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.5
+      ]
+     },
+     "track": 1
+    },
+    {
+     "layer": "label",
+     "text": "and think about the breakup",
+     "y": 1392,
+     "size": 34,
+     "font": "sans",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "photo#1-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "spotlight",
+   "start": "then-0.06",
+   "params": {
+    "crowd": false,
+    "push": 1
+   },
+   "layers": [
+    {
+     "layer": "glow",
+     "x": 686,
+     "y": 1075,
+     "r": 90,
+     "color": "#E0704A",
+     "show": {
+      "win": [
+       "painful#1-0.1",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "2. PAINFUL HEAT ON THE ARM",
+     "y": 300,
+     "size": 50,
+     "font": "serif",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.5
+      ]
+     },
+     "track": 1
+    },
+    {
+     "layer": "label",
+     "text": "hot enough to hurt, not to injure",
+     "y": 362,
+     "size": 34,
+     "font": "sans",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "arm-0.1",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "spotlight",
+   "start": "both-0.06",
+   "params": {
+    "crowd": false,
+    "height": 900,
+    "ground": 1720,
+    "down": 1
+   },
+   "layers": [
+    {
+     "layer": "overlap",
+     "y": 240,
+     "h": 560,
+     "merge": {
+      "win": [
+       "@start",
+       0.9
+      ]
+     },
+     "a": {
+      "text": "ex's photo",
+      "color": "blue"
+     },
+     "b": {
+      "text": "painful heat",
+      "color": "amber"
+     },
+     "common": {
+      "text": "same pain-related regions",
+      "show": {
+       "win": [
+        "regions-0.1",
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "layer": "label",
+     "text": "Kross et al., PNAS 2011",
+     "y": 1395,
+     "size": 30,
+     "font": "sans",
+     "color": "#B9B3A6",
+     "rev": {
+      "win": [
+       "@start+0.2",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "spotlight",
+   "start": "then#1-0.06",
+   "params": {
+    "crowd": false,
+    "height": 900,
+    "ground": 1720,
+    "down": 1,
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.02,
+      1.07
+     ]
+    }
+   },
+   "layers": [
+    {
+     "layer": "overlap",
+     "y": 240,
+     "h": 560,
+     "merge": 1,
+     "a": {
+      "text": "ex's photo",
+      "color": "blue"
+     },
+     "b": {
+      "text": "painful heat",
+      "color": "amber"
+     },
+     "common": {
+      "text": "same pain-related regions",
+      "show": 1
+     },
+     "zoom": {
+      "win": [
+       "closer-0.1",
+       0.8
+      ]
+     },
+     "zoomA": "rejection",
+     "zoomB": "heat pain",
+     "zoomMid": "same regions, different patterns",
+     "zoomMidShow": {
+      "win": [
+       "patterns-0.1",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "2014: SAME LAB, LOOKED CLOSER",
+     "y": 1335,
+     "size": 40,
+     "font": "sansBold",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "@start+0.1",
+       0.6
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "Woo et al., Nature Communications 2014",
+     "y": 1395,
+     "size": 30,
+     "font": "sans",
+     "color": "#B9B3A6",
+     "rev": {
+      "win": [
+       "inside-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "closeup",
+   "start": "so-0.06",
+   "params": {
+    "object": "phone",
+    "phone": {
+     "photo": {
+      "show": 1,
+      "long": true,
+      "caption": "your ex"
+     }
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "HURTS LIKE HEAT?",
+     "y": 1330,
+     "size": 58,
+     "font": "serif",
+     "color": "cream",
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.5
+      ]
+     },
+     "track": 2
+    },
+    {
+     "layer": "label",
+     "text": "close, but not the same",
+     "y": 1392,
+     "size": 38,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "close-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": {
+   "shot": 0,
+   "t": 1.2,
+   "maxT": 3.0,
+   "d": 1.0
+  },
+  "vertical": [
+   {
+    "box": [
+     0,
+     1230,
+     1080,
+     300
+    ]
+   },
+   {
+    "text": "YOUR EX'S PHOTO",
+    "x": 540,
+    "y": 1330,
+    "size": 76,
+    "font": "serif"
+   },
+   {
+    "text": "= PAINFUL HEAT?",
+    "x": 540,
+    "y": 1430,
+    "size": 76,
+    "font": "serif",
+    "color": "amber"
+   }
+  ],
+  "wide": {
+   "crop": [
+    200,
+    380,
+    680,
+    1028
+   ],
+   "items": [
+    {
+     "text": "YOUR EX'S PHOTO",
+     "x": 920,
+     "y": 220,
+     "size": 56,
+     "font": "serif"
+    },
+    {
+     "text": "= PAINFUL HEAT?",
+     "x": 920,
+     "y": 310,
+     "size": 56,
+     "font": "serif",
+     "color": "amber"
+    },
+    {
+     "text": "what two brain studies found",
+     "x": 920,
+     "y": 420,
+     "size": 36,
+     "color": "blue"
+    }
+   ]
+  }
+ }
+}

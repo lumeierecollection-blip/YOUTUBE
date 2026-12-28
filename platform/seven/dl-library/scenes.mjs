@@ -156,6 +156,76 @@ function podium(ctx, pen, x, gy, wdt = 300, ht = 520) {
   line(ctx, [[x - wdt * .4, gy - ht + 120], [x + wdt * .4, gy - ht + 120]], 2, "rgba(10,8,6,.6)");
 }
 
+// a generic halftone portrait (the DL-S1 shirt-print dot method, NOT a likeness of anyone), w x h, centred on (0,0)
+export function halftonePortrait(ctx, w, h, o = {}) {
+  const step = Math.max(4, w / (o.dots ?? 30)), seed = o.seed ?? 77, hairK = o.hair ?? 1;
+  const dk = (x, y) => {
+    const fx = x / (w * .23), fy = (y + h * .02) / (w * .3), face = fx * fx + fy * fy;
+    const hx = x / (w * .34 * hairK), hy = (y + h * .12) / (w * .36), hair = hx * hx + hy * hy;
+    let v = .12 + .08 * (y / h + .5);
+    if (y > h * .26) v = .78 - .25 * Math.abs(x) / w;
+    if (hair < 1 && y < h * (o.long ? .3 : .18)) v = .82;
+    if (face < 1) { v = .28 + .22 * clamp(x / (w * .25)) + .1 * clamp((y - h * .05) / (h * .2));
+      for (const e of [-1, 1]) { const ex = (x - e * w * .085) / (w * .045), ey = (y + h * .01) / (w * .022); if (ex * ex + ey * ey < 1) v = .85; }
+      if (Math.abs(x) < w * .07 && Math.abs(y - h * .14) < h * .012) v = .7; }
+    if (y > h * .19 && y < h * .27 && Math.abs(x) < w * .07) v = .4;
+    return clamp(v);
+  };
+  ctx.save(); ctx.fillStyle = o.bg || "rgba(150,140,175,.32)"; ctx.fillRect(-w / 2, -h / 2, w, h);
+  ctx.fillStyle = o.ink || "rgba(40,34,32,.9)";
+  for (let y = -h / 2 + step / 2; y < h / 2; y += step) for (let x = -w / 2 + step / 2; x < w / 2; x += step) {
+    const r = step * .62 * Math.sqrt(dk(x, y)); if (r < .4) continue; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = "rgba(40,34,32,.6)"; ctx.lineWidth = 1.4; ctx.strokeRect(-w / 2, -h / 2, w, h);
+  const r = rng(seed); ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = .45;
+  for (let i = 0; i < 120; i++) ctx.fillRect((r() - .5) * w, (r() - .5) * h, 1 + r() * 4, 1 + r() * 2);
+  ctx.restore();
+}
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function wrap(ctx, s, maxW) { const out = []; let cur = ""; for (const w of String(s).split(/\s+/)) { const tryS = cur ? cur + " " + w : w; if (ctx.measureText(tryS).width > maxW && cur) { out.push(cur); cur = w; } else cur = tryS; } if (cur) out.push(cur); return out; }
+// phone body: dark slab with an inked edge (same part() look as every prop)
+function phoneBody(ctx, pen, cx, cy, cw, ch, tilt) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt);
+  const r = 34, P = []; for (const [qx, qy, a0] of [[cw / 2 - r, -ch / 2 + r, -Math.PI / 2], [cw / 2 - r, ch / 2 - r, 0], [-cw / 2 + r, ch / 2 - r, Math.PI / 2], [-cw / 2 + r, -ch / 2 + r, Math.PI]])
+    for (let k = 0; k <= 4; k++) { const a = a0 + k / 4 * Math.PI / 2; P.push([qx + Math.cos(a) * r, qy + Math.sin(a) * r]); }
+  F.part(ctx, pen, "prop/phone", P, { sharp: true, base: "#1C1A1E", dark: "#0E0D10", hat: .12, gap: 5, w: 2.6 });
+  ctx.restore();
+}
+// phone screen (drawn after the light mask): header, chat bubbles, a typing indicator, a generic photo, profile tiles, a footnote
+//   phone: { header, messages: [{ text, side: "in"|"out", show }], typing: value, photo: { show, caption }, tiles: { n, show, caption }, note: { text, show } }
+function phoneScreen(ctx, t, X, D) {
+  const { cx, cy, cw, ch, tilt, c } = D, sw = cw - 34, sh = ch - 70, x0 = -sw / 2, y0 = -sh / 2;
+  const on = X.ev(c.screen ?? 1, t); if (on <= 0) return;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt); ctx.globalAlpha *= on;
+  rrect(ctx, x0, y0, sw, sh, 20); ctx.save(); ctx.clip();
+  const g = ctx.createLinearGradient(0, y0, 0, y0 + sh); g.addColorStop(0, "#2B2F38"); g.addColorStop(1, "#1B1E25"); ctx.fillStyle = g; ctx.fillRect(x0, y0, sw, sh);
+  let y = y0 + 54;
+  if (c.header) { ctx.font = "26px DLSansB"; ctx.fillStyle = CREAM; ctx.textAlign = "center"; ctx.fillText(c.header, 0, y); line(ctx, [[x0 + 18, y + 18], [x0 + sw - 18, y + 18]], 1.5, "rgba(239,230,210,.25)"); y += 52; }
+  if (c.photo) { const k = X.ev(c.photo.show ?? 1, t); if (k > 0) { const pw = sw * .72, ph = pw * 1.15; ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, y + ph / 2 + 6);
+      halftonePortrait(ctx, pw, ph, { bg: "rgba(200,190,215,.5)", long: c.photo.long, seed: 31 }); ctx.restore();
+      if (c.photo.caption) label(ctx, c.photo.caption, 0, y + ph + 50, { size: 26, color: CREAM, alpha: k, shadow: false }); y += ph + 70; } }
+  if (c.tiles) { const k = X.ev(c.tiles.show ?? 1, t), n = c.tiles.n ?? 4, cols = 2, tw = (sw - 60) / cols, th = tw * 1.1;
+    for (let i = 0; i < n; i++) { const kk = clamp(k * n - i); if (kk <= 0) continue; const col = i % cols, row = Math.floor(i / cols);
+      ctx.save(); ctx.globalAlpha *= kk; ctx.translate(x0 + 20 + tw / 2 + col * (tw + 20), y + th / 2 + row * (th + 20)); halftonePortrait(ctx, tw, th, { dots: 18, seed: 11 + i * 7, bg: "rgba(170,175,200,.45)" }); ctx.restore(); }
+    y += Math.ceil(n / cols) * (th + 20) + 10;
+    if (c.tiles.caption) { label(ctx, c.tiles.caption, 0, y + 20, { size: c.tiles.captionSize ?? 24, color: CREAM, alpha: k, shadow: false }); y += 50; } }
+  for (const m of c.messages || []) {
+    const k = X.ev(m.show ?? 1, t); if (k <= 0) continue;
+    ctx.font = `${m.size ?? 32}px ${font(m.font || "sans")}`; const L = wrap(ctx, m.text, sw * .7), lh = (m.size ?? 32) * 1.25, bw = Math.max(...L.map((q) => ctx.measureText(q).width)) + 36, bh = L.length * lh + 24;
+    const out = m.side === "out", bx = out ? x0 + sw - 16 - bw : x0 + 16, by = y + (1 - eOut(clamp(k))) * 30;
+    ctx.save(); ctx.globalAlpha *= clamp(k * 1.5); rrect(ctx, bx, by, bw, bh, 22); ctx.fillStyle = m.fill ? col(m.fill) : out ? BLUE : "#3E4350"; ctx.fill();
+    ctx.fillStyle = m.color ? col(m.color) : out ? INKC : CREAM; ctx.textAlign = "left"; L.forEach((q, i) => ctx.fillText(q, bx + 18, by + 12 + lh * (i + .8)));
+    ctx.restore(); y += bh + 16;
+  }
+  const ty = X.ev(c.typing ?? 0, t);
+  if (ty > 0) { ctx.save(); ctx.globalAlpha *= ty; rrect(ctx, x0 + 16, y, 110, 54, 22); ctx.fillStyle = "#3E4350"; ctx.fill();
+    for (let i = 0; i < 3; i++) { const b = .5 + .5 * Math.sin(t * 7 - i * .9); ctx.fillStyle = `rgba(239,230,210,${.35 + .55 * b})`; ctx.beginPath(); ctx.arc(x0 + 46 + i * 25, y + 27 - b * 4, 7, 0, 7); ctx.fill(); }
+    ctx.restore(); y += 70; }
+  if (c.note) { const k = X.ev(c.note.show ?? 1, t); if (k > 0) label(ctx, c.note.text, 0, y0 + sh - 30, { size: 24, color: c.note.color ? col(c.note.color) : "#B9B3A6", alpha: k, shadow: false }); }
+  ctx.restore();
+  rrect(ctx, x0, y0, sw, sh, 20); ctx.strokeStyle = "rgba(157,184,230,.35)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.restore();
+}
+
 // ------------------------------------------------------------------ scenes
 // stage: the imagined stage (DL-S1 shot A). A doorway, the target in a top light, the backs of the heads he imagines.
 function stage(ctx, t, d, S, pen, P, X) {
@@ -196,7 +266,7 @@ function closeup(ctx, t, d, S, pen, P, X) {
   ctx.drawImage(S.wall, 0, 0);
   ctx.save(); ctx.translate(540, 900); ctx.scale(push, push); ctx.translate(-540, -900);
   const u = 440, obj = P.object || "shirt";
-  let dimsBox = null;
+  let dimsBox = null, phoneDraw = null;
   if (obj === "shirt") {
     const pull = eOut(clamp(X.ev(P.pull ?? 1, d))), hem = lerp(-4.35, -3.72, pull);
     const hx = lerp(.62, .78, pull), hy = hem + .02;
@@ -217,9 +287,21 @@ function closeup(ctx, t, d, S, pen, P, X) {
       F.part(ctx, pen, `B/thumb${s}`, [[tx - s * 34, ty + 6], [tx - s * 6, ty - 26], [tx + s * 22, ty - 18], [tx + s * 26, ty + 30], [tx - s * 18, ty + 40]], { base: S.target.skin, dark: "#8A5E46", hat: .1, w: 1.8 }); }
     const pcy = 900 + (cy - 900) * push;
     dimsBox = [540 - cw * push / 2, pcy - ch * push / 2, 540 + cw * push / 2, pcy + ch * push / 2];
+  } else if (obj === "phone") {
+    // a phone held at chest height in both hands (issue #57). The body is drawn here, under the room light; the screen is drawn after
+    // the light mask (below) so it reads as the one emissive thing in the frame.
+    const c = P.phone || {}, cw = c.w ?? 400, ch = c.h ?? 680, cy = 3190 - 4.6 * u + (c.dy ?? -250);
+    const hy = (cy + ch * .28 - 3190) / u, hx = (cw / 2 - 6) / u;
+    F.standing(ctx, pen, "targetB", 540, 3190, u * 7.5, { ...S.target, hands: [[-hx, hy], [hx, hy]], t: d });
+    phoneBody(ctx, pen, 540, cy, cw, ch, c.tilt ?? .02);
+    phoneDraw = { cx: 540, cy, cw, ch, tilt: c.tilt ?? .02, c };
   }
   ctx.restore();
   mul(ctx, S.maskB);
+  if (phoneDraw) {                                   // emissive screen, same push transform as the body
+    ctx.save(); ctx.translate(540, 900); ctx.scale(push, push); ctx.translate(-540, -900);
+    phoneScreen(ctx, t, X, phoneDraw); ctx.restore();
+  }
   const m = X.ev(P.dims?.show ?? 0, t);
   if (m > 0 && dimsBox) {
     const [x0, y0, x1, y1] = dimsBox;
@@ -339,6 +421,34 @@ function spotlight(ctx, t, d, S, pen, P, X) {
   if (k > 0 && P.crowd !== false) for (const [hx, hgy, kk] of heads) dashed(ctx, [[hx, hgy - hh * kk / 7.5 * 7.1], [x + (hx - x) * .06, gy - h / 7.5 * 7]], 3, AMBER, [10, 12], .75, k);
 }
 
+// pair: two people standing in one hard top light (issue #57: relationships). The target (left, cast.target) and a partner (right,
+// cast.partner). gap = distance between them in px (animatable; the partner walks while it changes); turn > .5 shows the partner
+// from behind (turning away); focus 0..1 moves the light from both of them onto the target alone; tether = amber dashed line between
+// their heads (the pull). look: [target, partner] iris shift; down: [target, partner] eyes lowered (> .5).
+export const PARTNER = { skin: F.SKIN.d, hair: "#15110E", hairStyle: "long", shirt: "#6B3A3A", trousers: "#2A2622" };
+function pair(ctx, t, d, S, pen, P, X) {
+  const gy = P.ground ?? 1640, h = P.height ?? 1000, push = X.ev(P.push ?? { win: ["@start", "@len"], ease: "io", range: [1, 1.04] }, t);
+  const gap = X.ev(P.gap ?? 420, t), gapPrev = X.ev(P.gap ?? 420, t - .12), mid = P.mid ?? 540;
+  const xa = mid - gap / 2, xb = mid + gap / 2, focus = clamp(X.ev(P.focus ?? 0, t)), turn = X.ev(P.turn ?? 0, t) > .5;
+  const moving = Math.abs(gap - gapPrev) > 1.5, look = P.look || [1, -1], down = P.down || [0, 0];
+  ctx.save(); ctx.translate(540, 1000); ctx.scale(push, push); ctx.translate(-540, -1000);
+  ctx.drawImage(S.wall, 0, 0);
+  ctx.fillStyle = "#2A221B"; ctx.fillRect(0, gy - 20, W, H - gy + 20);
+  hatch(ctx, () => { ctx.beginPath(); ctx.rect(0, gy - 20, W, H - gy + 20); }, -.35, 6, "#0B0806", 1, .3, [0, gy - 20, W, H]);
+  const ha = F.standing(ctx, pen, "targetP", xa, gy, h, { ...S.target, t: d, look: X.ev(look[0] ?? 0, t), down: X.ev(down[0] ?? 0, t) > .5 ? 1 : 0, light: "right" });
+  const hb = F.standing(ctx, pen, "partnerP", xb, gy, h * (P.partnerScale ?? 1.02), { ...S.partner, t: d + .7, back: turn, walk: moving ? d * 7.5 : null, look: X.ev(look[1] ?? 0, t), down: X.ev(down[1] ?? 0, t) > .5 ? 1 : 0, light: "left" });
+  ctx.restore();
+  mul(ctx, S.cache("pairBoth", () => lightMask("#5E6378", [{ ell: [540, 1060, 560, 740], a: 1, core: .35 }, { ell: [540, gy, 520, 100], a: .8 }])), 1 - focus);
+  if (focus > 0) mul(ctx, S.cache("pairLeft", () => lightMask("#4E5266", [{ ell: [330, 1060, 380, 720], a: 1, core: .35 }, { ell: [330, gy, 340, 90], a: .8 }])), focus);
+  const bx = lerp(540, 330, focus);
+  beam(ctx, S.beamA, bx, -40, gy + 60, .45); motes(ctx, t, bx, 0, bx, gy, 320, .6);
+  const k = X.ev(P.tether ?? 0, t);
+  if (k > 0) {
+    const ya = 1000 + (ha.head[1] - 1000) * push, yb = 1000 + (hb.head[1] - 1000) * push, xa2 = 540 + (xa - 540) * push, xb2 = 540 + (xb - 540) * push;
+    dashed(ctx, [[xa2 + 30, ya + 10], [xb2 - 30, yb + 10]], 3.5, AMBER, [10, 12], .85, eOut(k));
+  }
+}
+
 // endcard: closing title over the dimmed set, the figure small in a light that fades (new; DL palette and type)
 function endcard(ctx, t, d, S, pen, P, X) {
   ctx.drawImage(S.wall, 0, 0);
@@ -351,7 +461,7 @@ function endcard(ctx, t, d, S, pen, P, X) {
   beam(ctx, S.beamG, x, -40, gy + 60, .4 * fade); motes(ctx, t, x, 0, x, gy, 260, .5 * fade);
 }
 
-export const SCENES = { stage, closeup, room, scale, spotlight, endcard };
+export const SCENES = { stage, closeup, room, scale, spotlight, endcard, pair };
 
 // ------------------------------------------------------------------ layers (drawn over any scene, in order)
 function bars(ctx, t, L, X) {
@@ -404,11 +514,103 @@ function linesLayer(ctx, t, L, X) {
   }
   ctx.restore();
 }
+// loop: a cycle diagram on the top panel (issue #57: the push-pull / checking loop). nodes go round clockwise from the top; each
+// node: { text, show, color }; draw = arrows between nodes (0..1); spin = position of the travelling dot in laps; center: { text, show }.
+function loopLayer(ctx, t, L, X) {
+  const y0 = L.y ?? 250, h = L.h ?? 520, cx = L.cx ?? 540, cy = y0 + h / 2 + 10, r = L.r ?? Math.min(185, h / 2 - 70);
+  const show = L.show !== undefined ? X.ev(L.show, t) : 1; if (show <= 0) return;
+  ctx.save(); ctx.globalAlpha *= show; ctx.fillStyle = "rgba(12,11,14,.72)"; ctx.fillRect(80, y0, 880, h); ctx.restore();
+  const N = (L.nodes || []).length, ang = (i) => -Math.PI / 2 + i / N * Math.PI * 2, P = (a, rr = r) => [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr];
+  const draw = L.draw !== undefined ? X.ev(L.draw, t) : 1;
+  for (let i = 0; i < N; i++) {                      // arrows: arcs between node gaps, drawn in turn
+    const k = clamp(draw * N - i); if (k <= 0) continue;
+    const a0 = ang(i) + .42, a1 = ang(i + 1) - .42, a = lerp(a0, a1, eOut(k));
+    ctx.save(); ctx.globalAlpha *= show; ctx.strokeStyle = AMBER; ctx.lineWidth = 4; ctx.setLineDash([12, 9]); ctx.beginPath(); ctx.arc(cx, cy, r, a0, a); ctx.stroke(); ctx.setLineDash([]);
+    if (k > .95) { const [hx, hy] = P(a1), tx = -Math.sin(a1), ty = Math.cos(a1); ctx.fillStyle = AMBER; poly(ctx, [[hx + tx * 16, hy + ty * 16], [hx - tx * 4 + ty * 12, hy + ty * -4 - tx * 12], [hx - tx * 4 - ty * 12, hy - ty * 4 + tx * 12]]); ctx.fill(); }
+    ctx.restore();
+  }
+  (L.nodes || []).forEach((nd, i) => {
+    const k = X.ev(nd.show ?? 1, t); if (k <= 0) return; const [nx, ny] = P(ang(i));
+    ctx.save(); ctx.globalAlpha *= show * clamp(k * 2); ctx.font = `${nd.size ?? 34}px DLSansB`; const w = ctx.measureText(nd.text).width + 40;
+    rrect(ctx, nx - w / 2, ny - 30, w, 60, 28); ctx.fillStyle = "rgba(30,26,23,.95)"; ctx.fill(); ctx.strokeStyle = col(nd.color || "cream"); ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    label(ctx, nd.text, nx, ny + 12, { size: nd.size ?? 34, font: "DLSansB", color: col(nd.color || "cream"), alpha: show * clamp(k * 2), shadow: false });
+  });
+  const sp = L.spin !== undefined ? X.ev(L.spin, t) : 0;
+  if (sp > 0) { const [dx, dy] = P(ang(0) + sp * Math.PI * 2); ctx.save(); ctx.globalAlpha *= show; ctx.fillStyle = "#F7DDA8"; ctx.shadowColor = AMBER; ctx.shadowBlur = 18; ctx.beginPath(); ctx.arc(dx, dy, 11, 0, 7); ctx.fill(); ctx.restore(); }
+  if (L.center) label(ctx, L.center.text, cx, cy + 14, { size: L.center.size ?? 38, font: "DLSerif", color: col(L.center.color || "cream"), alpha: show * X.ev(L.center.show ?? 1, t) });
+}
+// overlap: two regions that overlap, then a zoom inside the overlap showing two different fine-grained patterns (issue #57:
+// rejection vs physical pain, Kross 2011 -> Woo 2014). a/b: { text, color }; merge 0..1 moves the circles together;
+// common: { text, show } labels the overlap; zoom 0..1 swaps to the two dot patterns; zoomA/zoomB/zoomMid: labels in the zoom.
+function overlapLayer(ctx, t, L, X) {
+  const y0 = L.y ?? 250, h = L.h ?? 520, cy = y0 + h / 2 + 20, R = L.r ?? 160;
+  const show = L.show !== undefined ? X.ev(L.show, t) : 1; if (show <= 0) return;
+  ctx.save(); ctx.globalAlpha *= show; ctx.fillStyle = "rgba(12,11,14,.72)"; ctx.fillRect(80, y0, 880, h); ctx.restore();
+  const merge = eIO(clamp(X.ev(L.merge ?? 1, t))), zoom = clamp(X.ev(L.zoom ?? 0, t)), A = L.a || {}, B = L.b || {};
+  const xa = lerp(300, 440, merge), xb = lerp(780, 640, merge), ka = X.ev(A.show ?? 1, t), kb = X.ev(B.show ?? 1, t);
+  const vis = show * (1 - eIO(clamp(zoom * 2)));
+  if (vis > 0) {
+    ctx.save(); ctx.globalAlpha *= vis;
+    if (merge > .3) { const kc = X.ev(L.common?.show ?? 0, t); if (kc > 0) { ctx.save(); ctx.beginPath(); ctx.arc(xa, cy, R, 0, 7); ctx.clip(); ctx.globalAlpha *= kc;
+        ctx.fillStyle = "rgba(239,230,210,.18)"; ctx.beginPath(); ctx.arc(xb, cy, R, 0, 7); ctx.fill(); hatch(ctx, () => { ctx.beginPath(); ctx.arc(xb, cy, R, 0, 7); }, .8, 8, CREAM, 1.6, .55, [xb - R, cy - R, xb + R, cy + R]); ctx.restore(); } }
+    for (const [x, S, k] of [[xa, A, ka], [xb, B, kb]]) { if (k <= 0) continue; ctx.save(); ctx.globalAlpha *= clamp(k * 2); ctx.strokeStyle = col(S.color || "cream"); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, cy, R * (.85 + .15 * eOut(clamp(k))), 0, 7); ctx.stroke(); ctx.restore(); }
+    ctx.restore();
+    label(ctx, A.text || "", xa - R * .45, cy - R - 24, { size: 34, font: "DLSansB", color: col(A.color || "cream"), alpha: vis * clamp(ka * 2) });
+    label(ctx, B.text || "", xb + R * .45, cy - R - 24, { size: 34, font: "DLSansB", color: col(B.color || "cream"), alpha: vis * clamp(kb * 2) });
+    if (L.common) label(ctx, L.common.text, 540, cy + R + 52, { size: 34, font: "DLSansB", color: CREAM, alpha: vis * X.ev(L.common.show ?? 0, t) });
+  }
+  if (zoom > 0) {                                    // inside the overlap: two dot patterns from different seeds
+    const zk = eIO(clamp(zoom * 2 - .6));
+    for (const [px, colr, seed, lab] of [[300, A.color || "blue", 5, L.zoomA], [780, B.color || "amber", 19, L.zoomB]]) {
+      ctx.save(); ctx.globalAlpha *= show * zk; ctx.strokeStyle = "rgba(239,230,210,.45)"; ctx.lineWidth = 2; ctx.strokeRect(px - 150, cy - 150, 300, 300);
+      const r = rng(seed); ctx.fillStyle = col(colr);
+      for (let gx = 0; gx < 10; gx++) for (let gy2 = 0; gy2 < 10; gy2++) { const v = r(); if (v < .45) continue; ctx.globalAlpha = show * zk * (.35 + .65 * (v - .45) / .55); ctx.fillRect(px - 140 + gx * 28, cy - 140 + gy2 * 28, 22, 22); }
+      ctx.restore();
+      if (lab) label(ctx, lab, px, cy - 172, { size: 32, font: "DLSansB", color: col(colr), alpha: show * zk });
+    }
+    label(ctx, "\u2260", 540, cy + 30, { size: 96, font: "DLSerif", color: CREAM, alpha: show * zk });
+    if (L.zoomMid) label(ctx, L.zoomMid, 540, cy + 210, { size: 32, color: CREAM, alpha: show * X.ev(L.zoomMidShow ?? 1, t) * zk });
+  }
+}
+// curves: a schematic of two lines over time on the top panel (issue #57: predicted vs felt distress after a breakup, Eastwick et al.
+// 2008: same slope, the predicted line above). Not a data plot: `note` says so on screen. ticks: x labels; a/b: { text, color, start, end }
+// (heights 0..1 of the plot at the first and last tick); draw 0..1; gap: { text, show } bracket at the first tick.
+function curvesLayer(ctx, t, L, X) {
+  const y0 = L.y ?? 250, h = L.h ?? 560, px0 = 190, px1 = 880, base = y0 + h - 110, top = y0 + 90;
+  const show = L.show !== undefined ? X.ev(L.show, t) : 1; if (show <= 0) return;
+  ctx.save(); ctx.globalAlpha *= show; ctx.fillStyle = "rgba(12,11,14,.72)"; ctx.fillRect(80, y0, 880, h); ctx.restore();
+  const draw = L.draw !== undefined ? X.ev(L.draw, t) : 1, ticks = L.ticks || ["0", "2", "6", "10"], xs = L.tickX || [0, .2, .6, 1];
+  ctx.save(); ctx.globalAlpha *= show * clamp(draw * 4); line(ctx, [[px0, top - 20], [px0, base], [px1 + 20, base]], 3, CREAM); ctx.restore();
+  ticks.forEach((s, i) => { const x = lerp(px0, px1, xs[i]); line(ctx, [[x, base], [x, base + 12]], 3, CREAM); label(ctx, s, x, base + 46, { size: 30, alpha: show * clamp(draw * 4) }); });
+  if (L.xLabel) label(ctx, L.xLabel, (px0 + px1) / 2, base + 88, { size: 28, color: "#B9B3A6", alpha: show * clamp(draw * 4) });
+  if (L.yLabel) { ctx.save(); ctx.translate(px0 - 40, (top + base) / 2); ctx.rotate(-Math.PI / 2); label(ctx, L.yLabel, 0, 0, { size: 28, color: "#B9B3A6", alpha: show * clamp(draw * 4) }); ctx.restore(); }
+  const Y = (v) => lerp(base, top, v);
+  for (const [S, dash, k] of [[L.a, [14, 10], clamp(draw * 1.6 - .2)], [L.b, null, clamp(draw * 1.6 - .6)]]) {
+    if (!S || k <= 0) continue; const x1 = lerp(px0, px1, eOut(k)), f = (x) => lerp(S.start, S.end, (x - px0) / (px1 - px0));
+    ctx.save(); ctx.globalAlpha *= show; const pts = []; for (let x = px0; x <= x1; x += 8) pts.push([x, Y(f(x)) + Math.sin(x * .02) * 3]);
+    if (pts.length > 1) line(ctx, pts, 6, col(S.color || "cream"), dash); ctx.restore();
+    if (k > .9) label(ctx, S.text, px1 - 10, Y(S.end) - 22, { size: 32, font: "DLSansB", color: col(S.color || "cream"), align: "right", alpha: show * clamp((k - .9) * 10) });
+  }
+  if (L.gap) { const k = X.ev(L.gap.show ?? 0, t); if (k > 0 && L.a && L.b) { const x = px0 + 24, ya = Y(L.a.start), yb = Y(L.b.start);
+      ctx.save(); ctx.globalAlpha *= show * k; line(ctx, [[x + 14, ya], [x, ya], [x, yb], [x + 14, yb]], 3, CREAM); ctx.restore();
+      label(ctx, L.gap.text, x + 30, lerp(ya, yb, .6) + 12, { size: 32, font: "DLSerif", color: CREAM, align: "left", alpha: show * k }); } }
+  if (L.note) label(ctx, L.note, 540, y0 + 44, { size: 26, color: "#B9B3A6", alpha: show * clamp(draw * 4) });
+}
+// glow: a soft pulsing light at a point (issue #57: heat on the forearm). { x, y, r, color, show }
+function glowLayer(ctx, t, L, X) {
+  const k = X.ev(L.show ?? 1, t); if (k <= 0) return; const r = (L.r ?? 70) * (1 + .08 * Math.sin(t * 6));
+  ctx.save(); ctx.globalCompositeOperation = "screen"; const g = ctx.createRadialGradient(L.x, L.y, 0, L.x, L.y, r); const c = col(L.color || "#E07040");
+  g.addColorStop(0, c); g.addColorStop(.35, c); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalAlpha = .85 * k; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(L.x, L.y, r, 0, 7); ctx.fill(); ctx.restore();
+}
 export function drawLayer(ctx, t, L, X) {
   if (L.layer === "label") {
     const rev = L.rev !== undefined ? X.ev(L.rev, t) : 1, alpha = L.alpha !== undefined ? X.ev(L.alpha, t) : 1;
     label(ctx, L.text, L.x ?? 540, L.y, { size: L.size ?? 44, font: font(L.font), color: col(L.color), align: L.align || "center", rev, alpha, track: L.track ?? 0 });
   } else if (L.layer === "bars") bars(ctx, t, L, X);
   else if (L.layer === "lines") linesLayer(ctx, t, L, X);
+  else if (L.layer === "loop") loopLayer(ctx, t, L, X);
+  else if (L.layer === "overlap") overlapLayer(ctx, t, L, X);
+  else if (L.layer === "curves") curvesLayer(ctx, t, L, X);
+  else if (L.layer === "glow") glowLayer(ctx, t, L, X);
   else throw new Error("unknown layer " + L.layer);
 }
