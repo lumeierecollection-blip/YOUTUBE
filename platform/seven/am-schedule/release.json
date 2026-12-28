@@ -1,0 +1,33 @@
+{
+  "publish_at": "2026-12-28T05:00:00Z",
+  "approved_by": "owner, 2026-12-28 02:04 UTC: release the existing ready Shorts for the other channels at 07:00 SAST (excludes Dopamine Loop and The Last Clause)",
+  "update": [
+    {
+      "id": "hidden-past",
+      "prefix": "CHANNEL_01",
+      "expect_channel": "Hidden Past",
+      "video_id": "S4itckEuWJA"
+    },
+    {
+      "id": "ai-tested",
+      "prefix": "CHANNEL_02",
+      "expect_channel": "AI Tested",
+      "video_id": "qIHVoSnlOfI"
+    },
+    {
+      "id": "rival-lines",
+      "prefix": "CHANNEL_04",
+      "expect_channel": "Rival lines",
+      "video_id": "e5XippcAb1M"
+    }
+  ],
+  "upload": [
+    {
+      "id": "red-space-facts",
+      "prefix": "RED_SPACE_FACTS",
+      "expect_channel": "Red Space Facts",
+      "category": "28",
+      "sha256": "0dc4ffb2a01089b55b262b60c7b34d542e98a683380135e357a699056899710c"
+    }
+  ]
+}

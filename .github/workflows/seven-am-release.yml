@@ -1,0 +1,102 @@
+name: seven-am-release
+# Owner-approved 07:00 SAST release (owner, 2026-12-28 02:04 UTC: release the existing ready Shorts for Hidden Past, AI Tested,
+# Rival Lines and Red Space Facts at 07:00 SAST). Runs only when platform/seven/am-schedule/release.json is committed.
+# 1) tries YouTube's own publishAt; 2) waits until the release time; 3) makes each private video public and reads it back;
+# Red Space Facts' login can only upload, so its reviewed file is uploaded public at the release time instead.
+on:
+  push:
+    branches: ["seven/am-schedule"]
+    paths: ["platform/seven/am-schedule/release.json"]
+permissions: { contents: write }
+concurrency: { group: seven-am-release, cancel-in-progress: false }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Try YouTube scheduling first
+        run: |
+          R=platform/seven/am-schedule/release.json; mkdir -p rec/pre
+          for i in $(seq 0 $(( $(jq '.update|length' "$R") - 1 ))); do
+            id=$(jq -r ".update[$i].id" "$R"); P=$(jq -r ".update[$i].prefix" "$R")
+            v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+            node platform/seven/am-schedule/release.mjs try-schedule "$(jq -r ".update[$i].video_id" "$R")" "$(jq -r ".update[$i].expect_channel" "$R")" "$(jq -r .publish_at "$R")" "rec/pre/$id.json" || echo "$id: schedule attempt errored"
+          done
+      - name: Fetch encrypted upload-only items
+        run: |
+          git fetch -q --depth=1 --filter=blob:none origin seven-data
+          mkdir -p enc && git --work-tree=enc checkout FETCH_HEAD -- publish/2026-12-28
+      - name: Key handshake (decryption keys never touch the public repo in readable form)
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          # The runner makes a one-time RSA key pair and publishes only the PUBLIC half. The operator encrypts the per-video
+          # keys to it and pushes keys.enc; only this runner's in-memory private key can open it. Waits up to 25 minutes.
+          umask 077; mkdir -p /tmp/hs
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out /tmp/hs/runner.pem 2>/dev/null
+          openssl pkey -in /tmp/hs/runner.pem -pubout -out runner.pub.pem
+          mkdir -p hs && cp runner.pub.pem hs/
+          DATA_BRANCH=seven-handshake bash platform/seven/publish-data.sh hs "am-upload/${{ github.run_id }}" "runner public key, run ${{ github.run_id }}"
+          for i in $(seq 1 100); do
+            git fetch -q --depth=1 origin seven-handshake 2>/dev/null || true
+            if git cat-file -e "FETCH_HEAD:am-upload/${{ github.run_id }}/keys.enc" 2>/dev/null; then
+              git show "FETCH_HEAD:am-upload/${{ github.run_id }}/keys.enc" > /tmp/hs/keys.enc
+              git show "FETCH_HEAD:am-upload/${{ github.run_id }}/key.rsa" > /tmp/hs/key.rsa
+              openssl pkeyutl -decrypt -inkey /tmp/hs/runner.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/hs/key.rsa -out /tmp/hs/k
+              openssl enc -d -aes-256-cbc -pbkdf2 -pass file:/tmp/hs/k -in /tmp/hs/keys.enc -out /tmp/hs/keys.json
+              for v in $(jq -r '.[]' /tmp/hs/keys.json); do echo "::add-mask::$v"; done
+              echo "got keys"; exit 0; fi
+            sleep 15
+          done
+          echo "no keys within 25 minutes"; exit 1
+      - name: Save pre-release records
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash platform/seven/publish-data.sh rec "am-release-records/${{ github.run_id }}" "release records (pre), run ${{ github.run_id }}"
+      - name: Wait for the release time
+        run: |
+          T=$(date -d "$(jq -r .publish_at platform/seven/am-schedule/release.json)" +%s); N=$(date +%s); W=$((T - N))
+          echo "waiting $W s until $(jq -r .publish_at platform/seven/am-schedule/release.json)"; [ $W -gt 0 ] && sleep $W || true
+      - name: Release
+        run: |
+          R=platform/seven/am-schedule/release.json; mkdir -p rec/post; fail=0
+          for i in $(seq 0 $(( $(jq '.update|length' "$R") - 1 ))); do
+            id=$(jq -r ".update[$i].id" "$R"); P=$(jq -r ".update[$i].prefix" "$R")
+            v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+            node platform/seven/am-schedule/release.mjs make-public "$(jq -r ".update[$i].video_id" "$R")" "$(jq -r ".update[$i].expect_channel" "$R")" "rec/post/$id.json" || { echo "$id failed"; fail=1; }
+          done
+          for i in $(seq 0 $(( $(jq '.upload|length' "$R") - 1 ))); do
+            id=$(jq -r ".upload[$i].id" "$R"); P=$(jq -r ".upload[$i].prefix" "$R"); d=work/$id; mkdir -p "$d"
+            K=$(jq -r --arg id "$id" '.[$id]' /tmp/hs/keys.json)
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$K" -in "enc/publish/2026-12-28/$id.tar.enc" | tar -C "$d" -xf -
+            if [ "$(sha256sum "$d/short.mp4" | cut -d' ' -f1)" != "$(jq -r ".upload[$i].sha256" "$R")" ]; then echo "$id: SHA mismatch"; fail=1; continue; fi
+            v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+            node platform/seven/am-schedule/release.mjs upload-public "$d/short.mp4" "$d/meta.json" "$(jq -r ".upload[$i].expect_channel" "$R")" "$(jq -r ".upload[$i].category" "$R")" "rec/post/$id.json" || { echo "$id failed"; fail=1; }
+          done
+          echo "fail=$fail" >> "$GITHUB_ENV"
+      - name: Save release records
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash platform/seven/publish-data.sh rec "am-release-records/${{ github.run_id }}" "release records (post), run ${{ github.run_id }}"
+      - run: '[ "$fail" = 0 ]'
