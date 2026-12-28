@@ -358,8 +358,9 @@
      "title": "ARBITRATION WAIVED",
      "red": true,
      "chip": {
-      "text": "WAIVED",
-      "at": "w:waived@b5"
+      "text": "TO COURT",
+      "at": "w:waived@b5",
+      "dx": 560
      }
     }
    ],
@@ -394,8 +395,7 @@
    ],
    "dim": {
     "phrases": [
-     "nov19",
-     "agree"
+     "disneyplus"
     ],
     "at": "scene:s+0.2",
     "until": null
@@ -403,7 +403,7 @@
    "ink": [
     {
      "kind": "underline_lines",
-     "phrase": "agree",
+     "phrase": "disneyplus",
      "from": "w:between@b6",
      "to": "speech_end"
     }
@@ -416,25 +416,13 @@
      "to": "w:streaming@b6"
     },
     {
-     "op": "frame",
-     "phrases": [
-      "nov19",
-      "agree"
-     ],
-     "pad": 24,
-     "fit": 960,
-     "sy": 880,
-     "at": "w:stood@b6-0.2",
-     "dur": 0.6
-    },
-    {
      "op": "drift",
-     "zoom": 1.04,
+     "zoom": 1.05,
      "anchor": [
       520,
       880
      ],
-     "at": "w:stood@b6+0.5",
+     "at": "w:streaming@b6+0.4",
      "until": "end"
     }
    ],
