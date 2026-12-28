@@ -27,7 +27,7 @@ env:
 jobs:
   list:
     runs-on: ubuntu-latest
-    outputs: { matrix: "${{ steps.m.outputs.matrix }}" }
+    outputs: { matrix: "${{ steps.m.outputs.matrix }}", lf: "${{ steps.m.outputs.lf }}" }
     steps:
       - uses: actions/checkout@v4
       - id: m
@@ -45,6 +45,7 @@ jobs:
               assert os.path.isfile(f"{L}/plans/{i['plan']}/scene-plan.json"), i
               assert i["mode"] in ("full", "prep"), i
           print("matrix=" + json.dumps({"include": inc}))
+          print("lf=" + ("1" if os.path.isfile(f"{L}/LONGFORM.json") else "0"))
           PY
           cat "$GITHUB_OUTPUT"
   render:
@@ -151,7 +152,7 @@ jobs:
     # issue #56: chunked long-form. Joins the chapter films named in hf-library/LONGFORM.json (rendered in parallel above, one job each,
     # so no job nears the runner limit), judges the whole film and seals it to seven-data at longform/<channel>/<run_id>/joined/.
     needs: [list, render]
-    if: ${{ always() && hashFiles('platform/seven/hf-library/LONGFORM.json') != '' && needs.list.result == 'success' }}
+    if: ${{ always() && needs.list.outputs.lf == '1' && needs.list.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
