@@ -30,14 +30,14 @@ function SkyBackground() {
 function Printout({ top = 470, ringP = 1, wowP = 1, push = 0, tilt = -2 }) {
   const cw = 640, ch = 820, left = (W - cw) / 2;
   const colX = 400, rowY0 = 150, rowH = 96;
-  const rx = 70, ry = 330, cx = colX, cy = rowY0 + rowH * 2.5 - 10;
+  const rx = 330, ry = 74, cx = colX, cy = rowY0 + rowH * 2.5 - 10;
   const perim = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
   return (
     <div style={{ position: "absolute", left, top, width: cw, height: ch, transform: `rotate(${tilt}deg) scale(${1 + push})`, transformOrigin: "50% 50%" }}>
       <div style={{ position: "absolute", inset: 0, background: PAPER, borderRadius: 10, boxShadow: "0 30px 80px #000c", overflow: "hidden" }}>
         {Array.from({ length: 9 }, (_, k) => <div key={k} style={{ position: "absolute", left: 0, right: 0, top: 60 + k * 90, height: 45, background: "#d9e6d2" }} />)}
         {[-2, -1, 1, 2].map((d) => (
-          <div key={d} style={{ position: "absolute", left: colX + d * 78 - 6, top: rowY0 - 20, width: 12, height: rowH * 6, background: "repeating-linear-gradient(#0000 0 30px, #23252c33 30px 36px)" }} />
+          <div key={d} style={{ position: "absolute", left: colX + d * 105 + (d > 0 ? 25 : -25) - 6, top: rowY0 - 20, width: 12, height: rowH * 6, background: "repeating-linear-gradient(#0000 0 30px, #23252c33 30px 36px)" }} />
         ))}
         {CHARS.map(([c], k) => (
           <div key={c} style={{ position: "absolute", left: colX - 40, width: 80, top: rowY0 + k * rowH - 14, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 84, color: INK }}>{c}</div>
@@ -45,7 +45,7 @@ function Printout({ top = 470, ringP = 1, wowP = 1, push = 0, tilt = -2 }) {
         <svg width={cw} height={ch} style={{ position: "absolute", left: 0, top: 0 }}>
           <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={ACC()} strokeWidth={9} strokeLinecap="round" strokeDasharray={`${perim * Math.max(0, Math.min(1, ringP))} ${perim}`} transform={`rotate(-90 ${cx} ${cy})`} />
         </svg>
-        <div style={{ position: "absolute", left: 60, top: cy - 70, fontFamily: SANS, fontStyle: "italic", fontWeight: 700, fontSize: 96, color: ACC(), transform: `rotate(-14deg) scale(${0.6 + 0.4 * wowP})`, opacity: wowP, transformOrigin: "30% 60%" }}>Wow!</div>
+        <div style={{ position: "absolute", left: 34, top: cy - 60, fontFamily: SANS, fontStyle: "italic", fontWeight: 700, fontSize: 84, color: ACC(), transform: `rotate(-14deg) scale(${0.6 + 0.4 * wowP})`, opacity: wowP, transformOrigin: "30% 60%" }}>Wow!</div>
         <div style={{ position: "absolute", left: 20, right: 20, bottom: 18, textAlign: "center", fontFamily: MONOF, fontSize: 20, color: "#4b5568" }}>REDRAWN · BIG EAR PRINTOUT, 15 AUG 1977 · OTHER CHANNELS NOT SHOWN</div>
       </div>
     </div>
@@ -129,12 +129,15 @@ function Searches({ t }) {
       <svg width={W} height={1000} style={{ position: "absolute", left: 0, top: 0 }}>
         {[0, 1, 2].map((k) => {
           const ph = ((t + k * 12) % 36) / 36;
-          return <circle key={k} cx={cx} cy={cy} r={40 + 220 * ph} fill="none" stroke={CYAN()} strokeWidth={3} opacity={1 - ph} />;
+          return <circle key={k} cx={cx} cy={cy} r={40 + 240 * ph} fill={CYAN()} fillOpacity={0.08 * (1 - ph)} stroke={CYAN()} strokeWidth={7} opacity={1 - ph} />;
         })}
-        <circle cx={cx} cy={cy} r={12} fill="none" stroke={P.text} strokeWidth={3} />
+        <g transform={`rotate(${t * 4} ${cx} ${cy})`}>
+          {[0, 90, 180, 270].map((a) => <line key={a} x1={cx} y1={cy - 60} x2={cx} y2={cy - 150} stroke={P.text} strokeWidth={6} transform={`rotate(${a} ${cx} ${cy})`} />)}
+        </g>
+        <circle cx={cx} cy={cy} r={16} fill="none" stroke={P.text} strokeWidth={5} />
       </svg>
       {rows.map(([a, b], k) => {
-        const o = ramp(t, 4 + k * 6, 10 + k * 6);
+        const o = ramp(t, 2 + k * 9, 10 + k * 9);
         return (
           <div key={a} style={{ position: "absolute", left: 90, right: 90, top: 980 + k * 104, opacity: o, transform: `translateX(${(1 - o) * 40}px)`, display: "flex", alignItems: "center", gap: 20, padding: "14px 22px", borderRadius: 14, background: P.caption_bg, border: "2px solid #ffffff22" }}>
             <div style={{ fontFamily: MONOF, fontWeight: 700, fontSize: 30, color: P.text, flex: 1 }}>{a} <span style={{ color: P.text_dim, fontWeight: 500, fontSize: 24 }}>· {b}</span></div>
@@ -170,7 +173,7 @@ function Proposal({ t, dur }) {
         <circle cx={mx} cy={my} r={10} fill="#fff" />
         {pulse > 0 && <line x1={cx} y1={cy} x2={px} y2={py} stroke={ACC()} strokeWidth={8} strokeLinecap="round" />}
       </svg>
-      <div style={{ position: "absolute", left: mx - 150, width: 300, top: my + 60, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 26, color: P.status.hypothetical }}>MAGNETAR FLARE</div>
+      <div style={{ position: "absolute", left: mx - 150, width: 300, top: my + 60, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 26, color: P.status.hypothetical }}>MAGNETAR (FLARE)</div>
       <div style={{ position: "absolute", left: cx - 220, width: 440, top: cy - 250, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 26, color: "#9fc6ff" }}>COLD HYDROGEN CLOUD</div>
       <div style={{ position: "absolute", left: ex - 230, width: 300, top: ey + 20, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 26, color: P.text, opacity: ramp(pulse, 0.6, 1) }}>→ EARTH, 1977</div>
       <div style={{ position: "absolute", left: 60, width: 420, top: 1290, fontFamily: MONOF, fontSize: 22, color: P.text_dim }}>DIAGRAM, NOT TO SCALE</div>
@@ -199,7 +202,10 @@ export function WowShort({ scenes, words }) {
       {inS("s2") && (
         <>
           <Chip status="observation" note="Ehman (Big Ear): each character = strength over the background noise; U = 30.5 ± 0.5 times" top={140} />
-          <Bars top={640} h={480} grow={ramp(at("s2"), 0, 30)} />
+          <div style={{ position: "absolute", inset: 0, transform: `scale(${0.94 + 0.12 * pr("s2")}) translateY(${-30 * pr("s2")}px)`, transformOrigin: "50% 60%" }}>
+            <Bars top={640} h={480} grow={ramp(at("s2"), 0, 30)} />
+            <div style={{ position: "absolute", top: 560, height: 680, width: 150, left: 70 + 800 * ((at("s2") % 45) / 45), background: "linear-gradient(90deg, #ffffff00, #ffffff26, #ffffff00)" }} />
+          </div>
           <div style={{ position: "absolute", left: 0, right: 0, top: 380, textAlign: "center", fontFamily: MONOF, fontWeight: 700, fontSize: 34, color: P.text_dim, opacity: ramp(at("s2"), 4, 12) }}>1–9, THEN A=10 … U=30</div>
           <div style={{ position: "absolute", left: 0, right: 0, top: 450, textAlign: "center", fontFamily: SANS, fontWeight: 700, fontSize: 64, color: ACC(), textTransform: "uppercase", WebkitTextStroke: "2px #000", paintOrder: "stroke fill", opacity: ramp(at("s2"), 34, 44) }}>U = 30× the noise</div>
         </>
