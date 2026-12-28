@@ -209,10 +209,10 @@ ch("c09", "chapters/c09.txt", "The body", shots=[
   {"scene": "spotlight", "params": {"down": 0, "crowd": False, "push": 1}, "trans": {"type": "dip", "dur": .8},
    "cam": {"s": .8, "cx": 540, "cy": 1080, "sx": kf(["@start", RIGHT], ["Anxiety-0.6", RIGHT], ["Anxiety+0.6", LEFT])},
    "ui": [chapter("5", "The body", show=win("@start+0.3", .9, "out", None, ["Anxiety-0.7", .5])),
-          {"layer": "pulse", "x": 1020, "y": 250, "w": 800, "h": 420, "title": "Heart rate", "bpm": kf(["@start", 64], ["Anxiety", 64], ["heart+0.5", 104]),
-           "tags": [{"text": "anxiety", "show": on("Anxiety", .5), "color": "amber"}, {"text": "attraction", "show": on("attraction-0.2", .5), "color": "amber"}],
+          {"layer": "pulse", "x": 1020, "y": 250, "w": 800, "h": 420, "title": "Heart rate", "bpm": kf(["@start", 64], ["Anxiety", 64], ["heartbeat+0.5", 104]),
+           "tags": [{"text": "arousal", "show": on("arousal", .5), "color": "amber"}, {"text": "meaning from context", "show": on("context-0.2", .5), "color": "blue"}],
            "note": "schematic", "show": on("Anxiety+0.3", .6)}]},
-  {"scene": "spotlight", "start": "A-0.2", "trans": {"type": "fade", "dur": .6}, "params": {"down": 0, "crowd": False, "push": 1},
+  {"scene": "spotlight", "start": "A#1-0.2", "trans": {"type": "fade", "dur": .6}, "params": {"down": 0, "crowd": False, "push": 1},
    "cam": {"s": .86, "cx": 540, "cy": 1080, "sx": LEFT},
    "ui": [card(1040, 230, 780, "1998 \u00b7 a pooled analysis (JPSP)", [
             row("Foster, Witcher, Campbell & Green", 1, color="#B9B3A6", size=26),

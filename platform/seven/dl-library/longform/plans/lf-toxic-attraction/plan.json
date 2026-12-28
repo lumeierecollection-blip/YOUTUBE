@@ -2333,16 +2333,16 @@
          64
         ],
         [
-         "heart+0.5",
+         "heartbeat+0.5",
          104
         ]
        ],
        "tags": [
         {
-         "text": "anxiety",
+         "text": "arousal",
          "show": {
           "win": [
-           "Anxiety",
+           "arousal",
            0.5
           ],
           "ease": "out"
@@ -2350,15 +2350,15 @@
          "color": "amber"
         },
         {
-         "text": "attraction",
+         "text": "meaning from context",
          "show": {
           "win": [
-           "attraction-0.2",
+           "context-0.2",
            0.5
           ],
           "ease": "out"
          },
-         "color": "amber"
+         "color": "blue"
         }
        ],
        "note": "schematic",
@@ -2374,7 +2374,7 @@
     },
     {
      "scene": "spotlight",
-     "start": "A-0.2",
+     "start": "A#1-0.2",
      "trans": {
       "type": "fade",
       "dur": 0.6
