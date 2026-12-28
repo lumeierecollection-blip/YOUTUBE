@@ -131,3 +131,43 @@ AIT `state_trace` chart keep their portrait geometry inside the wider frame. See
 1. Script to the channel formula and `platform/seven/SCRIPT-STANDARD.md`; each beat's `claim` cites the evidence.
 2. Every on-screen fact comes from `sources`: phrases in the PDF, `checks` for typed numbers, Wyscout ids with expectations.
 3. Run `mode: prep` if you need the PDF text or a match's event list, then write scenes. 4. Push; read `qc.json` and the contact sheets.
+
+## TLC documentary world and sound (issues #58, #59)
+
+**Route (confirmed by rendering, see #58):** one renderer, this library. The Remotion TLC kit's techniques are ported as GSAP inside
+`runtime/tlc-world.js` (+ `tlc-world.css`), loaded only for TLC plans that use a `world` scene, so the approved TLC/AIT/RL scenes are
+untouched.
+
+**`world` scene (TLC).** `world` (id shared by the scenes that visit it: a return visit pulls the same world back into focus, so a
+Short is one connected place), `layers` [{id, depth}] (parallax: 1 moves with the camera, <1 farther, >1 nearer), `items`, `camera`,
+`events`, optional `carry`, `enter` {kind cut|focus}, `exit` {kind blur|cut}, `labels`, `source`.
+* **camera** keys `{at, dur | until, x, y, scale, rot, ease, focus: item, fit: [items], pad, view_w, view_h, dx, dy, blur}`; the first
+  key is the start state. The camera, parallax, iris and timers are computed from timeline time each frame (seek-safe). `blur` adds
+  speed blur only while that key moves (a whip).
+* **items** (world px): `plate` (blurred cover of a photo), `photo` {image, x, y = where its SUBJECT sits, w, h, crop [x,y,w,h]
+  fractions, label, credit, push {at, until, scale}} (subject from the asset's `subject_box`), `cutout` {of: photo} (rembg cut-out of
+  the same file, same geometry: the subject breaks out of a tight frame), `node` {label, sub, style money}, `link` {from, to, via,
+  curve, label, style money|ghost}, `route` {points}, `timeline` {x, y, w, ticks [{f, label}]}, `bars` {rows [{label, value, frac,
+  color hl|red}]}, `counter` {prefix, to, decimals, suffix, size} (rolling reels), `text` {style kicker|head|label|big|chip|note},
+  `ring`, `clock`, `timer` (this video's elapsed time; true by construction), `stamp`, `slot` (landing place of a carry).
+* **events** `{kind, at, target, ...}`: show, ghost, hide, dim, light, unlight, draw (links, routes, timelines, rings, clock),
+  tick, pulse {until, count, every}, count {until}, type, rise, grow {row}, stamp, strike, move, iris {r, ring} (closes on the photo's
+  own subject point: the match cut into a diagram node never loses the subject), plate_out, timer {from, stop}.
+  Any event may carry `sfx` (a key of `audio.sfx_bank`), `sfx_at`, `sfx_gain_db`: that is the scene plan's audio cue.
+* **carry** `{scene: <document scene>, highlight, to: <slot>, at, dur, sfx}`: the highlighted lines of the filing lift off the page at
+  their exact screen place and land in the world, where the camera keeps carrying them.
+
+**Assets:** `commons` gains `subject_box` [x, y, w, h] and `cutout: true` (rembg 2.0.67 on the runner); `openverse_audio` {id,
+expect_title, role} re-reads the licence from the Openverse API on every build (CC0 / Public Domain Mark only).
+
+**`audio.system: "documentary"`** (`tools/doc_audio.py` at build, `tools/mix_doc.py` at mix, `tools/audio_qc.py` after):
+separate stems (voice, music, SFX, ambience) carried through to the sealed outputs; `music.sections` [{from, to, track, emotion, role,
+offset_s, gain_db, fade_in, fade_out, lowpass_hz}] follow the topic's emotional map; `music.silence` [{from, to, reason}] is designed
+silence; `music.duck` {depth_db, attack_s, release_s, threshold_db, music_bed_lufs, target_music_under_voice_lu} is voice-keyed
+sidechain ducking with its gain curve saved; `sfx_bank` maps cue names to assets (`max_dur_s`, `gain_db`); cues closer than
+`sfx_min_gap_s` (1.5 s) or more than `sfx_max` stop the build. Track `audio_library:<id>` is the **placeholder slot for owner-approved
+YouTube Audio Library tracks** (#54): it needs the owner's approved catalogue row and the file the owner downloaded from Studio; the
+build stops and says so otherwise. The mix reports master I/TP/LRA, every stem as mixed, voice vs music inside the speech windows
+(gap target >= 15 LU, the bed is lowered and the mix redone if not), music outside speech and gain reduction; `audio_qc.py` adds an
+ASR transcript of the mix and of the voice alone (faster-whisper small.en) against the script, and writes a listening note marked
+UNVERIFIED until the owner listens. Rival Lines and Red Space Facts stay voice only (the build refuses music, SFX or `system`).

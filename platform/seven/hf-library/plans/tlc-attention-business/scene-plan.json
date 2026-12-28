@@ -1,0 +1,835 @@
+{
+ "id": "tlc-attention-business",
+ "channel": "the-last-clause",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "Issue #58/#59 test Short: Vox-style documentary identity (one camera world, depth layers, framed real photo with out-of-frame cut-out, iris match cut into a system diagram, filing highlight carried into the world, bars, reel counter, running timer) and the documentary sound system (stems, voice-keyed ducking, topic-led CC0 music sections, SFX on visible events). Not for upload.",
+ "sources": [
+  {
+   "id": "tenk",
+   "title": "Meta Platforms, Inc. Form 10-K for the fiscal year ended 31 Dec 2024 (annual report PDF): Item 1A p.19; revenue table p.74",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
+   "publisher": "Meta Platforms, Inc. (investor relations)",
+   "licence": "Company SEC filing (public record), shown and quoted for reporting",
+   "accessed": "2026-12-28"
+  },
+  {
+   "id": "pr",
+   "title": "Meta Reports Fourth Quarter and Full Year 2024 Results, 29 Jan 2025 (press release PDF), p.1 and p.7",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_news/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results-2025.pdf",
+   "publisher": "Meta Platforms, Inc.",
+   "licence": "Company press release, quoted for reporting",
+   "accessed": "2026-12-28"
+  },
+  {
+   "id": "photo",
+   "title": "File:Smartphone Use.jpg (Wikimedia Commons), illustrative",
+   "url": "https://commons.wikimedia.org/wiki/File:Smartphone_Use.jpg",
+   "publisher": "Wikimedia Commons",
+   "licence": "CC0 (re-read from the Commons API at build time)"
+  }
+ ],
+ "assets": {
+  "tenk": {
+   "kind": "pdf",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
+   "source": "tenk",
+   "title": "Meta 10-K FY2024 (annual report)",
+   "creator": "Meta Platforms, Inc.",
+   "licence": "Company SEC filing (public record), shown for reporting",
+   "zoom": 3
+  },
+  "pr": {
+   "kind": "pdf",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_news/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results-2025.pdf",
+   "source": "pr",
+   "title": "Meta Q4 and FY2024 results release",
+   "creator": "Meta Platforms, Inc.",
+   "licence": "Company press release, shown for reporting",
+   "zoom": 3
+  },
+  "phone": {
+   "kind": "commons",
+   "titles": [
+    "File:Smartphone Use.jpg"
+   ],
+   "source": "photo",
+   "credit": "ILLUSTRATIVE · PHOTO: {author} · {licence} · WIKIMEDIA COMMONS",
+   "shows": "a hand holding a smartphone (illustrative; not a Meta app)",
+   "subject_box": [
+    0.31,
+    0.2,
+    0.42,
+    0.62
+   ],
+   "cutout": true,
+   "original": true
+  },
+  "s_whoosh": {
+   "kind": "openverse_audio",
+   "id": "34ba7605-bc18-4609-909c-87e4dc25bba9",
+   "expect_title": "Whoosh",
+   "role": "SFX: carry (filing line lifts into the world)"
+  },
+  "s_thud": {
+   "kind": "openverse_audio",
+   "id": "cf6310c4-6e77-4f81-a946-89126065ece7",
+   "expect_title": "Medium Thud",
+   "role": "SFX: counter lands on the sourced number"
+  },
+  "s_click": {
+   "kind": "openverse_audio",
+   "id": "54d1af5d-4be2-4ae5-8330-19ab19ee8d71",
+   "expect_title": "Light Switch",
+   "role": "SFX: a node lights / timer stops"
+  }
+ },
+ "phrases": {
+  "rev": {
+   "doc": "tenk",
+   "find": "We generate substantially all of our revenue from advertising",
+   "page": 19,
+   "take": {
+    "from": "substantially"
+   }
+  },
+  "spent": {
+   "doc": "tenk",
+   "find": "decreases in user engagement, including time spent on our products",
+   "page": 19
+  },
+  "adrev": {
+   "doc": "tenk",
+   "find": "Advertising $ 160,633",
+   "page": 74
+  }
+ },
+ "checks": [
+  {
+   "doc": "tenk",
+   "page": 74,
+   "texts": [
+    "160,633"
+   ]
+  },
+  {
+   "doc": "pr",
+   "page": 1,
+   "texts": [
+    "Ad impressions delivered across our Family of Apps increased by 6% and 11%",
+    "Average price per ad increased by 14% and 10%",
+    "full year 2024"
+   ]
+  }
+ ],
+ "captions": {
+  "keywords": [
+   "billion",
+   "substantially",
+   "time",
+   "engagement",
+   "eleven",
+   "ten",
+   "free",
+   "wasn't"
+  ],
+  "max_words": 3
+ },
+ "chrome": {
+  "mark": "THE LAST CLAUSE"
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "type": "world",
+   "world": "attn",
+   "start": 0,
+   "end": "b:b2:s-0.2",
+   "beats": [
+    "b1"
+   ],
+   "sources": [
+    "tenk",
+    "pr",
+    "photo"
+   ],
+   "visual": "Real photo of a hand on a phone, framed in the world over its own blurred plate; the hand and phone break out of the frame (cut-out); kicker types on; $160.6B rolls in on 'billion' and lands on 'dollars'. Camera pushes in slowly; the plate moves at 0.35x (parallax).",
+   "layers": [
+    {
+     "id": "plate",
+     "depth": 0.35
+    },
+    {
+     "id": "main",
+     "depth": 1.0
+    },
+    {
+     "id": "front",
+     "depth": 1.25
+    }
+   ],
+   "items": [
+    {
+     "id": "plate",
+     "kind": "plate",
+     "layer": "plate",
+     "image": "phone",
+     "x": 540,
+     "y": 900,
+     "w": 1900,
+     "h": 2900,
+     "blur": 30,
+     "brightness": 0.32
+    },
+    {
+     "id": "you",
+     "kind": "photo",
+     "image": "phone",
+     "x": 540,
+     "y": 860,
+     "w": 780,
+     "h": 847,
+     "crop": [
+      0.27,
+      0.1,
+      0.43,
+      0.7
+     ],
+     "label": "ILLUSTRATIVE PHOTO",
+     "push": {
+      "at": 0,
+      "until": "b:b2:s",
+      "scale": 1.06,
+      "dx": -1
+     }
+    },
+    {
+     "id": "cut",
+     "kind": "cutout",
+     "image": "phone",
+     "of": "you"
+    },
+    {
+     "id": "kick",
+     "kind": "text",
+     "style": "kicker",
+     "layer": "front",
+     "x": 90,
+     "y": 250,
+     "text": "META · ADVERTISING REVENUE · 2024"
+    },
+    {
+     "id": "num",
+     "kind": "counter",
+     "layer": "front",
+     "x": 80,
+     "y": 1250,
+     "size": 200,
+     "prefix": "$",
+     "to": 160.6,
+     "decimals": 1,
+     "suffix": "B"
+    }
+   ],
+   "camera": [
+    {
+     "x": 540,
+     "y": 930,
+     "scale": 0.84
+    },
+    {
+     "at": 0.05,
+     "until": "b:b2:s",
+     "focus": "you",
+     "dy": 40,
+     "scale": 0.97,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "type",
+     "target": "kick",
+     "at": 0.15,
+     "dur": 0.9
+    },
+    {
+     "kind": "count",
+     "target": "num",
+     "at": "w:hundred@b1",
+     "until": "w:dollars@b1:e",
+     "sfx": "thud",
+     "sfx_at": "w:dollars@b1:e"
+    }
+   ],
+   "source": {
+    "text": "SOURCE: META 10-K FY2024, P.74 · ADVERTISING $160,633M",
+    "at": "w:billion@b1"
+   }
+  },
+  {
+   "id": "filing",
+   "type": "document",
+   "start": "b:b2:s-0.2",
+   "beats": [
+    "b2"
+   ],
+   "sources": [
+    "tenk"
+   ],
+   "entry": "drop",
+   "visual": "The 10-K page itself drops in; the yellow marker runs along 'substantially all of our revenue from advertising' at the pace of the voice; camera pushes in and tracks the words.",
+   "page": "rev",
+   "highlights": [
+    {
+     "phrase": "rev",
+     "from": "w:substantially@b2",
+     "to": "w:advertising@b2:e"
+    }
+   ],
+   "labels": {
+    "kicker": "META 10-K · FY2024 · RISK FACTORS",
+    "chips": [
+     {
+      "text": "SUBSTANTIALLY ALL",
+      "style": "red"
+     }
+    ],
+    "chip_at": "w:substantially@b2"
+   },
+   "source": "SOURCE: META PLATFORMS FORM 10-K FY2024, ITEM 1A, P.19"
+  },
+  {
+   "id": "system",
+   "type": "world",
+   "world": "attn",
+   "start": "b:b3:s-0.1",
+   "end": "end",
+   "beats": [
+    "b3",
+    "b4",
+    "b5",
+    "b6"
+   ],
+   "sources": [
+    "tenk",
+    "pr",
+    "photo"
+   ],
+   "visual": "Back in the same world, at its bottom: the highlighted filing line flies off the page and lands under the red META node as its evidence; on 'buying' the camera whips up the ghosted chain to the photo; on 'your time' the photo irises into the YOU node on its subject and a clock ring draws. The chain lights word by word (engagement, ad space), data pulses run, the camera pans right to the release's two bars (+11% ads, +10% price), pulls out to the whole system on 'free', and pushes back into YOU, where this Short's own running time stops on 'wasn't'.",
+   "enter": {
+    "kind": "focus",
+    "dur": 0.6
+   },
+   "items": [
+    {
+     "id": "ring",
+     "kind": "ring",
+     "x": 540,
+     "y": 860,
+     "r": 176
+    },
+    {
+     "id": "clock",
+     "kind": "clock",
+     "x": 540,
+     "y": 860,
+     "r": 222
+    },
+    {
+     "id": "eng",
+     "kind": "node",
+     "x": 540,
+     "y": 1560,
+     "w": 660,
+     "h": 200,
+     "label": "ENGAGEMENT",
+     "sub": "INCL. TIME SPENT"
+    },
+    {
+     "id": "ads",
+     "kind": "node",
+     "x": 540,
+     "y": 2180,
+     "w": 660,
+     "h": 200,
+     "label": "AD SPACE",
+     "sub": "AD IMPRESSIONS"
+    },
+    {
+     "id": "meta",
+     "kind": "node",
+     "style": "money",
+     "x": 540,
+     "y": 2860,
+     "w": 700,
+     "h": 220,
+     "label": "META",
+     "sub": "$160.6B FROM ADS · 2024"
+    },
+    {
+     "id": "l1",
+     "kind": "link",
+     "from": "you",
+     "to": "eng",
+     "from_r": 230
+    },
+    {
+     "id": "l2",
+     "kind": "link",
+     "from": "eng",
+     "to": "ads"
+    },
+    {
+     "id": "l3",
+     "kind": "link",
+     "from": "ads",
+     "to": "meta",
+     "style": "money",
+     "label": "ADVERTISERS PAY",
+     "label_dx": 34
+    },
+    {
+     "id": "q",
+     "kind": "text",
+     "style": "head",
+     "x": 760,
+     "y": 2420,
+     "text": "?",
+     "size": 150,
+     "color": "#ffd21f"
+    },
+    {
+     "id": "spentnote",
+     "kind": "text",
+     "style": "note",
+     "x": 210,
+     "y": 1690,
+     "w": 700,
+     "text": "10-K: “USER ENGAGEMENT, INCLUDING TIME SPENT ON OUR PRODUCTS”"
+    },
+    {
+     "id": "slot",
+     "kind": "slot",
+     "x": 120,
+     "y": 3030,
+     "w": 840
+    },
+    {
+     "id": "r4",
+     "kind": "route",
+     "points": [
+      [
+       890,
+       2180
+      ],
+      [
+       1180,
+       2180
+      ]
+     ]
+    },
+    {
+     "id": "yr",
+     "kind": "text",
+     "style": "kicker",
+     "x": 1210,
+     "y": 1930,
+     "text": "FULL YEAR 2024 VS 2023"
+    },
+    {
+     "id": "bars",
+     "kind": "bars",
+     "x": 1210,
+     "y": 2020,
+     "w": 900,
+     "rows": [
+      {
+       "label": "AD IMPRESSIONS",
+       "value": "+11%",
+       "frac": 1.0,
+       "color": "hl"
+      },
+      {
+       "label": "AVERAGE PRICE PER AD",
+       "value": "+10%",
+       "frac": 0.909,
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "id": "barsrc",
+     "kind": "text",
+     "style": "note",
+     "x": 1210,
+     "y": 2380,
+     "text": "META Q4 & FY2024 RESULTS, 29 JAN 2025, P.1"
+    },
+    {
+     "id": "free",
+     "kind": "stamp",
+     "x": 640,
+     "y": 560,
+     "text": "FREE"
+    },
+    {
+     "id": "timer",
+     "kind": "timer",
+     "x": 540,
+     "y": 1110,
+     "align": "center",
+     "label": "THIS VIDEO SO FAR",
+     "size": 72
+    }
+   ],
+   "carry": {
+    "scene": "filing",
+    "highlight": 0,
+    "to": "slot",
+    "at": "b:b3:s-0.05",
+    "dur": 0.8,
+    "sfx": "whoosh"
+   },
+   "camera": [
+    {
+     "x": 540,
+     "y": 2930,
+     "scale": 0.92
+    },
+    {
+     "at": "w:buying@b3-0.15",
+     "until": "w:your@b3",
+     "focus": "you",
+     "scale": 0.9,
+     "ease": "power3.inOut",
+     "blur": 7
+    },
+    {
+     "at": "w:your@b3",
+     "dur": 0.7,
+     "focus": "you",
+     "dy": 120,
+     "scale": 1.0,
+     "ease": "power2.out"
+    },
+    {
+     "at": "w:counts@b4",
+     "dur": 1.2,
+     "x": 540,
+     "y": 1330,
+     "scale": 0.95,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "w:engagement@b4#2-0.4",
+     "dur": 1.1,
+     "x": 540,
+     "y": 2000,
+     "scale": 0.95,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b5:s-0.1",
+     "dur": 1.0,
+     "fit": [
+      "yr",
+      "bars",
+      "barsrc"
+     ],
+     "pad": 50,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:app@b6-0.2",
+     "dur": 1.0,
+     "fit": [
+      "you",
+      "eng",
+      "ads",
+      "bars",
+      "meta",
+      "slot"
+     ],
+     "pad": 40,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "w:time@b6-0.1",
+     "dur": 1.0,
+     "focus": "you",
+     "dy": 120,
+     "scale": 1.05,
+     "ease": "power3.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "hide",
+     "target": "cut",
+     "at": "b:b3:s-0.1",
+     "dur": 0.01
+    },
+    {
+     "kind": "plate_out",
+     "target": "plate",
+     "at": "b:b3:s-0.1",
+     "dur": 0.01
+    },
+    {
+     "kind": "light",
+     "target": "meta",
+     "at": "b:b3:s+0.1"
+    },
+    {
+     "kind": "draw",
+     "target": "l3",
+     "at": "b:b3:s+0.25",
+     "dur": 0.6
+    },
+    {
+     "kind": "ghost",
+     "target": "ads",
+     "at": "b:b3:s",
+     "dur": 0.3
+    },
+    {
+     "kind": "ghost",
+     "target": "eng",
+     "at": "b:b3:s",
+     "dur": 0.3
+    },
+    {
+     "kind": "show",
+     "target": "q",
+     "at": "w:buying@b3",
+     "from": {
+      "scale": 0.4
+     }
+    },
+    {
+     "kind": "hide",
+     "target": "q",
+     "at": "w:counts@b4"
+    },
+    {
+     "kind": "iris",
+     "target": "you",
+     "at": "w:your@b3",
+     "dur": 0.6,
+     "r": 176,
+     "ring": "ring"
+    },
+    {
+     "kind": "draw",
+     "target": "clock",
+     "at": "w:time@b3",
+     "dur": 0.9,
+     "sfx": "click",
+     "sfx_gain_db": -4
+    },
+    {
+     "kind": "hide",
+     "target": "clock",
+     "at": "w:counts@b4+0.4",
+     "dur": 0.4
+    },
+    {
+     "kind": "draw",
+     "target": "l1",
+     "at": "w:counts@b4",
+     "dur": 0.7
+    },
+    {
+     "kind": "light",
+     "target": "eng",
+     "at": "w:engagement@b4#1",
+     "sfx": "click",
+     "sfx_gain_db": -6
+    },
+    {
+     "kind": "show",
+     "target": "spentnote",
+     "at": "w:spend@b4"
+    },
+    {
+     "kind": "draw",
+     "target": "l2",
+     "at": "w:engagement@b4#2-0.2",
+     "dur": 0.6
+    },
+    {
+     "kind": "light",
+     "target": "ads",
+     "at": "w:space@b4"
+    },
+    {
+     "kind": "pulse",
+     "target": "l1",
+     "at": "w:engagement@b4#1+0.2",
+     "until": "end",
+     "count": 3,
+     "every": 1.1
+    },
+    {
+     "kind": "pulse",
+     "target": "l2",
+     "at": "w:space@b4+0.2",
+     "until": "end",
+     "count": 3,
+     "every": 1.1
+    },
+    {
+     "kind": "draw",
+     "target": "r4",
+     "at": "b:b5:s",
+     "dur": 0.5
+    },
+    {
+     "kind": "type",
+     "target": "yr",
+     "at": "w:2024@b5",
+     "dur": 0.6
+    },
+    {
+     "kind": "grow",
+     "target": "bars",
+     "row": 0,
+     "at": "w:eleven@b5",
+     "dur": 0.7
+    },
+    {
+     "kind": "grow",
+     "target": "bars",
+     "row": 1,
+     "at": "w:ten@b5",
+     "dur": 0.7
+    },
+    {
+     "kind": "show",
+     "target": "barsrc",
+     "at": "w:eleven@b5+0.4"
+    },
+    {
+     "kind": "pulse",
+     "target": "l3",
+     "at": "w:app@b6",
+     "until": "end",
+     "count": 3,
+     "every": 1.0
+    },
+    {
+     "kind": "stamp",
+     "target": "free",
+     "at": "w:free@b6"
+    },
+    {
+     "kind": "timer",
+     "target": "timer",
+     "at": "w:time@b6",
+     "from": 0,
+     "stop": "w:wasn@b6",
+     "sfx": "click",
+     "sfx_at": "w:wasn@b6",
+     "sfx_gain_db": -3
+    }
+   ]
+  }
+ ],
+ "audio": {
+  "system": "documentary",
+  "music": {
+   "emotion_map": [
+    "curiosity (hook, the number)",
+    "unease (the filing, the question)",
+    "suspicion (the mechanism and the numbers)",
+    "reflection (the sting; music out under the last line)"
+   ],
+   "sections": [
+    {
+     "from": 0,
+     "to": "b:b2:s-0.45",
+     "track": "gen:pulse",
+     "emotion": "curiosity",
+     "role": "restrained pulse under the hook",
+     "offset_s": 0,
+     "gain_db": 0,
+     "fade_in": 0.4,
+     "fade_out": 0.3
+    },
+    {
+     "from": "b:b2:s",
+     "to": "b:b4:s",
+     "track": "gen:pad",
+     "emotion": "unease",
+     "role": "dark pad under the filing and the question",
+     "offset_s": 0,
+     "gain_db": 0,
+     "fade_in": 0.5,
+     "fade_out": 0.6,
+     "lowpass_hz": 1800
+    },
+    {
+     "from": "b:b4:s-0.3",
+     "to": "b:b6:s",
+     "track": "gen:pulse",
+     "emotion": "suspicion",
+     "role": "pulse returns as the mechanism runs",
+     "offset_s": 20,
+     "gain_db": 0,
+     "fade_in": 0.6,
+     "fade_out": 0.7
+    },
+    {
+     "from": "b:b6:s",
+     "to": "w:time@b6-0.1",
+     "track": "gen:pad",
+     "emotion": "reflection",
+     "role": "pad alone for the sting",
+     "offset_s": 30,
+     "gain_db": -2,
+     "fade_in": 0.4,
+     "fade_out": 0.35
+    }
+   ],
+   "silence": [
+    {
+     "from": "b:b2:s-0.45",
+     "to": "b:b2:s",
+     "reason": "beat of silence before the filing reveal"
+    },
+    {
+     "from": "w:time@b6",
+     "to": "end",
+     "reason": "music out under the hardest line; the timer and the voice alone"
+    }
+   ],
+   "duck": {
+    "depth_db": 9,
+    "attack_s": 0.06,
+    "release_s": 0.45,
+    "music_bed_lufs": -29,
+    "target_music_under_voice_lu": 15
+   }
+  },
+  "sfx_bank": {
+   "thud": {
+    "asset": "s_thud",
+    "max_dur_s": 0.8,
+    "gain_db": 0
+   },
+   "whoosh": {
+    "asset": "s_whoosh",
+    "max_dur_s": 0.8,
+    "gain_db": -3
+   },
+   "click": {
+    "asset": "s_click",
+    "max_dur_s": 0.35,
+    "gain_db": -4
+   }
+  },
+  "sfx_min_gap_s": 1.5,
+  "sfx_max": 6
+ }
+}

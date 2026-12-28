@@ -209,8 +209,41 @@ def commons(k, a, out, prov):
         prov.append({"asset": f, "source_url": ii.get("descriptionurl", ""), "download_url": dl, "creator": author, "original_source": val("Credit"),
                      "licence": lic, "licence_url": val("LicenseUrl"), "retrieved_at": NOW, "shows": a.get("shows", title),
                      "restrictions": "attribution required (credited on screen and here); share-alike applies to adaptations if BY-SA", "sha256": sha(out / "assets" / f)})
-        return {"src": f"assets/{f}", "credit": credit, "licence": lic, "title": title}
+        res = {"src": f"assets/{f}", "credit": credit, "licence": lic, "title": title}
+        if a.get("subject_box"):  # issue #58: [x, y, w, h] fractions of the image: where the subject is (iris and camera targets)
+            res["subject_box"] = a["subject_box"]
+        if a.get("cutout"):  # issue #58: the subject cut out for a depth layer (rembg, u2net, free); same file, same licence
+            from rembg import remove
+            cf = f"{k}-cut.png"; (out / "assets" / cf).write_bytes(remove((out / "assets" / f).read_bytes()))
+            res["cutout"] = f"assets/{cf}"
+            prov.append({"asset": cf, "derived_from": f, "licence": lic, "creator": author, "retrieved_at": NOW,
+                         "shows": "subject cut out of the photo above with rembg (u2net); an adaptation, so BY-SA terms apply if BY-SA",
+                         "sha256": sha(out / "assets" / cf)})
+        return res
     raise SystemExit(f"image {k}: no Commons file with a free licence among {titles}")
+
+
+# ---------------------------------------------------------------- audio (issue #59)
+OV_FREE = {"cc0", "pdm"}
+
+
+def openverse_audio(k, a, out, prov):
+    """A sound or music track from Openverse (Freesound, Wikimedia, Jamendo...). Its licence is re-read from the Openverse API on
+    every build and must be CC0 or the Public Domain Mark (CC BY only when the plan sets allow_by and gives a credit)."""
+    js = json.loads(get(f"https://api.openverse.org/v1/audio/{a['id']}/", 6))
+    lic = (js.get("license") or "").lower()
+    if not (lic in OV_FREE or (lic == "by" and a.get("allow_by") and a.get("credit"))):
+        raise SystemExit(f"audio {k}: Openverse licence {lic!r} is not CC0 / PDM")
+    if a.get("expect_title") and letters(a["expect_title"]) not in letters(js.get("title") or ""):
+        raise SystemExit(f"audio {k}: title {js.get('title')!r} is not {a['expect_title']!r}")
+    ext = (js.get("filetype") or "mp3").split("/")[-1][:4]; f = f"{k}.{ext}"
+    (out / "assets" / f).write_bytes(get(js["url"], 6))
+    row = {"asset": f, "title": js.get("title"), "creator": js.get("creator"), "licence": f"{lic} {js.get('license_version') or ''}".strip(),
+           "licence_url": js.get("license_url"), "landing": js.get("foreign_landing_url"), "source_api": f"https://api.openverse.org/v1/audio/{a['id']}/",
+           "provider": js.get("source"), "retrieved_at": NOW, "shows": a.get("role", "audio"), "sha256": sha(out / "assets" / f),
+           "restrictions": "none (CC0 / public domain mark)" if lic in OV_FREE else "attribution required"}
+    prov.append(row)
+    return {"src": f"assets/{f}", **{x: row[x] for x in ("title", "creator", "licence", "licence_url", "landing", "source_api", "sha256")}}
 
 
 def image_url(k, a, out, prov):
@@ -353,8 +386,10 @@ def main(plan_dir, out):
             raise SystemExit(f"asset {k} cites unknown source {a['source']}")
     prov = []
     docs, phrases = documents(plan, out, prov, srcs)
-    images = {}
+    images, audio = {}, {}
     for k, a in plan.get("assets", {}).items():
+        if a["kind"] == "openverse_audio":
+            audio[k] = openverse_audio(k, a, out, prov)
         if a["kind"] == "commons":
             images[k] = commons(k, a, out, prov)
         elif a["kind"] == "image":
@@ -362,7 +397,7 @@ def main(plan_dir, out):
         elif a["kind"] == "pdf_image":
             images[k] = pdf_image(k, a, plan, out, prov)
     fb = football(plan, out, prov)
-    P = {"plan": plan["id"], "docs": docs, "phrases": phrases, "images": images, "football": fb, "prepared_at": NOW}
+    P = {"plan": plan["id"], "docs": docs, "phrases": phrases, "images": images, "audio": audio, "football": fb, "prepared_at": NOW}
     (out / "prepared.json").write_text(json.dumps(P, indent=1, ensure_ascii=False), encoding="utf-8")
     (out / "provenance.json").write_text(json.dumps(prov, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"plan": plan["id"], "phrases": {k: (v["page"], len(v["boxes"])) for k, v in phrases.items()}, "images": list(images),

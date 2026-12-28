@@ -21,7 +21,7 @@ REPO = LIB.parent.parent.parent
 SR = 48000
 THEMES = {"the-last-clause": "tlc", "ai-tested": "ait", "rival-lines": "rl"}
 SCENES = {  # scene types each theme implements
-    "tlc": {"document", "evidence_timeline", "kinetic_headline", "stamp"},
+    "tlc": {"document", "evidence_timeline", "kinetic_headline", "stamp", "world"},
     "ait": {"photo_reveal", "document", "chart", "system_diagram", "end_card", "kinetic_headline", "stamp"},
     "rl": {"pitch_board", "kinetic_headline", "stat_race", "end_card"},
 }
@@ -29,21 +29,23 @@ VOICE_ONLY = {"rival-lines", "red-space-facts"}
 LAYOUTS = {
     "portrait": {"w": 1080, "h": 1920,
                  "tlc": {"cam_y": 900, "union_y": 900, "drop_y": 930, "kicker_y": 1330, "chips_y": 1385, "pad_x": 70, "tl_x": 120,
-                         "tl_nodes": [330, 860, 1400], "tl_scroll": 650, "card_y": 1230, "caps_y": 1470, "src_y": 1625, "band_y": 1240},
+                         "tl_nodes": [330, 860, 1400], "tl_scroll": 650, "card_y": 1230, "caps_y": 1470, "src_y": 1625, "band_y": 1240,
+                         "world_fy": 860},
                  "ait": {"x0": 72, "cw": 936, "photo": {"l": 60, "t": 262, "w": 960, "h": 1000}, "window": {"l": 60, "t": 150, "w": 960, "h": 1410},
                          "chart_x0": 260, "chart_x1": 990, "end_y": 1236},
                  "rl": {"pad_x": 120, "score_y": 292, "src_y": 372, "title_y": 470, "timer_y": 410, "key_y": 1180, "stats_y": 860, "share_y": 960,
                         "half_y": 1120, "card_y": 580}},
     "landscape": {"w": 1920, "h": 1080,
                   "tlc": {"cam_y": 500, "union_y": 500, "drop_y": 520, "kicker_y": 790, "chips_y": 845, "pad_x": 110, "tl_x": 160,
-                          "tl_nodes": [200, 480, 780], "tl_scroll": 360, "card_y": 700, "caps_y": 890, "src_y": 1010, "band_y": 720, "scale_k": 0.8},
+                          "tl_nodes": [200, 480, 780], "tl_scroll": 360, "card_y": 700, "caps_y": 890, "src_y": 1010, "band_y": 720, "scale_k": 0.8,
+                          "world_fy": 500},
                   "ait": {"x0": 120, "cw": 1680, "photo": {"l": 100, "t": 150, "w": 1100, "h": 620}, "window": {"l": 100, "t": 110, "w": 1720, "h": 780},
                           "chart_x0": 420, "chart_x1": 1780, "end_y": 820},
                   "rl": {"pad_x": 140, "score_y": 60, "src_y": 140, "title_y": 200, "timer_y": 180, "key_y": 900, "stats_y": 420, "share_y": 600,
                          "half_y": 820, "card_y": 260}},
 }
 TIME_KEYS = {"start", "end", "at", "from", "to", "until", "cam_at", "pulse_at", "spine_from", "reshow_at", "hide_at", "close_at", "open_at",
-             "chip_at", "icon_at", "out", "playhead", "sync", "lines_opacity", "bump_at", "hide"}
+             "chip_at", "icon_at", "out", "playhead", "sync", "lines_opacity", "bump_at", "hide", "stop", "sfx_at"}
 
 
 def letters(s):
@@ -239,7 +241,7 @@ def main(plan_dir, voice_dir, prep_dir, out):
     ch = plan["channel"]; th = THEMES.get(ch)
     if not th:
         raise SystemExit(f"channel {ch} has no HyperFrames theme in this library")
-    if ch in VOICE_ONLY and plan.get("audio") and (plan["audio"].get("bed") or plan["audio"].get("sfx")):
+    if ch in VOICE_ONLY and plan.get("audio") and (plan["audio"].get("bed") or plan["audio"].get("sfx") or plan["audio"].get("music") or plan["audio"].get("system")):
         raise SystemExit(f"{ch} is voice only: no music, ambience or SFX")
     for s in plan["scenes"]:
         if s["type"] not in SCENES[th]:
@@ -283,6 +285,9 @@ def main(plan_dir, voice_dir, prep_dir, out):
         return str(v)
     css = re.sub(r"\{\{([\w.]+)\}\}", tok, (LIB / "runtime" / f"theme-{th}.css").read_text(encoding="utf-8"))
     runtime = (LIB / "runtime" / "core.js").read_text(encoding="utf-8") + "\n" + (LIB / "runtime" / f"theme-{th}.js").read_text(encoding="utf-8")
+    if th == "tlc" and any(s["type"] == "world" for s in scenes):  # issue #58 documentary world, only for plans that use it
+        css += "\n" + (LIB / "runtime" / "tlc-world.css").read_text(encoding="utf-8")
+        runtime += "\n" + (LIB / "runtime" / "tlc-world.js").read_text(encoding="utf-8")
     D = f"{total}"
     html = f"""<!doctype html>
 <html lang="en">
@@ -311,7 +316,11 @@ HF.run();
     (out / "index.html").write_text(html, encoding="utf-8")
     (out / "meta.json").write_text(json.dumps({"id": plan["id"], "name": plan["id"]}) + "\n")
     (out / "hyperframes.json").write_text(json.dumps({"paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}}) + "\n")
-    au = stems(plan, A, voice_dir / "voice.wav", out / "stems", total)
+    if (plan.get("audio") or {}).get("system") == "documentary":  # issue #59: stems + ducking + topic-led music + cue SFX
+        import doc_audio
+        au = doc_audio.build_stems(plan, A, scenes, voice_dir, prep_dir, P, out / "stems", total, wav, pcm, SR)
+    else:
+        au = stems(plan, A, voice_dir / "voice.wav", out / "stems", total)
     hp = {"id": plan["id"], "channel": ch, "theme": th, "layout": plan.get("layout", "portrait"), "w": lay["w"], "h": lay["h"], "fps": fps, "total": total,
           "audio": au, "scenes": [{k: s[k] for k in ("id", "type", "start", "end")} for s in scenes]}
     (out / "hf-plan.json").write_text(json.dumps(hp, indent=1), encoding="utf-8")

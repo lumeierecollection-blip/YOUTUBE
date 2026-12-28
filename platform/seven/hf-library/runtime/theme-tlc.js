@@ -331,6 +331,9 @@
     if (s.end < HF.T - 0.05) tl.to(st, { opacity: 0, duration: 0.3 }, s.end);
   });
 
+  // Issue #58: the documentary world types (runtime/tlc-world.js) share the theme's furniture. Exposing it renders nothing.
+  HF.tlc = { P, labels, source, cutSource, chipHtml, frame };
+
   // ---------- captions: 2-3 words, one yellow keyword ----------
   function captions() {
     const C = D.plan.captions; if (!C) return;

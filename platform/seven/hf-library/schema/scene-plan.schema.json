@@ -1,90 +1,1065 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/lumeierecollection-blip/YOUTUBE/platform/seven/hf-library/schema/scene-plan.schema.json",
-  "title": "HF scene library: scene plan",
-  "description": "One Short (or long-form chapter) for The Last Clause, AI Tested or Rival Lines. Compiled by tools/build.py into a HyperFrames composition; no hand-written HTML. Times are anchors (see $defs/anchor). See README.md for every scene type's fields.",
-  "type": "object",
-  "required": ["id", "channel", "script", "sources", "assets", "scenes"],
-  "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
-    "channel": { "enum": ["the-last-clause", "ai-tested", "rival-lines"] },
-    "layout": { "enum": ["portrait", "landscape"], "default": "portrait", "description": "portrait = 1080x1920 Shorts; landscape = 1920x1080 long-form" },
-    "fps": { "const": 30 },
-    "script": { "type": "string", "description": "path of the script.json beside the plan (schema/script.schema.json)" },
-    "note": { "type": "string" },
-    "sources": {
-      "type": "array", "minItems": 1,
-      "items": { "type": "object", "required": ["id", "title", "url"], "properties": {
-        "id": { "type": "string" }, "title": { "type": "string" }, "url": { "type": "string", "pattern": "^https://" },
-        "publisher": { "type": "string" }, "licence": { "type": "string" }, "note": { "type": "string" }, "accessed": { "type": "string" } } }
-    },
-    "assets": {
-      "type": "object",
-      "additionalProperties": { "oneOf": [
-        { "type": "object", "required": ["kind", "url", "licence"], "properties": { "kind": { "const": "pdf" }, "url": { "type": "string" }, "source": { "type": "string" },
-          "licence": { "type": "string" }, "creator": { "type": "string" }, "title": { "type": "string" }, "zoom": { "type": "number" },
-          "pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } } } },
-        { "type": "object", "required": ["kind"], "anyOf": [{ "required": ["titles"] }, { "required": ["search"] }], "properties": { "kind": { "const": "commons" },
-          "titles": { "type": "array", "items": { "type": "string", "pattern": "^File:" } }, "search": { "type": "string" }, "source": { "type": "string" },
-          "credit": { "type": "string" }, "original": { "type": "boolean" }, "shows": { "type": "string" } } },
-        { "type": "object", "required": ["kind", "url", "licence", "creator", "page_url"], "properties": { "kind": { "const": "image" } } },
-        { "type": "object", "required": ["kind", "doc", "page"], "properties": { "kind": { "const": "pdf_image" }, "doc": { "type": "string" }, "page": { "type": "integer" }, "xref": { "type": "integer" } } },
-        { "type": "object", "required": ["kind", "competition"], "properties": { "kind": { "const": "wyscout" }, "competition": { "type": "string" },
-          "match": { "type": ["integer", "null"] }, "match_label": { "type": "string" }, "expect_label": { "type": "string" } } }
-      ] }
-    },
-    "phrases": {
-      "type": "object", "description": "Named document phrases, located in the PDF text layer by prep.py",
-      "additionalProperties": { "type": "object", "required": ["doc", "find"], "properties": {
-        "doc": { "type": "string" }, "find": { "type": "string" }, "page": { "type": "integer", "minimum": 1, "description": "1-based PDF page" },
-        "same_page_as": { "type": "string" }, "occurrence": { "type": "integer", "minimum": 1 }, "para": { "type": "integer", "description": "paragraph number that must be printed above the phrase" },
-        "take": { "type": "object", "properties": { "from": { "type": "string" }, "until": { "type": "string" }, "starts": { "type": "array", "items": { "type": "string" } },
-          "first": { "type": "integer" }, "last": { "type": "integer" } } } } }
-    },
-    "checks": { "type": "array", "description": "numbers or words the plan types (chart values, labels) that must be printed on the cited PDF page",
-      "items": { "type": "object", "required": ["doc", "page", "texts"], "properties": { "doc": { "type": "string" }, "page": { "type": "integer" }, "texts": { "type": "array", "items": { "type": "string" } } } } },
-    "redact": { "type": "object", "required": ["starts"], "properties": { "doc": { "type": "string" }, "starts": { "type": "string" }, "label": { "type": "string" } },
-      "description": "TLC: a removable tape over every printed word starting with this, on every page shown (taken off by a scene's tape_off)" },
-    "football": { "type": "object", "required": ["asset", "attacking_team", "events"], "properties": {
-      "asset": { "type": "string" }, "attacking_team": { "type": "string" },
-      "events": { "type": "array", "items": { "type": "object", "required": ["id"], "properties": { "id": { "type": "integer" }, "as": { "type": "string" },
-        "expect": { "type": "object" } } } },
-      "complete": { "type": "array" }, "stats": { "type": "array", "items": { "type": "object", "required": ["id", "team", "metric"] } }, "discover_windows": { "type": "array" } } },
-    "captions": { "type": ["object", "null"], "properties": { "keywords": { "type": "array", "items": { "type": "string" } }, "max_words": { "type": "integer" } } },
-    "audio": { "type": "object", "properties": { "bed": { "enum": ["drone", null] },
-      "sfx": { "type": "array", "items": { "type": "object", "required": ["at", "kind"], "properties": { "at": { "$ref": "#/$defs/anchor" }, "kind": { "enum": ["whoosh", "tick", "thud", "tear"] },
-        "dur": { "type": "number" }, "gain": { "type": "number" } } } } } },
-    "chrome": { "type": "object", "description": "persistent theme furniture: TLC mark; RL score bug, source line, team colours" },
-    "scenes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/scene" } }
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/lumeierecollection-blip/YOUTUBE/platform/seven/hf-library/schema/scene-plan.schema.json",
+ "title": "HF scene library: scene plan",
+ "description": "One Short (or long-form chapter) for The Last Clause, AI Tested or Rival Lines. Compiled by tools/build.py into a HyperFrames composition; no hand-written HTML. Times are anchors (see $defs/anchor). See README.md for every scene type's fields.",
+ "type": "object",
+ "required": [
+  "id",
+  "channel",
+  "script",
+  "sources",
+  "assets",
+  "scenes"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$"
   },
-  "$defs": {
-    "anchor": {
-      "description": "Seconds (number) or a string: w:TOKEN[@BEAT][#N][:s|:e] (Nth spoken word starting with TOKEN; w:=TOKEN exact), b:BEAT[:s|:e|@FRACTION], SCENE:s|SCENE:e, scene:s|scene:e (this scene), end, speech_start, speech_end; then any +/- offsets, e.g. \"w:war@b1:e+0.1\"",
-      "anyOf": [ { "type": "number" }, { "type": "string", "pattern": "^(w:=?[^@#:]+(@[^#:]+)?(#\\d+)?(:[se])?|b:[^:@]+(:[se]|@\\d*\\.?\\d+)?|[A-Za-z0-9_\\-]+:[se]|end|speech_start|speech_end)(\\s*[+-]\\s*\\d+(\\.\\d+)?)*$" } ]
-    },
-    "scene": {
-      "type": "object", "required": ["type"],
-      "properties": {
-        "id": { "type": "string", "pattern": "^[A-Za-z0-9_\\-]+$" },
-        "type": { "enum": ["document", "evidence_timeline", "stamp", "chart", "system_diagram", "pitch_board", "stat_race", "photo_reveal", "kinetic_headline", "end_card"] },
-        "start": { "$ref": "#/$defs/anchor" }, "end": { "$ref": "#/$defs/anchor" },
-        "beats": { "type": "array", "items": { "type": "string" }, "description": "beats this scene illustrates" },
-        "sources": { "type": "array", "items": { "type": "string" }, "description": "source ids behind what the scene shows" },
-        "visual": { "type": "string", "description": "what the viewer sees, for the review package" },
-        "layer": { "enum": ["back", "mid", "front", "top"] }
-      },
-      "allOf": [
-        { "if": { "properties": { "type": { "const": "document" } } }, "then": { "anyOf": [{ "required": ["highlights"] }, { "required": ["reads"] }, { "required": ["page"] }] } },
-        { "if": { "properties": { "type": { "const": "evidence_timeline" } } }, "then": { "required": ["nodes"] } },
-        { "if": { "properties": { "type": { "const": "stamp" } } }, "then": { "required": ["text"], "properties": { "text": { "enum": ["ALLEGED", "PROVEN", "UNRESOLVED", "DISPUTED", "SETTLED"] } } } },
-        { "if": { "properties": { "type": { "const": "chart" } } }, "then": { "required": ["kind", "title"], "properties": { "kind": { "enum": ["state_trace", "series", "bars"] } } } },
-        { "if": { "properties": { "type": { "const": "system_diagram" } } }, "then": { "required": ["nodes"] } },
-        { "if": { "properties": { "type": { "const": "pitch_board" } } }, "then": { "required": ["groups"] } },
-        { "if": { "properties": { "type": { "const": "stat_race" } } }, "then": { "required": ["kind", "title"], "properties": { "kind": { "enum": ["share", "bars"] } } } },
-        { "if": { "properties": { "type": { "const": "photo_reveal" } } }, "then": { "required": ["image"] } },
-        { "if": { "properties": { "type": { "const": "kinetic_headline" } } }, "then": { "required": ["lines"] } },
-        { "if": { "properties": { "type": { "const": "end_card" } } }, "then": { "anyOf": [{ "required": ["line"] }, { "required": ["result"] }, { "required": ["photo"] }] } }
-      ]
+  "channel": {
+   "enum": [
+    "the-last-clause",
+    "ai-tested",
+    "rival-lines"
+   ]
+  },
+  "layout": {
+   "enum": [
+    "portrait",
+    "landscape"
+   ],
+   "default": "portrait",
+   "description": "portrait = 1080x1920 Shorts; landscape = 1920x1080 long-form"
+  },
+  "fps": {
+   "const": 30
+  },
+  "script": {
+   "type": "string",
+   "description": "path of the script.json beside the plan (schema/script.schema.json)"
+  },
+  "note": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "url"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https://"
+     },
+     "publisher": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "accessed": {
+      "type": "string"
+     }
     }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "additionalProperties": {
+    "oneOf": [
+     {
+      "type": "object",
+      "required": [
+       "kind",
+       "url",
+       "licence"
+      ],
+      "properties": {
+       "kind": {
+        "const": "pdf"
+       },
+       "url": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       },
+       "licence": {
+        "type": "string"
+       },
+       "creator": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "zoom": {
+        "type": "number"
+       },
+       "pages": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 1
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "kind"
+      ],
+      "anyOf": [
+       {
+        "required": [
+         "titles"
+        ]
+       },
+       {
+        "required": [
+         "search"
+        ]
+       }
+      ],
+      "properties": {
+       "kind": {
+        "const": "commons"
+       },
+       "titles": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^File:"
+        }
+       },
+       "search": {
+        "type": "string"
+       },
+       "source": {
+        "type": "string"
+       },
+       "credit": {
+        "type": "string"
+       },
+       "original": {
+        "type": "boolean"
+       },
+       "shows": {
+        "type": "string"
+       },
+       "subject_box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "description": "[x, y, w, h] fractions: where the subject is"
+       },
+       "cutout": {
+        "type": "boolean"
+       },
+       "width": {
+        "type": "integer"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "kind",
+       "url",
+       "licence",
+       "creator",
+       "page_url"
+      ],
+      "properties": {
+       "kind": {
+        "const": "image"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "kind",
+       "doc",
+       "page"
+      ],
+      "properties": {
+       "kind": {
+        "const": "pdf_image"
+       },
+       "doc": {
+        "type": "string"
+       },
+       "page": {
+        "type": "integer"
+       },
+       "xref": {
+        "type": "integer"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "kind",
+       "competition"
+      ],
+      "properties": {
+       "kind": {
+        "const": "wyscout"
+       },
+       "competition": {
+        "type": "string"
+       },
+       "match": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "match_label": {
+        "type": "string"
+       },
+       "expect_label": {
+        "type": "string"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "required": [
+       "kind",
+       "id"
+      ],
+      "properties": {
+       "kind": {
+        "const": "openverse_audio"
+       },
+       "id": {
+        "type": "string"
+       },
+       "role": {
+        "type": "string"
+       },
+       "expect_title": {
+        "type": "string"
+       },
+       "allow_by": {
+        "type": "boolean"
+       },
+       "credit": {
+        "type": "string"
+       }
+      }
+     }
+    ]
+   }
+  },
+  "phrases": {
+   "type": "object",
+   "description": "Named document phrases, located in the PDF text layer by prep.py",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "doc",
+     "find"
+    ],
+    "properties": {
+     "doc": {
+      "type": "string"
+     },
+     "find": {
+      "type": "string"
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based PDF page"
+     },
+     "same_page_as": {
+      "type": "string"
+     },
+     "occurrence": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "para": {
+      "type": "integer",
+      "description": "paragraph number that must be printed above the phrase"
+     },
+     "take": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "until": {
+        "type": "string"
+       },
+       "starts": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "first": {
+        "type": "integer"
+       },
+       "last": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "checks": {
+   "type": "array",
+   "description": "numbers or words the plan types (chart values, labels) that must be printed on the cited PDF page",
+   "items": {
+    "type": "object",
+    "required": [
+     "doc",
+     "page",
+     "texts"
+    ],
+    "properties": {
+     "doc": {
+      "type": "string"
+     },
+     "page": {
+      "type": "integer"
+     },
+     "texts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "redact": {
+   "type": "object",
+   "required": [
+    "starts"
+   ],
+   "properties": {
+    "doc": {
+     "type": "string"
+    },
+    "starts": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    }
+   },
+   "description": "TLC: a removable tape over every printed word starting with this, on every page shown (taken off by a scene's tape_off)"
+  },
+  "football": {
+   "type": "object",
+   "required": [
+    "asset",
+    "attacking_team",
+    "events"
+   ],
+   "properties": {
+    "asset": {
+     "type": "string"
+    },
+    "attacking_team": {
+     "type": "string"
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id"
+      ],
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "as": {
+        "type": "string"
+       },
+       "expect": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "complete": {
+     "type": "array"
+    },
+    "stats": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "team",
+       "metric"
+      ]
+     }
+    },
+    "discover_windows": {
+     "type": "array"
+    }
+   }
+  },
+  "captions": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "keywords": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "max_words": {
+     "type": "integer"
+    }
+   }
+  },
+  "audio": {
+   "type": "object",
+   "properties": {
+    "bed": {
+     "enum": [
+      "drone",
+      null
+     ]
+    },
+    "sfx": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "at",
+       "kind"
+      ],
+      "properties": {
+       "at": {
+        "$ref": "#/$defs/anchor"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "dur": {
+        "type": "number"
+       },
+       "gain": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "system": {
+     "enum": [
+      "documentary"
+     ],
+     "description": "issue #59: stems + voice-keyed ducking + topic-led music sections + SFX from scene cues (tools/doc_audio.py, tools/mix_doc.py)"
+    },
+    "music": {
+     "type": "object",
+     "properties": {
+      "emotion_map": {
+       "type": "array"
+      },
+      "sections": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "from",
+         "to",
+         "track"
+        ],
+        "properties": {
+         "from": {
+          "$ref": "#/$defs/anchor"
+         },
+         "to": {
+          "$ref": "#/$defs/anchor"
+         },
+         "track": {
+          "type": "string",
+          "description": "audio asset id | audio_library:<catalogue id> (owner-approved placeholder slot) | gen:pulse | gen:pad"
+         },
+         "emotion": {
+          "type": "string"
+         },
+         "role": {
+          "type": "string"
+         },
+         "offset_s": {
+          "type": "number"
+         },
+         "gain_db": {
+          "type": "number"
+         },
+         "fade_in": {
+          "type": "number"
+         },
+         "fade_out": {
+          "type": "number"
+         },
+         "lowpass_hz": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "silence": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "from",
+         "to"
+        ],
+        "properties": {
+         "from": {
+          "$ref": "#/$defs/anchor"
+         },
+         "to": {
+          "$ref": "#/$defs/anchor"
+         },
+         "reason": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "duck": {
+       "type": "object"
+      }
+     }
+    },
+    "sfx_bank": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "asset": {
+        "type": "string"
+       },
+       "gen": {
+        "enum": [
+         "whoosh",
+         "tick",
+         "thud",
+         "tear"
+        ]
+       },
+       "gain_db": {
+        "type": "number"
+       },
+       "max_dur_s": {
+        "type": "number"
+       },
+       "offset_s": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "sfx_min_gap_s": {
+     "type": "number"
+    },
+    "sfx_max": {
+     "type": "integer"
+    }
+   }
+  },
+  "chrome": {
+   "type": "object",
+   "description": "persistent theme furniture: TLC mark; RL score bug, source line, team colours"
+  },
+  "scenes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/scene"
+   }
   }
+ },
+ "$defs": {
+  "anchor": {
+   "description": "Seconds (number) or a string: w:TOKEN[@BEAT][#N][:s|:e] (Nth spoken word starting with TOKEN; w:=TOKEN exact), b:BEAT[:s|:e|@FRACTION], SCENE:s|SCENE:e, scene:s|scene:e (this scene), end, speech_start, speech_end; then any +/- offsets, e.g. \"w:war@b1:e+0.1\"",
+   "anyOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "string",
+     "pattern": "^(w:=?[^@#:]+(@[^#:]+)?(#\\d+)?(:[se])?|b:[^:@]+(:[se]|@\\d*\\.?\\d+)?|[A-Za-z0-9_\\-]+:[se]|end|speech_start|speech_end)(\\s*[+-]\\s*\\d+(\\.\\d+)?)*$"
+    }
+   ]
+  },
+  "scene": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_\\-]+$"
+    },
+    "type": {
+     "enum": [
+      "document",
+      "evidence_timeline",
+      "stamp",
+      "chart",
+      "system_diagram",
+      "pitch_board",
+      "stat_race",
+      "photo_reveal",
+      "kinetic_headline",
+      "end_card",
+      "world"
+     ]
+    },
+    "start": {
+     "$ref": "#/$defs/anchor"
+    },
+    "end": {
+     "$ref": "#/$defs/anchor"
+    },
+    "beats": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "beats this scene illustrates"
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "source ids behind what the scene shows"
+    },
+    "visual": {
+     "type": "string",
+     "description": "what the viewer sees, for the review package"
+    },
+    "layer": {
+     "enum": [
+      "back",
+      "mid",
+      "front",
+      "top"
+     ]
+    },
+    "world": {
+     "type": "string",
+     "description": "world id: scenes with the same id visit one camera world (a return visit pulls it back into focus)"
+    },
+    "layers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "depth": {
+        "type": "number",
+        "description": "parallax: 1 moves with the camera, <1 farther (slower), >1 nearer"
+       }
+      }
+     }
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "kind"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "kind": {
+        "enum": [
+         "plate",
+         "photo",
+         "cutout",
+         "node",
+         "ring",
+         "clock",
+         "link",
+         "route",
+         "timeline",
+         "bars",
+         "counter",
+         "text",
+         "timer",
+         "stamp",
+         "slot"
+        ]
+       },
+       "layer": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "at": {
+        "$ref": "#/$defs/anchor"
+       },
+       "dur": {
+        "type": "number"
+       },
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "scale": {
+        "type": "number"
+       },
+       "rot": {
+        "type": "number"
+       },
+       "ease": {
+        "type": "string"
+       },
+       "focus": {
+        "type": "string"
+       },
+       "fit": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "blur": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "kind",
+       "at"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "show",
+         "ghost",
+         "hide",
+         "dim",
+         "light",
+         "unlight",
+         "draw",
+         "tick",
+         "pulse",
+         "count",
+         "type",
+         "rise",
+         "grow",
+         "stamp",
+         "strike",
+         "move",
+         "iris",
+         "plate_out",
+         "timer"
+        ]
+       },
+       "at": {
+        "$ref": "#/$defs/anchor"
+       },
+       "target": {
+        "type": "string"
+       },
+       "sfx": {
+        "type": "string",
+        "description": "audio cue on this visible event (audio.sfx_bank key)"
+       }
+      }
+     }
+    },
+    "carry": {
+     "type": "object",
+     "required": [
+      "scene",
+      "to",
+      "at",
+      "dur"
+     ],
+     "properties": {
+      "scene": {
+       "type": "string"
+      },
+      "highlight": {
+       "type": "integer"
+      },
+      "to": {
+       "type": "string"
+      },
+      "at": {
+       "$ref": "#/$defs/anchor"
+      },
+      "dur": {
+       "type": "number"
+      },
+      "sfx": {
+       "type": "string"
+      }
+     }
+    },
+    "enter": {
+     "type": "object"
+    },
+    "exit": {
+     "type": "object"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "document"
+       }
+      }
+     },
+     "then": {
+      "anyOf": [
+       {
+        "required": [
+         "highlights"
+        ]
+       },
+       {
+        "required": [
+         "reads"
+        ]
+       },
+       {
+        "required": [
+         "page"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "evidence_timeline"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "nodes"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "stamp"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "text"
+      ],
+      "properties": {
+       "text": {
+        "enum": [
+         "ALLEGED",
+         "PROVEN",
+         "UNRESOLVED",
+         "DISPUTED",
+         "SETTLED"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "chart"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "kind",
+       "title"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "state_trace",
+         "series",
+         "bars"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "system_diagram"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "nodes"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "pitch_board"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "groups"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "stat_race"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "kind",
+       "title"
+      ],
+      "properties": {
+       "kind": {
+        "enum": [
+         "share",
+         "bars"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "photo_reveal"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "image"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "kinetic_headline"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "lines"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "end_card"
+       }
+      }
+     },
+     "then": {
+      "anyOf": [
+       {
+        "required": [
+         "line"
+        ]
+       },
+       {
+        "required": [
+         "result"
+        ]
+       },
+       {
+        "required": [
+         "photo"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
 }

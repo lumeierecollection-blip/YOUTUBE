@@ -5,7 +5,7 @@ name: seven-hf-render
 # Self-hosted HyperFrames CLI 0.10.75 (Apache-2.0) and vendored GSAP 3.15.0. Free tools only. Never scheduled; uploads nothing.
 on:
   push:
-    branches: [seven/hf-library, seven/am-2026-12-28-hf]
+    branches: [seven/hf-library, seven/am-2026-12-28-hf, seven/tlc-identity]
     paths: ['platform/seven/hf-library/**', '.github/workflows/seven-hf-render.yml']
   workflow_dispatch:
     inputs:
@@ -69,6 +69,13 @@ jobs:
           SCRIPT=$(python3 -c "import json,os;print(os.path.normpath(os.path.join('$P', json.load(open('$P/scene-plan.json')).get('script','script.json'))))")
           ENGINE=$(python3 -c "import json;print(json.load(open('$SCRIPT'))['voice']['engine'])" 2>/dev/null || echo none)
           echo "ENGINE=$ENGINE" >> "$GITHUB_ENV"; echo "SCRIPT=$SCRIPT" >> "$GITHUB_ENV"
+          # issue #58/#59: extra free tools only for plans that use them (documentary sound -> ASR check; cut-out photo layers -> rembg)
+          DOC=$(python3 -c "import json;print(int((json.load(open('$P/scene-plan.json')).get('audio') or {}).get('system')=='documentary'))")
+          CUT=$(python3 -c "import json;print(int(any(a.get('cutout') for a in json.load(open('$P/scene-plan.json')).get('assets',{}).values())))")
+          echo "DOC=$DOC" >> "$GITHUB_ENV"
+          [ "$DOC" = 1 ] && pip install -q faster-whisper num2words
+          [ "$CUT" = 1 ] && pip install -q "rembg==2.0.67"
+          true
       - name: Kokoro (only for plans whose locked voice is Kokoro)
         if: env.ENGINE == 'kokoro'
         run: |
@@ -105,6 +112,9 @@ jobs:
       - name: Audio mix (-18 LUFS, TP <= -1.5 dBTP; stems levelled separately)
         if: env.MODE == 'full'
         run: bash $L/tools/mix.sh work/raw.mp4 work/hf/stems work/mix
+      - name: Audio QC (issue #59; ASR of the mix vs the script, speech-window levels, SFX restraint)
+        if: env.MODE == 'full' && env.DOC == '1'
+        run: python $L/tools/audio_qc.py work/mix $SCRIPT work/out 2>&1 | tail -30 || echo "AUDIO QC REPORTED A FAILED GATE"
       - name: Technical QC and contact sheet
         if: env.MODE == 'full'
         run: |
@@ -120,6 +130,8 @@ jobs:
           cp -r work/prep/text work/prep/football $O/ 2>/dev/null || true
           mkdir -p $O/assets && cp work/prep/assets/* $O/assets/ 2>/dev/null || true
           if [ -f work/mix/film.mp4 ]; then cp work/mix/film.mp4 $O/$ID.mp4; cp work/mix/levels.json $O/ 2>/dev/null || true; fi
+          if [ "$DOC" = 1 ]; then mkdir -p $O/stems; cp work/mix/*.mp3 work/mix/duck-gain.json $O/stems/ 2>/dev/null || true; cp work/hf/stems/audio-plan.json $O/ 2>/dev/null || true
+            mkdir -p $O/frames-1s; [ -f work/mix/film.mp4 ] && ffmpeg -v error -i work/mix/film.mp4 -vf fps=1 -q:v 3 $O/frames-1s/f%02d.jpg || true; fi
           cp work/hf/index.html work/hf/hf-plan.json work/hf/data.js $O/ 2>/dev/null || true
           printf '{"run_id":"%s","commit":"%s","plan":"%s","mode":"%s","renderer":"hyperframes@%s (self-hosted CLI)","gsap":"3.15.0 (vendored)","node":"%s"}\n' \
             "$GITHUB_RUN_ID" "$GITHUB_SHA" "$ID" "$MODE" "$HF_VERSION" "$(node -v)" > $O/run.json

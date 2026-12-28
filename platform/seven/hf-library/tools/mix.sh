@@ -5,6 +5,10 @@
 set -euo pipefail
 vin="$1"; st="$2"; o="$3"; mkdir -p "$o"
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../../../.." && pwd)
+if [ -f "$st/audio-plan.json" ]; then  # issue #59: TLC documentary sound (stems, voice-keyed ducking, topic-led music, cue SFX)
+  python3 "$HERE/mix_doc.py" "$vin" "$st" "$o"
+  exit 0
+fi
 if [ -f "$st/music.wav" ] && [ -f "$st/sfx.wav" ]; then
   bash "$REPO/tools/audio-mix/mix_stems.sh" "$vin" "$st/voice.wav" "$st/music.wav" "$st/sfx.wav" "$o"
   exit 0
