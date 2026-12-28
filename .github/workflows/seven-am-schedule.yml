@@ -1,0 +1,51 @@
+name: seven-am-schedule
+# Owner-approved release of the 7 AM batch. Runs ONLY when platform/seven/am-schedule/approval.json is committed on seven/am-schedule,
+# which happens only on the owner's explicit yes. Each video is scheduled for its publish time (or made public if that time has passed).
+on:
+  push:
+    branches: ["seven/am-schedule"]
+    paths: ["platform/seven/am-schedule/approval.json"]
+permissions: { contents: write }
+concurrency: { group: seven-am-schedule, cancel-in-progress: false }
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Schedule each approved video
+        run: |
+          A=platform/seven/am-schedule/approval.json; mkdir -p rec; fail=0
+          for i in $(seq 0 $(( $(jq '.videos|length' "$A") - 1 ))); do
+            id=$(jq -r ".videos[$i].id" "$A"); P=$(jq -r ".videos[$i].prefix" "$A")
+            v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+            node platform/seven/am-schedule/schedule.mjs "$(jq -r ".videos[$i].video_id" "$A")" "$(jq -r ".videos[$i].expect_channel" "$A")" "$(jq -r .publish_at "$A")" "rec/$id.json" || { echo "$id failed"; fail=1; }
+          done
+          echo "fail=$fail" >> "$GITHUB_ENV"
+      - name: Save records
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash platform/seven/publish-data.sh rec "am-schedule-records/${{ github.run_id }}" "release records, run ${{ github.run_id }}"
+      - run: '[ "$fail" = 0 ]'
