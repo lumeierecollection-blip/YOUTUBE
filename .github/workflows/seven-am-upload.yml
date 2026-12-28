@@ -1,0 +1,85 @@
+name: seven-am-upload
+# PRIVATE upload of the 7 AM SAST 2026-12-28 batch for owner review. Nothing is made public here; public release needs the owner's yes.
+# Videos come from seven-data:publish/2026-12-28/<id>.tar.enc, each checked against the SHA-256 of the reviewed file.
+on:
+  push:
+    branches: ["seven/am-upload"]
+    paths: ["platform/seven/am-upload/request.json"]
+permissions: { contents: write }
+concurrency: { group: seven-am-upload, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Fetch encrypted videos
+        run: |
+          git fetch -q --depth=1 --filter=blob:none origin seven-data
+          mkdir -p enc && git --work-tree=enc checkout FETCH_HEAD -- publish/2026-12-28
+      - name: Key handshake (decryption keys never touch the public repo in readable form)
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          # The runner makes a one-time RSA key pair and publishes only the PUBLIC half. The operator encrypts the per-video
+          # keys to it and pushes keys.enc; only this runner's in-memory private key can open it. Waits up to 25 minutes.
+          umask 077; mkdir -p /tmp/hs
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out /tmp/hs/runner.pem 2>/dev/null
+          openssl pkey -in /tmp/hs/runner.pem -pubout -out runner.pub.pem
+          mkdir -p hs && cp runner.pub.pem hs/
+          DATA_BRANCH=seven-handshake bash platform/seven/publish-data.sh hs "am-upload/${{ github.run_id }}" "runner public key, run ${{ github.run_id }}"
+          for i in $(seq 1 100); do
+            git fetch -q --depth=1 origin seven-handshake 2>/dev/null || true
+            if git cat-file -e "FETCH_HEAD:am-upload/${{ github.run_id }}/keys.enc" 2>/dev/null; then
+              git show "FETCH_HEAD:am-upload/${{ github.run_id }}/keys.enc" > /tmp/hs/keys.enc
+              git show "FETCH_HEAD:am-upload/${{ github.run_id }}/key.rsa" > /tmp/hs/key.rsa
+              openssl pkeyutl -decrypt -inkey /tmp/hs/runner.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -in /tmp/hs/key.rsa -out /tmp/hs/k
+              openssl enc -d -aes-256-cbc -pbkdf2 -pass file:/tmp/hs/k -in /tmp/hs/keys.enc -out /tmp/hs/keys.json
+              for v in $(jq -r '.[]' /tmp/hs/keys.json); do echo "::add-mask::$v"; done
+              echo "got keys"; exit 0; fi
+            sleep 15
+          done
+          echo "no keys within 25 minutes"; exit 1
+      - name: Upload PRIVATE, one by one
+        run: |
+          R=platform/seven/am-upload/request.json; mkdir -p rec; fail=0
+          for i in $(seq 0 $(( $(jq length "$R") - 1 ))); do
+            id=$(jq -r ".[$i].id" "$R"); P=$(jq -r ".[$i].prefix" "$R")
+            d=work/$id; mkdir -p "$d"
+            K=$(jq -r --arg id "$id" '.[$id]' /tmp/hs/keys.json)
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass "pass:$K" -in "enc/publish/2026-12-28/$id.tar.enc" | tar -C "$d" -xf -
+            got=$(sha256sum "$d/short.mp4" | cut -d' ' -f1)
+            if [ "$got" != "$(jq -r ".[$i].sha256" "$R")" ]; then echo "$id: SHA mismatch, not uploaded"; echo '{"error":"sha mismatch"}' > rec/$id.json; fail=1; continue; fi
+            v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+            TH=""; [ -f "$d/thumb.jpg" ] && TH="$d/thumb.jpg"
+            if ! node platform/seven/am-upload/upload_private_review.mjs "$d/short.mp4" "$d/meta.json" "$(jq -r ".[$i].expect_channel" "$R")" "$(jq -r ".[$i].category" "$R")" "rec/$id.json" $TH; then
+              echo "$id: upload failed"; [ -f rec/$id.json ] || echo '{"error":"upload failed, see log"}' > rec/$id.json; fail=1; fi
+          done
+          echo "fail=$fail" >> "$GITHUB_ENV"
+      - name: Save records (no media)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: bash platform/seven/publish-data.sh rec "am-upload-records/${{ github.run_id }}" "private upload records (7 AM batch), run ${{ github.run_id }}"
+      - name: Fail if any item failed
+        run: '[ "$fail" = 0 ]'
