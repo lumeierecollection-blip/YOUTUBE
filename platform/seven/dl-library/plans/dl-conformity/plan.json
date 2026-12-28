@@ -124,6 +124,30 @@
    "layers": [
     {
      "layer": "label",
+     "text": "THE 1950s",
+     "y": 310,
+     "size": 62,
+     "font": "serif",
+     "track": 2,
+     "rev": {
+      "win": [
+       "@start+0.1",
+       0.4
+      ]
+     },
+     "alpha": {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "psychologist-0.2",
+       0.2
+      ]
+     }
+    },
+    {
+     "layer": "label",
      "text": "SOLOMON ASCH",
      "y": 310,
      "size": 62,
@@ -138,13 +162,13 @@
     },
     {
      "layer": "label",
-     "text": "line-judgment experiments, 1950s",
+     "text": "psychologist, line-judgment experiments",
      "y": 370,
      "size": 36,
      "color": "blue",
      "rev": {
       "win": [
-       "psychologist+0.25",
+       "solomon-0.05",
        0.6
       ]
      }
@@ -457,6 +481,32 @@
     "cam": [
      540,
      1150
+    ],
+    "ghosts": [
+     {
+      "win": [
+       "which-0.15",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "which-0.1",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "which-0.05",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "which",
+       0.45
+      ]
+     }
     ]
    },
    "layers": [
@@ -484,7 +534,22 @@
        0.8
       ]
      },
-     "standardLabel": "this one"
+     "standardLabel": "this one",
+     "picks": [
+      {
+       "line": "C",
+       "color": "amber",
+       "label": "the group: C",
+       "dx": -30,
+       "dash": true,
+       "show": {
+        "win": [
+         "which-0.05",
+         0.3
+        ]
+       }
+      }
+     ]
     }
    ]
   }
