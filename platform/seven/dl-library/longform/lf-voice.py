@@ -19,6 +19,26 @@ async def take(text, voice, rate, mp3):
             s = ch["offset"] / 1e7; words.append({"text": ch["text"], "start": round(s, 3), "end": round(s + ch["duration"] / 1e7, 3)})
     mp3.write_bytes(bytes(audio)); return words
 
+def align(tokens, bounds, dur):
+    """Times for every SCRIPT token (so plan cues always match the script). edge-tts may speak '1993' as one or several boundaries or merge
+    tokens; tokens are matched to boundaries on normalised text (difflib) and unmatched tokens are interpolated between matched neighbours."""
+    import difflib, re
+    n = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    A, B = [n(x) for x in tokens], [n(b["text"]) for b in bounds]
+    T = [None] * len(tokens)
+    for blk in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
+        for k in range(blk.size): T[blk.a + k] = (bounds[blk.b + k]["start"], bounds[blk.b + k]["end"])
+    known = [i for i, x in enumerate(T) if x]
+    for i in range(len(T)):
+        if T[i]: continue
+        lo = max([j for j in known if j < i], default=None); hi = min([j for j in known if j > i], default=None)
+        s0 = T[lo][1] if lo is not None else 0.0; s1 = T[hi][0] if hi is not None else dur
+        gap = (hi if hi is not None else len(T)) - (lo if lo is not None else -1)
+        k = i - (lo if lo is not None else -1); st = s0 + (s1 - s0) * (k - 1) / gap; T[i] = (round(st, 3), round(st + (s1 - s0) / gap, 3))
+    out = [{"text": tok, "start": a, "end": b} for tok, (a, b) in zip(tokens, T)]
+    print(f"  aligned {len(known)}/{len(tokens)} script words to boundaries; interpolated {len(tokens) - len(known)}")
+    return out
+
 def decode(mp3):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.float32)
@@ -41,7 +61,7 @@ def main(plan_path, out):
         n_txt = len(text.split())
         print(f"{ch['id']}: {len(w)} boundaries for {n_txt} words, {dur:.2f}s")
         c0 = t; t += ch.get("pre", plan.get("pre", .6)); a0 = t
-        for x in w: words.append({"text": x["text"], "start": round(a0 + x["start"], 3), "end": round(a0 + x["end"], 3), "ch": ch["id"]})
+        for x in align(text.split(), w, dur): words.append({"text": x["text"], "start": round(a0 + x["start"], 3), "end": round(a0 + x["end"], 3), "ch": ch["id"]})
         pieces.append((a0, a)); t = a0 + dur; a1 = t; t += ch.get("post", plan.get("post", .9))
         chapters.append({"id": ch["id"], "start": round(c0, 3), "end": round(t, 3), "audio_start": round(a0, 3), "audio_end": round(a1, 3), "take_s": round(dur, 3), "words_text": n_txt, "words_tts": len(w)})
     total = t + plan.get("tail", 1.5)
