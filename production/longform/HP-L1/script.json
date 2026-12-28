@@ -1,0 +1,815 @@
+{
+ "video_id": "HP-L1",
+ "channel": "hidden-past",
+ "format": "long",
+ "issue": 61,
+ "subject": "Heligoland and the 1890 Anglo-German Agreement (the 'Heligoland-Zanzibar Treaty'), 1807-1952 and today",
+ "title_draft": "The Island That Changed the Map",
+ "central_question": "How did a North Sea rock of about one square kilometre end up redrawing borders in Africa, and why did Britain and Germany keep fighting over it for sixty years?",
+ "thesis": "The 1890 bargain was presented as a trade of an island for African spheres; its African lines outlasted both empires, while the island Britain gave away became the fortress British critics feared, was nearly destroyed, and was returned in 1952. The people affected, on the island and in Africa, had little or no say.",
+ "voice": {
+  "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "why": "Locked Hidden Past voice (issue #61: en-US-AndrewNeural +8% locked)."
+ },
+ "music": {
+  "enabled": true,
+  "source": "original, generated in the workflow by tools/hp-long/assemble_long.py (no samples, no third-party licence)",
+  "intensity": {
+   "c1": 0.55,
+   "c2": 0.35,
+   "c3": 0.45,
+   "c4": 0.55,
+   "c5": 0.5,
+   "c6": 0.85,
+   "c7": 0.55,
+   "c8": 0.4
+  },
+  "chords": {
+   "c1": [
+    73.42,
+    110.0,
+    146.83,
+    174.61
+   ],
+   "c2": [
+    65.41,
+    98.0,
+    130.81,
+    164.81
+   ],
+   "c3": [
+    73.42,
+    110.0,
+    146.83,
+    174.61
+   ],
+   "c4": [
+    58.27,
+    87.31,
+    116.54,
+    146.83
+   ],
+   "c5": [
+    65.41,
+    98.0,
+    130.81,
+    155.56
+   ],
+   "c6": [
+    55.0,
+    82.41,
+    110.0,
+    130.81
+   ],
+   "c7": [
+    65.41,
+    98.0,
+    130.81,
+    164.81
+   ],
+   "c8": [
+    73.42,
+    110.0,
+    146.83,
+    185.0
+   ]
+  },
+  "drops": [
+   {
+    "from": "pre_back",
+    "to": "back"
+   },
+   {
+    "from": "pre_art12",
+    "to": "art12"
+   },
+   {
+    "from": "pre_bang",
+    "to": "bang"
+   }
+  ]
+ },
+ "timing": {
+  "within_beat_gap_s": 0.22,
+  "between_beat_gap_s": 0.42,
+  "tail_s": 3.0
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "chapter": "c1",
+   "sentences": [
+    "At one o'clock on the eighteenth of April, 1947, British naval engineers on a tiny island in the North Sea pressed a button."
+   ],
+   "facts": [
+    "F20"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b2",
+   "chapter": "c1",
+   "sentences": [
+    "More than six thousand seven hundred tonnes of explosives went off at once.",
+    "It was one of the largest non-nuclear explosions ever set off."
+   ],
+   "facts": [
+    "F20",
+    "F21"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b3",
+   "chapter": "c1",
+   "sentences": [
+    "The aim was to wipe out the island's fortress.",
+    "But when the smoke cleared, the red cliffs were still standing."
+   ],
+   "facts": [
+    "F20"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b4",
+   "chapter": "c1",
+   "sentences": [
+    "Five years later, Britain handed the island back to Germany.",
+    "And it was not the first time."
+   ],
+   "facts": [
+    "F27"
+   ],
+   "claim_type": "fact",
+   "pause_before": 0.9
+  },
+  {
+   "id": "b5",
+   "chapter": "c1",
+   "sentences": [
+    "This is Heligoland.",
+    "In 1890, Britain gave it away once before, in a deal that redrew the map of Africa."
+   ],
+   "facts": [
+    "F7",
+    "F8"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b6",
+   "chapter": "c1",
+   "sentences": [
+    "So how did a rock of about one square kilometre end up shaping borders thousands of kilometres away?",
+    "And why did two empires keep fighting over it for the next sixty years?"
+   ],
+   "facts": [
+    "F1"
+   ],
+   "claim_type": "central question"
+  },
+  {
+   "id": "b7",
+   "chapter": "c2",
+   "sentences": [
+    "Heligoland sits in the North Sea, about forty-six kilometres off the German coast."
+   ],
+   "facts": [
+    "F1"
+   ],
+   "claim_type": "fact",
+   "pause_before": 1.8
+  },
+  {
+   "id": "b8",
+   "chapter": "c2",
+   "sentences": [
+    "The main island covers roughly one square kilometre, with a smaller sandy island, the Dune, beside it."
+   ],
+   "facts": [
+    "F1"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b9",
+   "chapter": "c2",
+   "sentences": [
+    "Its value was its position.",
+    "It lies off the mouths of the Elbe and the Weser, the rivers that lead to Hamburg and Bremen."
+   ],
+   "facts": [
+    "F2"
+   ],
+   "claim_type": "fact (geography)"
+  },
+  {
+   "id": "b10",
+   "chapter": "c2",
+   "sentences": [
+    "For centuries it had belonged to Denmark.",
+    "Then, in September 1807, during the Napoleonic Wars, a British squadron took it."
+   ],
+   "facts": [
+    "F3"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b11",
+   "chapter": "c2",
+   "sentences": [
+    "In January 1814, under the Treaty of Kiel, Denmark formally ceded it to Britain."
+   ],
+   "facts": [
+    "F4"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b12",
+   "chapter": "c2",
+   "sentences": [
+    "So for most of the nineteenth century, a British flag flew over a rock guarding the approaches to Germany's great North Sea ports."
+   ],
+   "facts": [
+    "F2",
+    "F3",
+    "F4"
+   ],
+   "claim_type": "interpretation (from F2-F4)"
+  },
+  {
+   "id": "b13",
+   "chapter": "c3",
+   "sentences": [
+    "By 1890, Britain and Germany were both racing for territory in Africa."
+   ],
+   "facts": [
+    "F5"
+   ],
+   "claim_type": "fact",
+   "pause_before": 1.8
+  },
+  {
+   "id": "b14",
+   "chapter": "c3",
+   "sentences": [
+    "In East Africa, their claims collided: along the coast ruled by the Sultan of Zanzibar, and across the interior toward Lake Victoria."
+   ],
+   "facts": [
+    "F8",
+    "F9"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b15",
+   "chapter": "c3",
+   "sentences": [
+    "Germany also held a protectorate at Witu, on what is now the coast of Kenya."
+   ],
+   "facts": [
+    "F10"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b16",
+   "chapter": "c3",
+   "sentences": [
+    "In Berlin, there was a new chancellor, Leo von Caprivi.",
+    "Bismarck was out of office."
+   ],
+   "facts": [
+    "F6",
+    "F17"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b17",
+   "chapter": "c3",
+   "sentences": [
+    "And Germany was digging a canal from the Baltic to the North Sea, begun in 1887.",
+    "Heligoland sat off its western approaches."
+   ],
+   "facts": [
+    "F11"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b18",
+   "chapter": "c3",
+   "sentences": [
+    "In London, the Prime Minister, Lord Salisbury, was ready to bargain."
+   ],
+   "facts": [
+    "F6"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b19",
+   "chapter": "c4",
+   "sentences": [
+    "On the first of July, 1890, in Berlin, the two governments signed an agreement."
+   ],
+   "facts": [
+    "F6"
+   ],
+   "claim_type": "fact",
+   "pause_before": 1.8
+  },
+  {
+   "id": "b20",
+   "chapter": "c4",
+   "sentences": [
+    "On paper, it was mostly about Africa."
+   ],
+   "facts": [
+    "F7"
+   ],
+   "claim_type": "interpretation (from the treaty's articles)"
+  },
+  {
+   "id": "b21",
+   "chapter": "c4",
+   "sentences": [
+    "Article one drew the northern edge of German East Africa: a line from the coast, skirting the northern slope of Kilimanjaro, toward Lake Victoria."
+   ],
+   "facts": [
+    "F8"
+   ],
+   "claim_type": "primary document"
+  },
+  {
+   "id": "b22",
+   "chapter": "c4",
+   "sentences": [
+    "Article two: Germany withdrew from Witu, in favour of Britain."
+   ],
+   "facts": [
+    "F10"
+   ],
+   "claim_type": "primary document"
+  },
+  {
+   "id": "b23",
+   "chapter": "c4",
+   "sentences": [
+    "Article eleven: Germany recognised a British protectorate over the Sultan's islands, Zanzibar and Pemba."
+   ],
+   "facts": [
+    "F9"
+   ],
+   "claim_type": "primary document"
+  },
+  {
+   "id": "b24",
+   "chapter": "c4",
+   "sentences": [
+    "In the south-west, Article three gave Germany a corridor to the Zambezi River, at least twenty English miles wide.",
+    "It is the strip that still gives Namibia its strange arm."
+   ],
+   "facts": [
+    "F12",
+    "F31"
+   ],
+   "claim_type": "primary document; fact"
+  },
+  {
+   "id": "b25",
+   "chapter": "c4",
+   "sentences": [
+    "Other articles settled boundaries in West Africa, around Togo and Cameroon."
+   ],
+   "facts": [
+    "F13"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b26",
+   "chapter": "c4",
+   "sentences": [
+    "And then, Article twelve.",
+    "Pending approval by the British parliament, Britain would grant Germany sovereignty over Heligoland."
+   ],
+   "facts": [
+    "F14"
+   ],
+   "claim_type": "primary document",
+   "pause_before": 1.0
+  },
+  {
+   "id": "b27",
+   "chapter": "c4",
+   "sentences": [
+    "Islanders could keep British nationality, if they declared it before the first of January, 1892."
+   ],
+   "facts": [
+    "F14"
+   ],
+   "claim_type": "primary document"
+  },
+  {
+   "id": "b27a",
+   "chapter": "c4",
+   "sentences": [
+    "The same article spared men born on the island from German military service, kept British fishermen's rights, and froze the island's customs tariffs until 1910."
+   ],
+   "facts": [
+    "F14"
+   ],
+   "claim_type": "primary document (summary of Art. XII)"
+  },
+  {
+   "id": "b28",
+   "chapter": "c5",
+   "sentences": [
+    "In London, giving the island away needed an Act of Parliament.",
+    "Not every member liked the bargain."
+   ],
+   "facts": [
+    "F15"
+   ],
+   "claim_type": "fact",
+   "pause_before": 1.8
+  },
+  {
+   "id": "b29",
+   "chapter": "c5",
+   "sentences": [
+    "In the Commons that July, Mr Channing said Britain had handed Germany an enormous boon: an island of immense strategic value."
+   ],
+   "facts": [
+    "F15"
+   ],
+   "claim_type": "primary document (Hansard)"
+  },
+  {
+   "id": "b30",
+   "chapter": "c5",
+   "sentences": [
+    "Sir George Campbell argued the opposite: that Britain had got too large a slice of Africa for it."
+   ],
+   "facts": [
+    "F15"
+   ],
+   "claim_type": "primary document (Hansard)"
+  },
+  {
+   "id": "b30a",
+   "chapter": "c5",
+   "sentences": [
+    "And Mr MacNeill reminded the House that it had no right to do anything that was not for the islanders' benefit."
+   ],
+   "facts": [
+    "F15"
+   ],
+   "claim_type": "primary document (Hansard)"
+  },
+  {
+   "id": "b31",
+   "chapter": "c5",
+   "sentences": [
+    "In Germany, the critics were louder.",
+    "Bismarck gave the deal the name it still carries, the Heligoland-Zanzibar Treaty, as if Germany had swapped an empire for a rock."
+   ],
+   "facts": [
+    "F17"
+   ],
+   "claim_type": "interpretation (secondary source)"
+  },
+  {
+   "id": "b32",
+   "chapter": "c5",
+   "sentences": [
+    "Colonial campaigners called it treason.",
+    "Within a year, the colonialist Carl Peters helped launch the Pan-German League."
+   ],
+   "facts": [
+    "F17"
+   ],
+   "claim_type": "fact (secondary source)"
+  },
+  {
+   "id": "b32a",
+   "chapter": "c5",
+   "sentences": [
+    "Caprivi's defenders saw it differently: Germany had been losing the race for East Africa, and the treaty gave up nothing vital."
+   ],
+   "facts": [
+    "F17"
+   ],
+   "claim_type": "interpretation (secondary source)"
+  },
+  {
+   "id": "b32b",
+   "chapter": "c5",
+   "sentences": [
+    "And the friendship it promised did not last.",
+    "As Germany built up its navy, Britain drew closer to France, in the Entente Cordiale of 1904."
+   ],
+   "facts": [
+    "F11"
+   ],
+   "claim_type": "interpretation (secondary source)"
+  },
+  {
+   "id": "b33",
+   "chapter": "c5",
+   "sentences": [
+    "On the tenth of August, 1890, Kaiser Wilhelm the Second took possession of the island at a grand ceremony.",
+    "Islanders still mark the day."
+   ],
+   "facts": [
+    "F16"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b34",
+   "chapter": "c6",
+   "sentences": [
+    "What happened next turned the British critics' fear into fact."
+   ],
+   "facts": [
+    "F18"
+   ],
+   "claim_type": "interpretation",
+   "pause_before": 1.8
+  },
+  {
+   "id": "b35",
+   "chapter": "c6",
+   "sentences": [
+    "Germany made Heligoland a naval fortress, with heavy gun batteries guarding the German Bight."
+   ],
+   "facts": [
+    "F18"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b36",
+   "chapter": "c6",
+   "sentences": [
+    "In the First World War, the islanders were ordered to leave.",
+    "When they came back four years later, their homes had been plundered."
+   ],
+   "facts": [
+    "F19"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b37",
+   "chapter": "c6",
+   "sentences": [
+    "In 1919, Article one hundred and fifteen of the Treaty of Versailles ordered the island's fortifications and harbours destroyed, and never rebuilt."
+   ],
+   "facts": [
+    "F22"
+   ],
+   "claim_type": "primary document"
+  },
+  {
+   "id": "b37a",
+   "chapter": "c6",
+   "sentences": [
+    "An Allied commission oversaw the demolition and was dissolved in 1921.",
+    "Its inspectors kept visiting until 1924."
+   ],
+   "facts": [
+    "F22"
+   ],
+   "claim_type": "primary document"
+  },
+  {
+   "id": "b38",
+   "chapter": "c6",
+   "sentences": [
+    "By the Second World War, Heligoland was a base again, with submarine pens and kilometres of tunnels."
+   ],
+   "facts": [
+    "F20"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b39",
+   "chapter": "c6",
+   "sentences": [
+    "On the eighteenth of April, 1945, nearly a thousand Allied bombers attacked it.",
+    "The next day, the whole population was evacuated."
+   ],
+   "facts": [
+    "F23"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b39a",
+   "chapter": "c6",
+   "sentences": [
+    "The raid force was six hundred and seventeen Lancasters, three hundred and thirty-two Halifaxes and twenty Mosquitoes."
+   ],
+   "facts": [
+    "F23"
+   ],
+   "claim_type": "fact (secondary table)"
+  },
+  {
+   "id": "b40",
+   "chapter": "c6",
+   "sentences": [
+    "Two years later, to the day, came the explosion."
+   ],
+   "facts": [
+    "F20"
+   ],
+   "claim_type": "fact",
+   "pause_before": 0.9
+  },
+  {
+   "id": "b41",
+   "chapter": "c6",
+   "sentences": [
+    "Britain's aim, in the words of the historian Jan Rueger, was no more Heligolands.",
+    "The shock was felt on the mainland, about seventy kilometres away."
+   ],
+   "facts": [
+    "F20"
+   ],
+   "claim_type": "interpretation (historian); fact"
+  },
+  {
+   "id": "b41a",
+   "chapter": "c6",
+   "sentences": [
+    "Automatic cameras on the neighbouring dune island filmed the blast.",
+    "And one German headline reported, almost with relief: the red rock is still standing."
+   ],
+   "facts": [
+    "F20"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b42",
+   "chapter": "c6",
+   "sentences": [
+    "Afterwards, the island became a bombing range for the Royal Air Force.",
+    "About two thousand islanders could not go home."
+   ],
+   "facts": [
+    "F24"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b43",
+   "chapter": "c7",
+   "sentences": [
+    "Then, on the twentieth of December, 1950, two students from Heidelberg, Georg von Hatzfeld and Rene Leudesdorff, sailed out on an old fishing boat and occupied the island."
+   ],
+   "facts": [
+    "F25"
+   ],
+   "claim_type": "fact",
+   "pause_before": 1.8
+  },
+  {
+   "id": "b44",
+   "chapter": "c7",
+   "sentences": [
+    "They raised three flags, for Europe, Germany and Heligoland, and called it a peaceful liberation.",
+    "Others joined them, and the story travelled around the world."
+   ],
+   "facts": [
+    "F25"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b44a",
+   "chapter": "c7",
+   "sentences": [
+    "On the twenty-ninth of December, a Heidelberg history professor, Prince Hubertus zu Loewenstein, joined them."
+   ],
+   "facts": [
+    "F25"
+   ],
+   "claim_type": "fact (secondary source)"
+  },
+  {
+   "id": "b45",
+   "chapter": "c7",
+   "sentences": [
+    "British authorities ended the occupation in early January 1951.",
+    "But West Germany's new government was already pressing the Allies to let the islanders return."
+   ],
+   "facts": [
+    "F26"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b46",
+   "chapter": "c7",
+   "sentences": [
+    "On the first of March, 1952, Heligoland was handed back, and the first islanders went home.",
+    "The day is still a holiday there."
+   ],
+   "facts": [
+    "F27"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b47",
+   "chapter": "c8",
+   "sentences": [
+    "Today, a little over a thousand people live on Heligoland."
+   ],
+   "facts": [
+    "F28"
+   ],
+   "claim_type": "fact",
+   "pause_before": 1.8
+  },
+  {
+   "id": "b48",
+   "chapter": "c8",
+   "sentences": [
+    "And the island still carries its strange history in law.",
+    "Under European Union rules, it lies outside the EU's customs territory, and the VAT directive does not apply there."
+   ],
+   "facts": [
+    "F29"
+   ],
+   "claim_type": "primary document"
+  },
+  {
+   "id": "b49",
+   "chapter": "c8",
+   "sentences": [
+    "In Africa, the lines of 1890 outlasted the empires that drew them.",
+    "The Caprivi Strip is still part of Namibia."
+   ],
+   "facts": [
+    "F31"
+   ],
+   "claim_type": "fact"
+  },
+  {
+   "id": "b50",
+   "chapter": "c8",
+   "sentences": [
+    "So, was it a bad trade?",
+    "Britain's critics feared it handed Germany a fortress, and they were proved right.",
+    "Germany's critics said it threw away an empire for a rock."
+   ],
+   "facts": [
+    "F15",
+    "F17",
+    "F18"
+   ],
+   "claim_type": "interpretation"
+  },
+  {
+   "id": "b51",
+   "chapter": "c8",
+   "sentences": [
+    "But the deeper lesson is about who drew the map.",
+    "The treaty gave Heligoland's islanders a choice of nationality.",
+    "It gave the people living along its African lines no say at all."
+   ],
+   "facts": [
+    "F14",
+    "F7"
+   ],
+   "claim_type": "interpretation (from the treaty text)",
+   "pause_before": 0.8
+  },
+  {
+   "id": "b52",
+   "chapter": "c8",
+   "sentences": [
+    "One small island changed hands, and the map of Africa changed with it.",
+    "Some of those lines are still there."
+   ],
+   "facts": [
+    "F7",
+    "F31"
+   ],
+   "claim_type": "conclusion"
+  }
+ ]
+}

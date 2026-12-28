@@ -40,3 +40,118 @@ jobs:
         run: |
           bash platform/seven/seal.sh work/discover work/sealed discover
           bash platform/seven/publish-data.sh work/sealed "longform/hidden-past/discover-${{ github.run_id }}" "hp-long discover run ${{ github.run_id }} (sealed)"
+  prep:
+    needs: req
+    if: needs.req.outputs.mode == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs: { chunks: "${{ steps.chunks.outputs.chunks }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools\nplatform/seven\nproduction/longform\nqc" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -q "edge-tts>=7" numpy pillow
+      - name: Archival assets (Commons, licence-gated, provenance)
+        run: python tools/hp-long/commons.py fetch production/longform/${{ needs.req.outputs.id }}/assets.json work/film/assets/cards
+      - name: Map data and imagery
+        run: |
+          mkdir -p work/ne; base=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
+          for n in ne_10m_admin_0_countries ne_10m_rivers_lake_centerlines ne_10m_lakes; do curl -fsSL "$base/$n.geojson" -o "work/ne/$n.geojson"; done
+          python tools/hp-long/prep_long.py production/longform/${{ needs.req.outputs.id }}/geo-spec.json work/ne work/film
+      - name: Narration, timing, stems, film.html
+        run: |
+          D=production/longform/${{ needs.req.outputs.id }}
+          python tools/hp-long/assemble_long.py $D/script.json $D/plan-events.json work/film tools/hp-long/geo16.html
+      - id: chunks
+        name: Render chunks at chapter boundaries (whole seconds; long chapters split)
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, math
+          ch = json.load(open("work/film/chapters.json")); dur = json.load(open("work/film/assemble-report.json"))["total_s"]
+          cuts = sorted({0} | {int(c["start"]) for c in ch[1:]})
+          out = []
+          for i, a in enumerate(cuts):
+              b = cuts[i + 1] if i + 1 < len(cuts) else math.ceil(dur * 30) / 30
+              n = max(1, round((b - a) / 75))
+              for k in range(n):
+                  x = a + round((b - a) * k / n); y = a + round((b - a) * (k + 1) / n) if k + 1 < n else b
+                  out.append({"i": len(out), "a": x, "b": round(y, 4)})
+          print("chunks=" + json.dumps(out))
+          PY
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: film, path: work/film, retention-days: 1 }
+  render:
+    needs: [req, prep]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { chunk: "${{ fromJson(needs.prep.outputs.chunks) }}" }
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - uses: actions/download-artifact@v4
+        with: { name: film, path: film }
+      - name: Render ${{ matrix.chunk.a }}-${{ matrix.chunk.b }} s
+        working-directory: film
+        env: { OPENFILM_NO_BROWSER: "1" }
+        run: |
+          touch ../marker; npx -y openfilm@0.5.7 film render ${{ matrix.chunk.a }}-${{ matrix.chunk.b }} 2>&1 | tail -20
+          f=$(find . -name '*.mp4' -newer ../marker | head -1); echo "output: $f"; [ -n "$f" ]
+          mkdir -p ../chunk; ffmpeg -v error -i "$f" -map 0:v -c copy ../chunk/c$(printf %02d ${{ matrix.chunk.i }}).mp4
+          ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames,width,height,r_frame_rate -of csv=p=0 ../chunk/*.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.chunk.i }}", path: chunk, retention-days: 1 }
+  finish:
+    needs: [req, prep, render]
+    if: always() && needs.prep.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools\nplatform/seven\nproduction/longform\nqc" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q numpy pillow
+      - uses: actions/download-artifact@v4
+        with: { name: film, path: work/film }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: work/chunks, merge-multiple: true }
+      - name: Concatenate chapter chunks
+        run: |
+          ls work/chunks | sort | sed "s#^#file '$PWD/work/chunks/#; s#\$#'#" > work/list.txt; cat work/list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i work/list.txt -c copy work/film-raw.mp4
+          python - <<'PY'
+          import json, subprocess
+          dur = json.load(open("work/film/assemble-report.json"))["total_s"]
+          n = int(subprocess.check_output(["ffprobe","-v","error","-count_frames","-select_streams","v","-show_entries","stream=nb_read_frames","-of","csv=p=0","work/film-raw.mp4"]).decode().strip())
+          json.dump({"frames": n, "expected_frames": round(dur * 30), "seconds": n / 30, "assembled_s": dur}, open("work/concat.json", "w")); print(open("work/concat.json").read())
+          PY
+      - name: Stem mix (-18 LUFS, voice first; music bed restrained)
+        run: |
+          sed 's/^VOICE_I=-18.5; MUSIC_I=-40; SFX_I=-30/VOICE_I=-18.5; MUSIC_I=${MUSIC_I:--40}; SFX_I=-30/' tools/audio-mix/mix_stems.sh > work/mix_stems.sh
+          MUSIC_I=-33 bash work/mix_stems.sh work/film-raw.mp4 work/film/assets/stem_voice.wav work/film/assets/stem_music.wav work/film/assets/stem_sfx.wav work/mix
+          mv work/mix/film.mp4 work/film.mp4
+      - name: Technical gates
+        run: python qc/technical_gates.py work/film.mp4 --format long --report work/gates.json > /dev/null || echo "GATES FAILED"
+      - name: Review frames (contact sheet, chapter key frames), thumbnail
+        run: |
+          mkdir -p work/review
+          ffmpeg -v error -y -i work/film.mp4 -vf "fps=1/10,scale=320:-2,tile=6x8" -frames:v 1 work/review/sheet.jpg
+          python tools/hp-long/review.py work/film.mp4 work/film work/review production/longform/${{ needs.req.outputs.id }}
+      - name: Seal and publish (video sealed separately, split under 95 MB)
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          O=work/sealed-src; mkdir -p "$O"
+          cp work/film/assemble-report.json work/film/words.json work/film/chapters.json work/film/geo-measure.json work/film/assets/voice.vtt work/film/assets/imagery-record.json work/film/assets/cards/provenance.json work/concat.json work/gates.json work/mix/levels.json "$O/" 2>/dev/null || true
+          cp work/mix/*.mp3 work/review/* "$O/" 2>/dev/null || true
+          bash platform/seven/seal.sh "$O" work/sealed review
+          mkdir -p work/v; cp work/film.mp4 work/v/; bash platform/seven/seal.sh work/v work/sealed video
+          cd work/sealed; if [ $(stat -c %s video.tar.enc) -gt 95000000 ]; then split -b 90m -d video.tar.enc video.tar.enc.part; rm video.tar.enc; fi; ls -la; cd ../..
+          bash platform/seven/publish-data.sh work/sealed "longform/hidden-past/${{ github.run_id }}" "hp-long ${{ needs.req.outputs.id }} run ${{ github.run_id }} (sealed)"

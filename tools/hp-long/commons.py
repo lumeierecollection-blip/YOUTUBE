@@ -52,7 +52,7 @@ def discover(terms_file, out):
     terms = json.load(open(terms_file))["terms"]; rec = []; n = 0
     for term in terms:
         try:
-            pages = query({"generator": "search", "gsrnamespace": 6, "gsrsearch": term, "gsrlimit": 10, "iiurlwidth": 320})
+            pages = query({"generator": "search", "gsrnamespace": 6, "gsrsearch": term, "gsrlimit": 8, "iiurlwidth": 320})
         except SystemExit as e:
             print(f"term skipped: {term}: {e}", file=sys.stderr); continue
         for p in sorted(pages.values(), key=lambda p: p.get("index", 0)):
@@ -63,7 +63,7 @@ def discover(terms_file, out):
                 except (Exception, SystemExit) as e:
                     m["thumb_error"] = str(e)
             rec.append(m); n += 1
-        time.sleep(4)
+        time.sleep(9)
     (out / "discover.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False))
     # contact sheets: 6 x 5 per sheet, number + licence under each
     cells = [m for m in rec if (out / "thumbs" / f"{m['n']:03d}.jpg").exists()]
