@@ -1,7 +1,7 @@
 # DL-R1 (issue #57 test batch): uncertainty and attraction. Evidence map. Not uploaded.
 
 S1 (primary) = Whitchurch, E. R., Wilson, T. D., & Gilbert, D. T. (2011). "He loves me, he loves me not...": Uncertainty can increase
-romantic attraction. Psychological Science, 22(2), 172-175. doi:10.1177/0956797610393745. Read 2026-12-28 (author-hosted PDF,
+romantic attraction. Psychological Science (published online 17 Dec 2010). doi:10.1177/0956797610393745. Read 2026-12-28 (author-hosted PDF,
 dtg.sites.fas.harvard.edu). Published online 17 Dec 2010, print 2011.
 S2 (non-replication, unpublished) = McCord, A. T. (2017). Playing hard to get: Attraction, uncertainty, and Tinder. Master's thesis,
 Western Carolina University (core.ac.uk/download/345084614.pdf). Read 2026-12-28.

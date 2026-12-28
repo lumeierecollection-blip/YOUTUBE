@@ -102,7 +102,43 @@
      540,
      1150
     ],
-    "spot": 0.6
+    "spot": 0.6,
+    "ups": [
+     {
+      "win": [
+       "followed-0.1",
+       0.4
+      ],
+      "ease": "out"
+     },
+     {
+      "win": [
+       "followed+0.25",
+       0.4
+      ],
+      "ease": "out"
+     },
+     {
+      "win": [
+       "students-0.1",
+       0.4
+      ],
+      "ease": "out"
+     },
+     {
+      "win": [
+       "students+0.25",
+       0.4
+      ],
+      "ease": "out"
+     }
+    ],
+    "looks": [
+     1,
+     1,
+     -1,
+     -1
+    ]
    },
    "layers": [
     {

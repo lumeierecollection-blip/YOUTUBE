@@ -69,7 +69,18 @@
    "start": "in#1-0.06",
    "params": {
     "crowd": false,
-    "down": 1
+    "down": 1,
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.0,
+      1.12
+     ]
+    }
    },
    "layers": [
     {
@@ -96,7 +107,7 @@
      "color": "blue",
      "rev": {
       "win": [
-       "unwanted-0.05",
+       "forty-0.05",
        0.6
       ]
      }
@@ -409,7 +420,7 @@
    {
     "box": [
      0,
-     1230,
+     1150,
      1080,
      300
     ]
@@ -417,14 +428,14 @@
    {
     "text": "YOUR EX'S PHOTO",
     "x": 540,
-    "y": 1330,
+    "y": 1250,
     "size": 76,
     "font": "serif"
    },
    {
     "text": "= PAINFUL HEAT?",
     "x": 540,
-    "y": 1430,
+    "y": 1350,
     "size": 76,
     "font": "serif",
     "color": "amber"
@@ -432,10 +443,10 @@
   ],
   "wide": {
    "crop": [
-    200,
-    380,
-    680,
-    1028
+    150,
+    100,
+    780,
+    1180
    ],
    "items": [
     {

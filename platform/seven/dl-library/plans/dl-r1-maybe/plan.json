@@ -1,5 +1,5 @@
 {
- "_doc": "DL-R1 (issue #57 test batch, relationships direction): uncertainty and attraction. Whitchurch, Wilson & Gilbert (2011), Psychological Science 22(2) 172-175. Facts and status per sentence: evidence.md.",
+ "_doc": "DL-R1 (issue #57 test batch, relationships direction): uncertainty and attraction. Whitchurch, Wilson & Gilbert (2011), Psychological Science, doi:10.1177/0956797610393745. Facts and status per sentence: evidence.md.",
  "production_id": "DL-R1",
  "name": "maybe-attraction",
  "narration": "narration.txt",
@@ -333,6 +333,31 @@
    "layers": [
     {
      "layer": "label",
+     "text": "THE WINNER?",
+     "y": 300,
+     "size": 64,
+     "font": "serif",
+     "color": "cream",
+     "track": 2,
+     "rev": {
+      "win": [
+       "@start+0.05",
+       0.4
+      ]
+     },
+     "alpha": {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "maybe#1-0.2",
+       0.2
+      ]
+     }
+    },
+    {
+     "layer": "label",
      "text": "THE MAYBE MEN",
      "y": 300,
      "size": 64,
@@ -355,7 +380,7 @@
      "color": "cream",
      "rev": {
       "win": [
-       "rated-0.05",
+       "rated#1-0.05",
        0.5
       ]
      }
@@ -383,7 +408,7 @@
      "color": "blue",
      "rev": {
       "win": [
-       "more#1-0.05",
+       "more#2-0.05",
        0.5
       ]
      }
@@ -397,7 +422,7 @@
      "color": "#B9B3A6",
      "rev": {
       "win": [
-       "rated",
+       "rated#1",
        0.6
       ]
      }
