@@ -1,0 +1,3283 @@
+{
+ "production_id": "DL-LF1",
+ "name": "dl-lf-toxic-attraction",
+ "issue": 64,
+ "voice": {
+  "engine": "edge-tts",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%"
+ },
+ "pre": 0.7,
+ "post": 1.0,
+ "tail": 1.6,
+ "fadeIn": 0.6,
+ "fadeOut": 1.4,
+ "cast": {
+  "partner": {
+   "shirt": "#6B3A3A"
+  }
+ },
+ "chapters": [
+  {
+   "id": "c01",
+   "file": "chapters/c01.txt",
+   "title": "Cold open",
+   "pre": 1.0,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "closeup",
+     "params": {
+      "object": "phone",
+      "phone": {
+       "header": "M.",
+       "tilt": 0.02,
+       "messages": [
+        {
+         "text": "are we okay?",
+         "side": "out",
+         "show": {
+          "win": [
+           "sent-0.35",
+           0.4
+          ],
+          "ease": "out"
+         }
+        },
+        {
+         "text": "sorry, busy day. you know I love you",
+         "side": "in",
+         "show": {
+          "win": [
+           "relief-0.5",
+           0.5
+          ],
+          "ease": "out"
+         }
+        }
+       ],
+       "typing": {
+        "win": [
+         "finally-0.2",
+         0.3
+        ],
+        "ease": "out",
+        "fall": [
+         "relief-0.6",
+         0.2
+        ]
+       },
+       "note": {
+        "text": "Read 23:48",
+        "show": {
+         "win": [
+          "read",
+          0.3
+         ],
+         "ease": "out"
+        }
+       }
+      }
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.7
+       ],
+       [
+        "relief",
+        0.86,
+        "io"
+       ],
+       [
+        "silence-0.4",
+        0.9
+       ]
+      ],
+      "cx": 540,
+      "cy": [
+       [
+        "@start",
+        920
+       ],
+       [
+        "relief",
+        860
+       ]
+      ],
+      "sx": 960
+     },
+     "ui": []
+    },
+    {
+     "scene": "spotlight",
+     "start": "silence-0.25",
+     "trans": {
+      "type": "fade",
+      "dur": 0.8
+     },
+     "params": {
+      "down": 1,
+      "crowd": false,
+      "light": {
+       "win": [
+        "@start",
+        2.5
+       ],
+       "ease": "io",
+       "range": [
+        1,
+        0.55
+       ]
+      },
+      "push": 1
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        1.0
+       ],
+       [
+        "@end",
+        0.82
+       ]
+      ],
+      "cx": 540,
+      "cy": [
+       [
+        "@start",
+        1000
+       ],
+       [
+        "@end",
+        1080
+       ]
+      ],
+      "sx": 960
+     },
+     "ui": []
+    },
+    {
+     "scene": "pair",
+     "start": "someone-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "gap": [
+       [
+        "@start",
+        640
+       ],
+       [
+        "calm",
+        640
+       ],
+       [
+        "uncertain-0.4",
+        460,
+        "io"
+       ]
+      ],
+      "turn": {
+       "win": [
+        "calm-0.1",
+        0.01
+       ],
+       "ease": "io"
+      },
+      "look": [
+       1,
+       0
+      ],
+      "tether": {
+       "win": [
+        "uncertain-0.1",
+        1.0
+       ],
+       "ease": "out"
+      },
+      "focus": 0
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.78
+       ],
+       [
+        "uncertain",
+        0.92
+       ]
+      ],
+      "cx": 540,
+      "cy": 1150,
+      "sx": [
+       [
+        "@start",
+        960
+       ],
+       [
+        "uncertain",
+        960
+       ]
+      ]
+     },
+     "ui": []
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "file": "chapters/c02.txt",
+   "title": "The question",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "spotlight",
+     "params": {
+      "down": 0,
+      "crowd": false,
+      "push": 1
+     },
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "cam": {
+      "s": 0.8,
+      "cx": 540,
+      "cy": 1080,
+      "sx": [
+       [
+        "@start",
+        1380
+       ]
+      ],
+      "sy": 540
+     },
+     "ui": [
+      {
+       "layer": "text",
+       "text": "WHY ARE YOU ATTRACTED",
+       "x": 140,
+       "y": 420,
+       "size": 70,
+       "font": "serif",
+       "align": "left",
+       "rev": {
+        "win": [
+         "@start+0.4",
+         0.9
+        ],
+        "ease": "out"
+       },
+       "track": 2
+      },
+      {
+       "layer": "text",
+       "text": "TO TOXIC PEOPLE?",
+       "x": 140,
+       "y": 510,
+       "size": 70,
+       "font": "serif",
+       "align": "left",
+       "rev": {
+        "win": [
+         "@start+0.9",
+         0.9
+        ],
+        "ease": "out"
+       },
+       "track": 2
+      },
+      {
+       "layer": "text",
+       "text": "why anxiety can feel like attraction",
+       "x": 142,
+       "y": 590,
+       "size": 36,
+       "font": "sans",
+       "color": "amber",
+       "align": "left",
+       "rev": {
+        "win": [
+         "anxiety-0.2",
+         0.8
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    },
+    {
+     "scene": "spotlight",
+     "start": "This",
+     "params": {
+      "down": 0,
+      "crowd": false,
+      "push": 1
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.8
+       ],
+       [
+        "@start+1.2",
+        0.86
+       ]
+      ],
+      "cx": 540,
+      "cy": 1080,
+      "sx": [
+       [
+        "@start",
+        1380
+       ],
+       [
+        "@start+1.2",
+        560
+       ]
+      ],
+      "sy": 540
+     },
+     "ui": [
+      {
+       "layer": "card",
+       "x": 1040,
+       "y": 230,
+       "w": 760,
+       "title": "What this video won't do",
+       "rows": [
+        {
+         "text": "call anyone a narcissist, toxic or avoidant",
+         "show": {
+          "win": [
+           "narcissist-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 10,
+         "wipe": true
+        },
+        {
+         "text": "tell you your attachment style",
+         "show": {
+          "win": [
+           "tell-0.1",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "diagnose you",
+         "show": {
+          "win": [
+           "diagnose-0.1",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "tell you to stay or leave",
+         "show": {
+          "win": [
+           "diagnose+0.6",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "#B9B3A6",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "labelling-0.2",
+         0.6
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    },
+    {
+     "scene": "spotlight",
+     "start": "What#1",
+     "params": {
+      "down": 0,
+      "crowd": false,
+      "push": 1
+     },
+     "cam": {
+      "s": 0.86,
+      "cx": 540,
+      "cy": 1080,
+      "sx": 560,
+      "sy": 540
+     },
+     "ui": [
+      {
+       "layer": "card",
+       "x": 1040,
+       "y": 200,
+       "w": 760,
+       "title": "What research has measured",
+       "rows": [
+        {
+         "text": "1  how the brain learns to expect rewards",
+         "show": {
+          "win": [
+           "expect-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 10,
+         "wipe": true
+        },
+        {
+         "text": "2  what uncertainty does to attention",
+         "show": {
+          "win": [
+           "uncertainty-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "3  how old patterns carry forward",
+         "show": {
+          "win": [
+           "patterns-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "4  where the evidence runs out",
+         "show": {
+          "win": [
+           "evidence-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "@start+0.1",
+         0.5
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "file": "chapters/c03.txt",
+   "title": "Anticipation is not the reward",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "spotlight",
+     "params": {
+      "down": 1,
+      "crowd": false,
+      "light": 0.7,
+      "push": 1
+     },
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "cam": {
+      "s": 0.8,
+      "cx": 540,
+      "cy": 1080,
+      "sx": 1360
+     },
+     "ui": [
+      {
+       "layer": "chapter",
+       "num": "1",
+       "title": "Anticipation is not the reward",
+       "x": 140,
+       "y": 440,
+       "size": 66,
+       "maxW": 820,
+       "show": {
+        "win": [
+         "@start+0.3",
+         0.9
+        ],
+        "ease": "out",
+        "fall": [
+         "@end-0.7",
+         0.6
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "scene": "none",
+     "start": "Wolfram-0.3",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "uicam": {
+      "s": [
+       [
+        "@start",
+        1.0
+       ],
+       [
+        "first-0.4",
+        1.0
+       ],
+       [
+        "first+0.4",
+        1.22
+       ],
+       [
+        "learned#1-0.8",
+        1.22
+       ],
+       [
+        "learned#1+0.1",
+        1.0
+       ],
+       [
+        "didn't-0.9",
+        1.0
+       ],
+       [
+        "didn't",
+        1.2
+       ],
+       [
+        "1997-0.8",
+        1.2
+       ],
+       [
+        "1997",
+        1.0
+       ]
+      ],
+      "fx": [
+       [
+        "@start",
+        960
+       ],
+       [
+        "first-0.4",
+        960
+       ],
+       [
+        "first+0.4",
+        960
+       ],
+       [
+        "learned#1-0.8",
+        960
+       ],
+       [
+        "learned#1+0.1",
+        960
+       ],
+       [
+        "didn't-0.9",
+        960
+       ],
+       [
+        "didn't",
+        960
+       ]
+      ],
+      "fy": [
+       [
+        "@start",
+        540
+       ],
+       [
+        "first-0.4",
+        540
+       ],
+       [
+        "first+0.4",
+        300
+       ],
+       [
+        "learned#1-0.8",
+        300
+       ],
+       [
+        "learned#1+0.1",
+        540
+       ],
+       [
+        "didn't-0.9",
+        540
+       ],
+       [
+        "didn't",
+        760
+       ],
+       [
+        "1997-0.8",
+        760
+       ],
+       [
+        "1997",
+        540
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "rpe",
+       "x": 200,
+       "y": 100,
+       "w": 1520,
+       "h": 850,
+       "title": "One dopamine neuron, many trials (monkeys)",
+       "note": "Schematic redrawn from the pattern reported by Schultz, Dayan & Montague (1997). Each row: spikes over repeated trials, then the average. Shape only, not data.",
+       "show": {
+        "win": [
+         "@start+0.2",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "rows": [
+        {
+         "kind": "unexpected",
+         "title": "Before learning: juice arrives unannounced",
+         "sub": "the light means nothing yet",
+         "show": {
+          "win": [
+           "first-0.3",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "draw": {
+          "win": [
+           "first",
+           3.2
+          ],
+          "ease": "lin"
+         },
+         "notes": [
+          {
+           "at": 2.2,
+           "text": "burst: better than expected",
+           "color": "blue",
+           "show": {
+            "win": [
+             "surprise-0.2",
+             0.6
+            ],
+            "ease": "out"
+           },
+           "dy": 14
+          }
+         ]
+        },
+        {
+         "kind": "learned",
+         "title": "After learning: the light predicts the juice",
+         "sub": "same juice, now expected",
+         "show": {
+          "win": [
+           "learned#1-0.2",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "draw": {
+          "win": [
+           "moved",
+           2.4
+          ],
+          "ease": "lin"
+         },
+         "notes": [
+          {
+           "at": 0.22,
+           "text": "burst moves to the light",
+           "color": "amber",
+           "show": {
+            "win": [
+             "came-0.1",
+             0.6
+            ],
+            "ease": "out"
+           },
+           "dy": 14
+          },
+          {
+           "at": 2.2,
+           "text": "as expected: no change",
+           "color": "#B9B3A6",
+           "show": {
+            "win": [
+             "barely-0.1",
+             0.6
+            ],
+            "ease": "out"
+           },
+           "dy": 14
+          }
+         ]
+        },
+        {
+         "kind": "omitted",
+         "title": "Light, then no juice",
+         "sub": "the prediction fails",
+         "show": {
+          "win": [
+           "didn't-0.4",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "draw": {
+          "win": [
+           "didn't",
+           2.6
+          ],
+          "ease": "lin"
+         },
+         "notes": [
+          {
+           "at": 2.25,
+           "text": "dip: worse than expected",
+           "color": "#D98A7A",
+           "show": {
+            "win": [
+             "dropped",
+             0.6
+            ],
+            "ease": "out"
+           },
+           "dy": 14
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "layer": "source",
+       "text": "Schultz, Dayan & Montague (1997), Science 275:1593 · recordings in monkeys",
+       "fixed": true,
+       "show": {
+        "win": [
+         "@start+0.6",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "animal",
+       "tier2": "established"
+      },
+      {
+       "layer": "dim",
+       "a": {
+        "win": [
+         "1997+0.6",
+         0.8
+        ],
+        "ease": "io",
+        "range": [
+         0,
+         0.55
+        ]
+       },
+       "fixed": true
+      },
+      {
+       "layer": "text",
+       "text": "prediction error  =  what happened  −  what was expected",
+       "x": 960,
+       "y": 520,
+       "size": 50,
+       "font": "serif",
+       "color": "cream",
+       "align": "center",
+       "rev": {
+        "win": [
+         "difference-0.3",
+         0.9
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "text",
+       "text": "not a pleasure signal",
+       "x": 960,
+       "y": 600,
+       "size": 34,
+       "font": "sans",
+       "color": "amber",
+       "align": "center",
+       "rev": {
+        "win": [
+         "Not#1-0.1",
+         0.6
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "file": "chapters/c04.txt",
+   "title": "Wanting and liking",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "pair",
+     "params": {
+      "gap": 560,
+      "look": [
+       1,
+       0
+      ],
+      "tether": {
+       "win": [
+        "@start+0.6",
+        1.2
+       ],
+       "ease": "out"
+      },
+      "turn": 0
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.82
+       ],
+       [
+        "Kent-0.5",
+        0.9
+       ]
+      ],
+      "cx": 540,
+      "cy": 1150,
+      "sx": [
+       [
+        "@start",
+        960
+       ],
+       [
+        "Kent-0.5",
+        560
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "wantlike",
+       "x": 1060,
+       "y": 170,
+       "w": 760,
+       "h": 720,
+       "title": "Two different things",
+       "dopamine": [
+        [
+         "@start",
+         0
+        ],
+        [
+         "lowering-0.2",
+         0
+        ],
+        [
+         "lowering+0.6",
+         -1
+        ],
+        [
+         "Raising-0.3",
+         -1
+        ],
+        [
+         "Raising+0.6",
+         1
+        ],
+        [
+         "So-0.6",
+         1
+        ],
+        [
+         "So",
+         0
+        ]
+       ],
+       "note": "schematic of animal findings, mostly rats",
+       "show": {
+        "win": [
+         "Kent-0.3",
+         0.6
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "source",
+       "text": "Berridge, Robinson & Aldridge (2009), Current Opinion in Pharmacology · review of mostly animal work",
+       "fixed": true,
+       "show": {
+        "win": [
+         "Kent+0.4",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "animal",
+       "tier2": "review"
+      }
+     ]
+    },
+    {
+     "scene": "closeup",
+     "start": "So-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "object": "phone",
+      "phone": {
+       "header": "M.",
+       "typing": 1,
+       "messages": [
+        {
+         "text": "are we okay?",
+         "side": "out",
+         "show": 1
+        }
+       ]
+      }
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.78
+       ],
+       [
+        "@end",
+        0.9
+       ]
+      ],
+      "cx": 540,
+      "cy": 900,
+      "sx": [
+       [
+        "@start",
+        960
+       ],
+       [
+        "@start+1.2",
+        700
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "text",
+       "text": "wanting",
+       "x": 1330,
+       "y": 470,
+       "size": 64,
+       "font": "serif",
+       "color": "amber",
+       "align": "left",
+       "rev": {
+        "win": [
+         "pull-0.1",
+         0.6
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "text",
+       "text": "≠",
+       "x": 1330,
+       "y": 560,
+       "size": 60,
+       "font": "serif",
+       "color": "cream",
+       "align": "left",
+       "rev": {
+        "win": [
+         "measure-0.2",
+         0.5
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "text",
+       "text": "liking",
+       "x": 1330,
+       "y": 660,
+       "size": 64,
+       "font": "serif",
+       "color": "cream",
+       "align": "left",
+       "rev": {
+        "win": [
+         "good-0.1",
+         0.6
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "file": "chapters/c05.txt",
+   "title": "The pull of maybe",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "pair",
+     "params": {
+      "gap": 700,
+      "turn": 1,
+      "look": [
+       1,
+       0
+      ],
+      "focus": 1
+     },
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "cam": {
+      "s": 0.8,
+      "cx": 540,
+      "cy": 1150,
+      "sx": 1360
+     },
+     "ui": [
+      {
+       "layer": "chapter",
+       "num": "2",
+       "title": "The pull of maybe",
+       "x": 140,
+       "y": 440,
+       "size": 66,
+       "maxW": 820,
+       "show": {
+        "win": [
+         "@start+0.3",
+         0.9
+        ],
+        "ease": "out",
+        "fall": [
+         "@end-0.7",
+         0.6
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "scene": "none",
+     "start": "In-0.3",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "uicam": {
+      "s": [
+       [
+        "@start",
+        1.0
+       ],
+       [
+        "fifty-0.9",
+        1.0
+       ],
+       [
+        "fifty",
+        1.16
+       ],
+       [
+        "contested-0.8",
+        1.16
+       ],
+       [
+        "contested",
+        1.0
+       ]
+      ],
+      "fx": [
+       [
+        "@start",
+        960
+       ],
+       [
+        "fifty-0.9",
+        960
+       ],
+       [
+        "fifty",
+        1000
+       ]
+      ],
+      "fy": [
+       [
+        "@start",
+        540
+       ],
+       [
+        "fifty-0.9",
+        540
+       ],
+       [
+        "fifty",
+        520
+       ],
+       [
+        "contested-0.8",
+        520
+       ],
+       [
+        "contested",
+        540
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "prob",
+       "x": 260,
+       "y": 90,
+       "w": 1400,
+       "h": 870,
+       "title": "Five signals, five odds of juice (two monkeys)",
+       "draw": {
+        "win": [
+         "Never-0.3",
+         4.6
+        ],
+        "ease": "lin"
+       },
+       "highlight": {
+        "win": [
+         "fifty-0.3",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "hiText": "slow rise during the wait: strongest at 50/50",
+       "contested": {
+        "win": [
+         "contested-0.1",
+         0.7
+        ],
+        "ease": "out"
+       },
+       "contestedText": "Niv, Duff & Dayan (2005): the rise could be an artefact of averaging trials. Fiorillo, Tobler & Schultz (2005) disputed this.",
+       "note": "Schematic redrawn from the pattern reported by Fiorillo, Tobler & Schultz (2003): 2-second wait. Shape only, not data.",
+       "show": {
+        "win": [
+         "@start+0.2",
+         0.6
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "source",
+       "text": "Fiorillo, Tobler & Schultz (2003), Science 299:1898 · two monkeys",
+       "fixed": true,
+       "show": {
+        "win": [
+         "@start+0.6",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "animal",
+       "tier2": "single"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "file": "chapters/c06.txt",
+   "title": "In people",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "closeup",
+     "params": {
+      "object": "phone",
+      "phone": {
+       "header": "PROFILES",
+       "tiles": {
+        "n": 4,
+        "show": {
+         "win": [
+          "viewed-0.3",
+          1.6
+         ],
+         "ease": "out"
+        },
+        "caption": "they saw your profile"
+       }
+      }
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.72
+       ],
+       [
+        "@end",
+        0.84
+       ]
+      ],
+      "cx": 540,
+      "cy": 900,
+      "sx": [
+       [
+        "@start",
+        960
+       ],
+       [
+        "Some-0.6",
+        620
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "card",
+       "x": 1060,
+       "y": 250,
+       "w": 740,
+       "title": "2011 · Psychological Science",
+       "rows": [
+        {
+         "text": "Whitchurch, Wilson & Gilbert",
+         "show": 1,
+         "color": "#B9B3A6",
+         "size": 26,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "told: they liked you most",
+         "show": {
+          "win": [
+           "lot-0.2",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        },
+        {
+         "text": "told: maybe most, maybe average",
+         "show": {
+          "win": [
+           "might-0.2",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "amber",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "one small study: 47 women, profiles only",
+         "show": {
+          "win": [
+           "small-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "Some-0.4",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "single"
+      }
+     ]
+    },
+    {
+     "scene": "spotlight",
+     "start": "uncertain-0.3",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "down": 0,
+      "crowd": false,
+      "push": 1,
+      "look": 1
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.84
+       ],
+       [
+        "@end",
+        0.95
+       ]
+      ],
+      "cx": 540,
+      "cy": 1050,
+      "sx": 560
+     },
+     "ui": [
+      {
+       "layer": "portrait",
+       "x": 1020,
+       "y": 200,
+       "s": 0.9,
+       "show": {
+        "win": [
+         "@start+0.2",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "L": {
+        "layer": "loop",
+        "y": 250,
+        "h": 620,
+        "nodes": [
+         {
+          "text": "maybe",
+          "show": {
+           "win": [
+            "@start+0.4",
+            0.5
+           ],
+           "ease": "out"
+          },
+          "color": "amber"
+         },
+         {
+          "text": "think",
+          "show": {
+           "win": [
+            "thinking-0.2",
+            0.5
+           ],
+           "ease": "out"
+          }
+         },
+         {
+          "text": "attracted",
+          "show": {
+           "win": [
+            "thinking+0.6",
+            0.5
+           ],
+           "ease": "out"
+          },
+          "color": "amber"
+         }
+        ],
+        "draw": {
+         "win": [
+          "thinking",
+          1.6
+         ],
+         "ease": "io"
+        },
+        "spin": {
+         "win": [
+          "thinking+1",
+          6
+         ],
+         "ease": "lin"
+        },
+        "center": {
+         "text": "their explanation",
+         "show": {
+          "win": [
+           "suggested",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "size": 30
+        }
+       }
+      },
+      {
+       "layer": "source",
+       "text": "Whitchurch, Wilson & Gilbert (2011), Psychological Science · 47 female undergraduates",
+       "fixed": true,
+       "show": {
+        "win": [
+         "@start+0.4",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "single",
+       "tier2": "hypothesis"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "file": "chapters/c07.txt",
+   "title": "Rewards that come and go",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "none",
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "ui": [
+      {
+       "layer": "chapter",
+       "num": "3",
+       "title": "Rewards that come and go",
+       "x": 200,
+       "y": 420,
+       "size": 66,
+       "maxW": 1400,
+       "show": {
+        "win": [
+         "@start+0.3",
+         0.9
+        ],
+        "ease": "out",
+        "fall": [
+         "When-1.0",
+         0.6
+        ]
+       }
+      },
+      {
+       "layer": "schedule",
+       "x": 220,
+       "y": 170,
+       "w": 1480,
+       "h": 720,
+       "title": "When does the reward come?",
+       "draw": {
+        "win": [
+         "When",
+         3.5
+        ],
+        "ease": "lin"
+       },
+       "rows": [
+        {
+         "title": "every time",
+         "hits": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+         ],
+         "show": {
+          "win": [
+           "When-0.2",
+           0.4
+          ],
+          "ease": "out"
+         }
+        },
+        {
+         "title": "every fourth time",
+         "hits": [
+          3,
+          7,
+          11,
+          15
+         ],
+         "show": {
+          "win": [
+           "When+0.4",
+           0.4
+          ],
+          "ease": "out"
+         }
+        },
+        {
+         "title": "unpredictably (variable ratio)",
+         "hits": [
+          1,
+          2,
+          7,
+          12,
+          13
+         ],
+         "show": {
+          "win": [
+           "changing-0.2",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "amber"
+        }
+       ],
+       "legend": "variable ratio: “the most resistant to extinction” (OpenStax Psychology 2e, 6.3)",
+       "legendShow": {
+        "win": [
+         "extinction-0.3",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "show": {
+        "win": [
+         "When-0.4",
+         0.6
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "source",
+       "text": "OpenStax, Psychology 2e (2020), 6.3 Operant conditioning · textbook",
+       "fixed": true,
+       "show": {
+        "win": [
+         "When+0.5",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "established"
+      }
+     ]
+    },
+    {
+     "scene": "pair",
+     "start": "Now-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.8
+     },
+     "params": {
+      "gap": [
+       [
+        "@start",
+        560
+       ],
+       [
+        "Affection-0.3",
+        560
+       ],
+       [
+        "Affection+0.3",
+        300
+       ],
+       [
+        "coldness-0.3",
+        300
+       ],
+       [
+        "coldness+0.5",
+        640
+       ],
+       [
+        "Researchers-0.5",
+        640
+       ]
+      ],
+      "turn": [
+       [
+        "@start",
+        0
+       ],
+       [
+        "coldness-0.1",
+        0
+       ],
+       [
+        "coldness",
+        1,
+        "lin"
+       ]
+      ],
+      "look": [
+       1,
+       0
+      ],
+      "tether": {
+       "win": [
+        "checking-0.2",
+        0.9
+       ],
+       "ease": "out"
+      }
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.82
+       ],
+       [
+        "coldness",
+        0.9
+       ],
+       [
+        "Researchers-0.4",
+        0.9
+       ],
+       [
+        "Researchers+0.6",
+        0.86
+       ]
+      ],
+      "cx": 540,
+      "cy": 1150,
+      "sx": [
+       [
+        "@start",
+        960
+       ],
+       [
+        "Researchers-0.4",
+        960
+       ],
+       [
+        "Researchers+0.6",
+        560
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "card",
+       "x": 1060,
+       "y": 300,
+       "w": 740,
+       "title": "A hypothesis about relationships",
+       "rows": [
+        {
+         "text": "built on solid learning science",
+         "show": {
+          "win": [
+           "solid-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "not tested directly by these lab studies",
+         "show": {
+          "win": [
+           "solid+0.8",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "#B9B3A6",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "Researchers-0.1",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "hypothesis"
+      }
+     ]
+    },
+    {
+     "scene": "spotlight",
+     "start": "There-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "down": 1,
+      "crowd": false,
+      "light": 0.8,
+      "push": 1
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.86
+       ],
+       [
+        "@end",
+        0.94
+       ]
+      ],
+      "cx": 540,
+      "cy": 1060,
+      "sx": 560
+     },
+     "ui": [
+      {
+       "layer": "card",
+       "x": 1040,
+       "y": 190,
+       "w": 780,
+       "title": "1993 · Violence and Victims",
+       "rows": [
+        {
+         "text": "Dutton & Painter",
+         "show": 1,
+         "color": "#B9B3A6",
+         "size": 26,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "75 women who had recently left abusive relationships",
+         "show": {
+          "win": [
+           "seventy-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        },
+        {
+         "text": "attachment often persisted after leaving",
+         "show": {
+          "win": [
+           "Many-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "strongest predictors: intermittent abuse, shifts in power",
+         "show": {
+          "win": [
+           "strongest-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "amber",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "interviews, looking back: can't prove cause",
+         "show": {
+          "win": [
+           "interview-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        },
+        {
+         "text": "online “trauma bond” ≠ what they measured",
+         "show": {
+          "win": [
+           "looser-0.6",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "#B9B3A6",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "1993-0.3",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "single"
+      },
+      {
+       "layer": "source",
+       "text": "Dutton & Painter (1993), Violence and Victims 8(2):105-120 · interviews, 75 women",
+       "fixed": true,
+       "show": {
+        "win": [
+         "1993+0.4",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "single"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "file": "chapters/c08.txt",
+   "title": "Old patterns",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "spotlight",
+     "params": {
+      "down": 1,
+      "crowd": false,
+      "push": 1,
+      "height": 900,
+      "light": 0.75
+     },
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "cam": {
+      "s": 0.8,
+      "cx": 540,
+      "cy": 1150,
+      "sx": 1360
+     },
+     "ui": [
+      {
+       "layer": "chapter",
+       "num": "4",
+       "title": "Old patterns",
+       "x": 140,
+       "y": 440,
+       "size": 66,
+       "maxW": 820,
+       "show": {
+        "win": [
+         "@start+0.3",
+         0.9
+        ],
+        "ease": "out",
+        "fall": [
+         "@end-0.7",
+         0.6
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "scene": "pair",
+     "start": "In#1-0.3",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "gap": 480,
+      "look": [
+       1,
+       -1
+      ],
+      "tether": 0
+     },
+     "cam": {
+      "s": 0.86,
+      "cx": 540,
+      "cy": 1150,
+      "sx": 560
+     },
+     "ui": [
+      {
+       "layer": "dims",
+       "x": 1040,
+       "y": 140,
+       "w": 780,
+       "h": 800,
+       "boxes": [
+        [
+         "@start",
+         0
+        ],
+        [
+         "boxes-0.6",
+         1
+        ],
+        [
+         "Everyone-0.3",
+         1
+        ],
+        [
+         "Everyone+0.6",
+         0
+        ]
+       ],
+       "field": {
+        "win": [
+         "Everyone-0.2",
+         1.2
+        ],
+        "ease": "out"
+       },
+       "drift": {
+        "win": [
+         "decrease-0.4",
+         1.4
+        ],
+        "ease": "io"
+       },
+       "note": "schematic, not data",
+       "show": {
+        "win": [
+         "@start+0.2",
+         0.6
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "source",
+       "text": "Fraley & Shaver (2000), Review of General Psychology 4(2):132-154 · review",
+       "fixed": true,
+       "show": {
+        "win": [
+         "@start+0.6",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "review"
+      }
+     ]
+    },
+    {
+     "scene": "pair",
+     "start": "So-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "gap": [
+       [
+        "@start",
+        860
+       ],
+       [
+        "unpredictable-0.6",
+        860
+       ],
+       [
+        "unpredictable+0.8",
+        420
+       ]
+      ],
+      "look": [
+       1,
+       -1
+      ],
+      "tether": {
+       "win": [
+        "recognisable-0.2",
+        1
+       ],
+       "ease": "out"
+      }
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.84
+       ],
+       [
+        "recognisable",
+        0.94
+       ]
+      ],
+      "cx": 540,
+      "cy": 1150,
+      "sx": 960
+     },
+     "ui": [
+      {
+       "layer": "source",
+       "text": "the familiarity link is an interpretation, not a measured fact",
+       "fixed": true,
+       "show": {
+        "win": [
+         "interpretation-0.4",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "interpretation"
+      }
+     ]
+    },
+    {
+     "scene": "pair",
+     "start": "There-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "gap": 420,
+      "look": [
+       1,
+       -1
+      ],
+      "down": [
+       1,
+       0
+      ],
+      "tether": 0.6
+     },
+     "cam": {
+      "s": 0.86,
+      "cx": 540,
+      "cy": 1150,
+      "sx": 560
+     },
+     "ui": [
+      {
+       "layer": "card",
+       "x": 1050,
+       "y": 260,
+       "w": 760,
+       "title": "1992 · Psychological Science",
+       "rows": [
+        {
+         "text": "Swann, Hixon & De La Ronde",
+         "show": 1,
+         "color": "#B9B3A6",
+         "size": 26,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "people with negative views of themselves",
+         "show": {
+          "win": [
+           "negative-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        },
+        {
+         "text": "were more committed to spouses who thought poorly of them",
+         "show": {
+          "win": [
+           "committed-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "amber",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "one study of married couples",
+         "show": {
+          "win": [
+           "Being-0.4",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "1992-0.3",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "single"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "file": "chapters/c09.txt",
+   "title": "The body",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "spotlight",
+     "params": {
+      "down": 0,
+      "crowd": false,
+      "push": 1
+     },
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "cam": {
+      "s": 0.8,
+      "cx": 540,
+      "cy": 1080,
+      "sx": [
+       [
+        "@start",
+        1360
+       ],
+       [
+        "Anxiety-0.6",
+        1360
+       ],
+       [
+        "Anxiety+0.6",
+        560
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "chapter",
+       "num": "5",
+       "title": "The body",
+       "x": 140,
+       "y": 440,
+       "size": 66,
+       "maxW": 820,
+       "show": {
+        "win": [
+         "@start+0.3",
+         0.9
+        ],
+        "ease": "out",
+        "fall": [
+         "Anxiety-0.7",
+         0.5
+        ]
+       }
+      },
+      {
+       "layer": "pulse",
+       "x": 1020,
+       "y": 250,
+       "w": 800,
+       "h": 420,
+       "title": "Heart rate",
+       "bpm": [
+        [
+         "@start",
+         64
+        ],
+        [
+         "Anxiety",
+         64
+        ],
+        [
+         "heart+0.5",
+         104
+        ]
+       ],
+       "tags": [
+        {
+         "text": "anxiety",
+         "show": {
+          "win": [
+           "Anxiety",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "amber"
+        },
+        {
+         "text": "attraction",
+         "show": {
+          "win": [
+           "attraction-0.2",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "amber"
+        }
+       ],
+       "note": "schematic",
+       "show": {
+        "win": [
+         "Anxiety+0.3",
+         0.6
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    },
+    {
+     "scene": "spotlight",
+     "start": "A-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.6
+     },
+     "params": {
+      "down": 0,
+      "crowd": false,
+      "push": 1
+     },
+     "cam": {
+      "s": 0.86,
+      "cx": 540,
+      "cy": 1080,
+      "sx": 560
+     },
+     "ui": [
+      {
+       "layer": "card",
+       "x": 1040,
+       "y": 230,
+       "w": 780,
+       "title": "1998 · a pooled analysis (JPSP)",
+       "rows": [
+        {
+         "text": "Foster, Witcher, Campbell & Green",
+         "show": 1,
+         "color": "#B9B3A6",
+         "size": 26,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "pooled experiments that raised arousal",
+         "show": {
+          "win": [
+           "pooled-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        },
+        {
+         "text": "arousal tended to increase attraction",
+         "show": {
+          "win": [
+           "tended-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "amber",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "stronger when the source was ambiguous",
+         "show": {
+          "win": [
+           "stronger-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "1998-0.3",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "review"
+      },
+      {
+       "layer": "source",
+       "text": "Foster et al. (1998), JPSP 74(1):86-101 · meta-analysis, review and experiment",
+       "fixed": true,
+       "show": {
+        "win": [
+         "1998+0.4",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "review"
+      }
+     ]
+    },
+    {
+     "scene": "closeup",
+     "start": "In#1-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "object": "phone",
+      "phone": {
+       "header": "M.",
+       "typing": [
+        [
+         "@start",
+         0
+        ],
+        [
+         "racing-0.3",
+         1,
+         "lin"
+        ]
+       ],
+       "messages": [
+        {
+         "text": "are we okay?",
+         "side": "out",
+         "show": 1
+        }
+       ]
+      }
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.8
+       ],
+       [
+        "@end",
+        0.98
+       ]
+      ],
+      "cx": 540,
+      "cy": [
+       [
+        "@start",
+        900
+       ],
+       [
+        "@end",
+        860
+       ]
+      ],
+      "sx": 960
+     },
+     "ui": [
+      {
+       "layer": "pulse",
+       "x": 1300,
+       "y": 790,
+       "w": 520,
+       "h": 200,
+       "bpm": 104,
+       "show": {
+        "win": [
+         "racing-0.3",
+         0.6
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "file": "chapters/c10.txt",
+   "title": "Rejection",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "closeup",
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "params": {
+      "object": "phone",
+      "phone": {
+       "header": "PHOTOS",
+       "photo": {
+        "show": {
+         "win": [
+          "@start+0.5",
+          1.2
+         ],
+         "ease": "out"
+        },
+        "long": true
+       }
+      }
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.74
+       ],
+       [
+        "@end",
+        0.84
+       ]
+      ],
+      "cx": 540,
+      "cy": 900,
+      "sx": [
+       [
+        "@start",
+        1360
+       ],
+       [
+        "In-0.5",
+        1360
+       ],
+       [
+        "In+0.6",
+        600
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "chapter",
+       "num": "6",
+       "title": "Rejection",
+       "x": 140,
+       "y": 440,
+       "size": 66,
+       "maxW": 820,
+       "show": {
+        "win": [
+         "@start+0.3",
+         0.9
+        ],
+        "ease": "out",
+        "fall": [
+         "In-0.7",
+         0.5
+        ]
+       }
+      },
+      {
+       "layer": "card",
+       "x": 1050,
+       "y": 170,
+       "w": 770,
+       "title": "2010 · Journal of Neurophysiology",
+       "rows": [
+        {
+         "text": "Fisher, Brown, Aron, Strong & Mashek",
+         "show": 1,
+         "color": "#B9B3A6",
+         "size": 26,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "15 people, recently rejected, still in love",
+         "show": {
+          "win": [
+           "fifteen-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        },
+        {
+         "text": "fMRI while seeing a photo of the person",
+         "show": {
+          "win": [
+           "Seeing-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "more active: ventral tegmental area, ventral striatum, orbitofrontal and prefrontal cortex, cingulate",
+         "show": {
+          "win": [
+           "ventral-0.4",
+           0.7
+          ],
+          "ease": "out"
+         },
+         "color": "amber",
+         "size": 27,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "activity in regions, not chemicals · small sample",
+         "show": {
+          "win": [
+           "scans-0.2",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "In+0.2",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "single"
+      },
+      {
+       "layer": "source",
+       "text": "Fisher et al. (2010), Journal of Neurophysiology 104:51-60 · fMRI, 10 women and 5 men",
+       "fixed": true,
+       "show": {
+        "win": [
+         "In+0.8",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "single"
+      }
+     ]
+    },
+    {
+     "scene": "spotlight",
+     "start": "careful-0.4",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "down": 1,
+      "crowd": false,
+      "push": 1,
+      "light": 0.8
+     },
+     "cam": {
+      "s": 0.84,
+      "cx": 540,
+      "cy": 1080,
+      "sx": 560
+     },
+     "ui": [
+      {
+       "layer": "portrait",
+       "x": 1030,
+       "y": 190,
+       "s": 0.88,
+       "show": {
+        "win": [
+         "@start+0.2",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "L": {
+        "layer": "overlap",
+        "y": 250,
+        "h": 640,
+        "a": {
+         "text": "rejection",
+         "color": "cream"
+        },
+        "b": {
+         "text": "wanting",
+         "color": "amber"
+        },
+        "merge": {
+         "win": [
+          "Rejection-0.2",
+          1.4
+         ],
+         "ease": "io"
+        },
+        "common": {
+         "text": "shared regions",
+         "show": {
+          "win": [
+           "involved-0.2",
+           0.6
+          ],
+          "ease": "out"
+         }
+        }
+       }
+      },
+      {
+       "layer": "text",
+       "text": "not: love is a drug",
+       "x": 1430,
+       "y": 930,
+       "size": 40,
+       "font": "serif",
+       "color": "blue",
+       "align": "center",
+       "rev": {
+        "win": [
+         "drug-0.4",
+         0.6
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "file": "chapters/c11.txt",
+   "title": "What research can't tell us",
+   "pre": 0.7,
+   "post": 1.0,
+   "shots": [
+    {
+     "scene": "spotlight",
+     "params": {
+      "down": 0,
+      "crowd": false,
+      "push": 1,
+      "light": 0.7
+     },
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "cam": {
+      "s": 0.8,
+      "cx": 540,
+      "cy": 1080,
+      "sx": [
+       [
+        "@start",
+        1360
+       ],
+       [
+        "can't-0.4",
+        1360
+       ],
+       [
+        "can't+0.8",
+        560
+       ]
+      ]
+     },
+     "ui": [
+      {
+       "layer": "chapter",
+       "num": "7",
+       "title": "What research can't tell us",
+       "x": 140,
+       "y": 440,
+       "size": 66,
+       "maxW": 820,
+       "show": {
+        "win": [
+         "@start+0.3",
+         0.9
+        ],
+        "ease": "out",
+        "fall": [
+         "can't-0.6",
+         0.5
+        ]
+       }
+      },
+      {
+       "layer": "card",
+       "x": 1030,
+       "y": 170,
+       "w": 800,
+       "title": "The limits",
+       "rows": [
+        {
+         "text": "why any one person stays",
+         "show": {
+          "win": [
+           "stays-0.3",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "most evidence: animals, labs, small samples, looking back",
+         "show": {
+          "win": [
+           "animals-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "cream",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "prediction error: monkeys and juice, not texts",
+         "show": {
+          "win": [
+           "strong-0.3",
+           0.6
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 14,
+         "wipe": true
+        },
+        {
+         "text": "uncertainty: single studies",
+         "show": {
+          "win": [
+           "single-0.3",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        },
+        {
+         "text": "relationship patterns: mostly correlations",
+         "show": {
+          "win": [
+           "correlations-0.4",
+           0.5
+          ],
+          "ease": "out"
+         },
+         "color": "blue",
+         "size": 30,
+         "font": "sans",
+         "gap": 0,
+         "wipe": true
+        }
+       ],
+       "show": {
+        "win": [
+         "can't+0.4",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "tier": "limits"
+      }
+     ]
+    },
+    {
+     "scene": "pair",
+     "start": "And#2-0.2",
+     "trans": {
+      "type": "fade",
+      "dur": 0.7
+     },
+     "params": {
+      "gap": 520,
+      "look": [
+       1,
+       -1
+      ],
+      "tether": 0
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.82
+       ],
+       [
+        "@end",
+        0.9
+       ]
+      ],
+      "cx": 540,
+      "cy": 1150,
+      "sx": 960
+     },
+     "ui": [
+      {
+       "layer": "text",
+       "text": "unpredictable ≠ harmful",
+       "x": 960,
+       "y": 160,
+       "size": 48,
+       "font": "serif",
+       "color": "cream",
+       "align": "center",
+       "rev": {
+        "win": [
+         "Unpredictable-0.2",
+         0.6
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "text",
+       "text": "calm ≠ right",
+       "x": 960,
+       "y": 230,
+       "size": 48,
+       "font": "serif",
+       "color": "cream",
+       "align": "center",
+       "rev": {
+        "win": [
+         "calm-0.2",
+         0.6
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "file": "chapters/c12.txt",
+   "title": "What it offers",
+   "pre": 0.7,
+   "post": 2.4,
+   "shots": [
+    {
+     "scene": "spotlight",
+     "params": {
+      "down": 0,
+      "crowd": false,
+      "push": 1
+     },
+     "trans": {
+      "type": "dip",
+      "dur": 0.8
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.78
+       ],
+       [
+        "None-0.4",
+        0.9
+       ]
+      ],
+      "cx": 540,
+      "cy": 1080,
+      "sx": 560
+     },
+     "ui": [
+      {
+       "layer": "text",
+       "text": "a brain that learns from surprises",
+       "x": 1060,
+       "y": 330,
+       "size": 40,
+       "font": "serif",
+       "color": "blue",
+       "align": "left",
+       "rev": {
+        "win": [
+         "brain-0.2",
+         0.6
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "text",
+       "text": "attention that locks onto uncertainty",
+       "x": 1060,
+       "y": 420,
+       "size": 40,
+       "font": "serif",
+       "color": "amber",
+       "align": "left",
+       "rev": {
+        "win": [
+         "Attention-0.2",
+         0.6
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "text",
+       "text": "a body that can mistake anxiety for chemistry",
+       "x": 1060,
+       "y": 510,
+       "size": 40,
+       "font": "serif",
+       "color": "cream",
+       "align": "left",
+       "rev": {
+        "win": [
+         "body-0.2",
+         0.6
+        ],
+        "ease": "out"
+       },
+       "maxW": 760
+      },
+      {
+       "layer": "text",
+       "text": "old expectations that feel familiar",
+       "x": 1060,
+       "y": 650,
+       "size": 40,
+       "font": "serif",
+       "color": "cream",
+       "align": "left",
+       "rev": {
+        "win": [
+         "old-0.2",
+         0.6
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    },
+    {
+     "scene": "endcard",
+     "start": "None-0.3",
+     "trans": {
+      "type": "fade",
+      "dur": 1.0
+     },
+     "params": {
+      "down": true
+     },
+     "cam": {
+      "s": [
+       [
+        "@start",
+        0.86
+       ],
+       [
+        "@end",
+        0.72
+       ]
+      ],
+      "cx": 540,
+      "cy": 1320,
+      "sx": 960
+     },
+     "ui": [
+      {
+       "layer": "text",
+       "text": "DOPAMINE LOOP",
+       "x": 960,
+       "y": 960,
+       "size": 34,
+       "font": "sansBold",
+       "color": "#B9B3A6",
+       "align": "center",
+       "rev": {
+        "win": [
+         "understood-0.2",
+         1.0
+        ],
+        "ease": "out"
+       }
+      },
+      {
+       "layer": "text",
+       "text": "Sources and study details in the description",
+       "x": 960,
+       "y": 1010,
+       "size": 22,
+       "font": "sans",
+       "color": "#B9B3A6",
+       "align": "center",
+       "rev": {
+        "win": [
+         "understood+0.4",
+         1.0
+        ],
+        "ease": "out"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "c01": "piano",
+  "c02": "pad",
+  "c03": "pulse",
+  "c04": "pad",
+  "c05": "irregular",
+  "c06": "piano",
+  "c07": "irregular",
+  "c08": "strings",
+  "c09": "pulse",
+  "c10": "strings",
+  "c11": "pad",
+  "c12": "close"
+ },
+ "mix": {
+  "music_lufs": -34,
+  "duck": {
+   "threshold": 0.04,
+   "ratio": 4,
+   "attack": 150,
+   "release": 900
+  }
+ },
+ "thumbnail": {
+  "t": 2.0,
+  "shot": {
+   "scene": "closeup",
+   "ch": "c01",
+   "params": {
+    "object": "phone",
+    "phone": {
+     "header": "M.",
+     "typing": 1,
+     "messages": [
+      {
+       "text": "are we okay?",
+       "side": "out",
+       "show": 1
+      }
+     ],
+     "note": {
+      "text": "Read 23:48",
+      "show": 1
+     }
+    }
+   },
+   "cam": {
+    "s": 1.05,
+    "cx": 540,
+    "cy": 880,
+    "sx": 1330
+   },
+   "ui": []
+  },
+  "items": [
+   {
+    "text": "WHY",
+    "x": 70,
+    "y": 300,
+    "size": 150,
+    "font": "serif",
+    "color": "cream"
+   },
+   {
+    "text": "THEM?",
+    "x": 70,
+    "y": 450,
+    "size": 150,
+    "font": "serif",
+    "color": "amber"
+   }
+  ]
+ }
+}

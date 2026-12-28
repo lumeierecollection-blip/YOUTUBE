@@ -1,0 +1,177 @@
+# Dopamine Loop LONG-FORM pilot (issue #64): "Why Are You Attracted to Toxic People?". Same route as the DL Shorts library (Claude Animation
+# Skill @ pinned SHA, scenes.mjs drawings, edge-tts en-US-EmmaNeural -8 %), framed 1920x1080 at 30 fps by platform/seven/dl-library/longform.
+# Jobs: prep (per-chapter narration + timings) -> render (one job per chapter, so no job nears the runner limit) -> final (concatenate,
+# original FluidSynth score, ducked mix to -18 LUFS, QC, review material). Outputs leave the runner only SEALED (platform/seven/seal.sh) on
+# seven-data:longform/dopamine-loop/<run_id>/ (files over 95 MB in parts). Push to seven/lf-dopamine-loop or dispatch only; never scheduled.
+# No YouTube credentials, no upload step.
+name: seven-lf-dopamine-loop
+on:
+  push:
+    branches: [seven/lf-dopamine-loop]
+    paths:
+      - platform/seven/dl-library/longform/**
+      - .github/workflows/seven-lf-dopamine-loop.yml
+  workflow_dispatch:
+    inputs:
+      plan: { description: "plan folder under platform/seven/dl-library/longform/plans", default: "lf-toxic-attraction" }
+permissions:
+  contents: write   # publish-data.sh pushes the sealed bundles to the seven-data branch
+concurrency: { group: "seven-lf-dopamine-loop-${{ github.sha }}", cancel-in-progress: false }
+env:
+  SKILL_REPO: buildwithhanif/claude-animation-skill
+  SKILL_SHA: 4ddb8c80fdec96dc9f55d4b9bdee60bde6f0134b   # same reviewed commit as DL-S1 and the Shorts library (MIT)
+  LF: platform/seven/dl-library/longform
+  P: platform/seven/dl-library/longform/plans/${{ github.event.inputs.plan || 'lf-toxic-attraction' }}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      chapters: ${{ steps.ch.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q "edge-tts>=7,<8" numpy
+      - name: Narration per chapter (edge-tts word boundaries; voice and rate from the plan; never time-stretched)
+        run: python "$LF/lf-voice.py" "$P/plan.json" work/voice
+      - id: ch
+        run: echo "chapters=$(python -c "import json;print(json.dumps([c['id'] for c in json.load(open('$P/plan.json'))['chapters']]))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: work/voice, retention-days: 3 }
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ${{ fromJSON(needs.prep.outputs.chapters) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SKILL_REPO }}", ref: "${{ env.SKILL_SHA }}", path: _skill }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-dejavu-extra >/dev/null
+          cd _skill/plugins/claude-animation/skills/claude-animation && npm install --no-audit --no-fund
+          test "$(git -C "$GITHUB_WORKSPACE/_skill" rev-parse HEAD)" = "$SKILL_SHA"
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: work/voice }
+      - name: Render chapter ${{ matrix.chapter }} (determinism check, then render)
+        env: { CLAUDE_ANIMATION_LIB: "${{ github.workspace }}/_skill/plugins/claude-animation/skills/claude-animation/lib", LF_TIMINGS: "${{ github.workspace }}/work/voice/timings.json", LF_OUT: "${{ github.workspace }}/work/out", LF_CHUNK: "${{ matrix.chapter }}" }
+        run: |
+          node "$LF/lf-engine.mjs" "$P/plan.json" verify
+          node --expose-gc "$LF/lf-engine.mjs" "$P/plan.json" render
+          ls -la work/out
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.chapter }}", path: "work/out/*", retention-days: 3 }
+  final:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: "${{ env.SKILL_REPO }}", ref: "${{ env.SKILL_SHA }}", path: _skill }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-dejavu-core fonts-dejavu-extra >/dev/null
+          pip install -q pillow numpy
+          cd _skill/plugins/claude-animation/skills/claude-animation && npm install --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: work/voice }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: work/chunks, merge-multiple: true }
+      - name: Concatenate chapters (same encoder settings; stream copy)
+        run: |
+          NAME=$(python -c "import json;print(json.load(open('$P/plan.json'))['name'])"); echo "NAME=$NAME" >> "$GITHUB_ENV"
+          mkdir -p work/final final/review
+          python - <<'PY' > work/concat.txt
+          import json, os
+          p = json.load(open(os.environ["P"] + "/plan.json"))
+          for c in p["chapters"]: print(f"file '{os.getcwd()}/work/chunks/{p['name']}-{c['id']}.mp4'")
+          PY
+          ffmpeg -v error -y -f concat -safe 0 -i work/concat.txt -c copy work/final/video.mp4
+          python - <<'PY'
+          import json, glob, subprocess
+          t = json.load(open("work/voice/timings.json")); n = 0; secs = 0
+          for f in sorted(glob.glob("work/chunks/*.render.json")): r = json.load(open(f)); n += r["frames"]; secs += r["seconds"]
+          fr = subprocess.run(["ffprobe","-v","error","-count_packets","-select_streams","v:0","-show_entries","stream=nb_read_packets","-of","csv=p=0","work/final/video.mp4"],capture_output=True,text=True).stdout.strip()
+          m = {"film_s": t["dur"], "frames_expected": round(t["dur"]*30), "frames_rendered_sum": n, "frames_in_concat": int(fr), "render_seconds_sum": round(secs,1)}
+          json.dump(m, open("final/review/render-measures.json","w"), indent=1); print(m)
+          PY
+      - name: Original score (FluidSynth + FluidR3_GM, MIT) and ducked mix to -18 LUFS
+        run: |
+          D=$(python -c "import json;print(json.load(open('work/voice/timings.json'))['dur'])")
+          mkdir -p work/mix && python "$LF/lf-music.py" "$P/plan.json" work/voice/timings.json work/mix/score.mid
+          bash "$LF/lf-mix.sh" "$P/plan.json" work/voice/voice.wav work/mix/score.mid "$D" work/mix
+          ffmpeg -v error -y -i work/final/video.mp4 -i work/mix/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "work/final/$NAME.mp4"
+          cp /usr/share/doc/fluid-soundfont-gm/copyright final/review/soundfont-copyright.txt || true
+          dpkg -s fluid-soundfont-gm | grep -E '^(Package|Version)' > final/review/soundfont-package.txt || true
+      - name: Technical QC (format, duration, black, freeze, loudness, true peak, voice over music)
+        run: |
+          F=work/final/$NAME.mp4
+          ffprobe -v error -print_format json -show_format -show_streams "$F" > final/review/ffprobe.json
+          ffmpeg -nostats -i "$F" -vf "blackdetect=d=0.5:pix_th=0.06" -an -f null - 2> work/blackdetect.log || true
+          ffmpeg -nostats -i "$F" -vf "freezedetect=n=0.003:d=1.5" -an -f null - 2> work/freezedetect.log || true
+          ffmpeg -nostats -i "$F" -af ebur128=peak=true -f null - 2> work/ebur128.log || true
+          python - <<'PY'
+          import json, re
+          pr = json.load(open("final/review/ffprobe.json")); v = [s for s in pr["streams"] if s["codec_type"]=="video"][0]
+          blk = re.findall(r"black_start:([\d.]+) black_end:([\d.]+) black_duration:([\d.]+)", open("work/blackdetect.log").read())
+          frz = re.findall(r"freeze_start: ([\d.]+)", open("work/freezedetect.log").read())
+          eb = open("work/ebur128.log").read(); tail = eb[eb.rfind("Summary:"):]
+          I = re.search(r"I:\s+(-?[\d.]+) LUFS", tail); TP = re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail); LRA = re.search(r"LRA:\s+([\d.]+) LU", tail)
+          fr = v.get("r_frame_rate","0/1").split("/"); mix = json.load(open("work/mix/mix-measures.json"))
+          q = {"duration_s": round(float(pr["format"]["duration"]),3), "width": v["width"], "height": v["height"], "fps": round(int(fr[0])/int(fr[1]),3), "size_mb": round(int(pr["format"]["size"])/1e6,1),
+               "integrated_lufs": float(I.group(1)) if I else None, "true_peak_dbtp": float(TP.group(1)) if TP else None, "lra_lu": float(LRA.group(1)) if LRA else None,
+               "black_segments": [{"start": float(a), "end": float(b), "dur": float(c)} for a,b,c in blk], "freeze_starts": [float(x) for x in frz], "mix": mix}
+          # black is expected only in the 0.6 s fade-in and the closing fade-out
+          inner_black = [b for b in q["black_segments"] if b["start"] > 1.0 and b["end"] < q["duration_s"] - 2.0]
+          q["checks"] = {"is_1920x1080": (q["width"], q["height"]) == (1920, 1080), "fps_30": abs(q["fps"]-30) < .01, "duration_8_12_min": 480 <= q["duration_s"] <= 720,
+                         "loudness_-19..-17": q["integrated_lufs"] is not None and -19 <= q["integrated_lufs"] <= -17, "true_peak_le_-1": q["true_peak_dbtp"] is not None and q["true_peak_dbtp"] <= -1,
+                         "no_black_inside": not inner_black, "no_freeze_ge_1.5s": not q["freeze_starts"], "voice_over_music_ge_10lu": mix["checks"]["voice_clearly_in_front_ge_10lu"]}
+          q["pass"] = all(q["checks"].values())
+          json.dump(q, open("final/review/technical-qc.json","w"), indent=1); print(json.dumps(q["checks"], indent=1), q["duration_s"], q["integrated_lufs"], q["true_peak_dbtp"], "PASS" if q["pass"] else "FAIL")
+          PY
+      - name: Review material (preview, contact sheet, key frames, storyboard, thumbnail, stems, records)
+        env: { CLAUDE_ANIMATION_LIB: "${{ github.workspace }}/_skill/plugins/claude-animation/skills/claude-animation/lib", LF_TIMINGS: "${{ github.workspace }}/work/voice/timings.json", LF_OUT: "${{ github.workspace }}/work/out" }
+        run: |
+          F=work/final/$NAME.mp4
+          ffmpeg -v error -y -i "$F" -vf "scale=1280:-2" -c:v libx264 -crf 25 -preset medium -c:a aac -b:a 128k -movflags +faststart "final/$NAME-preview-720p.mp4"
+          ffmpeg -v error -y -i "$F" -vf "fps=1/10,scale=320:-2,tile=8x8:padding=4:color=black" -frames:v 1 -q:v 3 final/contact-sheet.jpg
+          mkdir -p final/review/frames && ffmpeg -v error -y -i "$F" -vf "fps=1/20" -q:v 3 final/review/frames/f%02d.jpg
+          TS=$(python -c "import json;d=json.load(open('work/voice/timings.json'))['dur'];print(','.join(str(round(d*k/24+2,1)) for k in range(24)))")
+          SHEET_SCALE=.25 node "$LF/lf-engine.mjs" "$P/plan.json" sheet "$TS" && mv work/out/sheet.png final/review/storyboard-sheet.png
+          node "$LF/lf-engine.mjs" "$P/plan.json" thumb && cp work/out/thumbnail.png work/out/thumbnail-small.png final/
+          cp work/out/plan-resolved.json final/review/ 2>/dev/null || true
+          for s in voice_stem music_stem mix; do ffmpeg -v error -y -i work/mix/$s.wav -c:a libmp3lame -b:a 160k final/review/$s.mp3; done
+          cp work/mix/score.mid work/mix/mix-measures.json work/voice/timings.json work/voice/voice-measures.json "$P/plan.json" final/review/
+          mkdir -p final/review/script && cp "$P"/chapters/*.txt final/review/script/
+          cp work/chunks/*.render.json final/review/ 2>/dev/null || true
+          echo "{\"run_id\":\"$GITHUB_RUN_ID\",\"sha\":\"$GITHUB_SHA\",\"plan\":\"$(basename $P)\",\"skill_sha\":\"$SKILL_SHA\"}" > final/run.json
+          mkdir -p master && mv "$F" master/ && cp final/run.json master/
+          du -sh final master; ls -la final master
+      - name: Seal and publish to seven-data (files over 95 MB in parts)
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          [ -d final ] || exit 0
+          bash platform/seven/seal.sh final work/sealed review
+          [ -d master ] && bash platform/seven/seal.sh master work/sealed master
+          cd work/sealed
+          for f in *.tar.enc; do
+            if [ "$(stat -c %s "$f")" -gt 95000000 ]; then split -b 95000000 -d -a 2 "$f" "$f.part"; sha256sum "$f" > "$f.sha256"; rm "$f"; fi
+          done
+          sha256sum * > SHA256SUMS.txt; ls -la; cd ../..
+          bash platform/seven/publish-data.sh work/sealed "longform/dopamine-loop/${{ github.run_id }}" "longform dopamine-loop run ${{ github.run_id }} (sealed)"
