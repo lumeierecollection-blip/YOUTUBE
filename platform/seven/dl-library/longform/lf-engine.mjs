@@ -173,13 +173,13 @@ function rpeLayer(ctx, t, L, X) {
     trace(ctx, R.kind, R.p ?? .5, x + 40, ry + 34, w - 80, rh - 64, { draw: ev(X, R.draw, t), raster: R.raster ?? true, seed: i + 3, rewardGiven: R.kind !== "omitted", alpha: show * clamp(k * 2),
       notes: (R.notes || []).map((nt) => ({ ...nt, k: ev(X, nt.show, t) })) });
   });
-  if (L.note) txt(ctx, L.note, x + 34, y + h - 26, { size: 20, color: DIM, alpha: show });
+  if (L.note) wrapLines(ctx, L.note, w - 68, 20, "DLSans").forEach((s, j, A) => txt(ctx, s, x + 34, y + h - 26 - (A.length - 1 - j) * 26, { size: 20, color: DIM, alpha: show }));
 }
 function probLayer(ctx, t, L, X) {
   const show = ev(X, L.show, t); if (show <= 0) return;
   const { x = 980, y = 150, w = 860, h = 780 } = L; panel(ctx, x, y, w, h, show);
   if (L.title) txt(ctx, L.title, x + 34, y + 48, { size: 28, font: "serif", color: CREAM, alpha: show });
-  const ps = [0, .25, .5, .75, 1], labels = ["never", "1 in 4", "half", "3 in 4", "always"], top = y + 84, rh = (h - 190) / 5, draw = ev(X, L.draw, t), hi = ev(X, L.highlight, t, 0);
+  const ps = [0, .25, .5, .75, 1], labels = ["never", "1 in 4", "half", "3 in 4", "always"], top = y + 84, rh = (h - 250) / 5, draw = ev(X, L.draw, t), hi = ev(X, L.highlight, t, 0);
   ps.forEach((p, i) => { const ry = top + i * rh, k = clamp(draw * 5 - i * .6);
     txt(ctx, labels[i], x + 34, ry + rh * .62, { size: 23, font: "sansBold", color: p === .5 && hi > 0 ? AMBER : CREAM, alpha: show * clamp(k * 3) });
     trace(ctx, "prob", p, x + 190, ry + 8, w - 240, rh - 30, { draw: k, raster: false, seed: 40 + i, rewardGiven: p > 0, alpha: show, cueLabel: i === 4 ? "signal" : false, rewLabel: i === 4 ? "juice (if given)" : false });
@@ -210,7 +210,7 @@ function scheduleLayer(ctx, t, L, X) {
   const { x = 1000, y = 200, w = 840, h = 640 } = L; panel(ctx, x, y, w, h, show);
   if (L.title) txt(ctx, L.title, x + 34, y + 50, { size: 28, font: "serif", color: CREAM, alpha: show });
   const rows = L.rows || [], draw = ev(X, L.draw, t), N = 16;
-  rows.forEach((R, i) => { const ry = y + 140 + i * ((h - 220) / Math.max(1, rows.length - 1 || 1)), k = ev(X, R.show, t);
+  rows.forEach((R, i) => { const ry = y + 140 + i * ((h - 300) / Math.max(1, rows.length - 1 || 1)), k = ev(X, R.show, t);
     if (k <= 0) return; txt(ctx, R.title, x + 34, ry - 26, { size: 23, font: "sansBold", color: col(R.color || "cream"), alpha: show * k });
     if (R.tier) pill(ctx, R.tier, x + w - 34 - 200, ry - 22, show * k * ev(X, R.tierShow, t, 1), 17);
     for (let j = 0; j < N; j++) { const kk = clamp(draw * N * 1.2 - j - i * 2); if (kk <= 0) continue; const px = x + 60 + j * ((w - 120) / (N - 1));
@@ -271,6 +271,8 @@ function chapterLayer(ctx, t, L, X) {
 function sourceLayer(ctx, t, L, X) {
   const k = ev(X, L.show, t); if (k <= 0) return;
   const x = L.x ?? 96, y = L.y ?? 1012; let dx = 0;
+  { ctx.save(); const g = ctx.createLinearGradient(0, y - 70, 0, H); g.addColorStop(0, "rgba(8,7,9,0)"); g.addColorStop(.45, "rgba(8,7,9,.55)"); g.addColorStop(1, "rgba(8,7,9,.7)");
+    ctx.globalAlpha = k; ctx.fillStyle = g; ctx.fillRect(0, y - 70, W, H - y + 70); ctx.restore(); }
   if (L.tier) dx = pill(ctx, L.tier, x, y, k * .95, 18) + 16;
   if (L.tier2) dx += pill(ctx, L.tier2, x + dx, y, k * .95, 18) + 16;
   txt(ctx, L.text, x + dx, y, { size: 22, color: DIM, alpha: k * .95 });

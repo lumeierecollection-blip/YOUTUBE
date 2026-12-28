@@ -48,7 +48,7 @@ MUSIC = {"piano": "sparse melancholic piano (D minor), strings enter after 8 s",
 
 def fmt(v):
     if isinstance(v, (int, float)): return f"{v:g}"
-    if isinstance(v, list): return " -> ".join(f"{p[1]:g} @ {p[0]}" + (f" ({p[2]})" if len(p) > 2 else " (io)") for p in v)
+    if isinstance(v, list) and v and all(isinstance(p, list) for p in v): return " -> ".join(f"{p[1]:g} @ {p[0]}" + (f" ({p[2]})" if len(p) > 2 else " (io)") for p in v)
     if isinstance(v, dict) and "win" in v: return f"{v.get('range', [0, 1])[0]:g} -> {v.get('range', [0, 1])[1]:g} from {v['win'][0]} over {v['win'][1]} ({v.get('ease', 'lin')})"
     return json.dumps(v)
 

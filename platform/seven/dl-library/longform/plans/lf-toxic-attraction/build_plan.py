@@ -87,12 +87,12 @@ RPE = {"layer": "rpe", "x": 200, "y": 100, "w": 1520, "h": 850, "title": "One do
        "show": on("@start+0.2", .6),
        "rows": [
          {"kind": "unexpected", "title": "Before learning: juice arrives unannounced", "sub": "the light means nothing yet", "show": on("first-0.3", .5), "draw": win("first", 3.2, "lin"),
-          "notes": [{"at": 2.2, "text": "burst: better than expected", "color": "blue", "show": on("surprise-0.2", .6), "dy": 14}]},
+          "notes": [{"at": 1.95, "text": "burst: better than expected", "color": "blue", "show": on("surprise-0.2", .6), "dy": 14, "align": "right", "dx": -10}]},
          {"kind": "learned", "title": "After learning: the light predicts the juice", "sub": "same juice, now expected", "show": on("learned#1-0.2", .5), "draw": win("moved", 2.4, "lin"),
           "notes": [{"at": .22, "text": "burst moves to the light", "color": "amber", "show": on("came-0.1", .6), "dy": 14},
-                    {"at": 2.2, "text": "as expected: no change", "color": "#B9B3A6", "show": on("barely-0.1", .6), "dy": 14}]},
+                    {"at": 1.95, "text": "as expected: no change", "color": "#B9B3A6", "show": on("barely-0.1", .6), "dy": 14, "align": "right", "dx": -10}]},
          {"kind": "omitted", "title": "Light, then no juice", "sub": "the prediction fails", "show": on("didn't-0.4", .5), "draw": win("didn't", 2.6, "lin"),
-          "notes": [{"at": 2.25, "text": "dip: worse than expected", "color": "#D98A7A", "show": on("dropped", .6), "dy": 14}]}]}
+          "notes": [{"at": 1.95, "text": "dip: worse than expected", "color": "#D98A7A", "show": on("dropped", .6), "dy": 14, "align": "right", "dx": -10}]}]}
 ch("c03", "chapters/c03.txt", "Anticipation is not the reward", shots=[
   {"scene": "spotlight", "params": {"down": 1, "crowd": False, "light": .7, "push": 1}, "trans": {"type": "dip", "dur": .8},
    "cam": {"s": .8, "cx": 540, "cy": 1080, "sx": RIGHT},
@@ -103,7 +103,7 @@ ch("c03", "chapters/c03.txt", "Anticipation is not the reward", shots=[
              "fy": kf(["@start", 540], ["first-0.4", 540], ["first+0.4", 300], ["learned#1-0.8", 300], ["learned#1+0.1", 540], ["didn't-0.9", 540], ["didn't", 760], ["1997-0.8", 760], ["1997", 540])},
    "ui": [RPE,
           src("Schultz, Dayan & Montague (1997), Science 275:1593 \u00b7 recordings in monkeys", "animal", "established", show=on("@start+0.6", .6)),
-          {"layer": "dim", "a": win("1997+0.6", .8, "io", [0, .55]), "fixed": True},
+          {"layer": "dim", "a": win("1997+0.6", .8, "io", [0, .8]), "fixed": True},
           text("prediction error  =  what happened  \u2212  what was expected", 960, 520, on("difference-0.3", .9), size=50, font="serif", color="cream"),
           text("not a pleasure signal", 960, 600, on("Not#1-0.1", .6), size=34, font="sans", color="amber")]},
 ])
@@ -283,7 +283,7 @@ plan = {
   "chapters": chapters,
   "music": {"c01": "piano", "c02": "pad", "c03": "pulse", "c04": "pad", "c05": "irregular", "c06": "piano", "c07": "irregular", "c08": "strings",
             "c09": "pulse", "c10": "strings", "c11": "pad", "c12": "close"},
-  "mix": {"music_lufs": -34, "duck": {"threshold": 0.04, "ratio": 4, "attack": 150, "release": 900}},
+  "mix": {"music_lufs": -29, "duck": {"threshold": 0.04, "ratio": 4, "attack": 150, "release": 900}},
   "thumbnail": {"t": 2.0, "shot": {"scene": "closeup", "ch": "c01",
       "params": {"object": "phone", "phone": {"header": "M.", "typing": 1, "messages": [{"text": "are we okay?", "side": "out", "show": 1}], "note": {"text": "Read 23:48", "show": 1}}},
       "cam": {"s": 1.05, "cx": 540, "cy": 880, "sx": 1330}, "ui": []},
