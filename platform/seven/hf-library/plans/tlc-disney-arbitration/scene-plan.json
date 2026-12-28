@@ -1,0 +1,15 @@
+{
+ "id": "tlc-disney-arbitration",
+ "channel": "the-last-clause",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "PREP (text dump) for the 7 AM 2026-12-28 Short: Piccolo v. Walt Disney Parks and Resorts, motion to compel arbitration.",
+ "sources": [
+  {"id": "motion", "title": "Defendant Walt Disney Parks and Resorts U.S., Inc.'s Motion to Compel Arbitration and Stay Case, Piccolo v. Walt Disney Parks and Resorts U.S., Inc. et al., Case No. 2024-CA-001616-O, Ninth Judicial Circuit, Orange County, Florida (e-filed 31 May 2024)", "url": "https://s3.documentcloud.org/documents/25041321/disney-arbitration-tangsuan.pdf", "publisher": "Court filing (copy on DocumentCloud)", "licence": "Court filing (public record)"}
+ ],
+ "assets": {
+  "motion": {"kind": "pdf", "url": "https://s3.documentcloud.org/documents/25041321/disney-arbitration-tangsuan.pdf", "source": "motion", "title": "WDPR motion to compel arbitration", "creator": "White & Case LLP for Walt Disney Parks and Resorts U.S., Inc.", "licence": "Court filing (public record)", "zoom": 3, "pages": [1]}
+ },
+ "phrases": {},
+ "scenes": []
+}
