@@ -31,21 +31,29 @@
    "kind": "commons",
    "source": "commons",
    "titles": [
-    "File:Pizza Margherita stu spivack.jpg"
+    "File:Pizza Margherita stu spivack.jpg",
+    "File:Margherita pizza (5209912131).jpg"
    ],
-   "search": "pizza margherita cheese",
    "shows": "a pizza (illustration; not the AI's answer)"
   },
   "glue": {
    "kind": "commons",
    "source": "commons",
-   "search": "white glue bottle",
-   "shows": "a bottle of white glue (illustration)"
+   "titles": [
+    "File:A Lava Cheese Pizza from Pizza Express Tuen Mun.jpg",
+    "File:Italian Delight and Double Cheese Margherita with Fries.JPG",
+    "File:Pizza Margarita.jpg",
+    "File:Margherita Clássica Italiana.jpg"
+   ],
+   "shows": "a cheese pizza (illustration of the question: getting cheese to stick)"
   },
   "rocks": {
    "kind": "commons",
    "source": "commons",
-   "search": "pebbles stones beach close-up",
+   "titles": [
+    "File:Beach-sand-stones-pebbles (23959011919).jpg",
+    "File:Pebbles on a Cornish beach - geograph.org.uk - 498942.jpg"
+   ],
    "shows": "pebbles (illustration)"
   }
  },
@@ -80,7 +88,7 @@
     "google",
     "commons"
    ],
-   "visual": "glue bottle photo; the feature and the date",
+   "visual": "cheese pizza photo; the feature and the date",
    "start": "b:s1-0.1",
    "end": "w:suggested@s1-0.1",
    "image": "glue",
