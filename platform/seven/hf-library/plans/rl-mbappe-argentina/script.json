@@ -1,7 +1,8 @@
 {
  "id": "rl-mbappe-argentina",
  "channel": "rival-lines",
- "title": "prep",
+ "title": "How Did a 19-Year-Old Mbappé Win That Penalty?",
+ "formula": "research/reference-library/rival-lines/shorts/FORMULA.md (hook names the figure and the tactical idea, 3-6 beats, ends on the last point, no CTA) + platform/seven/SCRIPT-STANDARD.md + am-2026-12-28 BRIEF (hook in second one, payoff late, looping last line)",
  "voice": {
   "engine": "kokoro",
   "model": "hexgrad/Kokoro-82M",
@@ -10,13 +11,39 @@
   "name": "bm_george",
   "speed": 1.0,
   "lead_s": 0.25,
-  "gap_s": 0.22
+  "gap_s": 0.22,
+  "status": "UNVERIFIED until the owner listens"
  },
  "beats": [
   {
    "id": "s1",
-   "text": "This is a prep run that only fetches the logged events for the France and Argentina match.",
-   "claim": "none"
+   "text": "Nineteen-year-old Mbappé shows what happens when you let him run.",
+   "claim": "Born 20 Dec 1998 (FIFA), so 19 on 30 Jun 2018. Wyscout match 2058003 (France - Argentina, 4 - 3): event 261065336 K. Mbappé 'Others on the ball / Acceleration' from (29,48), 1H 629.21 s."
+  },
+  {
+   "id": "s2",
+   "text": "Kazan, 2018, the World Cup last sixteen. France and Argentina, nil-nil, ten minutes in.",
+   "claim": "Wyscout venue Kazan' Arena, date 30 June 2018; round of 16 (FIFA). First goal in the log: Griezmann penalty 1H 761.3 s, so 0-0 at 629.2 s = 10:29."
+  },
+  {
+   "id": "s3",
+   "text": "He picks the ball up in his own half and accelerates.",
+   "claim": "261065336 Acceleration starts at x=29 of the 0-100 length (France's own half, x < 50)."
+  },
+  {
+   "id": "s4",
+   "text": "Tagliafico loses the duel, so does Rojo, and Rojo fouls him in the box.",
+   "claim": "261065328 N. Tagliafico ground defending duel, tag 701 (lost); 261065332 M. Rojo ground defending duel, tag 701 (lost); 261065338 K. Mbappe ground attacking duel, tag 703 (won) at (84,66); 261065334 M. Rojo foul at 638.5 s, at (87,63) in France's attacking frame: inside the penalty area."
+  },
+  {
+   "id": "s5",
+   "text": "Griezmann scores the penalty.",
+   "claim": "261065352 A. Griezmann 'Free Kick / Penalty', tag 101 (goal), 1H 761.29 s."
+  },
+  {
+   "id": "s6",
+   "text": "Nine seconds, more than half the pitch, and he was only nineteen.",
+   "claim": "638.5 - 629.21 = 9.29 s from the acceleration to the foul; x 29 -> 87 = 58 points of the 0-100 pitch length."
   }
  ],
  "tail_s": 1.0,
