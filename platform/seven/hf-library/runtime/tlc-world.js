@@ -57,7 +57,7 @@
       it.x = ph.x; it.y = ph.y; it.w = ph.w; it.h = ph.h;
     } else if (k === "node") {
       el = add(layer.el, `<div class="w-node ${it.style || ""}" style="left:${it.x - it.w / 2}px;top:${it.y - it.h / 2}px;width:${it.w}px;height:${it.h}px">
-        <div class="nf"></div><div class="nl">${it.label}</div>${it.sub ? `<div class="ns mono">${HF.esc(it.sub)}</div>` : ""}</div>`);
+        <div class="nf"></div><div class="nl"${it.size ? ` style="font-size:${it.size}px"` : ""}>${it.label}</div>${it.sub ? `<div class="ns mono"${it.sub_size ? ` style="font-size:${it.sub_size}px"` : ""}>${HF.esc(it.sub)}</div>` : ""}</div>`);
     } else if (k === "ring") {
       el = add(layer.el, `<svg class="w-svg" width="${it.r * 2 + 40}" height="${it.r * 2 + 40}" style="left:${it.x - it.r - 20}px;top:${it.y - it.r - 20}px"><circle cx="${it.r + 20}" cy="${it.r + 20}" r="${it.r}" class="ring" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 ${it.r + 20} ${it.r + 20})"/></svg>`);
       it.path = el.querySelector("circle");

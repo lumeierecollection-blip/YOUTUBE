@@ -15,7 +15,7 @@ Writes OUT/voice.wav (48 kHz mono, not normalised; the mix step levels it) and O
    "speech_start","speech_end","total","word_timing"}
 Usage: voice.py SCRIPT_JSON OUT
 """
-import asyncio, json, pathlib, re, subprocess, sys, time
+import asyncio, json, os, pathlib, re, subprocess, sys, time
 
 SR = 48000
 
@@ -45,16 +45,17 @@ async def edge(text, voice, rate, mp3):
     return words
 
 
-def edge_retry(text, voice, rate, mp3):
-    for k in range(6):  # the free endpoint drops connections at times; retry the SAME voice, never another
+def edge_retry(text, voice, rate, mp3, tries=None):
+    tries = tries or int(os.environ.get("EDGE_TRIES", "6"))
+    for k in range(tries):  # the free endpoint drops connections at times; retry the SAME voice, never another
         try:
             ws = asyncio.run(edge(text, voice, rate, mp3))
             if ws:
                 return ws
         except Exception as e:  # noqa: BLE001
             print(f"edge-tts attempt {k + 1} failed: {e}", file=sys.stderr)
-        time.sleep(6 * (k + 1))
-    raise SystemExit("edge-tts unavailable after 6 attempts; no other voice is substituted")
+        time.sleep(min(75, 6 * (k + 1)))
+    raise SystemExit(f"edge-tts unavailable after {tries} attempts; no other voice is substituted")
 
 
 def assign_beats(words, beats):
@@ -70,10 +71,43 @@ def assign_beats(words, beats):
 
 def edge_whole(S, out):
     v = S["voice"]; text = " ".join(b["text"] for b in S["beats"])
-    words = edge_retry(text, v["name"], v.get("rate", "+0%"), out / "voice-raw.mp3")
+    words = edge_retry(text, v["name"], v.get("rate", "+0%"), out / "voice-raw.mp3", v.get("tries"))
     assign_beats(words, S["beats"])
     sh("ffmpeg", "-v", "error", "-y", "-i", str(out / "voice-raw.mp3"), "-ar", str(SR), "-ac", "1", str(out / "voice.wav"))
-    return words, v.get("rate", "+0%"), "edge-tts word boundaries"
+    if v.get("beat_pauses") or v.get("lead_s"):
+        words = air(words, S, out / "voice.wav")
+    return words, v.get("rate", "+0%"), "edge-tts word boundaries" + (" (one call; beat pauses inserted)" if v.get("beat_pauses") else "")
+
+
+def air(words, S, wav):
+    """Issue #56 (long-form): ONE edge-tts call per chapter (the locked voice and its own prosody, one request so the free endpoint
+    is not hammered), then designed air: lead_s of silence before the first word and each beat's pause_after (else pause_s) of
+    silence added at the midpoint of the natural gap after it. Word times are shifted by exactly the silence inserted."""
+    import numpy as np
+    v = S["voice"]; lead = float(v.get("lead_s", 0.0)); dflt = float(v.get("pause_s", 0.0)) if v.get("beat_pauses") else 0.0
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"])
+    y = np.frombuffer(raw, dtype=np.int16)
+    cuts = []  # (sample index, seconds of silence)
+    for i, b in enumerate(S["beats"][:-1]):
+        a = [w for w in words if w["beat"] == i]; c = [w for w in words if w["beat"] == i + 1]
+        if not a or not c or not v.get("beat_pauses"):
+            continue
+        cuts.append(((a[-1]["end"] + c[0]["start"]) / 2, float(b.get("pause_after", dflt)), i))
+    parts, last, add = [np.zeros(int(lead * SR), dtype=np.int16)], 0, {}
+    shift = lead
+    for t, sil, i in cuts:
+        k = int(t * SR); parts.append(y[last:k]); parts.append(np.zeros(int(sil * SR), dtype=np.int16)); last = k
+        add[i + 1] = sil
+    parts.append(y[last:])
+    acc, cum = 0.0, {}
+    for j in range(len(S["beats"])):
+        acc += add.get(j, 0.0); cum[j] = acc
+    for w in words:
+        d = lead + cum[w["beat"]]; w["start"] = round(w["start"] + d, 3); w["end"] = round(w["end"] + d, 3)
+    out = np.concatenate(parts)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", str(wav)], input=out.tobytes(), check=True)
+    print(f"air: lead {lead:.2f} s, {len(cuts)} beat pauses, +{sum(c[1] for c in cuts):.2f} s")
+    return words
 
 
 def edge_sentences(S, out):

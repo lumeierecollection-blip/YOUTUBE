@@ -8,8 +8,10 @@
   "engine": "edge-tts",
   "name": "en-US-AndrewNeural",
   "rate": "+8%",
-  "mode": "sentences",
-  "pause_s": 0.32,
+  "mode": "whole",
+  "beat_pauses": true,
+  "pause_s": 0.3,
+  "tries": 14,
   "lead_s": 0.35,
   "status": "UNVERIFIED until the owner listens"
  },
