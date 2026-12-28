@@ -75,6 +75,9 @@ def filings(cfg, out):
                 url = f"https://www.sec.gov/Archives/edgar/data/{int(e['cik'])}/{acc}/{(ex or [r['primaryDocument'][idx[0]]])[0]}"
                 rep[f["id"] + "_files"] = names
             raw = get(url, SEC_UA if "sec.gov" in url else UA)
+            if f.get("kind") == "pdf":
+                pp = out / "filings" / f"{f['id']}.pdf"; pp.write_bytes(raw)
+                rep[f["id"]] = {"url": url, "bytes": len(raw), "pdf": pdf_find(pp, f.get("find", []))}; continue
             hp = out / "filings" / f"{f['id']}.htm"; hp.write_bytes(raw)
             txt = re.sub(r"<[^>]+>", " ", raw.decode("utf-8", "replace")); txt = re.sub(r"&#160;|&nbsp;", " ", txt); txt = " ".join(txt.split())
             (out / "filings" / f"{f['id']}.txt").write_text(txt)
@@ -97,6 +100,8 @@ def commons(cfg, out):
             js = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
         except Exception as e:  # noqa: BLE001
             rows.append({"query": s["q"], "error": repr(e)}); continue
+        if not js.get("query", {}).get("search"):
+            rows.append({"query": s["q"], "empty_response": json.dumps(js)[:600]})
         for r in js.get("query", {}).get("search", []):
             t = r["title"]
             if t in seen or not re.search(r"\.(jpe?g|png)$", t, re.I):
@@ -132,9 +137,11 @@ def openverse(cfg, out):
     for s in cfg.get("openverse_audio", []):
         q = urllib.parse.urlencode({"q": s["q"], "license": "cc0,pdm", "category": s["category"], "page_size": s.get("n", 10)})
         try:
-            js = json.loads(get("https://api.openverse.org/v1/audio/?" + q))
+            js = json.loads(get("https://api.openverse.org/v1/audio/?" + q, tries=4))
         except Exception as e:  # noqa: BLE001
             rows.append({"query": s["q"], "error": repr(e)[:300]}); continue
+        if not js.get("results"):
+            rows.append({"query": s["q"], "empty_response": json.dumps(js)[:600]})
         for r in js.get("results", []):
             if r["id"] in seen:
                 continue
@@ -154,7 +161,7 @@ def openverse(cfg, out):
             except Exception as e:  # noqa: BLE001
                 row["download_error"] = repr(e)[:200]
             rows.append(row)
-        time.sleep(1.5)  # anonymous Openverse rate limit
+        time.sleep(9)  # anonymous Openverse rate limit (429 seen at 1.5 s)
     (d / "candidates.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
 
 
