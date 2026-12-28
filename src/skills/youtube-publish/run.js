@@ -436,6 +436,13 @@ async function uploadChannel(channelId, explicitVideo, dryRun, review = false) {
 
 async function processQueue() {
   const data = JSON.parse(readFileSync(join(ROOT, "config", "channels.json"), "utf-8"));
+  // Owner decision N5/N11 (28 Dec 2026): nothing goes public automatically. Videos are made public only through a workflow
+  // job behind the GitHub Environment "youtube-public", which the owner approves in GitHub. This legacy auto-public path is
+  // closed unless channels.json says, in so many words, auto_publish: true (fail closed on any other value).
+  if (data.auto_publish !== true) {
+    console.log(`  process-queue: auto_publish is ${JSON.stringify(data.auto_publish)}, so nothing is made public. Only the owner-approved youtube-public route publishes.`);
+    return;
+  }
   const channels = data.channels || data;
   const now = Date.now();
   let flipped = 0;

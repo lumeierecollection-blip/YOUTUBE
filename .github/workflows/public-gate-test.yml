@@ -1,0 +1,22 @@
+# Proves the publish gate (owner decision N11). Run it by hand: the first job checks that the "youtube-public" environment
+# requires the owner's review; the second job then WAITS in Actions until the owner approves or rejects it. It publishes nothing.
+name: Public gate test
+on:
+  workflow_dispatch:
+permissions: { contents: read, actions: read }
+jobs:
+  public-gate-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/gate }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash platform/gate/check-public-gate.sh
+  waits-for-owner:
+    needs: public-gate-check
+    environment: youtube-public
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "The owner approved this test job. Nothing was published."

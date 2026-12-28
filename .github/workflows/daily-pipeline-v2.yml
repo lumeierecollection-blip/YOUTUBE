@@ -1625,12 +1625,8 @@ jobs:
         if: steps.creds.outputs.publish != 'false' && github.ref == 'refs/heads/main' && steps.status.outputs.skip != 'true' && github.event.inputs.dry_run != 'true' && github.event.inputs.render_only != 'true'
         run: node src/skills/youtube-publish/run.js "${{ matrix.channel_id }}"
 
-      - name: Process publish queue
-        # always(): this flips videos the DAILY RUN ALREADY UPLOADED private;
-        # today's render failing has nothing to do with yesterday's queue entry
-        # (the watch item behind the ch-1 hOYJOrB9lR4 delay, 2026-10-20).
-        if: always() && steps.creds.outputs.publish != 'false' && github.ref == 'refs/heads/main' && steps.status.outputs.skip != 'true' && github.event.inputs.dry_run != 'true' && github.event.inputs.render_only != 'true' && github.event.inputs.hold_public != 'true'
-        run: node src/skills/youtube-publish/run.js process-queue
+      # "Process publish queue" was removed on 28 Dec 2026 (owner decisions N5, N11, N16): this legacy route no longer makes
+      # anything public. Public releases go only through a job behind the GitHub Environment "youtube-public".
 
       - name: Commit publish queue
         if: always() && github.ref == 'refs/heads/main' && steps.status.outputs.skip != 'true' && github.event.inputs.dry_run != 'true' && github.event.inputs.render_only != 'true'

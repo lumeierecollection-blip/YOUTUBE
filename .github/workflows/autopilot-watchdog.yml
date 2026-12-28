@@ -1,8 +1,9 @@
+# RETIRED 28 Dec 2026 (owner decision N16). Kept only for history; manual dispatch still possible but not intended.
 # WATCHDOG (owner, 21 Nov 2026: the long forms keep stopping). Every 30 min: any SX Shorts / Pilot render / Autopilot run of the last 8 hours that
 # failed or was cancelled is re-run once (failed jobs only). A run that fails twice is left alone and shows red in Actions.
 name: Autopilot watchdog
 on:
-  schedule: [{ cron: "*/30 * * * *" }]
+  # schedule removed 28 Dec 2026 (owner decision N16): the watchdog is retired; the workflow is also disabled in Actions.
   workflow_dispatch:
 permissions: { actions: write, contents: read }
 jobs:

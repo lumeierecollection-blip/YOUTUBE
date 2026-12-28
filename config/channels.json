@@ -2,7 +2,7 @@
   "version": "6.0.0",
   "system": "17-Channel YouTube Automation (cut from 50 per NICHE-AUDIT.md)",
   "rule": "Each channel has a UNIQUE niche and a genuinely distinct format, not just a distinct palette (NICHE-AUDIT.md Part 0.3). Every topic is unique across ALL channels. No repeats.",
-  "auto_publish": true,
+  "auto_publish": false,
   "publish_delay_hours": 1,
   "tts_engine": "edge-tts",
   "channels": [
