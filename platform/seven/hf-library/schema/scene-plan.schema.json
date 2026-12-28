@@ -678,187 +678,6 @@
       "front",
       "top"
      ]
-    },
-    "world": {
-     "type": "string",
-     "description": "world id: scenes with the same id visit one camera world (a return visit pulls it back into focus)"
-    },
-    "layers": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "required": [
-       "id"
-      ],
-      "properties": {
-       "id": {
-        "type": "string"
-       },
-       "depth": {
-        "type": "number",
-        "description": "parallax: 1 moves with the camera, <1 farther (slower), >1 nearer"
-       }
-      }
-     }
-    },
-    "items": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "required": [
-       "id",
-       "kind"
-      ],
-      "properties": {
-       "id": {
-        "type": "string"
-       },
-       "kind": {
-        "enum": [
-         "plate",
-         "photo",
-         "cutout",
-         "node",
-         "ring",
-         "clock",
-         "link",
-         "route",
-         "timeline",
-         "bars",
-         "counter",
-         "text",
-         "timer",
-         "stamp",
-         "slot"
-        ]
-       },
-       "layer": {
-        "type": "string"
-       }
-      }
-     }
-    },
-    "camera": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "properties": {
-       "at": {
-        "$ref": "#/$defs/anchor"
-       },
-       "dur": {
-        "type": "number"
-       },
-       "x": {
-        "type": "number"
-       },
-       "y": {
-        "type": "number"
-       },
-       "scale": {
-        "type": "number"
-       },
-       "rot": {
-        "type": "number"
-       },
-       "ease": {
-        "type": "string"
-       },
-       "focus": {
-        "type": "string"
-       },
-       "fit": {
-        "type": "array",
-        "items": {
-         "type": "string"
-        }
-       },
-       "blur": {
-        "type": "number"
-       }
-      }
-     }
-    },
-    "events": {
-     "type": "array",
-     "items": {
-      "type": "object",
-      "required": [
-       "kind",
-       "at"
-      ],
-      "properties": {
-       "kind": {
-        "enum": [
-         "show",
-         "ghost",
-         "hide",
-         "dim",
-         "light",
-         "unlight",
-         "draw",
-         "tick",
-         "pulse",
-         "count",
-         "type",
-         "rise",
-         "grow",
-         "stamp",
-         "strike",
-         "move",
-         "iris",
-         "plate_out",
-         "timer",
-         "rows"
-        ]
-       },
-       "at": {
-        "$ref": "#/$defs/anchor"
-       },
-       "target": {
-        "type": "string"
-       },
-       "sfx": {
-        "type": "string",
-        "description": "audio cue on this visible event (audio.sfx_bank key)"
-       }
-      }
-     }
-    },
-    "carry": {
-     "type": "object",
-     "required": [
-      "scene",
-      "to",
-      "at",
-      "dur"
-     ],
-     "properties": {
-      "scene": {
-       "type": "string"
-      },
-      "highlight": {
-       "type": "integer"
-      },
-      "to": {
-       "type": "string"
-      },
-      "at": {
-       "$ref": "#/$defs/anchor"
-      },
-      "dur": {
-       "type": "number"
-      },
-      "sfx": {
-       "type": "string"
-      }
-     }
-    },
-    "enter": {
-     "type": "object"
-    },
-    "exit": {
-     "type": "object"
     }
    },
    "allOf": [
@@ -1057,6 +876,204 @@
          "photo"
         ]
        }
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "world"
+       }
+      }
+     },
+     "then": {
+      "properties": {
+       "world": {
+        "type": "string",
+        "description": "world id: scenes with the same id visit one camera world (a return visit pulls it back into focus)"
+       },
+       "layers": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "id"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "depth": {
+           "type": "number",
+           "description": "parallax: 1 moves with the camera, <1 farther (slower), >1 nearer"
+          }
+         }
+        }
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "kind"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "enum": [
+            "plate",
+            "photo",
+            "cutout",
+            "node",
+            "ring",
+            "clock",
+            "link",
+            "route",
+            "timeline",
+            "bars",
+            "counter",
+            "text",
+            "timer",
+            "stamp",
+            "slot"
+           ]
+          },
+          "layer": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "camera": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "at": {
+           "$ref": "#/$defs/anchor"
+          },
+          "dur": {
+           "type": "number"
+          },
+          "x": {
+           "type": "number"
+          },
+          "y": {
+           "type": "number"
+          },
+          "scale": {
+           "type": "number"
+          },
+          "rot": {
+           "type": "number"
+          },
+          "ease": {
+           "type": "string"
+          },
+          "focus": {
+           "type": "string"
+          },
+          "fit": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "blur": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "events": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "kind",
+          "at"
+         ],
+         "properties": {
+          "kind": {
+           "enum": [
+            "show",
+            "ghost",
+            "hide",
+            "dim",
+            "light",
+            "unlight",
+            "draw",
+            "tick",
+            "pulse",
+            "count",
+            "type",
+            "rise",
+            "grow",
+            "stamp",
+            "strike",
+            "move",
+            "iris",
+            "plate_out",
+            "timer",
+            "rows"
+           ]
+          },
+          "at": {
+           "$ref": "#/$defs/anchor"
+          },
+          "target": {
+           "type": "string"
+          },
+          "sfx": {
+           "type": "string",
+           "description": "audio cue on this visible event (audio.sfx_bank key)"
+          }
+         }
+        }
+       },
+       "carry": {
+        "type": "object",
+        "required": [
+         "scene",
+         "to",
+         "at",
+         "dur"
+        ],
+        "properties": {
+         "scene": {
+          "type": "string"
+         },
+         "highlight": {
+          "type": "integer"
+         },
+         "to": {
+          "type": "string"
+         },
+         "at": {
+          "$ref": "#/$defs/anchor"
+         },
+         "dur": {
+          "type": "number"
+         },
+         "sfx": {
+          "type": "string"
+         }
+        }
+       },
+       "enter": {
+        "type": "object"
+       },
+       "exit": {
+        "type": "object"
+       }
+      },
+      "required": [
+       "items",
+       "camera"
       ]
      }
     }
