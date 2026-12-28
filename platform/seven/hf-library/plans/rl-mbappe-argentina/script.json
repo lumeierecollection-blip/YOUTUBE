@@ -1,2 +1,24 @@
-{"id": "rl-mbappe-argentina", "channel": "rival-lines", "title": "prep", "voice": {"engine": "kokoro", "model": "hexgrad/Kokoro-82M", "package": "kokoro==0.9.4", "lang_code": "b", "name": "bm_george", "speed": 1.0, "lead_s": 0.25, "gap_s": 0.22},
- "beats": [{"id": "s1", "text": "Prep run.", "claim": "none"}], "tail_s": 1.0, "max_total_s": 34.0}
+{
+ "id": "rl-mbappe-argentina",
+ "channel": "rival-lines",
+ "title": "prep",
+ "voice": {
+  "engine": "kokoro",
+  "model": "hexgrad/Kokoro-82M",
+  "package": "kokoro==0.9.4",
+  "lang_code": "b",
+  "name": "bm_george",
+  "speed": 1.0,
+  "lead_s": 0.25,
+  "gap_s": 0.22
+ },
+ "beats": [
+  {
+   "id": "s1",
+   "text": "This is a prep run that only fetches the logged events for the France and Argentina match.",
+   "claim": "none"
+  }
+ ],
+ "tail_s": 1.0,
+ "max_total_s": 34.0
+}
