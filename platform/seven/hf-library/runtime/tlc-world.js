@@ -201,7 +201,7 @@
           if (it.hand) { tl.set(el, { opacity: 1 }, a); tl.fromTo(it.hand, { rotation: 0 }, { rotation: 360 * (e.turns || 1), duration: e.dur || 0.8, ease: e.ease || "power2.inOut", immediateRender: false }, a);
             tl.fromTo(it.ticks, { opacity: 0 }, { opacity: 1, duration: 0.05, stagger: (e.dur || 0.8) / 12, immediateRender: false }, a); } }
         break;
-      case "tick": { const j = e.index; tl.fromTo(el.querySelectorAll(`[data-j="${j}"]`), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, a); break; }
+      case "tick": { const j = e.index; tl.fromTo([...el.querySelectorAll("[data-j]")].filter(x => +x.dataset.j === j), { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, a); break; }
       case "pulse": {  // dots travel along a drawn link while the system "runs"
         const n = e.count || 3, every = e.every || 0.9, until = e.until, len = it.path.getTotalLength();
         for (let j = 0; j < n; j++) {
@@ -219,7 +219,7 @@
       case "rows":  // the chart's frame first (labels and empty tracks), so the bars have somewhere to grow
         tl.set(el, { opacity: 1 }, a); it.rowsShown = true;
         tl.fromTo(el.querySelectorAll(".w-row"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12, ease: "power3.out", immediateRender: false }, a); break;
-      case "grow": { const row = el.querySelector(`.w-row[data-j="${e.row}"]`); tl.set(el, { opacity: 1 }, a);
+      case "grow": { const row = el.querySelectorAll(".w-row")[e.row]; tl.set(el, { opacity: 1 }, a);
         if (!it.rowsShown) tl.fromTo(row, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, a - 0.15);
         tl.fromTo(row.querySelector(".w-fill"), { scaleX: 0 }, { scaleX: 1, duration: e.dur || 0.7, ease: "power2.out", immediateRender: false }, a);
         tl.fromTo(row.querySelector(".w-bval"), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)", immediateRender: false }, a + (e.dur || 0.7) * 0.7); break; }
