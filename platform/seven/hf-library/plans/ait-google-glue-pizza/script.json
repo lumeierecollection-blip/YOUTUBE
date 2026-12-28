@@ -1,0 +1,26 @@
+{
+ "id": "ait-google-glue-pizza",
+ "channel": "ai-tested",
+ "title": "Why Did Google's AI Say to Put Glue on Pizza?",
+ "formula": "research/reference-library/ai-tested/shorts/FORMULA-FACELESS.md (counter-intuitive claim / why-question hook, result or implication ending) + platform/seven/SCRIPT-STANDARD.md + am-2026-12-28 BRIEF (hook in second one, payoff late, looping last line)",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "mode": "sentences",
+  "rates": ["+3%", "+6%"],
+  "pause_s": 0.25,
+  "max_speech_end_s": 31.4,
+  "hard_max_speech_end_s": 33.6,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {"id": "s0", "role": "hook: the strangest concrete fact", "text": "Google's AI told people to put glue in their pizza sauce.", "claim": "Google, 'AI Overviews: About last week' (Elizabeth Reid, VP Search, 30 May 2024): forum content led to 'less-than-helpful advice, like using glue to get cheese to stick to pizza'."},
+  {"id": "s1", "role": "who, what, when (the reported answer)", "text": "That was May 2024: AI Overviews suggested an eighth of a cup of non-toxic glue.", "claim": "AI Overview text as reported by Live Science (May 2024): 'You can also add about 1/8 cup of non-toxic glue to the sauce to give it more tackiness'. Date: Google blog of 30 May 2024 refers to 'last week'."},
+  {"id": "s2", "role": "escalation", "text": "Another told people to eat rocks.", "claim": "Google blog 30 May 2024 discusses the query 'How many rocks should I eat?' and the AI Overview that answered it from satirical content."},
+  {"id": "s3", "role": "the company's own account and fix", "text": "Google's VP of Search admitted errors, and cut back on satire and user-posted advice.", "claim": "Google blog 30 May 2024 (Elizabeth Reid, VP, Search): odd, inaccurate or unhelpful AI Overviews did show up; 'limited the inclusion of satire and humor content'; 'updated our systems to limit the use of user-generated content in responses that could offer misleading advice'."},
+  {"id": "s4", "role": "payoff setup: why rocks", "text": "Why rocks? Before the screenshots went viral, practically no one had asked.", "claim": "Google blog: 'Prior to these screenshots going viral, practically no one asked Google that question.'"},
+  {"id": "s5", "role": "payoff and loop back to the hook", "text": "So what it found was satire. The glue? Sarcasm from a forum.", "claim": "Google blog: there isn't much web content that seriously contemplates that question; satirical content on the topic was republished on a geological software provider's website; AI Overviews featured 'sarcastic or troll-y content from discussion forums' (glue on pizza)."}
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 35.0
+}

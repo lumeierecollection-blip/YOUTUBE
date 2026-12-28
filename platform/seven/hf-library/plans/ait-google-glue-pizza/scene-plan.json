@@ -1,0 +1,341 @@
+{
+ "id": "ait-google-glue-pizza",
+ "channel": "ai-tested",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "7 AM 2026-12-28 Short (owner brief: 'AI got it wrong' stories). Google AI Overviews, May 2024. No PDF exists for the primary source (a blog post), so no document scene: photo, quoted lines, diagrams, end card.",
+ "sources": [
+  {
+   "id": "google",
+   "title": "AI Overviews: About last week (Elizabeth Reid, VP, Search), Google The Keyword blog, 30 May 2024",
+   "url": "https://blog.google/products/search/ai-overviews-update-may-2024/",
+   "publisher": "Google",
+   "licence": "quoted for reporting (short quotes)"
+  },
+  {
+   "id": "livesci",
+   "title": "Google's AI tells users to add glue to their pizza, eat rocks and make chlorine gas (Ben Turner), Live Science, May 2024",
+   "url": "https://www.livescience.com/technology/artificial-intelligence/googles-ai-tells-users-to-add-glue-to-their-pizza-eat-rocks-and-make-chlorine-gas",
+   "publisher": "Live Science",
+   "licence": "quoted for reporting (short quote of the AI Overview text)"
+  },
+  {
+   "id": "commons",
+   "title": "Wikimedia Commons (pizza photo; licence re-read from the Commons API at build time)",
+   "url": "https://commons.wikimedia.org/",
+   "publisher": "Wikimedia Commons"
+  }
+ ],
+ "assets": {
+  "pizza": {
+   "kind": "commons",
+   "source": "commons",
+   "titles": [
+    "File:Pizza Margherita stu spivack.jpg"
+   ],
+   "search": "pizza margherita cheese",
+   "shows": "a pizza (illustration; not the AI's answer)"
+  }
+ },
+ "scenes": [
+  {
+   "id": "A",
+   "type": "photo_reveal",
+   "beats": [
+    "s0"
+   ],
+   "sources": [
+    "google",
+    "commons"
+   ],
+   "visual": "pizza photo, mask reveal and push; kicker and the question/answer lines",
+   "start": 0,
+   "end": "b:s1-0.1",
+   "image": "pizza",
+   "kicker": "Google Search · AI Overviews · May 2024",
+   "specs": [
+    "Question: getting cheese to stick",
+    "AI answer: glue in the sauce"
+   ]
+  },
+  {
+   "id": "B1",
+   "type": "kinetic_headline",
+   "beats": [
+    "s1"
+   ],
+   "sources": [
+    "google"
+   ],
+   "visual": "date and feature name rise",
+   "start": "b:s1-0.1",
+   "end": "w:suggested@s1-0.12",
+   "kicker": "GOOGLE SEARCH",
+   "lines": [
+    "MAY 2024:",
+    "AI OVERVIEWS"
+   ],
+   "sub": "AI-written answers shown at the top of results",
+   "y": 560
+  },
+  {
+   "id": "B2",
+   "type": "kinetic_headline",
+   "beats": [
+    "s1"
+   ],
+   "sources": [
+    "livesci"
+   ],
+   "visual": "the reported AI Overview text rises line by line",
+   "start": "w:suggested@s1-0.12",
+   "end": "b:s2-0.12",
+   "kicker": "AI OVERVIEW · AS REPORTED",
+   "lines": [
+    "“…add about",
+    "1/8 cup of",
+    "non-toxic glue”"
+   ],
+   "sub": "to the sauce “to give it more tackiness”",
+   "y": 470
+  },
+  {
+   "id": "C",
+   "type": "kinetic_headline",
+   "beats": [
+    "s2"
+   ],
+   "sources": [
+    "google"
+   ],
+   "visual": "second answer: eat rocks",
+   "start": "b:s2-0.12",
+   "end": "b:s3-0.15",
+   "kicker": "ANOTHER AI OVERVIEW",
+   "lines": [
+    "EAT",
+    "ROCKS"
+   ],
+   "sub": "Query discussed by Google: “How many rocks should I eat?”",
+   "y": 560
+  },
+  {
+   "id": "D",
+   "type": "system_diagram",
+   "beats": [
+    "s3"
+   ],
+   "sources": [
+    "google"
+   ],
+   "visual": "Google's own fixes as two layer cards, lit as spoken",
+   "start": "b:s3-0.15",
+   "end": "b:s4-0.3",
+   "layout": {
+    "y": 684,
+    "w": 452,
+    "gap": 32,
+    "panel": false
+   },
+   "connectors": false,
+   "labels": [
+    {
+     "text": "GOOGLE · “AI OVERVIEWS: ABOUT LAST WEEK” · 30 MAY 2024",
+     "x": 72,
+     "y": 470
+    },
+    {
+     "text": "ELIZABETH REID, VP, SEARCH",
+     "x": 72,
+     "y": 520
+    }
+   ],
+   "nodes": [
+    {
+     "label": "CHANGE 1",
+     "title": "Satire and humour",
+     "sub": "limited in AI Overviews"
+    },
+    {
+     "label": "CHANGE 2",
+     "title": "User-posted advice",
+     "sub": "limited where misleading"
+    }
+   ],
+   "states": [
+    {
+     "node": 0,
+     "state": "ghost",
+     "at": "b:s3"
+    },
+    {
+     "node": 1,
+     "state": "ghost",
+     "at": "b:s3+0.2"
+    },
+    {
+     "node": 0,
+     "state": "full",
+     "at": "w:satire@s3-0.2"
+    },
+    {
+     "node": 0,
+     "state": "lit",
+     "at": "w:satire@s3"
+    },
+    {
+     "node": 1,
+     "state": "full",
+     "at": "w:user@s3-0.2"
+    },
+    {
+     "node": 1,
+     "state": "lit",
+     "at": "w:user@s3"
+    }
+   ],
+   "note": {
+    "text": "Google: odd, inaccurate or unhelpful AI Overviews “certainly did show up”",
+    "at": "w:admitted@s3",
+    "x": 72
+   },
+   "drift": {
+    "from": "b:s3-0.15",
+    "until": "b:s4-0.3"
+   }
+  },
+  {
+   "id": "E",
+   "type": "system_diagram",
+   "beats": [
+    "s4",
+    "s5"
+   ],
+   "sources": [
+    "google"
+   ],
+   "visual": "why rocks: the question almost nobody asked -> the only pages were satire -> the answer",
+   "start": "b:s4-0.3",
+   "end": "end",
+   "layout": {
+    "y": 330,
+    "w": 280,
+    "gap": 48,
+    "panel": true
+   },
+   "nodes": [
+    {
+     "title": "The question",
+     "sub": "practically no one asked"
+    },
+    {
+     "title": "Pages found",
+     "sub": "satire, reposted"
+    },
+    {
+     "title": "AI Overview",
+     "sub": "“eat rocks”"
+    }
+   ],
+   "states": [
+    {
+     "node": 0,
+     "state": "show",
+     "at": "b:s4-0.1"
+    },
+    {
+     "node": 1,
+     "state": "ghost",
+     "at": "b:s4+0.2"
+    },
+    {
+     "node": 2,
+     "state": "ghost",
+     "at": "b:s4+0.4"
+    },
+    {
+     "node": 0,
+     "state": "lit",
+     "at": "w:practically@s4"
+    },
+    {
+     "node": 1,
+     "state": "full",
+     "at": "w:found@s5-0.2"
+    },
+    {
+     "node": 1,
+     "state": "lit",
+     "at": "w:satire@s5"
+    },
+    {
+     "node": 2,
+     "state": "full",
+     "at": "w:satire@s5:e"
+    }
+   ],
+   "pulse": [
+    {
+     "to": "below:0",
+     "at": "w:practically@s4"
+    },
+    {
+     "to": "out:0",
+     "at": "w:asked@s4",
+     "dur": 0.4
+    },
+    {
+     "to": "in:1",
+     "at": "w:found@s5-0.3",
+     "dur": 0.3
+    },
+    {
+     "to": "out:1",
+     "at": "w:satire@s5",
+     "dur": 0.35
+    },
+    {
+     "to": "in:2",
+     "at": "w:satire@s5:e",
+     "dur": 0.3,
+     "hide": true
+    }
+   ],
+   "note": {
+    "text": "Satire on the topic was republished on a geological software provider's website (Google, 30 May 2024)",
+    "at": "w:satire@s5",
+    "x": 72
+   },
+   "drift": {
+    "from": "b:s4-0.3",
+    "until": "end"
+   }
+  },
+  {
+   "id": "F",
+   "type": "end_card",
+   "beats": [
+    "s5"
+   ],
+   "sources": [
+    "google",
+    "livesci"
+   ],
+   "visual": "the glue answer tied back to the hook",
+   "start": "w:glue@s5-0.3",
+   "end": "end",
+   "hook": {
+    "text": "Google's AI: put glue in the pizza sauce",
+    "at": "w:glue@s5-0.2"
+   },
+   "line": {
+    "html": "The glue? <span class=\"acc\">Sarcasm from a forum.</span>",
+    "at": "w:sarcasm@s5-0.1"
+   },
+   "source": {
+    "text": "Source: Google, “AI Overviews: About last week” (E. Reid, 30 May 2024). AI Overview text as reported by Live Science. Photo: Wikimedia Commons.",
+    "at": "w:forum@s5"
+   }
+  }
+ ]
+}
