@@ -9,6 +9,8 @@ on:
       - "claude/preview-**"
       # Seven-channel first batch (owner's master prompt, 2026-12-27): outputs leave the runner only SEALED (seven-data).
       - "seven/red-space-facts-*"
+      # 7 AM SAST Short for Mon 2026-12-28 (Wow! signal), same Red Space Facts route; sealed to seven-data. No schedule.
+      - "seven/am-2026-12-28-rsf"
 
 concurrency:
   group: preview-${{ github.ref_name }}
@@ -38,7 +40,7 @@ jobs:
         id: channel
         run: |
           key=$(node -e "
-            const b = process.env.GITHUB_REF_NAME.replace(/^preview\//, '').replace(/^claude\/preview-/, '').replace(/^seven\//, '');
+            const b = process.env.GITHUB_REF_NAME.replace(/^preview\//, '').replace(/^claude\/preview-/, '').replace(/^seven\//, '').replace(/^am-\d{4}-\d{2}-\d{2}-rsf$/, 'red-space-facts');
             const keys = [...require('./config/channel-registry.json').channels.map((c) => c.key), '_smoke', '_script-engine'];
             const k = keys.find((x) => b === x || b.startsWith(x + '-') || b.startsWith(x + '/'));
             if (!k) { console.error('no channel in branch ' + b); process.exit(1); }
@@ -285,7 +287,7 @@ jobs:
           rsync -a --exclude '.*' --exclude '*.job.json' --exclude 'vo-*.mp3' "$src/" "$O/"
           echo "{\"run_id\": \"${{ github.run_id }}\", \"sha\": \"${GITHUB_SHA}\", \"branch\": \"${GITHUB_REF_NAME}\"}" > "$O/run.json"
           find "$O" -type f | sed "s|$O/||" | sort
-          ID=$(echo "${GITHUB_REF_NAME}" | sed 's|^seven/||'); case "$ID" in red-space-facts-s1) ID=RSF-S1;; esac
+          ID=$(echo "${GITHUB_REF_NAME}" | sed 's|^seven/||'); case "$ID" in red-space-facts-s1) ID=RSF-S1;; am-2026-12-28-rsf) ID=RSF-AM-2026-12-28;; esac
           bash platform/seven/seal.sh "$O" work/sealed "$ID"
           bash platform/seven/publish-data.sh work/sealed "rsf/$ID/${{ github.run_id }}" "seven: $ID run ${{ github.run_id }} (sealed)"
       - uses: actions/upload-artifact@v4

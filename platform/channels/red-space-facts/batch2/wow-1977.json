@@ -1,0 +1,246 @@
+{
+  "slug": "wow-1977",
+  "production_id": "RSF-AM-2026-12-28",
+  "composition": "RedSpaceWow",
+  "topic": "The Wow! signal: 15 August 1977, Big Ear radio telescope (Ohio State)",
+  "format": "short",
+  "target_seconds": 28,
+  "max_seconds": 34.5,
+  "narration_provisional": true,
+  "loudnorm": true,
+  "technical_gates": true,
+  "textures": false,
+  "thumbnails": [
+    {
+      "composition": "RedSpaceWowThumb",
+      "file": "thumbnail.jpg"
+    },
+    {
+      "composition": "RedSpaceWowThumbV",
+      "file": "thumbnail-vertical.jpg"
+    }
+  ],
+  "style_basis": "Mystery hook on frame one (the word 'Wow!' beside a still-unexplained signal), one fact per sentence, the six printout characters turned into a bar chart of their real values, the 72-second beam sweep and the hydrogen-line frequency drawn as honest diagrams, the 2024 natural explanation held back to the last seconds and labelled a proposal, and a last line that runs back into the first word. SOLSYS (an orbit kit) does not fit a radio-signal topic, so the same channel look (palette, type, chips, captions, starfield) carries diagrams drawn from Ehman's published data. Voice only.",
+  "title": "Why Did an Astronomer Write 'Wow!' on This Printout?",
+  "description": "On 15 August 1977, Ohio State's Big Ear radio telescope recorded a narrowband radio signal that astronomer Jerry Ehman circled on the printout ('6EQUJ5') and marked 'Wow!'. Each character is the signal's strength above the background noise; the peak 'U' means about 30 times stronger. It rose and fell over about 72 seconds, the time Big Ear's fixed beam took to sweep past one point in the sky as Earth turned, and it sat near hydrogen's 1420 MHz line. Searches since, at Big Ear, the VLA and other telescopes, have never found it again. In 2024 a team proposed a natural cause: a cold hydrogen cloud briefly brightened by a strong burst such as a magnetar flare. It is a proposal, not a confirmed answer.\n\nSources: J. Ehman, 'The Big Ear Wow! Signal: What We Know and Don't Know About It After 30 Years' (bigear.org); SETI Institute, 'The WOW! Signal' and 'Happy Birthday WOW!' (S. Shostak, 2017); R. Gray & K. Marvel, 'A VLA Search for the Ohio State Wow', ApJ 546 (2001); A. Méndez, K. Ortiz Ceballos, J. Zuluaga, 'Arecibo Wow! I: An Astrophysical Explanation for the Wow! Signal', arXiv:2408.08513 (2024); Méndez et al., 'Arecibo Wow! II', arXiv:2508.10657 (2025).\nVisuals: the printout is redrawn as a diagram (not the original scan); charts drawn from Ehman's published values; background stars illustrative. Not reviewed or endorsed by Ohio State, NAAPO or the SETI Institute.\n\n#space #wowsignal #seti #astronomy #shorts",
+  "tags": [
+    "Wow signal",
+    "Wow! signal 1977",
+    "Big Ear telescope",
+    "SETI",
+    "6EQUJ5",
+    "hydrogen line",
+    "radio astronomy",
+    "space mystery",
+    "magnetar",
+    "Red Space Facts"
+  ],
+  "sources": [
+    {
+      "source_id": "ehman-30th",
+      "title": "The Big Ear Wow! Signal: What We Know and Don't Know About It After 30 Years",
+      "publisher": "Jerry R. Ehman, Big Ear Radio Observatory (bigear.org)",
+      "url": "http://www.bigear.org/Wow30th/wow30th.htm",
+      "read": "2026-12-28"
+    },
+    {
+      "source_id": "seti-wow",
+      "title": "The WOW! Signal",
+      "publisher": "SETI Institute",
+      "url": "https://www.seti.org/wow-signal",
+      "read": "2026-12-28"
+    },
+    {
+      "source_id": "seti-bday",
+      "title": "Happy Birthday WOW!",
+      "publisher": "SETI Institute (Seth Shostak)",
+      "url": "https://seti.org/happy-birthday-wow",
+      "published": "2017-08-15",
+      "read": "2026-12-28"
+    },
+    {
+      "source_id": "gray-marvel-2001",
+      "title": "A VLA Search for the Ohio State 'Wow'",
+      "publisher": "R. Gray, K. Marvel, The Astrophysical Journal 546, 1171-1177 (2001)",
+      "url": "https://technosearch.seti.org/wp-content/uploads/node/3761.html",
+      "published": "2001-01-10",
+      "read": "2026-12-28"
+    },
+    {
+      "source_id": "arecibo-wow-1",
+      "title": "Arecibo Wow! I: An Astrophysical Explanation for the Wow! Signal",
+      "publisher": "A. Méndez, K. Ortiz Ceballos, J. I. Zuluaga (arXiv preprint)",
+      "url": "https://arxiv.org/abs/2408.08513",
+      "published": "2024-08-16 (v2 2024-09-11)",
+      "read": "2026-12-28"
+    },
+    {
+      "source_id": "arecibo-wow-2",
+      "title": "Arecibo Wow! II: Revised Properties of the Wow! Signal from Archival Ohio SETI Data",
+      "publisher": "A. Méndez et al. (arXiv preprint)",
+      "url": "https://arxiv.org/abs/2508.10657",
+      "published": "2025-08-14",
+      "read": "2026-12-28"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "w01",
+      "claim": "The signal reached Big Ear on 15 August 1977 (about 11:16 p.m. EDT).",
+      "source_id": "ehman-30th",
+      "source_url": "http://www.bigear.org/Wow30th/wow30th.htm",
+      "excerpt": "entered the receiver of the Big Ear radio telescope at about 11:16 p.m. Eastern Daylight Savings Time on August 15, 1977",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "SETI Institute: 'Monday, August 15, 1977'."
+    },
+    {
+      "claim_id": "w02",
+      "claim": "Ehman circled the characters on the printout and wrote 'Wow!' beside them.",
+      "source_id": "ehman-30th",
+      "source_url": "http://www.bigear.org/Wow30th/wow30th.htm",
+      "excerpt": "wrote the notation \"Wow!\" in the left margin of the computer printout opposite them",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "The video redraws the six characters and the note as a diagram; it does not reproduce the scan."
+    },
+    {
+      "claim_id": "w03",
+      "claim": "No confirmed explanation exists; it has not been seen a second time.",
+      "source_id": "seti-wow",
+      "source_url": "https://www.seti.org/wow-signal",
+      "excerpt": "has not been seen a second time ... Efforts to re-observe it afterwards with other telescopes have been unsuccessful",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "The 2024 natural explanation is a proposal (w08), not a confirmation."
+    },
+    {
+      "claim_id": "w04",
+      "claim": "Each character is the signal's strength above the background noise; 6EQUJ5 = 6, 14, 26, 30, 19, 5; the peak U means about 30 times stronger than the background noise.",
+      "source_id": "ehman-30th",
+      "source_url": "http://www.bigear.org/Wow30th/wow30th.htm",
+      "excerpt": "The strongest intensity received (\"U\") means that the signal was 30.5 +/- 0.5 times stronger than the background noise.",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Coding: 1-9 as digits, then A=10, B=11 ... so E=14, Q=26, U=30, J=19. The bar values on screen are the lower bound of each band."
+    },
+    {
+      "claim_id": "w05",
+      "claim": "It lasted about 72 seconds: Big Ear's fixed beam swept past any one point in the sky in that time as Earth turned; six readings.",
+      "source_id": "ehman-30th",
+      "source_url": "http://www.bigear.org/Wow30th/wow30th.htm",
+      "excerpt": "The signal lasted about 72 seconds, because we had 6 data points (6EQUJ5).",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Big Ear relied on Earth's rotation to scan; a source fixed in the sky rises and falls over the 72-s beam crossing, which matches the readings. SETI Institute: 'lasted just over a minute'."
+    },
+    {
+      "claim_id": "w06",
+      "claim": "Its frequency was near hydrogen's 1420 MHz line (Ehman: 1420.4556 +/- 0.005 MHz; 2025 re-analysis: 1420.726 MHz).",
+      "source_id": "ehman-30th",
+      "source_url": "http://www.bigear.org/Wow30th/wow30th.htm",
+      "excerpt": "the frequency of observation of the Wow! source was 1420.4556 +/- 0.005 MHz",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Hydrogen line 1420.4058 MHz. Arecibo Wow! II (arXiv 2508.10657, 2025) revises the frequency to 1420.726 +/- 0.005 MHz; both are shown as markers, the narration says only 'near 1,420 megahertz'."
+    },
+    {
+      "claim_id": "w07",
+      "claim": "Searches at Big Ear and later with the VLA and other telescopes did not find it again.",
+      "source_id": "gray-marvel-2001",
+      "source_url": "https://technosearch.seti.org/wp-content/uploads/node/3761.html",
+      "excerpt": "A VLA Search for the Ohio State 'Wow'",
+      "confidence": "high",
+      "editorial_status": "observation",
+      "context": "Ehman (30th report): checked 'if the signal returned on subsequent days — it didn't'. SETI Institute: re-observation with other telescopes 'unsuccessful'."
+    },
+    {
+      "claim_id": "w08",
+      "claim": "In 2024 a team proposed that a cold hydrogen cloud, briefly brightened by a strong transient such as a magnetar flare, produced the signal. A proposal, not settled.",
+      "source_id": "arecibo-wow-1",
+      "source_url": "https://arxiv.org/abs/2408.08513",
+      "excerpt": "Arecibo Wow! I: An Astrophysical Explanation for the Wow! Signal (Méndez, Ortiz Ceballos, Zuluaga, 2024)",
+      "confidence": "medium",
+      "editorial_status": "hypothetical",
+      "context": "Abstract: a transient event such as a magnetar flare briefly brightened hydrogen in a cold cloud. Arecibo Wow! II (2025) gives 'additional support' for an astrophysical origin but does not confirm it. Shown under a HYPOTHETICAL chip."
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Wow, an astronomer wrote in 1977, beside a space signal no one can explain.",
+      "treatment": "Printout redrawn + hook",
+      "visual_objective": "Redrawn printout column 6-E-Q-U-J-5; red ring draws itself round it and 'Wow!' is written in the margin; hook text '\"WOW!\" 1977 / STILL UNEXPLAINED'.",
+      "claim_ids": [
+        "w01",
+        "w02",
+        "w03"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Each character is its strength, and U is thirty times the noise.",
+      "treatment": "Characters become a bar chart",
+      "visual_objective": "Six bars grow to 6, 14, 26, 30, 19, 5 with their characters underneath; U bar in red with '30x the background noise'.",
+      "claim_ids": [
+        "w04"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "narration": "It lasted 72 seconds, one sweep of the beam.",
+      "treatment": "Beam sweep diagram",
+      "visual_objective": "Fixed beam footprint; a point in the sky drifts through it as Earth turns; clock counts 0-72 s; the bars light one by one as the point crosses.",
+      "claim_ids": [
+        "w05"
+      ]
+    },
+    {
+      "scene_id": "s4",
+      "narration": "It sat near hydrogen's frequency, 1,420 megahertz.",
+      "treatment": "Frequency ruler",
+      "visual_objective": "Ruler 1420.2-1420.9 MHz; hydrogen line marked; Ehman's 1420.456 spike and the 2025 re-analysis 1420.726 marker.",
+      "claim_ids": [
+        "w06"
+      ]
+    },
+    {
+      "scene_id": "s5",
+      "narration": "It never came back.",
+      "treatment": "Search list",
+      "visual_objective": "Target rings pinging on the same patch of sky; rows 'Big Ear, days after', 'VLA (Gray & Marvel 2001)', 'other telescopes', each crossed 'no repeat'.",
+      "claim_ids": [
+        "w07"
+      ]
+    },
+    {
+      "scene_id": "s6",
+      "narration": "In 2024, a team proposed a hydrogen cloud lit up by a magnetar flare.",
+      "treatment": "Proposal diagram (HYPOTHETICAL)",
+      "visual_objective": "Magnetar flashes, ring reaches a cold hydrogen cloud which brightens and sends a narrow pulse toward Earth; HYPOTHETICAL chip naming the 2024 preprint.",
+      "claim_ids": [
+        "w08"
+      ]
+    },
+    {
+      "scene_id": "s7",
+      "narration": "Until it's heard again, it's just a printout that says...",
+      "treatment": "Printout again (loop)",
+      "visual_objective": "Back to the redrawn printout; ring complete; 'Wow!' rewritten at the very end so the loop runs into the first word.",
+      "claim_ids": [
+        "w02",
+        "w03"
+      ]
+    }
+  ],
+  "voice_lock": {
+    "engine": "gemini",
+    "voice": "Charon",
+    "model": "gemini-3.1-flash-tts-preview",
+    "text": "script only, no style note",
+    "max_extra_ratio": 1.2,
+    "fallback": "none (fail)",
+    "why": "Same voice and model as the approved RSF-S1 narration; issue #39 showed Gemini speaks any style text aloud."
+  },
+  "snap_sentences_to_pauses": true
+}

@@ -231,7 +231,8 @@ async function one({ tools, slug, drone }) {
 export default async function batch2({ tools }) {
   const { order } = JSON.parse(readFileSync(join(here, "batch2", "batch.json"), "utf8"));
   tools.stage("research_complete", "ok", { shorts: order.length });
-  const needTextures = order.some((slug) => !JSON.parse(readFileSync(join(here, "batch2", `${slug}.json`), "utf8")).solsys);
+  // A Short drawn only from diagrams (sample.textures === false) needs no planet textures either.
+  const needTextures = order.some((slug) => { const x = JSON.parse(readFileSync(join(here, "batch2", `${slug}.json`), "utf8")); return !x.solsys && x.textures !== false; });
   console.log(`batch2: ${order.join(", ")}; textures ${needTextures ? "needed" : "not needed"}`);
   const { drone } = prepareAssets(tools, needTextures);
   console.log("batch2: assets ready");

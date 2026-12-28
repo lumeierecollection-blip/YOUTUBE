@@ -11,6 +11,7 @@ import channel from "../../../../../platform/channels/red-space-facts/channel.js
 import figures from "../../../../../platform/channels/red-space-facts/figures.json";
 import { batch2Compositions } from "./batch2.jsx";
 import { apophisCompositions } from "./apophis.jsx";
+import { wowCompositions } from "./wow.jsx";
 import { P, W, H, R_EQ, OBLIQUITY, OBLATE, Rig, SaturnSystem, SunLight, Stars, fieldLine, project, satWorld, useImageTexture, rand } from "./three-kit.jsx";
 
 const { fontFamily: DISPLAY } = loadGrotesk("normal", { weights: ["500", "700"], subsets: ["latin"] });
@@ -355,5 +356,6 @@ const defaultNarration = {
 export const compositions = [
   ...batch2Compositions,
   ...apophisCompositions,
+  ...wowCompositions,
   { id: "RedSpaceSaturnShort", component: Short, durationInFrames: 850, fps: 30, width: 1080, height: 1920, defaultProps: { scenes: defaultScenes, narration: defaultNarration } },
 ];
