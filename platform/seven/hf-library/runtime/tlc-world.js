@@ -145,7 +145,7 @@
       if (it.kind === "photo" || it.kind === "node" || it.r) { o.x = it.x; o.y = it.y; } else { const b = bbox(it); o.x = b.x + b.w / 2; o.y = b.y + b.h / 2; } }
     if (k.fit) { const bs = k.fit.map(id => bbox(Wd.items[id]));
       const u = HF.union(bs, k.pad != null ? k.pad : 60); o.x = u.x + u.w / 2; o.y = u.y + u.h / 2;
-      o.scale = Math.min(k.max_scale || 2, (k.view_w || 940) / u.w, (k.view_h || 1220) / u.h); }
+      o.scale = Math.min(k.max_scale || 2, (k.view_w || L.tlc.view_w || 940) / u.w, (k.view_h || L.tlc.view_h || 1220) / u.h); }
     if (k.dx) o.x += k.dx; if (k.dy) o.y += k.dy; if (k.zoom) o.scale *= k.zoom;  // zoom: a slow push relative to the last key
     return o;
   }
@@ -284,8 +284,11 @@
     if (!Wd.ref) Wd.ref = { ...Wd.keys[0].state };
     // entry: first visit cuts or rises in; a return visit pulls the world back into focus (the document blurs away over it)
     const ent = s.enter || (first ? { kind: "cut" } : { kind: "focus", dur: 0.7 });
-    if (ent.kind === "cut") tl.set(Wd.el, { opacity: 1, filter: "none" }, s.start);
-    else tl.fromTo(Wd.el, { opacity: 0, scale: 1.06, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: ent.dur || 0.7, ease: "power2.out", immediateRender: false }, s.start);
+    // issue #56 (#58 finding 1): after a document shot the page leaves FIRST and the world focuses in only once it is gone, so the
+    // filing never ghosts under the world (the carried line, if any, stays on top through the gap). Opt out with enter.overlap.
+    const afterDoc = T.P.lastType === "document" && !ent.overlap ? (s.leave_doc_dur || 0.55) * 0.92 : 0;
+    if (ent.kind === "cut") tl.set(Wd.el, { opacity: 1, filter: "none" }, s.start + afterDoc);
+    else tl.fromTo(Wd.el, { opacity: 0, scale: 1.06, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: ent.dur || 0.7, ease: "power2.out", immediateRender: false }, s.start + afterDoc);
     // the document world (#camwrap) gives way when a world scene starts after a document shot
     if (T.P.lastType === "document") { tl.to("#camwrap", { opacity: 0, scale: 0.94, filter: "blur(12px)", transformOrigin: "50% 45%", duration: s.leave_doc_dur || 0.55, ease: "power2.in" }, s.start); T.cutSource(s.start); }
     if (s.carry) carry(Wd, s, s.carry);

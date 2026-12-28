@@ -1,0 +1,96 @@
+{
+ "id": "tlc-lf-attention-c4",
+ "channel": "the-last-clause",
+ "format": "long",
+ "title": "How Your Attention Became a Business, part 4 of 7: Chapter 3: What the companies chose to count",
+ "formula": "TLC long-form pilot (issue #56): cold-open claim, familiar situation, system underneath, framework, evidence, connections, escalation, counterargument, verdict. Labels: FACT / OFFICIAL / INTERP / SCENARIO.",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "sentences",
+  "pause_s": 0.32,
+  "lead_s": 1.7,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "INTERP",
+   "text": "The important choices in this system are not secret. Some of them were announced.",
+   "claim": "[INTERP] Framing; S8 and S9 are public announcements.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b2",
+   "role": "OFFICIAL",
+   "text": "In 2012, YouTube explained that its discovery features had been designed to drive views.",
+   "claim": "[OFFICIAL] S8: YouTube Official Blog, 10 Aug 2012.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "b3",
+   "role": "OFFICIAL",
+   "text": "That, it said, rewarded videos that were successful at attracting clicks, rather than the videos that actually kept viewers engaged.",
+   "claim": "[OFFICIAL] S8: verbatim.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b4",
+   "role": "OFFICIAL",
+   "text": "So it changed the target. Watch time became the signal.",
+   "claim": "[OFFICIAL] S8: changed to surface videos viewers 'actually watch' (title: Why We Focus on Watch Time).",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b5",
+   "role": "OFFICIAL",
+   "text": "In January 2018, Facebook announced it would prioritize posts that spark conversations and meaningful interactions between people.",
+   "claim": "[OFFICIAL] S9: Meta Newsroom, 11 Jan 2018, verbatim.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b6",
+   "role": "OFFICIAL",
+   "text": "It warned that pages might see their reach and video watch time decrease.",
+   "claim": "[OFFICIAL] S9: 'Pages may see their reach, video watch time and referral traffic decrease'.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b7",
+   "role": "INTERP",
+   "text": "Neither decision is sinister on its face. Both describe a company choosing what to count. But what a system counts is what it learns to produce more of.",
+   "claim": "[INTERP] Interpretation.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b8",
+   "role": "INTERP",
+   "text": "And this is not one company's habit. Google runs a version of the same loop at even larger scale.",
+   "claim": "[INTERP] Interpretation; S7.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b9",
+   "role": "FACT",
+   "text": "In the last three months of 2024, Google's advertising brought in seventy-two billion dollars. Fifty-four billion from Search, ten and a half billion from YouTube, and nearly eight billion from its ad network.",
+   "claim": "[FACT] S7: Alphabet Q4 2024 release: Google advertising $72,461M (Search $54,034M, YouTube ads $10,473M, Network $7,954M); strings checked in the PDF on the runner.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b9a",
+   "role": "INTERP",
+   "text": "The platform that decided watch time was the signal now brings in more than ten billion dollars of ads in a single quarter.",
+   "claim": "[INTERP] Connection of S8 (YouTube chose watch time, 2012) with S7 (YouTube ads $10,473M in Q4 2024).",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b10",
+   "role": "FACT",
+   "text": "Across the whole year, Alphabet's revenue was three hundred and fifty billion dollars.",
+   "claim": "[FACT] S7: total revenues $350,018M (checked on the runner)."
+  }
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 200.0
+}

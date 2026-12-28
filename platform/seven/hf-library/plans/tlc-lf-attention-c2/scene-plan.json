@@ -1,0 +1,60 @@
+{
+ "id": "tlc-lf-attention-c2",
+ "channel": "the-last-clause",
+ "layout": "landscape",
+ "script": "script.json",
+ "longform": {
+  "id": "tlc-lf-attention",
+  "chapter": 2,
+  "of": 7
+ },
+ "note": "Issue #56 long-form pilot 'How Your Attention Became a Business', chapter file 2 of 7 (rendered as its own job, then joined). Not for upload.",
+ "sources": [
+  {
+   "id": "tenk",
+   "title": "Meta Platforms, Inc. Form 10-K for the fiscal year ended 31 Dec 2024 (annual report PDF): Item 1A p.19; revenue table p.74",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
+   "publisher": "Meta Platforms, Inc. (investor relations)",
+   "licence": "Company SEC filing (public record), shown and quoted for reporting",
+   "accessed": "2026-12-28"
+  },
+  {
+   "id": "photo",
+   "title": "Illustrative photo from Wikimedia Commons (title, author and licence re-read from the Commons API at build time; see provenance.json)",
+   "url": "https://commons.wikimedia.org/",
+   "publisher": "Wikimedia Commons",
+   "licence": "Free licence re-read at build time (CC0 / CC BY / CC BY-SA / PD only)"
+  }
+ ],
+ "assets": {
+  "tenk": {
+   "kind": "pdf",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
+   "source": "tenk",
+   "title": "Meta 10-K FY2024 (annual report)",
+   "creator": "Meta Platforms, Inc.",
+   "licence": "Company SEC filing (public record), shown for reporting",
+   "zoom": 3
+  }
+ },
+ "phrases": {},
+ "checks": [],
+ "captions": {
+  "keywords": [],
+  "max_words": 3,
+  "backing": true
+ },
+ "chrome": {
+  "mark": "THE LAST CLAUSE"
+ },
+ "scenes": [
+  {
+   "id": "card",
+   "type": "kinetic_headline",
+   "start": 0,
+   "lines": [
+    "PREP"
+   ]
+  }
+ ]
+}

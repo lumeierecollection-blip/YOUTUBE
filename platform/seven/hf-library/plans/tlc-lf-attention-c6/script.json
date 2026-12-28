@@ -1,0 +1,68 @@
+{
+ "id": "tlc-lf-attention-c6",
+ "channel": "the-last-clause",
+ "format": "long",
+ "title": "How Your Attention Became a Business, part 6 of 7: Chapter 5: What the evidence does not show",
+ "formula": "TLC long-form pilot (issue #56): cold-open claim, familiar situation, system underneath, framework, evidence, connections, escalation, counterargument, verdict. Labels: FACT / OFFICIAL / INTERP / SCENARIO.",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "sentences",
+  "pause_s": 0.32,
+  "lead_s": 1.7,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "INTERP",
+   "text": "But the strongest version of this story, that the algorithm alone is driving people apart, does not hold up so cleanly.",
+   "claim": "[INTERP] Framing of S12.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b2",
+   "role": "FACT",
+   "text": "During the 2020 United States election campaign, researchers working with Meta moved consenting users on Facebook and Instagram to a time-ordered feed for three months.",
+   "claim": "[FACT] S12: Guess et al. (2023), Science 381:398-404 (abstract read).",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b3",
+   "role": "FACT",
+   "text": "Their time on the platforms dropped substantially.",
+   "claim": "[FACT] S12: 'substantially decreased the time they spent on the platforms'.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b4",
+   "role": "FACT",
+   "text": "What they saw changed: more political and untrustworthy content, and on Facebook, less uncivil content.",
+   "claim": "[FACT] S12.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b5",
+   "role": "FACT",
+   "text": "But their levels of polarization did not change significantly over that period.",
+   "claim": "[FACT] S12: 'did not significantly alter levels of issue polarization, affective polarization'.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b6",
+   "role": "INTERP",
+   "text": "So two things are true at once. Ranking clearly changes what you see, and how long you stay.",
+   "claim": "[INTERP] Interpretation of S10/S12.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b7",
+   "role": "INTERP",
+   "text": "Whether it changes what you believe, over a few months, is much less certain. Anyone who tells you the answer is simple is selling something too.",
+   "claim": "[INTERP] Interpretation (unresolved)."
+  }
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 200.0
+}

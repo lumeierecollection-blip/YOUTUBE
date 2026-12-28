@@ -1,0 +1,110 @@
+{
+ "id": "tlc-lf-attention-c3",
+ "channel": "the-last-clause",
+ "format": "long",
+ "title": "How Your Attention Became a Business, part 3 of 7: Chapter 2: How a minute becomes revenue",
+ "formula": "TLC long-form pilot (issue #56): cold-open claim, familiar situation, system underneath, framework, evidence, connections, escalation, counterargument, verdict. Labels: FACT / OFFICIAL / INTERP / SCENARIO.",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "sentences",
+  "pause_s": 0.32,
+  "lead_s": 1.7,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "INTERP",
+   "text": "Follow one minute through the system.",
+   "claim": "[INTERP] Framework line.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b1a",
+   "role": "FACT",
+   "text": "Every day in December 2024, on average, three point three five billion people used at least one of Meta's apps.",
+   "claim": "[FACT] S5: Family daily active people 3.35 billion on average, December 2024 (Q4/FY2024 release; checked on the runner).",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b2",
+   "role": "OFFICIAL",
+   "text": "First, you open the app. The feed is not in the order things were posted. It is ranked.",
+   "claim": "[OFFICIAL] S13: Meta, 29 Jun 2023: AI systems predict how valuable content is to you 'so we can show it to you sooner'.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b3",
+   "role": "OFFICIAL",
+   "text": "Meta says its AI systems predict how valuable a piece of content might be to you, so it can show it to you sooner.",
+   "claim": "[OFFICIAL] S13: verbatim paraphrase of 'Our AI systems predict how valuable a piece of content might be to you, so we can show it to you sooner.'",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b4",
+   "role": "SCENARIO",
+   "text": "Second, you engage. You stop on a video, you like a post, you comment.",
+   "claim": "[SCENARIO] Illustrative actions.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b5",
+   "role": "OFFICIAL",
+   "text": "Meta's own filing names time spent on its products as part of the engagement its advertising depends on.",
+   "claim": "[OFFICIAL] S3: 10-K FY2024 p.19 'decreases in user engagement, including time spent on our products' (located in the PDF on the runner).",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b6",
+   "role": "INTERP",
+   "text": "Third, that engagement creates room for ads. More time in the feed means more places an ad can appear.",
+   "claim": "[INTERP] Interpretation; paired with S6 (impressions).",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b7",
+   "role": "FACT",
+   "text": "In 2024, Meta showed eleven percent more ads than the year before, and the average price of each ad rose ten percent.",
+   "claim": "[FACT] S6: Q4/FY2024 release p.1 'Ad impressions ... increased by 6% and 11%' and 'Average price per ad increased by 14% and 10%' (full year = second figure; checked on the runner).",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b7a",
+   "role": "FACT",
+   "text": "In the last three months of the year alone, the average price per ad rose fourteen percent.",
+   "claim": "[FACT] S6: Q4 2024 average price per ad +14% (release p.1, checked on the runner).",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b8",
+   "role": "OFFICIAL",
+   "text": "Fourth, advertisers compete for that space. Google says that every time an ad appears, it goes through an auction, decided by a combination of the bid and the quality of the ad.",
+   "claim": "[OFFICIAL] S14: Google Ads Help 'The ad auction': 'Every time an ad appears, it goes through what we call the ad auction'; 'Ad Rank, a combination of bid amount, the quality of your ads and landing page'.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b9",
+   "role": "INTERP",
+   "text": "The better a platform can predict who will respond, the more each slot is worth.",
+   "claim": "[INTERP] Interpretation of S6 (price per ad rose) and S14.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b10",
+   "role": "INTERP",
+   "text": "And fifth, the money funds better prediction, which ranks the next feed.",
+   "claim": "[INTERP] Framework (interpretation).",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b11",
+   "role": "INTERP",
+   "text": "Attention becomes data. Data becomes ad space. Ad space becomes revenue. Revenue builds a better ranking system. And the loop starts again.",
+   "claim": "[INTERP] The channel's framework: interpretation of S2-S6, S13, S14."
+  }
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 200.0
+}

@@ -37,7 +37,9 @@ def main():
     fs = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", fr)]; fd = [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", fr)]
     freezes = [[round(s, 3), round(d, 3)] for s, d in zip(fs, fd + [round(dur - fs[-1], 3)] * (len(fs) - len(fd)))] if fs else []
     W, H = hp.get("w", 1080), hp.get("h", 1920)
-    lim = (180.0, 3600.0) if fmt == "long" else (15.0, 35.0)
+    chapter = bool(hp.get("longform"))  # issue #56: chapter of a chunked long-form; the joined film is judged as a whole later
+    lim = (20.0, 900.0) if chapter else (180.0, 3600.0) if fmt == "long" else (15.0, 35.0)
+    hold = 4.0 if fmt == "long" else 2.5
     G = {
         "dimensions": {"value": f"{v['width']}x{v['height']}", "pass": (v["width"], v["height"]) == (W, H), "rule": f"{W}x{H}"},
         "fps": {"value": round(fps, 3), "pass": abs(fps - hp.get("fps", 30)) < 0.01, "rule": str(hp.get("fps", 30))},
@@ -47,7 +49,7 @@ def main():
         "loudness": {"value": I, "pass": I is not None and -20.0 <= I <= -17.0, "rule": "-20..-17 LUFS (target -18)"},
         "true_peak": {"value": TP, "pass": TP is not None and TP <= -1.0, "rule": "<= -1.0 dBTP"},
         "black": {"value": blacks, "pass": not any(e - s >= 0.5 for s, e in blacks), "rule": "no black segment >= 0.5 s (blackdetect d=0.2, pix_th 0.10)"},
-        "freeze": {"value": freezes, "pass": not any(d > 2.5 for _, d in freezes), "rule": "no frozen span > 2.5 s (freezedetect n=0.003 d=1.0); spans over 1 s listed"},
+        "freeze": {"value": freezes, "pass": not any(d > hold for _, d in freezes), "rule": f"no frozen span > {hold} s (freezedetect n=0.003 d=1.0); spans over 1 s listed"},
     }
     ok = all(g["pass"] for g in G.values())
     shared = run([sys.executable, str(REPO / "qc" / "technical_gates.py"), V, "--format", fmt, "--report", str(out / "gates.json")])

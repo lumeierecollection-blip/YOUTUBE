@@ -78,8 +78,9 @@ def edge_whole(S, out):
 
 def edge_sentences(S, out):
     v = S["voice"]; pause = float(v.get("pause_s", 0.25)); rates = v.get("rates") or [v.get("rate", "+0%")]
+    lead = float(v.get("lead_s", 0.0))  # issue #56: silence before the first word (a long-form chapter card holds over it)
     for ri, rate in enumerate(rates):
-        words, parts, t0 = [], [], 0.0
+        words, parts, t0 = [], [], lead
         for i, b in enumerate(S["beats"]):
             m = out / f"b{i}.mp3"
             ws = edge_retry(b["text"], v["name"], rate, m)
@@ -96,7 +97,7 @@ def edge_sentences(S, out):
             break
     if end > v.get("hard_max_speech_end_s", v.get("max_speech_end_s", 1e9)):
         raise SystemExit("narration too long at every allowed rate; shorten the script (no other voice is substituted)")
-    concat(parts, [float(b.get("pause_after", pause)) for b in S["beats"]], out / "voice.wav", 0.0)
+    concat(parts, [float(b.get("pause_after", pause)) for b in S["beats"]], out / "voice.wav", lead)
     return words, rate, "edge-tts word boundaries"
 
 
@@ -171,7 +172,7 @@ def main(script, out):
     lim = float(S.get("max_total_s", 35.0))
     if total > lim:
         raise SystemExit(f"total {total} s is over {lim} s: cut words, do not speed up the voice")
-    if total < 15.0 and S.get("format", "shorts") == "shorts":
+    if total < 15.0 and S.get("format", "shorts") == "shorts":  # long-form chapters (format "long") have no floor
         raise SystemExit(f"total {total} s is under the 15 s Shorts floor")
     W = {"engine": v["engine"], "voice": v.get("name"), "rate": rate, "word_timing": how, "words": words, "beats": beats,
          "speech_start": words[0]["start"], "speech_end": speech_end, "total": total}

@@ -5,7 +5,7 @@ name: seven-hf-render
 # Self-hosted HyperFrames CLI 0.10.75 (Apache-2.0) and vendored GSAP 3.15.0. Free tools only. Never scheduled; uploads nothing.
 on:
   push:
-    branches: [seven/hf-library, seven/am-2026-12-28-hf, seven/tlc-identity]
+    branches: [seven/hf-library, seven/am-2026-12-28-hf, seven/tlc-identity, seven/lf-the-last-clause]
     paths: ['platform/seven/hf-library/**', '.github/workflows/seven-hf-render.yml']
   workflow_dispatch:
     inputs:
@@ -137,4 +137,51 @@ jobs:
             "$GITHUB_RUN_ID" "$GITHUB_SHA" "$ID" "$MODE" "$HF_VERSION" "$(node -v)" > $O/run.json
           du -ah $O | sort -h | tail -8
           bash platform/seven/seal.sh $O work/sealed "$ID-$MODE"
-          timeout 1200 bash platform/seven/publish-data.sh work/sealed "hf-library/$ID/$GITHUB_RUN_ID" "hf-library $ID $MODE run $GITHUB_RUN_ID (sealed)"
+          for f in work/sealed/*.enc; do [ "$(stat -c%s "$f")" -gt 95000000 ] && { split -b 90000000 -d -a 2 "$f" "$f.part"; rm "$f"; echo "split $f (join: cat $(basename "$f").part* > $(basename "$f"))"; }; done; true
+          # issue #56: a chapter of a chunked long-form is sealed under longform/<channel>/<run_id>/<plan-id>/ beside the joined film
+          DEST=$(python3 -c "import json;p=json.load(open('$P/scene-plan.json'));print(f\"longform/{p['channel']}/$GITHUB_RUN_ID/$ID\" if p.get('longform') else 'hf-library/$ID/$GITHUB_RUN_ID')")
+          timeout 1200 bash platform/seven/publish-data.sh work/sealed "$DEST" "$DEST $MODE (sealed)"
+      - name: Hand the chapter film to the join job (issue #56; Actions artifact, kept 3 days)
+        if: env.MODE == 'full' && hashFiles(format('{0}/LONGFORM.json', env.L)) != ''
+        run: mkdir -p work/chapter/$ID && cp work/mix/film.mp4 work/hf/hf-plan.json work/chapter/$ID/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'full' && hashFiles(format('{0}/LONGFORM.json', env.L)) != ''
+        with: { name: "chapter-${{ matrix.plan }}", path: work/chapter, retention-days: 3, if-no-files-found: ignore }
+  join:
+    # issue #56: chunked long-form. Joins the chapter films named in hf-library/LONGFORM.json (rendered in parallel above, one job each,
+    # so no job nears the runner limit), judges the whole film and seals it to seven-data at longform/<channel>/<run_id>/joined/.
+    needs: [list, render]
+    if: ${{ always() && hashFiles('platform/seven/hf-library/LONGFORM.json') != '' && needs.list.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is every chapter in this run, rendered in full?
+        id: ok
+        run: |
+          python3 - <<'PY2' >> "$GITHUB_OUTPUT"
+          import json
+          L = json.load(open("platform/seven/hf-library/LONGFORM.json"))
+          rows = [l.split() for l in open("platform/seven/hf-library/plans/ON-PUSH") if l.strip() and not l.startswith("#")]
+          full = {r[0] for r in rows if (r[1] if len(r) > 1 else "full") == "full"}
+          print("go=" + ("1" if all(c in full for c in L["chapters"]) else "0"))
+          PY2
+      - uses: actions/download-artifact@v4
+        if: steps.ok.outputs.go == '1'
+        with: { pattern: "chapter-*", path: work/ch, merge-multiple: true }
+      - name: Join, judge, contact sheets, key frames
+        if: steps.ok.outputs.go == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          python3 $L/tools/longform_join.py $L/LONGFORM.json work/ch work/out | tee work/join-log.txt
+          cp work/join-log.txt $L/LONGFORM.json work/out/
+          printf '{"run_id":"%s","commit":"%s","what":"joined long-form"}\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > work/out/run.json
+          du -ah work/out | sort -h | tail -5
+      - name: Seal and publish (longform/<channel>/<run_id>/joined/)
+        if: steps.ok.outputs.go == '1'
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          CH=$(python3 -c "import json;print(json.load(open('$L/LONGFORM.json'))['channel'])"); ID=$(python3 -c "import json;print(json.load(open('$L/LONGFORM.json'))['id'])")
+          bash platform/seven/seal.sh work/out work/sealed "$ID-joined"
+          for f in work/sealed/*.enc; do [ "$(stat -c%s "$f")" -gt 95000000 ] && { split -b 90000000 -d -a 2 "$f" "$f.part"; rm "$f"; echo "split $f (join: cat $(basename "$f").part* > $(basename "$f"))"; }; done; true
+          timeout 1500 bash platform/seven/publish-data.sh work/sealed "longform/$CH/$GITHUB_RUN_ID/joined" "longform $CH $ID joined run $GITHUB_RUN_ID (sealed)"

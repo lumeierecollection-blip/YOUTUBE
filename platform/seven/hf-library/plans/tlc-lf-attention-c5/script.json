@@ -1,0 +1,89 @@
+{
+ "id": "tlc-lf-attention-c5",
+ "channel": "the-last-clause",
+ "format": "long",
+ "title": "How Your Attention Became a Business, part 5 of 7: Chapter 4: What engagement ranking amplifies",
+ "formula": "TLC long-form pilot (issue #56): cold-open claim, familiar situation, system underneath, framework, evidence, connections, escalation, counterargument, verdict. Labels: FACT / OFFICIAL / INTERP / SCENARIO.",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "sentences",
+  "pause_s": 0.32,
+  "lead_s": 1.7,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "INTERP",
+   "text": "If a feed is ranked by what people react to, what rises to the top?",
+   "claim": "[INTERP] Question.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b2",
+   "role": "FACT",
+   "text": "In 2023, researchers recruited eight hundred and six people in the United States, and compared what Twitter's engagement-ranked timeline showed them with a simple feed in time order.",
+   "claim": "[FACT] S10: Milli et al. (2025), PNAS Nexus; 806 US users, Feb 2023, preregistered.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b2a",
+   "role": "FACT",
+   "text": "For two weeks in February, a browser extension recorded the first ten posts the algorithm would have shown each person, next to the ten most recent posts from the accounts they follow.",
+   "claim": "[FACT] S10: 'From 2023 February 11 to February 27'; Chrome extension; 'the first 10 tweets the engagement-based personalized ranking algorithm would have shown them' vs 'the 10 most recent tweets ... from accounts that they follow'.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b2b",
+   "role": "FACT",
+   "text": "Then people rated how each post made them feel: happy, angry, sad or anxious.",
+   "claim": "[FACT] S10: emotions rated on 'happiness, anger, sadness, and anxiety'.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b3",
+   "role": "FACT",
+   "text": "The ranked feed selected more emotionally charged political posts, and more posts expressing hostility towards the other side.",
+   "claim": "[FACT] S10.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b4",
+   "role": "FACT",
+   "text": "Anger was by far the emotion the algorithm amplified most.",
+   "claim": "[FACT] S10: 'anger was by far the predominant emotion amplified by the engagement-based algorithm'.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b5",
+   "role": "FACT",
+   "text": "And here is the uncomfortable part. When people were asked, they did not prefer the political posts the algorithm chose for them.",
+   "claim": "[FACT] S10: users did not prefer the algorithm's political tweets.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b6",
+   "role": "FACT",
+   "text": "Twitter's own researchers had run a far larger experiment. Since June 2016, a randomized control group of nearly two million daily active accounts had been kept on a time-ordered feed.",
+   "claim": "[FACT] S11: Huszar et al. (PNAS, Dec 2021, vol. 119(1)): 'nearly 2 million daily active accounts'; maintained 'since June 2016'.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b7",
+   "role": "FACT",
+   "text": "They studied posts by elected politicians in seven countries. In six of them, the algorithm amplified the mainstream political right more than the mainstream left. It also favoured right-leaning news sources. The far left and far right were not amplified more than moderates.",
+   "claim": "[FACT] S11: 'tweets by elected legislators from major political parties in seven countries'; 'In six out of seven countries studied, the mainstream political right enjoys higher algorithmic amplification'; 'algorithmic amplification favors right-leaning news sources'; far-left/far-right hypothesis not supported.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b8",
+   "role": "INTERP",
+   "text": "Ranking is not neutral. It shapes what reaches people.",
+   "claim": "[INTERP] Interpretation of S10/S11."
+  }
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 200.0
+}

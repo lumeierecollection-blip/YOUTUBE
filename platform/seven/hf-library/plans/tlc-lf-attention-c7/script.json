@@ -1,0 +1,61 @@
+{
+ "id": "tlc-lf-attention-c7",
+ "channel": "the-last-clause",
+ "format": "long",
+ "title": "How Your Attention Became a Business, part 7 of 7: Verdict",
+ "formula": "TLC long-form pilot (issue #56): cold-open claim, familiar situation, system underneath, framework, evidence, connections, escalation, counterargument, verdict. Labels: FACT / OFFICIAL / INTERP / SCENARIO.",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "sentences",
+  "pause_s": 0.32,
+  "lead_s": 1.7,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "INTERP",
+   "text": "Here is what the evidence does establish.",
+   "claim": "[INTERP] Verdict framing.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b1a",
+   "role": "INTERP",
+   "text": "Follow the minute one last time. It was ranked. It was measured. It was sold. And the money made the next ranking better.",
+   "claim": "[INTERP] Recap of chapter 2 (S2-S6, S13, S14).",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b2",
+   "role": "INTERP",
+   "text": "Your attention is measured. It is turned into ad space. And that ad space is the main business of two of the largest companies in the world.",
+   "claim": "[INTERP] S2, S3, S4, S7.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b3",
+   "role": "INTERP",
+   "text": "The systems built to capture it favour whatever keeps you reacting, which is not always what you would choose.",
+   "claim": "[INTERP] S10.",
+   "pause_after": 0.5
+  },
+  {
+   "id": "b4",
+   "role": "INTERP",
+   "text": "The feed is free because you are not the customer. You are the supply.",
+   "claim": "[INTERP] The channel's verdict line: interpretation of S2/S4, not a quote.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b5",
+   "role": "INTERP",
+   "text": "And the most valuable thing you give it is the one thing you cannot get back: the minute you just spent.",
+   "claim": "[INTERP] Verdict line; the on-screen timer shows this video's own elapsed time (true by construction)."
+  }
+ ],
+ "tail_s": 2.6,
+ "max_total_s": 200.0
+}

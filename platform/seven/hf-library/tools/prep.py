@@ -146,6 +146,14 @@ def documents(plan, out, prov, srcs):
                             pass
                     fh.write(f"\n===== PDF PAGE {pi + 1} images: {ims}\n" + pg.get_text("text"))
     for c in plan.get("checks", []):  # every number the plan types (chart values, labels) must be printed on the cited page
+        if c.get("page") is None:  # issue #56: no page given -> every page is searched and the page found is printed
+            pages = [letters(pg.get_text("text")) for pg in opened[c["doc"]]]
+            for t in c["texts"]:
+                hit = [i + 1 for i, x in enumerate(pages) if letters(t) in x]
+                if not hit:
+                    raise SystemExit(f"check failed: {t!r} is not printed anywhere in {c['doc']}")
+                print(f"check ok: {t!r} printed on {c['doc']} PDF page(s) {hit}")
+            continue
         txt = letters(opened[c["doc"]][c["page"] - 1].get_text("text"))
         for t in c["texts"]:
             if letters(t) not in txt:

@@ -1,0 +1,82 @@
+{
+ "id": "tlc-lf-attention-c1",
+ "channel": "the-last-clause",
+ "format": "long",
+ "title": "How Your Attention Became a Business, part 1 of 7: Cold open: the claim and the familiar moment",
+ "formula": "TLC long-form pilot (issue #56): cold-open claim, familiar situation, system underneath, framework, evidence, connections, escalation, counterargument, verdict. Labels: FACT / OFFICIAL / INTERP / SCENARIO.",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "sentences",
+  "pause_s": 0.32,
+  "lead_s": 0.35,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "INTERP",
+   "text": "Right now, two of the biggest companies on Earth are being paid for something you never meant to sell.",
+   "claim": "[INTERP] Interpretation of S2 (Meta: substantially all revenue from advertising) and S7 (Alphabet: Google advertising).",
+   "pause_after": 0.25
+  },
+  {
+   "id": "b2",
+   "role": "INTERP",
+   "text": "Not your money. Your time.",
+   "claim": "[INTERP] Interpretation of S3 (time spent named as part of engagement that ad revenue depends on).",
+   "pause_after": 0.55
+  },
+  {
+   "id": "b3",
+   "role": "FACT",
+   "text": "In 2024, Meta made a hundred and sixty billion dollars from advertising.",
+   "claim": "[FACT] S4: Meta FY2024 advertising revenue $160,633M (10-K PDF p.74, checked on the runner).",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b4",
+   "role": "OFFICIAL",
+   "text": "Its own annual report says it generates substantially all of its revenue from advertising.",
+   "claim": "[OFFICIAL] S2: Meta 10-K FY2024 p.19 'We generate substantially all of our revenue from advertising' (phrase located in the PDF text layer on the runner).",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b5",
+   "role": "INTERP",
+   "text": "The app is free. The business is enormous.",
+   "claim": "[INTERP] Interpretation of S2/S4.",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b6",
+   "role": "SCENARIO",
+   "text": "You know the moment. You pick up your phone to check one thing.",
+   "claim": "[SCENARIO] Illustrative scenario, no factual claim.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "b7",
+   "role": "SCENARIO",
+   "text": "A while later, you are still scrolling, and you could not say what you saw.",
+   "claim": "[SCENARIO] Illustrative scenario, no factual claim.",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b8",
+   "role": "INTERP",
+   "text": "On the other side of the screen, that time was being counted.",
+   "claim": "[INTERP] Interpretation of S3 (Meta measures engagement including time spent).",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b9",
+   "role": "INTERP",
+   "text": "This video follows that minute: how attention becomes something that can be counted, priced and sold, and what the evidence says the machine does to what you see.",
+   "claim": "[INTERP] Structure line; the claims follow in chapters 1-6."
+  }
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 200.0
+}

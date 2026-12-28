@@ -38,7 +38,7 @@ LAYOUTS = {
     "landscape": {"w": 1920, "h": 1080,
                   "tlc": {"cam_y": 500, "union_y": 500, "drop_y": 520, "kicker_y": 790, "chips_y": 845, "pad_x": 110, "tl_x": 160,
                           "tl_nodes": [200, 480, 780], "tl_scroll": 360, "card_y": 700, "caps_y": 890, "src_y": 1010, "band_y": 720, "scale_k": 0.8,
-                          "world_fy": 500},
+                          "world_fy": 480, "view_w": 1640, "view_h": 700},
                   "ait": {"x0": 120, "cw": 1680, "photo": {"l": 100, "t": 150, "w": 1100, "h": 620}, "window": {"l": 100, "t": 110, "w": 1720, "h": 780},
                           "chart_x0": 420, "chart_x1": 1780, "end_y": 820},
                   "rl": {"pad_x": 140, "score_y": 60, "src_y": 140, "title_y": 200, "timer_y": 180, "key_y": 900, "stats_y": 420, "share_y": 600,
@@ -321,7 +321,7 @@ HF.run();
         au = doc_audio.build_stems(plan, A, scenes, voice_dir, prep_dir, P, out / "stems", total, wav, pcm, SR)
     else:
         au = stems(plan, A, voice_dir / "voice.wav", out / "stems", total)
-    hp = {"id": plan["id"], "channel": ch, "theme": th, "layout": plan.get("layout", "portrait"), "w": lay["w"], "h": lay["h"], "fps": fps, "total": total,
+    hp = {"id": plan["id"], "channel": ch, "theme": th, "layout": plan.get("layout", "portrait"), "w": lay["w"], "h": lay["h"], "fps": fps, "total": total, "longform": plan.get("longform"),
           "audio": au, "scenes": [{k: s[k] for k in ("id", "type", "start", "end")} for s in scenes]}
     (out / "hf-plan.json").write_text(json.dumps(hp, indent=1), encoding="utf-8")
     print(json.dumps(hp, indent=1))

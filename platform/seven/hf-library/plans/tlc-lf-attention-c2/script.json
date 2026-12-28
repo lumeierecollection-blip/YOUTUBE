@@ -1,0 +1,54 @@
+{
+ "id": "tlc-lf-attention-c2",
+ "channel": "the-last-clause",
+ "format": "long",
+ "title": "How Your Attention Became a Business, part 2 of 7: Chapter 1: Attention was always the scarce part",
+ "formula": "TLC long-form pilot (issue #56): cold-open claim, familiar situation, system underneath, framework, evidence, connections, escalation, counterargument, verdict. Labels: FACT / OFFICIAL / INTERP / SCENARIO.",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "sentences",
+  "pause_s": 0.32,
+  "lead_s": 1.7,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "FACT",
+   "text": "In 1971, long before the first smartphone, the economist Herbert Simon wrote a sentence that explains most of the modern internet.",
+   "claim": "[FACT] S1: Simon (1971), 'Designing Organizations for an Information-Rich World', pp.40-41.",
+   "pause_after": 0.4
+  },
+  {
+   "id": "b2",
+   "role": "OFFICIAL",
+   "text": "A wealth of information creates a poverty of attention.",
+   "claim": "[OFFICIAL] S1: quoted verbatim (typeset on screen, not a scan).",
+   "pause_after": 0.6
+  },
+  {
+   "id": "b3",
+   "role": "INTERP",
+   "text": "When information becomes cheap, the thing it consumes becomes expensive. And what information consumes is the attention of the people receiving it.",
+   "claim": "[INTERP] Paraphrase of S1 ('it consumes the attention of its recipients').",
+   "pause_after": 0.45
+  },
+  {
+   "id": "b4",
+   "role": "INTERP",
+   "text": "Newspapers and television sold attention too. But a printed page could not report who looked at it, or for how long.",
+   "claim": "[INTERP] General description; interpretation, no figure claimed.",
+   "pause_after": 0.35
+  },
+  {
+   "id": "b5",
+   "role": "INTERP",
+   "text": "A phone can. Every tap, every pause, every replay can leave a record. And that record changed the business.",
+   "claim": "[INTERP] Interpretation, supported by S3 (time spent is measured) and S13 (ranking predicts value per person)."
+  }
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 200.0
+}
