@@ -1,0 +1,711 @@
+{
+ "_doc": "DL am-2026-12-28 (7 AM SAST Mon 2026-12-28): conformity, Asch's line-judgment experiments (Asch 1956, Psychological Monographs 70(9), Whole No. 416; partner effect from textbook summaries of Asch's variations). Rendered from this plan with the library's scenes plus the new 'lines' layer. Facts and sources: evidence.md.",
+ "production_id": "DL-AM-2026-12-28",
+ "name": "asch-conformity",
+ "narration": "narration.txt",
+ "voice": {
+  "engine": "edge-tts",
+  "voice": "en-US-EmmaNeural",
+  "rate": "-8%"
+ },
+ "shots": [
+  {
+   "scene": "room",
+   "start": 0,
+   "params": {
+    "ghosts": [
+     {
+      "win": [
+       "wrong-0.1",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "wrong-0.05",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "wrong",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "wrong+0.05",
+       0.45
+      ]
+     }
+    ],
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.04,
+      1.1
+     ]
+    },
+    "cam": [
+     540,
+     1150
+    ]
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "WHICH LINE MATCHES?",
+     "y": 300,
+     "size": 60,
+     "font": "serif",
+     "track": 1,
+     "rev": {
+      "win": [
+       -0.4,
+       0.4
+      ]
+     }
+    },
+    {
+     "layer": "lines",
+     "y": 340,
+     "h": 390,
+     "draw": {
+      "win": [
+       -0.25,
+       1.0
+      ]
+     },
+     "standardLabel": "this one",
+     "picks": [
+      {
+       "line": "B",
+       "color": "blue",
+       "label": "match",
+       "show": {
+        "win": [
+         "obviously-0.05",
+         0.3
+        ]
+       }
+      },
+      {
+       "line": "C",
+       "color": "amber",
+       "label": "the group: C",
+       "dx": -30,
+       "dash": true,
+       "show": {
+        "win": [
+         "wrong-0.05",
+         0.3
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "stage",
+   "start": "in-0.06",
+   "params": {
+    "eyeLines": {
+     "win": [
+      "planted-0.1",
+      0.5
+     ]
+    }
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "SOLOMON ASCH",
+     "y": 310,
+     "size": 62,
+     "font": "serif",
+     "track": 2,
+     "rev": {
+      "win": [
+       "psychologist-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "line-judgment experiments, 1950s",
+     "y": 370,
+     "size": 36,
+     "color": "blue",
+     "rev": {
+      "win": [
+       "psychologist+0.25",
+       0.6
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "the group was in on it",
+     "y": 1330,
+     "size": 42,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "planted-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "same wrong answer, out loud",
+     "y": 1395,
+     "size": 36,
+     "rev": {
+      "win": [
+       "giving-0.05",
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "spotlight",
+   "start": "alone-0.06",
+   "params": {
+    "crowd": false
+   },
+   "layers": [
+    {
+     "layer": "bars",
+     "rows": [
+      {
+       "title": "ALONE: WRONG AT LEAST ONCE",
+       "value": 5.4,
+       "color": "blue",
+       "show": {
+        "win": [
+         "nearly-0.1",
+         0.6
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "layer": "label",
+     "text": "a control group judged alone",
+     "y": 1340,
+     "size": 36,
+     "rev": {
+      "win": [
+       "alone",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "35 of 37 made no errors",
+     "y": 1400,
+     "size": 36,
+     "font": "sansBold",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "right-0.1",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "room",
+   "start": "in#1-0.06",
+   "params": {
+    "ghosts": [
+     {
+      "win": [
+       "group#1-0.1",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "group#1",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "group#1+0.1",
+       0.45
+      ]
+     },
+     {
+      "win": [
+       "group#1+0.15",
+       0.45
+      ]
+     }
+    ],
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "range": [
+      1.1,
+      1.14
+     ]
+    },
+    "cam": [
+     540,
+     1150
+    ]
+   },
+   "layers": [
+    {
+     "layer": "bars",
+     "rows": [
+      {
+       "title": "ALONE: WRONG AT LEAST ONCE",
+       "value": 5.4,
+       "color": "blue",
+       "show": 1
+      },
+      {
+       "title": "GROUP: WRONG AT LEAST ONCE",
+       "value": 75,
+       "color": "amber",
+       "show": {
+        "win": [
+         "three#1-0.1",
+         0.8
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "layer": "label",
+     "text": "about 1 in 3 of all test answers",
+     "y": 1340,
+     "size": 38,
+     "rev": {
+      "win": [
+       "least-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "went with the group",
+     "y": 1400,
+     "size": 38,
+     "font": "sansBold",
+     "color": "amber",
+     "rev": {
+      "win": [
+       "once-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "room",
+   "start": "but-0.06",
+   "params": {
+    "ghosts": [
+     {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "caving-0.1",
+       0.4
+      ]
+     },
+     {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "caving",
+       0.4
+      ]
+     },
+     0,
+     {
+      "win": [
+       "@start",
+       0.01
+      ],
+      "fall": [
+       "caving+0.1",
+       0.4
+      ]
+     }
+    ],
+    "ups": [
+     0,
+     0,
+     {
+      "win": [
+       "person-0.1",
+       0.4
+      ],
+      "ease": "out"
+     },
+     0
+    ],
+    "looks": [
+     0,
+     0,
+     -1,
+     0
+    ],
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.16,
+      1.22
+     ]
+    },
+    "cam": [
+     600,
+     1100
+    ]
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "ADD ONE ALLY",
+     "y": 320,
+     "size": 64,
+     "font": "serif",
+     "track": 2,
+     "rev": {
+      "win": [
+       "one#3-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "who gives the right answer",
+     "y": 380,
+     "size": 36,
+     "color": "blue",
+     "rev": {
+      "win": [
+       "answers-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "label",
+     "text": "conformity drops sharply",
+     "y": 1400,
+     "size": 42,
+     "font": "sansBold",
+     "color": "blue",
+     "rev": {
+      "win": [
+       "caving-0.05",
+       0.5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "scene": "room",
+   "start": "so-0.06",
+   "params": {
+    "push": {
+     "win": [
+      "@start",
+      "@len"
+     ],
+     "ease": "io",
+     "range": [
+      1.06,
+      1.04
+     ]
+    },
+    "cam": [
+     540,
+     1150
+    ]
+   },
+   "layers": [
+    {
+     "layer": "label",
+     "text": "WHICH LINE MATCHES?",
+     "y": 300,
+     "size": 60,
+     "font": "serif",
+     "track": 1,
+     "rev": {
+      "win": [
+       "three#2-0.05",
+       0.5
+      ]
+     }
+    },
+    {
+     "layer": "lines",
+     "y": 340,
+     "h": 390,
+     "draw": {
+      "win": [
+       "@start",
+       0.8
+      ]
+     },
+     "standardLabel": "this one"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "frame": {
+   "shot": 0,
+   "t": "wrong+0.6",
+   "maxT": 6.0,
+   "d": 1.0
+  },
+  "vertical": [
+   {
+    "box": [
+     0,
+     170,
+     1080,
+     600
+    ]
+   },
+   {
+    "text": "WOULD YOU CAVE?",
+    "x": 540,
+    "y": 290,
+    "size": 84,
+    "font": "serif"
+   },
+   {
+    "line": [
+     [
+      220,
+      690
+     ],
+     [
+      220,
+      510
+     ]
+    ],
+    "width": 12,
+    "color": "cream"
+   },
+   {
+    "line": [
+     [
+      520,
+      690
+     ],
+     [
+      520,
+      435
+     ]
+    ],
+    "width": 12,
+    "color": "cream"
+   },
+   {
+    "line": [
+     [
+      680,
+      690
+     ],
+     [
+      680,
+      510
+     ]
+    ],
+    "width": 12,
+    "color": "cream"
+   },
+   {
+    "line": [
+     [
+      840,
+      690
+     ],
+     [
+      840,
+      465
+     ]
+    ],
+    "width": 12,
+    "color": "cream"
+   },
+   {
+    "text": "A",
+    "x": 520,
+    "y": 750,
+    "size": 44,
+    "font": "serif"
+   },
+   {
+    "text": "B",
+    "x": 680,
+    "y": 750,
+    "size": 44,
+    "font": "serif"
+   },
+   {
+    "text": "C",
+    "x": 840,
+    "y": 750,
+    "size": 44,
+    "font": "serif"
+   },
+   {
+    "text": "3 in 4 went along",
+    "x": 540,
+    "y": 380,
+    "size": 52,
+    "font": "sansBold",
+    "color": "amber"
+   }
+  ],
+  "wide": {
+   "crop": [
+    150,
+    600,
+    780,
+    1180
+   ],
+   "items": [
+    {
+     "text": "WOULD YOU CAVE?",
+     "x": 920,
+     "y": 120,
+     "size": 54,
+     "font": "serif"
+    },
+    {
+     "line": [
+      [
+       680,
+       520
+      ],
+      [
+       680,
+       370
+      ]
+     ],
+     "width": 12,
+     "color": "cream"
+    },
+    {
+     "line": [
+      [
+       880,
+       520
+      ],
+      [
+       880,
+       308
+      ]
+     ],
+     "width": 12,
+     "color": "cream"
+    },
+    {
+     "line": [
+      [
+       1020,
+       520
+      ],
+      [
+       1020,
+       370
+      ]
+     ],
+     "width": 12,
+     "color": "cream"
+    },
+    {
+     "line": [
+      [
+       1160,
+       520
+      ],
+      [
+       1160,
+       333
+      ]
+     ],
+     "width": 12,
+     "color": "cream"
+    },
+    {
+     "text": "A",
+     "x": 880,
+     "y": 580,
+     "size": 42,
+     "font": "serif"
+    },
+    {
+     "text": "B",
+     "x": 1020,
+     "y": 580,
+     "size": 42,
+     "font": "serif"
+    },
+    {
+     "text": "C",
+     "x": 1160,
+     "y": 580,
+     "size": 42,
+     "font": "serif"
+    },
+    {
+     "text": "3 in 4 went along",
+     "x": 920,
+     "y": 200,
+     "size": 48,
+     "font": "sansBold",
+     "color": "amber"
+    },
+    {
+     "text": "Asch's line test",
+     "x": 920,
+     "y": 660,
+     "size": 36,
+     "color": "blue"
+    }
+   ]
+  }
+ }
+}

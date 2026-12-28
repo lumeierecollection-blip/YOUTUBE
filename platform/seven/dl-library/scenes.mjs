@@ -378,10 +378,37 @@ function bars(ctx, t, L, X) {
     label(ctx, br.text, lerp(xh, xg, .5) + 120, 610, { size: 40, font: "DLSerif", alpha: halfK });
   }
 }
+// lines: the line-judgment card of a conformity test (new, am-2026-12-28): a standard line beside comparison lines A, B, C on the
+// bars panel; lines grow from the baseline with `draw`; `picks` outline one line each with a label (blue = match, amber = the group).
+function linesLayer(ctx, t, L, X) {
+  const y0 = L.y ?? 340, h = L.h ?? 390, base = y0 + h - 78, ppi = L.ppi ?? 60;
+  const show = L.show !== undefined ? X.ev(L.show, t) : 1; if (show <= 0) return;
+  ctx.save(); ctx.globalAlpha *= show;
+  ctx.save(); ctx.fillStyle = "rgba(12,11,14,.72)"; ctx.fillRect(80, y0, 880, h); ctx.restore();
+  const items = [{ id: "X", x: L.standardX ?? 220, len: L.standard ?? 3 }, ...(L.comparisons || [{ id: "A", len: 4.25 }, { id: "B", len: 3 }, { id: "C", len: 3.75 }]).map((c, i) => ({ x: c.x ?? 520 + i * 160, ...c }))];
+  dashed(ctx, [[370, y0 + 34], [370, y0 + h - 34]], 2, "rgba(239,230,210,.35)", [8, 9]);
+  const draw = L.draw !== undefined ? X.ev(L.draw, t) : 1;
+  items.forEach((it, i) => {
+    const k = eOut(clamp((draw - i * .14) / .58)); if (k <= 0) return;
+    ctx.save(); ctx.strokeStyle = CREAM; ctx.lineCap = "round"; ctx.lineWidth = L.width ?? 11;
+    ctx.beginPath(); ctx.moveTo(it.x, base); ctx.lineTo(it.x, base - it.len * ppi * k); ctx.stroke(); ctx.restore();
+    if (it.id !== "X") label(ctx, it.id, it.x, base + 56, { size: 44, font: "DLSerif", color: CREAM, alpha: clamp(k * 2) });
+  });
+  if (L.standardLabel) label(ctx, L.standardLabel, items[0].x, base + 50, { size: 30, font: "DLSansB", color: BLUE, alpha: clamp(draw * 3) });
+  for (const p of L.picks || []) {
+    const k = X.ev(p.show, t), it = items.find((q) => q.id === p.line); if (k <= 0 || !it) continue;
+    const c = col(p.color || "blue"), top = base - it.len * ppi - 26;
+    ctx.save(); ctx.globalAlpha *= k; ctx.strokeStyle = c; ctx.lineWidth = 4; ctx.setLineDash(p.dash ? [10, 8] : []);
+    ctx.strokeRect(it.x - 44, top, 88, base + 74 - top); ctx.restore();
+    if (p.label) label(ctx, p.label, it.x + (p.dx ?? 0), top - 16, { size: 30, font: "DLSansB", color: c, alpha: k });
+  }
+  ctx.restore();
+}
 export function drawLayer(ctx, t, L, X) {
   if (L.layer === "label") {
     const rev = L.rev !== undefined ? X.ev(L.rev, t) : 1, alpha = L.alpha !== undefined ? X.ev(L.alpha, t) : 1;
     label(ctx, L.text, L.x ?? 540, L.y, { size: L.size ?? 44, font: font(L.font), color: col(L.color), align: L.align || "center", rev, alpha, track: L.track ?? 0 });
   } else if (L.layer === "bars") bars(ctx, t, L, X);
+  else if (L.layer === "lines") linesLayer(ctx, t, L, X);
   else throw new Error("unknown layer " + L.layer);
 }

@@ -47,6 +47,8 @@ A shot runs from its `start` cue to the next shot's start (the first starts at 0
   (`rev` wipes the text on left to right). Keep text inside x 80..940, y 230..1420.
 - `{ "layer": "bars", "rows": [ { "title", "value" (percent), "color", "show" } ], "bracket": { "text", "show" }, "marker": { "value", "label", "show" } }`
   (bar comparison; numbers shown rounded).
+- `{ "layer": "lines", "y", "h", "draw": value, "standard": inches, "comparisons": [ { "id", "len" } ], "standardLabel", "picks": [ { "line", "color", "label", "dash", "dx", "show" } ] }`
+  (a line-judgment card on the bars panel: standard line plus comparisons A, B, C growing from a baseline; picks outline a line. Added for `plans/dl-conformity`).
 
 ## Proof
 `plans/dl-s1` re-renders DL-S1: locally, frames every 0.375 s (86 frames) and both thumbnails are pixel-identical to the original
