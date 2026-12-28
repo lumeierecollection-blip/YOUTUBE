@@ -449,7 +449,7 @@
    "lat": 26.0,
    "size": 56,
    "color": "#ffffff",
-   "at": "y1899",
+   "at": "border",
    "until": "y1902"
   },
   {
@@ -458,7 +458,7 @@
    "lat": 18.0,
    "size": 56,
    "color": "#ffffff",
-   "at": "y1899",
+   "at": "border",
    "until": "y1902"
   },
   {
@@ -573,7 +573,7 @@
    "lat": 21.87,
    "size": 60,
    "color": "#ffd9a0",
-   "at": "out",
+   "at": "free7",
    "until": "end",
    "dy": -170
   }
