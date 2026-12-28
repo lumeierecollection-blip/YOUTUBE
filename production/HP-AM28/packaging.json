@@ -7,21 +7,71 @@
  ],
  "title_basis": "am-2026-12-28 BRIEF: question / curiosity-gap title under 60 characters, true to the video (no state claims Bir Tawil: UK PCGN factfile), no emoji",
  "description": "Bir Tawil sits between Egypt and Sudan, and neither country claims it. Egypt claims the 1899 border on the 22nd parallel; Sudan claims the 1902 administrative line. Each line hands Bir Tawil to the other side, and accepting it would mean giving up the much larger Halaib Triangle on the Red Sea.\n\nSources: UK Government (PCGN), Sudan Toponymic Factfile (2024): 1899 Anglo-Egyptian Condominium Agreement boundary on the 22nd parallel, 1902 administrative boundary, Bi'r Tawil 'claimed neither by Egypt nor Sudan'; CIA World Factbook, Egypt, Disputes - international (2021); US State Department, International Boundary Study No. 18, Sudan - Egypt Boundary (1962), as cited in Wikipedia 'Bir Tawil' and 'Halaib Triangle' (areas: about 2,060 km² and 20,580 km²).\nImagery: NASA EOSDIS GIBS / Worldview (Blue Marble, Landsat WELD, NASA/USGS). Map data: Natural Earth. 1902 line simplified.\n#shorts",
- "tags": ["bir tawil", "halaib triangle", "egypt", "sudan", "unclaimed land", "borders", "maps", "geography", "history"],
+ "tags": [
+  "bir tawil",
+  "halaib triangle",
+  "egypt",
+  "sudan",
+  "unclaimed land",
+  "borders",
+  "maps",
+  "geography",
+  "history"
+ ],
  "category": "27",
- "thumb": {"event": "land", "offset": 0.6},
+ "thumb": {
+  "event": "land",
+  "offset": 0.6
+ },
  "design": {
-  "view": [30.6, 19.4, 38.4, 24.6],
-  "view_v": [32.3, 18.6, 37.7, 25.6],
+  "view": [
+   31.2,
+   20.2,
+   37.6,
+   24.0
+  ],
+  "view_v": [
+   32.3,
+   18.6,
+   37.7,
+   25.6
+  ],
   "highlight": "brt",
   "color": "#ffb020",
-  "outline": ["EGY", "SDN", "BRT", "SAU"],
-  "rivers": ["Nile"],
+  "outline": [
+   "EGY",
+   "SDN",
+   "BRT",
+   "SAU"
+  ],
+  "rivers": [
+   "Nile"
+  ],
   "labels": [
-   {"text": "EGYPT", "lon": 32.2, "lat": 23.6, "color": "#ffffff"},
-   {"text": "SUDAN", "lon": 32.2, "lat": 20.4, "color": "#ffffff"},
-   {"text": "BIR TAWIL", "lon": 33.63, "lat": 21.35, "color": "#ffd9a0"},
-   {"text": "RED SEA", "lon": 37.4, "lat": 21.2, "color": "#bfe6ff"}
+   {
+    "text": "EGYPT",
+    "lon": 32.3,
+    "lat": 22.75,
+    "color": "#ffffff"
+   },
+   {
+    "text": "SUDAN",
+    "lon": 32.3,
+    "lat": 21.1,
+    "color": "#ffffff"
+   },
+   {
+    "text": "BIR TAWIL",
+    "lon": 33.63,
+    "lat": 21.35,
+    "color": "#ffd9a0"
+   },
+   {
+    "text": "RED SEA",
+    "lon": 37.1,
+    "lat": 22.9,
+    "color": "#bfe6ff"
+   }
   ],
   "headline": "NOBODY WANTS IT?",
   "headline_pos": "top",
