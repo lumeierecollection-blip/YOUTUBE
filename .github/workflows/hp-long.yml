@@ -65,7 +65,7 @@ jobs:
       - name: Narration, timing, stems, film.html
         run: |
           D=production/longform/${{ needs.req.outputs.id }}
-          python tools/hp-long/assemble_long.py $D/script.json $D/plan-events.json work/film tools/hp-long/geo16.html
+          for i in 1 2 3; do python tools/hp-long/assemble_long.py $D/script.json $D/plan-events.json work/film tools/hp-long/geo16.html && break; [ $i = 3 ] && exit 1; echo "edge-tts unavailable, waiting 3 min (try $i)"; sleep 180; done
       - id: chunks
         name: Render chunks at chapter boundaries (whole seconds; long chapters split)
         run: |

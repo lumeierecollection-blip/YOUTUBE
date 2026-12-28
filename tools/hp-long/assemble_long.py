@@ -69,14 +69,14 @@ def main():
         b_start = None
         for si, sent in enumerate(b["sentences"]):
             mp3 = tmp / f"s{sent_i}.mp3"; sent_i += 1
-            for attempt in range(6):
+            for attempt in range(9):
                 try:
                     wb = asyncio.run(synth(sent, v["name"], v["rate"], mp3)); break
                 except Exception as e:
-                    print(f"tts attempt {attempt + 1} failed: {type(e).__name__}", file=sys.stderr)
-                    if attempt == 5:
+                    print(f"tts sentence {sent_i - 1} attempt {attempt + 1} failed: {type(e).__name__}", file=sys.stderr)
+                    if attempt == 8:
                         raise
-                    time.sleep(5 * (attempt + 1))
+                    time.sleep(min(60, 8 * (attempt + 1)))
             toks = sent.split(); aligned, k = [], 0
             for text_b, a_, e_ in wb:
                 nn = len(text_b.split())
