@@ -11,36 +11,72 @@
  "note": "Issue #56 long-form pilot 'How Your Attention Became a Business', chapter file 5 of 7 (rendered as its own job, then joined). Not for upload.",
  "sources": [
   {
-   "id": "tenk",
-   "title": "Meta Platforms, Inc. Form 10-K for the fiscal year ended 31 Dec 2024 (annual report PDF): Item 1A p.19; revenue table p.74",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
-   "publisher": "Meta Platforms, Inc. (investor relations)",
-   "licence": "Company SEC filing (public record), shown and quoted for reporting",
+   "id": "milli",
+   "title": "Milli, Carroll, Wang, Pandey, Zhao, Dragan, 'Engagement, user satisfaction, and the amplification of divisive content on social media', PNAS Nexus 4(3) pgaf062, 5 Mar 2025",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11894805/",
+   "publisher": "PNAS Nexus (open access)",
+   "licence": "Findings reported; short quotations (typeset)",
    "accessed": "2026-12-28"
   },
   {
-   "id": "photo",
-   "title": "Illustrative photo from Wikimedia Commons (title, author and licence re-read from the Commons API at build time; see provenance.json)",
-   "url": "https://commons.wikimedia.org/",
-   "publisher": "Wikimedia Commons",
-   "licence": "Free licence re-read at build time (CC0 / CC BY / CC BY-SA / PD only)"
+   "id": "huszar",
+   "title": "Huszar et al., 'Algorithmic amplification of politics on Twitter', PNAS 119(1) e2025334119, 21 Dec 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8740571",
+   "publisher": "PNAS (open access)",
+   "licence": "Findings reported; short quotations (typeset)",
+   "accessed": "2026-12-28"
   }
  ],
  "assets": {
-  "tenk": {
-   "kind": "pdf",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
-   "source": "tenk",
-   "title": "Meta 10-K FY2024 (annual report)",
-   "creator": "Meta Platforms, Inc.",
-   "licence": "Company SEC filing (public record), shown for reporting",
-   "zoom": 3
+  "s_whoosh": {
+   "kind": "openverse_audio",
+   "id": "34ba7605-bc18-4609-909c-87e4dc25bba9",
+   "expect_title": "Whoosh",
+   "role": "SFX: carry / iris / page leaves"
+  },
+  "s_thud": {
+   "kind": "openverse_audio",
+   "id": "cf6310c4-6e77-4f81-a946-89126065ece7",
+   "expect_title": "Medium Thud",
+   "role": "SFX: counter lands on a sourced number / stamp"
+  },
+  "s_click": {
+   "kind": "openverse_audio",
+   "id": "54d1af5d-4be2-4ae5-8330-19ab19ee8d71",
+   "expect_title": "Light Switch",
+   "role": "SFX: a node lights / timer stops"
+  },
+  "m_pulse": {
+   "kind": "openverse_audio",
+   "id": "1252740d-82b0-4bb4-8729-78301de5dda5",
+   "expect_title": "Ambient Piano Loop",
+   "role": "music: curiosity / suspicion (restrained plucked pulse)"
+  },
+  "m_drone": {
+   "kind": "openverse_audio",
+   "id": "e0529c0b-c315-4624-bb70-164316671498",
+   "expect_title": "Drone Sound",
+   "role": "music: unease / tension (low drone)"
+  },
+  "m_pad": {
+   "kind": "openverse_audio",
+   "id": "fa8ea37a-8dfa-4ffa-b6f4-356acb8fc624",
+   "expect_title": "PAD_LightWaves",
+   "role": "music: reflection (soft pad)"
   }
  },
  "phrases": {},
  "checks": [],
  "captions": {
-  "keywords": [],
+  "keywords": [
+   "anger",
+   "hostility",
+   "prefer",
+   "million",
+   "six",
+   "neutral",
+   "rises"
+  ],
   "max_words": 3,
   "backing": true
  },
@@ -49,12 +85,870 @@
  },
  "scenes": [
   {
-   "id": "card",
+   "id": "card5",
    "type": "kinetic_headline",
    "start": 0,
+   "end": "b:b1:s-0.05",
    "lines": [
-    "PREP"
-   ]
+    "WHAT RANKING",
+    "AMPLIFIES"
+   ],
+   "sub": "CHAPTER 4 · THE EXPERIMENTS",
+   "y": 330,
+   "beats": [],
+   "sources": [],
+   "visual": "Chapter card (the only full-frame text card, about 1.6 s): WHAT RANKING / AMPLIFIES with 'CHAPTER 4 · THE EXPERIMENTS', held over the designed silence before the first word."
+  },
+  {
+   "id": "milli",
+   "type": "world",
+   "world": "c5",
+   "start": "b:b1:s-0.05",
+   "end": "b:b6:s-0.1",
+   "beats": [
+    "b1",
+    "b2",
+    "b2a",
+    "b2b",
+    "b3",
+    "b4",
+    "b5"
+   ],
+   "sources": [
+    "milli"
+   ],
+   "enter": {
+    "kind": "focus",
+    "dur": 0.5
+   },
+   "exit": {
+    "kind": "cut"
+   },
+   "visual": "The question rises (WHAT RISES TO THE TOP?). Then the 2023 experiment: 806 rolls in on 'eight hundred and six'; RANKED and TIME ORDER feeds appear side by side on the words; 'first ten' and 'ten most recent' label each; the four emotions type on. The camera settles on the ranked column: MORE EMOTIONALLY CHARGED and MORE HOSTILITY appear on the words; ANGER rises red and AMPLIFIED MOST stamps (thud). The music drops out; on 'did not prefer' NOT PREFERRED stamps over the ranked feed.",
+   "items": [
+    {
+     "id": "qq1",
+     "kind": "text",
+     "style": "head",
+     "x": 300,
+     "y": 300,
+     "text": "WHAT RISES",
+     "size": 120
+    },
+    {
+     "id": "qq2",
+     "kind": "text",
+     "style": "head",
+     "x": 300,
+     "y": 430,
+     "text": "TO THE TOP?",
+     "size": 120,
+     "color": "#ffd21f"
+    },
+    {
+     "id": "mk",
+     "kind": "text",
+     "style": "kicker",
+     "x": 200,
+     "y": 120,
+     "text": "MILLI ET AL. · PNAS NEXUS · 2025"
+    },
+    {
+     "id": "n806",
+     "kind": "counter",
+     "x": 190,
+     "y": 180,
+     "size": 170,
+     "prefix": "",
+     "to": 806,
+     "decimals": 0,
+     "suffix": ""
+    },
+    {
+     "id": "n806s",
+     "kind": "text",
+     "style": "note",
+     "x": 200,
+     "y": 390,
+     "text": "US PARTICIPANTS · 11-27 FEB 2023 · PREREGISTERED",
+     "w": 480,
+     "size": 26
+    },
+    {
+     "id": "rk",
+     "kind": "node",
+     "x": 1000,
+     "y": 250,
+     "w": 560,
+     "h": 160,
+     "label": "RANKED",
+     "sub": "TWITTER'S ENGAGEMENT ALGORITHM",
+     "size": 60
+    },
+    {
+     "id": "to",
+     "kind": "node",
+     "x": 1600,
+     "y": 250,
+     "w": 520,
+     "h": 160,
+     "label": "TIME ORDER",
+     "sub": "MOST RECENT FIRST",
+     "size": 60
+    },
+    {
+     "id": "f10",
+     "kind": "text",
+     "style": "label",
+     "x": 740,
+     "y": 355,
+     "text": "THE FIRST 10 POSTS",
+     "size": 30
+    },
+    {
+     "id": "r10",
+     "kind": "text",
+     "style": "label",
+     "x": 1360,
+     "y": 355,
+     "text": "THE 10 MOST RECENT",
+     "size": 30
+    },
+    {
+     "id": "emo",
+     "kind": "text",
+     "style": "kicker",
+     "x": 740,
+     "y": 420,
+     "text": "EACH POST RATED: HAPPY · ANGRY · SAD · ANXIOUS"
+    },
+    {
+     "id": "m1",
+     "kind": "text",
+     "style": "label",
+     "x": 740,
+     "y": 500,
+     "text": "▲ MORE EMOTIONALLY CHARGED POLITICAL POSTS",
+     "size": 32
+    },
+    {
+     "id": "m2",
+     "kind": "text",
+     "style": "label",
+     "x": 740,
+     "y": 550,
+     "text": "▲ MORE HOSTILITY TOWARDS THE OTHER SIDE",
+     "size": 32
+    },
+    {
+     "id": "anger",
+     "kind": "text",
+     "style": "big",
+     "x": 730,
+     "y": 600,
+     "text": "ANGER",
+     "size": 150,
+     "color": "#e01b24"
+    },
+    {
+     "id": "st1",
+     "kind": "stamp",
+     "x": 1260,
+     "y": 640,
+     "text": "AMPLIFIED MOST"
+    },
+    {
+     "id": "st2",
+     "kind": "stamp",
+     "x": 1180,
+     "y": 150,
+     "text": "NOT PREFERRED"
+    },
+    {
+     "id": "hk",
+     "kind": "text",
+     "style": "kicker",
+     "x": 2300,
+     "y": 110,
+     "text": "HUSZÁR ET AL. · PNAS · DEC 2021 · TWITTER'S OWN RESEARCHERS"
+    },
+    {
+     "id": "hm",
+     "kind": "text",
+     "style": "head",
+     "x": 2300,
+     "y": 175,
+     "text": "NEARLY 2 MILLION ACCOUNTS",
+     "size": 96
+    },
+    {
+     "id": "hn",
+     "kind": "text",
+     "style": "note",
+     "x": 2304,
+     "y": 300,
+     "text": "DAILY ACTIVE ACCOUNTS KEPT ON A TIME-ORDERED FEED (RANDOMIZED CONTROL GROUP) SINCE JUNE 2016",
+     "w": 1400,
+     "size": 27
+    },
+    {
+     "id": "c0",
+     "kind": "node",
+     "x": 2400,
+     "y": 470,
+     "w": 180,
+     "h": 130,
+     "label": "1",
+     "size": 60,
+     "style": "money"
+    },
+    {
+     "id": "c1",
+     "kind": "node",
+     "x": 2615,
+     "y": 470,
+     "w": 180,
+     "h": 130,
+     "label": "2",
+     "size": 60,
+     "style": "money"
+    },
+    {
+     "id": "c2",
+     "kind": "node",
+     "x": 2830,
+     "y": 470,
+     "w": 180,
+     "h": 130,
+     "label": "3",
+     "size": 60,
+     "style": "money"
+    },
+    {
+     "id": "c3",
+     "kind": "node",
+     "x": 3045,
+     "y": 470,
+     "w": 180,
+     "h": 130,
+     "label": "4",
+     "size": 60,
+     "style": "money"
+    },
+    {
+     "id": "c4",
+     "kind": "node",
+     "x": 3260,
+     "y": 470,
+     "w": 180,
+     "h": 130,
+     "label": "5",
+     "size": 60,
+     "style": "money"
+    },
+    {
+     "id": "c5",
+     "kind": "node",
+     "x": 3475,
+     "y": 470,
+     "w": 180,
+     "h": 130,
+     "label": "6",
+     "size": 60,
+     "style": "money"
+    },
+    {
+     "id": "c6",
+     "kind": "node",
+     "x": 3690,
+     "y": 470,
+     "w": 180,
+     "h": 130,
+     "label": "7",
+     "size": 60,
+     "style": "money"
+    },
+    {
+     "id": "ck",
+     "kind": "text",
+     "style": "note",
+     "x": 2304,
+     "y": 545,
+     "text": "SEVEN COUNTRIES · POSTS BY ELECTED POLITICIANS",
+     "size": 24
+    },
+    {
+     "id": "h1",
+     "kind": "text",
+     "style": "label",
+     "x": 2300,
+     "y": 590,
+     "text": "MAINSTREAM RIGHT AMPLIFIED MORE THAN MAINSTREAM LEFT: 6 OF 7",
+     "size": 32
+    },
+    {
+     "id": "h2",
+     "kind": "text",
+     "style": "label",
+     "x": 2300,
+     "y": 640,
+     "text": "RIGHT-LEANING NEWS SOURCES FAVOURED",
+     "size": 32
+    },
+    {
+     "id": "h3",
+     "kind": "text",
+     "style": "label",
+     "x": 2300,
+     "y": 690,
+     "text": "FAR LEFT AND FAR RIGHT: NOT AMPLIFIED MORE THAN MODERATES",
+     "size": 32
+    },
+    {
+     "id": "nn",
+     "kind": "text",
+     "style": "big",
+     "x": 2420,
+     "y": 330,
+     "text": "NOT NEUTRAL",
+     "size": 170,
+     "color": "#ffd21f"
+    }
+   ],
+   "camera": [
+    {
+     "x": 960,
+     "y": 470,
+     "scale": 1.0
+    },
+    {
+     "at": "b:b1:s",
+     "until": "b:b2:s",
+     "zoom": 1.04,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b2:s-0.2",
+     "dur": 1.0,
+     "x": 960,
+     "y": 420,
+     "scale": 1.0,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b3:s-0.2",
+     "dur": 1.1,
+     "x": 1100,
+     "y": 470,
+     "scale": 1.2,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:anger@b4",
+     "until": "b:b5:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b5:s",
+     "dur": 1.0,
+     "x": 1150,
+     "y": 360,
+     "scale": 1.15,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "w:prefer@b5",
+     "until": "b:b6:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "rise",
+     "at": "w:what@b1",
+     "stagger": 0.1,
+     "target": "qq1"
+    },
+    {
+     "kind": "rise",
+     "at": "w:rises@b1",
+     "stagger": 0.12,
+     "target": "qq2"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b2:s-0.2",
+     "target": "qq1"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b2:s-0.2",
+     "target": "qq2"
+    },
+    {
+     "kind": "type",
+     "at": "w:researchers@b2",
+     "dur": 0.7,
+     "target": "mk"
+    },
+    {
+     "kind": "count",
+     "at": "w:eight@b2",
+     "until": "w:six@b2:e",
+     "sfx": "thud",
+     "sfx_at": "w:six@b2:e",
+     "target": "n806"
+    },
+    {
+     "kind": "show",
+     "at": "w:united@b2",
+     "target": "n806s"
+    },
+    {
+     "kind": "show",
+     "at": "w:engagement@b2",
+     "from": {
+      "y": 30
+     },
+     "target": "rk"
+    },
+    {
+     "kind": "show",
+     "at": "w:=time@b2",
+     "from": {
+      "y": 30
+     },
+     "target": "to"
+    },
+    {
+     "kind": "show",
+     "at": "w:first@b2a",
+     "target": "f10"
+    },
+    {
+     "kind": "show",
+     "at": "w:recent@b2a",
+     "target": "r10"
+    },
+    {
+     "kind": "type",
+     "at": "w:rated@b2b",
+     "dur": 1.4,
+     "target": "emo"
+    },
+    {
+     "kind": "light",
+     "at": "b:b3:s",
+     "sfx": "click",
+     "sfx_gain_db": -6,
+     "target": "rk"
+    },
+    {
+     "kind": "show",
+     "at": "w:emotionally@b3",
+     "from": {
+      "y": 16
+     },
+     "target": "m1"
+    },
+    {
+     "kind": "show",
+     "at": "w:hostility@b3",
+     "from": {
+      "y": 16
+     },
+     "target": "m2"
+    },
+    {
+     "kind": "rise",
+     "at": "w:anger@b4",
+     "target": "anger"
+    },
+    {
+     "kind": "stamp",
+     "at": "w:most@b4",
+     "sfx": "thud",
+     "target": "st1"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b5:s",
+     "to": 0.25,
+     "target": "anger"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b5:s",
+     "target": "st1"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b5:s",
+     "to": 0.3,
+     "target": "m1"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b5:s",
+     "to": 0.3,
+     "target": "m2"
+    },
+    {
+     "kind": "stamp",
+     "at": "w:prefer@b5",
+     "sfx": "thud",
+     "sfx_gain_db": -2,
+     "target": "st2"
+    }
+   ],
+   "source": {
+    "text": "SOURCE: MILLI ET AL., 'ENGAGEMENT, USER SATISFACTION, AND THE AMPLIFICATION OF DIVISIVE CONTENT ON SOCIAL MEDIA', PNAS NEXUS (2025)",
+    "at": "w:researchers@b2"
+   }
+  },
+  {
+   "id": "huszar",
+   "type": "world",
+   "world": "c5",
+   "items": [],
+   "start": "b:b6:s-0.1",
+   "end": "end",
+   "beats": [
+    "b6",
+    "b7",
+    "b8"
+   ],
+   "sources": [
+    "huszar"
+   ],
+   "enter": {
+    "kind": "cut"
+   },
+   "visual": "The camera travels right to Twitter's own experiment: NEARLY 2 MILLION ACCOUNTS rises, the control-group line appears. Seven country tiles appear on 'seven countries'; six light red on 'In six of them' and the seventh stays dark; the three findings appear on their words (mainstream right, right-leaning news, far left and far right not amplified more). On 'not neutral' the findings dim and NOT NEUTRAL rises across them.",
+   "camera": [
+    {
+     "at": "b:b6:s-0.1",
+     "dur": 1.3,
+     "x": 3060,
+     "y": 420,
+     "scale": 1.0,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "b:b7:s",
+     "dur": 0.9,
+     "x": 3050,
+     "y": 470,
+     "scale": 1.08,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b8:s-0.1",
+     "dur": 0.9,
+     "x": 3060,
+     "y": 440,
+     "scale": 1.0,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "w:neutral@b8",
+     "until": "end",
+     "zoom": 1.04,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "dim",
+     "at": "b:b6:s",
+     "to": 0.2,
+     "target": "rk"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b6:s",
+     "to": 0.2,
+     "target": "to"
+    },
+    {
+     "kind": "type",
+     "at": "w:researchers@b6",
+     "dur": 1.0,
+     "target": "hk"
+    },
+    {
+     "kind": "rise",
+     "at": "w:nearly@b6",
+     "stagger": 0.1,
+     "target": "hm"
+    },
+    {
+     "kind": "show",
+     "at": "w:control@b6",
+     "from": {
+      "y": 16
+     },
+     "target": "hn"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:seven@b7+0.00",
+     "target": "c0"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:seven@b7+0.08",
+     "target": "c1"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:seven@b7+0.16",
+     "target": "c2"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:seven@b7+0.24",
+     "target": "c3"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:seven@b7+0.32",
+     "target": "c4"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:seven@b7+0.40",
+     "target": "c5"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:seven@b7+0.48",
+     "target": "c6"
+    },
+    {
+     "kind": "show",
+     "at": "w:seven@b7+0.4",
+     "target": "ck"
+    },
+    {
+     "kind": "light",
+     "at": "w:six@b7+0.00",
+     "target": "c0"
+    },
+    {
+     "kind": "light",
+     "at": "w:six@b7+0.10",
+     "target": "c1"
+    },
+    {
+     "kind": "light",
+     "at": "w:six@b7+0.20",
+     "target": "c2"
+    },
+    {
+     "kind": "light",
+     "at": "w:six@b7+0.30",
+     "target": "c3"
+    },
+    {
+     "kind": "light",
+     "at": "w:six@b7+0.40",
+     "target": "c4"
+    },
+    {
+     "kind": "light",
+     "at": "w:six@b7+0.50",
+     "target": "c5"
+    },
+    {
+     "kind": "show",
+     "at": "w:mainstream@b7",
+     "from": {
+      "y": 16
+     },
+     "target": "h1"
+    },
+    {
+     "kind": "show",
+     "at": "w:news@b7",
+     "from": {
+      "y": 16
+     },
+     "target": "h2"
+    },
+    {
+     "kind": "show",
+     "at": "w:far@b7",
+     "from": {
+      "y": 16
+     },
+     "target": "h3"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "hm"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "hn"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "h1"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "h2"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "h3"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "ck"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "hk"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "c0"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "c1"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "c2"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "c3"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "c4"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "c5"
+    },
+    {
+     "kind": "dim",
+     "at": "w:neutral@b8-0.3",
+     "to": 0.18,
+     "target": "c6"
+    },
+    {
+     "kind": "rise",
+     "at": "w:not@b8",
+     "stagger": 0.14,
+     "sfx": "click",
+     "sfx_gain_db": -5,
+     "target": "nn"
+    }
+   ],
+   "source": {
+    "text": "SOURCE: HUSZÁR ET AL., 'ALGORITHMIC AMPLIFICATION OF POLITICS ON TWITTER', PNAS 119(1) (2021)",
+    "at": "w:researchers@b6"
+   }
   }
- ]
+ ],
+ "audio": {
+  "system": "documentary",
+  "music": {
+   "emotion_map": [
+    "tension: darker texture, slight rise",
+    "discomfort: drone returns under Twitter's own study"
+   ],
+   "sections": [
+    {
+     "from": "b:b1:s-0.2",
+     "to": "b:b5:s-0.1",
+     "track": "m_drone",
+     "emotion": "tension",
+     "role": "darker texture, slight rise",
+     "offset_s": 50,
+     "gain_db": 0,
+     "fade_in": 0.8,
+     "fade_out": 0.4
+    },
+    {
+     "from": "b:b6:s-0.1",
+     "to": "end",
+     "track": "m_drone",
+     "emotion": "discomfort",
+     "role": "drone returns under Twitter's own study",
+     "offset_s": 70,
+     "gain_db": 0,
+     "fade_in": 1.0,
+     "fade_out": 1.0
+    }
+   ],
+   "silence": [
+    {
+     "from": "b:b5:s-0.1",
+     "to": "b:b6:s-0.1",
+     "reason": "music out entirely under 'they did not prefer'"
+    }
+   ],
+   "duck": {
+    "depth_db": 9,
+    "attack_s": 0.06,
+    "release_s": 0.45,
+    "music_bed_lufs": -29,
+    "target_music_under_voice_lu": 15
+   }
+  },
+  "sfx_bank": {
+   "thud": {
+    "asset": "s_thud",
+    "max_dur_s": 0.8,
+    "gain_db": 0
+   },
+   "whoosh": {
+    "asset": "s_whoosh",
+    "max_dur_s": 0.8,
+    "gain_db": -3
+   },
+   "click": {
+    "asset": "s_click",
+    "max_dur_s": 0.35,
+    "gain_db": -4
+   }
+  },
+  "sfx_min_gap_s": 1.5,
+  "sfx_max": 14
+ }
 }

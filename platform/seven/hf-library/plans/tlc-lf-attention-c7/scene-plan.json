@@ -19,6 +19,30 @@
    "accessed": "2026-12-28"
   },
   {
+   "id": "pr",
+   "title": "Meta Reports Fourth Quarter and Full Year 2024 Results, 29 Jan 2025 (press release PDF)",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_news/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results-2025.pdf",
+   "publisher": "Meta Platforms, Inc.",
+   "licence": "Company press release, quoted for reporting",
+   "accessed": "2026-12-28"
+  },
+  {
+   "id": "goog",
+   "title": "Alphabet Announces Fourth Quarter and Fiscal Year 2024 Results (earnings release PDF, 4 Feb 2025)",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2024/q4/2024q4-alphabet-earnings-release.pdf",
+   "publisher": "Alphabet Inc.",
+   "licence": "Company earnings release, quoted for reporting",
+   "accessed": "2026-12-28"
+  },
+  {
+   "id": "milli",
+   "title": "Milli, Carroll, Wang, Pandey, Zhao, Dragan, 'Engagement, user satisfaction, and the amplification of divisive content on social media', PNAS Nexus 4(3) pgaf062, 5 Mar 2025",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11894805/",
+   "publisher": "PNAS Nexus (open access)",
+   "licence": "Findings reported; short quotations (typeset)",
+   "accessed": "2026-12-28"
+  },
+  {
    "id": "photo",
    "title": "Illustrative photo from Wikimedia Commons (title, author and licence re-read from the Commons API at build time; see provenance.json)",
    "url": "https://commons.wikimedia.org/",
@@ -27,20 +51,72 @@
   }
  ],
  "assets": {
-  "tenk": {
-   "kind": "pdf",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
-   "source": "tenk",
-   "title": "Meta 10-K FY2024 (annual report)",
-   "creator": "Meta Platforms, Inc.",
-   "licence": "Company SEC filing (public record), shown for reporting",
-   "zoom": 3
+  "pa": {
+   "kind": "commons",
+   "titles": [
+    "File:Person looking at smartphone in the dark (2).jpg"
+   ],
+   "source": "photo",
+   "original": true,
+   "credit": "ILLUSTRATIVE · PHOTO: {author} · {licence} · WIKIMEDIA COMMONS",
+   "shows": "a person in the dark, face lit by the smartphone they are reading (illustrative; no app identifiable)",
+   "subject_box": [
+    0.72,
+    0.27,
+    0.16,
+    0.43
+   ]
+  },
+  "s_whoosh": {
+   "kind": "openverse_audio",
+   "id": "34ba7605-bc18-4609-909c-87e4dc25bba9",
+   "expect_title": "Whoosh",
+   "role": "SFX: carry / iris / page leaves"
+  },
+  "s_thud": {
+   "kind": "openverse_audio",
+   "id": "cf6310c4-6e77-4f81-a946-89126065ece7",
+   "expect_title": "Medium Thud",
+   "role": "SFX: counter lands on a sourced number / stamp"
+  },
+  "s_click": {
+   "kind": "openverse_audio",
+   "id": "54d1af5d-4be2-4ae5-8330-19ab19ee8d71",
+   "expect_title": "Light Switch",
+   "role": "SFX: a node lights / timer stops"
+  },
+  "m_pulse": {
+   "kind": "openverse_audio",
+   "id": "1252740d-82b0-4bb4-8729-78301de5dda5",
+   "expect_title": "Ambient Piano Loop",
+   "role": "music: curiosity / suspicion (restrained plucked pulse)"
+  },
+  "m_drone": {
+   "kind": "openverse_audio",
+   "id": "e0529c0b-c315-4624-bb70-164316671498",
+   "expect_title": "Drone Sound",
+   "role": "music: unease / tension (low drone)"
+  },
+  "m_pad": {
+   "kind": "openverse_audio",
+   "id": "fa8ea37a-8dfa-4ffa-b6f4-356acb8fc624",
+   "expect_title": "PAD_LightWaves",
+   "role": "music: reflection (soft pad)"
   }
  },
  "phrases": {},
  "checks": [],
  "captions": {
-  "keywords": [],
+  "keywords": [
+   "ranked",
+   "measured",
+   "sold",
+   "supply",
+   "customer",
+   "minute",
+   "spent",
+   "free"
+  ],
   "max_words": 3,
   "backing": true
  },
@@ -49,12 +125,587 @@
  },
  "scenes": [
   {
-   "id": "card",
+   "id": "card7",
    "type": "kinetic_headline",
    "start": 0,
+   "end": "b:b1:s-0.05",
    "lines": [
-    "PREP"
-   ]
+    "THE VERDICT"
+   ],
+   "sub": "WHAT THE EVIDENCE ESTABLISHES",
+   "y": 330,
+   "beats": [],
+   "sources": [],
+   "visual": "Chapter card (the only full-frame text card, about 1.6 s): THE VERDICT with 'WHAT THE EVIDENCE ESTABLISHES', held over the designed silence before the first word."
+  },
+  {
+   "id": "verdict",
+   "type": "world",
+   "world": "c7",
+   "start": "b:b1:s-0.05",
+   "end": "end",
+   "beats": [
+    "b1",
+    "b1a",
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+   ],
+   "sources": [
+    "tenk",
+    "pr",
+    "goog",
+    "milli",
+    "photo"
+   ],
+   "enter": {
+    "kind": "focus",
+    "dur": 0.5
+   },
+   "visual": "The loop returns at full size with the photo from the opening in its centre. Each station relights on its word ('ranked', 'measured', 'sold', 'money', 'ranking') with pulses round the links; the two sourced revenue lines appear under the loop on 'two of the largest'; the reacting/choosing line types on. On 'The feed is free' the camera pushes into the photo, FREE stamps, and on 'supply' the photo irises into a circle and THE SUPPLY rises. Music goes out; this video's own running time appears and stops on 'spent'. End hold with a slow drift, no CTA card.",
+   "items": [
+    {
+     "id": "you",
+     "kind": "photo",
+     "image": "pa",
+     "x": 960,
+     "y": 465,
+     "w": 330,
+     "h": 270,
+     "crop": [
+      0.12,
+      0.12,
+      0.78,
+      0.84
+     ],
+     "label": "ILLUSTRATIVE PHOTO",
+     "credit_w": 330,
+     "subject_box": [
+      0.72,
+      0.27,
+      0.16,
+      0.43
+     ]
+    },
+    {
+     "id": "lf",
+     "kind": "node",
+     "x": 960,
+     "y": 150,
+     "w": 460,
+     "h": 140,
+     "label": "FEED",
+     "sub": "RANKED FOR YOU",
+     "size": 56,
+     "sub_size": 24
+    },
+    {
+     "id": "le",
+     "kind": "node",
+     "x": 1550,
+     "y": 357,
+     "w": 460,
+     "h": 140,
+     "label": "ENGAGEMENT",
+     "sub": "INCL. TIME SPENT",
+     "size": 56,
+     "sub_size": 24
+    },
+    {
+     "id": "la",
+     "kind": "node",
+     "x": 1324,
+     "y": 695,
+     "w": 460,
+     "h": 140,
+     "label": "AD SPACE",
+     "sub": "AD IMPRESSIONS",
+     "size": 56,
+     "sub_size": 24
+    },
+    {
+     "id": "lq",
+     "kind": "node",
+     "x": 596,
+     "y": 695,
+     "w": 460,
+     "h": 140,
+     "label": "AUCTION",
+     "sub": "BID + QUALITY",
+     "size": 56,
+     "sub_size": 24
+    },
+    {
+     "id": "lr",
+     "kind": "node",
+     "x": 370,
+     "y": 357,
+     "w": 460,
+     "h": 140,
+     "label": "REVENUE",
+     "sub": "FUNDS PREDICTION",
+     "size": 56,
+     "sub_size": 24,
+     "style": "money"
+    },
+    {
+     "id": "k0",
+     "kind": "link",
+     "from": "lf",
+     "to": "le",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "k1",
+     "kind": "link",
+     "from": "le",
+     "to": "la",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "k2",
+     "kind": "link",
+     "from": "la",
+     "to": "lq",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "k3",
+     "kind": "link",
+     "from": "lq",
+     "to": "lr",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "k4",
+     "kind": "link",
+     "from": "lr",
+     "to": "lf",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "vk",
+     "kind": "text",
+     "style": "kicker",
+     "x": 560,
+     "y": 40,
+     "text": "THE VERDICT · WHAT THE EVIDENCE ESTABLISHES"
+    },
+    {
+     "id": "w1",
+     "kind": "text",
+     "style": "label",
+     "x": 220,
+     "y": 800,
+     "text": "META: $160.6B FROM ADS · 2024",
+     "size": 28
+    },
+    {
+     "id": "w2",
+     "kind": "text",
+     "style": "label",
+     "x": 1110,
+     "y": 800,
+     "text": "GOOGLE: $72.5B FROM ADS · Q4 2024",
+     "size": 28
+    },
+    {
+     "id": "react",
+     "kind": "text",
+     "style": "kicker",
+     "x": 470,
+     "y": 40,
+     "text": "WHAT KEEPS YOU REACTING ≠ WHAT YOU WOULD CHOOSE"
+    },
+    {
+     "id": "ring",
+     "kind": "ring",
+     "x": 960,
+     "y": 465,
+     "r": 130
+    },
+    {
+     "id": "free",
+     "kind": "stamp",
+     "x": 1080,
+     "y": 285,
+     "text": "FREE"
+    },
+    {
+     "id": "sup",
+     "kind": "text",
+     "style": "head",
+     "x": 745,
+     "y": 625,
+     "text": "THE SUPPLY",
+     "size": 72,
+     "color": "#ffd21f"
+    },
+    {
+     "id": "timer",
+     "kind": "timer",
+     "x": 960,
+     "y": 235,
+     "align": "center",
+     "label": "THIS VIDEO SO FAR ",
+     "size": 44
+    }
+   ],
+   "camera": [
+    {
+     "fit": [
+      "lf",
+      "le",
+      "la",
+      "lq",
+      "lr"
+     ],
+     "pad": 70,
+     "max_scale": 1.0
+    },
+    {
+     "at": "b:b1a:s",
+     "until": "b:b2:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b2:s-0.1",
+     "dur": 1.0,
+     "fit": [
+      "lf",
+      "le",
+      "la",
+      "lq",
+      "lr",
+      "w1",
+      "w2"
+     ],
+     "pad": 40,
+     "max_scale": 1.0,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b4:s-0.2",
+     "dur": 1.2,
+     "focus": "you",
+     "dy": 40,
+     "scale": 1.7,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:most@b5",
+     "dur": 1.4,
+     "fit": [
+      "lf",
+      "le",
+      "la",
+      "lq",
+      "lr"
+     ],
+     "pad": 70,
+     "max_scale": 1.0,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "w:minute@b5-0.4",
+     "dur": 1.3,
+     "focus": "you",
+     "dy": 10,
+     "scale": 1.55,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:spent@b5:e",
+     "until": "end",
+     "zoom": 1.03,
+     "ease": "sine.out"
+    }
+   ],
+   "events": [
+    {
+     "kind": "type",
+     "at": "b:b1:s",
+     "dur": 1.0,
+     "target": "vk"
+    },
+    {
+     "kind": "ghost",
+     "at": "b:b1:s+0.00",
+     "target": "lf"
+    },
+    {
+     "kind": "ghost",
+     "at": "b:b1:s+0.10",
+     "target": "le"
+    },
+    {
+     "kind": "ghost",
+     "at": "b:b1:s+0.20",
+     "target": "la"
+    },
+    {
+     "kind": "ghost",
+     "at": "b:b1:s+0.30",
+     "target": "lq"
+    },
+    {
+     "kind": "ghost",
+     "at": "b:b1:s+0.40",
+     "target": "lr"
+    },
+    {
+     "kind": "draw",
+     "at": "w:evidence@b1+0.00",
+     "dur": 0.4,
+     "target": "k0"
+    },
+    {
+     "kind": "draw",
+     "at": "w:evidence@b1+0.12",
+     "dur": 0.4,
+     "target": "k1"
+    },
+    {
+     "kind": "draw",
+     "at": "w:evidence@b1+0.24",
+     "dur": 0.4,
+     "target": "k2"
+    },
+    {
+     "kind": "draw",
+     "at": "w:evidence@b1+0.36",
+     "dur": 0.4,
+     "target": "k3"
+    },
+    {
+     "kind": "draw",
+     "at": "w:evidence@b1+0.48",
+     "dur": 0.4,
+     "target": "k4"
+    },
+    {
+     "kind": "light",
+     "at": "w:ranked@b1a",
+     "sfx": "click",
+     "sfx_gain_db": -6,
+     "target": "lf"
+    },
+    {
+     "kind": "light",
+     "at": "w:measured@b1a",
+     "target": "le"
+    },
+    {
+     "kind": "light",
+     "at": "w:sold@b1a",
+     "target": "la"
+    },
+    {
+     "kind": "light",
+     "at": "w:sold@b1a+0.2",
+     "target": "lq"
+    },
+    {
+     "kind": "light",
+     "at": "w:money@b1a",
+     "target": "lr"
+    },
+    {
+     "kind": "light",
+     "at": "w:ranking@b1a",
+     "target": "lf"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:ranked@b1a",
+     "until": "b:b4:s",
+     "count": 2,
+     "every": 1.5,
+     "target": "k0"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:ranked@b1a",
+     "until": "b:b4:s",
+     "count": 2,
+     "every": 1.5,
+     "target": "k1"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:ranked@b1a",
+     "until": "b:b4:s",
+     "count": 2,
+     "every": 1.5,
+     "target": "k2"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:ranked@b1a",
+     "until": "b:b4:s",
+     "count": 2,
+     "every": 1.5,
+     "target": "k3"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:ranked@b1a",
+     "until": "b:b4:s",
+     "count": 2,
+     "every": 1.5,
+     "target": "k4"
+    },
+    {
+     "kind": "show",
+     "at": "w:two@b2",
+     "target": "w1"
+    },
+    {
+     "kind": "show",
+     "at": "w:two@b2+0.25",
+     "target": "w2"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b3:s-0.2",
+     "target": "vk"
+    },
+    {
+     "kind": "type",
+     "at": "w:reacting@b3",
+     "dur": 1.2,
+     "target": "react"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b4:s-0.2",
+     "target": "react"
+    },
+    {
+     "kind": "stamp",
+     "at": "w:free@b4",
+     "sfx": "thud",
+     "sfx_gain_db": -3,
+     "target": "free"
+    },
+    {
+     "kind": "iris",
+     "at": "w:supply@b4",
+     "dur": 0.6,
+     "r": 130,
+     "ring": "ring",
+     "target": "you"
+    },
+    {
+     "kind": "rise",
+     "at": "w:supply@b4+0.1",
+     "target": "sup"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b5:s",
+     "target": "free"
+    },
+    {
+     "kind": "timer",
+     "at": "w:valuable@b5",
+     "from": -0.0,
+     "stop": "w:spent@b5:e",
+     "sfx": "click",
+     "sfx_at": "w:spent@b5:e",
+     "sfx_gain_db": -3,
+     "target": "timer"
+    }
+   ],
+   "source": {
+    "text": "SOURCES: META 10-K FY2024 · META Q4/FY2024 RESULTS · ALPHABET Q4 2024 RESULTS · MILLI ET AL. (2025)",
+    "at": "w:two@b2"
+   }
   }
- ]
+ ],
+ "audio": {
+  "system": "documentary",
+  "music": {
+   "emotion_map": [
+    "reflection: pad under the verdict",
+    "resolve: the opening pulse motif returns under the recap",
+    "reflection: pad alone under the verdict line"
+   ],
+   "sections": [
+    {
+     "from": "b:b1:s-0.2",
+     "to": "b:b4:s",
+     "track": "m_pad",
+     "emotion": "reflection",
+     "role": "pad under the verdict",
+     "offset_s": 40,
+     "gain_db": 0,
+     "fade_in": 0.8,
+     "fade_out": 0.6
+    },
+    {
+     "from": "b:b1a:s",
+     "to": "b:b4:s",
+     "track": "m_pulse",
+     "emotion": "resolve",
+     "role": "the opening pulse motif returns under the recap",
+     "offset_s": 0,
+     "gain_db": -4,
+     "fade_in": 0.8,
+     "fade_out": 0.8
+    },
+    {
+     "from": "b:b4:s",
+     "to": "w:minute@b5-0.6",
+     "track": "m_pad",
+     "emotion": "reflection",
+     "role": "pad alone under the verdict line",
+     "offset_s": 60,
+     "gain_db": -2,
+     "fade_in": 0.4,
+     "fade_out": 0.6
+    }
+   ],
+   "silence": [
+    {
+     "from": "w:minute@b5-0.6",
+     "to": "end",
+     "reason": "music out under the last line; the voice and the timer alone, then silence"
+    }
+   ],
+   "duck": {
+    "depth_db": 9,
+    "attack_s": 0.06,
+    "release_s": 0.45,
+    "music_bed_lufs": -29,
+    "target_music_under_voice_lu": 15
+   }
+  },
+  "sfx_bank": {
+   "thud": {
+    "asset": "s_thud",
+    "max_dur_s": 0.8,
+    "gain_db": 0
+   },
+   "whoosh": {
+    "asset": "s_whoosh",
+    "max_dur_s": 0.8,
+    "gain_db": -3
+   },
+   "click": {
+    "asset": "s_click",
+    "max_dur_s": 0.35,
+    "gain_db": -4
+   }
+  },
+  "sfx_min_gap_s": 1.5,
+  "sfx_max": 14
+ }
 }

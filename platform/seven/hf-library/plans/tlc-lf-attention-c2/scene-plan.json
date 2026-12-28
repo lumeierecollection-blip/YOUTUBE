@@ -11,36 +11,63 @@
  "note": "Issue #56 long-form pilot 'How Your Attention Became a Business', chapter file 2 of 7 (rendered as its own job, then joined). Not for upload.",
  "sources": [
   {
-   "id": "tenk",
-   "title": "Meta Platforms, Inc. Form 10-K for the fiscal year ended 31 Dec 2024 (annual report PDF): Item 1A p.19; revenue table p.74",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
-   "publisher": "Meta Platforms, Inc. (investor relations)",
-   "licence": "Company SEC filing (public record), shown and quoted for reporting",
+   "id": "simon",
+   "title": "Simon, H. A. (1971), 'Designing Organizations for an Information-Rich World', in Greenberger (ed.), Computers, Communications, and the Public Interest, Johns Hopkins Press, pp.40-41",
+   "url": "https://www.cs.purdue.edu/homes/ribeirob/pdf/HerbertSimon_waybackmachine.pdf",
+   "publisher": "Johns Hopkins Press (scan hosted by Purdue University)",
+   "licence": "Short quotation for commentary; typeset, the scan is not shown",
    "accessed": "2026-12-28"
-  },
-  {
-   "id": "photo",
-   "title": "Illustrative photo from Wikimedia Commons (title, author and licence re-read from the Commons API at build time; see provenance.json)",
-   "url": "https://commons.wikimedia.org/",
-   "publisher": "Wikimedia Commons",
-   "licence": "Free licence re-read at build time (CC0 / CC BY / CC BY-SA / PD only)"
   }
  ],
  "assets": {
-  "tenk": {
-   "kind": "pdf",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
-   "source": "tenk",
-   "title": "Meta 10-K FY2024 (annual report)",
-   "creator": "Meta Platforms, Inc.",
-   "licence": "Company SEC filing (public record), shown for reporting",
-   "zoom": 3
+  "s_whoosh": {
+   "kind": "openverse_audio",
+   "id": "34ba7605-bc18-4609-909c-87e4dc25bba9",
+   "expect_title": "Whoosh",
+   "role": "SFX: carry / iris / page leaves"
+  },
+  "s_thud": {
+   "kind": "openverse_audio",
+   "id": "cf6310c4-6e77-4f81-a946-89126065ece7",
+   "expect_title": "Medium Thud",
+   "role": "SFX: counter lands on a sourced number / stamp"
+  },
+  "s_click": {
+   "kind": "openverse_audio",
+   "id": "54d1af5d-4be2-4ae5-8330-19ab19ee8d71",
+   "expect_title": "Light Switch",
+   "role": "SFX: a node lights / timer stops"
+  },
+  "m_pulse": {
+   "kind": "openverse_audio",
+   "id": "1252740d-82b0-4bb4-8729-78301de5dda5",
+   "expect_title": "Ambient Piano Loop",
+   "role": "music: curiosity / suspicion (restrained plucked pulse)"
+  },
+  "m_drone": {
+   "kind": "openverse_audio",
+   "id": "e0529c0b-c315-4624-bb70-164316671498",
+   "expect_title": "Drone Sound",
+   "role": "music: unease / tension (low drone)"
+  },
+  "m_pad": {
+   "kind": "openverse_audio",
+   "id": "fa8ea37a-8dfa-4ffa-b6f4-356acb8fc624",
+   "expect_title": "PAD_LightWaves",
+   "role": "music: reflection (soft pad)"
   }
  },
  "phrases": {},
  "checks": [],
  "captions": {
-  "keywords": [],
+  "keywords": [
+   "1971",
+   "attention",
+   "expensive",
+   "cheap",
+   "record",
+   "phone"
+  ],
   "max_words": 3,
   "backing": true
  },
@@ -49,12 +76,551 @@
  },
  "scenes": [
   {
-   "id": "card",
+   "id": "card2",
    "type": "kinetic_headline",
    "start": 0,
+   "end": "b:b1:s-0.05",
    "lines": [
-    "PREP"
-   ]
+    "ATTENTION WAS",
+    "ALWAYS SCARCE"
+   ],
+   "sub": "CHAPTER 1 · 1971 TO NOW",
+   "y": 330,
+   "beats": [],
+   "sources": [],
+   "visual": "Chapter card (the only full-frame text card, about 1.6 s): ATTENTION WAS / ALWAYS SCARCE with 'CHAPTER 1 · 1971 TO NOW', held over the designed silence before the first word."
+  },
+  {
+   "id": "simon",
+   "type": "world",
+   "world": "c2",
+   "start": "b:b1:s-0.05",
+   "end": "end",
+   "beats": [
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+   ],
+   "sources": [
+    "simon"
+   ],
+   "enter": {
+    "kind": "focus",
+    "dur": 0.5
+   },
+   "visual": "One long horizontal track along a dated spine (1971 ... print and TV ... now). 1971 rises on the year, Simon's name types on 'Herbert Simon'. The camera tracks right to his sentence, which rises line by line in time with the voice, ATTENTION in yellow (typeset, the scan is cited, not shown). Then to a two-row picture of his argument (INFORMATION grows full on 'cheap', ATTENTION stays short on 'expensive'; labelled illustrative, not data). Then to PRINT and TELEVISION (who looked? for how long?) and down to PHONE: TAP, PAUSE, REPLAY tick in on the words, a link draws into THE RECORD, which lights red on 'record' and pulses on 'business'.",
+   "items": [
+    {
+     "id": "spine",
+     "kind": "timeline",
+     "x": 160,
+     "y": 112,
+     "w": 8040,
+     "ticks": [
+      {
+       "f": 0.0,
+       "label": "1971"
+      },
+      {
+       "f": 0.87,
+       "label": "PRINT · TV"
+      },
+      {
+       "f": 1.0,
+       "label": "NOW"
+      }
+     ]
+    },
+    {
+     "id": "yr",
+     "kind": "text",
+     "style": "big",
+     "x": 170,
+     "y": 190,
+     "text": "1971",
+     "size": 240
+    },
+    {
+     "id": "who",
+     "kind": "text",
+     "style": "kicker",
+     "x": 190,
+     "y": 470,
+     "text": "HERBERT A. SIMON · ECONOMIST"
+    },
+    {
+     "id": "where",
+     "kind": "text",
+     "style": "note",
+     "x": 192,
+     "y": 545,
+     "text": "IN 'COMPUTERS, COMMUNICATIONS, AND THE PUBLIC INTEREST' (JOHNS HOPKINS PRESS, 1971)"
+    },
+    {
+     "id": "q1",
+     "kind": "text",
+     "style": "head",
+     "x": 2240,
+     "y": 250,
+     "text": "A WEALTH OF INFORMATION",
+     "size": 100
+    },
+    {
+     "id": "q2",
+     "kind": "text",
+     "style": "head",
+     "x": 2240,
+     "y": 370,
+     "text": "CREATES A POVERTY",
+     "size": 100
+    },
+    {
+     "id": "q3",
+     "kind": "text",
+     "style": "head",
+     "x": 2240,
+     "y": 490,
+     "text": "OF ATTENTION",
+     "size": 100,
+     "color": "#ffd21f"
+    },
+    {
+     "id": "qsrc",
+     "kind": "text",
+     "style": "note",
+     "x": 2244,
+     "y": 640,
+     "text": "HERBERT A. SIMON (1971), 'DESIGNING ORGANIZATIONS FOR AN INFORMATION-RICH WORLD', PP.40-41 · TYPESET QUOTATION"
+    },
+    {
+     "id": "bk",
+     "kind": "text",
+     "style": "kicker",
+     "x": 4400,
+     "y": 190,
+     "text": "WHEN INFORMATION GETS CHEAP"
+    },
+    {
+     "id": "bars",
+     "kind": "bars",
+     "x": 4400,
+     "y": 270,
+     "w": 1500,
+     "rows": [
+      {
+       "label": "INFORMATION",
+       "value": "CHEAP",
+       "frac": 1.0,
+       "color": "hl"
+      },
+      {
+       "label": "ATTENTION",
+       "value": "SCARCE",
+       "frac": 0.16,
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "id": "bnote",
+     "kind": "text",
+     "style": "note",
+     "x": 4402,
+     "y": 640,
+     "text": "ILLUSTRATIVE · NOT DATA · SIMON'S ARGUMENT AS A PICTURE"
+    },
+    {
+     "id": "print",
+     "kind": "node",
+     "x": 6800,
+     "y": 330,
+     "w": 600,
+     "h": 170,
+     "label": "PRINT",
+     "sub": "WHO LOOKED? FOR HOW LONG?",
+     "size": 60
+    },
+    {
+     "id": "tv",
+     "kind": "node",
+     "x": 7600,
+     "y": 330,
+     "w": 600,
+     "h": 170,
+     "label": "TELEVISION",
+     "sub": "WHO LOOKED? FOR HOW LONG?",
+     "size": 60
+    },
+    {
+     "id": "nr",
+     "kind": "text",
+     "style": "kicker",
+     "x": 6520,
+     "y": 450,
+     "text": "NO RECORD FROM THE PAGE ITSELF"
+    },
+    {
+     "id": "phone",
+     "kind": "node",
+     "x": 6960,
+     "y": 640,
+     "w": 600,
+     "h": 170,
+     "label": "PHONE",
+     "sub": "EVERY TAP · PAUSE · REPLAY",
+     "size": 60
+    },
+    {
+     "id": "rec",
+     "kind": "node",
+     "x": 7800,
+     "y": 640,
+     "w": 560,
+     "h": 170,
+     "label": "THE RECORD",
+     "sub": "WHAT CHANGED THE BUSINESS",
+     "size": 56,
+     "style": "money"
+    },
+    {
+     "id": "pl",
+     "kind": "link",
+     "from": "phone",
+     "to": "rec"
+    },
+    {
+     "id": "t1",
+     "kind": "text",
+     "style": "kicker",
+     "x": 6580,
+     "y": 760,
+     "text": "TAP"
+    },
+    {
+     "id": "t2",
+     "kind": "text",
+     "style": "kicker",
+     "x": 6860,
+     "y": 760,
+     "text": "PAUSE"
+    },
+    {
+     "id": "t3",
+     "kind": "text",
+     "style": "kicker",
+     "x": 7160,
+     "y": 760,
+     "text": "REPLAY"
+    }
+   ],
+   "camera": [
+    {
+     "x": 900,
+     "y": 430,
+     "scale": 1.0
+    },
+    {
+     "at": "b:b1:s",
+     "until": "b:b2:s-0.5",
+     "x": 1010,
+     "y": 420,
+     "scale": 1.04,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b2:s-0.45",
+     "dur": 1.1,
+     "x": 3060,
+     "y": 450,
+     "scale": 1.0,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:poverty@b2",
+     "until": "b:b3:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b3:s-0.2",
+     "dur": 1.1,
+     "x": 5150,
+     "y": 450,
+     "scale": 1.0,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:attention@b3",
+     "dur": 0.9,
+     "x": 5000,
+     "y": 470,
+     "scale": 1.12,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b4:s-0.2",
+     "dur": 1.2,
+     "x": 7300,
+     "y": 450,
+     "scale": 0.98,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:phone@b5",
+     "dur": 1.0,
+     "x": 7380,
+     "y": 520,
+     "scale": 1.0,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "w:record@b5",
+     "until": "end",
+     "x": 7600,
+     "y": 560,
+     "scale": 1.08,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "draw",
+     "at": "b:b1:s",
+     "dur": 2.2,
+     "target": "spine"
+    },
+    {
+     "kind": "tick",
+     "at": "w:1971@b1",
+     "index": 0,
+     "target": "spine"
+    },
+    {
+     "kind": "rise",
+     "at": "w:1971@b1",
+     "stagger": 0.05,
+     "sfx": "thud",
+     "sfx_gain_db": -4,
+     "target": "yr"
+    },
+    {
+     "kind": "type",
+     "at": "w:herbert@b1",
+     "dur": 0.9,
+     "target": "who"
+    },
+    {
+     "kind": "show",
+     "at": "w:sentence@b1",
+     "target": "where"
+    },
+    {
+     "kind": "rise",
+     "at": "w:wealth@b2-0.15",
+     "stagger": 0.12,
+     "target": "q1"
+    },
+    {
+     "kind": "rise",
+     "at": "w:creates@b2-0.1",
+     "stagger": 0.12,
+     "target": "q2"
+    },
+    {
+     "kind": "rise",
+     "at": "w:attention@b2-0.15",
+     "stagger": 0.12,
+     "target": "q3"
+    },
+    {
+     "kind": "show",
+     "at": "w:attention@b2+0.3",
+     "target": "qsrc"
+    },
+    {
+     "kind": "type",
+     "at": "b:b3:s+0.2",
+     "dur": 0.7,
+     "target": "bk"
+    },
+    {
+     "kind": "rows",
+     "at": "b:b3:s+0.4",
+     "target": "bars"
+    },
+    {
+     "kind": "grow",
+     "at": "w:cheap@b3",
+     "row": 0,
+     "dur": 0.7,
+     "target": "bars"
+    },
+    {
+     "kind": "grow",
+     "at": "w:expensive@b3",
+     "row": 1,
+     "dur": 0.7,
+     "sfx": "click",
+     "sfx_gain_db": -5,
+     "target": "bars"
+    },
+    {
+     "kind": "show",
+     "at": "w:expensive@b3+0.4",
+     "target": "bnote"
+    },
+    {
+     "kind": "tick",
+     "at": "b:b4:s",
+     "index": 1,
+     "target": "spine"
+    },
+    {
+     "kind": "show",
+     "at": "w:newspapers@b4",
+     "from": {
+      "y": 30
+     },
+     "target": "print"
+    },
+    {
+     "kind": "show",
+     "at": "w:television@b4",
+     "from": {
+      "y": 30
+     },
+     "target": "tv"
+    },
+    {
+     "kind": "type",
+     "at": "w:could@b4",
+     "dur": 0.8,
+     "target": "nr"
+    },
+    {
+     "kind": "tick",
+     "at": "w:phone@b5",
+     "index": 2,
+     "target": "spine"
+    },
+    {
+     "kind": "light",
+     "at": "w:phone@b5",
+     "sfx": "click",
+     "target": "phone"
+    },
+    {
+     "kind": "dim",
+     "at": "w:phone@b5",
+     "to": 0.3,
+     "target": "print"
+    },
+    {
+     "kind": "dim",
+     "at": "w:phone@b5",
+     "to": 0.3,
+     "target": "tv"
+    },
+    {
+     "kind": "dim",
+     "at": "w:phone@b5",
+     "to": 0.3,
+     "target": "nr"
+    },
+    {
+     "kind": "type",
+     "at": "w:tap@b5",
+     "dur": 0.2,
+     "target": "t1"
+    },
+    {
+     "kind": "type",
+     "at": "w:pause@b5",
+     "dur": 0.3,
+     "target": "t2"
+    },
+    {
+     "kind": "type",
+     "at": "w:replay@b5",
+     "dur": 0.3,
+     "target": "t3"
+    },
+    {
+     "kind": "draw",
+     "at": "w:leave@b5",
+     "dur": 0.6,
+     "target": "pl"
+    },
+    {
+     "kind": "light",
+     "at": "w:record@b5#2",
+     "sfx": "click",
+     "sfx_gain_db": -6,
+     "target": "rec"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:changed@b5",
+     "until": "end",
+     "count": 3,
+     "every": 1.0,
+     "target": "pl"
+    }
+   ],
+   "source": {
+    "text": "SOURCE: H. A. SIMON (1971), 'DESIGNING ORGANIZATIONS FOR AN INFORMATION-RICH WORLD', PP.40-41",
+    "at": "w:wealth@b2"
+   }
   }
- ]
+ ],
+ "audio": {
+  "system": "documentary",
+  "music": {
+   "emotion_map": [
+    "calm investigation: pad under the history; soft, no pulse"
+   ],
+   "sections": [
+    {
+     "from": "b:b1:s-0.2",
+     "to": "end",
+     "track": "m_pad",
+     "emotion": "calm investigation",
+     "role": "pad under the history; soft, no pulse",
+     "offset_s": 0,
+     "gain_db": -1,
+     "fade_in": 0.8,
+     "fade_out": 1.2
+    }
+   ],
+   "silence": [],
+   "duck": {
+    "depth_db": 9,
+    "attack_s": 0.06,
+    "release_s": 0.45,
+    "music_bed_lufs": -29,
+    "target_music_under_voice_lu": 15
+   }
+  },
+  "sfx_bank": {
+   "thud": {
+    "asset": "s_thud",
+    "max_dur_s": 0.8,
+    "gain_db": 0
+   },
+   "whoosh": {
+    "asset": "s_whoosh",
+    "max_dur_s": 0.8,
+    "gain_db": -3
+   },
+   "click": {
+    "asset": "s_click",
+    "max_dur_s": 0.35,
+    "gain_db": -4
+   }
+  },
+  "sfx_min_gap_s": 1.5,
+  "sfx_max": 14
+ }
 }

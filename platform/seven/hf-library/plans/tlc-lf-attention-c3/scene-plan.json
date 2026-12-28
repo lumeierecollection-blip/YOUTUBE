@@ -19,11 +19,28 @@
    "accessed": "2026-12-28"
   },
   {
-   "id": "photo",
-   "title": "Illustrative photo from Wikimedia Commons (title, author and licence re-read from the Commons API at build time; see provenance.json)",
-   "url": "https://commons.wikimedia.org/",
-   "publisher": "Wikimedia Commons",
-   "licence": "Free licence re-read at build time (CC0 / CC BY / CC BY-SA / PD only)"
+   "id": "pr",
+   "title": "Meta Reports Fourth Quarter and Full Year 2024 Results, 29 Jan 2025 (press release PDF)",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_news/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results-2025.pdf",
+   "publisher": "Meta Platforms, Inc.",
+   "licence": "Company press release, quoted for reporting",
+   "accessed": "2026-12-28"
+  },
+  {
+   "id": "rank",
+   "title": "Nick Clegg, 'How AI Influences What You See on Facebook and Instagram', Meta Newsroom, 29 Jun 2023",
+   "url": "https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/",
+   "publisher": "Meta Platforms, Inc.",
+   "licence": "Short quotation for commentary (typeset)",
+   "accessed": "2026-12-28"
+  },
+  {
+   "id": "auction",
+   "title": "Google Ads Help, 'The ad auction'",
+   "url": "https://support.google.com/google-ads/answer/1704431?hl=en",
+   "publisher": "Google",
+   "licence": "Short quotation for commentary (typeset)",
+   "accessed": "2026-12-28"
   }
  ],
  "assets": {
@@ -35,12 +52,101 @@
    "creator": "Meta Platforms, Inc.",
    "licence": "Company SEC filing (public record), shown for reporting",
    "zoom": 3
+  },
+  "pr": {
+   "kind": "pdf",
+   "url": "https://s21.q4cdn.com/399680738/files/doc_news/Meta-Reports-Fourth-Quarter-and-Full-Year-2024-Results-2025.pdf",
+   "source": "pr",
+   "title": "Meta Q4 and FY2024 results release",
+   "creator": "Meta Platforms, Inc.",
+   "licence": "Company press release, shown for reporting",
+   "zoom": 3
+  },
+  "s_whoosh": {
+   "kind": "openverse_audio",
+   "id": "34ba7605-bc18-4609-909c-87e4dc25bba9",
+   "expect_title": "Whoosh",
+   "role": "SFX: carry / iris / page leaves"
+  },
+  "s_thud": {
+   "kind": "openverse_audio",
+   "id": "cf6310c4-6e77-4f81-a946-89126065ece7",
+   "expect_title": "Medium Thud",
+   "role": "SFX: counter lands on a sourced number / stamp"
+  },
+  "s_click": {
+   "kind": "openverse_audio",
+   "id": "54d1af5d-4be2-4ae5-8330-19ab19ee8d71",
+   "expect_title": "Light Switch",
+   "role": "SFX: a node lights / timer stops"
+  },
+  "m_pulse": {
+   "kind": "openverse_audio",
+   "id": "1252740d-82b0-4bb4-8729-78301de5dda5",
+   "expect_title": "Ambient Piano Loop",
+   "role": "music: curiosity / suspicion (restrained plucked pulse)"
+  },
+  "m_drone": {
+   "kind": "openverse_audio",
+   "id": "e0529c0b-c315-4624-bb70-164316671498",
+   "expect_title": "Drone Sound",
+   "role": "music: unease / tension (low drone)"
+  },
+  "m_pad": {
+   "kind": "openverse_audio",
+   "id": "fa8ea37a-8dfa-4ffa-b6f4-356acb8fc624",
+   "expect_title": "PAD_LightWaves",
+   "role": "music: reflection (soft pad)"
   }
  },
- "phrases": {},
- "checks": [],
+ "phrases": {
+  "spent": {
+   "doc": "tenk",
+   "find": "decreases in user engagement, including time spent on our products",
+   "page": 19
+  },
+  "imp": {
+   "doc": "pr",
+   "find": "Ad impressions delivered across our Family of Apps increased by 6% and 11% year-over-year for the fourth quarter and full year 2024",
+   "page": 1
+  },
+  "price": {
+   "doc": "pr",
+   "find": "Average price per ad increased by 14% and 10% year-over-year for the fourth quarter and full year 2024",
+   "page": 1
+  }
+ },
+ "checks": [
+  {
+   "doc": "pr",
+   "page": 1,
+   "texts": [
+    "Ad impressions delivered across our Family of Apps increased by 6% and 11%",
+    "Average price per ad increased by 14% and 10%",
+    "full year 2024"
+   ]
+  },
+  {
+   "doc": "pr",
+   "texts": [
+    "3.35 billion"
+   ]
+  }
+ ],
  "captions": {
-  "keywords": [],
+  "keywords": [
+   "ranked",
+   "predict",
+   "engage",
+   "time",
+   "eleven",
+   "ten",
+   "fourteen",
+   "auction",
+   "quality",
+   "money",
+   "again"
+  ],
   "max_words": 3,
   "backing": true
  },
@@ -49,12 +155,1411 @@
  },
  "scenes": [
   {
-   "id": "card",
+   "id": "card3",
    "type": "kinetic_headline",
    "start": 0,
+   "end": "b:b1:s-0.05",
    "lines": [
-    "PREP"
-   ]
+    "HOW A MINUTE",
+    "BECOMES REVENUE"
+   ],
+   "sub": "CHAPTER 2 · THE LOOP",
+   "y": 330,
+   "beats": [],
+   "sources": [],
+   "visual": "Chapter card (the only full-frame text card, about 1.6 s): HOW A MINUTE / BECOMES REVENUE with 'CHAPTER 2 · THE LOOP', held over the designed silence before the first word."
+  },
+  {
+   "id": "loop",
+   "type": "world",
+   "world": "c3",
+   "start": "b:b1:s-0.05",
+   "end": "b:b5:s-0.1",
+   "beats": [
+    "b1",
+    "b1a",
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "sources": [
+    "pr",
+    "rank"
+   ],
+   "enter": {
+    "kind": "focus",
+    "dur": 0.5
+   },
+   "exit": {
+    "kind": "blur",
+    "dur": 0.45
+   },
+   "visual": "The centrepiece. The five-node loop (FEED, ENGAGEMENT, AD SPACE, AUCTION, REVENUE) ghosts in round its centre on 'follow one minute'; 3.35B people a day rolls in the middle (thud on 'billion'). Station 1, FEED: the camera pushes up to it; eight illustrative posts sit in time order (9:41 ... 8:52), then on 'ranked' they reshuffle into a new order and the top three light while FEED lights; Meta's own sentence on prediction is typeset under them. Station 2: the camera moves to ENGAGEMENT, which lights on 'engage'; STOP, LIKE, COMMENT type on with the words.",
+   "items": [
+    {
+     "id": "lf",
+     "kind": "node",
+     "x": 960,
+     "y": 150,
+     "w": 460,
+     "h": 140,
+     "label": "FEED",
+     "sub": "RANKED FOR YOU",
+     "size": 56,
+     "sub_size": 24
+    },
+    {
+     "id": "le",
+     "kind": "node",
+     "x": 1550,
+     "y": 357,
+     "w": 460,
+     "h": 140,
+     "label": "ENGAGEMENT",
+     "sub": "INCL. TIME SPENT",
+     "size": 56,
+     "sub_size": 24
+    },
+    {
+     "id": "la",
+     "kind": "node",
+     "x": 1324,
+     "y": 695,
+     "w": 460,
+     "h": 140,
+     "label": "AD SPACE",
+     "sub": "AD IMPRESSIONS",
+     "size": 56,
+     "sub_size": 24
+    },
+    {
+     "id": "lq",
+     "kind": "node",
+     "x": 596,
+     "y": 695,
+     "w": 460,
+     "h": 140,
+     "label": "AUCTION",
+     "sub": "BID + QUALITY",
+     "size": 56,
+     "sub_size": 24
+    },
+    {
+     "id": "lr",
+     "kind": "node",
+     "x": 370,
+     "y": 357,
+     "w": 460,
+     "h": 140,
+     "label": "REVENUE",
+     "sub": "FUNDS PREDICTION",
+     "size": 56,
+     "sub_size": 24,
+     "style": "money"
+    },
+    {
+     "id": "k0",
+     "kind": "link",
+     "from": "lf",
+     "to": "le",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "k1",
+     "kind": "link",
+     "from": "le",
+     "to": "la",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "k2",
+     "kind": "link",
+     "from": "la",
+     "to": "lq",
+     "curve": -0.16,
+     "gap": 18,
+     "label": "PRICE PER SLOT",
+     "label_dx": -150
+    },
+    {
+     "id": "k3",
+     "kind": "link",
+     "from": "lq",
+     "to": "lr",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "k4",
+     "kind": "link",
+     "from": "lr",
+     "to": "lf",
+     "curve": -0.16,
+     "gap": 18
+    },
+    {
+     "id": "dapk",
+     "kind": "text",
+     "style": "kicker",
+     "x": 560,
+     "y": 252,
+     "text": "PEOPLE ON META'S APPS · DAILY · DEC 2024"
+    },
+    {
+     "id": "dap",
+     "kind": "counter",
+     "x": 640,
+     "y": 300,
+     "size": 160,
+     "prefix": "",
+     "to": 3.35,
+     "decimals": 2,
+     "suffix": "B"
+    },
+    {
+     "id": "p0",
+     "kind": "node",
+     "x": 600,
+     "y": 300,
+     "w": 200,
+     "h": 70,
+     "label": "9:41",
+     "size": 30
+    },
+    {
+     "id": "p1",
+     "kind": "node",
+     "x": 840,
+     "y": 300,
+     "w": 200,
+     "h": 70,
+     "label": "9:38",
+     "size": 30
+    },
+    {
+     "id": "p2",
+     "kind": "node",
+     "x": 1080,
+     "y": 300,
+     "w": 200,
+     "h": 70,
+     "label": "9:30",
+     "size": 30
+    },
+    {
+     "id": "p3",
+     "kind": "node",
+     "x": 1320,
+     "y": 300,
+     "w": 200,
+     "h": 70,
+     "label": "9:22",
+     "size": 30
+    },
+    {
+     "id": "p4",
+     "kind": "node",
+     "x": 600,
+     "y": 392,
+     "w": 200,
+     "h": 70,
+     "label": "9:15",
+     "size": 30
+    },
+    {
+     "id": "p5",
+     "kind": "node",
+     "x": 840,
+     "y": 392,
+     "w": 200,
+     "h": 70,
+     "label": "9:07",
+     "size": 30
+    },
+    {
+     "id": "p6",
+     "kind": "node",
+     "x": 1080,
+     "y": 392,
+     "w": 200,
+     "h": 70,
+     "label": "8:59",
+     "size": 30
+    },
+    {
+     "id": "p7",
+     "kind": "node",
+     "x": 1320,
+     "y": 392,
+     "w": 200,
+     "h": 70,
+     "label": "8:52",
+     "size": 30
+    },
+    {
+     "id": "feedn",
+     "kind": "text",
+     "style": "note",
+     "x": 505,
+     "y": 205,
+     "text": "ILLUSTRATIVE FEED · POSTS BY TIME"
+    },
+    {
+     "id": "q13",
+     "kind": "text",
+     "style": "note",
+     "x": 505,
+     "y": 450,
+     "text": "META, 29 JUN 2023: “OUR AI SYSTEMS PREDICT HOW VALUABLE A PIECE OF CONTENT MIGHT BE TO YOU, SO WE CAN SHOW IT TO YOU SOONER.”",
+     "w": 920,
+     "size": 27
+    },
+    {
+     "id": "e1",
+     "kind": "text",
+     "style": "kicker",
+     "x": 1290,
+     "y": 470,
+     "text": "STOP"
+    },
+    {
+     "id": "e2",
+     "kind": "text",
+     "style": "kicker",
+     "x": 1470,
+     "y": 470,
+     "text": "LIKE"
+    },
+    {
+     "id": "e3",
+     "kind": "text",
+     "style": "kicker",
+     "x": 1650,
+     "y": 470,
+     "text": "COMMENT"
+    },
+    {
+     "id": "slot",
+     "kind": "slot",
+     "x": 1290,
+     "y": 545,
+     "w": 620
+    },
+    {
+     "id": "barsk",
+     "kind": "text",
+     "style": "kicker",
+     "x": 900,
+     "y": 800,
+     "text": "META · YEAR ON YEAR · RESULTS RELEASE, P.1"
+    },
+    {
+     "id": "bars",
+     "kind": "bars",
+     "x": 900,
+     "y": 870,
+     "w": 1300,
+     "rows": [
+      {
+       "label": "AD IMPRESSIONS · FULL YEAR",
+       "value": "+11%",
+       "frac": 0.786,
+       "color": "hl"
+      },
+      {
+       "label": "PRICE PER AD · FULL YEAR",
+       "value": "+10%",
+       "frac": 0.714,
+       "color": "hl"
+      },
+      {
+       "label": "PRICE PER AD · Q4 2024",
+       "value": "+14%",
+       "frac": 1.0,
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "id": "barn",
+     "kind": "text",
+     "style": "note",
+     "x": 902,
+     "y": 1395,
+     "text": "BAR LENGTHS PROPORTIONAL TO THE PERCENTAGES"
+    },
+    {
+     "id": "bd0",
+     "kind": "node",
+     "x": 175,
+     "y": 590,
+     "w": 250,
+     "h": 90,
+     "label": "BIDDER A",
+     "size": 30
+    },
+    {
+     "id": "bd1",
+     "kind": "node",
+     "x": 175,
+     "y": 715,
+     "w": 250,
+     "h": 90,
+     "label": "BIDDER B",
+     "size": 30
+    },
+    {
+     "id": "bd2",
+     "kind": "node",
+     "x": 175,
+     "y": 840,
+     "w": 250,
+     "h": 90,
+     "label": "BIDDER C",
+     "size": 30
+    },
+    {
+     "id": "bl0",
+     "kind": "link",
+     "from": "bd0",
+     "to": "lq",
+     "gap": 12
+    },
+    {
+     "id": "bl1",
+     "kind": "link",
+     "from": "bd1",
+     "to": "lq",
+     "gap": 12
+    },
+    {
+     "id": "bl2",
+     "kind": "link",
+     "from": "bd2",
+     "to": "lq",
+     "gap": 12
+    },
+    {
+     "id": "q14",
+     "kind": "text",
+     "style": "note",
+     "x": 330,
+     "y": 795,
+     "text": "GOOGLE ADS HELP: “EVERY TIME AN AD APPEARS, IT GOES THROUGH WHAT WE CALL THE AD AUCTION” · “AD RANK, A COMBINATION OF BID AMOUNT, THE QUALITY OF YOUR ADS AND LANDING PAGE”",
+     "w": 860,
+     "size": 25
+    },
+    {
+     "id": "mid",
+     "kind": "text",
+     "style": "head",
+     "x": 710,
+     "y": 415,
+     "text": "THE LOOP",
+     "size": 110,
+     "color": "#ffd21f"
+    }
+   ],
+   "camera": [
+    {
+     "fit": [
+      "lf",
+      "le",
+      "la",
+      "lq",
+      "lr"
+     ],
+     "pad": 60,
+     "max_scale": 1.0
+    },
+    {
+     "at": "b:b1a:s-0.2",
+     "dur": 1.0,
+     "x": 960,
+     "y": 400,
+     "scale": 1.18,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b2:s-0.2",
+     "dur": 1.0,
+     "x": 960,
+     "y": 320,
+     "scale": 1.4,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:ranked@b2",
+     "until": "b:b4:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b4:s-0.2",
+     "dur": 1.0,
+     "x": 1500,
+     "y": 420,
+     "scale": 1.4,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:comment@b4",
+     "until": "b:b5:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "ghost",
+     "at": "w:follow@b1+0.00",
+     "target": "lf"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:follow@b1+0.12",
+     "target": "le"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:follow@b1+0.24",
+     "target": "la"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:follow@b1+0.36",
+     "target": "lq"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:follow@b1+0.48",
+     "target": "lr"
+    },
+    {
+     "kind": "draw",
+     "at": "w:system@b1+0.00",
+     "dur": 0.45,
+     "target": "k0"
+    },
+    {
+     "kind": "draw",
+     "at": "w:system@b1+0.15",
+     "dur": 0.45,
+     "target": "k1"
+    },
+    {
+     "kind": "draw",
+     "at": "w:system@b1+0.30",
+     "dur": 0.45,
+     "target": "k2"
+    },
+    {
+     "kind": "draw",
+     "at": "w:system@b1+0.45",
+     "dur": 0.45,
+     "target": "k3"
+    },
+    {
+     "kind": "draw",
+     "at": "w:system@b1+0.60",
+     "dur": 0.45,
+     "target": "k4"
+    },
+    {
+     "kind": "type",
+     "at": "b:b1a:s",
+     "dur": 0.9,
+     "target": "dapk"
+    },
+    {
+     "kind": "count",
+     "at": "w:three@b1a",
+     "until": "w:billion@b1a:e",
+     "sfx": "thud",
+     "sfx_at": "w:billion@b1a:e",
+     "target": "dap"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b2:s-0.3",
+     "target": "dapk"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b2:s-0.3",
+     "target": "dap"
+    },
+    {
+     "kind": "show",
+     "at": "w:open@b2",
+     "target": "feedn"
+    },
+    {
+     "kind": "show",
+     "at": "w:order@b2+0.00",
+     "dur": 0.25,
+     "target": "p0"
+    },
+    {
+     "kind": "show",
+     "at": "w:order@b2+0.06",
+     "dur": 0.25,
+     "target": "p1"
+    },
+    {
+     "kind": "show",
+     "at": "w:order@b2+0.12",
+     "dur": 0.25,
+     "target": "p2"
+    },
+    {
+     "kind": "show",
+     "at": "w:order@b2+0.18",
+     "dur": 0.25,
+     "target": "p3"
+    },
+    {
+     "kind": "show",
+     "at": "w:order@b2+0.24",
+     "dur": 0.25,
+     "target": "p4"
+    },
+    {
+     "kind": "show",
+     "at": "w:order@b2+0.30",
+     "dur": 0.25,
+     "target": "p5"
+    },
+    {
+     "kind": "show",
+     "at": "w:order@b2+0.36",
+     "dur": 0.25,
+     "target": "p6"
+    },
+    {
+     "kind": "show",
+     "at": "w:order@b2+0.42",
+     "dur": 0.25,
+     "target": "p7"
+    },
+    {
+     "kind": "move",
+     "at": "w:ranked@b2",
+     "dx": -240,
+     "dy": -92,
+     "dur": 0.7,
+     "ease": "power3.inOut",
+     "target": "p5"
+    },
+    {
+     "kind": "move",
+     "at": "w:ranked@b2",
+     "dx": -240,
+     "dy": 0,
+     "dur": 0.7,
+     "ease": "power3.inOut",
+     "target": "p2"
+    },
+    {
+     "kind": "move",
+     "at": "w:ranked@b2",
+     "dx": -240,
+     "dy": -92,
+     "dur": 0.7,
+     "ease": "power3.inOut",
+     "target": "p7"
+    },
+    {
+     "kind": "move",
+     "at": "w:ranked@b2",
+     "dx": 720,
+     "dy": 0,
+     "dur": 0.7,
+     "ease": "power3.inOut",
+     "target": "p0"
+    },
+    {
+     "kind": "move",
+     "at": "w:ranked@b2",
+     "dx": 0,
+     "dy": 0,
+     "dur": 0.7,
+     "ease": "power3.inOut",
+     "target": "p4"
+    },
+    {
+     "kind": "move",
+     "at": "w:ranked@b2",
+     "dx": 0,
+     "dy": 92,
+     "dur": 0.7,
+     "ease": "power3.inOut",
+     "target": "p1"
+    },
+    {
+     "kind": "move",
+     "at": "w:ranked@b2",
+     "dx": 0,
+     "dy": 0,
+     "dur": 0.7,
+     "ease": "power3.inOut",
+     "target": "p6"
+    },
+    {
+     "kind": "move",
+     "at": "w:ranked@b2",
+     "dx": 0,
+     "dy": 92,
+     "dur": 0.7,
+     "ease": "power3.inOut",
+     "target": "p3"
+    },
+    {
+     "kind": "light",
+     "at": "w:ranked@b2+0.2",
+     "sfx": "click",
+     "target": "lf"
+    },
+    {
+     "kind": "light",
+     "at": "w:ranked@b2+0.75",
+     "target": "p5"
+    },
+    {
+     "kind": "light",
+     "at": "w:ranked@b2+0.87",
+     "target": "p2"
+    },
+    {
+     "kind": "light",
+     "at": "w:ranked@b2+0.99",
+     "target": "p7"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b3:s",
+     "to": 0.25,
+     "target": "p0"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b3:s",
+     "to": 0.25,
+     "target": "p4"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b3:s",
+     "to": 0.25,
+     "target": "p1"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b3:s",
+     "to": 0.25,
+     "target": "p6"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b3:s",
+     "to": 0.25,
+     "target": "p3"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b3:s",
+     "target": "feedn"
+    },
+    {
+     "kind": "show",
+     "at": "w:predict@b3-0.3",
+     "from": {
+      "y": 20
+     },
+     "target": "q13"
+    },
+    {
+     "kind": "light",
+     "at": "w:engage@b4",
+     "sfx": "click",
+     "sfx_gain_db": -6,
+     "target": "le"
+    },
+    {
+     "kind": "type",
+     "at": "w:stop@b4",
+     "dur": 0.2,
+     "target": "e1"
+    },
+    {
+     "kind": "type",
+     "at": "w:like@b4",
+     "dur": 0.2,
+     "target": "e2"
+    },
+    {
+     "kind": "type",
+     "at": "w:comment@b4",
+     "dur": 0.3,
+     "target": "e3"
+    }
+   ],
+   "source": {
+    "text": "SOURCES: META Q4/FY2024 RESULTS, 29 JAN 2025 (3.35B DAILY) · META NEWSROOM, 29 JUN 2023 (RANKING)",
+    "at": "w:three@b1a"
+   }
+  },
+  {
+   "id": "spent",
+   "type": "document",
+   "start": "b:b5:s-0.1",
+   "beats": [
+    "b5"
+   ],
+   "sources": [
+    "tenk"
+   ],
+   "entry": "drop",
+   "visual": "The 10-K page drops in; the marker runs along 'decreases in user engagement, including time spent on our products' with the voice.",
+   "page": "spent",
+   "highlights": [
+    {
+     "phrase": "spent",
+     "from": "w:time@b5",
+     "to": "w:depends@b5:e"
+    }
+   ],
+   "labels": {
+    "kicker": "META 10-K · FY2024 · ITEM 1A · RISK FACTORS"
+   },
+   "source": "SOURCE: META PLATFORMS FORM 10-K FY2024, P.19"
+  },
+  {
+   "id": "adspace",
+   "type": "world",
+   "world": "c3",
+   "items": [],
+   "start": "b:b6:s-0.1",
+   "end": "b:b7:s-0.1",
+   "beats": [
+    "b6"
+   ],
+   "sources": [
+    "tenk"
+   ],
+   "enter": {
+    "kind": "focus",
+    "dur": 0.5
+   },
+   "exit": {
+    "kind": "blur",
+    "dur": 0.45
+   },
+   "carry": {
+    "scene": "spent",
+    "highlight": 0,
+    "to": "slot",
+    "at": "b:b6:s-0.05",
+    "dur": 0.8,
+    "sfx": "whoosh"
+   },
+   "visual": "The page leaves first; the filing line is carried back into the loop and lands under ENGAGEMENT as its evidence. On 'room for ads' the link draws from ENGAGEMENT down to AD SPACE, pulses run along it, and AD SPACE lights on 'ad can appear'.",
+   "camera": [
+    {
+     "x": 1500,
+     "y": 440,
+     "scale": 1.3
+    },
+    {
+     "at": "w:room@b6-0.2",
+     "dur": 1.1,
+     "x": 1380,
+     "y": 600,
+     "scale": 1.25,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "w:places@b6",
+     "until": "b:b7:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "draw",
+     "at": "w:creates@b6",
+     "dur": 0.6,
+     "target": "k1"
+    },
+    {
+     "kind": "light",
+     "at": "w:ads@b6",
+     "sfx": "click",
+     "sfx_gain_db": -6,
+     "target": "la"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:creates@b6",
+     "until": "end",
+     "count": 3,
+     "every": 1.1,
+     "target": "k0"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:ads@b6+0.2",
+     "until": "end",
+     "count": 3,
+     "every": 1.1,
+     "target": "k1"
+    }
+   ],
+   "source": "SOURCE: META 10-K FY2024, P.19"
+  },
+  {
+   "id": "release",
+   "type": "document",
+   "start": "b:b7:s-0.1",
+   "beats": [
+    "b7"
+   ],
+   "sources": [
+    "pr"
+   ],
+   "entry": "return",
+   "visual": "Meta's results release, page 1: the marker runs along the impressions sentence (11% full year) and then the price sentence (10% full year) as they are spoken.",
+   "page": "imp",
+   "highlights": [
+    {
+     "phrase": "imp",
+     "from": "w:showed@b7",
+     "to": "w:before@b7:e"
+    },
+    {
+     "phrase": "price",
+     "from": "w:average@b7",
+     "to": "w:percent@b7#2:e"
+    }
+   ],
+   "labels": {
+    "kicker": "META Q4 & FY2024 RESULTS · 29 JAN 2025 · P.1"
+   },
+   "source": "SOURCE: META Q4 AND FULL YEAR 2024 RESULTS RELEASE, P.1"
+  },
+  {
+   "id": "auction",
+   "type": "world",
+   "world": "c3",
+   "items": [],
+   "start": "b:b7a:s-0.1",
+   "end": "end",
+   "beats": [
+    "b7a",
+    "b8",
+    "b9",
+    "b10",
+    "b11"
+   ],
+   "sources": [
+    "pr",
+    "auction"
+   ],
+   "enter": {
+    "kind": "focus",
+    "dur": 0.5
+   },
+   "visual": "The page leaves first; the world returns under the loop on the release's numbers as three bars that fill the frame: +11% impressions and +10% price (full year) already grown, then +14% (Q4) grows red on 'fourteen'. The camera rises to AUCTION: three bidders appear on 'compete', their bids draw into AUCTION, which lights on 'auction'; one bidder wins on 'quality' (others dim) and Google's own wording is typeset beneath. On 'worth' the AD SPACE to AUCTION link draws with PRICE PER SLOT. On 'money' REVENUE lights red; on 'ranks the next feed' the last link closes back into FEED. The camera pulls out to the whole loop at full size and each phrase relights its station (data, ad space, revenue, ranking); on 'starts again' pulses run round every link and THE LOOP rises in the centre.",
+   "camera": [
+    {
+     "fit": [
+      "barsk",
+      "bars",
+      "barn"
+     ],
+     "pad": 50
+    },
+    {
+     "at": "w:fourteen@b7a",
+     "until": "b:b8:s",
+     "zoom": 1.04,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b8:s-0.2",
+     "dur": 1.2,
+     "x": 600,
+     "y": 700,
+     "scale": 1.3,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:quality@b8",
+     "until": "b:b9:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b9:s-0.1",
+     "dur": 1.1,
+     "x": 960,
+     "y": 640,
+     "scale": 1.2,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b10:s-0.1",
+     "dur": 1.0,
+     "x": 560,
+     "y": 420,
+     "scale": 1.2,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b11:s-0.3",
+     "dur": 1.4,
+     "fit": [
+      "lf",
+      "le",
+      "la",
+      "lq",
+      "lr"
+     ],
+     "pad": 60,
+     "max_scale": 1.0,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:again@b11",
+     "until": "end",
+     "zoom": 1.04,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "type",
+     "at": "b:b7a:s+0.3",
+     "dur": 0.7,
+     "target": "barsk"
+    },
+    {
+     "kind": "rows",
+     "at": "b:b7a:s+0.4",
+     "target": "bars"
+    },
+    {
+     "kind": "grow",
+     "at": "b:b7a:s+0.5",
+     "row": 0,
+     "dur": 0.6,
+     "target": "bars"
+    },
+    {
+     "kind": "grow",
+     "at": "b:b7a:s+0.8",
+     "row": 1,
+     "dur": 0.6,
+     "target": "bars"
+    },
+    {
+     "kind": "grow",
+     "at": "w:fourteen@b7a",
+     "row": 2,
+     "dur": 0.7,
+     "sfx": "thud",
+     "sfx_gain_db": -3,
+     "target": "bars"
+    },
+    {
+     "kind": "show",
+     "at": "w:fourteen@b7a+0.5",
+     "target": "barn"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b8:s",
+     "target": "barsk"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b8:s",
+     "target": "bars"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b8:s",
+     "target": "barn"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b8:s",
+     "target": "slot"
+    },
+    {
+     "kind": "show",
+     "at": "w:compete@b8+0.00",
+     "from": {
+      "x": -20
+     },
+     "target": "bd0"
+    },
+    {
+     "kind": "show",
+     "at": "w:compete@b8+0.12",
+     "from": {
+      "x": -20
+     },
+     "target": "bd1"
+    },
+    {
+     "kind": "show",
+     "at": "w:compete@b8+0.24",
+     "from": {
+      "x": -20
+     },
+     "target": "bd2"
+    },
+    {
+     "kind": "draw",
+     "at": "w:space@b8+0.00",
+     "dur": 0.5,
+     "target": "bl0"
+    },
+    {
+     "kind": "draw",
+     "at": "w:space@b8+0.10",
+     "dur": 0.5,
+     "target": "bl1"
+    },
+    {
+     "kind": "draw",
+     "at": "w:space@b8+0.20",
+     "dur": 0.5,
+     "target": "bl2"
+    },
+    {
+     "kind": "light",
+     "at": "w:auction@b8",
+     "sfx": "click",
+     "target": "lq"
+    },
+    {
+     "kind": "show",
+     "at": "w:google@b8",
+     "from": {
+      "y": 20
+     },
+     "target": "q14"
+    },
+    {
+     "kind": "light",
+     "at": "w:quality@b8",
+     "target": "bd0"
+    },
+    {
+     "kind": "dim",
+     "at": "w:quality@b8",
+     "to": 0.25,
+     "target": "bd1"
+    },
+    {
+     "kind": "dim",
+     "at": "w:quality@b8",
+     "to": 0.25,
+     "target": "bd2"
+    },
+    {
+     "kind": "dim",
+     "at": "w:quality@b8",
+     "to": 0.2,
+     "target": "bl1"
+    },
+    {
+     "kind": "dim",
+     "at": "w:quality@b8",
+     "to": 0.2,
+     "target": "bl2"
+    },
+    {
+     "kind": "draw",
+     "at": "w:worth@b9-0.3",
+     "dur": 0.6,
+     "target": "k2"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:worth@b9",
+     "until": "end",
+     "count": 3,
+     "every": 1.1,
+     "target": "k2"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "q14"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "bd0"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "bd1"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "bd2"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "bl0"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "bl1"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "bl2"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "q13"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "p0"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "p1"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "p2"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "p3"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "p4"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "p5"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "p6"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "p7"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "e1"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "e2"
+    },
+    {
+     "kind": "hide",
+     "at": "b:b10:s",
+     "target": "e3"
+    },
+    {
+     "kind": "draw",
+     "at": "w:money@b10-0.2",
+     "dur": 0.5,
+     "target": "k3"
+    },
+    {
+     "kind": "light",
+     "at": "w:money@b10",
+     "sfx": "click",
+     "sfx_gain_db": -4,
+     "target": "lr"
+    },
+    {
+     "kind": "draw",
+     "at": "w:ranks@b10",
+     "dur": 0.6,
+     "target": "k4"
+    },
+    {
+     "kind": "light",
+     "at": "w:feed@b10",
+     "target": "lf"
+    },
+    {
+     "kind": "light",
+     "at": "w:data@b11",
+     "target": "le"
+    },
+    {
+     "kind": "light",
+     "at": "w:space@b11",
+     "target": "la"
+    },
+    {
+     "kind": "light",
+     "at": "w:revenue@b11",
+     "target": "lr"
+    },
+    {
+     "kind": "light",
+     "at": "w:ranking@b11",
+     "target": "lf"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:again@b11",
+     "until": "end",
+     "count": 2,
+     "every": 1.4,
+     "target": "k0"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:again@b11",
+     "until": "end",
+     "count": 2,
+     "every": 1.4,
+     "target": "k1"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:again@b11",
+     "until": "end",
+     "count": 2,
+     "every": 1.4,
+     "target": "k2"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:again@b11",
+     "until": "end",
+     "count": 2,
+     "every": 1.4,
+     "target": "k3"
+    },
+    {
+     "kind": "pulse",
+     "at": "w:again@b11",
+     "until": "end",
+     "count": 2,
+     "every": 1.4,
+     "target": "k4"
+    },
+    {
+     "kind": "rise",
+     "at": "w:loop@b11",
+     "stagger": 0.12,
+     "target": "mid"
+    }
+   ],
+   "source": {
+    "text": "SOURCES: META Q4/FY2024 RESULTS, P.1 · GOOGLE ADS HELP, 'THE AD AUCTION'",
+    "at": "b:b7a:s+0.3"
+   }
   }
- ]
+ ],
+ "audio": {
+  "system": "documentary",
+  "music": {
+   "emotion_map": [
+    "discovery: steady pulse as the loop is built",
+    "recognition: low drone under the filings and the numbers",
+    "recognition: pulse returns and carries the loop to 'starts again'"
+   ],
+   "sections": [
+    {
+     "from": "b:b1:s-0.2",
+     "to": "b:b5:s-0.3",
+     "track": "m_pulse",
+     "emotion": "discovery",
+     "role": "steady pulse as the loop is built",
+     "offset_s": 8,
+     "gain_db": 0,
+     "fade_in": 0.8,
+     "fade_out": 0.8
+    },
+    {
+     "from": "b:b5:s-0.3",
+     "to": "b:b8:s",
+     "track": "m_drone",
+     "emotion": "recognition",
+     "role": "low drone under the filings and the numbers",
+     "offset_s": 10,
+     "gain_db": 0,
+     "fade_in": 0.6,
+     "fade_out": 0.8
+    },
+    {
+     "from": "b:b8:s",
+     "to": "end",
+     "track": "m_pulse",
+     "emotion": "recognition",
+     "role": "pulse returns and carries the loop to 'starts again'",
+     "offset_s": 40,
+     "gain_db": 0,
+     "fade_in": 0.6,
+     "fade_out": 1.0
+    }
+   ],
+   "silence": [],
+   "duck": {
+    "depth_db": 9,
+    "attack_s": 0.06,
+    "release_s": 0.45,
+    "music_bed_lufs": -29,
+    "target_music_under_voice_lu": 15
+   }
+  },
+  "sfx_bank": {
+   "thud": {
+    "asset": "s_thud",
+    "max_dur_s": 0.8,
+    "gain_db": 0
+   },
+   "whoosh": {
+    "asset": "s_whoosh",
+    "max_dur_s": 0.8,
+    "gain_db": -3
+   },
+   "click": {
+    "asset": "s_click",
+    "max_dur_s": 0.35,
+    "gain_db": -4
+   }
+  },
+  "sfx_min_gap_s": 1.5,
+  "sfx_max": 14
+ }
 }

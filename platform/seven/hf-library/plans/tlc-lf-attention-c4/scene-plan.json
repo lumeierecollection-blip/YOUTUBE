@@ -11,36 +11,100 @@
  "note": "Issue #56 long-form pilot 'How Your Attention Became a Business', chapter file 4 of 7 (rendered as its own job, then joined). Not for upload.",
  "sources": [
   {
-   "id": "tenk",
-   "title": "Meta Platforms, Inc. Form 10-K for the fiscal year ended 31 Dec 2024 (annual report PDF): Item 1A p.19; revenue table p.74",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
-   "publisher": "Meta Platforms, Inc. (investor relations)",
-   "licence": "Company SEC filing (public record), shown and quoted for reporting",
+   "id": "yt2012",
+   "title": "YouTube Official Blog, 'YouTube Now: Why We Focus on Watch Time', 10 Aug 2012",
+   "url": "https://blog.youtube/news-and-events/youtube-now-why-we-focus-on-watch-time/",
+   "publisher": "YouTube (Google)",
+   "licence": "Short quotation for commentary (typeset)",
    "accessed": "2026-12-28"
   },
   {
-   "id": "photo",
-   "title": "Illustrative photo from Wikimedia Commons (title, author and licence re-read from the Commons API at build time; see provenance.json)",
-   "url": "https://commons.wikimedia.org/",
-   "publisher": "Wikimedia Commons",
-   "licence": "Free licence re-read at build time (CC0 / CC BY / CC BY-SA / PD only)"
+   "id": "fb2018",
+   "title": "Adam Mosseri, 'News Feed FYI: Bringing People Closer Together', Meta Newsroom, 11 Jan 2018",
+   "url": "https://about.fb.com/news/2018/01/news-feed-fyi-bringing-people-closer-together/",
+   "publisher": "Meta Platforms, Inc.",
+   "licence": "Short quotation for commentary (typeset)",
+   "accessed": "2026-12-28"
+  },
+  {
+   "id": "goog",
+   "title": "Alphabet Announces Fourth Quarter and Fiscal Year 2024 Results (earnings release PDF, 4 Feb 2025)",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2024/q4/2024q4-alphabet-earnings-release.pdf",
+   "publisher": "Alphabet Inc.",
+   "licence": "Company earnings release, quoted for reporting",
+   "accessed": "2026-12-28"
   }
  ],
  "assets": {
-  "tenk": {
+  "goog": {
    "kind": "pdf",
-   "url": "https://s21.q4cdn.com/399680738/files/doc_financials/2024/ar/Meta-12-31-2024-10K-ARS.pdf",
-   "source": "tenk",
-   "title": "Meta 10-K FY2024 (annual report)",
-   "creator": "Meta Platforms, Inc.",
-   "licence": "Company SEC filing (public record), shown for reporting",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2024/q4/2024q4-alphabet-earnings-release.pdf",
+   "source": "goog",
+   "title": "Alphabet Q4 and FY2024 earnings release",
+   "creator": "Alphabet Inc.",
+   "licence": "Company earnings release, shown for reporting",
    "zoom": 3
+  },
+  "s_whoosh": {
+   "kind": "openverse_audio",
+   "id": "34ba7605-bc18-4609-909c-87e4dc25bba9",
+   "expect_title": "Whoosh",
+   "role": "SFX: carry / iris / page leaves"
+  },
+  "s_thud": {
+   "kind": "openverse_audio",
+   "id": "cf6310c4-6e77-4f81-a946-89126065ece7",
+   "expect_title": "Medium Thud",
+   "role": "SFX: counter lands on a sourced number / stamp"
+  },
+  "s_click": {
+   "kind": "openverse_audio",
+   "id": "54d1af5d-4be2-4ae5-8330-19ab19ee8d71",
+   "expect_title": "Light Switch",
+   "role": "SFX: a node lights / timer stops"
+  },
+  "m_pulse": {
+   "kind": "openverse_audio",
+   "id": "1252740d-82b0-4bb4-8729-78301de5dda5",
+   "expect_title": "Ambient Piano Loop",
+   "role": "music: curiosity / suspicion (restrained plucked pulse)"
+  },
+  "m_drone": {
+   "kind": "openverse_audio",
+   "id": "e0529c0b-c315-4624-bb70-164316671498",
+   "expect_title": "Drone Sound",
+   "role": "music: unease / tension (low drone)"
+  },
+  "m_pad": {
+   "kind": "openverse_audio",
+   "id": "fa8ea37a-8dfa-4ffa-b6f4-356acb8fc624",
+   "expect_title": "PAD_LightWaves",
+   "role": "music: reflection (soft pad)"
   }
  },
  "phrases": {},
- "checks": [],
+ "checks": [
+  {
+   "doc": "goog",
+   "texts": [
+    "72,461",
+    "54,034",
+    "10,473",
+    "7,954",
+    "350,018"
+   ]
+  }
+ ],
  "captions": {
-  "keywords": [],
+  "keywords": [
+   "views",
+   "watch",
+   "meaningful",
+   "counts",
+   "google",
+   "billion",
+   "youtube"
+  ],
   "max_words": 3,
   "backing": true
  },
@@ -49,12 +113,636 @@
  },
  "scenes": [
   {
-   "id": "card",
+   "id": "card4",
    "type": "kinetic_headline",
    "start": 0,
+   "end": "b:b1:s-0.05",
    "lines": [
-    "PREP"
-   ]
+    "WHAT THEY CHOSE",
+    "TO COUNT"
+   ],
+   "sub": "CHAPTER 3 · 2012 AND 2018",
+   "y": 330,
+   "beats": [],
+   "sources": [],
+   "visual": "Chapter card (the only full-frame text card, about 1.6 s): WHAT THEY CHOSE / TO COUNT with 'CHAPTER 3 · 2012 AND 2018', held over the designed silence before the first word."
+  },
+  {
+   "id": "count",
+   "type": "world",
+   "world": "c4",
+   "start": "b:b1:s-0.05",
+   "end": "b:b8:s-0.1",
+   "beats": [
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5",
+    "b6",
+    "b7"
+   ],
+   "sources": [
+    "yt2012",
+    "fb2018"
+   ],
+   "enter": {
+    "kind": "focus",
+    "dur": 0.5
+   },
+   "exit": {
+    "kind": "cut"
+   },
+   "visual": "Two dated announcements on a spine (2012, 2018). The camera pushes to YOUTUBE (lights on 'YouTube'): VIEWS rises on 'views', the blog's own sentence is typeset on 'rewarded'; on 'changed the target' VIEWS is struck through and WATCH TIME rises in yellow. The camera tracks right to FACEBOOK (lights on 'Facebook'): the newsroom sentence appears on 'prioritize', MEANINGFUL INTERACTIONS rises on 'meaningful', the warning to pages appears on 'warned'. On 'Neither decision' the camera pulls back to both cards (full-size labels) and the lesson types on under them on 'counts'.",
+   "items": [
+    {
+     "id": "ann",
+     "kind": "text",
+     "style": "kicker",
+     "x": 200,
+     "y": 40,
+     "text": "ANNOUNCED IN PUBLIC"
+    },
+    {
+     "id": "spine",
+     "kind": "timeline",
+     "x": 200,
+     "y": 140,
+     "w": 1520,
+     "ticks": [
+      {
+       "f": 0.21,
+       "label": "2012"
+      },
+      {
+       "f": 0.79,
+       "label": "2018"
+      }
+     ]
+    },
+    {
+     "id": "yt",
+     "kind": "node",
+     "x": 520,
+     "y": 320,
+     "w": 600,
+     "h": 170,
+     "label": "YOUTUBE",
+     "sub": "10 AUG 2012 · OFFICIAL BLOG",
+     "size": 60
+    },
+    {
+     "id": "fb",
+     "kind": "node",
+     "x": 1400,
+     "y": 320,
+     "w": 600,
+     "h": 170,
+     "label": "FACEBOOK",
+     "sub": "11 JAN 2018 · NEWSROOM",
+     "size": 60
+    },
+    {
+     "id": "q8",
+     "kind": "text",
+     "style": "note",
+     "x": 230,
+     "y": 430,
+     "text": "“...REWARDED VIDEOS THAT WERE SUCCESSFUL AT ATTRACTING CLICKS, RATHER THAN THE VIDEOS THAT ACTUALLY KEPT VIEWERS ENGAGED.”",
+     "w": 640,
+     "size": 25
+    },
+    {
+     "id": "views",
+     "kind": "text",
+     "style": "head",
+     "x": 230,
+     "y": 600,
+     "text": "VIEWS",
+     "size": 80
+    },
+    {
+     "id": "wt",
+     "kind": "text",
+     "style": "head",
+     "x": 540,
+     "y": 600,
+     "text": "WATCH TIME",
+     "size": 80,
+     "color": "#ffd21f"
+    },
+    {
+     "id": "q9",
+     "kind": "text",
+     "style": "note",
+     "x": 1110,
+     "y": 430,
+     "text": "“WE WILL ALSO PRIORITIZE POSTS THAT SPARK CONVERSATIONS AND MEANINGFUL INTERACTIONS BETWEEN PEOPLE.”",
+     "w": 640,
+     "size": 25
+    },
+    {
+     "id": "q9b",
+     "kind": "text",
+     "style": "note",
+     "x": 1110,
+     "y": 530,
+     "text": "PAGES “MAY SEE THEIR REACH, VIDEO WATCH TIME AND REFERRAL TRAFFIC DECREASE.”",
+     "w": 640,
+     "size": 22
+    },
+    {
+     "id": "mi",
+     "kind": "text",
+     "style": "head",
+     "x": 1110,
+     "y": 610,
+     "text": "MEANINGFUL INTERACTIONS",
+     "size": 62,
+     "color": "#ffd21f"
+    },
+    {
+     "id": "lesson",
+     "kind": "text",
+     "style": "kicker",
+     "x": 330,
+     "y": 740,
+     "text": "WHAT A SYSTEM COUNTS IS WHAT IT LEARNS TO PRODUCE MORE OF"
+    },
+    {
+     "id": "gk",
+     "kind": "text",
+     "style": "kicker",
+     "x": 2300,
+     "y": 130,
+     "text": "ALPHABET · Q4 2024 · GOOGLE ADVERTISING"
+    },
+    {
+     "id": "gnum",
+     "kind": "counter",
+     "x": 2290,
+     "y": 190,
+     "size": 160,
+     "prefix": "$",
+     "to": 72.5,
+     "decimals": 1,
+     "suffix": "B"
+    },
+    {
+     "id": "gbars",
+     "kind": "bars",
+     "x": 2300,
+     "y": 420,
+     "w": 1500,
+     "rows": [
+      {
+       "label": "GOOGLE SEARCH & OTHER",
+       "value": "$54.0B",
+       "frac": 0.746,
+       "color": "hl"
+      },
+      {
+       "label": "YOUTUBE ADS",
+       "value": "$10.5B",
+       "frac": 0.145,
+       "color": "red"
+      },
+      {
+       "label": "GOOGLE NETWORK",
+       "value": "$8.0B",
+       "frac": 0.11
+      }
+     ]
+    },
+    {
+     "id": "ytlab",
+     "kind": "text",
+     "style": "kicker",
+     "x": 2300,
+     "y": 950,
+     "text": "YOUTUBE: THE PLATFORM THAT CHOSE WATCH TIME IN 2012"
+    },
+    {
+     "id": "tk",
+     "kind": "text",
+     "style": "kicker",
+     "x": 4250,
+     "y": 360,
+     "text": "ALPHABET · FULL YEAR 2024 · TOTAL REVENUES"
+    },
+    {
+     "id": "tnum",
+     "kind": "counter",
+     "x": 4240,
+     "y": 420,
+     "size": 220,
+     "prefix": "$",
+     "to": 350.0,
+     "decimals": 1,
+     "suffix": "B"
+    },
+    {
+     "id": "tnote",
+     "kind": "text",
+     "style": "note",
+     "x": 4250,
+     "y": 680,
+     "text": "$350,018M · ALPHABET Q4 AND FISCAL YEAR 2024 RESULTS"
+    }
+   ],
+   "camera": [
+    {
+     "x": 960,
+     "y": 380,
+     "scale": 1.0
+    },
+    {
+     "at": "b:b2:s-0.2",
+     "dur": 1.1,
+     "x": 560,
+     "y": 470,
+     "scale": 1.42,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:watch@b4",
+     "until": "b:b5:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b5:s-0.2",
+     "dur": 1.1,
+     "x": 1420,
+     "y": 470,
+     "scale": 1.42,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:warned@b6",
+     "until": "b:b7:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b7:s-0.1",
+     "dur": 1.3,
+     "x": 960,
+     "y": 470,
+     "scale": 1.0,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:counts@b7",
+     "until": "b:b8:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "type",
+     "at": "w:announced@b1",
+     "dur": 0.7,
+     "target": "ann"
+    },
+    {
+     "kind": "draw",
+     "at": "b:b1:s",
+     "dur": 1.2,
+     "target": "spine"
+    },
+    {
+     "kind": "tick",
+     "at": "w:announced@b1",
+     "index": 0,
+     "target": "spine"
+    },
+    {
+     "kind": "tick",
+     "at": "w:announced@b1+0.3",
+     "index": 1,
+     "target": "spine"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:announced@b1",
+     "target": "yt"
+    },
+    {
+     "kind": "ghost",
+     "at": "w:announced@b1+0.3",
+     "target": "fb"
+    },
+    {
+     "kind": "light",
+     "at": "w:youtube@b2",
+     "sfx": "click",
+     "sfx_gain_db": -6,
+     "target": "yt"
+    },
+    {
+     "kind": "rise",
+     "at": "w:views@b2",
+     "target": "views"
+    },
+    {
+     "kind": "show",
+     "at": "w:rewarded@b3-0.2",
+     "from": {
+      "y": 20
+     },
+     "target": "q8"
+    },
+    {
+     "kind": "strike",
+     "at": "w:changed@b4",
+     "dur": 0.35,
+     "target": "views"
+    },
+    {
+     "kind": "rise",
+     "at": "w:watch@b4",
+     "stagger": 0.14,
+     "target": "wt"
+    },
+    {
+     "kind": "light",
+     "at": "w:facebook@b5",
+     "sfx": "click",
+     "sfx_gain_db": -6,
+     "target": "fb"
+    },
+    {
+     "kind": "show",
+     "at": "w:prioritize@b5-0.2",
+     "from": {
+      "y": 20
+     },
+     "target": "q9"
+    },
+    {
+     "kind": "rise",
+     "at": "w:meaningful@b5",
+     "stagger": 0.14,
+     "target": "mi"
+    },
+    {
+     "kind": "show",
+     "at": "w:warned@b6",
+     "from": {
+      "y": 20
+     },
+     "target": "q9b"
+    },
+    {
+     "kind": "type",
+     "at": "w:counts@b7",
+     "dur": 1.2,
+     "target": "lesson"
+    }
+   ],
+   "source": {
+    "text": "SOURCES: YOUTUBE OFFICIAL BLOG, 10 AUG 2012 · META NEWSROOM, 11 JAN 2018 (TYPESET QUOTATIONS)",
+    "at": "w:youtube@b2"
+   }
+  },
+  {
+   "id": "google",
+   "type": "world",
+   "world": "c4",
+   "items": [],
+   "start": "b:b8:s-0.1",
+   "end": "end",
+   "beats": [
+    "b8",
+    "b9",
+    "b9a",
+    "b10"
+   ],
+   "sources": [
+    "goog"
+   ],
+   "enter": {
+    "kind": "cut"
+   },
+   "visual": "Connection: the camera travels right off the two announcements to Google's own quarter. $72.5B rolls in on 'seventy-two billion' (thud); three bars grow on 'fifty-four', 'ten and a half', 'nearly eight' (Search, YouTube ads, Network, bar lengths to scale). On 'watch time was the signal' the camera pushes into the YouTube row and its 2012 link is named. Then right again: $350.0B, Alphabet's whole year, lands on 'dollars'.",
+   "camera": [
+    {
+     "at": "b:b8:s-0.1",
+     "dur": 1.6,
+     "fit": [
+      "gk",
+      "gnum",
+      "gbars"
+     ],
+     "pad": 60,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:dollars@b9",
+     "until": "b:b9a:s",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:b9a:s-0.1",
+     "dur": 1.0,
+     "x": 2950,
+     "y": 740,
+     "scale": 1.15,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:b10:s-0.2",
+     "dur": 1.2,
+     "x": 4900,
+     "y": 520,
+     "scale": 1.05,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "w:dollars@b10",
+     "until": "end",
+     "zoom": 1.03,
+     "ease": "sine.inOut"
+    }
+   ],
+   "events": [
+    {
+     "kind": "dim",
+     "at": "b:b8:s",
+     "to": 0.3,
+     "target": "yt"
+    },
+    {
+     "kind": "dim",
+     "at": "b:b8:s",
+     "to": 0.3,
+     "target": "fb"
+    },
+    {
+     "kind": "type",
+     "at": "w:google@b8",
+     "dur": 0.9,
+     "target": "gk"
+    },
+    {
+     "kind": "count",
+     "at": "w:seventy@b9",
+     "until": "w:dollars@b9:e",
+     "sfx": "thud",
+     "sfx_at": "w:dollars@b9:e",
+     "target": "gnum"
+    },
+    {
+     "kind": "rows",
+     "at": "w:dollars@b9+0.2",
+     "target": "gbars"
+    },
+    {
+     "kind": "grow",
+     "at": "w:fifty@b9",
+     "row": 0,
+     "target": "gbars"
+    },
+    {
+     "kind": "grow",
+     "at": "w:ten@b9",
+     "row": 1,
+     "target": "gbars"
+    },
+    {
+     "kind": "grow",
+     "at": "w:eight@b9",
+     "row": 2,
+     "target": "gbars"
+    },
+    {
+     "kind": "type",
+     "at": "w:watch@b9a",
+     "dur": 1.0,
+     "target": "ytlab"
+    },
+    {
+     "kind": "type",
+     "at": "w:whole@b10",
+     "dur": 0.8,
+     "target": "tk"
+    },
+    {
+     "kind": "count",
+     "at": "w:three@b10",
+     "until": "w:dollars@b10:e",
+     "sfx": "thud",
+     "sfx_at": "w:dollars@b10:e",
+     "target": "tnum"
+    },
+    {
+     "kind": "show",
+     "at": "w:dollars@b10:e+0.2",
+     "target": "tnote"
+    }
+   ],
+   "source": {
+    "text": "SOURCE: ALPHABET Q4 AND FISCAL YEAR 2024 RESULTS (GOOGLE ADVERTISING $72,461M; SEARCH $54,034M; YOUTUBE ADS $10,473M; NETWORK $7,954M)",
+    "at": "w:seventy@b9"
+   }
   }
- ]
+ ],
+ "audio": {
+  "system": "documentary",
+  "music": {
+   "emotion_map": [
+    "suspicion: low tones under the framing",
+    "suspicion: drone under the 2012 quote",
+    "suspicion: drone under the 2018 quote and the lesson",
+    "recognition: pulse as the same loop appears at Google"
+   ],
+   "sections": [
+    {
+     "from": "b:b1:s-0.2",
+     "to": "b:b2:s-0.3",
+     "track": "m_drone",
+     "emotion": "suspicion",
+     "role": "low tones under the framing",
+     "offset_s": 12,
+     "gain_db": 0,
+     "fade_in": 0.6,
+     "fade_out": 0.3
+    },
+    {
+     "from": "b:b2:s",
+     "to": "b:b5:s-0.3",
+     "track": "m_drone",
+     "emotion": "suspicion",
+     "role": "drone under the 2012 quote",
+     "offset_s": 20,
+     "gain_db": 0,
+     "fade_in": 0.4,
+     "fade_out": 0.3
+    },
+    {
+     "from": "b:b5:s",
+     "to": "b:b8:s",
+     "track": "m_drone",
+     "emotion": "suspicion",
+     "role": "drone under the 2018 quote and the lesson",
+     "offset_s": 34,
+     "gain_db": 0,
+     "fade_in": 0.4,
+     "fade_out": 0.8
+    },
+    {
+     "from": "b:b8:s",
+     "to": "end",
+     "track": "m_pulse",
+     "emotion": "recognition",
+     "role": "pulse as the same loop appears at Google",
+     "offset_s": 60,
+     "gain_db": 0,
+     "fade_in": 0.6,
+     "fade_out": 1.0
+    }
+   ],
+   "silence": [
+    {
+     "from": "b:b2:s-0.3",
+     "to": "b:b2:s",
+     "reason": "beat of silence before the 2012 quote card"
+    },
+    {
+     "from": "b:b5:s-0.3",
+     "to": "b:b5:s",
+     "reason": "beat of silence before the 2018 quote card"
+    }
+   ],
+   "duck": {
+    "depth_db": 9,
+    "attack_s": 0.06,
+    "release_s": 0.45,
+    "music_bed_lufs": -29,
+    "target_music_under_voice_lu": 15
+   }
+  },
+  "sfx_bank": {
+   "thud": {
+    "asset": "s_thud",
+    "max_dur_s": 0.8,
+    "gain_db": 0
+   },
+   "whoosh": {
+    "asset": "s_whoosh",
+    "max_dur_s": 0.8,
+    "gain_db": -3
+   },
+   "click": {
+    "asset": "s_click",
+    "max_dur_s": 0.35,
+    "gain_db": -4
+   }
+  },
+  "sfx_min_gap_s": 1.5,
+  "sfx_max": 14
+ }
 }

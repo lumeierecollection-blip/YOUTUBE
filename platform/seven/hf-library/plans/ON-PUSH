@@ -1,2 +1,8 @@
 # plan-id mode   (mode: full = render + QC, prep = narration + assets + text dumps). Read by .github/workflows/seven-hf-render.yml on push.
-tlc-lf-attention-c1 prep
+tlc-lf-attention-c1 full
+tlc-lf-attention-c2 full
+tlc-lf-attention-c3 full
+tlc-lf-attention-c4 full
+tlc-lf-attention-c5 full
+tlc-lf-attention-c6 full
+tlc-lf-attention-c7 full
