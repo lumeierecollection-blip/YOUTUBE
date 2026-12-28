@@ -42,7 +42,7 @@ jobs:
       - name: Compose the scene and the audio stems
         run: |
           mkdir -p work/hf && (cd work/hf && npm init -y >/dev/null && npm i --no-audit --no-fund -s "hyperframes@$HF_VERSION")
-          python $B/compose.py work/voice/words.json work/voice/voice.wav work/photo work/hf | tee work/out/compose-log.txt
+          set -o pipefail; python $B/compose.py work/voice/words.json work/voice/voice.wav work/photo work/hf | tee work/out/compose-log.txt
       - name: Lint, check, render (timed)
         working-directory: work/hf
         run: |

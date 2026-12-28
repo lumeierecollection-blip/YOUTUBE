@@ -29,8 +29,9 @@ def norm(s):
 
 def at(token, n=1, edge="start"):
     k = 0
+    exact = any(norm(w["text"]).startswith(norm(token)) for w in words)
     for w in words:
-        if norm(w["text"]).startswith(norm(token)):
+        if (norm(w["text"]).startswith(norm(token)) if exact else norm(token) in norm(w["text"])):
             k += 1
             if k == n:
                 return round(float(w[edge]), 3)
