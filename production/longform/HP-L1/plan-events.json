@@ -1,0 +1,683 @@
+{
+ "note": "HP-L1 events fired on spoken words (assemble_long.py). Whooshes only on the large camera moves.",
+ "events": [
+  {
+   "name": "t0",
+   "at_beat_start": "b1",
+   "offset": -0.5
+  },
+  {
+   "name": "y1947",
+   "beat": "b1",
+   "word": "1947"
+  },
+  {
+   "name": "button",
+   "beat": "b1",
+   "word": "button"
+  },
+  {
+   "name": "tonnes",
+   "beat": "b2",
+   "word": "tonnes"
+  },
+  {
+   "name": "largest",
+   "beat": "b2",
+   "word": "largest"
+  },
+  {
+   "name": "aim",
+   "at_beat_start": "b3"
+  },
+  {
+   "name": "smoke",
+   "beat": "b3",
+   "word": "smoke"
+  },
+  {
+   "name": "standing",
+   "beat": "b3",
+   "word": "standing"
+  },
+  {
+   "name": "pre_back",
+   "at_beat_start": "b4",
+   "offset": -0.9
+  },
+  {
+   "name": "back",
+   "at_beat_start": "b4"
+  },
+  {
+   "name": "notfirst",
+   "beat": "b4",
+   "word": "and"
+  },
+  {
+   "name": "this",
+   "at_beat_start": "b5",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "y1890a",
+   "beat": "b5",
+   "word": "1890"
+  },
+  {
+   "name": "africa",
+   "beat": "b5",
+   "word": "africa",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "q1",
+   "at_beat_start": "b6"
+  },
+  {
+   "name": "q2",
+   "beat": "b6",
+   "word": "why"
+  },
+  {
+   "name": "ch1",
+   "at_beat_start": "b7",
+   "offset": -1.75
+  },
+  {
+   "name": "sits",
+   "at_beat_start": "b7",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "km46",
+   "beat": "b7",
+   "word": "fortysix"
+  },
+  {
+   "name": "main",
+   "at_beat_start": "b8",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "dune",
+   "beat": "b8",
+   "word": "dune"
+  },
+  {
+   "name": "map1910",
+   "beat": "b8",
+   "word": "beside"
+  },
+  {
+   "name": "value",
+   "at_beat_start": "b9",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "elbe",
+   "beat": "b9",
+   "word": "elbe"
+  },
+  {
+   "name": "weser",
+   "beat": "b9",
+   "word": "weser"
+  },
+  {
+   "name": "hamburg",
+   "beat": "b9",
+   "word": "hamburg"
+  },
+  {
+   "name": "bremen",
+   "beat": "b9",
+   "word": "bremen"
+  },
+  {
+   "name": "denmark",
+   "beat": "b10",
+   "word": "denmark"
+  },
+  {
+   "name": "y1807",
+   "beat": "b10",
+   "word": "1807"
+  },
+  {
+   "name": "y1814",
+   "beat": "b11",
+   "word": "1814"
+  },
+  {
+   "name": "kiel",
+   "beat": "b11",
+   "word": "kiel"
+  },
+  {
+   "name": "flag",
+   "beat": "b12",
+   "word": "flag"
+  },
+  {
+   "name": "approaches",
+   "beat": "b12",
+   "word": "approaches"
+  },
+  {
+   "name": "ch2",
+   "at_beat_start": "b13",
+   "offset": -1.75
+  },
+  {
+   "name": "scramble",
+   "at_beat_start": "b13",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "racing",
+   "beat": "b13",
+   "word": "racing"
+  },
+  {
+   "name": "east",
+   "at_beat_start": "b14",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "sultan",
+   "beat": "b14",
+   "word": "sultan"
+  },
+  {
+   "name": "victoria",
+   "beat": "b14",
+   "word": "victoria"
+  },
+  {
+   "name": "witu",
+   "beat": "b15",
+   "word": "witu"
+  },
+  {
+   "name": "berlin",
+   "at_beat_start": "b16"
+  },
+  {
+   "name": "caprivi",
+   "beat": "b16",
+   "word": "caprivi"
+  },
+  {
+   "name": "bismarck",
+   "beat": "b16",
+   "word": "bismarck"
+  },
+  {
+   "name": "canal",
+   "at_beat_start": "b17",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "y1887",
+   "beat": "b17",
+   "word": "1887"
+  },
+  {
+   "name": "western",
+   "beat": "b17",
+   "word": "western"
+  },
+  {
+   "name": "london",
+   "at_beat_start": "b18"
+  },
+  {
+   "name": "salisbury",
+   "beat": "b18",
+   "word": "salisbury"
+  },
+  {
+   "name": "ch3",
+   "at_beat_start": "b19",
+   "offset": -1.75
+  },
+  {
+   "name": "signed",
+   "at_beat_start": "b19"
+  },
+  {
+   "name": "agreement",
+   "beat": "b19",
+   "word": "agreement"
+  },
+  {
+   "name": "paper",
+   "at_beat_start": "b20",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "art1",
+   "at_beat_start": "b21",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "kili",
+   "beat": "b21",
+   "word": "kilimanjaro"
+  },
+  {
+   "name": "lakev",
+   "beat": "b21",
+   "word": "lake"
+  },
+  {
+   "name": "art2",
+   "at_beat_start": "b22"
+  },
+  {
+   "name": "witu2",
+   "beat": "b22",
+   "word": "witu"
+  },
+  {
+   "name": "art11",
+   "at_beat_start": "b23"
+  },
+  {
+   "name": "zanzibar",
+   "beat": "b23",
+   "word": "zanzibar"
+  },
+  {
+   "name": "art3",
+   "at_beat_start": "b24",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "zambezi",
+   "beat": "b24",
+   "word": "zambezi"
+  },
+  {
+   "name": "miles",
+   "beat": "b24",
+   "word": "miles"
+  },
+  {
+   "name": "strip",
+   "beat": "b24",
+   "word": "strip"
+  },
+  {
+   "name": "west",
+   "at_beat_start": "b25",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "togo",
+   "beat": "b25",
+   "word": "togo"
+  },
+  {
+   "name": "cameroon",
+   "beat": "b25",
+   "word": "cameroon"
+  },
+  {
+   "name": "pre_art12",
+   "at_beat_start": "b26",
+   "offset": -1.0
+  },
+  {
+   "name": "art12",
+   "at_beat_start": "b26",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "pending",
+   "beat": "b26",
+   "word": "pending"
+  },
+  {
+   "name": "sovereignty",
+   "beat": "b26",
+   "word": "sovereignty"
+  },
+  {
+   "name": "nationality",
+   "beat": "b27",
+   "word": "nationality"
+  },
+  {
+   "name": "military",
+   "beat": "b27a",
+   "word": "military"
+  },
+  {
+   "name": "ch4",
+   "at_beat_start": "b28",
+   "offset": -1.75
+  },
+  {
+   "name": "act",
+   "at_beat_start": "b28",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "member",
+   "beat": "b28",
+   "word": "member"
+  },
+  {
+   "name": "channing",
+   "at_beat_start": "b29"
+  },
+  {
+   "name": "campbell",
+   "at_beat_start": "b30"
+  },
+  {
+   "name": "macneill",
+   "at_beat_start": "b30a"
+  },
+  {
+   "name": "consulted",
+   "beat": "b30a",
+   "word": "consulted"
+  },
+  {
+   "name": "germany5",
+   "at_beat_start": "b31",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "name",
+   "beat": "b31",
+   "word": "name"
+  },
+  {
+   "name": "rock5",
+   "beat": "b31",
+   "word": "rock"
+  },
+  {
+   "name": "treason",
+   "at_beat_start": "b32"
+  },
+  {
+   "name": "peters",
+   "beat": "b32",
+   "word": "peters"
+  },
+  {
+   "name": "defenders",
+   "at_beat_start": "b32a"
+  },
+  {
+   "name": "friendship",
+   "at_beat_start": "b32b"
+  },
+  {
+   "name": "entente",
+   "beat": "b32b",
+   "word": "entente"
+  },
+  {
+   "name": "tenth",
+   "at_beat_start": "b33"
+  },
+  {
+   "name": "kaiser",
+   "beat": "b33",
+   "word": "kaiser"
+  },
+  {
+   "name": "mark",
+   "beat": "b33",
+   "word": "mark"
+  },
+  {
+   "name": "ch5",
+   "at_beat_start": "b34",
+   "offset": -1.75
+  },
+  {
+   "name": "next",
+   "at_beat_start": "b34",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "fortress",
+   "beat": "b35",
+   "word": "fortress"
+  },
+  {
+   "name": "bight",
+   "beat": "b35",
+   "word": "bight"
+  },
+  {
+   "name": "ww1",
+   "at_beat_start": "b36"
+  },
+  {
+   "name": "plundered",
+   "beat": "b36",
+   "word": "plundered"
+  },
+  {
+   "name": "y1919",
+   "beat": "b37",
+   "word": "1919"
+  },
+  {
+   "name": "destroyed",
+   "beat": "b37",
+   "word": "destroyed"
+  },
+  {
+   "name": "never",
+   "beat": "b37",
+   "word": "never"
+  },
+  {
+   "name": "commission",
+   "at_beat_start": "b37a"
+  },
+  {
+   "name": "y1924",
+   "beat": "b37a",
+   "word": "1924"
+  },
+  {
+   "name": "ww2",
+   "at_beat_start": "b38"
+  },
+  {
+   "name": "tunnels",
+   "beat": "b38",
+   "word": "tunnels"
+  },
+  {
+   "name": "y1945",
+   "beat": "b39",
+   "word": "1945"
+  },
+  {
+   "name": "bombers",
+   "beat": "b39",
+   "word": "bombers"
+  },
+  {
+   "name": "evacuated",
+   "beat": "b39",
+   "word": "evacuated"
+  },
+  {
+   "name": "force",
+   "at_beat_start": "b39a"
+  },
+  {
+   "name": "pre_bang",
+   "at_beat_start": "b40",
+   "offset": -0.9
+  },
+  {
+   "name": "bang",
+   "beat": "b40",
+   "word": "explosion"
+  },
+  {
+   "name": "ruger",
+   "at_beat_start": "b41"
+  },
+  {
+   "name": "mainland",
+   "beat": "b41",
+   "word": "mainland"
+  },
+  {
+   "name": "cameras",
+   "at_beat_start": "b41a"
+  },
+  {
+   "name": "headline",
+   "beat": "b41a",
+   "word": "headline"
+  },
+  {
+   "name": "range",
+   "beat": "b42",
+   "word": "range"
+  },
+  {
+   "name": "thousand2",
+   "beat": "b42",
+   "word": "thousand"
+  },
+  {
+   "name": "ch6",
+   "at_beat_start": "b43",
+   "offset": -1.75
+  },
+  {
+   "name": "y1950",
+   "at_beat_start": "b43"
+  },
+  {
+   "name": "students",
+   "beat": "b43",
+   "word": "students"
+  },
+  {
+   "name": "occupied",
+   "beat": "b43",
+   "word": "occupied"
+  },
+  {
+   "name": "flags",
+   "beat": "b44",
+   "word": "flags"
+  },
+  {
+   "name": "travelled",
+   "beat": "b44",
+   "word": "travelled"
+  },
+  {
+   "name": "prof",
+   "at_beat_start": "b44a"
+  },
+  {
+   "name": "ended",
+   "at_beat_start": "b45"
+  },
+  {
+   "name": "pressing",
+   "beat": "b45",
+   "word": "pressing"
+  },
+  {
+   "name": "y1952",
+   "at_beat_start": "b46"
+  },
+  {
+   "name": "home",
+   "beat": "b46",
+   "word": "home"
+  },
+  {
+   "name": "holiday",
+   "beat": "b46",
+   "word": "holiday"
+  },
+  {
+   "name": "ch7",
+   "at_beat_start": "b47",
+   "offset": -1.75
+  },
+  {
+   "name": "today",
+   "at_beat_start": "b47",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "law",
+   "at_beat_start": "b48"
+  },
+  {
+   "name": "customs",
+   "beat": "b48",
+   "word": "customs"
+  },
+  {
+   "name": "africa8",
+   "at_beat_start": "b49",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "caprivi8",
+   "beat": "b49",
+   "word": "caprivi"
+  },
+  {
+   "name": "trade",
+   "at_beat_start": "b50"
+  },
+  {
+   "name": "fortress8",
+   "beat": "b50",
+   "word": "fortress"
+  },
+  {
+   "name": "empire8",
+   "beat": "b50",
+   "word": "empire"
+  },
+  {
+   "name": "lesson",
+   "at_beat_start": "b51"
+  },
+  {
+   "name": "choice",
+   "beat": "b51",
+   "word": "choice"
+  },
+  {
+   "name": "nosay",
+   "beat": "b51",
+   "word": "say"
+  },
+  {
+   "name": "final",
+   "at_beat_start": "b52",
+   "sfx": "whoosh"
+  },
+  {
+   "name": "still",
+   "beat": "b52",
+   "word": "still"
+  }
+ ]
+}

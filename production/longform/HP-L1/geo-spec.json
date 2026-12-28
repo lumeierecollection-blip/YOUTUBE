@@ -1,0 +1,2585 @@
+{
+ "proj_lat": 20,
+ "data_bbox": [
+  -25,
+  -38,
+  60,
+  66
+ ],
+ "dim": 0.16,
+ "scale_from": "this",
+ "countries": [
+  "DEU",
+  "DNK",
+  "NLD",
+  "BEL",
+  "FRA",
+  "GBR",
+  "POL",
+  "SWE",
+  "NOR",
+  "CZE",
+  "AUT",
+  "CHE",
+  "LUX",
+  "IRL",
+  "ITA",
+  "ESP",
+  "PRT",
+  "KEN",
+  "TZA",
+  "UGA",
+  "RWA",
+  "BDI",
+  "NAM",
+  "BWA",
+  "ZMB",
+  "ZWE",
+  "AGO",
+  "ZAF",
+  "MOZ",
+  "MWI",
+  "COD",
+  "COG",
+  "SOM",
+  "ETH",
+  "SSD",
+  "SDN",
+  "TGO",
+  "GHA",
+  "BEN",
+  "NGA",
+  "CMR",
+  "GAB",
+  "CAF",
+  "TCD",
+  "NER",
+  "BFA",
+  "CIV",
+  "GNQ",
+  "EGY",
+  "LBY",
+  "DZA",
+  "TUN",
+  "MAR",
+  "MLI",
+  "MRT",
+  "SEN",
+  "GIN",
+  "SLE",
+  "LBR",
+  "ERI",
+  "DJI",
+  "LSO",
+  "SWZ",
+  "MDG",
+  "GMB",
+  "GNB",
+  "ESH",
+  "SOL"
+ ],
+ "highlights": {
+  "zanzibar": {
+   "country": "TZA",
+   "within": [
+    38.9,
+    -6.6,
+    40.0,
+    -4.8
+   ]
+  },
+  "strip": {
+   "country": "NAM",
+   "clip": [
+    21.0,
+    -18.7,
+    25.6,
+    -17.0
+   ]
+  },
+  "togo": {
+   "country": "TGO",
+   "within": [
+    -0.5,
+    5.5,
+    2.0,
+    11.5
+   ]
+  },
+  "cameroon": {
+   "country": "CMR",
+   "within": [
+    8.0,
+    1.5,
+    16.5,
+    13.5
+   ]
+  }
+ },
+ "rivers": [
+  {
+   "name": "Elbe",
+   "at": "value",
+   "until": "flag",
+   "hl_at": "elbe",
+   "hl_until": "flag",
+   "width": 4
+  },
+  {
+   "name": "Weser",
+   "at": "value",
+   "until": "flag",
+   "hl_at": "weser",
+   "hl_until": "flag",
+   "width": 4
+  },
+  {
+   "name": "Zambezi",
+   "at": "art3",
+   "until": "west",
+   "hl_at": "zambezi",
+   "hl_until": "west",
+   "width": 4
+  }
+ ],
+ "imagery": [
+  {
+   "id": "world",
+   "bbox": [
+    -25,
+    -38,
+    60,
+    66
+   ],
+   "w": 3400,
+   "h": 4160,
+   "layer": "BlueMarble_ShadedRelief_Bathymetry",
+   "time": "2004-08-01"
+  },
+  {
+   "id": "northsea",
+   "bbox": [
+    3.5,
+    52.3,
+    11.5,
+    56.2
+   ],
+   "w": 3600,
+   "h": 1760,
+   "feather": 80
+  },
+  {
+   "id": "eafrica",
+   "bbox": [
+    28,
+    -9,
+    43,
+    1.5
+   ],
+   "w": 3000,
+   "h": 2100,
+   "feather": 90
+  },
+  {
+   "id": "swafrica",
+   "bbox": [
+    16,
+    -21,
+    27,
+    -15
+   ],
+   "w": 2800,
+   "h": 1530,
+   "feather": 80
+  },
+  {
+   "id": "island",
+   "bbox": [
+    7.8,
+    54.135,
+    7.97,
+    54.215
+   ],
+   "w": 2200,
+   "h": 1036,
+   "feather": 60,
+   "source": "eox",
+   "match": false
+  }
+ ],
+ "cams": [
+  {
+   "at": "t0",
+   "bbox": [
+    7.86,
+    54.172,
+    7.92,
+    54.192
+   ]
+  },
+  {
+   "at": "y1947",
+   "bbox": [
+    7.835,
+    54.165,
+    7.94,
+    54.198
+   ],
+   "dur": 6.0
+  },
+  {
+   "at": "tonnes",
+   "bbox": [
+    7.865,
+    54.17,
+    7.905,
+    54.186
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "this",
+   "bbox": [
+    7.7,
+    54.11,
+    8.08,
+    54.25
+   ],
+   "dur": 2.2
+  },
+  {
+   "at": "y1890a",
+   "bbox": [
+    4.5,
+    52.6,
+    11.2,
+    55.9
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "africa",
+   "bbox": [
+    -22,
+    -36,
+    58,
+    64
+   ],
+   "dur": 3.2
+  },
+  {
+   "at": "q2",
+   "bbox": [
+    -15,
+    -30,
+    50,
+    60
+   ],
+   "dur": 4.0
+  },
+  {
+   "at": "sits",
+   "bbox": [
+    4.5,
+    52.6,
+    11.2,
+    55.9
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "main",
+   "bbox": [
+    7.835,
+    54.165,
+    7.94,
+    54.198
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "value",
+   "bbox": [
+    5.8,
+    52.9,
+    11.2,
+    55.2
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "denmark",
+   "bbox": [
+    5.0,
+    52.8,
+    12.6,
+    57.2
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "flag",
+   "bbox": [
+    6.0,
+    53.2,
+    10.6,
+    55.0
+   ],
+   "dur": 2.0
+  },
+  {
+   "at": "scramble",
+   "bbox": [
+    -22,
+    -36,
+    58,
+    64
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "east",
+   "bbox": [
+    31,
+    -8,
+    43,
+    0.5
+   ],
+   "dur": 2.8
+  },
+  {
+   "at": "witu",
+   "bbox": [
+    36.5,
+    -6.5,
+    42.5,
+    -0.5
+   ],
+   "dur": 2.0
+  },
+  {
+   "at": "berlin",
+   "bbox": [
+    -2,
+    44,
+    26,
+    60
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "canal",
+   "bbox": [
+    6.6,
+    53.2,
+    10.8,
+    55.0
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "london",
+   "bbox": [
+    -6,
+    46,
+    22,
+    60
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "signed",
+   "bbox": [
+    -6,
+    46,
+    22,
+    60
+   ],
+   "dur": 2.0
+  },
+  {
+   "at": "paper",
+   "bbox": [
+    -22,
+    -36,
+    58,
+    64
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "art1",
+   "bbox": [
+    31,
+    -8,
+    43,
+    0.5
+   ],
+   "dur": 2.8
+  },
+  {
+   "at": "art2",
+   "bbox": [
+    36.5,
+    -6.5,
+    42.5,
+    -0.5
+   ],
+   "dur": 2.2
+  },
+  {
+   "at": "art11",
+   "bbox": [
+    37.0,
+    -7.5,
+    41.6,
+    -3.8
+   ],
+   "dur": 2.2
+  },
+  {
+   "at": "art3",
+   "bbox": [
+    17,
+    -20.5,
+    27,
+    -15.5
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "west",
+   "bbox": [
+    -4,
+    0,
+    18,
+    13
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "art12",
+   "bbox": [
+    4.5,
+    52.6,
+    11.2,
+    55.9
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "act",
+   "bbox": [
+    -6,
+    46,
+    22,
+    60
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "germany5",
+   "bbox": [
+    0,
+    44,
+    24,
+    58
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "friendship",
+   "bbox": [
+    -8,
+    42,
+    22,
+    60
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "tenth",
+   "bbox": [
+    4.5,
+    52.6,
+    11.2,
+    55.9
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "next",
+   "bbox": [
+    7.7,
+    54.11,
+    8.08,
+    54.25
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "ww1",
+   "bbox": [
+    4.5,
+    52.6,
+    11.2,
+    55.9
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "ww2",
+   "bbox": [
+    7.7,
+    54.11,
+    8.08,
+    54.25
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "y1945",
+   "bbox": [
+    7.835,
+    54.165,
+    7.94,
+    54.198
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "bang",
+   "bbox": [
+    7.865,
+    54.17,
+    7.905,
+    54.186
+   ],
+   "dur": 2.0
+  },
+  {
+   "at": "mainland",
+   "bbox": [
+    7.4,
+    53.6,
+    9.4,
+    54.6
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "cameras",
+   "bbox": [
+    7.835,
+    54.165,
+    7.94,
+    54.198
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "y1950",
+   "bbox": [
+    7.2,
+    53.7,
+    9.6,
+    54.7
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "occupied",
+   "bbox": [
+    7.835,
+    54.165,
+    7.94,
+    54.198
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "ended",
+   "bbox": [
+    4.5,
+    52.6,
+    11.2,
+    55.9
+   ],
+   "dur": 2.4
+  },
+  {
+   "at": "today",
+   "bbox": [
+    7.835,
+    54.165,
+    7.94,
+    54.198
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "law",
+   "bbox": [
+    -6,
+    46,
+    22,
+    60
+   ],
+   "dur": 2.6
+  },
+  {
+   "at": "africa8",
+   "bbox": [
+    17,
+    -20.5,
+    27,
+    -15.5
+   ],
+   "dur": 3.4
+  },
+  {
+   "at": "trade",
+   "bbox": [
+    -22,
+    -36,
+    58,
+    64
+   ],
+   "dur": 3.2
+  },
+  {
+   "at": "lesson",
+   "bbox": [
+    20,
+    -25,
+    45,
+    5
+   ],
+   "dur": 3.0
+  },
+  {
+   "at": "final",
+   "bbox": [
+    -20,
+    -34,
+    56,
+    62
+   ],
+   "dur": 4.0
+  },
+  {
+   "at": "still",
+   "bbox": [
+    -10,
+    -30,
+    50,
+    60
+   ],
+   "dur": 5.0
+  }
+ ],
+ "markers": [
+  {
+   "lon": 7.887,
+   "lat": 54.176,
+   "at": "button",
+   "until": "smoke",
+   "kind": "x",
+   "color": "#ff4d4d"
+  },
+  {
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "this",
+   "until": "q1",
+   "color": "#ffd23f"
+  },
+  {
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "sits",
+   "until": "main",
+   "color": "#ffd23f"
+  },
+  {
+   "lon": 9.99,
+   "lat": 53.55,
+   "at": "hamburg",
+   "until": "denmark",
+   "color": "#ffffff"
+  },
+  {
+   "lon": 8.8,
+   "lat": 53.08,
+   "at": "bremen",
+   "until": "denmark",
+   "color": "#ffffff"
+  },
+  {
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "value",
+   "until": "scramble",
+   "color": "#ffd23f"
+  },
+  {
+   "lon": 39.19,
+   "lat": -6.16,
+   "at": "sultan",
+   "until": "berlin",
+   "color": "#ffd23f"
+  },
+  {
+   "lon": 40.44,
+   "lat": -2.39,
+   "at": "witu",
+   "until": "berlin",
+   "color": "#7fd6ff"
+  },
+  {
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "canal",
+   "until": "london",
+   "color": "#ffd23f"
+  },
+  {
+   "lon": 37.35,
+   "lat": -3.07,
+   "at": "kili",
+   "until": "art2",
+   "color": "#ffffff"
+  },
+  {
+   "lon": 40.44,
+   "lat": -2.39,
+   "at": "art2",
+   "until": "art11",
+   "color": "#7fd6ff"
+  },
+  {
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "art12",
+   "until": "pending",
+   "color": "#ffd23f"
+  },
+  {
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "tenth",
+   "until": "ch5",
+   "color": "#ffd23f"
+  },
+  {
+   "lon": 7.887,
+   "lat": 54.176,
+   "at": "bang",
+   "until": "mainland",
+   "kind": "x",
+   "color": "#ff4d4d"
+  },
+  {
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "y1950",
+   "until": "occupied",
+   "color": "#ffd23f"
+  }
+ ],
+ "lines": [
+  {
+   "id": "toafrica",
+   "pts": [
+    [
+     7.885,
+     54.182
+    ],
+    [
+     39.19,
+     -6.16
+    ]
+   ],
+   "arc": 0.18,
+   "color": "#ffd23f",
+   "width": 6,
+   "dash": true,
+   "mover": true,
+   "at": "africa",
+   "until": "q2",
+   "dur": 2.6,
+   "label": "1890: ISLAND FOR AFRICAN SPHERES",
+   "labelAt": 0.5,
+   "ldy": -40,
+   "labelSize": 30
+  },
+  {
+   "id": "toafrica2",
+   "pts": [
+    [
+     7.885,
+     54.182
+    ],
+    [
+     23.3,
+     -17.8
+    ]
+   ],
+   "arc": -0.12,
+   "color": "#ffd23f",
+   "width": 6,
+   "dash": true,
+   "at": "q1",
+   "until": "ch1",
+   "dur": 2.2
+  },
+  {
+   "id": "shock",
+   "measure": "length",
+   "pts": [
+    [
+     7.885,
+     54.182
+    ],
+    [
+     8.86,
+     54.13
+    ]
+   ],
+   "color": "#ff6b6b",
+   "width": 6,
+   "dash": true,
+   "at": "mainland",
+   "until": "cameras",
+   "dur": 1.6,
+   "label": "SHOCK FELT ON THE MAINLAND (≈70 KM, SOURCE FIGURE)",
+   "labelAt": 0.5,
+   "ldy": -46,
+   "labelSize": 28
+  },
+  {
+   "id": "kanal",
+   "approx": true,
+   "pts": [
+    [
+     9.14,
+     53.89
+    ],
+    [
+     9.3,
+     54.0
+    ],
+    [
+     9.55,
+     54.1
+    ],
+    [
+     9.7,
+     54.25
+    ],
+    [
+     9.9,
+     54.32
+    ],
+    [
+     10.14,
+     54.37
+    ]
+   ],
+   "color": "#ffd23f",
+   "width": 6,
+   "at": "y1887",
+   "until": "london",
+   "dur": 2.0,
+   "label": "KIEL CANAL · BEGUN 1887",
+   "labelAt": 0.55,
+   "ldy": -44,
+   "labelSize": 28
+  },
+  {
+   "id": "approach",
+   "pts": [
+    [
+     7.885,
+     54.182
+    ],
+    [
+     8.6,
+     54.0
+    ],
+    [
+     9.14,
+     53.89
+    ]
+   ],
+   "color": "#7fd6ff",
+   "width": 5,
+   "dash": true,
+   "at": "western",
+   "until": "london",
+   "dur": 1.6
+  },
+  {
+   "id": "art1",
+   "approx": true,
+   "pts": [
+    [
+     39.25,
+     -4.65
+    ],
+    [
+     38.4,
+     -4.05
+    ],
+    [
+     37.75,
+     -3.6
+    ],
+    [
+     37.55,
+     -3.0
+    ],
+    [
+     37.1,
+     -2.85
+    ],
+    [
+     35.5,
+     -1.9
+    ],
+    [
+     34.0,
+     -1.0
+    ],
+    [
+     31.8,
+     -1.0
+    ]
+   ],
+   "color": "#ffd23f",
+   "width": 6,
+   "at": "art1",
+   "until": "art3",
+   "dur": 3.2,
+   "label": "ARTICLE I LINE, 1890",
+   "labelAt": 0.62,
+   "ldy": -40,
+   "labelSize": 30
+  },
+  {
+   "id": "coast",
+   "approx": true,
+   "pts": [
+    [
+     40.9,
+     -2.0
+    ],
+    [
+     40.2,
+     -2.9
+    ],
+    [
+     39.7,
+     -4.0
+    ],
+    [
+     39.3,
+     -5.0
+    ],
+    [
+     38.9,
+     -6.2
+    ],
+    [
+     39.4,
+     -7.4
+    ],
+    [
+     39.6,
+     -8.6
+    ]
+   ],
+   "color": "#7fd6ff",
+   "width": 5,
+   "at": "sultan",
+   "until": "berlin",
+   "dur": 1.8,
+   "label": "SULTAN'S COAST",
+   "labelAt": 0.25,
+   "ldx": 150,
+   "ldy": 0,
+   "labelSize": 26
+  }
+ ],
+ "fills": [
+  {
+   "id": "zanzibar",
+   "color": "#ffb020",
+   "alpha": 0.6,
+   "at": "zanzibar",
+   "until": "art3"
+  },
+  {
+   "id": "strip",
+   "color": "#ffb020",
+   "at": "art3",
+   "until": "west",
+   "pulse": [
+    "strip",
+    "west"
+   ]
+  },
+  {
+   "id": "strip",
+   "color": "#ffb020",
+   "at": "caprivi8",
+   "until": "trade"
+  },
+  {
+   "id": "togo",
+   "color": "#ffffff",
+   "alpha": 0.3,
+   "at": "togo",
+   "until": "pre_art12"
+  },
+  {
+   "id": "cameroon",
+   "color": "#ffffff",
+   "alpha": 0.3,
+   "at": "cameroon",
+   "until": "pre_art12"
+  }
+ ],
+ "labels": [
+  {
+   "text": "HELIGOLAND",
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "this",
+   "until": "q1",
+   "size": 44,
+   "color": "#ffffff",
+   "dy": -60
+  },
+  {
+   "text": "NORTH SEA",
+   "lon": 5.2,
+   "lat": 55.2,
+   "at": "y1890a",
+   "until": "africa",
+   "size": 34,
+   "color": "#bfe3ff"
+  },
+  {
+   "text": "AFRICA",
+   "lon": 20,
+   "lat": 5,
+   "at": "africa",
+   "until": "ch1",
+   "size": 56,
+   "color": "#ffffff"
+  },
+  {
+   "text": "EUROPE",
+   "lon": 12,
+   "lat": 50,
+   "at": "africa",
+   "until": "ch1",
+   "size": 44,
+   "color": "#ffffff"
+  },
+  {
+   "text": "HELIGOLAND",
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "sits",
+   "until": "main",
+   "size": 44,
+   "color": "#ffffff",
+   "dy": -56
+  },
+  {
+   "text": "GERMANY",
+   "lon": 9.6,
+   "lat": 53.3,
+   "at": "km46",
+   "until": "main",
+   "size": 40,
+   "color": "#ffffff"
+  },
+  {
+   "text": "DENMARK",
+   "lon": 9.2,
+   "lat": 55.6,
+   "at": "km46",
+   "until": "main",
+   "size": 36,
+   "color": "#d6e6ff"
+  },
+  {
+   "text": "NETHERLANDS",
+   "lon": 6.0,
+   "lat": 52.85,
+   "at": "km46",
+   "until": "main",
+   "size": 32,
+   "color": "#d6e6ff"
+  },
+  {
+   "text": "MAIN ISLAND",
+   "lon": 7.884,
+   "lat": 54.182,
+   "at": "main",
+   "until": "dune",
+   "size": 36,
+   "color": "#ffffff",
+   "dy": -150
+  },
+  {
+   "text": "DÜNE",
+   "lon": 7.912,
+   "lat": 54.187,
+   "at": "main",
+   "until": "dune",
+   "size": 34,
+   "color": "#ffd9a0",
+   "dy": 70
+  },
+  {
+   "text": "ELBE",
+   "lon": 8.95,
+   "lat": 53.78,
+   "at": "elbe",
+   "until": "denmark",
+   "size": 34,
+   "color": "#9fe3ff"
+  },
+  {
+   "text": "WESER",
+   "lon": 8.45,
+   "lat": 53.45,
+   "at": "weser",
+   "until": "denmark",
+   "size": 34,
+   "color": "#9fe3ff"
+  },
+  {
+   "text": "HAMBURG",
+   "lon": 9.99,
+   "lat": 53.55,
+   "at": "hamburg",
+   "until": "denmark",
+   "size": 32,
+   "color": "#ffffff",
+   "dy": -40
+  },
+  {
+   "text": "BREMEN",
+   "lon": 8.8,
+   "lat": 53.08,
+   "at": "bremen",
+   "until": "denmark",
+   "size": 32,
+   "color": "#ffffff",
+   "dy": 40
+  },
+  {
+   "text": "DANISH FOR CENTURIES",
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "denmark",
+   "until": "y1807",
+   "size": 36,
+   "color": "#d6e6ff",
+   "dy": -60
+  },
+  {
+   "text": "BRITISH FROM 1807",
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "y1807",
+   "until": "flag",
+   "size": 40,
+   "color": "#ffd23f",
+   "dy": -60
+  },
+  {
+   "text": "AFRICA, 1890",
+   "lon": 18,
+   "lat": 2,
+   "at": "racing",
+   "until": "east",
+   "size": 52,
+   "color": "#ffffff"
+  },
+  {
+   "text": "ZANZIBAR",
+   "lon": 39.19,
+   "lat": -6.16,
+   "at": "sultan",
+   "until": "berlin",
+   "size": 32,
+   "color": "#ffffff",
+   "dy": 46,
+   "dx": 60
+  },
+  {
+   "text": "LAKE VICTORIA",
+   "lon": 33.0,
+   "lat": -1.0,
+   "at": "victoria",
+   "until": "berlin",
+   "size": 30,
+   "color": "#bfe3ff"
+  },
+  {
+   "text": "BRITISH CLAIMS",
+   "lon": 37.5,
+   "lat": -1.0,
+   "at": "victoria",
+   "until": "witu",
+   "size": 32,
+   "color": "#9fe3ff"
+  },
+  {
+   "text": "GERMAN CLAIMS",
+   "lon": 36.0,
+   "lat": -5.5,
+   "at": "victoria",
+   "until": "witu",
+   "size": 32,
+   "color": "#ffd9a0"
+  },
+  {
+   "text": "WITU · GERMAN PROTECTORATE",
+   "lon": 40.44,
+   "lat": -2.39,
+   "at": "witu",
+   "until": "berlin",
+   "size": 32,
+   "color": "#9fe3ff",
+   "dy": -46
+  },
+  {
+   "text": "KIEL",
+   "lon": 10.14,
+   "lat": 54.37,
+   "at": "y1887",
+   "until": "london",
+   "size": 30,
+   "color": "#ffffff",
+   "dy": -36
+  },
+  {
+   "text": "HELIGOLAND",
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "canal",
+   "until": "london",
+   "size": 36,
+   "color": "#ffffff",
+   "dy": -50
+  },
+  {
+   "text": "KILIMANJARO",
+   "lon": 37.35,
+   "lat": -3.07,
+   "at": "kili",
+   "until": "art2",
+   "size": 30,
+   "color": "#ffffff",
+   "dy": -40
+  },
+  {
+   "text": "LAKE VICTORIA",
+   "lon": 33.0,
+   "lat": -1.0,
+   "at": "lakev",
+   "until": "art2",
+   "size": 30,
+   "color": "#bfe3ff",
+   "dy": 40
+  },
+  {
+   "text": "BRITISH SPHERE",
+   "lon": 37.2,
+   "lat": -0.6,
+   "at": "art1",
+   "until": "art2",
+   "size": 34,
+   "color": "#9fe3ff"
+  },
+  {
+   "text": "GERMAN SPHERE",
+   "lon": 35.5,
+   "lat": -5.8,
+   "at": "art1",
+   "until": "art2",
+   "size": 34,
+   "color": "#ffd9a0"
+  },
+  {
+   "text": "WITU → BRITAIN",
+   "lon": 40.44,
+   "lat": -2.39,
+   "at": "witu2",
+   "until": "art11",
+   "size": 34,
+   "color": "#9fe3ff",
+   "dy": -46
+  },
+  {
+   "text": "ZANZIBAR · PEMBA",
+   "lon": 39.5,
+   "lat": -5.6,
+   "at": "zanzibar",
+   "until": "art3",
+   "size": 34,
+   "color": "#ffd9a0",
+   "dx": 120
+  },
+  {
+   "text": "BRITISH PROTECTORATE",
+   "lon": 39.5,
+   "lat": -5.6,
+   "at": "zanzibar",
+   "until": "art3",
+   "size": 30,
+   "color": "#ffffff",
+   "dy": 46,
+   "dx": 120
+  },
+  {
+   "text": "ZAMBEZI",
+   "lon": 25.6,
+   "lat": -17.2,
+   "at": "zambezi",
+   "until": "west",
+   "size": 30,
+   "color": "#9fe3ff",
+   "dy": -50
+  },
+  {
+   "text": "≥ 20 ENGLISH MILES WIDE",
+   "lon": 23.2,
+   "lat": -18.0,
+   "at": "miles",
+   "until": "west",
+   "size": 32,
+   "color": "#ffd9a0",
+   "dy": 70
+  },
+  {
+   "text": "TODAY: NAMIBIA'S CAPRIVI STRIP",
+   "lon": 23.2,
+   "lat": -18.0,
+   "at": "strip",
+   "until": "west",
+   "size": 34,
+   "color": "#ffffff",
+   "dy": -80
+  },
+  {
+   "text": "TOGO (TODAY'S BORDERS)",
+   "lon": 1.0,
+   "lat": 8.5,
+   "at": "togo",
+   "until": "pre_art12",
+   "size": 30,
+   "color": "#ffffff",
+   "dy": -120
+  },
+  {
+   "text": "CAMEROON (TODAY'S BORDERS)",
+   "lon": 12.5,
+   "lat": 6.0,
+   "at": "cameroon",
+   "until": "pre_art12",
+   "size": 30,
+   "color": "#ffffff"
+  },
+  {
+   "text": "LONDON",
+   "lon": -0.12,
+   "lat": 51.5,
+   "at": "act",
+   "until": "germany5",
+   "size": 32,
+   "color": "#ffffff"
+  },
+  {
+   "text": "BERLIN",
+   "lon": 13.4,
+   "lat": 52.52,
+   "at": "germany5",
+   "until": "friendship",
+   "size": 32,
+   "color": "#ffffff"
+  },
+  {
+   "text": "FRANCE",
+   "lon": 2.5,
+   "lat": 47.0,
+   "at": "entente",
+   "until": "tenth",
+   "size": 40,
+   "color": "#d6e6ff"
+  },
+  {
+   "text": "BRITAIN",
+   "lon": -1.5,
+   "lat": 53.0,
+   "at": "entente",
+   "until": "tenth",
+   "size": 40,
+   "color": "#d6e6ff"
+  },
+  {
+   "text": "HELIGOLAND",
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "tenth",
+   "until": "ch5",
+   "size": 40,
+   "color": "#ffffff",
+   "dy": -56
+  },
+  {
+   "text": "THE GERMAN BIGHT",
+   "lon": 7.0,
+   "lat": 54.0,
+   "at": "bight",
+   "until": "ww1",
+   "size": 34,
+   "color": "#bfe3ff"
+  },
+  {
+   "text": "HELIGOLAND",
+   "lon": 7.885,
+   "lat": 54.182,
+   "at": "y1950",
+   "until": "occupied",
+   "size": 40,
+   "color": "#ffffff",
+   "dy": -56
+  },
+  {
+   "text": "NAMIBIA",
+   "lon": 17.5,
+   "lat": -19.0,
+   "at": "caprivi8",
+   "until": "trade",
+   "size": 40,
+   "color": "#ffffff"
+  },
+  {
+   "text": "CAPRIVI STRIP",
+   "lon": 23.2,
+   "lat": -17.9,
+   "at": "caprivi8",
+   "until": "trade",
+   "size": 34,
+   "color": "#ffd9a0",
+   "dy": -70
+  }
+ ],
+ "insets": [
+  {
+   "at": "km46",
+   "until": "main",
+   "bbox": [
+    -12,
+    40,
+    32,
+    64
+   ],
+   "mark": [
+    7.0,
+    53.6,
+    8.8,
+    54.7
+   ],
+   "label": "LOCATOR"
+  },
+  {
+   "at": "today",
+   "until": "law",
+   "bbox": [
+    -12,
+    40,
+    32,
+    64
+   ],
+   "mark": [
+    7.0,
+    53.6,
+    8.8,
+    54.7
+   ],
+   "label": "LOCATOR"
+  }
+ ],
+ "timeline": {
+  "y": 900,
+  "px": 46,
+  "years": [
+   {
+    "y": 1807,
+    "label": "BRITAIN TAKES IT"
+   },
+   {
+    "y": 1814,
+    "label": "TREATY OF KIEL"
+   },
+   {
+    "y": 1890,
+    "label": "TO GERMANY"
+   },
+   {
+    "y": 1919,
+    "label": "VERSAILLES"
+   },
+   {
+    "y": 1945,
+    "label": "RAID · EVACUATION"
+   },
+   {
+    "y": 1947,
+    "label": "THE BLAST"
+   },
+   {
+    "y": 1950,
+    "label": "STUDENTS LAND"
+   },
+   {
+    "y": 1952,
+    "label": "RETURNED"
+   }
+  ],
+  "show": [
+   {
+    "at": "y1807",
+    "until": "flag",
+    "steps": [
+     {
+      "at": "y1807",
+      "focus": 1807
+     },
+     {
+      "at": "y1814",
+      "focus": 1814
+     }
+    ]
+   },
+   {
+    "at": "y1945",
+    "until": "force",
+    "steps": [
+     {
+      "at": "y1945",
+      "focus": 1919
+     },
+     {
+      "at": "y1945",
+      "focus": 1945
+     }
+    ]
+   },
+   {
+    "at": "pre_bang",
+    "until": "ruger",
+    "steps": [
+     {
+      "at": "pre_bang",
+      "focus": 1945
+     },
+     {
+      "at": "bang",
+      "focus": 1947
+     }
+    ]
+   },
+   {
+    "at": "y1950",
+    "until": "students",
+    "steps": [
+     {
+      "at": "y1950",
+      "focus": 1947
+     },
+     {
+      "at": "y1950",
+      "focus": 1950
+     }
+    ]
+   },
+   {
+    "at": "ended",
+    "until": "y1952",
+    "steps": [
+     {
+      "at": "ended",
+      "focus": 1950
+     },
+     {
+      "at": "pressing",
+      "focus": 1952
+     }
+    ]
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "num": "CHAPTER 1",
+   "title": "A ROCK AT GERMANY'S DOOR",
+   "at": "ch1",
+   "until": "sits"
+  },
+  {
+   "num": "CHAPTER 2",
+   "title": "THE SCRAMBLE",
+   "at": "ch2",
+   "until": "scramble"
+  },
+  {
+   "num": "CHAPTER 3",
+   "title": "THE DEAL",
+   "at": "ch3",
+   "until": "signed"
+  },
+  {
+   "num": "CHAPTER 4",
+   "title": "A BAD TRADE?",
+   "at": "ch4",
+   "until": "act"
+  },
+  {
+   "num": "CHAPTER 5",
+   "title": "THE FORTRESS",
+   "at": "ch5",
+   "until": "next"
+  },
+  {
+   "num": "CHAPTER 6",
+   "title": "TAKING IT BACK",
+   "at": "ch6",
+   "until": "y1950"
+  },
+  {
+   "num": "CHAPTER 7",
+   "title": "WHAT THE ISLAND TELLS US",
+   "at": "ch7",
+   "until": "today"
+  }
+ ],
+ "pills": [
+  {
+   "text": "18 APRIL 1947 · 13:00",
+   "at": "y1947",
+   "until": "tonnes"
+  },
+  {
+   "text": "> 6,700 TONNES OF EXPLOSIVES",
+   "at": "tonnes",
+   "until": "largest"
+  },
+  {
+   "text": "AMONG THE LARGEST NON-NUCLEAR BLASTS",
+   "at": "largest",
+   "until": "aim"
+  },
+  {
+   "text": "TARGET: THE ISLAND'S FORTRESS",
+   "at": "aim",
+   "until": "smoke"
+  },
+  {
+   "text": "HELIGOLAND · NORTH SEA",
+   "at": "this",
+   "until": "y1890a"
+  },
+  {
+   "text": "1890: GIVEN AWAY ONCE BEFORE",
+   "at": "y1890a",
+   "until": "q1"
+  },
+  {
+   "text": "ONE ISLAND · ≈1 KM²",
+   "at": "q1",
+   "until": "q2"
+  },
+  {
+   "text": "WHY DID TWO EMPIRES FIGHT OVER IT?",
+   "at": "q2",
+   "until": "ch1"
+  },
+  {
+   "text": "≈46 KM OFF THE GERMAN COAST",
+   "at": "km46",
+   "until": "main"
+  },
+  {
+   "text": "MAIN ISLAND + DÜNE",
+   "at": "main",
+   "until": "value"
+  },
+  {
+   "text": "OFF THE ELBE AND WESER",
+   "at": "value",
+   "until": "denmark"
+  },
+  {
+   "text": "SEPT 1807 · NAPOLEONIC WARS",
+   "at": "y1807",
+   "until": "y1814"
+  },
+  {
+   "text": "TREATY OF KIEL · 14 JANUARY 1814",
+   "at": "y1814",
+   "until": "flag"
+  },
+  {
+   "text": "THE SCRAMBLE FOR AFRICA",
+   "at": "scramble",
+   "until": "east"
+  },
+  {
+   "text": "EAST AFRICA: RIVAL CLAIMS",
+   "at": "east",
+   "until": "witu"
+  },
+  {
+   "text": "WITU",
+   "at": "witu",
+   "until": "berlin"
+  },
+  {
+   "text": "BERLIN · CHANCELLOR LEO VON CAPRIVI",
+   "at": "caprivi",
+   "until": "bismarck"
+  },
+  {
+   "text": "BISMARCK: OUT OF OFFICE",
+   "at": "bismarck",
+   "until": "canal"
+  },
+  {
+   "text": "BALTIC–NORTH SEA CANAL · BEGUN 1887",
+   "at": "y1887",
+   "until": "london"
+  },
+  {
+   "text": "LONDON · PRIME MINISTER LORD SALISBURY",
+   "at": "salisbury",
+   "until": "ch3"
+  },
+  {
+   "text": "BERLIN · 1 JULY 1890",
+   "at": "signed",
+   "until": "paper"
+  },
+  {
+   "text": "ARTICLES I–XI: AFRICA",
+   "at": "paper",
+   "until": "art1"
+  },
+  {
+   "text": "ART. I · NORTHERN EDGE OF GERMAN EAST AFRICA",
+   "at": "art1",
+   "until": "art2"
+  },
+  {
+   "text": "ART. II · WITU",
+   "at": "art2",
+   "until": "art11"
+  },
+  {
+   "text": "ART. XI · ZANZIBAR AND PEMBA",
+   "at": "art11",
+   "until": "art3"
+  },
+  {
+   "text": "ART. III · A CORRIDOR TO THE ZAMBEZI",
+   "at": "art3",
+   "until": "west"
+  },
+  {
+   "text": "WEST AFRICA: TOGO AND CAMEROON BOUNDARIES",
+   "at": "west",
+   "until": "pre_art12"
+  },
+  {
+   "text": "ANGLO-GERMAN AGREEMENT ACT 1890",
+   "at": "act",
+   "until": "channing"
+  },
+  {
+   "text": "GERMANY: “HELIGOLAND–ZANZIBAR TREATY”",
+   "at": "name",
+   "until": "treason"
+  },
+  {
+   "text": "COLONIAL LOBBY: “TREASON”",
+   "at": "treason",
+   "until": "peters"
+  },
+  {
+   "text": "CAPRIVI'S DEFENDERS: NOTHING VITAL LOST",
+   "at": "defenders",
+   "until": "friendship"
+  },
+  {
+   "text": "1904 · ENTENTE CORDIALE (BRITAIN–FRANCE)",
+   "at": "entente",
+   "until": "tenth"
+  },
+  {
+   "text": "A NAVAL FORTRESS",
+   "at": "fortress",
+   "until": "ww1"
+  },
+  {
+   "text": "1914–18 · ISLANDERS ORDERED OUT",
+   "at": "ww1",
+   "until": "y1919"
+  },
+  {
+   "text": "WW2 · SUBMARINE PENS, TUNNELS",
+   "at": "ww2",
+   "until": "y1945"
+  },
+  {
+   "text": "18 APRIL 1945 · 969 AIRCRAFT (RAF RECORD)",
+   "at": "bombers",
+   "until": "force"
+  },
+  {
+   "text": "617 LANCASTERS · 332 HALIFAXES · 20 MOSQUITOES",
+   "at": "force",
+   "until": "pre_bang"
+  },
+  {
+   "text": "18 APRIL 1947",
+   "at": "bang",
+   "until": "ruger"
+  },
+  {
+   "text": "HISTORIAN JAN RÜGER: “NO MORE HELIGOLANDS”",
+   "at": "ruger",
+   "until": "mainland"
+  },
+  {
+   "text": "“THE RED ROCK IS STILL STANDING”",
+   "at": "headline",
+   "until": "range"
+  },
+  {
+   "text": "20 DECEMBER 1950 · TWO HEIDELBERG STUDENTS",
+   "at": "y1950",
+   "until": "flags"
+  },
+  {
+   "text": "THREE FLAGS: EUROPE, GERMANY, HELIGOLAND",
+   "at": "flags",
+   "until": "travelled"
+  },
+  {
+   "text": "29 DECEMBER · PROF. HUBERTUS ZU LÖWENSTEIN JOINS",
+   "at": "prof",
+   "until": "ended"
+  },
+  {
+   "text": "OCCUPATION ENDED · EARLY JANUARY 1951",
+   "at": "ended",
+   "until": "y1952"
+  },
+  {
+   "text": "OUTSIDE THE EU CUSTOMS TERRITORY",
+   "at": "law",
+   "until": "customs"
+  },
+  {
+   "text": "CAPRIVI STRIP: STILL NAMIBIA",
+   "at": "caprivi8",
+   "until": "trade"
+  },
+  {
+   "text": "WAS IT A BAD TRADE?",
+   "at": "trade",
+   "until": "lesson"
+  },
+  {
+   "text": "WHO DREW THE MAP?",
+   "at": "lesson",
+   "until": "final"
+  }
+ ],
+ "credits": [
+  {
+   "at": "t0",
+   "until": "this",
+   "text": "SATELLITE: SENTINEL-2 CLOUDLESS 2016 BY EOX (COPERNICUS DATA), CC BY 4.0"
+  },
+  {
+   "at": "this",
+   "until": "end",
+   "text": "IMAGERY: NASA GIBS (BLUE MARBLE, LANDSAT WELD), EOX S2CLOUDLESS 2016 (CC BY 4.0) · MAP DATA: NATURAL EARTH, MODERN BORDERS · DASHED = APPROXIMATE"
+  }
+ ],
+ "cards": [
+  {
+   "kind": "photo",
+   "src": "assets/cards/harbour1952.jpg",
+   "at": "smoke",
+   "until": "pre_back",
+   "tag": "AFTER THE BLAST · PHOTOGRAPHED 1952",
+   "credit": "HISTORISCHES BILDARCHIV DER BUNDESWASSERSTRASSEN (HBDIA00715) · CC BY 4.0",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "standing",
+     "text": "THE ISLAND SURVIVED",
+     "x": 1250,
+     "y": 420,
+     "size": 40,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/return1952.jpg",
+   "at": "back",
+   "until": "notfirst",
+   "tag": "1 MARCH 1952 · HANDED BACK",
+   "credit": "HISTORISCHES BILDARCHIV DER BUNDESWASSERSTRASSEN (HB00376) · CC BY 4.0",
+   "rect": [
+    740,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "back",
+     "text": "BRITAIN → WEST GERMANY",
+     "x": 120,
+     "y": 420,
+     "size": 38
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/handover1890.jpg",
+   "at": "notfirst",
+   "until": "this",
+   "tag": "9 AUGUST 1890 · HANDED OVER",
+   "credit": "HISTORISCHES BILDARCHIV DER BUNDESWASSERSTRASSEN (HB00377) · CC BY 4.0",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "notfirst",
+     "text": "BRITAIN → GERMANY",
+     "x": 1250,
+     "y": 420,
+     "size": 38
+    },
+    {
+     "at": "notfirst",
+     "text": "62 YEARS EARLIER",
+     "x": 1250,
+     "y": 490,
+     "size": 30,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/stamp1890.jpg",
+   "at": "flag",
+   "until": "ch2",
+   "tag": "HELIGOLAND STAMP · 1890 ISSUE",
+   "credit": "POST OF HELIGOLAND, 1890 · PUBLIC DOMAIN (VIA COLNECT / WIKIMEDIA COMMONS)",
+   "rect": [
+    560,
+    170,
+    520,
+    640
+   ],
+   "notes": [
+    {
+     "at": "flag",
+     "text": "QUEEN VICTORIA",
+     "x": 1180,
+     "y": 380,
+     "size": 36
+    },
+    {
+     "at": "approaches",
+     "text": "FARTHINGS AND PFENNIG",
+     "x": 1180,
+     "y": 450,
+     "size": 32,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/medal1890.jpg",
+   "at": "signed",
+   "until": "paper",
+   "tag": "GERMAN MEDAL FOR HELIGOLAND · 1890",
+   "credit": "GERMAN MEDAL, 1890 · PHOTO: BERLIN-GEORGE, PUBLIC DOMAIN",
+   "rect": [
+    560,
+    160,
+    640,
+    660
+   ],
+   "notes": [
+    {
+     "at": "signed",
+     "text": "SIGNED IN BERLIN",
+     "x": 1290,
+     "y": 400,
+     "size": 36
+    },
+    {
+     "at": "signed",
+     "text": "1 JULY 1890",
+     "x": 1290,
+     "y": 460,
+     "size": 36,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "doc",
+   "at": "art12",
+   "until": "ch4",
+   "kicker": "ANGLO-GERMAN AGREEMENT · BERLIN, 1 JULY 1890",
+   "title": "Article XII",
+   "size": 34,
+   "paras": [
+    "“Pending approval by the British parliament, Her British Majesty shall grant sovereignty over the Island of Heligoland and all its facilities …”",
+    "[Summary] Natives of the island may choose British nationality by a declaration made before 1 January 1892.",
+    "[Summary] Natives and their children are exempt from German compulsory military service; existing local laws kept where possible; British fishermen keep their rights; customs tariffs not raised until 1 January 1910."
+   ],
+   "hl": [
+    {
+     "para": 0,
+     "at": "pending"
+    },
+    {
+     "para": 1,
+     "at": "nationality"
+    },
+    {
+     "para": 2,
+     "at": "military"
+    }
+   ],
+   "source": "TRANSCRIPTION (ENGLISH TRANSL. A. BLAUHUT, GHDI) OF DAS STAATSARCHIV VOL. 51 (1891) P. 151 · [SUMMARY] = PARAPHRASE"
+  },
+  {
+   "kind": "quote",
+   "at": "channing",
+   "until": "campbell",
+   "kicker": "HOUSE OF COMMONS · 28 JULY 1890",
+   "title": "Mr Channing",
+   "size": 40,
+   "paras": [
+    "“We have given Germany an enormous boon in handing over to her this island of immense strategic value …”"
+   ],
+   "hl": [
+    {
+     "para": 0,
+     "at": "channing"
+    }
+   ],
+   "source": "HANSARD, HC DEB 28 JULY 1890 VOL 347 CC1077-108 (COL. 1089)"
+  },
+  {
+   "kind": "quote",
+   "at": "campbell",
+   "until": "macneill",
+   "kicker": "HOUSE OF COMMONS · 28 JULY 1890",
+   "title": "Sir George Campbell",
+   "size": 40,
+   "paras": [
+    "“… I think they have got too much for Heligoland, too large a slice of Africa.”"
+   ],
+   "hl": [
+    {
+     "para": 0,
+     "at": "campbell"
+    }
+   ],
+   "source": "HANSARD, HC DEB 28 JULY 1890 VOL 347 (COL. 1102) · ‘THEY’ = HER MAJESTY'S GOVERNMENT"
+  },
+  {
+   "kind": "quote",
+   "at": "macneill",
+   "until": "germany5",
+   "kicker": "HOUSE OF COMMONS · 28 JULY 1890",
+   "title": "Mr MacNeill",
+   "size": 40,
+   "paras": [
+    "“… we have no right to do anything which is not for their benefit.”",
+    "[Summary] He argued the islanders had not been consulted."
+   ],
+   "hl": [
+    {
+     "para": 0,
+     "at": "macneill"
+    },
+    {
+     "para": 1,
+     "at": "consulted"
+    }
+   ],
+   "source": "HANSARD, HC DEB 28 JULY 1890 VOL 347 (COL. 1078) · [SUMMARY] = PARAPHRASE"
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/peters1884.jpg",
+   "at": "peters",
+   "until": "defenders",
+   "tag": "CARL PETERS · 1884",
+   "credit": "CARL PETERS, 1884 · UNKNOWN PHOTOGRAPHER, PUBLIC DOMAIN",
+   "rect": [
+    600,
+    140,
+    520,
+    760
+   ],
+   "notes": [
+    {
+     "at": "peters",
+     "text": "PAN-GERMAN LEAGUE",
+     "x": 1220,
+     "y": 400,
+     "size": 36
+    },
+    {
+     "at": "peters",
+     "text": "FOUNDED 1891",
+     "x": 1220,
+     "y": 460,
+     "size": 34,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/flag1890.jpg",
+   "at": "tenth",
+   "until": "ch5",
+   "tag": "10 AUGUST 1890 · BUNDESARCHIV CAPTION",
+   "credit": "BUNDESARCHIV, BILD 146-2005-0151 · CC BY-SA 3.0 DE",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "kaiser",
+     "text": "WILHELM II TAKES POSSESSION",
+     "x": 1250,
+     "y": 400,
+     "size": 34
+    },
+    {
+     "at": "mark",
+     "text": "STILL MARKED: “KAISERTAG”",
+     "x": 1250,
+     "y": 470,
+     "size": 32,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "doc",
+   "at": "y1919",
+   "until": "ww2",
+   "kicker": "TREATY OF VERSAILLES · 1919",
+   "title": "Article 115",
+   "size": 34,
+   "paras": [
+    "“The fortifications, military establishments, and harbours of the Islands of Heligoland and Dune shall be destroyed under the supervision of the Principal Allied Governments by German labour and at the expense of Germany …”",
+    "“These fortifications, military establishments and harbours shall not be reconstructed, nor shall any similar works be constructed in future.”",
+    "[Note] Heligoland subcommission dissolved 3 September 1921; quarterly inspections until 30 September 1924."
+   ],
+   "hl": [
+    {
+     "para": 0,
+     "at": "destroyed"
+    },
+    {
+     "para": 1,
+     "at": "never"
+    },
+    {
+     "para": 2,
+     "at": "commission"
+    }
+   ],
+   "source": "FOREIGN RELATIONS OF THE UNITED STATES, PARIS PEACE CONFERENCE 1919, VOL. XIII, ART. 115 AND NOTES (HISTORY.STATE.GOV)"
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/mole1952.jpg",
+   "at": "range",
+   "until": "ch6",
+   "tag": "AERIAL VIEW · DESTROYED MOLE, 1952",
+   "credit": "HISTORISCHES BILDARCHIV DER BUNDESWASSERSTRASSEN (HB00385) · CC BY 4.0",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "range",
+     "text": "RAF BOMBING RANGE",
+     "x": 1250,
+     "y": 400,
+     "size": 36
+    },
+    {
+     "at": "thousand2",
+     "text": "≈2,000 ISLANDERS IN EXILE",
+     "x": 1250,
+     "y": 470,
+     "size": 32,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/return1952.jpg",
+   "at": "y1952",
+   "until": "ch7",
+   "tag": "1 MARCH 1952 · LÜBKE TAKES OVER THE ISLAND",
+   "credit": "HISTORISCHES BILDARCHIV DER BUNDESWASSERSTRASSEN (HB00376) · CC BY 4.0",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "home",
+     "text": "THE FIRST ISLANDERS RETURN",
+     "x": 1250,
+     "y": 400,
+     "size": 34
+    },
+    {
+     "at": "holiday",
+     "text": "1 MARCH: STILL A HOLIDAY",
+     "x": 1250,
+     "y": 470,
+     "size": 32,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/stamp1952.jpg",
+   "at": "travelled",
+   "until": "ended",
+   "tag": "WEST GERMAN STAMP · 1952",
+   "credit": "DEUTSCHE BUNDESPOST STAMP, 1952 · PUBLIC DOMAIN",
+   "rect": [
+    600,
+    160,
+    600,
+    640
+   ],
+   "notes": [
+    {
+     "at": "travelled",
+     "text": "“HELGOLAND WIEDER FREI”",
+     "x": 1260,
+     "y": 400,
+     "size": 34
+    },
+    {
+     "at": "travelled",
+     "text": "(HELIGOLAND FREE AGAIN)",
+     "x": 1260,
+     "y": 460,
+     "size": 28,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "doc",
+   "at": "customs",
+   "until": "africa8",
+   "kicker": "COUNCIL DIRECTIVE 2006/112/EC (VAT) · ARTICLE 6(2)",
+   "title": "Territories excluded",
+   "size": 36,
+   "paras": [
+    "“This Directive shall not apply to the following territories not forming part of the customs territory of the Community:",
+    "(a) the Island of Heligoland; …”"
+   ],
+   "hl": [
+    {
+     "para": 1,
+     "at": "customs"
+    }
+   ],
+   "source": "OFFICIAL JOURNAL OF THE EU, L 347, 11.12.2006 · TEXT VIA LEGISLATION.GOV.UK (AS ADOPTED)"
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/annatoday.jpg",
+   "at": "today",
+   "until": "law",
+   "tag": "HELIGOLAND TODAY · 2023",
+   "credit": "PHOTO: BRAUNGREGOR, 2023 · CC BY 4.0",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "today",
+     "text": "A LITTLE OVER 1,000 PEOPLE",
+     "x": 1250,
+     "y": 420,
+     "size": 36
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/blast1947.jpg",
+   "at": "tonnes",
+   "until": "aim",
+   "tag": "18 APRIL 1947 · ADMIRALTY FILM STILL",
+   "credit": "IWM A 31319 · ADMIRALTY FILM STILL, APRIL 1947 · CROWN COPYRIGHT EXPIRED, PUBLIC DOMAIN",
+   "rect": [
+    300,
+    140,
+    1320,
+    760
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/dunes1890s.jpg",
+   "at": "dune",
+   "until": "elbe",
+   "tag": "HELIGOLAND FROM THE DÜNE · 1890s",
+   "credit": "PHOTOCHROM, C. 1890–1900 · LIBRARY OF CONGRESS (LCCN 2002713860), PUBLIC DOMAIN",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "dune",
+     "text": "THE MAIN ISLAND",
+     "x": 1250,
+     "y": 400,
+     "size": 36,
+     "color": "#ffffff"
+    },
+    {
+     "at": "dune",
+     "text": "≈1 KM²",
+     "x": 1250,
+     "y": 460,
+     "size": 34,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/pilot1890.jpg",
+   "at": "bismarck",
+   "until": "canal",
+   "tag": "PUNCH · 29 MARCH 1890",
+   "credit": "JOHN TENNIEL, “DROPPING THE PILOT”, PUNCH, 29 MARCH 1890 · PUBLIC DOMAIN",
+   "rect": [
+    600,
+    130,
+    520,
+    800
+   ],
+   "notes": [
+    {
+     "at": "bismarck",
+     "text": "“DROPPING THE PILOT”",
+     "x": 1200,
+     "y": 400,
+     "size": 34,
+     "color": "#ffffff"
+    },
+    {
+     "at": "bismarck",
+     "text": "BISMARCK LEAVES OFFICE",
+     "x": 1200,
+     "y": 460,
+     "size": 30,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/salisbury.jpg",
+   "at": "salisbury",
+   "until": "ch3",
+   "tag": "LORD SALISBURY · c. 1886",
+   "credit": "LORD SALISBURY, C. 1886 · UNKNOWN PHOTOGRAPHER (NATIONAL PORTRAIT GALLERY), PUBLIC DOMAIN",
+   "rect": [
+    600,
+    130,
+    540,
+    800
+   ],
+   "notes": [
+    {
+     "at": "salisbury",
+     "text": "PRIME MINISTER",
+     "x": 1220,
+     "y": 400,
+     "size": 36,
+     "color": "#ffffff"
+    },
+    {
+     "at": "salisbury",
+     "text": "READY TO BARGAIN",
+     "x": 1220,
+     "y": 460,
+     "size": 32,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "map",
+   "src": "assets/cards/eamap1891.jpg",
+   "at": "paper",
+   "until": "art1",
+   "tag": "GERMAN MAP · O. BAUMANN, 1891",
+   "credit": "OSCAR BAUMANN, KARTE DES NORDÖSTLICHEN DEUTSCH-OSTAFRIKA (1891) · PUBLIC DOMAIN",
+   "rect": [
+    360,
+    120,
+    1200,
+    800
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "box2": [
+    0.2,
+    0.15,
+    0.6,
+    0.6
+   ],
+   "dur": 3.0
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/town1890s.jpg",
+   "at": "ww1",
+   "until": "y1919",
+   "tag": "THE TOWN · 1890s",
+   "credit": "PHOTOCHROM, C. 1890–1900 · LIBRARY OF CONGRESS (LCCN 2002713859), PUBLIC DOMAIN",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "ww1",
+     "text": "1914: ISLANDERS ORDERED OUT",
+     "x": 1250,
+     "y": 400,
+     "size": 34,
+     "color": "#ffffff"
+    },
+    {
+     "at": "plundered",
+     "text": "1918: HOMES PLUNDERED",
+     "x": 1250,
+     "y": 470,
+     "size": 32,
+     "color": "#ffd23f"
+    }
+   ]
+  },
+  {
+   "kind": "photo",
+   "src": "assets/cards/blast1947.jpg",
+   "at": "cameras",
+   "until": "headline",
+   "tag": "FILMED FROM THE DÜNE, HALF A MILE AWAY",
+   "credit": "IWM A 31319 · ADMIRALTY FILM STILL, APRIL 1947 · CROWN COPYRIGHT EXPIRED, PUBLIC DOMAIN",
+   "rect": [
+    120,
+    150,
+    1060,
+    720
+   ],
+   "notes": [
+    {
+     "at": "cameras",
+     "text": "APRIL 1947",
+     "x": 1250,
+     "y": 400,
+     "size": 36,
+     "color": "#ffffff"
+    },
+    {
+     "at": "cameras",
+     "text": "ADMIRALTY FILM",
+     "x": 1250,
+     "y": 460,
+     "size": 30,
+     "color": "#ffd23f"
+    }
+   ]
+  }
+ ]
+}
