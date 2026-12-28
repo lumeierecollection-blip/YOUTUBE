@@ -35,6 +35,18 @@
    ],
    "search": "pizza margherita cheese",
    "shows": "a pizza (illustration; not the AI's answer)"
+  },
+  "glue": {
+   "kind": "commons",
+   "source": "commons",
+   "search": "white glue bottle",
+   "shows": "a bottle of white glue (illustration)"
+  },
+  "rocks": {
+   "kind": "commons",
+   "source": "commons",
+   "search": "pebbles stones beach close-up",
+   "shows": "pebbles (illustration)"
   }
  },
  "scenes": [
@@ -60,23 +72,23 @@
   },
   {
    "id": "B1",
-   "type": "kinetic_headline",
+   "type": "photo_reveal",
    "beats": [
     "s1"
    ],
    "sources": [
-    "google"
+    "google",
+    "commons"
    ],
-   "visual": "date and feature name rise",
+   "visual": "glue bottle photo; the feature and the date",
    "start": "b:s1-0.1",
-   "end": "w:suggested@s1-0.12",
-   "kicker": "GOOGLE SEARCH",
-   "lines": [
-    "MAY 2024:",
-    "AI OVERVIEWS"
-   ],
-   "sub": "AI-written answers shown at the top of results",
-   "y": 560
+   "end": "w:suggested@s1-0.1",
+   "image": "glue",
+   "kicker": "Google Search · AI Overviews · May 2024",
+   "specs": [
+    "AI-written answers on top of results",
+    "This one: how to make cheese stick"
+   ]
   },
   {
    "id": "B2",
@@ -88,36 +100,58 @@
     "livesci"
    ],
    "visual": "the reported AI Overview text rises line by line",
-   "start": "w:suggested@s1-0.12",
-   "end": "b:s2-0.12",
-   "kicker": "AI OVERVIEW · AS REPORTED",
+   "start": "w:suggested@s1-0.1",
+   "end": "b:s2-0.1",
+   "kicker": "AI OVERVIEW · AS REPORTED, MAY 2024",
    "lines": [
     "“…add about",
     "1/8 cup of",
     "non-toxic glue”"
    ],
    "sub": "to the sauce “to give it more tackiness”",
-   "y": 470
+   "y": 600
   },
   {
    "id": "C",
-   "type": "kinetic_headline",
+   "type": "photo_reveal",
    "beats": [
     "s2"
    ],
    "sources": [
+    "google",
+    "commons"
+   ],
+   "visual": "pebbles photo; the rocks query Google discussed",
+   "start": "b:s2-0.1",
+   "end": "b:s3-0.15",
+   "image": "rocks",
+   "kicker": "Another AI Overview · May 2024",
+   "specs": [
+    "Query: “How many rocks should I eat?”",
+    "Answer drawn from satire (Google)"
+   ]
+  },
+  {
+   "id": "K1",
+   "type": "kinetic_headline",
+   "beats": [
+    "s3"
+   ],
+   "sources": [
     "google"
    ],
-   "visual": "second answer: eat rocks",
-   "start": "b:s2-0.12",
-   "end": "b:s3-0.15",
-   "kicker": "ANOTHER AI OVERVIEW",
+   "visual": "Google's admission, quoted",
+   "start": "b:s3-0.15",
+   "end": "w:cut@s3-0.1",
+   "kicker": "ELIZABETH REID · VP, SEARCH · 30 MAY 2024",
    "lines": [
-    "EAT",
-    "ROCKS"
+    "“Some odd,",
+    "inaccurate or",
+    "unhelpful AI",
+    "Overviews…”"
    ],
-   "sub": "Query discussed by Google: “How many rocks should I eat?”",
-   "y": 560
+   "sub": "“…certainly did show up.” Google, AI Overviews: About last week",
+   "y": 520
   },
   {
    "id": "D",
@@ -129,8 +163,8 @@
     "google"
    ],
    "visual": "Google's own fixes as two layer cards, lit as spoken",
-   "start": "b:s3-0.15",
-   "end": "b:s4-0.3",
+   "start": "w:cut@s3-0.1",
+   "end": "b:s4-0.12",
    "layout": {
     "y": 684,
     "w": 452,
@@ -140,14 +174,9 @@
    "connectors": false,
    "labels": [
     {
-     "text": "GOOGLE · “AI OVERVIEWS: ABOUT LAST WEEK” · 30 MAY 2024",
+     "text": "WHAT GOOGLE CHANGED · 30 MAY 2024",
      "x": 72,
-     "y": 470
-    },
-    {
-     "text": "ELIZABETH REID, VP, SEARCH",
-     "x": 72,
-     "y": 520
+     "y": 560
     }
    ],
    "nodes": [
@@ -166,12 +195,12 @@
     {
      "node": 0,
      "state": "ghost",
-     "at": "b:s3"
+     "at": "w:cut@s3"
     },
     {
      "node": 1,
      "state": "ghost",
-     "at": "b:s3+0.2"
+     "at": "w:cut@s3+0.2"
     },
     {
      "node": 0,
@@ -194,15 +223,28 @@
      "at": "w:user@s3"
     }
    ],
-   "note": {
-    "text": "Google: odd, inaccurate or unhelpful AI Overviews “certainly did show up”",
-    "at": "w:admitted@s3",
-    "x": 72
-   },
    "drift": {
-    "from": "b:s3-0.15",
-    "until": "b:s4-0.3"
+    "from": "w:cut@s3-0.1",
+    "until": "b:s4-0.12"
    }
+  },
+  {
+   "id": "K2",
+   "type": "kinetic_headline",
+   "beats": [
+    "s4"
+   ],
+   "sources": [
+    "google"
+   ],
+   "visual": "the question",
+   "start": "b:s4-0.12",
+   "end": "w:before@s4-0.1",
+   "lines": [
+    "WHY",
+    "ROCKS?"
+   ],
+   "y": 640
   },
   {
    "id": "E",
@@ -215,7 +257,7 @@
     "google"
    ],
    "visual": "why rocks: the question almost nobody asked -> the only pages were satire -> the answer",
-   "start": "b:s4-0.3",
+   "start": "w:before@s4-0.1",
    "end": "end",
    "layout": {
     "y": 330,
@@ -241,17 +283,17 @@
     {
      "node": 0,
      "state": "show",
-     "at": "b:s4-0.1"
+     "at": "w:before@s4"
     },
     {
      "node": 1,
      "state": "ghost",
-     "at": "b:s4+0.2"
+     "at": "w:before@s4+0.25"
     },
     {
      "node": 2,
      "state": "ghost",
-     "at": "b:s4+0.4"
+     "at": "w:before@s4+0.45"
     },
     {
      "node": 0,
@@ -272,12 +314,17 @@
      "node": 2,
      "state": "full",
      "at": "w:satire@s5:e"
+    },
+    {
+     "node": 2,
+     "state": "lit",
+     "at": "w:glue@s5"
     }
    ],
    "pulse": [
     {
      "to": "below:0",
-     "at": "w:practically@s4"
+     "at": "w:viral@s4"
     },
     {
      "to": "out:0",
@@ -307,9 +354,29 @@
     "x": 72
    },
    "drift": {
-    "from": "b:s4-0.3",
+    "from": "w:before@s4-0.1",
     "until": "end"
    }
+  },
+  {
+   "id": "K3",
+   "type": "kinetic_headline",
+   "beats": [
+    "s4"
+   ],
+   "sources": [
+    "google"
+   ],
+   "visual": "Google's own words: practically no one asked",
+   "start": "w:practically@s4-0.1",
+   "end": "w:found@s5-0.2",
+   "kicker": "GOOGLE, 30 MAY 2024",
+   "lines": [
+    "“Practically",
+    "no one asked",
+    "Google that”"
+   ],
+   "y": 860
   },
   {
    "id": "F",
