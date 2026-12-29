@@ -1,0 +1,77 @@
+name: Render New Shorts 2026-12-29
+
+on:
+  push:
+    branches:
+      - delivery/new-shorts-2026-12-29
+    paths:
+      - '.github/workflows/render-new-shorts-2026-12-29.yml'
+      - 'delivery/new-shorts/2026-12-29/**'
+      - 'scripts/new-shorts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        item: [hp, ait, tlc, rl, dl, gm, rsf, mvl]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install edge-tts
+
+      - name: Render
+        env:
+          TTS_VOICE: ${{ matrix.item == 'hp' && 'en-GB-RyanNeural' || matrix.item == 'ait' && 'en-US-AndrewNeural' || matrix.item == 'rl' && 'en-US-GuyNeural' || matrix.item == 'dl' && 'en-US-BrianNeural' || matrix.item == 'gm' && 'en-US-AriaNeural' || matrix.item == 'rsf' && 'en-US-EricNeural' || matrix.item == 'mvl' && 'en-US-ChristopherNeural' || 'en-US-JennyNeural' }}
+          TTS_RATE: '+0%'
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python3 scripts/new-shorts/render_short.py delivery/new-shorts/2026-12-29/${{ matrix.item }}/script.json out/${{ matrix.item }}
+          ls -lh out/${{ matrix.item }}
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_streams out/${{ matrix.item }}/*.mp4
+
+      - name: QA
+        run: |
+          python3 - <<'PY'
+          import glob, json, subprocess, os
+          mp4s=glob.glob('out/*/*.mp4')
+          assert mp4s, 'no mp4'
+          mp4=mp4s[0]
+          probe=subprocess.check_output(['ffprobe','-v','error','-print_format','json','-show_format','-show_streams',mp4]).decode()
+          d=json.loads(probe)
+          fmt=d['format']; s0=[s for s in d['streams'] if s['codec_type']=='video'][0]; a=[s for s in d['streams'] if s['codec_type']=='audio'][0]
+          report={'file':os.path.basename(mp4),'duration':float(fmt['duration']),'size':int(fmt['size']),'vcodec':s0['codec_name'],'w':s0['width'],'h':s0['height'],'fps':s0.get('avg_frame_rate'),'acodec':a['codec_name'],'sample_rate':a.get('sample_rate')}
+          os.makedirs('out/qa', exist_ok=True)
+          open('out/qa/qa.json','w').write(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          assert s0['width']==1080 and s0['height']==1920
+          assert float(fmt['duration']) <= 60
+          assert float(fmt['duration']) >= 10
+          PY
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-short-${{ matrix.item }}-${{ github.run_id }}
+          path: |
+            out/${{ matrix.item }}/**
+            out/qa/qa.json
+          if-no-files-found: error
+          retention-days: 7
