@@ -28,7 +28,11 @@ jobs:
         timeout-minutes: 10
         run: timeout 560 pip install -q "kokoro==0.9.4" soundfile numpy "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Narration (Kokoro bm_george, free)
-        run: python $L/tools/voice.py $E/script.json work/voice && python $E/words_fix.py work/voice/words.json $E/script.json work/film/words.json && cp work/film/words.json work/voice/voice.wav work/out/
+        run: |
+          for sp in 1.0 1.04 1.08 1.12; do  # the voice model's own pace setting (no time-stretching); first one that fits 30 s
+            python -c "import json,sys;S=json.load(open('$E/script.json'));S['voice']['speed']=$sp;json.dump(S,open('work/script.json','w'),ensure_ascii=False)"
+            python $L/tools/voice.py work/script.json work/voice 2>&1 | tail -1 | tee work/v.txt; echo "::notice::pace $sp $(cat work/v.txt)"; grep -q '"total"' work/v.txt && break; done
+          python $E/words_fix.py work/voice/words.json work/script.json work/film/words.json && cp work/film/words.json work/voice/voice.wav work/out/
       - name: Football data, photographs, cut-outs
         run: |
           python -m venv work/v2 && work/v2/bin/pip install -q "rembg==2.0.61" onnxruntime pillow opencv-python-headless playwright pymupdf
@@ -50,9 +54,9 @@ jobs:
         if: env.MODE == 'full'
         run: pip install -q pillow opencv-python-headless rapidocr onnxruntime; python $L/tools/qc.py work/mix/rl.mp4 work/out | tee work/out/qc-log.txt
       - name: Seal and publish
-        if: always()
+        if: ${{ !cancelled() && hashFiles('work/mix/rl.mp4') != '' }}
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          cp $E/script.json $E/moves.json work/out/ || true; [ "$MODE" = prep ] && cp -r work/film work/out/film || true
+          cp work/script.json $E/moves.json work/out/ || true; [ "$MODE" = prep ] && cp -r work/film work/out/film || true
           printf '{"run_id":"%s","commit":"%s","mode":"%s"}' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$MODE" > work/out/run.json
           bash platform/seven/seal.sh work/out work/sealed rl && timeout 1200 bash platform/seven/publish-data.sh work/sealed "eight/rl/$GITHUB_RUN_ID" "eight rl $MODE run $GITHUB_RUN_ID (sealed)"

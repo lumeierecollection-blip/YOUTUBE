@@ -14,7 +14,7 @@ const Q = { zero: at(0, "zero"), won: at(0, "won"), s2: bt[1], four: at(1, "four
 // ---------- renderer and world
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.setPixelRatio(1);
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-const S = new THREE.Scene(); S.background = new THREE.Color(0x0b1f18); S.fog = new THREE.Fog(0x10281f, 75, 190);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x0b1f18); S.fog = new THREE.Fog(0x10281f, 90, 320);
 const cam = new THREE.PerspectiveCamera(46, 1080 / 1920, .1, 400);
 S.add(new THREE.HemisphereLight(0xeaf4ff, 0x34452a, 1.9)); const sun = new THREE.DirectionalLight(0xffeccc, 2.5); sun.position.set(20, 70, -45); sun.target.position.set(52, 0, 0); sun.castShadow = true;
 Object.assign(sun.shadow.camera, { left: -75, right: 75, top: 60, bottom: -60, near: 1, far: 200 }); sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0006; S.add(sun, sun.target);
@@ -98,7 +98,7 @@ const key = (t, p, l, f = 46) => K.push({ t, p: V3(...p), l: V3(...l), f });
 key(0, [73.4, 7.6, -1.2], [86, 7.35, -1.5], 40); key(.75, [70.4, 6.6, -.5], [86, 6.4, -.5], 40); key(Q.won, [71.2, 6.5, -.6], [86, 6.4, -.7], 40); key(Q.s2 - .3, [73.6, 7.0, -1.1], [86, 7.1, -1.2], 40);
 key(Q.s2 + .6, [71, 8.6, 1.5], [100, 1.2, -1.4], 50); key(Q.not + .2, [75, 7.4, .4], [102, 1.3, -1.2], 50); key(Q.s3 - .15, [83, 4.6, -.2], [105, 1.6, -.4], 50);
 key(Q.s3 + .75, [27, 7, -3.2], [4, 1.2, .2], 50); key(Q.boot, [22.5, 5, -3], [2, 1.5, .1], 50); key(Q.s4 - .2, [18, 3.4, -3], [0, 1.9, .2], 50);
-key(Q.s4 + .8, [52, 128, .01], [53, 0, 0], 46); key(Q.s5 - .15, [52, 122, .01], [53, 0, 0], 46);
+key(Q.s4 + .8, [52.4, 146, .01], [53, 0, 0], 46); key(Q.s5 - .15, [52.4, 139, .01], [53, 0, 0], 46);
 key(Q.s5 + .9, [60, 30, 16], [92, 0, -1], 48); key(Q.every + .1, [66, 25, 12], [94, 0, 0], 48); key(Q.aus - .15, [71, 20, 8], [95, 0, 1], 48);
 key(Q.aus + .35, [65, 10, -9], [94, .5, 1], 50); key(Q.per - .1, [75, 6, -5], [104, 1.2, .5], 50);
 key(Q.per + .35, [63, 10, -17], [97, .5, -10], 52); key(Q.arg - .1, [72, 6.8, -13], [103, 1, -5.5], 52);
