@@ -25,7 +25,6 @@ for i,txt in enumerate(sentences):
                 ok=True; break
         except Exception as e:
             print('edge-tts failed',e)
-        # fallback to gtts
         try:
             from gtts import gTTS
             gTTS(txt, lang='en').save(p)
@@ -53,19 +52,24 @@ for p in parts:
     d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',p]).decode().strip())
     durs.append(max(0.2,d))
 
-def esc(t):
-    return t.replace('\','\\').replace(':','\:').replace("'", "'\\\''").replace('%','\%').replace('\n',' ')
+# escape for ffmpeg drawtext textfile is simple when using textfile; but we need to avoid special chars in command.
+# We'll use textfile for main text and simple escaped inline for small labels.
+def ffesc(s):
+    # for drawtext text=... : escape backslash, colon, single quote, percent
+    return s.replace('\\','\\\\').replace(":", "\\:").replace("'", "\\\'").replace('%','\\%')
+
 slides=[]
 for i,(line,d) in enumerate(zip(sentences,durs)):
     img=os.path.join(outdir,f'slide{i:02d}.png')
     wrapped='\n'.join(textwrap.wrap(line, width=22))[:400]
-    txt=esc(wrapped)
-    title_txt=esc(s.get('channel','')[:40])
-    cap=esc(((caption_lines[min(i,len(caption_lines)-1)] if caption_lines else line)[:48]))
+    txtfile=os.path.join(outdir,f't{i:02d}.txt')
+    with open(txtfile,'w') as tf: tf.write(wrapped)
+    title_txt=ffesc(s.get('channel','')[:40])
+    cap=ffesc(((caption_lines[min(i,len(caption_lines)-1)] if caption_lines else line)[:48]))
     vf=("drawbox=x=60:y=760:w=960:h=520:color=white@0.06:t=fill,"+
         f"drawtext=text='{title_txt}':fontcolor=#d4a574:fontsize=42:x=(w-text_w)/2:y=260,"+
         f"drawtext=text='{cap}':fontcolor=white:fontsize=56:x=(w-text_w)/2:y=360,"+
-        f"drawtext=text='{txt}':fontcolor=white:fontsize=64:line_spacing=18:x=(w-text_w)/2:y=(h-text_h)/2+120")
+        f"drawtext=textfile='{txtfile}':fontcolor=white:fontsize=64:line_spacing=18:x=(w-text_w)/2:y=(h-text_h)/2+120")
     cmd=['ffmpeg','-y','-i',bg,'-vf',vf,'-frames:v','1',img]
     subprocess.check_call(cmd)
     slides.append((img,d))
