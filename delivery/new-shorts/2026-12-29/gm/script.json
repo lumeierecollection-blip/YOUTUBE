@@ -1,0 +1,30 @@
+{
+  "production_id": "GM-NS-20261229-REFLEX-ARC",
+  "channel": "Gray Matter",
+  "dispatch_id": "gray-matter",
+  "slug": "reflex-arc-before-brain-feels-pain",
+  "title": "You Pull Away Before Your Brain Feels It",
+  "topic": "Reflex arc",
+  "target_seconds": 28,
+  "privacy": "private",
+  "hook": "You pull your hand away before your brain feels the pain.",
+  "sentences": [
+    {"id":"s1","text":"Touch something hot and your hand pulls back before you feel the pain."},
+    {"id":"s2","text":"That's a reflex arc, a fast loop through your spinal cord."},
+    {"id":"s3","text":"Pain sensors send a signal into the spinal cord."},
+    {"id":"s4","text":"Inside, the signal jumps to a motor neuron that tells your muscle to contract."},
+    {"id":"s5","text":"The message reaches your brain after. The reflex moves first; the feeling catches up."}
+  ],
+  "caption_lines": [
+    "PAIN FEELS LATE",
+    "REFLEX ARC = FAST LOOP",
+    "SENSOR → SPINAL CORD",
+    "MOTOR NEURON → MUSCLE",
+    "BRAIN GETS IT AFTER",
+    "MOVE FIRST. FEEL LATER."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Reflex_arc",
+    "https://www.ncbi.nlm.nih.gov/books/NBK554390/"
+  ]
+}

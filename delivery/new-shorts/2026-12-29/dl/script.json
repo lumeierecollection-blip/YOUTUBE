@@ -1,0 +1,30 @@
+{
+  "production_id": "DL-NS-20261229-VARIABLE-RATIO",
+  "channel": "Dopamine Loop",
+  "dispatch_id": "dopamine-loop",
+  "slug": "variable-ratio-rewards-slot-machine-loop",
+  "title": "Why Random Rewards Hook Your Brain",
+  "topic": "Variable-ratio reinforcement",
+  "target_seconds": 28,
+  "privacy": "private",
+  "hook": "The hardest reward to quit is the one that arrives randomly.",
+  "sentences": [
+    {"id":"s1","text":"A reward that comes at random can be harder to quit than one that comes every time."},
+    {"id":"s2","text":"In psychology, this is called a variable-ratio schedule of reinforcement."},
+    {"id":"s3","text":"You don't know which action will pay off, only that one eventually might."},
+    {"id":"s4","text":"That's why slot machines keep people pulling: the next press could be the one."},
+    {"id":"s5","text":"Unpredictable rewards train persistence, even when nothing is guaranteed."}
+  ],
+  "caption_lines": [
+    "RANDOM REWARDS HIT HARD",
+    "VARIABLE-RATIO REINFORCEMENT",
+    "YOU DON'T KNOW WHICH TRY WINS",
+    "NEXT PULL COULD PAY OFF",
+    "UNPREDICTABLE = PERSISTENT",
+    "NOT MAGIC. A SCHEDULE."
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Schedule_of_reinforcement",
+    "https://www.simplypsychology.org/schedules-of-reinforcement.html"
+  ]
+}

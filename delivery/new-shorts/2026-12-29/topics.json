@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-29",
+  "policy": "new topics only; no reuse of prior published/produced subjects; private upload only after identity+QA checks",
+  "items": [
+    {
+      "key": "hp",
+      "channel": "Hidden Past",
+      "dispatch_id": "1",
+      "production_id": "HP-NS-20261229-OPB",
+      "slug": "operation-paul-bunyan-tree-that-nearly-started-war",
+      "topic": "Operation Paul Bunyan (1976): the tree-trimming in the DMZ that triggered a massive U.S.-ROK show of force after the Panmunjom axe murders",
+      "angle": "A poplar tree in the Joint Security Area blocked sightlines; when UNC officers tried to trim it on 18 Aug 1976, North Korean soldiers killed two U.S. officers. Three days later the U.S./ROK returned with overwhelming force to cut the tree down.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Korean_axe_murder_incident",
+        "https://en.wikipedia.org/wiki/Operation_Paul_Bunyan",
+        "https://history.state.gov/historicaldocuments/frus1969-76ve12/d286"
+      ],
+      "upload": "eligible_after_qa"
+    },
+    {
+      "key": "ait",
+      "channel": "AI Tested",
+      "dispatch_id": "2",
+      "production_id": "AIT-NS-20261229-CTXWINDOW",
+      "slug": "ai-context-window-is-not-memory",
+      "topic": "AI context window is not memory: why a model can 'forget' your earlier message even inside one chat",
+      "angle": "Demonstrate the practical difference between context window, system instructions, and persistent memory using documented model behavior; no fake benchmark.",
+      "sources": [
+        "https://platform.openai.com/docs/guides/text",
+        "https://ai.google.dev/gemini-api/docs/long-context",
+        "https://docs.anthropic.com/en/docs/build-with-claude/context-windows"
+      ],
+      "upload": "eligible_after_qa"
+    },
+    {
+      "key": "tlc",
+      "channel": "The Last Clause",
+      "dispatch_id": "3",
+      "production_id": "TLC-NS-20261229-ARBITRATION-OPT-OUT",
+      "slug": "arbitration-opt-out-window",
+      "topic": "The arbitration clause opt-out window: the short deadline many contracts bury in fine print",
+      "angle": "Explain how some contracts include arbitration clauses but allow opt-out within a short written-notice window; use documented examples and general contract language, no legal advice.",
+      "sources": [
+        "https://www.ftc.gov/legal-library/browse/statutes/federal-arbitration-act",
+        "https://www.americanbar.org/groups/dispute_resolution/resources/DisputeResolutionProcesses/arbitration/",
+        "https://www.consumerfinance.gov/about-us/blog/consumer-financial-protection-bureau-issues-rule-to-ban-companies-from-using-arbitration-clauses-to-deny-groups-of-people-their-day-in-court/"
+      ],
+      "upload": "blocked_identity_name_drift_until_confirmed"
+    },
+    {
+      "key": "rl",
+      "channel": "Rival Lines",
+      "dispatch_id": "4",
+      "production_id": "RL-NS-20261229-OFFSIDE-TRAP",
+      "slug": "offside-trap-timing",
+      "topic": "The offside trap: how a defensive line turns timing into a weapon",
+      "angle": "Break down offside trap mechanics—line step, trigger, risk—and why one mistimed defender breaks it; use Laws of the Game offside rule.",
+      "sources": [
+        "https://www.theifab.com/laws/latest/offside/",
+        "https://en.wikipedia.org/wiki/Offside_trap"
+      ],
+      "upload": "eligible_after_qa"
+    },
+    {
+      "key": "dl",
+      "channel": "Dopamine Loop",
+      "dispatch_id": "dopamine-loop",
+      "production_id": "DL-NS-20261229-VARIABLE-RATIO",
+      "slug": "variable-ratio-reinforcement-slot-machine-loop",
+      "topic": "Why slot-machine rewards feel addictive: variable-ratio reinforcement",
+      "angle": "Explain B.F. Skinner's variable-ratio schedule and why unpredictable rewards produce persistent responding; no medical advice.",
+      "sources": [
+        "https://www.simplypsychology.org/schedules-of-reinforcement.html",
+        "https://en.wikipedia.org/wiki/Reinforcement#Schedules",
+        "https://psycnet.apa.org/record/1958-00238-000"
+      ],
+      "upload": "blocked_identity_scope_until_confirmed"
+    },
+    {
+      "key": "gm",
+      "channel": "Gray Matter",
+      "dispatch_id": "gray-matter",
+      "production_id": "GM-NS-20261229-REFLEX-ARC",
+      "slug": "reflex-arc-skips-your-brain",
+      "topic": "The reflex arc: why you pull your hand back before you feel pain",
+      "angle": "Show sensory neuron -> spinal interneuron/motor pathway -> muscle response, then delayed brain perception; established neuroscience.",
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential",
+        "https://en.wikipedia.org/wiki/Reflex_arc",
+        "https://www.ncbi.nlm.nih.gov/books/NBK554390/"
+      ],
+      "upload": "blocked_name_mapping_until_confirmed"
+    },
+    {
+      "key": "rsf",
+      "channel": "Red Space Facts",
+      "dispatch_id": "red-space-facts",
+      "production_id": "RSF-NS-20261229-OLYMPUS-MONS",
+      "slug": "olympus-mons-biggest-volcano",
+      "topic": "Olympus Mons: the Mars volcano so big it bends the planet's rules",
+      "angle": "Size/height comparison and why lower gravity + no plate tectonics let it grow; use NASA/planetary facts.",
+      "sources": [
+        "https://science.nasa.gov/mars/resources/olympus-mons/",
+        "https://en.wikipedia.org/wiki/Olympus_Mons"
+      ],
+      "upload": "blocked_public_duplicate_privacy_scope"
+    },
+    {
+      "key": "mvl",
+      "channel": "Marvel",
+      "dispatch_id": "54",
+      "production_id": "MVL-NS-20261229-MJOLNIR-WORTHY",
+      "slug": "mjolnir-worthiness-enchantment",
+      "topic": "Mjolnir's worthiness rule isn't about strength — it's the enchantment",
+      "angle": "Explain Odin's enchantment from comics/MCU canon framing as a rule mechanic; no recycled Doom/castle/betrayal topic.",
+      "sources": [
+        "https://www.marvel.com/items/mjolnir",
+        "https://en.wikipedia.org/wiki/Mjolnir_(comics)"
+      ],
+      "upload": "blocked_channel_identity_not_in_registry_until_confirmed"
+    }
+  ]
+}

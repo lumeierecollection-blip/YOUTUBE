@@ -1,0 +1,216 @@
+{
+  "generated_at": "2026-12-29T01:12:57.208Z",
+  "sources": [
+    "delivery/production-state.json",
+    "run-52415185987 privacy-report.json",
+    "local production dirs",
+    "gm library plans",
+    "known prior uploads/notes"
+  ],
+  "known_items": [
+    {
+      "channel": "Hidden Past",
+      "kind": "produced_video",
+      "id": "CHANNEL_01",
+      "video_id": "S4itckEuWJA",
+      "url": "https://youtu.be/S4itckEuWJA",
+      "title": "Why Does No Country Want This Land?",
+      "topic_seed": "Bir Tawil / Egypt-Sudan border claims",
+      "status": "delivered but privacy requirement violated by owner release; audio unverified; voice/music source non-compliant",
+      "privacy": "PUBLIC"
+    },
+    {
+      "channel": "AI Tested",
+      "kind": "produced_video",
+      "id": "CHANNEL_02",
+      "video_id": "qIHVoSnlOfI",
+      "url": "https://youtu.be/qIHVoSnlOfI",
+      "title": "Why Did Google's AI Say to Put Glue on Pizza?",
+      "topic_seed": "Google AI Overviews glue/rocks errors",
+      "status": "delivered but public; audio unverified; thumbnail missing; voice/music non-compliant; visual_clean unresolved",
+      "privacy": "PUBLIC"
+    },
+    {
+      "channel": "The Last Clause",
+      "kind": "produced_video",
+      "id": "CHANNEL_03",
+      "video_id": "4qypxyxCXsU",
+      "url": "https://youtu.be/4qypxyxCXsU",
+      "title": "Can a Disney+ Account Stop You Suing Disney?",
+      "topic_seed": "Disney+ arbitration clause / wrongful death suit",
+      "status": "private upload exists; no local/public visual evidence; audio unverified; voice/music source non-compliant",
+      "privacy": "PRIVATE (last verified at upload; no public release record)"
+    },
+    {
+      "channel": "Rival Lines",
+      "kind": "produced_video",
+      "id": "CHANNEL_04",
+      "video_id": "e5XippcAb1M",
+      "url": "https://youtu.be/e5XippcAb1M",
+      "title": "How Did a 19-Year-Old Mbappé Win That Penalty?",
+      "topic_seed": "Mbappé runs from own half to win penalty vs Argentina (2018)",
+      "status": "delivered but public; audio unverified; SFX candidate 4 missing; visual_clean unresolved",
+      "privacy": "PUBLIC"
+    },
+    {
+      "channel": "Dopamine Loop",
+      "kind": "produced_video",
+      "id": "DOPAMINE_LOOP",
+      "video_id": "eY1UJFcAJe4",
+      "url": "https://youtu.be/eY1UJFcAJe4",
+      "title": "Would You Pick the Wrong Line to Fit In?",
+      "topic_seed": "Asch conformity line test",
+      "status": "private upload exists; thumbnail missing; visual QA blocked; audio unverified; voice/music non-compliant",
+      "privacy": "PRIVATE (last verified at upload; no public release record)"
+    },
+    {
+      "channel": "Red Space Facts",
+      "kind": "produced_video",
+      "id": "RED_SPACE_FACTS",
+      "video_id": "fW2BCpIho6M",
+      "url": "https://youtu.be/fW2BCpIho6M",
+      "title": "Why Did an Astronomer Write 'Wow!' on This Printout?",
+      "topic_seed": "1977 Wow! signal / Big Ear 6EQUJ5",
+      "status": "private original exists; owner also published a duplicate; no custom thumbnail; audio unverified; voice-only missing music",
+      "privacy": "ORIGINAL PRIVATE at upload/read-back; separate owner PUBLIC duplicate UglCB6uYe4U exists"
+    },
+    {
+      "channel": "Gray Matter",
+      "kind": "produced_video",
+      "id": null,
+      "video_id": null,
+      "url": null,
+      "title": "Your Brain Is 2% of You. Here's Where Its Energy Goes",
+      "topic_seed": "Brain energy budget: 2% body weight, 20-25% energy use, synapse costs",
+      "status": "render-only provisional deliverable; upload blocked (no channel); loudness unmeasured; no thumbnail; audio unverified",
+      "privacy": "NOT UPLOADED - no Gray Matter channel/login"
+    },
+    {
+      "channel": "Marvel (Betrayed)",
+      "kind": "produced_video",
+      "id": "CHANNEL_54",
+      "video_id": null,
+      "url": null,
+      "title": "Look What Doctor Doom Is Touching (Avengers: Doomsday)",
+      "topic_seed": "Avengers: Doomsday details: globe, Rama-Tut staff, burned Kang helmet",
+      "status": "uploaded private at upload time but NON-COMPLIANT on loudness, music source, voice engine; transcript anomaly; ID/current privacy unverifiable without unsealing",
+      "privacy": "PRIVATE at upload read-back (2026-12-26T08:28Z); video ID unavailable (sealed record)"
+    },
+    {
+      "kind": "production_folder",
+      "id": "AIT-S1",
+      "files": [
+        "evidence.md",
+        "script.json"
+      ],
+      "evidence_head": "# AIT-S1 evidence list Source: Jason Wei et al. (Google Research, Brain Team), *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*, arXiv:2201.11903v6 (10 Jan 2023), https://arxiv.org/abs/2201.11903. Licence: CC BY 4.0, read on the arXiv abstract page on 2026-12-18. Pages and figures are shown with attribution. | # | Sentence ",
+      "topic": null,
+      "production_id": null,
+      "slug": null
+    },
+    {
+      "kind": "production_folder",
+      "id": "HP-S1",
+      "files": [
+        "evidence.md",
+        "script.json",
+        "production-record.json"
+      ],
+      "evidence_head": "# HP-S1 evidence file Subject: the Northwest Angle (Minnesota). Fallback subject HP-S2 (Point Roberts) is not needed: the evidence below is adequate. All pages retrieved on 2026-12-17. Rule used: every spoken sentence in `script.json` maps to one or more facts below. A fact is either a primary text (treaty), a computed figure from a public-domain",
+      "topic": null,
+      "production_id": null,
+      "slug": null
+    },
+    {
+      "kind": "production_folder",
+      "id": "HP-S2",
+      "files": [
+        "evidence.md",
+        "script.json"
+      ],
+      "evidence_head": "# HP-S2 evidence list | # | Claim | Source | Status | |---|---|---|---| | F1 | Point Roberts is reached from the rest of the US by land only through Canada, about 25 miles (40 km). Otherwise it is reached by boat or private plane. | Wikipedia, \"Point Roberts, Washington\", lead section (retrieved 2026-12-18): \"reached from the rest of the United St",
+      "topic": null,
+      "production_id": null,
+      "slug": null
+    },
+    {
+      "kind": "production_folder",
+      "id": "RL-S2",
+      "files": [
+        "evidence.md",
+        "script.json"
+      ],
+      "evidence_head": "# RL-S2 evidence list All facts come from StatsBomb open data for match 3857255 (Japan v Spain, FIFA World Cup 2022, group stage, 1 Dec 2022): `events/3857255.json`, `three-sixty/3857255.json`, `matches/43/106.json` at https://github.com/statsbomb/open-data (retrieved 2026-12-18). Event indices are StatsBomb `index` values. Licence: StatsBomb Publ",
+      "topic": null,
+      "production_id": null,
+      "slug": null
+    },
+    {
+      "kind": "production_folder",
+      "id": "TLC-S1",
+      "files": [
+        "evidence.md",
+        "script.json"
+      ],
+      "evidence_head": "# TLC-S1 evidence list Every narrated sentence maps to a row. Primary source: US SEC Office of Inspector General, *Investigation of Failure of the SEC to Uncover Bernard Madoff's Ponzi Scheme*, Report No. OIG-509, Public Version, 31 August 2009, https://www.sec.gov/files/oig-509.pdf (retrieved 2026-12-18). Page numbers are PDF page numbers. US fed",
+      "topic": null,
+      "production_id": null,
+      "slug": null
+    },
+    {
+      "kind": "production_folder",
+      "id": "builds",
+      "files": []
+    },
+    {
+      "kind": "production_folder",
+      "id": "reviews",
+      "files": []
+    },
+    {
+      "kind": "production_folder",
+      "id": "uploads",
+      "files": []
+    },
+    {
+      "kind": "gm_library_plan",
+      "production_id": "GM-L1",
+      "topic": "Your lungs don't pull air in: the diaphragm and rib muscles enlarge the chest, pressure falls, air flows in; quiet breathing out is elastic recoil",
+      "path": "/data/data/com.termux/files/home/work/YOUTUBE/platform/seven/gm-library/plans/gm-lungs/script.json"
+    },
+    {
+      "kind": "gm_library_plan",
+      "production_id": "GM-S1",
+      "topic": "Why the heart goes lub-dub: heart sounds come from valves closing, not muscle contraction",
+      "path": "/data/data/com.termux/files/home/work/YOUTUBE/platform/seven/gm-library/plans/gm-s1/script.json"
+    },
+    {
+      "kind": "known_prior",
+      "channel": "Dopamine Loop",
+      "topic": "Asch conformity experiment / wrong line social pressure",
+      "video_id": "eY1UJFcAJe4"
+    },
+    {
+      "kind": "known_prior",
+      "channel": "Red Space Facts",
+      "topic": "Wow! signal 1977 narrowband radio printout",
+      "video_ids": [
+        "fW2BCpIho6M",
+        "UglCB6uYe4U"
+      ]
+    },
+    {
+      "kind": "known_prior",
+      "channel": "Marvel",
+      "topic": "Doctor Doom burned mask/castle/post-credits mask room betrayal",
+      "production_id": "betrayed-mvl-s1",
+      "status": "private uploaded 2026-12-26 id sealed"
+    },
+    {
+      "kind": "known_prior",
+      "channel": "Gray Matter",
+      "topic": "Why your lungs do not empty when you breathe out (gm-lungs)",
+      "note": "prior GM library production on seven/dl-gm-library"
+    }
+  ]
+}

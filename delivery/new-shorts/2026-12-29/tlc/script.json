@@ -1,0 +1,32 @@
+{
+  "production_id": "TLC-NS-20261229-ARBITRATION-OPT-OUT",
+  "channel": "The Last Clause",
+  "dispatch_id": "3",
+  "slug": "arbitration-opt-out-window",
+  "title": "The Clause With a 30-Day Escape Hatch",
+  "topic": "Arbitration opt-out window",
+  "target_seconds": 28,
+  "privacy": "private",
+  "hook": "Some contracts force arbitration — but quietly give you a way out.",
+  "sentences": [
+    {"id":"s1","text":"Some contracts say disputes must go to arbitration, not court."},
+    {"id":"s2","text":"But buried in the fine print, there can be an opt-out clause."},
+    {"id":"s3","text":"It usually gives a short window, often 30 days, to send written notice."},
+    {"id":"s4","text":"If you miss that deadline, you may be stuck with the arbitration terms."},
+    {"id":"s5","text":"The lesson is simple: the deadline matters as much as the clause itself."}
+  ],
+  "caption_lines": [
+    "ARBITRATION BY DEFAULT?",
+    "LOOK FOR THE OPT-OUT CLAUSE",
+    "SHORT WINDOW. OFTEN 30 DAYS.",
+    "WRITTEN NOTICE REQUIRED",
+    "MISS IT = YOU MAY BE LOCKED IN",
+    "DEADLINES MATTER"
+  ],
+  "sources": [
+    "https://www.law.cornell.edu/uscode/text/9",
+    "https://www.adr.org/sites/default/files/Consumer%20Rules.pdf",
+    "https://www.consumerfinance.gov/arbitration-rule/"
+  ],
+  "legal_note": "General information only, not legal advice."
+}

@@ -1,0 +1,31 @@
+{
+  "production_id": "AIT-NS-20261229-CTXWINDOW",
+  "channel": "AI Tested",
+  "dispatch_id": "2",
+  "slug": "context-window-is-not-memory",
+  "title": "Your AI Didn't Forget — You Left Its Window",
+  "topic": "Context window vs memory in AI chats",
+  "target_seconds": 28,
+  "privacy": "private",
+  "hook": "Your AI didn't forget. Your message fell out of its window.",
+  "sentences": [
+    {"id":"s1","text":"If an AI forgets what you said earlier, it may not be broken."},
+    {"id":"s2","text":"Most models only read a limited context window: the recent text you send, plus system instructions."},
+    {"id":"s3","text":"When the chat gets too long, older messages can be dropped or summarized."},
+    {"id":"s4","text":"That is different from memory. Memory is information saved for later chats."},
+    {"id":"s5","text":"So the fix is simple: keep key facts in the prompt, or use a tool that stores memory on purpose."}
+  ],
+  "caption_lines": [
+    "AI 'FORGOT'? MAYBE NOT",
+    "CONTEXT WINDOW = WHAT IT CAN SEE NOW",
+    "OLD MESSAGES CAN FALL OUT",
+    "WINDOW ≠ MEMORY",
+    "MEMORY = SAVED FOR LATER",
+    "PUT KEY FACTS BACK IN PROMPT"
+  ],
+  "sources": [
+    "https://platform.openai.com/docs/guides/text",
+    "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+    "https://ai.google.dev/gemini-api/docs/long-context"
+  ]
+}

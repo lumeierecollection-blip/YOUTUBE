@@ -1,0 +1,30 @@
+{
+  "production_id": "RSF-NS-20261229-OLYMPUS-MONS",
+  "channel": "Red Space Facts",
+  "dispatch_id": "red-space-facts",
+  "slug": "olympus-mons-mars-mega-volcano",
+  "title": "The Volcano Bigger Than a Country",
+  "topic": "Olympus Mons on Mars",
+  "target_seconds": 27,
+  "privacy": "private",
+  "hook": "Mars has a volcano the size of a country.",
+  "sentences": [
+    {"id":"s1","text":"Mars has a volcano so big it could cover Arizona."},
+    {"id":"s2","text":"It's called Olympus Mons, the largest volcano in the solar system."},
+    {"id":"s3","text":"It rises about 21 kilometers high, nearly two and a half times Mount Everest."},
+    {"id":"s4","text":"Its slopes are gentle, so you'd barely feel like you're climbing a mountain."},
+    {"id":"s5","text":"Low gravity and no moving tectonic plates let it grow for millions of years."}
+  ],
+  "caption_lines": [
+    "A VOLCANO THE SIZE OF ARIZONA",
+    "OLYMPUS MONS (MARS)",
+    "~21 KM HIGH",
+    "2.5× EVEREST",
+    "GENTLE SLOPES",
+    "LOW GRAVITY + NO PLATE TECTONICS"
+  ],
+  "sources": [
+    "https://science.nasa.gov/solar-system/planets/mars/mars-moons/olympus-mons/",
+    "https://en.wikipedia.org/wiki/Olympus_Mons"
+  ]
+}

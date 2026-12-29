@@ -1,0 +1,30 @@
+{
+  "production_id": "RL-NS-20261229-OFFSIDE-TRAP",
+  "channel": "Rival Lines",
+  "dispatch_id": "4",
+  "slug": "offside-trap-timing-weapon",
+  "title": "The Offside Trap Is a Timing Weapon",
+  "topic": "Offside trap mechanics",
+  "target_seconds": 27,
+  "privacy": "private",
+  "hook": "The offside trap isn't luck. It's timing.",
+  "sentences": [
+    {"id":"s1","text":"The offside trap works because offside is judged at the moment the ball is played."},
+    {"id":"s2","text":"Defenders hold a high line, then step up together right before the pass."},
+    {"id":"s3","text":"If the attacker is nearer to goal than the ball and second-last defender at that moment, the flag goes up."},
+    {"id":"s4","text":"But one defender stepping late keeps the attacker onside."},
+    {"id":"s5","text":"That's why the trap is deadly when synchronized, and disastrous when it's not."}
+  ],
+  "caption_lines": [
+    "OFFSIDE = TIMING",
+    "JUDGED WHEN BALL IS PLAYED",
+    "DEFENDERS STEP UP TOGETHER",
+    "SECOND-LAST DEFENDER IS THE LINE",
+    "ONE LATE STEP BREAKS IT",
+    "SYNC = TRAP. MISTIME = GOAL."
+  ],
+  "sources": [
+    "https://www.theifab.com/laws/latest/offside/",
+    "https://en.wikipedia.org/wiki/Offside_trap"
+  ]
+}
