@@ -1,0 +1,106 @@
+name: Identity Probe 8 Channels
+
+# READ-ONLY reconciliation: refreshes each named OAuth credential set, asks YouTube which
+# channel it belongs to (channels.list?mine=true), records granted scope booleans and
+# probe-reads known video IDs. Never uploads, never edits privacy, never prints secrets.
+on:
+  push:
+    branches:
+      - delivery/new-shorts-2026-12-29
+    paths:
+      - '.github/workflows/identity-probe-8.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HIDDEN_PAST_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      HIDDEN_PAST_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      HIDDEN_PAST_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      AI_TESTED_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      AI_TESTED_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      AI_TESTED_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      THE_LAST_CLAUSE_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      THE_LAST_CLAUSE_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      THE_LAST_CLAUSE_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      RIVAL_LINES_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      RIVAL_LINES_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      RIVAL_LINES_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      GRAY_MATTER_CLIENT_ID: ${{ secrets.GREY_MATTER_ID }}
+      GRAY_MATTER_CLIENT_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+      GRAY_MATTER_REFRESH_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+      MARVEL_CLIENT_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+      MARVEL_CLIENT_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+      MARVEL_REFRESH_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe credentials and readback
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          const prefixes = ['HIDDEN_PAST','AI_TESTED','THE_LAST_CLAUSE','RIVAL_LINES','DOPAMINE_LOOP','GRAY_MATTER','RED_SPACE_FACTS','MARVEL'];
+          const known = {
+            HIDDEN_PAST: ['S4itckEuWJA'],
+            AI_TESTED: ['qIHVoSnlOfI'],
+            THE_LAST_CLAUSE: ['4qypxyxCXsU'],
+            RIVAL_LINES: ['e5XippcAb1M'],
+            DOPAMINE_LOOP: ['eY1UJFcAJe4'],
+            RED_SPACE_FACTS: ['fW2BCpIho6M','UglCB6uYe4U'],
+          };
+          const out = { checked_at: new Date().toISOString(), channels: [] };
+          for (const p of prefixes) {
+            const cid = process.env[p+'_CLIENT_ID'];
+            const cs = process.env[p+'_CLIENT_SECRET'];
+            const rt = process.env[p+'_REFRESH_TOKEN'];
+            if (!cid || !cs || !rt) {
+              out.channels.push({ prefix: p, configured: false });
+              continue;
+            }
+            const entry = { prefix: p, configured: true };
+            try {
+              const tokRes = await fetch('https://oauth2.googleapis.com/token', {
+                method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ client_id: cid, client_secret: cs, refresh_token: rt, grant_type: 'refresh_token' })
+              });
+              const tok = await tokRes.json();
+              if (!tokRes.ok) { entry.error = tok.error || ('http_'+tokRes.status); out.channels.push(entry); continue; }
+              const scopes = String(tok.scope || '').split(' ');
+              entry.scopes = scopes;
+              entry.has_force_ssl = scopes.includes('https://www.googleapis.com/auth/youtube.force-ssl');
+              entry.has_upload = scopes.includes('https://www.googleapis.com/auth/youtube.upload');
+              const chRes = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', {
+                headers: { Authorization: 'Bearer ' + tok.access_token }
+              });
+              const ch = await chRes.json();
+              if (!chRes.ok) { entry.channels_error = ch.error; }
+              else {
+                entry.reached_channels = (ch.items || []).map(i => ({ id: i.id, title: i.snippet?.title }));
+              }
+              if (known[p]) {
+                const vRes = await fetch('https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=' + known[p].join(','), {
+                  headers: { Authorization: 'Bearer ' + tok.access_token }
+                });
+                const v = await vRes.json();
+                entry.video_readback = (v.items || []).map(i => ({ id: i.id, title: i.snippet?.title, privacy: i.status?.privacyStatus }));
+              }
+            } catch (e) { entry.error = String(e); }
+            out.channels.push(entry);
+          }
+          fs.writeFileSync('identity-probe.json', JSON.stringify(out, null, 2));
+          console.log(JSON.stringify(out, null, 2));
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: identity-probe-${{ github.run_id }}
+          path: identity-probe.json
