@@ -1,4 +1,5 @@
-import json, os, subprocess, sys, math, textwrap
+import json, os, subprocess, sys, textwrap
+
 # Usage: python3 scripts/new-shorts/render_short.py <script.json> <outdir>
 script_path=sys.argv[1]
 outdir=sys.argv[2]
@@ -20,7 +21,7 @@ for i,txt in enumerate(sentences):
     parts.append(p)
 listf=os.path.join(outdir,'list.txt')
 with open(listf,'w') as f:
-    for p in parts: f.write("file '"+os.path.abspath(p)+"'\n")
+    for p in parts: f.write("file '"+os.path.abspath(p).replace("'","'\\''")+"'\n")
 voice_mp3=os.path.join(outdir,'voice.mp3')
 subprocess.check_call(['ffmpeg','-y','-f','concat','-safe','0','-i',listf,'-c','copy',voice_mp3])
 probe=subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',voice_mp3]).decode().strip()
@@ -33,8 +34,10 @@ durs=[]
 for p in parts:
     d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',p]).decode().strip())
     durs.append(max(0.2,d))
-def esc(t): return t.replace('\','\\').replace(':','\:').replace("'","\'").replace('%','\%').replace('
-','\n')
+
+def esc(t):
+    return t.replace('\\','\\\\').replace(':','\\:').replace("'", "'\\\\\\''").replace('%','\\%').replace('\n','\\n')
+
 slides=[]
 for i,(line,d) in enumerate(zip(sentences,durs)):
     img=os.path.join(outdir,f'slide{i:02d}.png')
@@ -54,7 +57,7 @@ with open(seglist,'w') as f:
     for i,(img,d) in enumerate(slides):
         seg=os.path.join(outdir,f'seg{i:02d}.mp4')
         subprocess.check_call(['ffmpeg','-y','-loop','1','-i',img,'-t',str(d),'-c:v','libx264','-pix_fmt','yuv420p','-r','30','-vf',f'scale={W}:{H},format=yuv420p',seg])
-        f.write("file '"+os.path.abspath(seg)+"'\n")
+        f.write("file '"+os.path.abspath(seg).replace("'","'\\''")+"'\n")
 video_silent=os.path.join(outdir,'video_silent.mp4')
 subprocess.check_call(['ffmpeg','-y','-f','concat','-safe','0','-i',seglist,'-c','copy',video_silent])
 out_mp4=os.path.join(outdir,f"{prod}-{slug}.mp4")
