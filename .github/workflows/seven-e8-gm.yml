@@ -1,0 +1,34 @@
+# Gray Matter e8 Short: voice (locked free Gemini voice), Blender Cycles frames in parallel, sound mix, QC. Sealed output only.
+# Push to seven/e8-gm; the commit message says which stage runs: [voice], [render]. No YouTube credentials, no upload, no schedule.
+name: seven-e8-gm
+on:
+  push:
+    branches: [seven/e8-gm]
+permissions: { contents: write }
+env:
+  E: platform/seven/e8-gm
+  GM: platform/seven/gm-library
+jobs:
+  voice:
+    if: contains(github.event.head_commit.message, '[voice]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet faster-whisper "av==15.1.0"
+      - name: Narration (locked voice, plain text, fail-closed)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: python3 "$GM/voice/final_voice.py" "$E/script.json" out 3
+      - name: Seal and publish
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          bash platform/seven/seal.sh out sealed voice
+          bash platform/seven/publish-data.sh sealed "eight/gm/$GITHUB_RUN_ID" "eight gm voice run $GITHUB_RUN_ID (sealed)"
