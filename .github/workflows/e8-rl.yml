@@ -1,0 +1,53 @@
+name: e8-rl
+# Rival Lines Short (seven/e8-rl): narration -> open football data + free photos -> 3D scene rendered frame by frame -> mix -> QC -> sealed. No upload.
+on: { push: { branches: ["seven/e8-rl"], paths: ["platform/seven/e8-rl/**", "!platform/seven/e8-rl/photos.py", "!platform/seven/e8-rl/discover.py", ".github/workflows/e8-rl.yml"] } }
+permissions: { contents: write }
+concurrency: { group: e8-rl, cancel-in-progress: true }
+env: { E: platform/seven/e8-rl, L: platform/seven/hf-library }
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/cache@v4
+        with: { path: "~/.u2net\n~/.cache/huggingface", key: e8-rl-models-1 }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng >/dev/null
+          mkdir -p work/out work/film/fonts; echo "MODE=$(cat $E/MODE)" >> "$GITHUB_ENV"
+          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro==0.9.4" soundfile numpy "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Narration (Kokoro bm_george, free)
+        run: python $L/tools/voice.py $E/script.json work/voice && python $E/words_fix.py work/voice/words.json $E/script.json work/film/words.json && cp work/film/words.json work/voice/voice.wav work/out/
+      - name: Football data, photographs, cut-outs
+        run: |
+          python -m venv work/v2 && work/v2/bin/pip install -q "rembg==2.0.61" onnxruntime pillow opencv-python-headless playwright pymupdf
+          work/v2/bin/python $E/assets.py work/film work/out | tee work/out/assets-log.txt
+      - name: Render
+        if: env.MODE == 'full'
+        run: |
+          (mkdir -p work/n && cd work/n && npm init -y >/dev/null && npm i -s three@0.170.0 @fontsource/oswald @fontsource/inter)
+          N=work/n/node_modules; cp $N/three/build/three.module.js work/film/; cp $N/@fontsource/oswald/files/oswald-latin-ext-700-normal.woff2 /dev/null
+          cp $N/@fontsource/oswald/files/oswald-latin-700-normal.woff2 work/film/fonts/oswald-700.woff2; cp $N/@fontsource/oswald/files/oswald-latin-500-normal.woff2 work/film/fonts/oswald-500.woff2; cp $N/@fontsource/inter/files/inter-latin-600-normal.woff2 work/film/fonts/inter-600.woff2
+          cp $E/film/* work/film/; work/v2/bin/playwright install --with-deps chromium >/dev/null 2>&1
+          work/v2/bin/python $E/render.py work/film work/raw.mp4 --workers 4
+      - name: Mix
+        if: env.MODE == 'full'
+        run: |
+          curl -sfL -o work/whoosh.wav https://remotion.media/whoosh.wav || true
+          python $E/mix.py work/raw.mp4 work/voice/voice.wav work/mix work/whoosh.wav; cp work/mix/*.mp4 work/mix/levels.json work/raw.events.json work/out/; cp work/whoosh.wav work/out/ || true
+      - name: Technical QC
+        if: env.MODE == 'full'
+        run: pip install -q pillow opencv-python-headless rapidocr onnxruntime; python $L/tools/qc.py work/mix/rl.mp4 work/out | tee work/out/qc-log.txt
+      - name: Seal and publish
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          cp $E/script.json $E/moves.json work/out/ || true; [ "$MODE" = prep ] && cp -r work/film work/out/film || true
+          printf '{"run_id":"%s","commit":"%s","mode":"%s"}' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$MODE" > work/out/run.json
+          bash platform/seven/seal.sh work/out work/sealed rl && timeout 1200 bash platform/seven/publish-data.sh work/sealed "eight/rl/$GITHUB_RUN_ID" "eight rl $MODE run $GITHUB_RUN_ID (sealed)"
