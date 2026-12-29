@@ -26,7 +26,7 @@ export async function makeGround(canvas, W, H, G) {
     kinds.push({ parts, box, h: box.max.y - box.min.y, w: Math.max(box.max.x - box.min.x, box.max.z - box.min.z) });
   }
   const r = rng(11), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), Sc = new THREE.Vector3();
-  const place = kinds.map(() => []), put = (x, z, h, k = (r() * kinds.length) | 0) => { const q = kinds[k], s = h / q.h, wide = 1 + r() * .3; E.set((r() - .5) * .16, r() * 6.28, (r() - .5) * .16); M.compose(P.set(x, -q.box.min.y * s - .08, z), Q.setFromEuler(E), Sc.set(s * wide, s, s * wide)); place[k].push(M.clone()); };
+  const place = kinds.map(() => []), put = (x, z, h, k = (r() * kinds.length) | 0) => { const q = kinds[k]; if (!q) return; const s = h / q.h, wide = 1 + r() * .3; E.set((r() - .5) * .16, r() * 6.28, (r() - .5) * .16); M.compose(P.set(x, -q.box.min.y * s - .08, z), Q.setFromEuler(E), Sc.set(s * wide, s, s * wide)); place[k].push(M.clone()); };
   const near = G.density || 1;
   for (let z = -14; z < 210; z += (z < 45 ? 1.15 : 2.3) / near) { const far = z > 45; for (const x of far ? [-.9, .9] : [-1.45, 0, 1.45]) put(x + (r() - .5) * .7, z + (r() - .5) * .8, HH * (.80 + r() * .2) * (x === 0 ? 1.03 : .95)); }
   for (let i = 0; i < 46; i++) { const s = r() < .5 ? -1 : 1; put(s * (22 + r() * 120), 10 + r() * 190, 1 + r() * 2.2); }

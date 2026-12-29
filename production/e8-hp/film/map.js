@@ -50,7 +50,7 @@ export async function makeMap(canvas, W, H, A, ROUTE) {
   const lines = { under: mk(hedge, "#fff3d6", 15, 3), north: mk(nor, "#ffb020", 7, 3, 16), east: mk(eas, "#ffb020", 7, 3, 16) };
   // the hedge itself: tufts that grow out of the ground as the tip passes
   const r = rng(7), N = hedge.length * 3, geo = new THREE.IcosahedronGeometry(1, 2), pa = geo.attributes.position, rr = rng(3), seen = {};
-  for (let i = 0; i < pa.count; i++) { const k = [pa.getX(i), pa.getY(i), pa.getZ(i)].map(v => v.toFixed(3)).join(); const s = seen[k] ??= .72 + rr() * .5; pa.setXYZ(i, pa.getX(i) * s, pa.getY(i) * s, pa.getZ(i) * s); } geo.toNonIndexed(); geo.computeVertexNormals();
+  for (let i = 0; i < pa.count; i++) { const k = [pa.getX(i), pa.getY(i), pa.getZ(i)].map(v => v.toFixed(3)).join(); const s = seen[k] ??= .72 + rr() * .5; pa.setXYZ(i, pa.getX(i) * s, pa.getY(i) * s, pa.getZ(i) * s); } geo.computeVertexNormals();
   const tuft = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: "#ffffff", flatShading: true }), N); tuft.frustumCulled = false; tuft.renderOrder = 4;
   const TI = [], base = new THREE.Color("#3f6b2a"), c2 = new THREE.Color("#7a9a3c"), dead = new THREE.Color("#a98a5a");
   for (let i = 0; i < N; i++) { const h = hedge[(i / 3) | 0]; TI.push({ f: ((i / 3) | 0) / hedge.length, v: h.v, ox: (r() - .5), oz: (r() - .5), s: .7 + r() * .6, ry: r() * 6.3, col: base.clone().lerp(c2, r()) }); }

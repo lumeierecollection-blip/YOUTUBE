@@ -21,4 +21,6 @@ jobs:
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
           bash platform/seven/seal.sh out sealed assets
-          python3 production/e8-hp/publish_api.py sealed "eight/hp/assets-${{ github.run_id }}" "e8 hp assets ${{ github.run_id }} (sealed)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sealed, path: sealed, retention-days: 1, compression-level: 0 }
