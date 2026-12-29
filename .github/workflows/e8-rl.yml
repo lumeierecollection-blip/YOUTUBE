@@ -16,12 +16,17 @@ jobs:
         with: { node-version: "22" }
       - uses: actions/cache@v4
         with: { path: "~/.u2net\n~/.cache/huggingface", key: e8-rl-models-1 }
-      - name: Install
+      - name: System tools
+        timeout-minutes: 8
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng >/dev/null
           mkdir -p work/out work/film/fonts; echo "MODE=$(cat $E/MODE)" >> "$GITHUB_ENV"
-          pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "kokoro==0.9.4" soundfile numpy "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
+          for i in 1 2 3; do timeout 120 sudo apt-get update -qq && timeout 150 sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng >/dev/null && break; done; ffmpeg -version | head -1
+      - name: Torch (CPU)
+        timeout-minutes: 8
+        run: for i in 1 2; do timeout 220 pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu && break; done
+      - name: Kokoro
+        timeout-minutes: 10
+        run: timeout 560 pip install -q "kokoro==0.9.4" soundfile numpy "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Narration (Kokoro bm_george, free)
         run: python $L/tools/voice.py $E/script.json work/voice && python $E/words_fix.py work/voice/words.json $E/script.json work/film/words.json && cp work/film/words.json work/voice/voice.wav work/out/
       - name: Football data, photographs, cut-outs

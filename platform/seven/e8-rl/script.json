@@ -1,14 +1,69 @@
-{"id":"rl","channel":"rival-lines","title":"Would You Pick a Striker With Zero Goals?",
- "voice":{"engine":"kokoro","model":"hexgrad/Kokoro-82M","package":"kokoro==0.9.4","lang_code":"b","name":"bm_george","speed":1.0,"lead_s":0.12,"gap_s":0.2,"status":"UNVERIFIED until the owner listens"},
- "beats":[
- {"id":"hook","text":"Would you pick a striker who scored zero goals? This one won the World Cup.","pause_after":0.25},
- {"id":"shots","text":"Olivier Giroud, 2018. Fourteen shots, and not one went in.","pause_after":0.22},
- {"id":"kane","text":"Harry Kane scored six. Golden Boot. England finished fourth.","pause_after":0.28},
- {"id":"turn","text":"So Kane was better? Look closer.","pause_after":0.25},
- {"id":"four","text":"France won four games by one goal. Every winner came through Giroud.","pause_after":0.28},
- {"id":"aus","text":"His lay-off against Australia.","pause_after":0.2},
- {"id":"per","text":"His blocked shot, finished by Mbappé.","pause_after":0.2},
- {"id":"arg","text":"His assist against Argentina.","pause_after":0.2},
- {"id":"bel","text":"And the corner he won against Belgium.","pause_after":0.3},
- {"id":"close","text":"So who are you picking? Six goals, or four winners?"}],
- "tail_s":0.55,"max_total_s":30.0}
+{
+ "id": "rl",
+ "channel": "rival-lines",
+ "title": "Would You Pick a Striker With Zero Goals?",
+ "voice": {
+  "engine": "kokoro",
+  "model": "hexgrad/Kokoro-82M",
+  "package": "kokoro==0.9.4",
+  "lang_code": "b",
+  "name": "bm_george",
+  "speed": 1.0,
+  "lead_s": 0.12,
+  "gap_s": 0.2,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "text": "Would you pick a striker who scored zero goals? This one won the World Cup.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "shots",
+   "text": "Olivier Giroud took fourteen shots. Not one went in.",
+   "pause_after": 0.22
+  },
+  {
+   "id": "kane",
+   "text": "Harry Kane scored six, but England finished fourth.",
+   "pause_after": 0.28
+  },
+  {
+   "id": "turn",
+   "text": "So Kane was better? Look closer.",
+   "pause_after": 0.25
+  },
+  {
+   "id": "four",
+   "text": "France won four games by one goal. Every winner came through Giroud.",
+   "pause_after": 0.28
+  },
+  {
+   "id": "aus",
+   "text": "His lay-off against Australia.",
+   "pause_after": 0.2
+  },
+  {
+   "id": "per",
+   "text": "His blocked shot, finished by Mbappé.",
+   "pause_after": 0.2
+  },
+  {
+   "id": "arg",
+   "text": "His assist against Argentina.",
+   "pause_after": 0.2
+  },
+  {
+   "id": "bel",
+   "text": "And the corner that beat Belgium.",
+   "pause_after": 0.3
+  },
+  {
+   "id": "close",
+   "text": "So who are you picking? Six goals, or four winners?"
+  }
+ ],
+ "tail_s": 0.55,
+ "max_total_s": 32.0
+}
