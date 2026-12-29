@@ -1,0 +1,60 @@
+name: eight-analytics
+# Read-only: retention curves, views and competitor Shorts for the eight channels. Output is analytics, so it is SEALED (public repo).
+on:
+  push:
+    branches: ["eight/analytics"]
+    paths: [".github/workflows/eight-analytics.yml"]
+permissions: { contents: write }
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      CHANNEL_54_CLIENT_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+      CHANNEL_54_CLIENT_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+      CHANNEL_54_REFRESH_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+      CHANNEL_91_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      CHANNEL_91_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      CHANNEL_91_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      CHANNEL_92_CLIENT_ID: ${{ secrets.GREY_MATTER_ID }}
+      CHANNEL_92_CLIENT_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+      CHANNEL_92_REFRESH_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+      CHANNEL_93_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      CHANNEL_93_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      CHANNEL_93_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "scripts/analytics\nplatform" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Retention and views
+        run: |
+          mkdir -p out/views
+          node scripts/analytics/retention.mjs --slots 01,02,03,04,54,91,92,93 --max 50 --out out >/dev/null || echo "::warning::retention failed"
+          run() { P=CHANNEL_$1; v=${P}_CLIENT_ID; export CH_CLIENT_ID=${!v}; v=${P}_CLIENT_SECRET; export CH_CLIENT_SECRET=${!v}; v=${P}_REFRESH_TOKEN; export CH_REFRESH_TOKEN=${!v}
+            node platform/seven/research/views.mjs "$2" "out/views/$2.json" "$3" || echo "::warning::$2 failed"; }
+          run 01 hidden-past "history facts shorts|strange border explained|forgotten history"
+          run 02 ai-tested "AI tested|AI fail explained|new AI demo"
+          run 03 the-last-clause "why society does this|modern life explained|how companies manipulate you"
+          run 04 rival-lines "greatest winger debate|best defender ever comparison|football tactics explained"
+          run 54 marvel "avengers doomsday explained|marvel theory|doctor doom explained"
+          run 91 dopamine-loop "psychology of attraction|why you feel this|relationship psychology"
+          run 92 gray-matter "what happens in your brain|neuroscience shorts|your brain on"
+          run 93 red-space-facts "what if space|planet size comparison|space facts"
+      - name: Seal
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash platform/seven/seal.sh out sealed research
+          bash platform/seven/publish-data.sh sealed "research/eight/${{ github.run_id }}" "sealed analytics, run ${{ github.run_id }}"
