@@ -1,0 +1,15 @@
+name: seven-e8-dl-assets
+on:
+  push:
+    branches: [seven/e8-dl]
+    paths: [platform/seven/e8-dl/discover.sh, .github/workflows/seven-e8-dl-assets.yml]
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash platform/seven/e8-dl/discover.sh > log.txt 2>&1; mkdir -p out; mv log.txt out/
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", DATA_BRANCH: seven/e8-dl-assets }
+        run: bash platform/seven/publish-data.sh out assets "CC0 source assets (e8-dl) run ${{ github.run_id }}"
