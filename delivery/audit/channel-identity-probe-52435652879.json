@@ -1,0 +1,180 @@
+{
+  "checked_at": "2026-12-29T02:46:40.854Z",
+  "channels": [
+    {
+      "prefix": "HIDDEN_PAST",
+      "configured": true,
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtube"
+      ],
+      "has_force_ssl": false,
+      "has_upload": true,
+      "reached_channels": [
+        {
+          "id": "UCTUvox63wWPYClFTtq0gUkw",
+          "title": "Hidden Past"
+        }
+      ],
+      "video_readback": [
+        {
+          "id": "S4itckEuWJA",
+          "title": "Why Does No Country Want This Land?",
+          "privacy": "private"
+        }
+      ]
+    },
+    {
+      "prefix": "AI_TESTED",
+      "configured": true,
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube",
+        "https://www.googleapis.com/auth/youtube.upload"
+      ],
+      "has_force_ssl": false,
+      "has_upload": true,
+      "reached_channels": [
+        {
+          "id": "UCZY_vlCgnK839ZJjhCCWuyg",
+          "title": "AI Tested"
+        }
+      ],
+      "video_readback": [
+        {
+          "id": "qIHVoSnlOfI",
+          "title": "Why Did Google's AI Say to Put Glue on Pizza?",
+          "privacy": "private"
+        }
+      ]
+    },
+    {
+      "prefix": "THE_LAST_CLAUSE",
+      "configured": true,
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube",
+        "https://www.googleapis.com/auth/youtube.upload"
+      ],
+      "has_force_ssl": false,
+      "has_upload": true,
+      "reached_channels": [
+        {
+          "id": "UCUVHRlp26j2gN_W9wgoQAxw",
+          "title": "The Last Clause"
+        }
+      ],
+      "video_readback": [
+        {
+          "id": "4qypxyxCXsU",
+          "title": "Can a Disney+ Account Stop You Suing Disney?",
+          "privacy": "private"
+        }
+      ]
+    },
+    {
+      "prefix": "RIVAL_LINES",
+      "configured": true,
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtube"
+      ],
+      "has_force_ssl": false,
+      "has_upload": true,
+      "reached_channels": [
+        {
+          "id": "UC7uEcy1so9PR5VfgV8VNgEQ",
+          "title": "Rival lines"
+        }
+      ],
+      "video_readback": [
+        {
+          "id": "e5XippcAb1M",
+          "title": "How Did a 19-Year-Old Mbappé Win That Penalty?",
+          "privacy": "private"
+        }
+      ]
+    },
+    {
+      "prefix": "DOPAMINE_LOOP",
+      "configured": true,
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube.readonly",
+        "https://www.googleapis.com/auth/youtube.upload"
+      ],
+      "has_force_ssl": false,
+      "has_upload": true,
+      "reached_channels": [
+        {
+          "id": "UCAm_NDRhuU3hXa1fbTTT5dA",
+          "title": "Dopamine Loop"
+        }
+      ],
+      "video_readback": [
+        {
+          "id": "eY1UJFcAJe4",
+          "title": "Would You Pick the Wrong Line to Fit In?",
+          "privacy": "private"
+        }
+      ]
+    },
+    {
+      "prefix": "GRAY_MATTER",
+      "configured": true,
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube.readonly",
+        "https://www.googleapis.com/auth/youtube.upload"
+      ],
+      "has_force_ssl": false,
+      "has_upload": true,
+      "reached_channels": [
+        {
+          "id": "UChUSS02FiXyPSLgllxSEq_w",
+          "title": "The Grey Matter"
+        }
+      ]
+    },
+    {
+      "prefix": "RED_SPACE_FACTS",
+      "configured": true,
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube.readonly",
+        "https://www.googleapis.com/auth/youtube.upload"
+      ],
+      "has_force_ssl": false,
+      "has_upload": true,
+      "reached_channels": [
+        {
+          "id": "UCfqnJ0Ssp8XMbFbpxsSR-JA",
+          "title": "Red Space Facts"
+        }
+      ],
+      "video_readback": [
+        {
+          "id": "fW2BCpIho6M",
+          "title": "Why Did an Astronomer Write 'Wow!' on This Printout?",
+          "privacy": "private"
+        },
+        {
+          "id": "UglCB6uYe4U",
+          "title": "Why Did an Astronomer Write 'Wow!' on This Printout?",
+          "privacy": "public"
+        }
+      ]
+    },
+    {
+      "prefix": "MARVEL",
+      "configured": true,
+      "scopes": [
+        "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtube"
+      ],
+      "has_force_ssl": false,
+      "has_upload": true,
+      "reached_channels": [
+        {
+          "id": "UCBdsNgcXAUYPI1nBg-4nt4g",
+          "title": "betrayed"
+        }
+      ]
+    }
+  ]
+}

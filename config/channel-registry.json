@@ -28,7 +28,7 @@
       "foundations": ["SOLSYS (owner-selected; repository to be confirmed)", "three.js or Blender", "remotion"],
       "voice_direction": "Curious, immersive, scientifically grounded.", "tts_voice": "en-US-GuyNeural",
       "formats": ["short"], "claim_categories": ["observation", "scientific_model", "hypothetical", "artistic_interpretation"],
-      "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+      "upload": { "status": "configured", "secret_prefix": "RED_SPACE_FACTS", "youtube_channel_id": "UCfqnJ0Ssp8XMbFbpxsSR-JA", "verified_youtube_title": "Red Space Facts", "verification_run": 52435652879, "scope_note": "readonly+upload; videos.update requires youtube/force-ssl scope" }
     },
     {
       "key": "dopamine-loop", "name": "Dopamine Loop", "legacy_channel_id": null, "priority": 3, "agent": "agent-dopamine-loop",
@@ -37,16 +37,16 @@
       "foundations": ["rive", "remotion"],
       "voice_direction": "Empathetic, thoughtful.", "tts_voice": "en-US-EmmaNeural",
       "formats": ["short"], "claim_categories": ["established_fact", "hypothesis", "interpretation"],
-      "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+      "upload": { "status": "configured", "secret_prefix": "DOPAMINE_LOOP", "youtube_channel_id": "UCAm_NDRhuU3hXa1fbTTT5dA", "verified_youtube_title": "Dopamine Loop", "verification_run": 52435652879, "scope_note": "readonly+upload; videos.update requires youtube/force-ssl scope" }
     },
     {
-      "key": "gray-matter", "name": "Gray Matter", "legacy_channel_id": null, "priority": 3, "agent": "agent-gray-matter",
+      "key": "gray-matter", "name": "Gray Matter", "verified_youtube_title": "The Grey Matter", "legacy_channel_id": null, "priority": 3, "agent": "agent-gray-matter",
       "editorial": "What happens inside the brain during everyday experience. Separates correlation from causation.",
       "visual": "Scientifically grounded, labelled anatomy and processes. Every structure is named on screen.",
       "foundations": ["https://github.com/Garinmckayl/anima", "remotion"],
       "voice_direction": "Clear, educational, accessible.", "tts_voice": "en-US-JennyNeural",
       "formats": ["short"], "claim_categories": ["established_fact", "correlation", "causation", "hypothesis"],
-      "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+      "upload": { "status": "configured", "secret_prefix": "GREY_MATTER", "youtube_channel_id": "UChUSS02FiXyPSLgllxSEq_w", "verified_youtube_title": "The Grey Matter", "verification_run": 52435652879, "scope_note": "readonly+upload; videos.update requires youtube/force-ssl scope" }
     },
     {
       "key": "rival-lines", "name": "Rival Lines", "legacy_channel_id": "4", "priority": 3, "agent": "agent-rival-lines",
@@ -58,7 +58,7 @@
       "upload": { "status": "configured", "secret_prefix": "CHANNEL_04", "youtube_channel_id": "UC7uEcy1so9PR5VfgV8VNgEQ" }
     },
     {
-      "key": "court-and-spotlight", "name": "Court & Spotlight", "legacy_channel_id": "3", "priority": 3, "agent": "agent-court-and-spotlight",
+      "key": "court-and-spotlight", "name": "Court & Spotlight", "verified_youtube_title": "The Last Clause", "mission_alias": "the-last-clause", "legacy_channel_id": "3", "priority": 3, "agent": "agent-court-and-spotlight",
       "editorial": "Celebrity and pop culture in three selectable formats: investigation, entertainment magazine, VOX-style explainer.",
       "visual": "Format decides: evidence-panel documentary, glossy magazine, or explanatory graphics.",
       "foundations": ["https://github.com/GovinduSasanka/opus-motion-library", "https://github.com/haidrrrry/claude-remotion-skill", "https://github.com/remotion-dev/skills", "remotion"],
@@ -74,6 +74,16 @@
       "voice_direction": "Measured, authoritative, globally informed.", "tts_voice": "en-GB-SoniaNeural",
       "formats": ["short"], "claim_categories": ["established_fact", "historical_interpretation", "allegation", "political_claim", "propaganda", "public_opinion", "documented_policy", "scholarly_disagreement", "speculation"],
       "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+    },
+    {
+      "key": "marvel", "name": "Marvel (mission)", "verified_youtube_title": "betrayed", "legacy_channel_id": null, "priority": 3, "agent": "agent-marvel",
+      "editorial": "Canon-grounded Marvel lore; official-source facts only, no clips or stills from copyrighted works.",
+      "visual": "Words and original graphics only.",
+      "foundations": [],
+      "voice_direction": "Measured, lore-literate.",
+      "formats": ["short"], "claim_categories": ["stated_canon", "official_statement"],
+      "verification_run": 52435652879,
+      "upload": { "status": "configured", "secret_prefix": "CHANNEL_54", "youtube_channel_id": "UCBdsNgcXAUYPI1nBg-4nt4g", "verified_youtube_title": "betrayed" }
     }
   ]
 }

@@ -1,0 +1,97 @@
+name: Upload New Shorts 2026-12-29 (Private)
+
+# Uploads ONLY the 8 new QA-PASS renders from render run 52434745201 / QA run 52528481515
+# as PRIVATE to their OAuth-verified channels, then reads back privacyStatus=private.
+# Triggered exclusively by a commit whose message contains [upload-8]. Never publishes.
+on:
+  push:
+    branches:
+      - delivery/new-shorts-2026-12-29
+    paths:
+      - '.github/workflows/upload-new-shorts-2026-12-29.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  upload:
+    if: contains(github.event.head_commit.message, '[upload-8]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        item: [hp, ait, tlc, rl, dl, gm, rsf, mvl]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: lumeierecollection-blip/YOUTUBE
+      RENDER_RUN: '52434745201'
+      QA_RUN: '52528481515'
+      CRED_HIDDEN_PAST_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CRED_HIDDEN_PAST_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CRED_HIDDEN_PAST_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CRED_AI_TESTED_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CRED_AI_TESTED_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CRED_AI_TESTED_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CRED_THE_LAST_CLAUSE_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CRED_THE_LAST_CLAUSE_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CRED_THE_LAST_CLAUSE_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CRED_RIVAL_LINES_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CRED_RIVAL_LINES_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CRED_RIVAL_LINES_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      CRED_DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      CRED_DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      CRED_DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      CRED_GRAY_MATTER_CLIENT_ID: ${{ secrets.GREY_MATTER_ID }}
+      CRED_GRAY_MATTER_CLIENT_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+      CRED_GRAY_MATTER_REFRESH_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+      CRED_RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      CRED_RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      CRED_RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+      CRED_MARVEL_CLIENT_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+      CRED_MARVEL_CLIENT_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+      CRED_MARVEL_REFRESH_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve channel allowlist
+        id: target
+        run: |
+          case "${{ matrix.item }}" in
+            hp)  echo "prefix=HIDDEN_PAST"       >> "$GITHUB_OUTPUT"; echo "channel_id=UCTUvox63wWPYClFTtq0gUkw" >> "$GITHUB_OUTPUT"; echo "channel_title=Hidden Past"      >> "$GITHUB_OUTPUT"; echo "production_id=HP-NS-20261229-OPB" >> "$GITHUB_OUTPUT" ;;
+            ait) echo "prefix=AI_TESTED"         >> "$GITHUB_OUTPUT"; echo "channel_id=UCZY_vlCgnK839ZJjhCCWuyg" >> "$GITHUB_OUTPUT"; echo "channel_title=AI Tested"       >> "$GITHUB_OUTPUT"; echo "production_id=AIT-NS-20261229-CTXWINDOW" >> "$GITHUB_OUTPUT" ;;
+            tlc) echo "prefix=THE_LAST_CLAUSE"   >> "$GITHUB_OUTPUT"; echo "channel_id=UCUVHRlp26j2gN_W9wgoQAxw" >> "$GITHUB_OUTPUT"; echo "channel_title=The Last Clause" >> "$GITHUB_OUTPUT"; echo "production_id=TLC-NS-20261229-ARBITRATION-OPT-OUT" >> "$GITHUB_OUTPUT" ;;
+            rl)  echo "prefix=RIVAL_LINES"       >> "$GITHUB_OUTPUT"; echo "channel_id=UC7uEcy1so9PR5VfgV8VNgEQ" >> "$GITHUB_OUTPUT"; echo "channel_title=Rival lines"     >> "$GITHUB_OUTPUT"; echo "production_id=RL-NS-20261229-OFFSIDE-TRAP" >> "$GITHUB_OUTPUT" ;;
+            dl)  echo "prefix=DOPAMINE_LOOP"     >> "$GITHUB_OUTPUT"; echo "channel_id=UCAm_NDRhuU3hXa1fbTTT5dA" >> "$GITHUB_OUTPUT"; echo "channel_title=Dopamine Loop"   >> "$GITHUB_OUTPUT"; echo "production_id=DL-NS-20261229-VARIABLE-RATIO" >> "$GITHUB_OUTPUT" ;;
+            gm)  echo "prefix=GRAY_MATTER"       >> "$GITHUB_OUTPUT"; echo "channel_id=UChUSS02FiXyPSLgllxSEq_w" >> "$GITHUB_OUTPUT"; echo "channel_title=The Grey Matter" >> "$GITHUB_OUTPUT"; echo "production_id=GM-NS-20261229-REFLEX-ARC" >> "$GITHUB_OUTPUT" ;;
+            rsf) echo "prefix=RED_SPACE_FACTS"   >> "$GITHUB_OUTPUT"; echo "channel_id=UCfqnJ0Ssp8XMbFbpxsSR-JA" >> "$GITHUB_OUTPUT"; echo "channel_title=Red Space Facts" >> "$GITHUB_OUTPUT"; echo "production_id=RSF-NS-20261229-OLYMPUS-MONS" >> "$GITHUB_OUTPUT" ;;
+            mvl) echo "prefix=MARVEL"            >> "$GITHUB_OUTPUT"; echo "channel_id=UCBdsNgcXAUYPI1nBg-4nt4g" >> "$GITHUB_OUTPUT"; echo "channel_title=betrayed"        >> "$GITHUB_OUTPUT"; echo "production_id=MVL-NS-20261229-MJOLNIR-WORTHY" >> "$GITHUB_OUTPUT" ;;
+            *) echo "unknown item" >&2; exit 1 ;;
+          esac
+
+      - name: Download exact render and independent QA artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p render qa
+          gh run download "$RENDER_RUN" -R "$GH_REPO" -n "new-short-${{ matrix.item }}-${RENDER_RUN}" -D render
+          gh run download "$QA_RUN" -R "$GH_REPO" -n "independent-qa-${{ matrix.item }}-${QA_RUN}" -D qa
+          find render qa -maxdepth 2 -type f | sort
+
+      - name: Upload privately and verify readback
+        env:
+          ITEM: ${{ matrix.item }}
+          CRED_PREFIX: CRED_${{ steps.target.outputs.prefix }}
+          EXPECTED_CHANNEL_ID: ${{ steps.target.outputs.channel_id }}
+          EXPECTED_CHANNEL_TITLE: ${{ steps.target.outputs.channel_title }}
+          EXPECTED_PRODUCTION_ID: ${{ steps.target.outputs.production_id }}
+        run: |
+          set -euo pipefail
+          RDIR=$(dirname "$(find render -name '*.mp4' ! -name '*seg*' ! -name 'video_silent*' | head -n 1)")
+          QDIR=$(dirname "$(find qa -name 'qa.json' | head -n 1)")
+          node scripts/new-shorts/upload_private_verified.mjs "$RDIR" "$QDIR" "delivery/new-shorts/2026-12-29/${{ matrix.item }}/script.json" "upload-report-${{ matrix.item }}.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-upload-${{ matrix.item }}-${{ github.run_id }}
+          path: upload-report-${{ matrix.item }}.json
