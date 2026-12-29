@@ -1,0 +1,26 @@
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:SG;src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JBM;src:url(fonts/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+html,body{margin:0;background:#F1F3F5;width:1080px;height:1920px;overflow:hidden}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#F7F8F9,#E9ECEF);font-family:SG,sans-serif;color:#111827}
+#stage{position:absolute;inset:0;perspective:2400px;perspective-origin:540px 800px}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0;
+ --x:0;--y:0;--z:0;--s:1;--rx:0;--ry:0;--rz:0;
+ transform:translate3d(540px,800px,0) scale3d(var(--s),var(--s),var(--s)) rotateX(calc(var(--rx)*1deg)) rotateY(calc(var(--ry)*1deg)) rotateZ(calc(var(--rz)*1deg)) translate3d(calc(var(--x)*-1px),calc(var(--y)*-1px),calc(var(--z)*-1px))}
+#world>*,.abs{position:absolute}
+.g3{transform-style:preserve-3d}
+.page{background:#fff;box-shadow:0 40px 120px rgba(17,24,39,.20),0 0 0 3px #D9DEE4}
+.page>img{position:absolute;left:0;top:0;width:100%;display:block}
+.mk{position:absolute;background:#0E7490;opacity:.27;mix-blend-mode:multiply;transform-origin:0 50%;transform:scaleX(0)}
+.sheet{position:absolute;background:#fff;box-shadow:0 14px 40px rgba(17,24,39,.18),0 0 0 2px #D9DEE4;border-radius:4px}
+.ln{position:absolute;height:14px;border-radius:7px;background:#CBD2DA}
+.ln.h{height:26px;border-radius:8px;background:#6B7684}
+.ord{position:absolute;background:#0E7490;border-radius:8px;transform-origin:0 50%}
+.tab{position:absolute;background:#0E7490;color:#fff;font-weight:700;border-radius:12px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#cur{width:92px;height:120px;filter:drop-shadow(0 8px 10px rgba(17,24,39,.35))}
+#hud{position:absolute;inset:0;pointer-events:none}
+.cap{position:absolute;left:90px;right:90px;top:1352px;display:flex;justify-content:center;visibility:hidden}
+.cap>div{background:#fff;border-radius:22px;padding:18px 34px 22px;font-weight:700;font-size:62px;line-height:1.1;letter-spacing:-.015em;text-align:center;box-shadow:0 12px 40px rgba(17,24,39,.20)}
+.cap span{color:#111827}
+.tag{position:absolute;left:72px;top:216px;background:#111827;color:#fff;font:500 30px JBM,monospace;padding:14px 20px;border-radius:10px;visibility:hidden;white-space:nowrap}
+#count{position:absolute;left:72px;top:300px;font-weight:700;font-size:250px;line-height:1;letter-spacing:-.05em;color:#0E7490;visibility:hidden}

@@ -1,6 +1,7 @@
 set -x
 O=$1; H=$(cd "$(dirname "$0")" && pwd)
-(cd /tmp/pw && node shots.mjs $O/shots)
+(cd /tmp/pw && ONLY=$CAPTURE_ONLY node shots.mjs $O/shots)
+if [ "$CAPTURE_ONLY" = hero ]; then sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1; for f in $O/shots/*.png; do ffmpeg -v error -y -i $f -q:v 2 ${f%.png}.jpg && rm $f; done; exit 0; fi
 mkdir -p $O/music; for t in "Investigations" "Cipher" "Lightless%20Dawn" "Deep%20Haze" "Hidden%20Agenda" "Echoes%20of%20Time" "Spy%20Glass" "Ether%20Vox" "Decisions"; do
  curl -sSfL -m 40 -o "$O/music/${t//%20/_}.mp3" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/$t.mp3" || true; done
 curl -sSL -m 30 -o $O/music/licence.html "https://incompetech.com/music/royalty-free/licenses/" || true

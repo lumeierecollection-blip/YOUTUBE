@@ -11,13 +11,14 @@ const white = (g) => g.evaluate(() => { const L = [...document.querySelectorAll(
   // one box per printed line: small glyph boxes inside a line are merged into it
   const out = []; for (const l of Object.values(m).sort((a, b) => a[1] - b[1])) { const p = out.at(-1); if (p && l[1] < p[3] - 6) { p[0] = Math.min(p[0], l[0]); p[1] = Math.min(p[1], l[1]); p[2] = Math.max(p[2], l[2]); p[3] = Math.max(p[3], l[3]); } else out.push(l); } return out; });
 // hero
-{ const g = await open("https://arxiv.org/html/2506.11111v1"); const L = await white(g); const y0 = Math.max(0, L[0][1] - 420); await g.setViewportSize({ width: W, height: 1500 }); await g.evaluate((y) => scrollTo(0, y), y0); await g.waitForTimeout(700);
+{ const g = await open("https://arxiv.org/html/2505.16211v1", "html,body{overflow-x:hidden!important}"); const L = await white(g); const y0 = Math.max(0, L[0][1] - 420); await g.setViewportSize({ width: W, height: 1500 }); await g.evaluate((y) => scrollTo(0, y), y0); await g.waitForTimeout(700);
   const L2 = await white(g); const y = await g.evaluate(() => scrollY); const loc = L2.map((l) => [l[0], l[1] - y, l[2], l[3] - y].map((v) => +v.toFixed(1)));
   await g.mouse.move(5, 5); await g.screenshot({ path: `${out}/hero.png` });
   const box = { x: 0, y: Math.floor(loc[0][1] - 10), width: W, height: Math.ceil(loc.at(-1)[3] - loc[0][1] + 20) }; J.hero = { lines: loc, box, frames: 0, at: [] };
   await g.mouse.move(loc[0][0] + 1, loc[0][1] + 6); await g.mouse.down(); let n = 0;
   for (const l of loc) for (let k = 1; k <= 4; k++) { const x = l[0] + (l[2] - l[0] - 1) * k / 4; await g.mouse.move(x, (l[1] + l[3]) / 2); await g.screenshot({ path: `${out}/sel-${String(n).padStart(3, "0")}.jpg`, type: "jpeg", quality: 90, clip: box }); J.hero.at.push([+x.toFixed(1), +((l[1] + l[3]) / 2).toFixed(1)]); n++; }
   J.hero.frames = n; await g.screenshot({ path: `${out}/hero-sel.png` }); await g.mouse.up(); }
+if (process.env.ONLY === "hero") { fs.writeFileSync(`${out}/hero.json`, JSON.stringify(J.hero)); console.log(JSON.stringify(J.hero).slice(0, 1500)); await b.close(); process.exit(0); }
 // wall
 J.wall = [];
 for (const id of "2506.13901v1 2505.11718v1 2506.01324v1 2406.17241v3 2408.13940v3 2506.03074v1 2502.19918v2 2505.15075v1 2506.00418v1 2407.16803v3 2505.16211v1".split(" ")) try {

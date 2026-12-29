@@ -18,7 +18,8 @@ jobs:
       - run: |
           pip install -q pymupdf numpy pillow
           mkdir -p /tmp/pw && cp platform/seven/e8-ait/capture/*.mjs /tmp/pw/ && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright && npx playwright install --with-deps chromium >/dev/null 2>&1
-      - run: bash platform/seven/e8-ait/capture/run.sh "$PWD/out"
+      - env: { CAPTURE_ONLY: hero }   # hero = only the opening page again; empty = everything
+        run: bash platform/seven/e8-ait/capture/run.sh "$PWD/out"
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
