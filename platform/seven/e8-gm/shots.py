@@ -26,7 +26,7 @@ FACE = ["skin", "hair", "brows", "eye", "cornea", "lashes", "shirt"]; BR = ["b_"
 
 def reset():
     W.show(FACE, True, True); W.show(BR, False)
-    for m in ("skin", "hair", "brows"): W.setv(m, "edge", 60)
+    for m in ("skin", "hair"): W.setv(m, "edge", 60)
     W.setv("skin", "scan", 0); W.setv("shirt", "fade", 0)
     for m in ("cortexL", "cortexR", "cereb", "stem", "nerve", "coll"): W.setv(m, "glass", 0)
     for m in ("cortexL", "cortexR"): W.setv(m, "fef", 0); W.setv(m, "v1", 0); W.setv(m, "w", 0)
@@ -34,8 +34,8 @@ def reset():
     W.setv("flow", "amount", 0)
     for m in W.MUS: W.setv(m, "hot", 0)
 def glass(t, k=1.0):
-    W.show(BR, True); W.show(["lashes"], k < .5)
-    for m in ("skin", "hair", "brows"): W.setv(m, "edge", lerp(15.5, -13, k))
+    W.show(BR, True); W.show(["lashes", "brows"], k < .85)
+    for m in ("skin", "hair"): W.setv(m, "edge", lerp(15.5, -13, k))
     W.setv("skin", "scan", 1 if 0 < k < 1 else 0); W.setv("shirt", "fade", smooth(.0, .45, k)); W.show(["shirt"], k < .5)
 def pov(): W.show(FACE, None, False)
 

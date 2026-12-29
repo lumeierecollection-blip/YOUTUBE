@@ -56,7 +56,14 @@ class N:
     def attr(s, name): return s.n("Attribute", {"attribute_name": name})
     def pos(s): return s.n("NewGeometry").outputs["Position"]
 
-def setv(mat, node, v): MAT[mat].node_tree.nodes[node].outputs[0].default_value = float(v)
+# wanted values are collected and only real changes reach Blender, so unchanged geometry and shaders are not rebuilt between frames
+PV, PS, DONE = {}, {}, {}
+def setv(mat, node, v): PV[(mat, node)] = round(float(v), 5)
+def flush():
+    for (m, n), v in PV.items():
+        if DONE.get((m, n)) != v: MAT[m].node_tree.nodes[n].outputs[0].default_value = v; DONE[(m, n)] = v
+    for (n, k), v in PS.items():
+        if DONE.get((n, k, "o")) != v: setattr(OBJ[n], k, v); DONE[(n, k, "o")] = v
 
 def simple(name, col, rough=.5, metal=0, coat=0, emit=0, sss=0):
     g = N(name); b = g.n("BsdfPrincipled", Base_Color=col, Roughness=rough, Metallic=metal, Coat_Weight=coat, Emission_Color=col, Emission_Strength=emit, Subsurface_Weight=sss)
@@ -113,12 +120,12 @@ def person(D):
     o = sub("shirt", f[fs], MAT["shirt"], vs + nrm * .42); mo = o.modifiers.new("s", "SMOOTH"); mo.iterations = 25; mo.factor = .5
     so = o.modifiers.new("t", "SOLIDIFY"); so.thickness = .28; so.offset = 1
     # hair and brows (sculpted), strand bump
-    for nm, colr in (("hair", (.032, .016, .010)), ("brows", (.030, .015, .010))):
+    for nm, colr in (("hair", (.045, .022, .013)),):
         g = N(nm); P = g.pos(); wv = g.n("TexNoise", Vector=g.n("Mapping", Vector=P, Scale=(9, 1.2, 2.2)), Scale=1.2, Detail=6).outputs[0]
         b = g.n("BsdfPrincipled", Base_Color=g.mix(g.rng(wv, .35, .7), colr, tuple(3.2 * q for q in colr)), Roughness=.42, Coat_Weight=.15, Normal=g.n("Bump", Strength=.45, Distance=.05, Height=wv))
         edge = g.val("edge", 40.0); yy = g.n("SeparateXYZ", Vector=P).outputs[1]
         g.done(xray(g, b, g.rng(g.math("SUBTRACT", yy, edge), -.6, .6), rim=.35, body=.0)); mesh(nm, D[nm + "_v"], D[nm + "_f"], MAT[nm])
-    eyes(); lashes(v)
+    eyes(); lashes(v); eyebrows(D["brows_v"].astype("f8"), v)
 
 def eyes():
     # eyeball: UV sphere with a corneal cap; colour from the angle to the visual axis (-y in object space)
@@ -134,11 +141,11 @@ def eyes():
     r2 = g.n("VectorMath", {"operation": "LENGTH"}, i0=g.n("CombineXYZ", X=s.outputs[0], Z=s.outputs[2])).outputs["Value"]
     ang = g.math("ARCTAN2", s.outputs[2], s.outputs[0]); q = g.math("DIVIDE", r2, ER * math.sin(ir)); fr = g.math("LESS_THAN", s.outputs[1], 0.0)
     fib = g.n("TexNoise", Vector=g.n("CombineXYZ", X=g.math("MULTIPLY", g.math("SINE", ang), 7.0), Y=g.math("MULTIPLY", g.math("COSINE", ang), 7.0), Z=g.math("MULTIPLY", q, .9)), Scale=2.6, Detail=5).outputs[0]
-    iris = g.mix(g.rng(fib, .38, .66), (.035, .10, .075), (.30, .42, .24)); iris = g.mix(g.rng(q, .62, .42), iris, (.36, .20, .06))
+    iris = g.mix(g.rng(fib, .38, .66), (.07, .19, .15), (.52, .68, .42)); iris = g.mix(g.rng(q, .62, .42), iris, (.52, .30, .09))
     iris = g.mix(g.rng(q, .80, .98), iris, (.008, .014, .014))
     pupil = g.val("pupil", .36); iris = g.mix(g.math("LESS_THAN", q, pupil), iris, (.001, .001, .001))
     vein = g.n("TexNoise", Vector=O, Scale=3.2, Detail=8, Distortion=1.8).outputs[0]; vw = g.math("MULTIPLY", g.rng(g.math("ABSOLUTE", g.math("SUBTRACT", vein, .5)), .0, .022, 1, 0), g.rng(q, 1.25, 2.2, 0, .5))
-    scl = g.mix(vw, g.mix(g.rng(q, 1.3, 2.4), (.80, .77, .74), (.72, .55, .50)), (.60, .10, .08))
+    scl = g.mix(vw, g.mix(g.rng(q, 1.3, 2.4), (.93, .90, .87), (.86, .70, .64)), (.60, .10, .08))
     col = g.mix(g.math("MULTIPLY", g.rng(q, 1.03, .96), fr), scl, iris)
     g.done(g.n("BsdfPrincipled", Base_Color=col, Roughness=.35, Subsurface_Weight=.12, Subsurface_Radius=(.6, .3, .2), Subsurface_Scale=.1, Specular_IOR_Level=.3))
     g = N("cornea"); fres = g.n("Fresnel", IOR=1.376).outputs[0]
@@ -155,22 +162,40 @@ def lashes(v):
     rng = np.random.default_rng(4); cu = bpy.data.curves.new("lashes", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .0135; cu.bevel_resolution = 1; cu.resolution_u = 4
     for k in "LR":
         c = np.array(EYE[k]); p = v - c; r = np.linalg.norm(p, axis=1); m = (r > 1.50) & (r < 1.70) & (p[:, 1] < -.55); q = p[m]
-        xs = np.linspace(-1.25, 1.25, 34); U = []; L = []
+        xs = np.linspace(-1.12, 1.18, 34); U = []; L = []
         for x in xs:
             b = np.sort(q[np.abs(q[:, 0] - x) < .06][:, 2])
             if len(b) < 4: U.append(np.nan); L.append(np.nan); continue
             i = np.argmax(np.diff(b)); L.append(b[i]); U.append(b[i + 1])
-        U, L = np.array(U), np.array(L); ok = ~np.isnan(U) & (U - L > .12); xs, U, L = xs[ok], U[ok], L[ok]
+        U, L = np.array(U), np.array(L); ok = ~np.isnan(U) & (U - L > .30); xs, U, L = xs[ok], U[ok], L[ok]
         U = np.convolve(np.pad(U, 2, "edge"), np.ones(5) / 5, "valid"); L = np.convolve(np.pad(L, 2, "edge"), np.ones(5) / 5, "valid")
-        for up, E, n in ((1, U, 74), (0, L, 40)):
+        for up, E, n in ((1, U, 90), (0, L, 26)):
             for i in range(n):
                 x = rng.uniform(xs[0], xs[-1]); z = np.interp(x, xs, E); y = -math.sqrt(max(0, 1.60 ** 2 - x * x - z * z)) - .02
-                fx = (x - 0) / 1.3; ln = (.62 if up else .30) * rng.uniform(.7, 1.05) * (1 - .25 * abs(fx) ** 3)
+                fx = (x - 0) / 1.3; ln = (.60 if up else .20) * rng.uniform(.7, 1.05) * (1 - .25 * abs(fx) ** 3)
                 sp = cu.splines.new("BEZIER"); sp.bezier_points.add(2)
                 dirx = fx * .55 + rng.normal(0, .07); s = 1 if up else -1
                 pts = [(x, y, z), (x + dirx * ln * .45, y - ln * .62, z + s * ln * (.10 if up else .32)), (x + dirx * ln * .9, y - ln * .95, z + s * ln * (.55 if up else .62))]
                 for bp, pt, rad in zip(sp.bezier_points, pts, (1, .7, .12)): bp.co = tuple(c + np.array(pt)); bp.handle_left_type = bp.handle_right_type = "AUTO"; bp.radius = rad
     cu.materials.append(simple("lash", (.012, .008, .006), .5)); o = bpy.data.objects.new("lashes", cu); bpy.context.scene.collection.objects.link(o); OBJ["lashes"] = o
+
+def eyebrows(bv, sv):
+    """fine hairs rooted on the skin inside the brow outline of the model"""
+    from mathutils.kdtree import KDTree
+    rng = np.random.default_rng(9); m = (sv[:, 1] < 1.5) & (np.abs(sv[:, 2] - 2.2) < 2.2) & (np.abs(sv[:, 0]) < 6.5); F = sv[m]; kd = KDTree(len(F))
+    for i, p in enumerate(F): kd.insert((p[0], 0, p[2]), i)
+    kd.balance(); cu = bpy.data.curves.new("brows", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .017; cu.bevel_resolution = 1; cu.resolution_u = 3
+    def surf(x, z): return min(F[i][1] for (_, i, _) in kd.find_n((x, 0, z), 6))
+    for s in (-1, 1):
+        q = bv[bv[:, 0] * s > .3]; xs = np.abs(q[:, 0]); lo, hi = np.percentile(xs, 3), np.percentile(xs, 97)
+        for i in range(330):
+            u = rng.uniform(0, 1) ** .9; x = lo + (hi - lo) * u; b = q[np.abs(xs - x) < .22]
+            if len(b) < 3: continue
+            mid = np.median(b[:, 2]); hw = .27 * (1 - .75 * u ** 2.2) * min(1, .55 + u * 3); z = mid + rng.uniform(-hw, hw); L = rng.uniform(.42, .62) * (1 - .35 * u)
+            an = np.interp(u, [0, .25, .7, 1], [1.25, .55, .12, -.45]) - .5 * (z - mid) / .27 * (.3 + .4 * u) + rng.normal(0, .10); sp = cu.splines.new("BEZIER"); sp.bezier_points.add(2)
+            for bp, t, rad, lift in zip(sp.bezier_points, (0, .5, 1), (1, .8, .15), (-.01, .055, .05)):
+                xx, zz = x + math.cos(an) * L * t, z + math.sin(an) * L * t - .10 * t * t * L; bp.co = (s * xx, surf(s * xx, zz) - lift, zz); bp.handle_left_type = bp.handle_right_type = "AUTO"; bp.radius = rad
+    cu.materials.append(simple("browhair", (.035, .018, .011), .5)); o = bpy.data.objects.new("brows", cu); bpy.context.scene.collection.objects.link(o); OBJ["brows"] = o
 
 # ------------------------------------------------------------------ brain
 FEF = {"L": Vector((3.5, 5.9, 8.3)), "R": Vector((-3.6, 5.9, 8.3))}
@@ -315,7 +340,9 @@ def clock():
     set_clock(0)
 def set_clock(sec):
     # viewed from +y, clockwise = towards -x ... the wall faces +y, so screen-right is -x
-    for n, a in (("h_hour", 10 * 30 + 9 * .5), ("h_min", 9 * 6 + sec * .1), ("h_sec", sec * 6)): OBJ[n].rotation_euler = (0, -math.radians(a), 0)
+    for n, a in (("h_hour", 10 * 30 + 9 * .5), ("h_min", 9 * 6), ("h_sec", sec * 6)):
+        r = (0, -math.radians(a), 0)
+        if abs(OBJ[n].rotation_euler[1] - r[1]) > 1e-5: OBJ[n].rotation_euler = r
 
 # ------------------------------------------------------------------ light, camera, render
 def lights():
@@ -325,10 +352,10 @@ def lights():
         if sy: l.shape = "RECTANGLE"; l.size_y = sy
         o = bpy.data.objects.new(n, l); sc.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); OBJ[n] = o; o.visible_camera = False
         return o
-    area("key", (46, -38, 40), (0, -2, -1), 26, 9000 * 1.7, (1, .93, .84)); area("fill", (-55, -36, 8), (0, -2, -3), 40, 5200, (.80, .92, 1.0))
+    area("front", (0, -43, 30), (0, -2, -1), 34, 9000, (1, .97, .93), 8); area("key", (46, -38, 40), (0, -2, -1), 26, 15000, (1, .93, .84)); area("fill", (-55, -36, 8), (0, -2, -3), 40, 5200, (.80, .92, 1.0))
     area("rim", (-60, 70, 60), (0, 5, 3), 40, 26000, (1, .72, .45)); area("rim2", (80, 60, 40), (0, 6, 2), 40, 9000, (.5, .85, 1.0)); area("top", (0, 40, 104), (0, 20, 0), 120, 60000, (1, .95, .88))
     area("ckl", (75, -5, 60), tuple(CLOCK), 30, 9000, (1, .94, .86))
-    for n in ("key", "fill", "rim", "rim2", "ckl"): OBJ[n].visible_glossy = n in ("key", "fill")
+    for n in ("front", "key", "fill", "rim", "rim2", "ckl"): OBJ[n].visible_glossy = n in ("front", "key", "fill")
 
 def camera():
     c = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); bpy.context.scene.collection.objects.link(c); bpy.context.scene.camera = c; OBJ["cam"] = c
@@ -341,13 +368,17 @@ def look(pos, tgt, lens, fstop=0, focus=None, roll=0.0):
 def show(names_prefix, vis, cam=None):
     for n, o in OBJ.items():
         if any(n.startswith(p) for p in names_prefix):
-            if vis is not None: o.hide_render = not vis
-            if cam is not None: o.visible_camera = cam
+            if vis is not None: PS[(n, "hide_render")] = not vis
+            if cam is not None: PS[(n, "visible_camera")] = cam
 
 def build(npz, res=(1080, 1920), scale=1.0, spp=32):
     bpy.ops.wm.read_factory_settings(use_empty=True); OBJ.clear(); MAT.clear(); D = np.load(npz)
-    room(); person(D); brain(D); lights(); camera()
+    PV.clear(); PS.clear(); DONE.clear(); room(); person(D); brain(D); lights(); camera()
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in list(OBJ.values()):
+        if o.type == "MESH" and o.modifiers: m = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = m
+        if o.type in ("MESH", "CURVE") and not o.name.startswith(("eye", "cornea", "h_sec")): o.cycles.use_motion_blur = False
     sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .05; sc.cycles.adaptive_min_samples = 8; sc.cycles.use_denoising = True
     sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 24; sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounces = 3; sc.cycles.use_fast_gi = True; sc.cycles.fast_gi_method = "REPLACE"; sc.cycles.ao_bounces_render = 1; sc.cycles.use_light_tree = True; sc.cycles.sample_clamp_indirect = 4; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
     r.resolution_x, r.resolution_y = res; r.resolution_percentage = int(100 * scale); r.film_transparent = False; r.use_persistent_data = True; r.image_settings.file_format = "PNG"; r.image_settings.compression = 20; r.fps = 30
-    sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = 0
+    sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .55

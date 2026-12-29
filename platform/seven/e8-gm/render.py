@@ -28,6 +28,7 @@ for f in fr:
             prev = cam.rotation_quaternion.copy()
             cam.keyframe_insert("location", frame=100 + k); cam.keyframe_insert("rotation_quaternion", frame=100 + k)
             for o in mov[1:]: o.keyframe_insert("rotation_euler", frame=100 + k)
+        W.flush()
         for o in mov:
             for ac in ([o.animation_data.action] if o.animation_data else []):
                 for lay in ac.layers:
