@@ -20,7 +20,7 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
-        run: set -o pipefail; python platform/seven/e8-tlc/voice.py out Charon Algieba 2>&1 | tee log.txt; mkdir -p out; cp log.txt out/
+        run: set -o pipefail; python platform/seven/e8-tlc/voice.py out Charon:a Charon:b Iapetus 2>&1 | tee log.txt; mkdir -p out; cp log.txt out/
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: mkdir -p out; bash platform/seven/seal.sh out sealed voice && bash platform/seven/publish-data.sh sealed "eight/tlc/$GITHUB_RUN_ID" "e8 tlc voice (sealed)"

@@ -4,7 +4,7 @@ sys.path.insert(0,'src/utils'); import tts_gemini as T
 O=pathlib.Path(sys.argv[1]);O.mkdir(parents=True,exist_ok=True)
 text=open('platform/seven/e8-tlc/narration.txt').read().strip()
 STYLE=open('platform/seven/e8-tlc/style.txt').read().strip()
-os.environ.setdefault('TTS_PAUSE_TRIM','0.5')
+os.environ.setdefault('TTS_PAUSE_TRIM','0.3')
 ok=0
 for v in sys.argv[2:]:
     try:
