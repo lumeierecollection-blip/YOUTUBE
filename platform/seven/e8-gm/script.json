@@ -1,15 +1,44 @@
 {
- "production_id": "E8-GM", "channel": "gray-matter", "slug": "gm",
+ "production_id": "E8-GM",
+ "channel": "gray-matter",
+ "slug": "gm",
  "topic": "Why you cannot see your own eyes move in a mirror (saccadic suppression and chronostasis)",
  "sentences": [
-  {"id":"s1","text":"Your eyes jump about three times a second, and you never see it."},
-  {"id":"s2","text":"In a mirror, look from one eye to the other."},
-  {"id":"s3","text":"A friend sees them jump. You don't."},
-  {"id":"s4","text":"The order runs from your frontal eye fields to the brainstem."},
-  {"id":"s5","text":"Your eyes snap across in a few hundredths of a second."},
-  {"id":"s6","text":"That should smear the room. But mid-jump, your visual system turns its sensitivity down."},
-  {"id":"s7","text":"Then your brain stretches the next image back over the gap."},
-  {"id":"s8","text":"So a clock's first tick can seem frozen."},
-  {"id":"s9","text":"Go on. Try to catch them."}
+  {
+   "id": "s1",
+   "text": "Your eyes jump about three times a second, and you never see it."
+  },
+  {
+   "id": "s2",
+   "text": "In a mirror, look from one eye to the other."
+  },
+  {
+   "id": "s3",
+   "text": "A friend sees them jump. You don't."
+  },
+  {
+   "id": "s4",
+   "text": "The order runs from your frontal eye fields to the brainstem."
+  },
+  {
+   "id": "s5",
+   "text": "Your eyes snap across in hundredths of a second."
+  },
+  {
+   "id": "s6",
+   "text": "The room should smear. But mid-jump, your visual system turns its sensitivity down."
+  },
+  {
+   "id": "s7",
+   "text": "Then your brain stretches the next image back over the gap."
+  },
+  {
+   "id": "s8",
+   "text": "So a clock's first tick can seem frozen."
+  },
+  {
+   "id": "s9",
+   "text": "Now try to catch them."
+  }
  ]
 }
