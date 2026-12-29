@@ -1,0 +1,11 @@
+[
+ {"id":"icml","url":"https://blog.icml.cc/2026/03/18/on-violations-of-llm-review-policies/","find":["On Violations of LLM Review Policies","497","795 reviews","506 unique","hidden instructions","two specific phrases","170,000 phrases","No LLM use allowed","visible only to an LLM","manually verified"],"maxh":6000},
+ {"id":"icml2","url":"https://blog.icml.cc/2026/03/18/","find":["On Violations of LLM Review Policies","497","506","hidden instructions","170,000"],"maxh":6000},
+ {"id":"techcrunch","url":"https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts/","find":["17","14 academic institutions","white text"],"maxh":3000},
+ {"id":"lin","url":"https://arxiv.org/abs/2507.06185","find":["Hidden Prompts in Manuscripts Exploit AI-Assisted Peer Review","18 academic manuscripts"],"maxh":1600},
+ {"id":"abs1","url":"https://arxiv.org/abs/2505.22998v1","find":[],"maxh":1600},
+ {"id":"abs2","url":"https://arxiv.org/abs/2506.01324v1","find":[],"maxh":1600},
+ {"id":"abs3","url":"https://arxiv.org/abs/2505.15075v1","find":[],"maxh":1600},
+ {"id":"icmlhome","url":"https://icml.cc/Conferences/2026","find":[],"maxh":1600},
+ {"id":"icmlpolicy","url":"https://icml.cc/Conferences/2026/LLM-Policy","find":["Policy A"],"maxh":3000}
+]

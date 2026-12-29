@@ -1,0 +1,26 @@
+name: seven-e8-ait-capture
+# Real captures for the AI Tested Short (2026-12-29): public PDFs and pages only. No credentials, no upload. Sealed outputs.
+on:
+  push:
+    branches: [seven/e8-ait]
+    paths: ['platform/seven/e8-ait/capture/**', '.github/workflows/seven-e8-ait-capture.yml']
+permissions: { contents: write }
+concurrency: { group: seven-e8-ait-capture, cancel-in-progress: true }
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          pip install -q pymupdf numpy pillow
+          mkdir -p /tmp/pw && cp platform/seven/e8-ait/capture/*.mjs /tmp/pw/ && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - run: bash platform/seven/e8-ait/capture/run.sh "$PWD/out"
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          du -sh out; bash platform/seven/seal.sh out sealed capture
+          bash platform/seven/publish-data.sh sealed "eight/ait/$GITHUB_RUN_ID" "eight ait capture $GITHUB_RUN_ID (sealed)"
