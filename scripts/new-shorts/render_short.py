@@ -1,4 +1,4 @@
-import json, os, subprocess, sys, textwrap
+import json, os, subprocess, sys, textwrap, time
 
 # Usage: python3 scripts/new-shorts/render_short.py <script.json> <outdir>
 script_path=sys.argv[1]
@@ -15,13 +15,31 @@ rate=os.environ.get('TTS_RATE','+0%')
 parts=[]
 for i,txt in enumerate(sentences):
     p=os.path.join(outdir,f'v{i:02d}.mp3')
-    cmd=['edge-tts','--voice',voice,'--rate',rate,'--text',txt,'--write-media',p]
-    print('TTS',i)
-    subprocess.check_call(cmd)
+    ok=False
+    for attempt in range(4):
+        try:
+            cmd=['edge-tts','--voice',voice,'--rate',rate,'--text',txt,'--write-media',p]
+            print('TTS',i,'attempt',attempt+1)
+            subprocess.check_call(cmd)
+            if os.path.exists(p) and os.path.getsize(p)>1000:
+                ok=True; break
+        except Exception as e:
+            print('edge-tts failed',e)
+        # fallback to gtts
+        try:
+            from gtts import gTTS
+            gTTS(txt, lang='en').save(p)
+            if os.path.exists(p) and os.path.getsize(p)>1000:
+                ok=True; break
+        except Exception as e:
+            print('gtts failed',e)
+        time.sleep(2+attempt*2)
+    if not ok:
+        raise SystemExit(f'TTS failed for sentence {i}')
     parts.append(p)
 listf=os.path.join(outdir,'list.txt')
 with open(listf,'w') as f:
-    for p in parts: f.write("file '"+os.path.abspath(p).replace("'","'\\''")+"'\n")
+    for p in parts: f.write("file '"+os.path.abspath(p).replace("'","'\''")+"'\n")
 voice_mp3=os.path.join(outdir,'voice.mp3')
 subprocess.check_call(['ffmpeg','-y','-f','concat','-safe','0','-i',listf,'-c','copy',voice_mp3])
 probe=subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',voice_mp3]).decode().strip()
@@ -36,8 +54,7 @@ for p in parts:
     durs.append(max(0.2,d))
 
 def esc(t):
-    return t.replace('\\','\\\\').replace(':','\\:').replace("'", "'\\\\\\''").replace('%','\\%').replace('\n','\\n')
-
+    return t.replace('\','\\').replace(':','\:').replace("'", "'\\\''").replace('%','\%').replace('\n',' ')
 slides=[]
 for i,(line,d) in enumerate(zip(sentences,durs)):
     img=os.path.join(outdir,f'slide{i:02d}.png')
@@ -57,7 +74,7 @@ with open(seglist,'w') as f:
     for i,(img,d) in enumerate(slides):
         seg=os.path.join(outdir,f'seg{i:02d}.mp4')
         subprocess.check_call(['ffmpeg','-y','-loop','1','-i',img,'-t',str(d),'-c:v','libx264','-pix_fmt','yuv420p','-r','30','-vf',f'scale={W}:{H},format=yuv420p',seg])
-        f.write("file '"+os.path.abspath(seg).replace("'","'\\''")+"'\n")
+        f.write("file '"+os.path.abspath(seg).replace("'","'\''")+"'\n")
 video_silent=os.path.join(outdir,'video_silent.mp4')
 subprocess.check_call(['ffmpeg','-y','-f','concat','-safe','0','-i',seglist,'-c','copy',video_silent])
 out_mp4=os.path.join(outdir,f"{prod}-{slug}.mp4")
