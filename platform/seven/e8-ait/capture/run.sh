@@ -1,4 +1,8 @@
 set -x
 O=$1; H=$(cd "$(dirname "$0")" && pwd)
-python3 $H/probe.py $O/pdf
-(cd /tmp/pw && node pages.mjs $O/pages $H/pages.json)
+(cd /tmp/pw && node html.mjs $O/html)
+mkdir -p $O/music; for t in "Investigations" "Cipher" "Lightless%20Dawn" "Deep%20Haze" "Hidden%20Agenda" "Private%20Reflection" "Echoes%20of%20Time" "Spy%20Glass" "Mystery%20Sax" "Perspectives" "Shadowlands%202%20-%20Bridge" "Digital%20Lemonade" "Ether%20Vox" "Backed%20Vibes%20Clean" "Decisions"; do
+ curl -sSfL -m 40 -o "$O/music/${t//%20/_}.mp3" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/$t.mp3" || true; done
+curl -sSL -m 30 -o $O/music/licence.html "https://incompetech.com/music/royalty-free/licenses/" || true
+mkdir -p $O/sfx; for u in 347/347544_5662401 344/344433_3278936 430/430978_8698658 351/351256_2247456; do curl -sSfL -m 30 -o "$O/sfx/$(basename $u).mp3" "https://cdn.freesound.org/previews/$u-hq.mp3" || true; done
+ls -la $O/music $O/sfx
