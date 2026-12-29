@@ -44,8 +44,8 @@ class M:   # tiny node helper
 
 def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    sc = bpy.context.scene; sc.render.engine = "CYCLES"; c = sc.cycles; c.device = "CPU"; c.samples = a.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .03
-    c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 5; c.transparent_max_bounces = 24; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
+    sc = bpy.context.scene; sc.render.engine = "CYCLES"; c = sc.cycles; c.device = "CPU"; c.samples = a.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .05; c.adaptive_min_samples = 6
+    c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.max_bounces = 4; c.transparent_max_bounces = 24; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4
     r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage, r.fps = R.W, R.H, a.scale, R.FPS; r.use_persistent_data = True
     r.use_motion_blur = True; r.motion_blur_shutter = .4; r.image_settings.file_format = "PNG"; r.image_settings.color_depth = "8"; r.image_settings.compression = 40
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.frame_start, sc.frame_end = 0, T.n

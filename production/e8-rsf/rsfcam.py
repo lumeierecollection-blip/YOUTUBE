@@ -1,5 +1,5 @@
 """Shared timeline, cameras and geometry (pure numpy). Used by scene.py (Blender) and overlay.py, so labels are projected, never hand-placed.
-Numbers: NSSDCA Saturn/Moon/Saturnian satellite fact sheets, PDS Rings Node (A ring outer edge), SOLSYS moon catalog (Enceladus, Rhea, Titan orbits)."""
+Numbers: NSSDCA Saturn/Moon/Saturnian satellite fact sheets, PDS Rings Node (A ring outer edge); agrees with the SOLSYS moon catalog."""
 import json, math
 import numpy as np
 W, H, FPS = 1080, 1920, 30
