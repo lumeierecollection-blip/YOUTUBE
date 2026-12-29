@@ -347,7 +347,7 @@ def show(names_prefix, vis, cam=None):
 def build(npz, res=(1080, 1920), scale=1.0, spp=32):
     bpy.ops.wm.read_factory_settings(use_empty=True); OBJ.clear(); MAT.clear(); D = np.load(npz)
     room(); person(D); brain(D); lights(); camera()
-    sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .02; sc.cycles.use_denoising = True
-    sc.cycles.max_bounces = 7; sc.cycles.transparent_max_bounces = 40; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 4; sc.cycles.sample_clamp_indirect = 4; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+    sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; sc.cycles.samples = spp; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .05; sc.cycles.adaptive_min_samples = 8; sc.cycles.use_denoising = True
+    sc.cycles.max_bounces = 4; sc.cycles.transparent_max_bounces = 24; sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounces = 3; sc.cycles.use_fast_gi = True; sc.cycles.fast_gi_method = "REPLACE"; sc.cycles.ao_bounces_render = 1; sc.cycles.use_light_tree = True; sc.cycles.sample_clamp_indirect = 4; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
     r.resolution_x, r.resolution_y = res; r.resolution_percentage = int(100 * scale); r.film_transparent = False; r.use_persistent_data = True; r.image_settings.file_format = "PNG"; r.image_settings.compression = 20; r.fps = 30
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = 0

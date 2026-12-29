@@ -30,9 +30,6 @@ jobs:
       - name: Seal
         if: always()
         run: bash platform/seven/seal.sh out sealed voice
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: sealed-voice, path: sealed, retention-days: 3 }
       - name: Publish
         if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
@@ -66,12 +63,12 @@ jobs:
       - uses: actions/cache/restore@v4
         with: { path: parts, key: "e8-gm-parts-${{ hashFiles('platform/seven/e8-gm/prep.py') }}", fail-on-cache-miss: true }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null && pip install -q bpy==5.3.1 numpy
-      - run: |
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
           T=$(sed -n "$((${{ matrix.part }} + 1))p" "$E/draft.txt"); [ -n "$T" ] || exit 0
           python3 "$E/render.py" --npz parts/parts.npz --out out --times "$T" --scale "$(sed -n 9p "$E/draft.txt")" --spp "$(sed -n 10p "$E/draft.txt")" 2>&1 | grep -vE "Deprecat|use_nodes|Saved|\| Render|^$"
           bash platform/seven/seal.sh out sealed "draft${{ matrix.part }}"
-      - uses: actions/upload-artifact@v4
-        with: { name: "sealed-draft${{ matrix.part }}", path: sealed, retention-days: 3 }
+          DATA_BRANCH=seven/e8-gm-data bash platform/seven/publish-data.sh sealed "$GITHUB_RUN_ID" "sealed gm drafts"
   frames:
     if: contains(github.event.head_commit.message, '[render]')
     needs: prep
@@ -89,3 +86,72 @@ jobs:
       # frames stay inside Actions (branch-scoped cache, not a public artifact)
       - uses: actions/cache/save@v4
         with: { path: "frames${{ matrix.part }}", key: "e8-gm-frames-${{ github.run_id }}-${{ matrix.part }}" }
+  finish:
+    if: contains(github.event.head_commit.message, '[render]')
+    needs: frames
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow fonttools brotli
+      - name: Collect the frames of all parts
+        uses: actions/cache/restore@v4
+        with: { path: frames0, key: "e8-gm-frames-${{ github.run_id }}-0", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames1, key: "e8-gm-frames-${{ github.run_id }}-1", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames2, key: "e8-gm-frames-${{ github.run_id }}-2", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames3, key: "e8-gm-frames-${{ github.run_id }}-3", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames4, key: "e8-gm-frames-${{ github.run_id }}-4", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames5, key: "e8-gm-frames-${{ github.run_id }}-5", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames6, key: "e8-gm-frames-${{ github.run_id }}-6", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames7, key: "e8-gm-frames-${{ github.run_id }}-7", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames8, key: "e8-gm-frames-${{ github.run_id }}-8", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames9, key: "e8-gm-frames-${{ github.run_id }}-9", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames10, key: "e8-gm-frames-${{ github.run_id }}-10", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames11, key: "e8-gm-frames-${{ github.run_id }}-11", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames12, key: "e8-gm-frames-${{ github.run_id }}-12", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames13, key: "e8-gm-frames-${{ github.run_id }}-13", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames14, key: "e8-gm-frames-${{ github.run_id }}-14", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames15, key: "e8-gm-frames-${{ github.run_id }}-15", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames16, key: "e8-gm-frames-${{ github.run_id }}-16", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames17, key: "e8-gm-frames-${{ github.run_id }}-17", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames18, key: "e8-gm-frames-${{ github.run_id }}-18", fail-on-cache-miss: true }
+      - uses: actions/cache/restore@v4
+        with: { path: frames19, key: "e8-gm-frames-${{ github.run_id }}-19", fail-on-cache-miss: true }
+      - name: Interface layer, encode, picture QC
+        run: |
+          mkdir -p fr out fonts && mv frames* fr/
+          python3 -c "
+          from fontTools.ttLib import TTFont
+          for n in ('DMSans-700','DMSans-400','JetBrainsMono-700'):
+              f=TTFont(f'src/skills/remotion-render/public/fonts/{n}.woff2'); f.flavor=None; f.save(f'fonts/{n}.ttf')"
+          python3 "$E/compose.py" fr out fonts
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames:format=duration -of json out/silent.mp4 | tee out/probe.json
+          ffmpeg -hide_banner -i out/silent.mp4 -vf "blackdetect=d=0.05:pix_th=0.10,freezedetect=n=-60dB:d=0.5" -f null - 2>&1 | grep -E "black_start|freeze" | tee out/black-freeze.txt || true
+          ffmpeg -y -v error -i out/silent.mp4 -vf "fps=2,scale=216:384,tile=10x6:padding=4:color=white" -frames:v 1 -q:v 3 out/contact-sheet.jpg
+          mkdir -p seal/frames && cp out/silent.mp4 out/*.json out/*.txt out/contact-sheet.jpg seal/ && for i in $(seq 0 15 855); do f=$(printf %05d $i); [ -f out/c/$f.jpg ] && cp out/c/$f.jpg seal/frames/; done
+          cp fr/*/anchors_*.json seal/ ; bash platform/seven/seal.sh seal sealed picture
+      - name: Publish sealed
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          DATA_BRANCH=seven/e8-gm-data bash platform/seven/publish-data.sh sealed "$GITHUB_RUN_ID" "sealed gm picture"
+          bash platform/seven/publish-data.sh sealed "eight/gm/$GITHUB_RUN_ID" "eight gm picture run $GITHUB_RUN_ID (sealed)"

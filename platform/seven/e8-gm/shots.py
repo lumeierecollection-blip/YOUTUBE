@@ -51,7 +51,10 @@ def state(t, layer="full"):
     n, a, b = shot(t); u = (t - a); reset(); out = {"shutter": .5, "spp": 1.0}
     if n in "ABJ" or (n == "C" and layer == "bot"): pov()
     if n == "A":
-        y, p = steps(JA, t, .10); W.gaze(y, p, 1.5); z = lerp(150, 112, eio(0, b, t)); W.look(POVP + drift(t), Vector((0, 2 * MIRROR_Y, lerp(.1, -.9, eio(0, b, t)))) + drift(t, .5), z, 3.2, VE("L"), roll=.5 * math.sin(t))
+        y, p = steps(JA, t, .10); W.gaze(y, p, 1.5); m0 = C["macro"]
+        if t >= m0:   # punch in to one eye for "and you never see it"
+            W.look(POVP + drift(t), VE("R") + Vector((0, 0, -.1)) + drift(t, .3), lerp(300, 330, eio(m0, b, t)), 4, VE("R"), roll=1.5); return out
+        z = lerp(150, 112, eio(0, C["macro"], t)); W.look(POVP + drift(t), Vector((0, 2 * MIRROR_Y, lerp(.1, -.9, eio(0, C["macro"], t)))) + drift(t, .5), z, 3.2, VE("L"), roll=.5 * math.sin(t))
     elif n == "B":
         # look from one eye (its image) to the other: the jump itself is left out, exactly as the looker experiences it
         sw = C["other"]; y = -12 if t < sw else 12; W.gaze(y, 0, 1.5); c0 = -EYE["L"].x * .35; k = eio(sw - .02, sw + .55, t)
