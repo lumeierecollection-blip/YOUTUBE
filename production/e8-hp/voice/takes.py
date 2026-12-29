@@ -22,17 +22,19 @@ def judge(mp3):
 rep = {}
 def finish(name, wav, how):
     t = str(out / f"{name}.wav"); T.trim(wav, t)
-    seg, _ = W.transcribe(t, word_timestamps=True, beam_size=5)
+    import numpy as np, subprocess
+    pcm = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", t, "-f", "f32le", "-ar", "16000", "-ac", "1", "-"], capture_output=True).stdout, np.float32)
+    seg, _ = W.transcribe(pcm, word_timestamps=True, beam_size=5)
     ws = [dict(w=w.word.strip(), s=round(w.start, 3), e=round(w.end, 3)) for s in seg for w in s.words]
     mp3 = str(out / f"{name}.mp3"); T.sh("ffmpeg", "-y", "-v", "error", "-i", t, "-b:a", "128k", mp3)
     rep[name] = dict(how=how, dur=T.dur(t), n=len(ws), text=" ".join(w["w"] for w in ws), judge=judge(mp3), words=ws)
     print(name, rep[name]["dur"], rep[name]["n"], rep[name]["text"], rep[name]["judge"], flush=True)
-for v in ["Charon", "Rasalgethi", "Algieba", "Sadaltager"]:
-    for f in ["system", "director"]:
-        n = f"{v}-{f}"
-        try: finish(n, str(out / f"{n}.raw.wav"), T.gemini(v, STYLE, text, str(out / f"{n}.raw.wav"), style_format=f))
-        except Exception as e: rep[n] = dict(error=str(e)[:300]); print(n, "ERR", e, flush=True)
-for v, r in [("en-GB-RyanNeural", "+6%"), ("en-GB-ThomasNeural", "+4%")]:
+TAG = "[British accent, curious documentary narrator, brisk] "
+for v, f in [("Charon", "plain"), ("Rasalgethi", "plain"), ("Charon", "tag"), ("Algieba", "tag"), ("Rasalgethi", "tag")]:
+    n = f"{v}-{f}"; raw = str(out / f"{n}.raw.wav")
+    try: finish(n, raw, T.gemini(v, "", (TAG if f == "tag" else "") + text, raw, style_format="plain"))
+    except Exception as e: rep[n] = dict(error=str(e)[:300]); print(n, "ERR", e, flush=True)
+for v, r in [("en-GB-RyanNeural", "+15%"), ("en-GB-ThomasNeural", "+14%")]:
     try:
         p = str(out / f"{v}.raw.mp3"); T.edge(v, text, p, r); finish(v, p, dict(engine="edge-tts", rate=r))
     except Exception as e: rep[v] = dict(error=str(e)[:300])
