@@ -1,0 +1,69 @@
+# Dopamine Loop "afraid of falling": 3D film rendered with Blender (bpy) on GitHub-hosted runners, frames interleaved over parallel jobs.
+# No secrets except GITHUB_TOKEN (publishing the sealed bundle). No upload to YouTube.
+name: seven-e8-dl-render
+on:
+  push:
+    branches: [seven/e8-dl]
+    paths: [platform/seven/e8-dl/render.json]
+permissions: { contents: write }
+jobs:
+  cast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: { m: "${{ steps.m.outputs.m }}", frames: "${{ steps.m.outputs.frames }}", jobs: "${{ steps.m.outputs.jobs }}", resx: "${{ steps.m.outputs.resx }}", spp: "${{ steps.m.outputs.spp }}", final: "${{ steps.m.outputs.final }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - id: m
+        run: python -c "import json;c=json.load(open('platform/seven/e8-dl/render.json'));print('m='+json.dumps(list(range(c['jobs']))));[print(f'{k}={str(c[k]).lower()}') for k in('frames','jobs','resx','spp','final')]" >> "$GITHUB_OUTPUT"
+      - run: bash platform/seven/e8-dl/setup.sh cast && python platform/seven/e8-dl/film/cast.py cast.blend | tail -3
+      - run: python platform/seven/e8-dl/film/film.py cast.blend _lib tr 360 4 0-712 tracks | tail -2
+      - uses: actions/upload-artifact@v4
+        with: { name: cast, path: "cast.blend\ntr/tracks.json", retention-days: 3 }
+  frames:
+    needs: cast
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: { fail-fast: false, matrix: { j: "${{ fromJSON(needs.cast.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: bash platform/seven/e8-dl/setup.sh
+      - uses: actions/download-artifact@v4
+        with: { name: cast }
+      - run: |
+          L=$(python - <<'P'
+          s="${{ needs.cast.outputs.frames }}"; o=[]
+          for q in s.split(","):
+              st=1
+              if ":" in q: q,st=q.split(":")
+              a,b=(q.split("-") if "-" in q else (q,q)); o+=range(int(a),int(b)+1,int(st))
+          print(",".join(map(str,o[${{ matrix.j }}::${{ needs.cast.outputs.jobs }}])))
+          P
+          ); [ -n "$L" ] || exit 0
+          python platform/seven/e8-dl/film/film.py cast.blend _lib out ${{ needs.cast.outputs.resx }} ${{ needs.cast.outputs.spp }} "$L" | grep FRAME
+          python -c "
+          import glob; from PIL import Image
+          for f in glob.glob('out/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=97,subsampling=0)"
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.j }}", path: out/*.jpg, retention-days: 3 }
+  join:
+    needs: [cast, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: "f-*", merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: cast, path: c }
+      - run: |
+          mkdir -p final; cp c/tr/tracks.json final/; ls all | wc -l; sudo apt-get install -y -qq ffmpeg >/dev/null || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null)
+          if [ "${{ needs.cast.outputs.final }}" = true ]; then
+            test "$(ls all | wc -l)" = 713; ffmpeg -v error -framerate 24 -i all/f%04d.jpg -c:v libx264 -crf 11 -preset slow -pix_fmt yuv444p final/picture.mkv
+          else cp all/*.jpg final/; fi
+          du -sh final; bash platform/seven/seal.sh final sealed picture; split -b 45M sealed/picture.tar.enc sealed/picture.tar.enc.part- && rm sealed/picture.tar.enc
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", DATA_BRANCH: "${{ needs.cast.outputs.final == 'true' && 'seven-data' || 'seven/e8-dl-previews' }}" }
+        run: bash platform/seven/publish-data.sh sealed "eight/dl/${{ github.run_id }}" "e8 dl picture ${{ github.run_id }} (sealed)"
