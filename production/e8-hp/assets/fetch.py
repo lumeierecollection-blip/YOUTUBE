@@ -42,3 +42,4 @@ for t, r in rec.items():
         try: Image.open(io.BytesIO(x.content)).convert("RGB").save(out / "th" / (re.sub(r"\W+", "_", t)[5:70] + ".jpg"), quality=88)
         except Exception as e: print(t, e)
     time.sleep(.4)
+print('done', len(rec))
