@@ -48,7 +48,7 @@ def plate(url, lon0, lon1, lat0, lat1, z, name):
             r = get(url.format(z=z, x=x, y=y))
             if r: im.paste(Image.open(io.BytesIO(r.content)).convert("RGB"), ((x-x0)*256, (y-y0)*256))
             else: bad += 1
-    im.save(out / name, quality=92); print(name, z, x0, x1, y0, y1, im.size, "bad", bad, flush=True)
+    im.save(out / name, quality=84); print(name, z, x0, x1, y0, y1, im.size, "bad", bad, flush=True)
 plate(DEM, 40, 118, -6, 46, 4, "dem_z4.png")
 plate(DEM, 64, 92, 12, 38, 6, "dem_z6.png")
 plate(EOX, 40, 118, -6, 46, 5, "s2_z5.jpg")
