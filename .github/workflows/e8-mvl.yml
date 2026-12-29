@@ -46,4 +46,4 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           bash platform/seven/seal.sh out sealed assets
-          bash platform/seven/publish-data.sh sealed "eight/mvl/$GITHUB_RUN_ID" "eight mvl assets $GITHUB_RUN_ID (sealed)"
+          DATA_BRANCH=seven/e8-mvl-data bash platform/seven/publish-data.sh sealed "eight/mvl/$GITHUB_RUN_ID" "eight mvl assets $GITHUB_RUN_ID (sealed)"
