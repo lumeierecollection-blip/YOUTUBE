@@ -39,6 +39,9 @@ jobs:
       - name: Music and sound effects
         if: contains(needs.mode.outputs.m, 'audio')
         run: python platform/e8/mvl/tools/fetch_audio.py out/audio
+      - name: Free portraits of the director
+        if: contains(needs.mode.outputs.m, 'russo')
+        run: python platform/e8/mvl/tools/fetch_russo.py out/russo
       - name: Seal
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
