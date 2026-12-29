@@ -1,0 +1,31 @@
+name: e8-hp-voice
+on:
+  push:
+    branches: [seven/e8-hp]
+    paths: ["production/e8-hp/voice/**", ".github/workflows/e8-hp-voice.yml"]
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/seven
+            production/e8-hp
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper "edge-tts>=7"
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: python production/e8-hp/voice/takes.py out > run.txt 2>&1; tail -c 300 run.txt | wc -c; cp run.txt out/
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash platform/seven/seal.sh out sealed voice
+          bash platform/seven/publish-data.sh sealed "eight/hp/voice-${{ github.run_id }}" "e8 hp voice ${{ github.run_id }} (sealed)"
