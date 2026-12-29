@@ -90,7 +90,7 @@ def main():
     frames_dir = os.path.join(outdir, "frames")
     os.makedirs(frames_dir, exist_ok=True)
     run(["ffmpeg", "-v", "error", "-y", "-i", mp4,
-         "-vf", "fps=1/2,scale=540:960",
+         "-vf", "fps=1,scale=540:960",
          os.path.join(frames_dir, "f_%03d.png")])
     frames = sorted(glob.glob(os.path.join(frames_dir, "f_*.png")))
     if len(frames) < 5:
@@ -173,6 +173,10 @@ def main():
             "blank_frames": blank,
             "safe_margin_violations": margins,
             "sentence_ocr": sentence_matches,
+            "frame_ocr_text": [
+                {"frame": fi, "text": " | ".join(r["text"] for r in rows)[:260]}
+                for fi, rows in enumerate(frame_ocr)
+            ],
             "contact_sheet": os.path.basename(sheet),
         },
         "human_audio_review": "UNVERIFIED",

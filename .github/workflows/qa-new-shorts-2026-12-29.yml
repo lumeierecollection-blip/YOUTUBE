@@ -24,7 +24,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: lumeierecollection-blip/YOUTUBE
-      RENDER_RUN: 52430075789
+      RENDER_RUN: 52433017366
     steps:
       - uses: actions/checkout@v4
 
