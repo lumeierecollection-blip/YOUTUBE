@@ -9,12 +9,12 @@ from faster_whisper import WhisperModel
 M = WhisperModel("small.en", device="cpu", compute_type="int8")
 def pcm(p):
     return np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"]), np.float32)
-# "director" notes were read aloud on 2026-12-29 (44-48 s for 90 words), so the style goes in systemInstruction, or no style at all
+# "director" notes were read aloud on 2026-12-29 (44-48 s for 90 words), and this model refuses systemInstruction, so only the script is sent
 for v in S["voices"]:
-    for k, mode in enumerate(("system", "plain")):
-        n = f"{v}-{mode}"; p = f"{out}/{n}.wav"
+    for k, mode in enumerate(("plain",) * S["reads"]):
+        n = f"{v}-{k+1}"; p = f"{out}/{n}.wav"
         try:
-            meta = T.gemini(v, S["style"], text, p, T.GEMINI_MODEL, mode)
+            meta = T.gemini(v, "", text, p, T.GEMINI_MODEL, mode)
             segs, _ = M.transcribe(pcm(p), beam_size=5, language="en", word_timestamps=True)
             ws = [{"text": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)} for s in segs for w in s.words]
             json.dump(ws, open(f"{out}/{n}.words.json", "w"), indent=0)
