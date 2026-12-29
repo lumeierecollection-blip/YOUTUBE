@@ -1,0 +1,18 @@
+name: seven-e8-tlc-probe
+on:
+  push:
+    branches: [seven/e8-tlc]
+    paths: ['platform/seven/e8-tlc/q*.json','platform/seven/e8-tlc/probe.py','.github/workflows/seven-e8-tlc-probe.yml']
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - run: pip install -q pillow
+      - run: python platform/seven/e8-tlc/probe.py out "$(ls platform/seven/e8-tlc/q*.json | sort -V | tail -1)" 2>&1 | tee log.txt; cp log.txt out/
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash platform/seven/seal.sh out sealed probe && bash platform/seven/publish-data.sh sealed "eight/tlc/$GITHUB_RUN_ID" "e8 tlc probe (sealed)"
