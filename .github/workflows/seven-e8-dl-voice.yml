@@ -1,0 +1,19 @@
+name: seven-e8-dl-voice
+on:
+  push:
+    branches: [seven/e8-dl]
+    paths: [platform/seven/e8-dl/narration.txt, platform/seven/e8-dl/voice_candidates.py, .github/workflows/seven-e8-dl-voice.yml]
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_1: "${{ secrets.GEMINI_API_KEY_1 }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", GEMINI_API_KEY_4: "${{ secrets.GEMINI_API_KEY_4 }}" }
+        run: python platform/seven/e8-dl/voice_candidates.py final
+      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: bash platform/seven/seal.sh final sealed voice && bash platform/seven/publish-data.sh sealed "eight/dl/voice-${{ github.run_id }}" "e8 dl voice ${{ github.run_id }} (sealed)"
