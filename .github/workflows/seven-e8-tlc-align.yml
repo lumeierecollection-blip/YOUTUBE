@@ -1,0 +1,17 @@
+name: seven-e8-tlc-align
+on:
+  push:
+    branches: [seven/e8-tlc]
+    paths: ['platform/seven/e8-tlc/voice.mp3','platform/seven/e8-tlc/align.py']
+permissions: { contents: read }
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q faster-whisper "av==15.1.0"
+      - run: python platform/seven/e8-tlc/align.py platform/seven/e8-tlc/voice.mp3 align.json
