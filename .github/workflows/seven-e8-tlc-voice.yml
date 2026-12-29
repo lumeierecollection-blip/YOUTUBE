@@ -1,0 +1,26 @@
+name: seven-e8-tlc-voice
+on:
+  push:
+    branches: [seven/e8-tlc]
+    paths: ['platform/seven/e8-tlc/narration.txt','platform/seven/e8-tlc/style.txt','platform/seven/e8-tlc/voice.py','.github/workflows/seven-e8-tlc-voice.yml']
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "platform/seven\nsrc/utils" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper "av==15.1.0"
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: set -o pipefail; python platform/seven/e8-tlc/voice.py out Charon Algieba 2>&1 | tee log.txt; mkdir -p out; cp log.txt out/
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: mkdir -p out; bash platform/seven/seal.sh out sealed voice && bash platform/seven/publish-data.sh sealed "eight/tlc/$GITHUB_RUN_ID" "e8 tlc voice (sealed)"
