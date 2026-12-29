@@ -14,8 +14,13 @@ def call(m, p, d=None):
             print("server error, retry", e.code); time.sleep(5 * (k + 1))
 src, dest, msg = sys.argv[1:4]
 assert dest.startswith("eight/ait/")
-tree = [{"path": f"{dest}/{f.name}", "mode": "100644", "type": "blob", "sha": call("POST", "blobs", {"encoding": "base64", "content": base64.b64encode(f.read_bytes()).decode()})["sha"]}
-        for f in sorted(pathlib.Path(src).glob("*.enc"))]
+P = 18_000_000   # the API refuses large blobs: files are stored in parts (name.p00, name.p01 ...), joined again on download
+tree = []
+for f in sorted(pathlib.Path(src).glob("*.enc")):
+    data = f.read_bytes(); parts = [data[i:i + P] for i in range(0, len(data), P)]
+    for i, d in enumerate(parts):
+        n = f.name if len(parts) == 1 else f"{f.name}.p{i:02d}"
+        tree.append({"path": f"{dest}/{n}", "mode": "100644", "type": "blob", "sha": call("POST", "blobs", {"encoding": "base64", "content": base64.b64encode(d).decode()})["sha"]})
 assert tree, "nothing sealed"
 for i in range(12):
     head = call("GET", "ref/heads/seven-data")["object"]["sha"]

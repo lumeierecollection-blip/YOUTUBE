@@ -11,3 +11,4 @@ sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1
 for f in $O/music/*.mp3; do ffmpeg -v error -y -i $f -t 100 -b:a 160k /tmp/m.mp3 && mv /tmp/m.mp3 $f; done
 for f in $O/shots/*.png; do ffmpeg -v error -y -i $f -q:v 2 ${f%.png}.jpg && rm $f; done
 du -sh $O/*
+# 2026-12-29 rerun: outputs stored in parts
