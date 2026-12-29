@@ -70,7 +70,7 @@ const accuse=(x,z,fn)=>{const vid=mkClip('steve',false,fn),mat=mkClip('steve',tr
  const g=sign([],{pw:1000,ph:560,h:1.5,bg:null,x:0,y:2.72,z:.02,parent:p,draw:q=>{q.font='500px Anton';q.fillStyle=RED;q.textBaseline='alphabetic';q.save();q.fillText('GUILTY?',500,500,960);q.restore()}});
  const m=new T.Mesh(new T.PlaneGeometry(4.8*.5625*.957,4.8*.957),new T.MeshBasicMaterial({map:mat.t,transparent:true,fog:false,alphaTest:.02}));m.position.z=.30;p.add(m);p.txt=g;return p};
 const A=accuse(0,0,t=>8+clamp(t*FPS*.62,0,META.steve.n-9));
-const doomP=panel(mkClip('doom',false,play('doom',c.dd-.15,.9)),4.8,4.2,2.7,-4.5,0);
+const doomP=panel(mkClip('doom',false,play('doom',c.dd-.15,.9)),4.8,5.0,2.7,-4.5,0);
 const murP=panel(mkClip('mural',false,play('mural',c.mu-.2,.7)),4.8,.4,2.7,-10,0);
 const s1=stringMesh(.045),s1b=stringMesh(.045);
 const proof=sign([['PROOF?',150,'Archivo',108]],{pw:640,ph:210,h:.62,bg:'#f7f3ea',fg:INK});
@@ -87,10 +87,10 @@ const globe=(x,y,z,R,ink,sea)=>{const w=2048,h=1024,c0=cv(w,h),q=c0.getContext('
  const foot=new T.Mesh(new T.CylinderGeometry(.6,.7,.1,32),new T.MeshLambertMaterial({color:INK}));foot.position.set(x,.05,z);foot.castShadow=true;sc.add(foot);return m};
 const g1=globe(-.1,3.7,-26.6,1.35,'#23405e','#efe8d8'),g2=globe(13.2,4.1,-25.2,1.9,'#8a5a1e','#f1e6c9');
 const doorP=panel(mkClip('door',false,play('door',c.l1-.1,.75)),2.35,-1.22,1.32,-23.3,.12,.07),pegP=panel(mkClip('peggy',false,play('peggy',c.peggy-.3,.8)),2.35,1.22,1.32,-23.5,-.12,.07);
-const loki=popup(mkClip('loki',true,play('loki',c.loki,.7)),2.3,.1,-21.6,0);
+const loki=panel(mkClip('loki',false,play('loki',c.loki-.1,.7)),2.75,0,1.45,0,0,.07);const lokiH=new T.Group();lokiH.position.set(.05,0,-20.9);sc.add(lokiH);lokiH.add(loki);
 const sg1=sign([['EARTH-616',150,'Anton',100],["THE AVENGERS' UNIVERSE",44,'Mono',205]],{pw:700,ph:250,h:.72,x:-.1,y:5.5,z:-26.6});
 const sg2=sign([['EARTH-828',150,'Anton',100],["THE FANTASTIC FOUR'S",44,'Mono',205]],{pw:700,ph:250,h:.68,x:13.2,y:6.7,z:-25.2});
-const truck=popup(mkClip('truck',true,()=>22),2.05,0,0,0);
+const truck=popup(mkClip('truck',true,()=>22),2.9,0,0,0);truck.face.position.y-=2.9*(1-META.truck.bottom);
 const road=new T.CatmullRomCurve3([V(1.4,.03,-20.6),V(4.2,.03,-18.6),V(8,.03,-18.6),V(12.4,.03,-19.4)]);
 const roadS=stringMesh(.04);
 
@@ -156,7 +156,7 @@ const TAGS=[[c.l1+.15,c.l2-.05,'SHOWN IN THE FILM'],[c.l2+.05,c.kill-.05,"DOOM'S
 // ================= camera
 const K=[];const k=(t,p,l,e='io',o={})=>K.push({t,p:V(...p),l:V(...l),e,...o});
 k(0,[0,3.55,7.15],[0,3.55,0]);k(c.dd-.12,[.02,3.45,6.55],[0,3.45,0],'lin');
-k(c.dd+.14,[4.2,2.9,1.65],[4.2,2.9,-4.5],'expo');k(c.mu-.12,[4.2,3.0,1.2],[4.2,3.0,-4.5],'lin');
+k(c.dd+.14,[5.0,2.9,1.65],[5.0,2.9,-4.5],'expo');k(c.mu-.12,[5.0,3.0,1.2],[5.0,3.0,-4.5],'lin');
 k(c.mu+.14,[.4,2.75,-3.9],[.4,2.75,-10],'expo');k(c.nobody-.18,[.4,2.75,-4.15],[.4,2.75,-10],'lin');
 k(c.nobody+.42,[1.1,8.4,8.2],[1.25,2.0,-6.2],'io',{via:[1.6,7.3,-1.5]});k(c.l1-.16,[1.3,8.9,8.9],[1.25,1.9,-6.4],'lin');
 k(c.l1+.62,[.1,2.7,-13.2],[0,1.85,-23.5],'io',{via:[1.6,9.4,-9]});k(c.another-.05,[.05,2.65,-13.7],[0,1.8,-23.5],'lin');
@@ -166,7 +166,7 @@ k(c.arr-.035,[13.2,4.9,-10.6],[13.2,1.0,-20.4],'cut');k(c.arr+.4,[14.6,3.9,-12.6
 k(c.kill+.3,[17.7,3.5,-19.2],[17.5,2.0,-30.5],'out');k(c.l3-.1,[17.9,3.7,-18.8],[17.4,1.7,-31],'lin');
 k(c.board-.02,[21.6,4.1,-18.1],[22.6,3.55,-27.2],'io');k(c.l4-.05,[21.9,3.9,-18.7],[22.6,3.55,-27.2],'lin');
 k(c.con+.1,[21.95,3.7,-18.5],[22.6,3.55,-27.2],'sin');k(c.three-.12,[22.3,3.6,-19.2],[22.7,3.55,-27.2],'sin');k(c.l5-.02,[23.1,3.9,-21.4],[23.4,3.75,-27.2],'io');k(c.digit-.02,[23.6,4.0,-21.2],[23.72,3.85,-27.2],'io');k(c.maybe-.08,[23.6,4.0,-21.6],[23.72,3.85,-27.2],'lin');
-k(c.own+.25,[20.9,5.4,-11.6],[21.1,2.6,-28.4],'io');k(c.l6-.12,[21.3,5.2,-12.3],[21.1,2.6,-28.4],'lin');
+k(c.own+.25,[21.4,5.4,-11.4],[21.6,2.7,-28.4],'io');k(c.l6-.12,[21.8,5.2,-12.0],[21.6,2.7,-28.4],'lin');
 k(c.l6+.42,[33.6,3.0,-19.5],[34.05,2.75,-27],'expo');k(c.l7-.12,[34.35,2.95,-19.9],[34.05,2.78,-27],'lin');
 k(c.l7+.5,[40.5,3.6,-19.5],[40.5,3.6,-27],'io');k(DUR-1/FPS,[40.5,3.55,-19.85],[40.5,3.55,-27],'lin');
 const FA=c.another-.05,FB=c.l2-.02;
@@ -184,7 +184,7 @@ const update=t=>{
  // B
  g1.rotation.y=.9+t*.22;g2.rotation.y=2.6+t*.2;
  const w=P(t,c.l1+.12,.45);doorP.position.y=lerp(-1.4,1.42,back(w));const w2=P(t,c.peggy-.28,.4);pegP.position.y=lerp(-1.5,1.42,back(w2));pegP.visible=w2>0;
- pop(loki,t,c.loki-.12,.42);
+ {const a=back((t-c.loki+.16)/.36),b=E.in(clamp((t-c.peggy+.06)/.3));lokiH.visible=t>c.loki-.16&&b<1;lokiH.rotation.x=-Math.PI/2*(1-a)+Math.PI/2*b}
  const hide=P(t,c.another-.1,.5,'io');
  const ta=c.another-.12,tb=c.l2+.02,u=clamp(E.io(clamp((t-ta)/(tb-ta))),.001,1);truck.visible=t>ta-.3;const q=road.getPointAt(Math.max(.001,u));truck.position.copy(q);truck.hinge.rotation.x=-Math.PI/2*(1-back((t-ta+.28)/.35));truck.hinge.position.y=Math.abs(Math.sin(t*26))*.03*(u>0&&u<1);const tan=road.getTangentAt(clamp(u,.01,.99));truck.rotation.y=-Math.atan2(tan.z,tan.x)*.35;roadS.set(road.getSpacedPoints(12),0,Math.max(.001,u));
  // C

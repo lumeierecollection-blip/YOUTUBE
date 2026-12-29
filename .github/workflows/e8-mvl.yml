@@ -43,6 +43,9 @@ jobs:
       - name: Free portraits of the director
         if: matrix.part == 'russo' && contains(needs.mode.outputs.m, 'russo')
         run: python platform/e8/mvl/tools/fetch_russo.py out/russo
+      - name: Keep for the render job (Actions cache, not public)
+        uses: actions/cache/save@v4
+        with: { path: out, key: "e8-mvl-${{ matrix.part }}-${{ github.run_id }}" }
       - name: Seal
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
