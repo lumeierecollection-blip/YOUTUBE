@@ -16,7 +16,7 @@ jobs:
             platform/seven
             production/e8-hp
       - run: pip install -q pillow requests
-      - run: mkdir -p out && python production/e8-hp/assets/fetch.py out 2>&1 | tee out/log.txt
+      - run: mkdir -p out && python production/e8-hp/assets/fetch2.py out > out/log.txt 2>&1
       - if: always()
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
