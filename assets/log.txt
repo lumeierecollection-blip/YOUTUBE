@@ -1,18 +1,245 @@
-74M	src/mpfb/data
 200 280737770 https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
-200 91445 https://static.makehumancommunity.org/assets/assetpacks.html
--rw-r--r-- 1 runner runner 280737770 Dec 29 17:40 sys.zip
-200 21736 https://bigsoundbank.com/search?q=bridge
-200 3947252 https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartbreaking.mp3
-total 19716
-drwxr-xr-x  2 runner runner     4096 Dec 29 17:40 .
-drwxr-xr-x 38 runner runner     4096 Dec 29 17:39 ..
--rw-r--r--  1 runner runner 19157300 Dec 29 17:39 mpfb-src.tar.xz
--rw-r--r--  1 runner runner       41 Dec 29 17:39 mpfb.sha
--rw-r--r--  1 runner runner    91445 Dec 29 17:40 packs.html
--rw-r--r--  1 runner runner   165075 Dec 29 17:40 ph-hdris.txt
--rw-r--r--  1 runner runner    77402 Dec 29 17:40 ph-models.txt
--rw-r--r--  1 runner runner   132679 Dec 29 17:40 ph-textures.txt
--rw-r--r--  1 runner runner    35120 Dec 29 17:40 sys-list.txt
--rw-r--r--  1 runner runner   343145 Dec 29 17:40 vcsl.txt
--rw-r--r--  1 runner runner   158069 Dec 29 17:40 vsco.txt
+xargs: mogrify: No such file or directory
+29388	skins
+104304	clothes
+37092	hair
+6140	eyes
+1404	eyebrows
+596	eyelashes
+14020	teeth
+6576	proxymeshes
+clothes
+eyebrows
+eyelashes
+eyes
+hair
+packs
+proxymeshes
+skins
+teeth
+tongue
+fir_tree_01 475936 KB
+fir_sapling_medium 76227 KB
+pine_sapling_medium 261547 KB
+rock_face_01 2978 KB
+rock_face_02 3445 KB
+mountainside 7212 KB
+coast_rocks_05 24688 KB
+fern_02 1119 KB
+weathered_brown_planks diff 220
+weathered_brown_planks nor 218
+weathered_brown_planks rough 229
+weathered_planks diff 585
+weathered_planks nor 665
+weathered_planks rough 213
+brown_planks_09 diff 745
+brown_planks_09 nor 713
+brown_planks_09 rough 279
+aerial_rocks_02 diff 767
+aerial_rocks_02 nor 1150
+aerial_rocks_02 rough 372
+aerial_rocks_04 diff 821
+aerial_rocks_04 nor 1213
+aerial_rocks_04 rough 439
+forrest_ground_01 diff 814
+forrest_ground_01 nor 1395
+forrest_ground_01 rough 251
+forest_ground_04 diff 1087
+forest_ground_04 nor 1295
+forest_ground_04 rough 612
+river_small_rocks diff 1004
+river_small_rocks nor 1333
+river_small_rocks rough 627
+mossy_rock diff 1098
+mossy_rock nor 972
+mossy_rock rough 762
+cliff_side diff 839
+cliff_side nor 984
+cliff_side rough 412
+autumn_hill_view 6270
+cloudy_cliffside_road 6562
+champagne_castle_1 6410
+cliffside 6999
+dalkey_view 6332
+alps_field 6378
+aarfontein_dusk 6143
+45M	ph/hdri
+834M	ph/models
+22M	ph/tex
+24712	ph/models/coast_rocks_05
+1140	ph/models/fern_02
+76252	ph/models/fir_sapling_medium
+475968	ph/models/fir_tree_01
+7228	ph/models/mountainside
+261568	ph/models/pine_sapling_medium
+2996	ph/models/rock_face_01
+3464	ph/models/rock_face_02
+121 sel.txt
+Keys/Upright Piano/Player_dyn1_rr1_000.wav
+Keys/Upright Piano/Player_dyn1_rr1_002.wav
+Keys/Upright Piano/Player_dyn1_rr1_004.wav
+Keys/Upright Piano/Player_dyn1_rr1_006.wav
+Keys/Upright Piano/Player_dyn1_rr1_008.wav
+LICENSE
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+platform/seven/e8-dl/discover.sh: line 38: ffmpeg: command not found
+331M	vsco
+../out:
+total 20
+drwxr-xr-x  5 runner runner 4096 Dec 29 17:42 .
+drwxr-xr-x 38 runner runner 4096 Dec 29 17:42 ..
+drwxr-xr-x  2 runner runner 4096 Dec 29 17:43 mh
+drwxr-xr-x  2 runner runner 4096 Dec 29 17:45 ph
+drwxr-xr-x  2 runner runner 4096 Dec 29 17:45 snd
+
+../out/mh:
+total 173408
+drwxr-xr-x 2 runner runner     4096 Dec 29 17:43 .
+drwxr-xr-x 5 runner runner     4096 Dec 29 17:42 ..
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:43 sys.part.aa
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:43 sys.part.ab
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:43 sys.part.ac
+-rw-r--r-- 1 runner runner 36001180 Dec 29 17:43 sys.part.ad
+
+../out/ph:
+total 408324
+drwxr-xr-x 2 runner runner     4096 Dec 29 17:45 .
+drwxr-xr-x 5 runner runner     4096 Dec 29 17:42 ..
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 ph.part.aa
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 ph.part.ab
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 ph.part.ac
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 ph.part.ad
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 ph.part.ae
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 ph.part.af
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 ph.part.ag
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 ph.part.ah
+-rw-r--r-- 1 runner runner 40594360 Dec 29 17:45 ph.part.ai
+
+../out/snd:
+total 337900
+drwxr-xr-x 2 runner runner     4096 Dec 29 17:45 .
+drwxr-xr-x 5 runner runner     4096 Dec 29 17:42 ..
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 vsco.part.aa
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 vsco.part.ab
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 vsco.part.ac
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 vsco.part.ad
+-rw-r--r-- 1 runner runner 47185920 Dec 29 17:45 vsco.part.ae
