@@ -19,7 +19,7 @@ def mesh(name, v, f, mat=None, smooth_=True, attrs=None):
     f = np.asarray(f, "i4"); k = f.shape[1]; m.loops.add(f.size); m.loops.foreach_set("vertex_index", f.ravel())
     m.polygons.add(len(f)); m.polygons.foreach_set("loop_start", np.arange(0, f.size, k, dtype="i4"))
     m.update(calc_edges=True); m.validate()
-    if smooth_: m.polygons.foreach_set("use_smooth", np.ones(len(m.polygons), bool))
+    m.polygons.foreach_set("use_smooth", np.full(len(m.polygons), bool(smooth_)))
     for n, a in (attrs or {}).items():
         a = np.asarray(a, "f4")
         if a.ndim == 1: at = m.attributes.new(n, "FLOAT", "POINT"); at.data.foreach_set("value", a)
@@ -87,7 +87,8 @@ def person(D):
     soft = np.clip(np.minimum(up - z, z - lo) / .14, 0, 1) * lip * np.clip(arch * 6, 0, 1); tint(soft, (.52, .16, .14), .75)
     tint(np.clip((np.abs(x) - 6.6) / 1.0, 0, 1) * (np.abs(z + 1) < 5), (.68, .26, .2), .35)     # ears
     stub = np.exp(-((z + 8.5) / 3.2) ** 2) * front * (z < -5) * (np.abs(x) < 7); tint(stub * (1 - soft), (.42, .27, .22), .22)
-    shirt = z < -17.2 + .02 * x ** 2
+    nl = -15.6 + .024 * x ** 2 - .16 * np.clip(-y, -5, 6)   # crew neckline; the shirt lies over the skin, so its edge is clean
+    vs = v.copy(); sd = z - nl; near = np.abs(sd) < .34; vs[near, 2] -= sd[near]; shirt = (vs[:, 2] - nl) < 1e-4; low = z < nl - 2.5
     g = N("skin"); col = g.attr("col").outputs["Color"]; P = g.n("NewGeometry").outputs["Position"]
     n1 = g.n("TexNoise", Vector=P, Scale=1.6, Detail=5).outputs[0]; pore = g.n("TexVoronoi", Vector=P, Scale=26.0).outputs[0]; fine = g.n("TexNoise", Vector=P, Scale=14, Detail=3).outputs[0]
     col = g.mix(g.rng(n1, .35, .7, 0, .35), col, (.55, .25, .18))
@@ -102,18 +103,19 @@ def person(D):
     fs = shirt[f].all(1)
     def sub(name, ff, mat, vv):
         used, inv = np.unique(ff, return_inverse=True); return mesh(name, vv[used], inv.reshape(-1, 3), mat, attrs={"col": c[used]})
-    sub("skin", f[~fs], MAT["skin"], v)
+    sub("skin", f[~low[f].all(1)], MAT["skin"], v)
     nrm = np.zeros_like(v); t = v[f]; fn = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
     for i in range(3): np.add.at(nrm, f[:, i], fn)
     nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-9
     g = N("shirt"); w = g.n("TexNoise", Vector=g.pos(), Scale=.35, Detail=4).outputs[0]
     b = g.n("BsdfPrincipled", Base_Color=(.70, .68, .62), Roughness=.9, Sheen_Weight=.3, Normal=g.n("Bump", Strength=.6, Distance=.8, Height=w))
     e2 = g.val("fade", 0.0); g.done(xray(g, b, e2, rim=.5, body=.0))
-    sub("shirt", f[fs], MAT["shirt"], v + nrm * .55)
+    o = sub("shirt", f[fs], MAT["shirt"], vs + nrm * .42); mo = o.modifiers.new("s", "SMOOTH"); mo.iterations = 25; mo.factor = .5
+    so = o.modifiers.new("t", "SOLIDIFY"); so.thickness = .28; so.offset = 1
     # hair and brows (sculpted), strand bump
     for nm, colr in (("hair", (.032, .016, .010)), ("brows", (.030, .015, .010))):
         g = N(nm); P = g.pos(); wv = g.n("TexNoise", Vector=g.n("Mapping", Vector=P, Scale=(9, 1.2, 2.2)), Scale=1.2, Detail=6).outputs[0]
-        b = g.n("BsdfPrincipled", Base_Color=g.mix(g.rng(wv, .35, .7), colr, tuple(3.2 * q for q in colr)), Roughness=.42, Coat_Weight=.15, Normal=g.n("Bump", Strength=.55, Distance=.12, Height=wv))
+        b = g.n("BsdfPrincipled", Base_Color=g.mix(g.rng(wv, .35, .7), colr, tuple(3.2 * q for q in colr)), Roughness=.42, Coat_Weight=.15, Normal=g.n("Bump", Strength=.45, Distance=.05, Height=wv))
         edge = g.val("edge", 40.0); yy = g.n("SeparateXYZ", Vector=P).outputs[1]
         g.done(xray(g, b, g.rng(g.math("SUBTRACT", yy, edge), -.6, .6), rim=.35, body=.0)); mesh(nm, D[nm + "_v"], D[nm + "_f"], MAT[nm])
     eyes(); lashes(v)
@@ -266,7 +268,7 @@ def box(name, c, s, mat, bev=.0):
 def disc(name, c, r, th, mat, seg=96, bev=.0):
     a = np.linspace(0, 2 * math.pi, seg, endpoint=False); V = [(r * math.cos(q), y, r * math.sin(q)) for y in (th / 2, -th / 2) for q in a]
     m = bpy.data.meshes.new(name); m.from_pydata(V, [], [list(range(seg))[::1], list(range(2 * seg - 1, seg - 1, -1))] + [[i, i + seg, (i + 1) % seg + seg, (i + 1) % seg] for i in range(seg)])
-    m.update(); m.materials.append(mat); o = bpy.data.objects.new(name, m); bpy.context.scene.collection.objects.link(o); o.location = c; OBJ[name] = o
+    m.update(); m.polygons.foreach_set("use_smooth", np.zeros(len(m.polygons), bool)); m.materials.append(mat); o = bpy.data.objects.new(name, m); bpy.context.scene.collection.objects.link(o); o.location = c; OBJ[name] = o
     if bev: b = o.modifiers.new("b", "BEVEL"); b.width = bev; b.segments = 4; b.limit_method = "ANGLE"
     return o
 
@@ -289,15 +291,15 @@ def room():
     for i, (dx, c) in enumerate(((-1.4, (.85, .30, .20)), (1.6, (.10, .45, .48)))):
         b = box(f"brush{i}", (24 + dx, MIRROR_Y + 5, -37), (1.0, .8, 17), simple(f"br{i}", c, .3, 0, .4), bev=.3); b.rotation_euler = (0, math.radians(9 * (1 if i else -1)), 0)
     # things behind the person, seen soft in the mirror: warm window, lamp, plant leaves, towel
-    g = N("window"); g.done(g.n("Emission", Color=(1.0, .78, .52), Strength=4.2)); box("winpane", (-78, 186, 18), (62, 1, 92), MAT["window"])
-    for dx in (-31, 0, 31): box(f"winv{dx}", (-78 + dx, 184.5, 18), (3, 2, 96), simple("winframe", (.75, .70, .62), .5))
-    for dz in (-46, 0, 46): box(f"winh{dz}", (-78, 184.5, 18 + dz), (66, 2, 3), MAT["winframe"])
-    towel = simple("towel", (.78, .33, .18), .95); box("towel", (62, 184, -20), (34, 4, 70), towel, bev=1.6); box("rail", (62, 183, 16), (50, 1.6, 1.6), brass, bev=.6)
+    g = N("window"); g.done(g.n("Emission", Color=(1.0, .78, .52), Strength=4.2)); box("winpane", (-52, 186, 18), (62, 1, 92), MAT["window"])
+    for dx in (-31, 0, 31): box(f"winv{dx}", (-52 + dx, 184.5, 18), (3, 2, 96), simple("winframe", (.75, .70, .62), .5))
+    for dz in (-46, 0, 46): box(f"winh{dz}", (-52, 184.5, 18 + dz), (66, 2, 3), MAT["winframe"])
+    towel = simple("towel", (.78, .33, .18), .95); box("towel", (118, 184, -20), (34, 4, 70), towel, bev=1.6); box("rail", (118, 183, 16), (50, 1.6, 1.6), brass, bev=.6)
     leaf = simple("leaf", (.07, .26, .10), .45, 0, .2, 0, .1); rng = np.random.default_rng(2)
     for i in range(26):
         L = rng.uniform(16, 30); a = rng.uniform(0, 6.28); t = np.linspace(0, 1, 9); w = np.sin(np.pi * t ** .8) * L * .13
         cx = np.stack([t * L * .72, 0 * t, t * L * .9 - t ** 2 * L * .7], 1); V = np.concatenate([cx + np.c_[0 * t, w, 0 * t], cx - np.c_[0 * t, w, 0 * t]]); F = [(j, j + 1, j + 10, j + 9) for j in range(8)]
-        o = mesh(f"leaf{i}", V, F, leaf); o.location = (112, 140, -28 + rng.uniform(0, 12)); o.rotation_euler = (0, rng.uniform(-.3, .3), a)
+        o = mesh(f"leaf{i}", V, F, leaf); o.location = (66, 150, -26 + rng.uniform(0, 12)); o.rotation_euler = (0, rng.uniform(-.3, .3), a)
     clock()
 
 def clock():

@@ -27,9 +27,65 @@ jobs:
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: python3 "$GM/voice/final_voice.py" "$E/script.json" out 3
-      - name: Seal and publish
+      - name: Seal
+        if: always()
+        run: bash platform/seven/seal.sh out sealed voice
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sealed-voice, path: sealed, retention-days: 3 }
+      - name: Publish
         if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          bash platform/seven/seal.sh out sealed voice
           bash platform/seven/publish-data.sh sealed "eight/gm/$GITHUB_RUN_ID" "eight gm voice run $GITHUB_RUN_ID (sealed)"
+
+  # BodyParts3D meshes (CC BY 4.0) -> one compact file; public open data, so a plain cache is enough
+  prep:
+    if: contains(github.event.head_commit.message, '[draft]') || contains(github.event.head_commit.message, '[render]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache@v4
+        with: { path: parts, key: "e8-gm-parts-${{ hashFiles('platform/seven/e8-gm/prep.py') }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p bp parts && curl -sSL --retry 4 https://codeload.github.com/Kevin-Mattheus-Moerman/BodyParts3D/tar.gz/refs/heads/main | tar xz -C bp --strip-components=1 --wildcards '*/stl/*'
+          pip install -q numpy && python3 "$E/prep.py" bp/assets/BodyParts3D_data/stl parts/parts.npz
+  draft:
+    if: contains(github.event.head_commit.message, '[draft]')
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/cache/restore@v4
+        with: { path: parts, key: "e8-gm-parts-${{ hashFiles('platform/seven/e8-gm/prep.py') }}", fail-on-cache-miss: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null && pip install -q bpy==5.3.1 numpy
+      - run: |
+          T=$(sed -n "$((${{ matrix.part }} + 1))p" "$E/draft.txt"); [ -n "$T" ] || exit 0
+          python3 "$E/render.py" --npz parts/parts.npz --out out --times "$T" --scale "$(sed -n 9p "$E/draft.txt")" --spp "$(sed -n 10p "$E/draft.txt")" 2>&1 | grep -vE "Deprecat|use_nodes|Saved|\| Render|^$"
+          bash platform/seven/seal.sh out sealed "draft${{ matrix.part }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "sealed-draft${{ matrix.part }}", path: sealed, retention-days: 3 }
+  frames:
+    if: contains(github.event.head_commit.message, '[render]')
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/cache/restore@v4
+        with: { path: parts, key: "e8-gm-parts-${{ hashFiles('platform/seven/e8-gm/prep.py') }}", fail-on-cache-miss: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null && pip install -q bpy==5.3.1 numpy
+      - run: python3 "$E/render.py" --npz parts/parts.npz --out "frames${{ matrix.part }}" --part "${{ matrix.part }}/20" --spp 40 2>&1 | grep -vE "Deprecat|use_nodes|Saved|\| Render|^$"
+      # frames stay inside Actions (branch-scoped cache, not a public artifact)
+      - uses: actions/cache/save@v4
+        with: { path: "frames${{ matrix.part }}", key: "e8-gm-frames-${{ github.run_id }}-${{ matrix.part }}" }
