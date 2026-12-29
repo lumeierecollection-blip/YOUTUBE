@@ -9,7 +9,7 @@ const inn = (t, a, d = .3) => cl((t - a) / d), win = (t, a, b, d = .25) => Math.
 // ---------- times from the narration
 const bt = W.beats.map((b) => b.start), T = W.total, norm = (s) => s.toLowerCase().replace(/[^a-z0-9é]/g, "");
 const at = (beat, w, n = 0) => { const h = W.words.filter((x) => x.beat === beat && norm(x.text).startsWith(w)); if (!h[n]) throw new Error("word " + beat + " " + w); return h[n].start; };
-const Q = { zero: at(0, "zero"), won: at(0, "won"), s2: bt[1], four: at(1, "fourteen"), not: at(1, "not"), s3: bt[2], six: at(2, "six"), boot: at(2, "but"), eng: at(2, "england"), s4: bt[3], look: at(3, "look"),
+const Q = { zero: at(0, "zero"), won: at(0, "won"), s2: bt[1], four: at(1, "fourteen"), not: at(1, "none"), s3: bt[2], six: at(2, "six"), boot: at(2, "six") + .45, eng: at(2, "england"), s4: bt[3], look: at(3, "look"),
   s5: bt[4], one: at(4, "one"), every: at(4, "every"), aus: bt[5], per: bt[6], arg: bt[7], bel: bt[8], s7: bt[9], sixg: at(9, "six"), fourw: at(9, "four") };
 // ---------- renderer and world
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true }); R.setSize(1080, 1920, false); R.setPixelRatio(1);

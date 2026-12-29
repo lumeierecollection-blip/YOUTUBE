@@ -17,53 +17,53 @@
   {
    "id": "hook",
    "text": "Would you pick a striker who scored zero goals? This one won the World Cup.",
-   "pause_after": 0.25
+   "pause_after": 0.2
   },
   {
    "id": "shots",
-   "text": "Olivier Giroud took fourteen shots. Not one went in.",
-   "pause_after": 0.22
+   "text": "Olivier Giroud: fourteen shots, none went in.",
+   "pause_after": 0.18
   },
   {
    "id": "kane",
-   "text": "Harry Kane scored six, but England finished fourth.",
-   "pause_after": 0.28
+   "text": "Harry Kane scored six. England finished fourth.",
+   "pause_after": 0.2
   },
   {
    "id": "turn",
-   "text": "So Kane was better? Look closer.",
-   "pause_after": 0.25
+   "text": "So Kane's better? Look closer.",
+   "pause_after": 0.2
   },
   {
    "id": "four",
-   "text": "France won four games by one goal. Every winner came through Giroud.",
-   "pause_after": 0.28
+   "text": "France had four one-goal wins. Every winner came through Giroud.",
+   "pause_after": 0.22
   },
   {
    "id": "aus",
    "text": "His lay-off against Australia.",
-   "pause_after": 0.2
+   "pause_after": 0.16
   },
   {
    "id": "per",
-   "text": "His blocked shot, finished by Mbappé.",
-   "pause_after": 0.2
+   "text": "The rebound for Mbappé.",
+   "pause_after": 0.16
   },
   {
    "id": "arg",
    "text": "His assist against Argentina.",
-   "pause_after": 0.2
+   "pause_after": 0.16
   },
   {
    "id": "bel",
-   "text": "And the corner that beat Belgium.",
-   "pause_after": 0.3
+   "text": "The corner that beat Belgium.",
+   "pause_after": 0.22
   },
   {
    "id": "close",
-   "text": "So who are you picking? Six goals, or four winners?"
+   "text": "Who are you picking: six goals, or four winners?"
   }
  ],
- "tail_s": 0.55,
- "max_total_s": 32.0
+ "tail_s": 0.5,
+ "max_total_s": 31.0
 }
