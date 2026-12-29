@@ -1,0 +1,55 @@
+name: Independent QA New Shorts 2026-12-29
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        item: [hp, ait, tlc, rl, dl, gm, rsf, mvl]
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: lumeierecollection-blip/YOUTUBE
+      RENDER_RUN: 52430075789
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install QA deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg tesseract-ocr fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install pillow numpy
+
+      - name: Download rendered evidence
+        run: |
+          set -euo pipefail
+          gh run download "$RENDER_RUN" -D art --name "new-short-${{ matrix.item }}-$RENDER_RUN"
+          find art -type f | sort
+
+      - name: Independent QA (frames from final MP4)
+        run: |
+          set -euo pipefail
+          MP4=$(find art -name '*.mp4' ! -name 'seg*' ! -name 'video_silent*' | head -n 1)
+          test -n "$MP4"
+          echo "QA_TARGET=$MP4"
+          python3 scripts/new-shorts/qa_render.py "$MP4" "delivery/new-shorts/2026-12-29/${{ matrix.item }}/script.json" qa_out
+
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-qa-${{ matrix.item }}-${{ github.run_id }}
+          path: |
+            qa_out/qa.json
+            qa_out/contact-sheet.jpg
+          if-no-files-found: warn
+          retention-days: 7
