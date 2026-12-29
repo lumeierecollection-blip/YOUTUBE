@@ -59,7 +59,7 @@ def captions(l, t):
         a, b = c[0]["s"] - .04, min(c[-1]["e"] + .22, CH[i + 1][0]["s"] - .04 if i + 1 < len(CH) else TOTAL)
         if a <= t < b:
             z = 66; W = [l.tw(w["w"], B, z) for w in c]; sp = 17; tot = sum(W) + sp * (len(W) - 1); z2 = z * min(1, 840 / tot); W = [l.tw(w["w"], B, z2) for w in c]; tot = sum(W) + sp * (len(W) - 1)
-            x = 500 - tot / 2; y = 1430 + (1 - sm(a, a + .10, t)) * 12
+            x = 500 - tot / 2; y = (1560 if shot(t)[0] == "C" else 1430) + (1 - sm(a, a + .10, t)) * 12
             l.box(x - 30, y - 56, x + tot + 30, y + 56, 26, al(INK, .72)); TEXTBOX.append(("caption", x - 30, y - 56, x + tot + 30, y + 56))
             for w, ww in zip(c, W): on = w["s"] - .03 <= t; l.text(x, y, w["w"], B, z2, al(TEAL if w["s"] - .03 <= t < w["e"] + .05 else PAPER, 1 if on else .55), "lm"); x += ww + sp
 
@@ -93,7 +93,7 @@ def frame(f):
         if an and jm > 0:
             ax = an["eyeL"][0] * 1080; ay = (1 - an["eyeL"][1]) * 960; k2 = sm(C["jumpA"], C["jumpB"], t); x0 = ax - 120; x1 = x0 + 250 * k2 + 12; yy = ay - 175
             l.line([(x0, yy), (x1, yy)], al(ORANGE, jm), 9); l.line([(x1 - 26, yy - 22), (x1, yy), (x1 - 26, yy + 22)], al(ORANGE, jm), 9)
-        pill(l, 500, 1290, "no movement", vis(C["dont"] - .05, b, t), 40, dark=True)
+        pill(l, 500, 1445, "no movement", vis(C["dont"] - .05, b, t), 40, dark=True)
     else:
         im = src(f)
         if im is None: return None
@@ -112,7 +112,7 @@ def frame(f):
         elif n == "D":
             label(l, an, "fef", 330, 330, "FRONTAL EYE FIELD", vis(C["fef"] - .1, b, t), ORANGE, 38); label(l, an, "sc", 760, 1160, "SUPERIOR COLLICULUS", vis(C["stem"] - .38, b, t), ORANGE, 32); label(l, an, "pons", 330, 1290, "BRAINSTEM", vis(C["stem"], b, t), ORANGE, 36)
         elif n == "E":
-            v = vis(C["snap1"] - .35, b, t); label(l, an, "lat", 800, 1190, "EYE MUSCLE", v, ORANGE, 34)
+            v = vis(C["snap1"] - .35, b, t); label(l, an, "lat", 760, 1230, "EYE MUSCLE", v, ORANGE, 34)
             k = sm(C["snap1"], C["snap1"] + .42, t); vv = vis(C["snap1"] - .2, b, t); l.box(300, 268, 780, 420, 34, al(INK, .82 * vv)); l.text(540, 330, f"{.03 * k:.3f} s", M, 72, al(PAPER, vv)); l.text(540, 393, "SLOWED ABOUT 14x", M, 24, al(TEAL, vv)); TEXTBOX.append(("timer", 300, 268, 780, 420))
         elif n == "F": pill(l, 540, 330, "what reaches your eyes", vis(a + .1, b + .1, t), 40)
         elif n == "G":

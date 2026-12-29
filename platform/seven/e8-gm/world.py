@@ -73,7 +73,7 @@ def xray(g, solid, amount, tint=(.35, .95, .9), rim=1.0, body=.035):
     """solid -> glass: facing-angle rim light plus a faint body, so inner anatomy stays readable"""
     lw = g.n("LayerWeight", Blend=.35).outputs["Facing"]
     r = g.math("POWER", lw, 2.6)
-    a = g.math("ADD", g.math("MULTIPLY", r, .55 * rim), body)
+    a = g.math("ADD", g.math("MULTIPLY", r, g.math("MULTIPLY", .55, rim)), body)
     glass = g.mixs(a, g.n("BsdfTransparent", Color=(1, 1, 1)), g.n("Emission", Color=tint, Strength=.62))
     return g.mixs(amount, solid, glass)
 
@@ -106,7 +106,7 @@ def person(D):
     d = g.math("SUBTRACT", yy, edge); fac = g.rng(d, -.6, .6)
     band = g.math("MULTIPLY", g.math("MULTIPLY", g.rng(d, -1.6, -.1), g.rng(d, .1, 1.2, 1, 0)), g.rng(g.val("scan", 0.0), 0, 1))
     solid = g.n("AddShader", i0=pr, i1=g.n("Emission", Color=(.2, .95, .85), Strength=g.math("MULTIPLY", band, 2.2)))
-    g.done(xray(g, solid, fac, rim=.9, body=.012))
+    g.done(xray(g, solid, fac, rim=g.val("rim", .9), body=.008))
     fs = shirt[f].all(1)
     def sub(name, ff, mat, vv):
         used, inv = np.unique(ff, return_inverse=True); return mesh(name, vv[used], inv.reshape(-1, 3), mat, attrs={"col": c[used]})
@@ -147,7 +147,7 @@ def eyes():
     vein = g.n("TexNoise", Vector=O, Scale=3.2, Detail=8, Distortion=1.8).outputs[0]; vw = g.math("MULTIPLY", g.rng(g.math("ABSOLUTE", g.math("SUBTRACT", vein, .5)), .0, .022, 1, 0), g.rng(q, 1.25, 2.2, 0, .5))
     scl = g.mix(vw, g.mix(g.rng(q, 1.3, 2.4), (.93, .90, .87), (.86, .70, .64)), (.60, .10, .08))
     col = g.mix(g.math("MULTIPLY", g.rng(q, 1.03, .96), fr), scl, iris)
-    g.done(g.n("BsdfPrincipled", Base_Color=col, Roughness=.35, Subsurface_Weight=.12, Subsurface_Radius=(.6, .3, .2), Subsurface_Scale=.1, Specular_IOR_Level=.3))
+    g.done(g.n("BsdfPrincipled", Base_Color=col, Roughness=.35, Subsurface_Weight=.12, Subsurface_Radius=(.6, .3, .2), Subsurface_Scale=.1, Specular_IOR_Level=.3, Emission_Color=col, Emission_Strength=g.val("lift", 0.0)))
     g = N("cornea"); fres = g.n("Fresnel", IOR=1.376).outputs[0]
     g.done(g.mixs(g.math("ADD", g.math("MULTIPLY", fres, 1.0), .012), g.n("BsdfTransparent", Color=(1, 1, 1)), g.n("BsdfGlossy", Color=(1, 1, 1), Roughness=.02)))
     for k in "LR":
@@ -215,7 +215,7 @@ def brain(D):
             fl = g.n("TexNoise", {"noise_dimensions": "4D"}, Vector=P, W=g.val("w"), Scale=1.5, Detail=3).outputs[0]
             v1 = g.math("MULTIPLY", g.math("MULTIPLY", v1, g.rng(fl, .35, .65, .25, 1.0)), g.val("v1"))
             sh = g.n("AddShader", i0=sh, i1=g.n("Emission", Color=(1.0, .42, .06), Strength=g.math("MULTIPLY", fe, 2.6)))
-            sh = g.n("AddShader", i0=sh, i1=g.n("Emission", Color=(.10, .85, .95), Strength=g.math("MULTIPLY", v1, 2.4)))
+            sh = g.n("AddShader", i0=sh, i1=g.n("Emission", Color=(.015, .50, .62), Strength=g.math("MULTIPLY", v1, 2.1)))
         g.done(sh)
     tissue("cortexL", (.70, .43, .37), (.30, .11, .10), hot=True); tissue("cortexR", (.70, .43, .37), (.30, .11, .10), hot=True)
     tissue("cereb", (.62, .36, .30), (.26, .10, .09)); tissue("stem", (.78, .60, .47), (.42, .24, .17)); tissue("nerve", (.85, .74, .52), (.55, .40, .24)); tissue("coll", (.90, .52, .16), (.5, .2, .05))
@@ -318,7 +318,7 @@ def room():
     # things behind the person, seen soft in the mirror: warm window, lamp, plant leaves, towel
     g = N("window"); g.done(g.n("Emission", Color=(1.0, .78, .52), Strength=4.2)); box("winpane", (-52, 186, 18), (62, 1, 92), MAT["window"])
     for dx in (-31, 0, 31): box(f"winv{dx}", (-52 + dx, 184.5, 18), (3, 2, 96), simple("winframe", (.75, .70, .62), .5))
-    for dz in (-46, 0, 46): box(f"winh{dz}", (-52, 184.5, 18 + dz), (66, 2, 3), MAT["winframe"])
+    for dz in (-46, 0, 46): box(f"winh{dz}", (-52, 183.9, 18 + dz), (66, 2, 3), MAT["winframe"])
     towel = simple("towel", (.78, .33, .18), .95); box("towel", (118, 184, -20), (34, 4, 70), towel, bev=1.6); box("rail", (118, 183, 16), (50, 1.6, 1.6), brass, bev=.6)
     leaf = simple("leaf", (.07, .26, .10), .45, 0, .2, 0, .1); rng = np.random.default_rng(2)
     for i in range(26):

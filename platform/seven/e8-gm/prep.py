@@ -22,7 +22,7 @@ out = {}
 for k, f in PARTS.items():
     v, t = stl(f); v = (v - O) / 10
     if k == "skin":
-        zc = v[t].mean(1); t = t[(zc[:, 2] > -34) & (np.abs(zc[:, 0]) < 26)]
+        zc = v[t].mean(1); t = t[zc[:, 2] > -85]
     used, inv = np.unique(t, return_inverse=True); v = v[used]; t = inv.reshape(-1, 3)
     t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
     out[k + "_v"] = v.astype("f4"); out[k + "_f"] = t.astype("i4"); print(k, len(v), len(t))

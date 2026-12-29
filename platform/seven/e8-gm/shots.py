@@ -27,7 +27,7 @@ FACE = ["skin", "hair", "brows", "eye", "cornea", "lashes", "shirt"]; BR = ["b_"
 def reset():
     W.show(FACE, True, True); W.show(BR, False)
     for m in ("skin", "hair"): W.setv(m, "edge", 60)
-    W.setv("skin", "scan", 0); W.setv("shirt", "fade", 0)
+    W.setv("skin", "scan", 0); W.setv("skin", "rim", .9); W.setv("eye", "lift", 0); W.setv("shirt", "fade", 0)
     for m in ("cortexL", "cortexR", "cereb", "stem", "nerve", "coll"): W.setv(m, "glass", 0)
     for m in ("cortexL", "cortexR"): W.setv(m, "fef", 0); W.setv(m, "v1", 0); W.setv(m, "w", 0)
     for m in ("sig", "sig6"): W.setv(m, "on", 0); W.setv(m, "head", -1)
@@ -36,7 +36,7 @@ def reset():
 def glass(t, k=1.0):
     W.show(BR, True); W.show(["lashes", "brows"], k < .85)
     for m in ("skin", "hair"): W.setv(m, "edge", lerp(15.5, -13, k))
-    W.setv("skin", "scan", 1 if 0 < k < 1 else 0); W.setv("shirt", "fade", smooth(.0, .45, k)); W.show(["shirt"], k < .5)
+    W.setv("eye", "lift", .22 * k); W.setv("skin", "scan", 1 if 0 < k < 1 else 0); W.setv("shirt", "fade", smooth(.0, .45, k)); W.show(["shirt"], k < .5)
 def pov(): W.show(FACE, None, False)
 
 VE = lambda k: Vector((EYE[k].x, 2 * MIRROR_Y, 0))   # an eye's mirror image
@@ -62,7 +62,7 @@ def state(t, layer="full"):
     elif n == "C":
         j0, j1 = C["jumpA"], C["jumpB"]; k = eio(j0, j1, t)
         if layer == "top": W.gaze(lerp(-15, 17, k), 0, 0); W.look((lerp(20, 13, eio(a, b, t)), -31, 1.6), (lerp(-.2, .4, k), 0, -.1), 88, 2.4, (1.6, -1.6, 0))
-        else: W.gaze(-12 if t < j1 else 12, 0, 1.5); W.look(POVP + drift(t), Vector((0, 2 * MIRROR_Y, -.15)) + drift(t, .5), lerp(150, 162, eio(a, b, t)), 3.2, VE("L"))
+        else: W.gaze(-12 if t < j1 else 12, 0, 1.5); W.look(POVP + drift(t), Vector((0, 2 * MIRROR_Y, -1.5)) + drift(t, .5), lerp(150, 162, eio(a, b, t)), 3.2, VE("L"))
     elif n == "D":
         sc = eio(a + .10, a + 1.05, t); glass(t, sc); W.gaze(lerp(17, 0, eio(a, a + .3, t)))
         f, br = C["fef"], C["stem"]; hot = eio(f - .15, f + .25, t); pulse = .82 + .18 * math.sin((t - f) * 9)
@@ -79,8 +79,10 @@ def state(t, layer="full"):
         h = eio(s1 - .15, s1 + .05, t) * (1 - eio(s1 + .45, s1 + .7, t)); h2 = eio(s2 - .1, s2, t) * (1 - eio(s2 + .25, s2 + .6, t))
         W.setv("mus_latL", "hot", h); W.setv("mus_medR", "hot", h); W.setv("mus_medL", "hot", h2); W.setv("mus_latR", "hot", h2)
         for nm, sq in (("mus_latL", h), ("mus_medR", h), ("mus_medL", h2), ("mus_latR", h2)): pass
-        k = eio(a - .1, a + 1.0, t); an = lerp(math.radians(97), math.radians(8 - 10 * eio(a + 1, b, t)), k); el = lerp(.22, .92, k); R = lerp(26.5, 21, k) - 1.5 * eio(a + 1, b, t)
-        tg = Vector((0, 6.6, 2.6)).lerp(Vector((0, 1.3, .3)), k); W.look(tg + Vector((math.sin(an) * math.cos(el), -math.cos(an) * math.cos(el), math.sin(el))) * R, tg, lerp(46, 40, k), 0)
+        W.setv("skin", "rim", lerp(.9, .30, eio(a, a + .6, t)))
+        # swing round to the front quarter and dive between the eyes: globes, muscles and optic nerves together
+        k = eio(a - .1, a + .85, t); an = lerp(math.radians(97), math.radians(lerp(38, 14, eio(a + .6, b, t))), k); el = lerp(.22, .62, k); R = lerp(26.5, 17.5, k) - 1.2 * eio(a + .8, b, t)
+        tg = Vector((0, 6.6, 2.6)).lerp(Vector((0, 1.0, -.2)), k); W.look(tg + Vector((math.sin(an) * math.cos(el), -math.cos(an) * math.cos(el), math.sin(el))) * R, tg, lerp(46, 40, k), 0)
     elif n in "FHIJ":
         pov(); W.show(BR, False); W.gaze(-15)
         if n == "F": k = lerp(0.0, .86, ((t - a) / (b - a)) ** 1.25); lens = lerp(70, 40, eio(a, a + .3, t)); W.look(POVP, POVP + whip_dir(k) * 50, lens, 0); out["shutter"] = 3.2 if u > .06 else .5; out["spp"] = 1.3
