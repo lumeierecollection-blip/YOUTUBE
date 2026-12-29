@@ -1,12 +1,14 @@
 import sys, json, time, pathlib, re, requests, io
 from PIL import Image
 out = pathlib.Path(sys.argv[1]); S = requests.Session()
-S.headers["User-Agent"] = "documentary-asset-fetch/1.0"
+S.headers["User-Agent"] = "documentary-asset-fetch/1.0 (python-requests)"
 A = "https://commons.wikimedia.org/w/api.php"
 def get(u, **k):
     for i in range(6):
         r = S.get(u, timeout=60, **k)
-        if r.status_code == 200: return r
+        ok = r.status_code == 200
+        if ok and k and "api.php" in u and "query" not in r.json(): print(r.text[:300]); ok = False
+        if ok: time.sleep(1); return r
         time.sleep(4 * (i + 1))
     print("FAIL", r.status_code, u); return None
 rec = {}
@@ -39,21 +41,3 @@ for t, r in rec.items():
         try: Image.open(io.BytesIO(x.content)).convert("RGB").save(out / "th" / (re.sub(r"\W+", "_", t)[5:70] + ".jpg"), quality=88)
         except Exception as e: print(t, e)
     time.sleep(.4)
-def tile(url, z, x0, x1, y0, y1, name):
-    im = Image.new("RGB", ((x1-x0+1)*256, (y1-y0+1)*256)); bad = 0
-    for x in range(x0, x1+1):
-        for y in range(y0, y1+1):
-            r = get(url.format(z=z, x=x, y=y))
-            if r: im.paste(Image.open(io.BytesIO(r.content)).convert("RGB"), ((x-x0)*256, (y-y0)*256))
-            else: bad += 1
-    im.save(out / name, quality=90); print(name, im.size, "bad", bad)
-EOX = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"
-# India plate z7: lon 64..92, lat 14..37
-import math
-def t(lon, lat, z):
-    n = 2**z; return int((lon+180)/360*n), int((1-math.asinh(math.tan(math.radians(lat)))/math.pi)/2*n)
-def plate(lon0, lon1, lat0, lat1, z, name):
-    x0, y0 = t(lon0, lat1, z); x1, y1 = t(lon1, lat0, z); print(name, z, x0, x1, y0, y1); tile(EOX, z, x0, x1, y0, y1, name)
-plate(40, 118, -6, 46, 5, "s2_z5.jpg")
-plate(64, 92, 14, 37, 7, "s2_z7.jpg")
-plate(78.6, 79.4, 26.5, 27.1, 12, "etawah_z12.jpg")

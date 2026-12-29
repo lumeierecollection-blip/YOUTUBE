@@ -3,7 +3,7 @@ name: e8-hp-assets
 on:
   push:
     branches: [seven/e8-hp]
-    paths: ["production/e8-hp/assets/**", ".github/workflows/e8-hp-assets.yml"]
+    paths: ["production/e8-hp/assets/fetch2.py", ".github/workflows/e8-hp-assets.yml"]
 permissions: { contents: write }
 jobs:
   a:

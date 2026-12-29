@@ -1,0 +1,22 @@
+name: e8-hp-assets-c
+on:
+  push:
+    branches: [seven/e8-hp]
+    paths: ["production/e8-hp/assets/fetch.py"]
+permissions: { contents: write }
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            platform/seven
+            production/e8-hp
+      - run: pip install -q pillow requests
+      - run: mkdir -p out && python production/e8-hp/assets/fetch.py out > out/log.txt 2>&1 || true
+      - env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash platform/seven/seal.sh out sealed assets
+          bash platform/seven/publish-data.sh sealed "eight/hp/assets-${{ github.run_id }}" "e8 hp assets ${{ github.run_id }} (sealed)"
