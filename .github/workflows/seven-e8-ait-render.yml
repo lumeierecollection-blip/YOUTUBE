@@ -1,0 +1,40 @@
+name: seven-e8-ait-render
+# AI Tested Short (2026-12-29): real page captures -> film (HyperFrames CLI 0.10.75, GSAP) -> mix -> QC -> sealed to seven-data. No credentials, no upload.
+on:
+  push:
+    branches: [seven/e8-ait]
+    paths: ['platform/seven/e8-ait/film/**', 'platform/seven/e8-ait/audio/**', '.github/workflows/seven-e8-ait-render.yml']
+permissions: { contents: write }
+concurrency: { group: seven-e8-ait-render, cancel-in-progress: true }
+env: { HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_SKIP_SKILLS: "1", DO_NOT_TRACK: "1", E: platform/seven/e8-ait }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy faster-whisper
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - run: bash $E/capture/run.sh "$PWD/cap"
+      - run: |
+          python3 $E/film/prep.py $E/voice/final.flac $E/voice/final.words.json cap/shots hf
+          cat > /tmp/pw/cues.mjs <<'J'
+          import { chromium } from "playwright"; import fs from "node:fs"; const b = await chromium.launch(); const g = await b.newPage(); const e = []; g.on("pageerror", (x) => e.push(x.message)); await g.goto("file://" + process.argv[2] + "/index.html"); await g.waitForTimeout(3000);
+          const c = await g.evaluate(() => window.CUES); if (e.length || !c) { console.error(e); process.exit(1); } fs.writeFileSync(process.argv[3], JSON.stringify(c)); await b.close();
+          J
+          (cd /tmp/pw && node cues.mjs "$GITHUB_WORKSPACE/hf" "$GITHUB_WORKSPACE/cues.json"); cat cues.json
+      - working-directory: hf
+        run: |
+          npm init -y >/dev/null && npm i --no-audit --no-fund -s hyperframes@0.10.75 && npx hyperframes browser ensure 2>&1 | tail -1
+          (time npx hyperframes render . -o ../raw.mp4 --fps 30 --quality looks) 2>&1 | tail -15
+      - run: mkdir -p out && python3 $E/film/mix.py hf cues.json raw.mp4 out/ait.mp4 && python3 $E/film/qc.py out/ait.mp4 out
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          mkdir -p out; cp cues.json cap/shots/shots.json out/ 2>/dev/null; cp $E/audio/CREDITS.md out/; ls -la out
+          bash platform/seven/seal.sh out sealed film
+          python3 $E/publish-api.py sealed "eight/ait/$GITHUB_RUN_ID" "eight ait film $GITHUB_RUN_ID (sealed)"

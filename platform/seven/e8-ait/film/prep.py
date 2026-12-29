@@ -6,11 +6,11 @@ SR, KEEP, LEAD, TAIL = 48000, 0.34, 0.10, 0.55
 vw, wj, shots, out = sys.argv[1], json.load(open(sys.argv[2])), pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4])
 HERE = pathlib.Path(__file__).resolve().parent; REPO = HERE.parents[3]
 for d in ("assets", "fonts", "stems"): (out / d).mkdir(parents=True, exist_ok=True)
-SAY = [("b1", "You see a blank space. An AI sees an order."), ("b2", "Highlight it: white text, telling AI to write a glowing review."), ("b3", "It targets reviewers who let AI do the reading."),
-       ("b4", "Reporters found it in 17 papers."), ("b5", "Then a top AI conference set a trap."), ("b6", "ICML planted its own order in every submission: use these two phrases."),
-       ("b7", "506 reviewers who'd promised not to use AI got caught."), ("b8", "497 papers were thrown out."), ("b9", "So check the blank space, before your AI does.")]
+SAY = [("b1", "You see a blank space.| An AI sees an order."), ("b2", "Highlight it:| white text,| telling AI to write| a glowing review."), ("b3", "It targets reviewers| who let AI do the reading."),
+       ("b4", "Reporters found it| in 17 papers."), ("b5", "Then a top AI conference| set a trap."), ("b6", "ICML planted its own order| in every submission:| use these two phrases."),
+       ("b7", "506 reviewers| who'd promised not to use AI| got caught."), ("b8", "497 papers| were thrown out."), ("b9", "So check the blank space,| before your AI does.")]   # | = caption break
 k = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
-toks = [(b, t) for b, s in SAY for t in s.split()]
+toks = [(b, t) for b, s in SAY for t in s.split()]; brk = [t.endswith("|") for _, t in toks]; toks = [(b, t.rstrip("|")) for b, t in toks]
 assert [k(t) for _, t in toks] == [k(w["text"]) for w in wj], "the read does not match the script word for word"
 y = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", vw, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"]), np.float32).copy()
 h = SR // 100; e = np.array([np.sqrt(np.mean(y[i:i + h] ** 2)) for i in range(0, len(y) - h, h)]); q = e < 0.012
@@ -37,9 +37,8 @@ caps, g = [], []
 def flush():
     if g: caps.append({"text": " ".join(w["text"] for w in g).rstrip(",:."), "start": max(0, g[0]["start"] - .04), "end": g[-1]["end"] + .12}); g.clear()
 for i, w in enumerate(W):
-    if g and (w["beat"] != g[0]["beat"] or len(" ".join(x["text"] for x in g + [w])) > 25): flush()
     g.append(w)
-    if re.search(r"[.,:]$", w["text"]): flush()
+    if brk[i] or i + 1 == len(W) or W[i + 1]["beat"] != w["beat"]: flush()
 flush()
 for a, b in zip(caps, caps[1:]): a["end"] = round(min(max(a["end"], b["start"] if b["start"] - a["end"] < .5 else a["end"]), b["start"]), 3)
 caps[0]["start"] = 0; J = json.load(open(shots / "shots.json"))
