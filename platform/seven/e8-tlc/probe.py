@@ -4,9 +4,9 @@ from PIL import Image,ImageDraw
 O=pathlib.Path(sys.argv[1]);(O/'th').mkdir(parents=True,exist_ok=True)
 UA={'User-Agent':'documentary-asset-probe/1.0 (github actions)'}
 def get(u,t=40):
-    for k in range(4):
+    for k in range(5):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t).read()
-        except Exception as e: err=e; time.sleep(3*(k+1))
+        except Exception as e: err=e; time.sleep((25 if "429" in str(e) else 3)*(k+1) if k<4 else 0)
     print('FAIL',u[:160],err); return None
 Q=json.load(open(sys.argv[2]))
 rows=[]
@@ -29,8 +29,8 @@ def loc(q,n):
         im=[z for z in x.get('image_url',[]) if z.startswith('http')]
         if im: r.append(dict(src='loc',q=q,title=x.get('title'),url=im[-1].split('#')[0],thumb=im[min(len(im)-1,2)].split('#')[0],lic='see rights',date=x.get('date'),page=x.get('id'),desc=str(x.get('description'))[:200]))
     return r
-for q in Q.get('commons',[]): rows+=commons(q,Q.get('n',10)); time.sleep(.5)
-for q in Q.get('video',[]): rows+=commons(q,8,'video'); time.sleep(.5)
+for q in Q.get('commons',[]): rows+=commons(q,Q.get("n",10)); time.sleep(4)
+for q in Q.get('video',[]): rows+=commons(q,8,"video"); time.sleep(4)
 for q in Q.get('loc',[]): rows+=loc(q,Q.get('n',10)); time.sleep(1)
 aud=[]
 for q in Q.get('audio',[]):
@@ -58,3 +58,17 @@ for s in range(0,len(cells),30):
     for k,c in enumerate(cells[s:s+30]): S.paste(c,(310*(k%6),300*(k//6)))
     S.save(O/f'sheet{s//30}.jpg',quality=82)
 print(len(rows),len(cells),len(aud))
+import subprocess
+for name,u in Q.get('films',{}).items():
+    if u.startswith('File:'):
+        b=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',titles=u,prop='imageinfo',iiprop='url|size|extmetadata')))
+        i=list(json.loads(b)['query']['pages'].values())[0]['imageinfo'][0]; print(name,i['url'],i['width'],i['height'],i['size']); u=i['url']
+    elif u.startswith('ia:'):
+        b=get('https://archive.org/metadata/'+u[3:]); j=json.loads(b); json.dump(j,open(O/f'{name}-ia.json','w'))
+        f=[x for x in j['files'] if x['name'].lower().endswith(('.mp4','.mpeg','.mpg','.webm','.ogv'))]; print(name,[(x['name'],x.get('size'),x.get('width'),x.get('height')) for x in f])
+        f.sort(key=lambda x:(-int(x.get('height') or 0),-int(x['size']))); u='https://archive.org/download/'+u[3:]+'/'+urllib.parse.quote(f[0]['name'])
+    d=pathlib.Path('dl');d.mkdir(exist_ok=True)
+    r=subprocess.run(['curl','-sSL','-A',UA['User-Agent'],'-m','600','-o',str(d/name),u]); print(name,r.returncode,(d/name).stat().st_size if (d/name).exists() else 0)
+    subprocess.run(['ffprobe','-v','error','-show_entries','stream=width,height,r_frame_rate,duration:format=duration','-of','csv',str(d/name)])
+    subprocess.run(['ffmpeg','-v','error','-y','-i',str(d/name),'-vf','fps=1/4,scale=240:-1,drawtext=text=%{pts}:fontsize=22:fontcolor=yellow:x=4:y=4,tile=10x18','-frames:v','1',str(O/f'{name}-sheet.jpg')])
+
