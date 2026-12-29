@@ -1,0 +1,60 @@
+# Red Space Facts, "What if Saturn replaced your Moon?" (2026-12-29 batch). Voice -> Blender Cycles frames in parallel parts -> assembly.
+# No YouTube credentials, no upload, no schedule. Outputs leave the runner only sealed (platform/seven/seal.sh -> seven-data).
+name: e8-rsf
+on:
+  push:
+    branches: ["seven/e8-rsf"]
+    paths: ["production/e8-rsf/request.json"]
+permissions: { contents: write }
+concurrency: { group: e8-rsf, cancel-in-progress: true }
+env: { D: production/e8-rsf }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      stage: ${{ steps.r.outputs.stage }}
+      parts: ${{ steps.r.outputs.parts }}
+      keep: ${{ steps.r.outputs.keep }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: |
+          echo "stage=$(jq -r .stage $D/request.json)" >> "$GITHUB_OUTPUT"
+          n=$(jq -r '.parts // 18' $D/request.json); echo "parts=$(jq -nc "[range($n)]")" >> "$GITHUB_OUTPUT"
+          echo "keep=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: c
+        with: { path: voice, key: "e8-rsf-voice-${{ hashFiles('production/e8-rsf/narration.txt', 'production/e8-rsf/voice-take.txt') }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Gemini Charon on the existing free keys, script text only
+        if: steps.c.outputs.cache-hit != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          TTS_GEMINI_PLAIN: "1"
+          TTS_MAX_EXTRA_RATIO: "1.2"
+          TTS_PAUSE_TRIM: "0"
+          TTS_ALIGN_MODEL: small.en
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper "av==15.1.0"
+          mkdir -p voice
+          for k in 1 2 3; do
+            python src/utils/tts_gemini.py --voice Charon --file $D/narration.txt --mp3 voice/take$k.mp3 --srt voice/take$k.srt --words voice/take$k.json || echo "take $k failed"
+            sleep 20
+          done
+          ls voice/take*.json
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: voice, retention-days: 1 }
+      - name: Seal takes
+        if: steps.r.outputs.stage == 'voice'
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash platform/seven/seal.sh voice sealed voice
+          bash platform/seven/publish-data.sh sealed "eight/rsf/${{ github.run_id }}" "e8 rsf voice ${{ github.run_id }} (sealed)"
