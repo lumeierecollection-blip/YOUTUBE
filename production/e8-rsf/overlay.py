@@ -59,8 +59,6 @@ def marker(d, x, y, r, col, k, w=4): d.ellipse((x - r, y - r, x + r, y + r), out
 
 def draw(i):
     t = i / R.FPS; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); shot = T.shot(i)
-    status(d, t, [(-1, L[2], "HYPOTHETICAL", "true sizes, true distance"), (L[2], T.tC - .05, "MODEL", "Saturn keeps its 26.7° tilt"), (T.tC, T.tD - .02, "OBSERVED", "thickness. View: artist's impression"),
-                  (T.tD + .05, L[6] + .1, "MODEL", "water bulge exaggerated"), (L[6] + .15, T.total - .5, "HYPOTHETICAL", "real moon orbits, true scale")])
     # hook title, on screen from frame 0
     k = R.clamp((L[1] - .25 - t) / .2)
     if k > 0: text(d, (W / 2, 372), "WHAT IF THIS", font("SG7", 104), INK, k); text(d, (W / 2, 478), "WAS YOUR MOON?", font("SG7", 104), INK, k)
@@ -117,6 +115,8 @@ def draw(i):
             if kd > 0:
                 d.rounded_rectangle((150, 300, 930, 442), 14, fill=(10, 13, 22, int(225 * kd))); ff = font("SG7", 48)
                 text(d, (182, 342), "DIONE", ff, INK, kd, "lm"); text(d, (898, 342), "377,400 km", ff, INK, kd, "rm"); text(d, (182, 402), "EARTH", ff, ACC, kd, "lm"); text(d, (898, 402), "384,400 km", ff, ACC, kd, "rm")
+    status(d, t, [(-1, L[2], "HYPOTHETICAL", "true sizes, true distance"), (L[2], T.tC - .05, "MODEL", "Saturn keeps its 26.7° tilt"), (T.tC, T.tD - .02, "OBSERVED", "thickness. View: artist's impression"),
+                  (T.tD + .05, L[6] + .1, "MODEL", "water bulge exaggerated"), (L[6] + .15, T.total - .5, "HYPOTHETICAL", "orbits to scale, distance from Saturn")])
     captions(im, d, t)
     return im
 def mix_(a, b, k): return a + (b - a) * k

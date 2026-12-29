@@ -16,13 +16,14 @@ jobs:
       stage: ${{ steps.r.outputs.stage }}
       parts: ${{ steps.r.outputs.parts }}
       keep: ${{ steps.r.outputs.keep }}
+      spp: ${{ steps.r.outputs.spp }}
     steps:
       - uses: actions/checkout@v4
       - id: r
         run: |
           echo "stage=$(jq -r .stage $D/request.json)" >> "$GITHUB_OUTPUT"
           n=$(jq -r '.parts // 18' $D/request.json); echo "parts=$(jq -nc "[range($n)]")" >> "$GITHUB_OUTPUT"
-          echo "keep=$n" >> "$GITHUB_OUTPUT"
+          echo "keep=$n" >> "$GITHUB_OUTPUT"; echo "spp=$(jq -r '.spp // 36' $D/request.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4
         id: c
         with: { path: voice, key: "e8-rsf-voice-${{ hashFiles('production/e8-rsf/narration.txt', 'production/e8-rsf/voice-take.txt') }}" }
@@ -67,15 +68,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "production/e8-rsf" }
+      - uses: actions/cache@v4
+        id: fc
+        with: { path: frames, key: "e8-rsf-f-${{ matrix.part }}-${{ needs.voice.outputs.keep }}-${{ needs.voice.outputs.spp }}-${{ hashFiles('production/e8-rsf/scene.py', 'production/e8-rsf/rsfcam.py', 'production/e8-rsf/words.json') }}" }
       - uses: actions/setup-python@v5
+        if: steps.fc.outputs.cache-hit != 'true'
         with: { python-version: "3.13" }
       - name: Blender 5.2 LTS as a module, SOLSYS texture packs only (MIT, pinned)
+        if: steps.fc.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
           pip install -q bpy==5.2.6 numpy
           git clone -q --filter=blob:none --no-checkout https://github.com/ThomasAFink/SOLSYS ../solsys
           cd ../solsys && B=data/textures/bodies && git checkout -q 839b92499860bc01fd68c44d13f0e1a66be09421 -- $B/saturn $B/earth $B/moon $B/rhea
       - name: Render this part (consecutive frames)
+        if: steps.fc.outputs.cache-hit != 'true'
         run: |
           n=$(python -c "import sys;sys.path.insert(0,'$D');import rsfcam as R;print(R.Timeline('$D/words.json').n)"); P=${{ needs.voice.outputs.keep }}; p=${{ matrix.part }}
           python $D/scene.py $D/words.json "$PWD/../solsys/data/textures/bodies" frames --frames $((n*p/P)):$((n*(p+1)/P)) --spp $(jq -r .spp $D/request.json) 2>&1 | grep -E "^frame|rocks|Error|error" ; ls frames | wc -l
