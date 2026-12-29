@@ -1,0 +1,111 @@
+name: Verify Private 8 Shorts
+
+# READ-ONLY live check of the 8 uploaded Shorts: confirms each video's CURRENT
+# privacyStatus=private and owning channel via the matching OAuth credentials.
+# Also re-checks the known RSF public duplicate UglCB6uYe4U. Uploads nothing.
+on:
+  push:
+    branches:
+      - delivery/new-shorts-2026-12-29
+    paths:
+      - '.github/workflows/verify-private-8.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HIDDEN_PAST_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      HIDDEN_PAST_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      HIDDEN_PAST_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      AI_TESTED_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      AI_TESTED_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      AI_TESTED_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      THE_LAST_CLAUSE_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      THE_LAST_CLAUSE_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      THE_LAST_CLAUSE_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      RIVAL_LINES_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      RIVAL_LINES_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      RIVAL_LINES_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      GRAY_MATTER_CLIENT_ID: ${{ secrets.GREY_MATTER_ID }}
+      GRAY_MATTER_CLIENT_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+      GRAY_MATTER_REFRESH_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+      MARVEL_CLIENT_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+      MARVEL_CLIENT_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+      MARVEL_REFRESH_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live privacy readback
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          const rows = [
+            ['HIDDEN_PAST', 'UCTUvox63wWPYClFTtq0gUkw', 'c9CNsd_7NNQ', 'HP-NS-20261229-OPB'],
+            ['AI_TESTED', 'UCZY_vlCgnK839ZJjhCCWuyg', 'tmqrFKDJddw', 'AIT-NS-20261229-CTXWINDOW'],
+            ['THE_LAST_CLAUSE', 'UCUVHRlp26j2gN_W9wgoQAxw', 'DOm4CVZl3L4', 'TLC-NS-20261229-ARBITRATION-OPT-OUT'],
+            ['RIVAL_LINES', 'UC7uEcy1so9PR5VfgV8VNgEQ', 'hwAEhofvN2Q', 'RL-NS-20261229-OFFSIDE-TRAP'],
+            ['DOPAMINE_LOOP', 'UCAm_NDRhuU3hXa1fbTTT5dA', 'aKOrjOp2k1s', 'DL-NS-20261229-VARIABLE-RATIO'],
+            ['GRAY_MATTER', 'UChUSS02FiXyPSLgllxSEq_w', 'NG9kisxSIiQ', 'GM-NS-20261229-REFLEX-ARC'],
+            ['RED_SPACE_FACTS', 'UCfqnJ0Ssp8XMbFbpxsSR-JA', 'nfpzNq9oip4', 'RSF-NS-20261229-OLYMPUS-MONS'],
+            ['MARVEL', 'UCBdsNgcXAUYPI1nBg-4nt4g', 'rKWSrpQVriw', 'MVL-NS-20261229-MJOLNIR-WORTHY'],
+          ];
+          const out = { checked_at: new Date().toISOString(), videos: [], rsf_duplicate: null };
+          let allPrivate = true;
+          for (const [prefix, expectedChannel, videoId, productionId] of rows) {
+            const r = await fetch('https://oauth2.googleapis.com/token', {
+              method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                client_id: process.env[prefix+'_CLIENT_ID'],
+                client_secret: process.env[prefix+'_CLIENT_SECRET'],
+                refresh_token: process.env[prefix+'_REFRESH_TOKEN'],
+                grant_type: 'refresh_token',
+              })
+            });
+            const tok = await r.json();
+            if (!r.ok) { allPrivate = false; out.videos.push({ productionId, videoId, error: tok.error }); continue; }
+            const auth = { Authorization: 'Bearer ' + tok.access_token };
+            const ch = await (await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: auth })).json();
+            const v = await (await fetch('https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=' + videoId, { headers: auth })).json();
+            const item = (v.items || [])[0];
+            const ok = !!item && item.status?.privacyStatus === 'private' &&
+              (ch.items || []).some(c => c.id === expectedChannel);
+            if (!ok) allPrivate = false;
+            out.videos.push({
+              productionId, videoId,
+              channel_id: expectedChannel,
+              channel_owned_by_credential: (ch.items || []).map(c => c.id),
+              title: item?.snippet?.title,
+              privacyStatus: item?.status?.privacyStatus,
+              ok,
+            });
+          }
+          const rsfAuth = { Authorization: 'Bearer ' + (await (await fetch('https://oauth2.googleapis.com/token', {
+            method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              client_id: process.env.RED_SPACE_FACTS_CLIENT_ID,
+              client_secret: process.env.RED_SPACE_FACTS_CLIENT_SECRET,
+              refresh_token: process.env.RED_SPACE_FACTS_REFRESH_TOKEN,
+              grant_type: 'refresh_token',
+            })
+          })).json()).access_token };
+          const dup = await (await fetch('https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=UglCB6uYe4U', { headers: rsfAuth })).json();
+          const dupItem = (dup.items || [])[0];
+          out.rsf_duplicate = { videoId: 'UglCB6uYe4U', title: dupItem?.snippet?.title, privacyStatus: dupItem?.status?.privacyStatus };
+          out.all_eight_private = allPrivate;
+          fs.writeFileSync('private-verification.json', JSON.stringify(out, null, 2));
+          console.log(JSON.stringify(out, null, 2));
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-verification-${{ github.run_id }}
+          path: private-verification.json
