@@ -20,6 +20,7 @@ jobs:
     if: contains(needs.mode.outputs.m, 'assets')
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { part: [voice, audio, russo] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "platform/e8/mvl\nplatform/seven" }
@@ -28,7 +29,7 @@ jobs:
           pip install -q faster-whisper numpy soundfile
           mkdir -p out
       - name: Voice audition (free Gemini entitlement)
-        if: contains(needs.mode.outputs.m, 'voice')
+        if: matrix.part == 'voice' && contains(needs.mode.outputs.m, 'voice')
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
@@ -37,13 +38,13 @@ jobs:
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
         run: python platform/e8/mvl/tools/voice_audition.py platform/e8/mvl/script.json out/voice
       - name: Music and sound effects
-        if: contains(needs.mode.outputs.m, 'audio')
+        if: matrix.part == 'audio' && contains(needs.mode.outputs.m, 'audio')
         run: python platform/e8/mvl/tools/fetch_audio.py out/audio
       - name: Free portraits of the director
-        if: contains(needs.mode.outputs.m, 'russo')
+        if: matrix.part == 'russo' && contains(needs.mode.outputs.m, 'russo')
         run: python platform/e8/mvl/tools/fetch_russo.py out/russo
       - name: Seal
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          bash platform/seven/seal.sh out sealed assets
+          bash platform/seven/seal.sh out sealed ${{ matrix.part }}
           DATA_BRANCH=seven/e8-mvl-data bash platform/seven/publish-data.sh sealed "eight/mvl/$GITHUB_RUN_ID" "eight mvl assets $GITHUB_RUN_ID (sealed)"
