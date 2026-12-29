@@ -1,6 +1,6 @@
 set -x
 O=$1; H=$(cd "$(dirname "$0")" && pwd)
-(cd /tmp/pw && node html.mjs $O/html)
+(cd /tmp/pw && node shots.mjs $O/shots)
 mkdir -p $O/music; for t in "Investigations" "Cipher" "Lightless%20Dawn" "Deep%20Haze" "Hidden%20Agenda" "Private%20Reflection" "Echoes%20of%20Time" "Spy%20Glass" "Mystery%20Sax" "Perspectives" "Shadowlands%202%20-%20Bridge" "Digital%20Lemonade" "Ether%20Vox" "Backed%20Vibes%20Clean" "Decisions"; do
  curl -sSfL -m 40 -o "$O/music/${t//%20/_}.mp3" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/$t.mp3" || true; done
 curl -sSL -m 30 -o $O/music/licence.html "https://incompetech.com/music/royalty-free/licenses/" || true

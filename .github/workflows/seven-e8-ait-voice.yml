@@ -1,0 +1,28 @@
+name: seven-e8-ait-voice
+# Narration reads for the AI Tested Short (2026-12-29). Gemini TTS on the existing free entitlement only. Sealed outputs, no upload.
+on:
+  push:
+    branches: [seven/e8-ait]
+    paths: ['platform/seven/e8-ait/voice/**', '.github/workflows/seven-e8-ait-voice.yml']
+permissions: { contents: write }
+concurrency: { group: seven-e8-ait-voice, cancel-in-progress: true }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: python platform/seven/e8-ait/voice/make.py platform/seven/e8-ait/voice/script.json out
+      - if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          bash platform/seven/seal.sh out sealed voice
+          python3 platform/seven/e8-ait/publish-api.py sealed "eight/ait/$GITHUB_RUN_ID" "eight ait voice $GITHUB_RUN_ID (sealed)"

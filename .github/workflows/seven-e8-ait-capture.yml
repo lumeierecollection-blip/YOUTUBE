@@ -23,4 +23,4 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           du -sh out; bash platform/seven/seal.sh out sealed capture
-          bash platform/seven/publish-data.sh sealed "eight/ait/$GITHUB_RUN_ID" "eight ait capture $GITHUB_RUN_ID (sealed)"
+          python3 platform/seven/e8-ait/publish-api.py sealed "eight/ait/$GITHUB_RUN_ID" "eight ait capture $GITHUB_RUN_ID (sealed)"

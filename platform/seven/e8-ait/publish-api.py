@@ -1,0 +1,23 @@
+"""Add a folder of sealed files to seven-data through the git data API: no clone of the very large branch, and a race only costs a re-parented commit.
+usage: publish-api.py SRC DEST MESSAGE   (GITHUB_TOKEN, GITHUB_REPOSITORY)"""
+import base64, json, os, pathlib, sys, time, urllib.request, urllib.error
+R = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/git/"
+def call(m, p, d=None):
+    q = urllib.request.Request(R + p, method=m, data=json.dumps(d).encode() if d else None,
+        headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Accept": "application/vnd.github+json"})
+    return json.loads(urllib.request.urlopen(q, timeout=300).read())
+src, dest, msg = sys.argv[1:4]
+assert dest.startswith("eight/ait/")
+tree = [{"path": f"{dest}/{f.name}", "mode": "100644", "type": "blob", "sha": call("POST", "blobs", {"encoding": "base64", "content": base64.b64encode(f.read_bytes()).decode()})["sha"]}
+        for f in sorted(pathlib.Path(src).glob("*.enc"))]
+assert tree, "nothing sealed"
+for i in range(12):
+    head = call("GET", "ref/heads/seven-data")["object"]["sha"]
+    t = call("POST", "trees", {"base_tree": call("GET", f"commits/{head}")["tree"]["sha"], "tree": tree})["sha"]
+    c = call("POST", "commits", {"message": msg, "tree": t, "parents": [head]})["sha"]
+    try:
+        call("PATCH", "refs/heads/seven-data", {"sha": c, "force": False}); print("published", dest); break
+    except urllib.error.HTTPError as e:
+        print("race, retry", i, e.code); time.sleep(2 + i)
+else:
+    sys.exit("publish failed")
