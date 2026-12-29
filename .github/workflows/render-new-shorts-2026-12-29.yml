@@ -45,13 +45,15 @@ jobs:
           mkdir -p out
           python3 scripts/new-shorts/render_short.py delivery/new-shorts/2026-12-29/${{ matrix.item }}/script.json out/${{ matrix.item }}
           ls -lh out/${{ matrix.item }}
-          ffprobe -v error -show_entries format=duration,size,bit_rate -show_streams out/${{ matrix.item }}/*.mp4
+          MP4=$(ls out/${{ matrix.item }}/*.mp4 | grep -v '/seg' | grep -v 'video_silent' | head -n 1)
+          echo "MP4=$MP4"
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_streams "$MP4"
 
       - name: QA
         run: |
           python3 - <<'PY'
           import glob, json, subprocess, os
-          mp4s=glob.glob('out/*/*.mp4')
+          mp4s=[p for p in glob.glob('out/*/*.mp4') if '/seg' not in p and 'video_silent' not in p]
           assert mp4s, 'no mp4'
           mp4=mp4s[0]
           probe=subprocess.check_output(['ffprobe','-v','error','-print_format','json','-show_format','-show_streams',mp4]).decode()
