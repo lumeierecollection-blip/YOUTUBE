@@ -1,5 +1,7 @@
 name: delivery-private-all
 on:
+  push:
+    branches: ["delivery/private-all-2026-12-29"]
   workflow_dispatch:
     inputs:
       do_privacy_fix:
@@ -19,7 +21,7 @@ permissions:
   actions: read
 jobs:
   privacy_fix:
-    if: ${{ inputs.do_privacy_fix == 'true' }}
+    if: ${{ github.event_name == 'push' || inputs.do_privacy_fix == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -97,7 +99,7 @@ jobs:
           retention-days: 7
 
   render_gm:
-    if: ${{ inputs.do_render_gm == 'true' }}
+    if: ${{ github.event_name == 'push' || inputs.do_render_gm == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
@@ -224,7 +226,7 @@ jobs:
           retention-days: 7
 
   render_rl_sfx:
-    if: ${{ inputs.do_render_rl == 'true' }}
+    if: ${{ github.event_name == 'push' || inputs.do_render_rl == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
