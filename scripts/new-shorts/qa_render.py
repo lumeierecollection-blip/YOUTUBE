@@ -77,8 +77,11 @@ def main():
     if not (10 <= duration <= 60):
         defects.append(f"duration out of range: {duration}")
 
-    vol = run(["ffmpeg", "-hide_banner", "-i", mp4, "-af", "volumedetect",
-               "-vn", "-f", "null", "-"])
+    vol = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", mp4, "-af", "volumedetect",
+         "-vn", "-f", "null", "-"],
+        check=True, capture_output=True, text=True,
+    ).stderr
     mean_v = float(re.search(r"mean_volume:\s*([-\d.]+) dB", vol).group(1))
     max_v = float(re.search(r"max_volume:\s*([-\d.]+) dB", vol).group(1))
     if mean_v < -45 or max_v < -20:
