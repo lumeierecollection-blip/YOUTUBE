@@ -58,3 +58,56 @@ jobs:
         run: |
           bash platform/seven/seal.sh voice sealed voice
           bash platform/seven/publish-data.sh sealed "eight/rsf/${{ github.run_id }}" "e8 rsf voice ${{ github.run_id }} (sealed)"
+  frames:
+    needs: voice
+    if: needs.voice.outputs.stage == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: true, max-parallel: 20, matrix: { part: "${{ fromJSON(needs.voice.outputs.parts) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "production/e8-rsf" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Blender 5.2 LTS as a module, SOLSYS texture packs only (MIT, pinned)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q bpy==5.2.6 numpy
+          git clone -q --filter=blob:none --no-checkout https://github.com/ThomasAFink/SOLSYS ../solsys
+          cd ../solsys && B=data/textures/bodies && git checkout -q 839b92499860bc01fd68c44d13f0e1a66be09421 -- $B/saturn $B/earth $B/moon $B/rhea
+      - name: Render this part (consecutive frames)
+        run: |
+          n=$(python -c "import sys;sys.path.insert(0,'$D');import rsfcam as R;print(R.Timeline('$D/words.json').n)"); P=${{ needs.voice.outputs.keep }}; p=${{ matrix.part }}
+          python $D/scene.py $D/words.json "$PWD/../solsys/data/textures/bodies" frames --frames $((n*p/P)):$((n*(p+1)/P)) --spp $(jq -r .spp $D/request.json) 2>&1 | grep -E "^frame|rocks|Error|error" ; ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.part }}", path: frames, retention-days: 1, compression-level: 0 }
+  film:
+    needs: [voice, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "production/e8-rsf\nplatform/seven\nplatform/longform/v2/audio" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "f-*", path: frames, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: voice }
+      - name: Grade, labels, captions, sound, mux
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy scipy pillow opencv-python-headless
+          python $D/overlay.py $D/words.json frames silent.mp4
+          MUS_SS=$(jq -r .mus_ss $D/request.json) python $D/sound.py $D/words.json voice/take$(jq -r .take $D/words.json).mp3 . au
+          mkdir -p o; ffmpeg -v error -y -i silent.mp4 -i au/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart o/rsf.mp4
+          cp au/levels.json o/; for s in voice music sfx; do ffmpeg -v error -y -i au/$s.wav -b:a 128k o/$s.mp3; done
+          ffmpeg -v error -y -i o/rsf.mp4 -vf "fps=2,scale=216:-2,tile=9x6" -frames:v 1 o/contact-sheet.jpg
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of json o/rsf.mp4 > o/ffprobe.json
+          ffmpeg -hide_banner -nostats -i o/rsf.mp4 -vf "blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=0.4" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_|freeze_|I:|Peak:" | tail -20 > o/detect.txt; cat o/detect.txt
+      - name: Seal
+        if: always()
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          bash platform/seven/seal.sh o sealed rsf
+          bash platform/seven/publish-data.sh sealed "eight/rsf/${{ github.run_id }}" "e8 rsf film ${{ github.run_id }} (sealed)"
