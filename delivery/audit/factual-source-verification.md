@@ -1,0 +1,20 @@
+# Live source verification — 8 new Shorts (2026-12-29)
+
+Independent live fetches used to check script claims against real published sources.
+Only claims verified below are considered grounded; no claim was filled from memory.
+
+| Key / Production ID | Claim checked | Live source | Result |
+|---|---|---|---|
+| `hp` / `HP-NS-20261229-OPB` | 18 Aug 1976 axe attack in the DMZ; two U.S. Army officers Arthur Bonifas and Mark Barrett killed; a poplar tree blocked the view; 21 Aug Operation Paul Bunyan; tree cut down in ~42 minutes ("in minutes") | https://en.wikipedia.org/wiki/Korean_axe_murder_incident | Verified |
+| `ait` / `AIT-NS-20261229-CTXWINDOW` | Context window is what the model can see/use at once ("working memory"); older messages can fall out; context rot; distinct from saved memory | https://docs.anthropic.com/en/docs/build-with-claude/context-windows | Verified |
+| `tlc` / `TLC-NS-20261229-ARBITRATION-OPT-OUT` | Arbitration clauses can include a written-notice opt-out window, commonly 30 days; missing it binds you to arbitration | https://www.lyft.com/terms (Section 17: dated, signed written notice by email within 30 days after agreement execution; "Should you not opt out within the 30-day period, you and Lyft shall be bound by the terms of this Arbitration Agreement in full"); https://www.law.cornell.edu/uscode/text/9; https://www.consumerfinance.gov/arbitration-rule/ | Verified (Lyft terms added to `sources` in script + research) |
+| `rl` / `RL-NS-20261229-OFFSIDE-TRAP` | Offside position/offence judged at the moment the ball is played by a teammate; defenders stepping up together keep attacker onside | https://www.theifab.com/laws/latest/offside/ | Verified |
+| `dl` / `DL-NS-20261229-VARIABLE-RATIO` | Variable-ratio schedule reinforces after an unpredictable number of responses; slot machines pay on this schedule; produces rapid, steady responding and the greatest resistance to extinction (harder to quit than continuous reward) | https://en.wikipedia.org/wiki/Schedule_of_reinforcement (redirects to `Reinforcement_(psychology)`, plain-text extract read); https://www.simplypsychology.org/schedules-of-reinforcement.html | Verified |
+| `gm` / `GM-NS-20261229-REFLEX-ARC` | Reflex arc is a fast spinal pathway; sensory signal activates spinal motor neurons without waiting for the brain; brain receives input while the reflex runs and analysis happens after | https://en.wikipedia.org/wiki/Reflex_arc; https://www.ncbi.nlm.nih.gov/books/NBK554390/ | Verified |
+| `rsf` / `RSF-NS-20261229-OLYMPUS-MONS` | Olympus Mons 21.287 km high, ~2.5x Everest, tallest mountain discovered in the Solar System; ~300,000 km2 vs Arizona 295,000 km2 ("size of Arizona"); ~5% average flank slope; weak gravity + no mobile tectonic plates / stationary hotspot | https://en.wikipedia.org/wiki/Olympus_Mons; https://science.nasa.gov/solar-system/planets/mars/mars-moons/olympus-mons/; https://en.wikipedia.org/wiki/Arizona | Verified (Arizona area source added to `sources` in script + research) |
+| `mvl` / `MVL-NS-20261229-MJOLNIR-WORTHY` | Mjolnir forged by Odin's command and enchanted so only those of sound moral character/integrity (the worthy) may lift it; "Whosoever holds this hammer, if he be worthy, shall possess the power of Thor" | https://www.marvel.com/items/mjolnir; https://en.wikipedia.org/wiki/Thor_(Marvel_Comics); https://en.wikipedia.org/wiki/Triquetra (quotes Odin's words) | Verified (Triquetra quote source added to `sources` in script + research) |
+
+## Notes
+- `https://en.wikipedia.org/wiki/Mjolnir_(comics)` redirects to `Thor (Marvel Comics)`; that article confirms the worthiness enchantment ("enchanted so that only the worthy may lift it") but not the exact inscription, so the inscription wording is additionally grounded in the Triquetra article's verbatim quote.
+- `https://en.wikipedia.org/wiki/Schedule_of_reinforcement` redirects to `Reinforcement (psychology)`; the variable-ratio and slot-machine claims were checked in the resolved article's text.
+- All `sources` URLs in each `script.json` now appear verbatim in the matching `research.md`.
