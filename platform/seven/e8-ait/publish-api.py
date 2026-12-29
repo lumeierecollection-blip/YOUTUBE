@@ -5,7 +5,13 @@ R = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/git/"
 def call(m, p, d=None):
     q = urllib.request.Request(R + p, method=m, data=json.dumps(d).encode() if d else None,
         headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Accept": "application/vnd.github+json"})
-    return json.loads(urllib.request.urlopen(q, timeout=300).read())
+    for k in range(4):
+        try:
+            return json.loads(urllib.request.urlopen(q, timeout=300).read())
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or k == 3:
+                raise
+            print("server error, retry", e.code); time.sleep(5 * (k + 1))
 src, dest, msg = sys.argv[1:4]
 assert dest.startswith("eight/ait/")
 tree = [{"path": f"{dest}/{f.name}", "mode": "100644", "type": "blob", "sha": call("POST", "blobs", {"encoding": "base64", "content": base64.b64encode(f.read_bytes()).decode()})["sha"]}
