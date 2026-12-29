@@ -4,7 +4,7 @@ out = pathlib.Path(sys.argv[1]); S = requests.Session()
 S.headers["User-Agent"] = "documentary-asset-fetch/1.0 (python-requests)"
 A = "https://commons.wikimedia.org/w/api.php"
 def get(u, **k):
-    for i in range(6):
+    for i in range(5):
         r = S.get(u, timeout=60, **k)
         ok = r.status_code == 200
         if ok and k and "api.php" in u and "query" not in r.json(): print(r.text[:300]); ok = False

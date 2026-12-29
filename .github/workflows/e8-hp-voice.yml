@@ -28,4 +28,4 @@ jobs:
         env: { GITHUB_TOKEN: "${{ github.token }}" }
         run: |
           bash platform/seven/seal.sh out sealed voice
-          bash platform/seven/publish-data.sh sealed "eight/hp/voice-${{ github.run_id }}" "e8 hp voice ${{ github.run_id }} (sealed)"
+          python3 production/e8-hp/publish_api.py sealed "eight/hp/voice-${{ github.run_id }}" "e8 hp voice ${{ github.run_id }} (sealed)"
