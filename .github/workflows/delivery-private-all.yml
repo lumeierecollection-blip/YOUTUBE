@@ -1,0 +1,349 @@
+name: delivery-private-all
+on:
+  workflow_dispatch:
+    inputs:
+      do_privacy_fix:
+        description: "Set existing public videos private"
+        default: "true"
+      do_render_gm:
+        description: "Render Gray Matter and upload private"
+        default: "true"
+      do_render_rl:
+        description: "Render Rival Lines with SFX and upload private"
+        default: "true"
+      do_render_marvel:
+        description: "Render Marvel fix (loudness/music) artifact only"
+        default: "false"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  privacy_fix:
+    if: ${{ inputs.do_privacy_fix == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHANNEL_01_CLIENT_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+      CHANNEL_01_CLIENT_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+      CHANNEL_01_REFRESH_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+      CHANNEL_02_CLIENT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+      CHANNEL_02_CLIENT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+      CHANNEL_02_REFRESH_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+      CHANNEL_03_CLIENT_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+      CHANNEL_03_CLIENT_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+      CHANNEL_03_REFRESH_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+      CHANNEL_04_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+      CHANNEL_04_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+      CHANNEL_04_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+      DOPAMINE_LOOP_CLIENT_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+      DOPAMINE_LOOP_CLIENT_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+      DOPAMINE_LOOP_REFRESH_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+      RED_SPACE_FACTS_CLIENT_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+      RED_SPACE_FACTS_CLIENT_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+      RED_SPACE_FACTS_REFRESH_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Set existing videos private
+        run: |
+          cat > /tmp/priv.mjs << 'MJS'
+          import {writeFileSync} from 'node:fs';
+          const items = [
+            {id:'S4itckEuWJA', p:'CHANNEL_01', expect:'Hidden Past', label:'hidden-past'},
+            {id:'qIHVoSnlOfI', p:'CHANNEL_02', expect:'AI Tested', label:'ai-tested'},
+            {id:'4qypxyxCXsU', p:'CHANNEL_03', expect:'The Last Clause', label:'the-last-clause'},
+            {id:'e5XippcAb1M', p:'CHANNEL_04', expect:'Rival lines', label:'rival-lines'},
+            {id:'eY1UJFcAJe4', p:'DOPAMINE_LOOP', expect:'Dopamine', label:'dopamine-loop'},
+            {id:'fW2BCpIho6M', p:'RED_SPACE_FACTS', expect:'Red Space Facts', label:'red-space-facts-original'},
+            {id:'UglCB6uYe4U', p:'RED_SPACE_FACTS', expect:'Red Space Facts', label:'red-space-facts-duplicate'},
+          ];
+          const out=[];
+          for (const it of items) {
+            const cid=process.env[it.p+'_CLIENT_ID'], cs=process.env[it.p+'_CLIENT_SECRET'], rt=process.env[it.p+'_REFRESH_TOKEN'];
+            if (!cid||!cs||!rt) { out.push({...it, error:'missing_creds'}); continue; }
+            const tok = await (await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:cid,client_secret:cs,refresh_token:rt,grant_type:'refresh_token'})})).json();
+            if (!tok.access_token) { out.push({...it, error:'token_refresh_failed', detail:tok.error||'unknown'}); continue; }
+            const auth={Authorization:`Bearer ${tok.access_token}`,'Content-Type':'application/json'};
+            const me = await (await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',{headers:{Authorization:`Bearer ${tok.access_token}`}})).json();
+            const chTitle = me.items?.[0]?.snippet?.title || '';
+            if (!chTitle.toLowerCase().includes(it.expect.toLowerCase())) { out.push({...it, error:'channel_mismatch', channel:chTitle}); continue; }
+            // read current status
+            const cur = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=${it.id}`,{headers:{Authorization:`Bearer ${tok.access_token}`}})).json();
+            const curItem = cur.items?.[0];
+            const before = curItem?.status || null;
+            const title = curItem?.snippet?.title || null;
+            if (!curItem) { out.push({...it, error:'video_not_found_or_no_access', channel:chTitle}); continue; }
+            // set private
+            const upd = await fetch('https://www.googleapis.com/youtube/v3/videos?part=status',{method:'PUT',headers:auth,body:JSON.stringify({id:it.id,status:{privacyStatus:'private',selfDeclaredMadeForKids:false,madeForKids:false}})});
+            const updBody = await upd.text();
+            let afterRead=null;
+            const chk = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=${it.id}`,{headers:{Authorization:`Bearer ${tok.access_token}`}})).json();
+            afterRead = chk.items?.[0]?.status || null;
+            out.push({label:it.label, id:it.id, channel:chTitle, title, before, update_http:upd.status, update_ok:upd.ok, update_body:updBody.slice(0,500), after:afterRead});
+          }
+          writeFileSync('/tmp/privacy-report.json', JSON.stringify(out,null,2));
+          console.log(JSON.stringify(out,null,2));
+          const bad = out.filter(x=>x.error || (x.after && x.after.privacyStatus!=='private'));
+          if (bad.length) { console.log('PRIVACY_FAILURES='+JSON.stringify(bad.map(x=>x.label||x.id))); process.exit(1); }
+          MJS
+          node /tmp/priv.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: privacy-report
+          path: /tmp/privacy-report.json
+          retention-days: 7
+
+  render_gm:
+    if: ${{ inputs.do_render_gm == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      ANIMA_REPO: https://github.com/Garinmckayl/anima
+      ANIMA_COMMIT: 688e6b611868b8a87cb6146442fb5d8c0711d5af
+      GM: platform/seven/gm-library
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null
+      - name: Voice tools
+        run: pip install --quiet edge-tts faster-whisper "av==15.1.0"
+      - name: Anima
+        run: |
+          git clone -q "$ANIMA_REPO" /tmp/anima && git -C /tmp/anima checkout -q "$ANIMA_COMMIT"
+      - name: Playwright Chromium
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Narration (locked voice)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: python3 "$GM/voice/final_voice.py" "$GM/plans/gm-s1/script.json" out 3
+      - name: Verify transcript
+        run: python3 "$GM/voice/verify_transcript.py" "$GM/plans/gm-s1/script.json" out/narration.wav out/transcript-check.json
+      - name: Build page
+        run: node "$GM/build-page.mjs" --anima /tmp/anima --plan "$GM/plans/gm-s1/plan.json" --timeline out/timeline.json --out out/page
+      - name: Capture
+        run: |
+          cp "$GM/capture.mjs" /tmp/pw/capture.mjs
+          (cd /tmp/pw && node capture.mjs "$GITHUB_WORKSPACE/out/page/short.html" "$GITHUB_WORKSPACE/out" 30)
+      - name: Mux
+        run: |
+          SLUG=$(python3 -c "import json;print(json.load(open('$GM/plans/gm-s1/plan.json'))['slug'])"); echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+          TOTAL=$(python3 -c "import json;print(json.load(open('out/timeline.json'))['total'])")
+          ffmpeg -y -v error -i out/silent.mp4 -i out/narration.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -af apad -t "$TOTAL" -movflags +faststart "out/$SLUG.mp4"
+          ffmpeg -y -v error -i out/thumbnail.png -q:v 2 out/thumbnail.jpg
+          ffmpeg -y -v error -i out/thumbnail-vertical.png -q:v 2 out/thumbnail-vertical.jpg
+      - name: QC + contact sheet
+        run: |
+          python3 "$GM/qc.py" "out/$SLUG.mp4" out out/timeline.json out/capture.json || true
+          N=$(python3 -c "import json,math;print(math.ceil(json.load(open('out/timeline.json'))['total']*2))"); ROWS=$(( (N + 9) / 10 ))
+          ffmpeg -y -v error -i "out/$SLUG.mp4" -vf "fps=2,scale=216:384,tile=10x${ROWS}:padding=4:color=white" -frames:v 1 -q:v 3 out/contact-sheet-2fps.jpg || true
+          python3 - <<'PY'
+          import json,subprocess,re,os
+          f=f"out/{os.environ['SLUG']}.mp4"
+          pr=json.loads(subprocess.check_output(['ffprobe','-v','error','-print_format','json','-show_format','-show_streams',f]))
+          v=[s for s in pr['streams'] if s['codec_type']=='video'][0]
+          a=[s for s in pr['streams'] if s['codec_type']=='audio'][0]
+          eb=subprocess.run(['ffmpeg','-nostats','-i',f,'-af','ebur128=framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr
+          # parse last summary
+          I=TP=LRA=None
+          for line in eb.splitlines()[::-1]:
+              if line.strip().startswith('I:') and I is None:
+                  m=re.search(r'I:\s*(-?[\d.]+)', line); I=float(m.group(1)) if m else None
+              if 'Peak:' in line and TP is None:
+                  m=re.search(r'Peak:\s*(-?[\d.]+)', line); TP=float(m.group(1)) if m else None
+              if line.strip().startswith('LRA:') and LRA is None:
+                  m=re.search(r'LRA:\s*([\d.]+)', line); LRA=float(m.group(1)) if m else None
+          q={'file':f,'duration':float(pr['format']['duration']),'w':v['width'],'h':v['height'],'fps':v.get('avg_frame_rate'),'lufs':I,'true_peak_dbtp':TP,'lra':LRA,'audio_codec':a['codec_name']}
+          open('out/qa-summary.json','w').write(json.dumps(q,indent=2)); print(json.dumps(q,indent=2))
+          PY
+      - name: Upload GM private
+        env:
+          CH_CLIENT_ID: ${{ secrets.GREY_MATTER_ID }}
+          CH_CLIENT_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+          CH_REFRESH_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+        run: |
+          cat > /tmp/meta.json << 'JSON'
+          {"chosen_title":"Why Your Heart Goes Lub-Dub","description":"Your heartbeat sound is not muscle squeezing. It's two pairs of heart valves closing.\n\nWhen the ventricles contract, the tricuspid and mitral valves shut first: lub (S1). When the ventricles relax, the pulmonary and aortic valves shut: dub (S2).\n\nSources: LibreTexts Medicine, Heart Sounds (Zingg) 10.8, CC BY-SA 4.0; OpenStax Anatomy and Physiology 2e, Figure 19.14, CC BY 4.0 (comparison diagram, not used as the on-screen figure).\n\nFigure: original SVG built from licensed references. Audio: Gemini TTS.","tags":["heart sounds","lub dub","S1 S2","heart valves","anatomy","Gray Matter","shorts"]}
+          JSON
+          node - <<'NODE'
+          import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+          const mp4=`out/${process.env.SLUG}.mp4`, metaPath='/tmp/meta.json', expect='Gray Matter', category='27', recPath='out/upload-record.json', thumb='out/thumbnail.jpg';
+          const meta = JSON.parse(readFileSync(metaPath, "utf8"));
+          const tok = await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ client_id: process.env.CH_CLIENT_ID, client_secret: process.env.CH_CLIENT_SECRET, refresh_token: process.env.CH_REFRESH_TOKEN, grant_type: "refresh_token" }) })).json();
+          if (!tok.access_token) throw new Error(`token refresh failed: ${tok.error || "unknown"}`);
+          const auth = { Authorization: `Bearer ${tok.access_token}` };
+          const me = await (await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&mine=true", { headers: auth })).json();
+          const ch = me.items?.[0]; const chTitle = ch?.snippet?.title || "";
+          if (!chTitle.toLowerCase().includes(expect.toLowerCase())) throw new Error(`channel "${chTitle}" does not match "${expect}" - refusing`);
+          const clean = (s) => String(s).replace(/[<>]/g, "");
+          const title = clean(meta.chosen_title || meta.title).slice(0, 100);
+          const up = ch.contentDetails?.relatedPlaylists?.uploads;
+          if (up) {
+            const pl = await (await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${up}`, { headers: auth })).json();
+            const dup = (pl.items || []).find((i) => i.snippet?.title === title);
+            if (dup) { const vid = dup.snippet.resourceId.videoId;
+              writeFileSync(recPath, JSON.stringify({ skipped: "same title already on channel", video_id: vid, url: `https://youtu.be/${vid}`, channel: chTitle, title }, null, 2));
+              console.log(`skip: "${title}" already on ${chTitle}`); process.exit(0); }
+          }
+          const body = { snippet: { title, description: clean(meta.description).slice(0, 4990), tags: meta.tags || [], categoryId: category || "27", defaultLanguage:'en', defaultAudioLanguage:'en' },
+            status: { privacyStatus: "private", selfDeclaredMadeForKids: false, madeForKids: false } };
+          const data = readFileSync(mp4);
+          const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", { method: "POST",
+            headers: { ...auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Length": String(data.length), "X-Upload-Content-Type": "video/mp4" }, body: JSON.stringify(body) });
+          if (!init.ok) throw new Error(`upload init ${init.status}: ${(await init.text()).slice(0, 300)}`);
+          const put = await fetch(init.headers.get("location"), { method: "PUT", headers: { "Content-Type": "video/mp4", "Content-Length": String(data.length) }, body: data });
+          const vid = await put.json();
+          if (!put.ok || !vid.id) throw new Error(`upload ${put.status}: ${JSON.stringify(vid).slice(0, 300)}`);
+          let th = "not set";
+          if (thumb && existsSync(thumb)) { const t = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${vid.id}&uploadType=media`, { method: "POST", headers: { ...auth, "Content-Type": "image/jpeg" }, body: readFileSync(thumb) }); th = t.ok ? "set" : `failed ${t.status}: ${(await t.text()).slice(0,200)}`; }
+          const chk = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=${vid.id}`, { headers: auth })).json();
+          const st = chk.items?.[0]?.status || {};
+          const rec = { video_id: vid.id, url: `https://youtu.be/${vid.id}`, channel: chTitle, title, privacy_verified: st.privacyStatus, upload_status: st.uploadStatus, publish_at: st.publishAt || null, thumbnail: th, uploaded_at: new Date().toISOString() };
+          writeFileSync(recPath, JSON.stringify(rec, null, 2)); console.log(JSON.stringify(rec));
+          if (st.privacyStatus !== "private" || st.publishAt) throw new Error(`privacy read back as ${st.privacyStatus}`);
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gm-private-render
+          path: |
+            out/**
+          retention-days: 7
+
+  render_rl_sfx:
+    if: ${{ inputs.do_render_rl == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      HF_VERSION: "0.10.75"
+      HYPERFRAMES_NO_TELEMETRY: "1"
+      HYPERFRAMES_SKIP_SKILLS: "1"
+      DO_NOT_TRACK: "1"
+      L: platform/seven/hf-library
+      P: platform/seven/hf-library/plans/rl-mbappe-argentina
+      ID: rl-mbappe-argentina
+      MODE: full
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg time espeak-ng >/dev/null
+          pip install -q "edge-tts>=7" numpy pymupdf soundfile jsonschema pillow opencv-python-headless rapidocr onnxruntime
+          mkdir -p work/out
+          SCRIPT=$(python3 -c "import json,os;print(os.path.normpath(os.path.join('$P', json.load(open('$P/scene-plan.json')).get('script','script.json'))))")
+          ENGINE=$(python3 -c "import json;print(json.load(open('$SCRIPT'))['voice']['engine'])" 2>/dev/null || echo none)
+          echo "ENGINE=$ENGINE" >> "$GITHUB_ENV"; echo "SCRIPT=$SCRIPT" >> "$GITHUB_ENV"
+      - name: Kokoro
+        if: env.ENGINE == 'kokoro'
+        run: |
+          pip install --quiet "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "kokoro==0.9.4" soundfile numpy "torch==2.5.1" "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Narration
+        run: set -o pipefail; python $L/tools/voice.py $SCRIPT work/voice 2>&1 | tee work/out/voice-log.txt
+      - name: Prep assets
+        run: set -o pipefail; python $L/tools/prep.py $P work/prep 2>&1 | tee work/out/prep-log.txt
+      - name: Build
+        run: |
+          mkdir -p work/hf && (cd work/hf && npm init -y >/dev/null && npm i --no-audit --no-fund -s "hyperframes@$HF_VERSION")
+          python $L/tools/build.py $P work/voice work/prep work/hf | tee work/out/build-log.txt
+      - name: Render
+        working-directory: work/hf
+        run: |
+          set -o pipefail
+          npx hyperframes browser ensure 2>&1 | tail -2
+          npx hyperframes lint . > ../out/lint.txt 2>&1 || echo "LINT REPORTED ISSUES"
+          npx hyperframes render . -o ../raw.mp4 --fps "$(python3 -c "import json;print(json.load(open('hf-plan.json'))['fps'])")" --quality looks 2>&1 | tail -30 | tee ../out/render-log.txt
+      - name: Mix (includes RL SFX per plan.audio)
+        run: bash $L/tools/mix.sh work/raw.mp4 work/hf/stems work/mix
+      - name: QC + contact sheet
+        run: |
+          python $L/tools/qc.py work/mix/film.mp4 work/out --plan $P --hf work/hf | tee work/out/qc-log.txt || true
+          python3 - <<'PY'
+          import json,subprocess,re,os
+          f='work/mix/film.mp4'
+          pr=json.loads(subprocess.check_output(['ffprobe','-v','error','-print_format','json','-show_format','-show_streams',f]))
+          v=[s for s in pr['streams'] if s['codec_type']=='video'][0]
+          a=[s for s in pr['streams'] if s['codec_type']=='audio'][0]
+          eb=subprocess.run(['ffmpeg','-nostats','-i',f,'-af','ebur128=framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr
+          I=TP=LRA=None
+          for line in eb.splitlines()[::-1]:
+              if line.strip().startswith('I:') and I is None:
+                  m=re.search(r'I:\s*(-?[\d.]+)', line); I=float(m.group(1)) if m else None
+              if 'Peak:' in line and TP is None:
+                  m=re.search(r'Peak:\s*(-?[\d.]+)', line); TP=float(m.group(1)) if m else None
+              if line.strip().startswith('LRA:') and LRA is None:
+                  m=re.search(r'LRA:\s*([\d.]+)', line); LRA=float(m.group(1)) if m else None
+          q={'file':f,'duration':float(pr['format']['duration']),'w':v['width'],'h':v['height'],'fps':v.get('avg_frame_rate'),'lufs':I,'true_peak_dbtp':TP,'lra':LRA,'audio_codec':a['codec_name']}
+          open('work/out/qa-summary.json','w').write(json.dumps(q,indent=2)); print(json.dumps(q,indent=2))
+          PY
+      - name: Package upload record inputs
+        run: |
+          mkdir -p out
+          cp work/mix/film.mp4 out/short.mp4
+          cp work/out/frames/frame-010.jpg out/thumb.jpg 2>/dev/null || true
+          cat > out/meta.json << 'JSON'
+          {"chosen_title":"Mbappe's Run: 4-3 in 90 Seconds","description":"France 4-3 Argentina, World Cup 2018 round of 16, Kazan Arena. In the 11th minute, 19-year-old Kylian Mbappe carried the ball from his own half to the box and won the penalty.\n\nBuilt from logged match events (Pappalardo et al., A public data set of spatio-temporal match events in soccer competitions, Scientific Data 6:236, CC BY 4.0, figshare 4415000). Match facts: FIFA. Photo: Wikimedia Commons (licence read from Commons API at build time).\n\nAudio includes original generated SFX/drone bed (delivery-private-all).","tags":["Mbappe","France Argentina 2018","World Cup 2018","football tactics","Rival Lines","shorts"]}
+          JSON
+      - name: Upload RL private
+        env:
+          CH_CLIENT_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          CH_CLIENT_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          CH_REFRESH_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+        run: |
+          node - <<'NODE'
+          import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+          const mp4='out/short.mp4', metaPath='out/meta.json', expect='Rival lines', category='17', recPath='out/upload-record.json', thumb='out/thumb.jpg';
+          const meta = JSON.parse(readFileSync(metaPath, "utf8"));
+          const tok = await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ client_id: process.env.CH_CLIENT_ID, client_secret: process.env.CH_CLIENT_SECRET, refresh_token: process.env.CH_REFRESH_TOKEN, grant_type: "refresh_token" }) })).json();
+          if (!tok.access_token) throw new Error(`token refresh failed: ${tok.error || "unknown"}`);
+          const auth = { Authorization: `Bearer ${tok.access_token}` };
+          const me = await (await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&mine=true", { headers: auth })).json();
+          const ch = me.items?.[0]; const chTitle = ch?.snippet?.title || "";
+          if (!chTitle.toLowerCase().includes(expect.toLowerCase())) throw new Error(`channel "${chTitle}" does not match "${expect}" - refusing`);
+          const clean = (s) => String(s).replace(/[<>]/g, "");
+          const title = clean(meta.chosen_title || meta.title).slice(0, 100);
+          const body = { snippet: { title, description: clean(meta.description).slice(0, 4990), tags: meta.tags || [], categoryId: category || "27", defaultLanguage:'en', defaultAudioLanguage:'en' },
+            status: { privacyStatus: "private", selfDeclaredMadeForKids: false, madeForKids: false } };
+          const data = readFileSync(mp4);
+          const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", { method: "POST",
+            headers: { ...auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Length": String(data.length), "X-Upload-Content-Type": "video/mp4" }, body: JSON.stringify(body) });
+          if (!init.ok) throw new Error(`upload init ${init.status}: ${(await init.text()).slice(0, 300)}`);
+          const put = await fetch(init.headers.get("location"), { method: "PUT", headers: { "Content-Type": "video/mp4", "Content-Length": String(data.length) }, body: data });
+          const vid = await put.json();
+          if (!put.ok || !vid.id) throw new Error(`upload ${put.status}: ${JSON.stringify(vid).slice(0, 300)}`);
+          let th = "not set";
+          if (thumb && existsSync(thumb)) { const t = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${vid.id}&uploadType=media`, { method: "POST", headers: { ...auth, "Content-Type": "image/jpeg" }, body: readFileSync(thumb) }); th = t.ok ? "set" : `failed ${t.status}: ${(await t.text()).slice(0,200)}`; }
+          const chk = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=${vid.id}`, { headers: auth })).json();
+          const st = chk.items?.[0]?.status || {};
+          const rec = { video_id: vid.id, url: `https://youtu.be/${vid.id}`, channel: chTitle, title, privacy_verified: st.privacyStatus, upload_status: st.uploadStatus, publish_at: st.publishAt || null, thumbnail: th, uploaded_at: new Date().toISOString() };
+          writeFileSync(recPath, JSON.stringify(rec, null, 2)); console.log(JSON.stringify(rec));
+          if (st.privacyStatus !== "private" || st.publishAt) throw new Error(`privacy read back as ${st.privacyStatus}`);
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rl-sfx-private-render
+          path: |
+            out/**
+            work/out/**
+            work/mix/levels.json
+            work/mix/mix.mp3
+          retention-days: 7

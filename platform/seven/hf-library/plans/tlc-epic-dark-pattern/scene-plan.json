@@ -1,0 +1,691 @@
+{
+ "id": "tlc-epic-dark-pattern",
+ "channel": "the-last-clause",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "NEW plan (issue #43 acceptance 2): FTC In the Matter of Epic Games (Fortnite billing), built only from library scene types.",
+ "sources": [
+  {
+   "id": "order",
+   "title": "In the Matter of Epic Games, Inc., FTC Docket C-4790: Complaint (issued 13 Mar 2023, pp. 1-14) and Decision and Order (issued 13 Mar 2023), the FTC's final consent PDF",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/1923203epicgamesfinalconsent.pdf",
+   "publisher": "U.S. Federal Trade Commission",
+   "licence": "Public domain (US federal government work, 17 USC 105)"
+  }
+ ],
+ "assets": {
+  "order": {
+   "kind": "pdf",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/1923203epicgamesfinalconsent.pdf",
+   "source": "order",
+   "title": "FTC Epic Games complaint and Decision and Order",
+   "creator": "U.S. Federal Trade Commission",
+   "licence": "Public domain (US federal government work, 17 USC 105)",
+   "zoom": 3,
+   "pages": [
+    1
+   ]
+  }
+ },
+ "phrases": {
+  "c35": {
+   "doc": "order",
+   "find": "Epics employees also have raised concerns about unwanted charges",
+   "para": 35
+  },
+  "spring": {
+   "doc": "order",
+   "find": "In Spring 2018, Epic executives and managers discussed adding a confirm purchase button",
+   "same_page_as": "c35"
+  },
+  "q35": {
+   "doc": "order",
+   "find": "it is a bit of a dark UX user experience pattern to not have confirmation on",
+   "same_page_as": "c35"
+  },
+  "dark35": {
+   "doc": "order",
+   "find": "it is a bit of a dark UX user experience pattern to not have confirmation on",
+   "take": {
+    "from": "bit",
+    "until": "pattern"
+   },
+   "same_page_as": "c35"
+  },
+  "darkword": {
+   "doc": "order",
+   "find": "it is a bit of a dark UX user experience pattern to not have confirmation on",
+   "take": {
+    "starts": [
+     "dark"
+    ]
+   },
+   "same_page_as": "c35"
+  },
+  "conf35": {
+   "doc": "order",
+   "find": "it is a bit of a dark UX user experience pattern to not have confirmation on",
+   "take": {
+    "from": "pattern"
+   },
+   "same_page_as": "c35"
+  },
+  "free1": {
+   "doc": "order",
+   "find": "Though Fortnite itself is free to download and play, Epic charges consumers for certain in-game items, such as costumes, dance moves",
+   "para": 1
+  },
+  "vb25": {
+   "doc": "order",
+   "find": "more than 200 million V-Bucks charges (totaling more than $4 billion)",
+   "para": 25
+  },
+  "ftc": {
+   "doc": "order",
+   "find": "FEDERAL TRADE COMMISSION",
+   "page": 1
+  },
+  "epic": {
+   "doc": "order",
+   "find": "EPIC GAMES, INC.",
+   "page": 1
+  },
+  "docket": {
+   "doc": "order",
+   "find": "C-4790",
+   "page": 1
+  },
+  "buy28": {
+   "doc": "order",
+   "find": "a player instead taps the adjacent button labeled PURCHASE, Epic immediately deducts the cost of the item",
+   "para": 28
+  },
+  "none31": {
+   "doc": "order",
+   "find": "In none of the scenarios just described does Epic require users to take any further action before charging them",
+   "para": 31
+  },
+  "million34": {
+   "doc": "order",
+   "find": "Epic has received more than one million complaints",
+   "para": 34
+  },
+  "deact47": {
+   "doc": "order",
+   "find": "Epic has deactivated their Fortnite accounts",
+   "para": 47
+  },
+  "noadmit": {
+   "doc": "order",
+   "find": "neither admits nor denies any of the allegations in the Complaint"
+  },
+  "pay": {
+   "doc": "order",
+   "find": "Respondent must pay to the Commission $245,000,000"
+  }
+ },
+ "redact": {
+  "doc": "order",
+  "starts": "dark",
+  "label": "TERM"
+ },
+ "chrome": {
+  "mark": "CLAUSE"
+ },
+ "captions": {
+  "keywords": [
+   "flagged",
+   "regulators",
+   "free",
+   "vbucks",
+   "2023",
+   "federal",
+   "stray",
+   "confirmation",
+   "million",
+   "locked",
+   "fortyfive",
+   "denying",
+   "dark"
+  ],
+  "max_words": 3
+ },
+ "audio": {
+  "bed": "drone",
+  "sfx": [
+   {
+    "at": 0,
+    "kind": "whoosh",
+    "dur": 0.7,
+    "gain": 0.5
+   },
+   {
+    "at": "b:b2-0.25",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "b:b3-0.3",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:stray-0.4",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:no@b3-0.3",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:accounts@b4-0.3",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "b:b5-0.4",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.5
+   },
+   {
+    "at": "b:b5+0.4",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "w:pay@b5",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "w:dollars@b5:e",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "w:without@b5-0.3",
+    "kind": "whoosh",
+    "dur": 0.45,
+    "gain": 0.4
+   },
+   {
+    "at": "w:allegations:e+0.05",
+    "kind": "thud",
+    "gain": 0.9
+   },
+   {
+    "at": "b:b6-0.35",
+    "kind": "whoosh",
+    "dur": 0.7,
+    "gain": 0.5
+   },
+   {
+    "at": "w:dark@b6-0.02",
+    "kind": "tear",
+    "gain": 0.7
+   },
+   {
+    "at": "w:dark@b6+0.05",
+    "kind": "thud",
+    "dur": 0.3,
+    "gain": 0.5
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "type": "document",
+   "beats": [
+    "b1"
+   ],
+   "sources": [
+    "order"
+   ],
+   "visual": "complaint ¶35 drops in; the staff concern highlighted as spoken; the key word under red tape",
+   "start": 0,
+   "entry": "drop",
+   "highlights": [
+    {
+     "phrase": "c35",
+     "from": "w:staff@b1",
+     "to": "w:shop@b1:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "c35",
+     "darkword"
+    ],
+    "at": "w:staff@b1-0.3"
+   },
+   "camera": [
+    {
+     "op": "push",
+     "phrase": "c35",
+     "at": 0.5,
+     "to": "w:staff@b1-0.1"
+    },
+    {
+     "op": "track",
+     "highlight": 0
+    },
+    {
+     "op": "frame",
+     "phrases": [
+      "c35",
+      "darkword"
+     ],
+     "pad": 20,
+     "fit": 960,
+     "sy": 900,
+     "at": "w:regulators-0.2",
+     "dur": 0.6
+    }
+   ],
+   "labels": {
+    "kicker": "FTC COMPLAINT · ¶35",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     }
+    ],
+    "at": 0.6,
+    "chip_at": "w:staff@b1"
+   },
+   "source": {
+    "text": "SOURCE: IN THE MATTER OF EPIC GAMES, INC., FTC DOCKET C-4790 (US GOV. WORK)",
+    "at": 0.6
+   }
+  },
+  {
+   "id": "s2",
+   "type": "document",
+   "beats": [
+    "b2"
+   ],
+   "sources": [
+    "order"
+   ],
+   "visual": "¶1: free to download and play, but charges for costumes and dance moves; chips from ¶25",
+   "start": "b:b2-0.15",
+   "highlights": [
+    {
+     "phrase": "free1",
+     "from": "w:free@b2",
+     "to": "w:vbucks@b2:e"
+    }
+   ],
+   "labels": {
+    "kicker": "FORTNITE · COMPLAINT ¶1, ¶25",
+    "chips": [
+     {
+      "text": "FREE TO PLAY",
+      "style": "ghost",
+      "size": 28
+     },
+     {
+      "text": "200M+ V-BUCKS CHARGES",
+      "style": "hl",
+      "size": 28
+     },
+     {
+      "text": "$4B+",
+      "style": "hl",
+      "size": 28
+     }
+    ],
+    "at": "scene:s+0.2",
+    "chip_at": "w:vbucks@b2"
+   },
+   "source": "SOURCE: IN THE MATTER OF EPIC GAMES, INC., FTC DOCKET C-4790 (US GOV. WORK)"
+  },
+  {
+   "id": "s3",
+   "type": "document",
+   "beats": [
+    "b3"
+   ],
+   "sources": [
+    "order"
+   ],
+   "visual": "caption page: the Commission circled in red ink; date and docket on the chip",
+   "start": "b:b3-0.35",
+   "page": {
+    "doc": "order",
+    "page": 1
+   },
+   "focus": [
+    "ftc",
+    "epic"
+   ],
+   "camera": [
+    {
+     "op": "frame",
+     "phrases": [
+      "ftc"
+     ],
+     "pad": 40,
+     "max_scale": 1.45,
+     "fit": 880,
+     "sy": 880,
+     "at": "scene:s",
+     "dur": 1.0
+    },
+    {
+     "op": "drift",
+     "dx": -24,
+     "dy": -30,
+     "zoom": 1.035,
+     "at": "scene:s+1.0",
+     "until": "scene:e"
+    }
+   ],
+   "ink": [
+    {
+     "kind": "ellipse",
+     "phrase": "ftc",
+     "at": "w:federal",
+     "to": "w:commission:e"
+    }
+   ],
+   "labels": {
+    "kicker": "FTC · U.S. CONSUMER-PROTECTION AGENCY",
+    "chips": [
+     {
+      "text": "ISSUED 13 MAR 2023 · DOCKET C-4790",
+      "style": "ghost",
+      "size": 30
+     }
+    ],
+    "at": "scene:s+0.3",
+    "chip_at": "w:2023+0.2"
+   },
+   "source": "SOURCE: IN THE MATTER OF EPIC GAMES, INC., FTC DOCKET C-4790 (US GOV. WORK)"
+  },
+  {
+   "id": "s4",
+   "type": "document",
+   "beats": [
+    "b3"
+   ],
+   "sources": [
+    "order"
+   ],
+   "visual": "¶28: the adjacent PURCHASE button immediately deducts the cost",
+   "start": "w:stray-0.3",
+   "entry_dur": 0.8,
+   "highlights": [
+    {
+     "phrase": "buy28",
+     "from": "w:stray",
+     "to": "w:item@b3:e"
+    }
+   ],
+   "labels": {
+    "kicker": "FTC COMPLAINT · ¶28",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     }
+    ],
+    "at": "scene:s+0.15",
+    "chip_at": "w:stray"
+   },
+   "source": "SOURCE: IN THE MATTER OF EPIC GAMES, INC., FTC DOCKET C-4790 (US GOV. WORK)"
+  },
+  {
+   "id": "s5",
+   "type": "document",
+   "beats": [
+    "b3",
+    "b4"
+   ],
+   "sources": [
+    "order"
+   ],
+   "visual": "¶31 no further action before charging; ¶34 more than one million complaints",
+   "start": "w:no@b3-0.3",
+   "entry_dur": 0.8,
+   "highlights": [
+    {
+     "phrase": "none31",
+     "from": "w:no@b3",
+     "to": "w:confirmation@b3:e"
+    },
+    {
+     "phrase": "million34",
+     "from": "w:more@b4",
+     "to": "w:complaints@b4:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "none31",
+     "million34"
+    ],
+    "at": "w:no@b3-0.2"
+   },
+   "labels": {
+    "kicker": "FTC COMPLAINT · ¶31, ¶34",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     }
+    ],
+    "at": "scene:s+0.15",
+    "chip_at": "w:no@b3"
+   },
+   "source": "SOURCE: IN THE MATTER OF EPIC GAMES, INC., FTC DOCKET C-4790 (US GOV. WORK)"
+  },
+  {
+   "id": "s6",
+   "type": "document",
+   "beats": [
+    "b4"
+   ],
+   "sources": [
+    "order"
+   ],
+   "visual": "¶47: Epic deactivated the accounts of consumers who disputed charges",
+   "start": "w:accounts@b4-0.3",
+   "entry_dur": 0.7,
+   "highlights": [
+    {
+     "phrase": "deact47",
+     "from": "w:accounts@b4",
+     "to": "w:charge@b4:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "deact47"
+    ],
+    "at": "w:accounts@b4",
+    "until": null
+   },
+   "labels": {
+    "kicker": "FTC COMPLAINT · ¶47",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     }
+    ],
+    "at": "scene:s+0.15",
+    "chip_at": "w:accounts@b4",
+    "out": "w:charge@b4:e+0.05"
+   },
+   "source": "SOURCE: IN THE MATTER OF EPIC GAMES, INC., FTC DOCKET C-4790 (US GOV. WORK)"
+  },
+  {
+   "id": "tl",
+   "type": "evidence_timeline",
+   "beats": [
+    "b5"
+   ],
+   "sources": [
+    "order"
+   ],
+   "visual": "¶47 lifts off as an exhibit strip; order issued 13 Mar 2023; odometer to $245M; the no-admission line; UNRESOLVED stamp",
+   "start": "w:charge@b4:e+0.1",
+   "entry_dur": 0.7,
+   "lift": {
+    "scene": "s6",
+    "highlight": 0,
+    "at": "w:charge@b4:e+0.05"
+   },
+   "nodes": [
+    {
+     "date": "FTC COMPLAINT · ¶47",
+     "chip": {
+      "text": "ALLEGED"
+     }
+    },
+    {
+     "date": "13 MAR 2023",
+     "title": "ORDER ISSUED",
+     "at": "b:b5+0.1"
+    },
+    {
+     "date": "ORDER, PART III",
+     "title": "PAYMENT",
+     "red": true,
+     "chip": {
+      "text": "ORDERED",
+      "at": "w:dollars@b5:e-0.05"
+     }
+    }
+   ],
+   "scroll": {
+    "from": "w:agreed@b5",
+    "to": "w:pay@b5:e"
+   },
+   "counter": {
+    "prefix": "$",
+    "suffix": "M",
+    "decimals": 0,
+    "steps": [
+     {
+      "to": 245,
+      "from": "w:two@b5",
+      "until": "w:dollars@b5:e"
+     }
+    ]
+   },
+   "excerpt": {
+    "phrase": "noadmit",
+    "from": "w:without@b5",
+    "to": "w:allegations:e",
+    "at": "w:without@b5-0.3",
+    "kicker": "DECISION AND ORDER, 13 MAR 2023 · P.{page}"
+   },
+   "stamp": {
+    "text": "UNRESOLVED",
+    "sub": "NO ADMISSION · NO DENIAL",
+    "at": "w:allegations:e+0.05",
+    "x": 470,
+    "y": 1300
+   },
+   "source": "SOURCE: FTC DECISION AND ORDER, DOCKET C-4790 (US GOV. WORK)"
+  },
+  {
+   "id": "sting",
+   "type": "document",
+   "beats": [
+    "b6"
+   ],
+   "sources": [
+    "order"
+   ],
+   "visual": "back to ¶35: the tape comes off 'dark'; 'a bit of a dark UX pattern' highlighted; pull back to the sentence",
+   "start": "b:b6-0.35",
+   "end": "end",
+   "entry": "return",
+   "entry_dur": 0.8,
+   "scale_phrase": "c35",
+   "zoom": 1.08,
+   "tape_off": {
+    "at": "w:dark@b6-0.06"
+   },
+   "highlights": [
+    {
+     "phrase": "dark35",
+     "from": "w:bit@b6",
+     "to": "w:pattern@b6:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "q35",
+     "spring"
+    ],
+    "at": "scene:s+0.2",
+    "until": null
+   },
+   "ink": [
+    {
+     "kind": "underline_lines",
+     "phrase": "conf35",
+     "from": "w:pattern@b6",
+     "to": "speech_end"
+    }
+   ],
+   "camera": [
+    {
+     "op": "push",
+     "phrase": "darkword",
+     "at": "scene:s",
+     "to": "w:spring@b6"
+    },
+    {
+     "op": "frame",
+     "phrases": [
+      "dark35[1:]"
+     ],
+     "pad": 24,
+     "fit": 960,
+     "sy": 880,
+     "at": "w:bit@b6-0.25",
+     "dur": 0.5
+    },
+    {
+     "op": "drift",
+     "zoom": 1.04,
+     "anchor": [
+      520,
+      880
+     ],
+     "at": "w:bit@b6+0.3",
+     "until": "end"
+    }
+   ],
+   "labels": {
+    "kicker": "FTC COMPLAINT · ¶35",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     },
+     {
+      "text": "EPIC STAFF, SPRING 2018",
+      "style": "ghost"
+     }
+    ],
+    "at": "scene:s+0.3",
+    "chip_at": "w:dark@b6+0.1",
+    "out": null
+   },
+   "source": {
+    "text": "SOURCE: IN THE MATTER OF EPIC GAMES, INC., FTC DOCKET C-4790 (US GOV. WORK)",
+    "at": "scene:s+0.8"
+   }
+  }
+ ]
+}

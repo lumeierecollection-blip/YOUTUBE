@@ -1,0 +1,15 @@
+{
+  "production_id": "GM-S1",
+  "channel": "gray-matter",
+  "topic": "Why the heart goes lub-dub: heart sounds come from valves closing, not muscle contraction",
+  "sentences": [
+    { "id": "s1", "text": "That lub-dub in your chest isn't your heart muscle squeezing.", "claims": ["C1"] },
+    { "id": "s2", "text": "It's the sound of valves closing.", "claims": ["C1"] },
+    { "id": "s3", "text": "Your heart has four one-way valves.", "claims": ["C2", "C3"] },
+    { "id": "s4", "text": "When the lower chambers contract, blood pushes back toward the upper chambers and shuts the tricuspid and mitral valves.", "claims": ["C4", "C5"] },
+    { "id": "s5", "text": "That's the lub.", "claims": ["C6"] },
+    { "id": "s6", "text": "As the lower chambers relax, blood starts falling back from the arteries, and the pulmonary and aortic valves shut.", "claims": ["C7", "C5"] },
+    { "id": "s7", "text": "That's the dub.", "claims": ["C8"] },
+    { "id": "s8", "text": "The closures make blood and heart tissue vibrate, and that's what a stethoscope hears.", "claims": ["C9", "C10"] }
+  ]
+}

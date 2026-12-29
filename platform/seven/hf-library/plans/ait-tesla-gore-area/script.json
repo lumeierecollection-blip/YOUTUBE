@@ -1,0 +1,59 @@
+{
+ "id": "ait-tesla-gore-area",
+ "channel": "ai-tested",
+ "title": "Tesla's Autopilot Steered Into a Gore, Then Sped Up",
+ "formula": "research/reference-library/ai-tested/shorts/FORMULA-FACELESS.md (counter-intuitive claim hook, result/implication ending) + platform/seven/SCRIPT-STANDARD.md",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "mode": "sentences",
+  "rates": [
+   "+3%",
+   "+6%"
+  ],
+  "pause_s": 0.25,
+  "max_speech_end_s": 31.4,
+  "hard_max_speech_end_s": 33.6,
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "s0",
+   "role": "hook: counter-intuitive claim with who, where, when",
+   "text": "In 2018, a Tesla on Autopilot steered into a highway gore in California, then sped up.",
+   "claim": "HAR-20/01 p. ix: 23 Mar 2018, Mountain View CA, Tesla Model X; probable cause: Autopilot steering the SUV into a highway gore area; p. 6: began accelerating."
+  },
+  {
+   "id": "s1",
+   "role": "what the steering did, term explained",
+   "text": "About six seconds out, Autosteer turned left into the unmarked wedge between two lanes.",
+   "claim": "p. 6: about 5.9 s and 560 ft from the attenuator, Autosteer initiated a left steering input (5.6 deg) toward the neutral area of the gore; p. 2 fn 1: a gore is not intended for vehicle travel; unmarked neutral area."
+  },
+  {
+   "id": "s2",
+   "role": "why it sped up (the recorded speed)",
+   "text": "With no car ahead, cruise control sped up from 62 to 71 miles per hour.",
+   "claim": "p. 6: at about 3.9 s TACC no longer detected a lead vehicle and began accelerating from 61.9 mph toward the preset 75 mph; table 3 p. 67: 70.84 mph at impact."
+  },
+  {
+   "id": "s3",
+   "role": "what the safety systems did",
+   "text": "It never detected the crash cushion ahead: no warning, no braking.",
+   "claim": "Finding 5 p. xi-xii: collision avoidance systems were not designed to, and did not, detect the crash attenuator; FCW no alert; AEB did not activate."
+  },
+  {
+   "id": "s4",
+   "role": "the human backup",
+   "text": "No hands were detected on the wheel; a game was open on the driver's phone.",
+   "claim": "p. 20: about 6 s before the crash no driver-applied steering wheel torque was detected; p. 19: a game application was the frontmost application on his phone when the crash occurred."
+  },
+  {
+   "id": "s5",
+   "role": "implication from the finding",
+   "text": "The cushion was still damaged from a crash eleven days earlier. Repaired, investigators say, he most likely would have survived.",
+   "claim": "p. xi: attenuator nonoperational, damaged in a previous crash 11 days earlier (12 Mar 2018); Finding 14 p. xii: if repaired in a timely manner the driver most likely would have survived."
+  }
+ ],
+ "tail_s": 0.9,
+ "max_total_s": 35.0
+}

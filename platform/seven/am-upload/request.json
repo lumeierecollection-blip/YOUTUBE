@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hidden-past",
+    "prefix": "CHANNEL_01",
+    "expect_channel": "Hidden Past",
+    "category": "27",
+    "sha256": "0a912f8b6f7dd215ba29465cee550085ec718f2e71acdeac4accfe968911589b"
+  },
+  {
+    "id": "ai-tested",
+    "prefix": "CHANNEL_02",
+    "expect_channel": "AI Tested",
+    "category": "28",
+    "sha256": "7fde25c77f0d4fd4e81a64c88c5094068fecde69be4c42761be8cb112b1789fb"
+  },
+  {
+    "id": "the-last-clause",
+    "prefix": "CHANNEL_03",
+    "expect_channel": "The Last Clause",
+    "category": "27",
+    "sha256": "1e3e2e03e2ab090e36293c5c5d6ed6872bc116d5ecf19626c438c03bcd68f138"
+  },
+  {
+    "id": "rival-lines",
+    "prefix": "CHANNEL_04",
+    "expect_channel": "Rival lines",
+    "category": "17",
+    "sha256": "0c250e31a2e5eb6bc9b0fdb01d20c6b5cb62f835b746c617bf3f4fc38d85d093"
+  },
+  {
+    "id": "dopamine-loop",
+    "prefix": "DOPAMINE_LOOP",
+    "expect_channel": "Dopamine",
+    "category": "27",
+    "sha256": "37e4391426dec6f19325bec54528c5365f1831d3f82f1142fa5cbe4335aef37e"
+  },
+  {
+    "id": "red-space-facts",
+    "prefix": "RED_SPACE_FACTS",
+    "expect_channel": "Red Space Facts",
+    "category": "28",
+    "sha256": "0dc4ffb2a01089b55b262b60c7b34d542e98a683380135e357a699056899710c"
+  }
+]

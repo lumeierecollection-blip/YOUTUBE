@@ -1,0 +1,748 @@
+{
+ "id": "tlc-final-1",
+ "channel": "the-last-clause",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "Re-render of the approved TLC-FINAL-1 (final/the-last-clause, run 52070579654) from a scene plan.",
+ "sources": [
+  {
+   "id": "complaint",
+   "title": "FTC v. Amazon.com, Inc., amended complaint (redacted), W.D. Wash. 2:23-cv-00932, Dkt. 67",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2023-09-20-067-AmendedComplaint(redacted).pdf",
+   "publisher": "U.S. Federal Trade Commission"
+  },
+  {
+   "id": "order",
+   "title": "Stipulated order, FTC v. Amazon.com, Inc., 25 Sep 2025",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-ROSCA-Order-Filed_0.pdf",
+   "publisher": "U.S. Federal Trade Commission"
+  },
+  {
+   "id": "ap",
+   "title": "Associated Press, Amazon settles FTC Prime case for $2.5 billion (Sep 2025)",
+   "url": "https://apnews.com/",
+   "publisher": "Associated Press",
+   "note": "trial timing (settled days into the trial) as in the final's evidence.md"
+  }
+ ],
+ "assets": {
+  "complaint": {
+   "kind": "pdf",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2023-09-20-067-AmendedComplaint(redacted).pdf",
+   "source": "complaint",
+   "title": "FTC amended complaint",
+   "creator": "U.S. Federal Trade Commission / U.S. District Court W.D. Wash. (court filing)",
+   "licence": "Public domain (US federal government work, 17 USC 105)",
+   "zoom": 3,
+   "pages": [
+    1
+   ]
+  },
+  "order": {
+   "kind": "pdf",
+   "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-ROSCA-Order-Filed_0.pdf",
+   "source": "order",
+   "title": "Stipulated order",
+   "creator": "U.S. District Court W.D. Wash. (stipulated order filed by the FTC)",
+   "licence": "Public domain (US federal government work, 17 USC 105)",
+   "zoom": 3
+  },
+  "court": {
+   "kind": "commons",
+   "titles": [
+    "File:U.S. Courthouse, Seattle.jpg",
+    "File:U.S. Courthouse, Seattle - from Olive Way.jpg"
+   ],
+   "shows": "United States Courthouse, Seattle (W.D. Wash.), real photograph"
+  }
+ },
+ "phrases": {
+  "s7": {
+   "doc": "complaint",
+   "find": "named that process Iliad which refers to Homers epic about the long arduous Trojan War",
+   "para": 7
+  },
+  "iliad7": {
+   "doc": "complaint",
+   "find": "named that process Iliad which refers to Homers epic about the long arduous Trojan War",
+   "take": {
+    "starts": [
+     "iliad"
+    ]
+   }
+  },
+  "war7": {
+   "doc": "complaint",
+   "find": "named that process Iliad which refers to Homers epic about the long arduous Trojan War",
+   "take": {
+    "from": "long"
+   }
+  },
+  "trojan7": {
+   "doc": "complaint",
+   "find": "named that process Iliad which refers to Homers epic about the long arduous Trojan War",
+   "take": {
+    "starts": [
+     "trojan",
+     "war"
+    ]
+   }
+  },
+  "renew": {
+   "doc": "complaint",
+   "find": "automatically-renewing Prime subscriptions",
+   "para": 2
+  },
+  "price": {
+   "doc": "complaint",
+   "find": "Consumers pay $139 per year or $14.99 monthly to subscribe to Prime",
+   "para": 29
+  },
+  "duped": {
+   "doc": "complaint",
+   "find": "duped millions of consumers into unknowingly enrolling",
+   "para": 2
+  },
+  "clause": {
+   "doc": "complaint",
+   "find": "four-page, six-click, fifteen-option cancellation process",
+   "para": 128
+  },
+  "oneortwo": {
+   "doc": "complaint",
+   "find": "customers could enroll in Prime with one or two clicks",
+   "same_page_as": "clause",
+   "take": {
+    "last": 4
+   }
+  },
+  "ftc": {
+   "doc": "complaint",
+   "find": "FEDERAL TRADE COMMISSION",
+   "page": 1
+  },
+  "amazon": {
+   "doc": "complaint",
+   "find": "AMAZON.COM, INC.",
+   "page": 1
+  },
+  "caseno": {
+   "doc": "complaint",
+   "find": "2:23-cv-00932",
+   "page": 1
+  },
+  "noadmit": {
+   "doc": "order",
+   "find": "neither admit nor deny any of the allegations in the Complaint"
+  }
+ },
+ "redact": {
+  "doc": "complaint",
+  "starts": "iliad",
+  "label": "NAME"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "type": "document",
+   "beats": [
+    "b1"
+   ],
+   "sources": [
+    "complaint"
+   ],
+   "visual": "para. 7 drops in; push to the taped internal name; 'long, arduous Trojan War.' highlighted as spoken",
+   "start": 0,
+   "entry": "drop",
+   "highlights": [
+    {
+     "phrase": "war7",
+     "from": "w:long",
+     "to": "w:war@b1:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "iliad7",
+     "war7"
+    ],
+    "at": "w:long-0.5"
+   },
+   "camera": [
+    {
+     "op": "push",
+     "phrase": "iliad7",
+     "at": 0.5,
+     "to": "w:long-0.2"
+    },
+    {
+     "op": "track",
+     "highlight": 0,
+     "line_of": "iliad7",
+     "drop_last": true
+    },
+    {
+     "op": "frame",
+     "phrases": [
+      "iliad7[0]",
+      "war7[-1]"
+     ],
+     "pad": 20,
+     "fit": 960,
+     "sy": 900,
+     "at": "w:war@b1",
+     "dur": 0.5
+    }
+   ],
+   "labels": {
+    "kicker": "FTC AMENDED COMPLAINT · ¶7",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     }
+    ],
+    "at": 0.6,
+    "chip_at": "w:long-0.2"
+   },
+   "source": {
+    "text": "SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)",
+    "at": 0.6
+   }
+  },
+  {
+   "id": "s2",
+   "type": "document",
+   "beats": [
+    "b2"
+   ],
+   "sources": [
+    "complaint"
+   ],
+   "visual": "Prime's own description (para. 2) highlighted; price chips from para. 29",
+   "start": "w:prime@b2-0.15",
+   "highlights": [
+    {
+     "phrase": "renew",
+     "from": "w:renews",
+     "to": "w:cancel@b2:e"
+    }
+   ],
+   "labels": {
+    "kicker": "AMAZON PRIME · COMPLAINT ¶2, ¶29",
+    "chips": [
+     {
+      "text": "RENEWS",
+      "style": "ghost",
+      "size": 28,
+      "icon": "renew"
+     },
+     {
+      "text": "$139 / YEAR",
+      "style": "hl",
+      "size": 28
+     },
+     {
+      "text": "$14.99 / MONTH",
+      "style": "hl",
+      "size": 28
+     }
+    ],
+    "at": "scene:s+0.2",
+    "chip_at": "w:paid",
+    "icon_at": "w:renews"
+   },
+   "source": "SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)"
+  },
+  {
+   "id": "s3",
+   "type": "document",
+   "beats": [
+    "b3"
+   ],
+   "sources": [
+    "complaint"
+   ],
+   "visual": "caption page: FTC circled in red ink, case number underlined, Amazon highlighted",
+   "start": "w:2023@b3-0.35",
+   "page": {
+    "doc": "complaint",
+    "page": 1
+   },
+   "focus": [
+    "ftc",
+    "amazon"
+   ],
+   "camera": [
+    {
+     "op": "frame",
+     "phrases": [
+      "ftc",
+      "amazon"
+     ],
+     "pad": 40,
+     "max_scale": 1.45,
+     "fit": 880,
+     "sy": 880,
+     "at": "scene:s",
+     "dur": 1.0
+    },
+    {
+     "op": "drift",
+     "dx": -24,
+     "dy": -30,
+     "zoom": 1.035,
+     "at": "scene:s+1.0",
+     "until": "scene:e"
+    }
+   ],
+   "ink": [
+    {
+     "kind": "underline",
+     "phrase": "caseno",
+     "at": "w:2023"
+    },
+    {
+     "kind": "ellipse",
+     "phrase": "ftc",
+     "at": "w:federal",
+     "to": "w:commission:e"
+    }
+   ],
+   "marks": [
+    {
+     "phrase": "amazon",
+     "at": "w:sued",
+     "stagger": 0.12
+    }
+   ],
+   "labels": {
+    "kicker": "FTC · U.S. CONSUMER-PROTECTION AGENCY",
+    "chips": [
+     {
+      "text": "SUED 2023 · CASE 2:23-cv-00932",
+      "style": "ghost",
+      "size": 30
+     }
+    ],
+    "at": "scene:s+0.3",
+    "chip_at": "w:2023+0.2"
+   },
+   "source": "SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)"
+  },
+  {
+   "id": "s4",
+   "type": "document",
+   "beats": [
+    "b3"
+   ],
+   "sources": [
+    "complaint"
+   ],
+   "visual": "enrolment allegation (para. 2) highlighted",
+   "start": "w:alleging-0.1",
+   "entry_dur": 0.9,
+   "highlights": [
+    {
+     "phrase": "duped",
+     "from": "w:enrolled",
+     "to": "w:knowledge:e"
+    }
+   ],
+   "labels": {
+    "kicker": "FTC AMENDED COMPLAINT · ¶2",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     }
+    ],
+    "at": "scene:s+0.15",
+    "chip_at": "w:enrolled"
+   },
+   "source": "SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)"
+  },
+  {
+   "id": "s5",
+   "type": "document",
+   "beats": [
+    "b3",
+    "b4"
+   ],
+   "sources": [
+    "complaint"
+   ],
+   "visual": "para. 128: 'one or two clicks' then 'four-page, six-click, fifteen-option cancellation process', each word on its spoken number",
+   "start": "w:maze-0.15",
+   "entry_dur": 0.9,
+   "highlights": [
+    {
+     "phrase": "oneortwo",
+     "from": "w:=one@b4",
+     "to": "w:join:e"
+    },
+    {
+     "phrase": "clause",
+     "from": "w:four@b4",
+     "to": "w:cancel@b4:e+0.1",
+     "sync": [
+      [
+       "four",
+       "w:four@b4"
+      ],
+      [
+       "six",
+       "w:six@b4"
+      ],
+      [
+       "fifteen",
+       "w:fifteen@b4"
+      ],
+      [
+       "cancellation",
+       "w:cancel@b4"
+      ]
+     ]
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "oneortwo",
+     "clause"
+    ],
+    "at": "w:=one@b4-0.25",
+    "until": null
+   },
+   "labels": {
+    "kicker": "FTC AMENDED COMPLAINT · ¶128",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     }
+    ],
+    "at": "scene:s+0.15",
+    "chip_at": "w:=one@b4",
+    "out": "w:cancel@b4:e+0.05"
+   },
+   "source": "SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)"
+  },
+  {
+   "id": "tl",
+   "type": "evidence_timeline",
+   "beats": [
+    "b5"
+   ],
+   "sources": [
+    "order",
+    "ap"
+   ],
+   "visual": "the clause lifts off as an exhibit strip; trial node with the courthouse; odometer to $2.5B with split bar; the order's no-admission line; UNRESOLVED stamp",
+   "start": "w:days-0.45",
+   "entry_dur": 0.8,
+   "lift": {
+    "scene": "s5",
+    "highlight": 1,
+    "at": "w:cancel@b4:e+0.05"
+   },
+   "nodes": [
+    {
+     "date": "2023 · FTC SUES",
+     "chip": {
+      "text": "ALLEGED"
+     }
+    },
+    {
+     "date": "SEP 2025",
+     "title": "TRIAL OPENS, SEATTLE",
+     "at": "w:trial",
+     "spine_from": "w:days+0.35",
+     "photo": {
+      "image": "court"
+     }
+    },
+    {
+     "date": "25 SEP 2025",
+     "title": "COURT ORDER",
+     "red": true,
+     "chip": {
+      "text": "PROVEN",
+      "at": "w:refunds:e-0.05"
+     }
+    }
+   ],
+   "year_reel": {
+    "prefix": "202",
+    "digits": [
+     3,
+     4,
+     5
+    ]
+   },
+   "scroll": {
+    "from": "w:amazon@b5",
+    "to": "w:settled:e"
+   },
+   "counter": {
+    "prefix": "$",
+    "suffix": "B",
+    "decimals": 1,
+    "steps": [
+     {
+      "to": 1.0,
+      "from": "w:billion@b5-0.1",
+      "until": "w:penalty:e"
+     },
+     {
+      "to": 2.5,
+      "from": "w:=one@b5",
+      "until": "w:refunds:e"
+     }
+    ]
+   },
+   "bar": {
+    "parts": [
+     {
+      "label": "$1.0B PENALTY",
+      "value": 1.0,
+      "color": "red",
+      "from": "w:billion@b5-0.1",
+      "to": "w:penalty:e"
+     },
+     {
+      "label": "$1.5B REFUNDS",
+      "value": 1.5,
+      "color": "ink",
+      "from": "w:=one@b5",
+      "to": "w:refunds:e"
+     }
+    ]
+   },
+   "excerpt": {
+    "phrase": "noadmit",
+    "from": "w:admitting",
+    "to": "w:wrongdoing:e",
+    "at": "w:admitting-0.3",
+    "kicker": "STIPULATED ORDER, 25 SEP 2025 · P.{page}"
+   },
+   "stamp": {
+    "text": "UNRESOLVED",
+    "sub": "NO ADMISSION · NO VERDICT",
+    "at": "w:wrongdoing:e+0.05",
+    "x": 470,
+    "y": 1300
+   },
+   "source": "SOURCES: STIPULATED ORDER (US GOV. WORK); ASSOCIATED PRESS"
+  },
+  {
+   "id": "sting",
+   "type": "document",
+   "beats": [
+    "b6"
+   ],
+   "sources": [
+    "complaint"
+   ],
+   "visual": "back to para. 7: the tape comes off 'Iliad', Trojan War underlined, pull back to the whole sentence",
+   "start": "w:complaint@b6-0.35",
+   "entry": "return",
+   "entry_dur": 0.8,
+   "scale_phrase": "war7",
+   "zoom": 1.08,
+   "tape_off": {
+    "at": "w:iliad-0.06"
+   },
+   "highlights": [
+    {
+     "phrase": "iliad7",
+     "from": "w:iliad",
+     "to": "w:iliad:e+0.05"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "iliad7",
+     "war7"
+    ],
+    "at": "scene:s+0.2",
+    "until": null
+   },
+   "ink": [
+    {
+     "kind": "underline_lines",
+     "phrase": "trojan7",
+     "from": "w:trojan",
+     "to": "w:war@b6:e"
+    }
+   ],
+   "camera": [
+    {
+     "op": "push",
+     "phrase": "iliad7",
+     "at": "scene:s",
+     "to": "w:iliad"
+    },
+    {
+     "op": "frame",
+     "phrases": [
+      "s7"
+     ],
+     "pad": 20,
+     "fit": 960,
+     "sy": 860,
+     "at": "w:iliad:e+0.35",
+     "dur": 0.9
+    },
+    {
+     "op": "drift",
+     "zoom": 1.04,
+     "anchor": [
+      520,
+      860
+     ],
+     "at": "w:iliad:e+1.25",
+     "until": "end"
+    }
+   ],
+   "labels": {
+    "kicker": "FTC AMENDED COMPLAINT · ¶7",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     },
+     {
+      "text": "AMAZON'S INTERNAL NAME",
+      "style": "ghost"
+     }
+    ],
+    "at": "scene:s+0.3",
+    "chip_at": "w:iliad+0.1",
+    "out": null
+   },
+   "source": {
+    "text": "SOURCE: FTC v. AMAZON.COM, INC., W.D. WASH., DKT. 67 (US GOV. WORK)",
+    "at": "scene:s+0.8"
+   }
+  }
+ ],
+ "chrome": {
+  "mark": "CLAUSE"
+ },
+ "captions": {
+  "keywords": [
+   "long",
+   "exhausting",
+   "renews",
+   "federal",
+   "knowledge",
+   "maze",
+   "one",
+   "fifteen",
+   "trial",
+   "penalty",
+   "refunds",
+   "wrongdoing",
+   "iliad",
+   "trojan",
+   "2023"
+  ],
+  "max_words": 3
+ },
+ "audio": {
+  "bed": "drone",
+  "sfx": [
+   {
+    "at": 0,
+    "kind": "whoosh",
+    "dur": 0.7,
+    "gain": 0.5
+   },
+   {
+    "at": "w:prime@b2-0.25",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:2023@b3-0.45",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:alleging-0.2",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:maze-0.25",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:cancel@b4:e+0.05",
+    "kind": "whoosh",
+    "dur": 0.45,
+    "gain": 0.35
+   },
+   {
+    "at": "w:days-0.45",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.5
+   },
+   {
+    "at": "w:days+0.35",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "w:trial",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "w:settled:e",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "w:penalty:e",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "w:refunds:e",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "w:admitting-0.3",
+    "kind": "whoosh",
+    "dur": 0.45,
+    "gain": 0.4
+   },
+   {
+    "at": "w:wrongdoing:e+0.05",
+    "kind": "thud",
+    "gain": 0.9
+   },
+   {
+    "at": "w:complaint@b6-0.35",
+    "kind": "whoosh",
+    "dur": 0.7,
+    "gain": 0.5
+   },
+   {
+    "at": "w:iliad-0.02",
+    "kind": "tear",
+    "gain": 0.7
+   },
+   {
+    "at": "w:iliad+0.05",
+    "kind": "thud",
+    "dur": 0.3,
+    "gain": 0.5
+   }
+  ]
+ }
+}

@@ -1,0 +1,450 @@
+{
+ "id": "tlc-disney-arbitration",
+ "channel": "the-last-clause",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "7 AM 2026-12-28 Short: Disney's motion to compel arbitration over a Disney+ account (Piccolo v. Great Irish Pubs Florida and Walt Disney Parks and Resorts U.S.), withdrawn Aug 2024. Library scene types only.",
+ "sources": [
+  {
+   "id": "motion",
+   "title": "Defendant Walt Disney Parks and Resorts U.S., Inc.'s Motion to Compel Arbitration and Stay Case, Jeffrey J. Piccolo, as Personal Representative of the Estate of Kanokporn Tangsuan v. Great Irish Pubs Florida, Inc. and Walt Disney Parks and Resorts U.S., Inc., Case No. 2024-CA-001616-O, Circuit Court of the Ninth Judicial Circuit, Orange County, Florida (e-filed 31 May 2024)",
+   "url": "https://s3.documentcloud.org/documents/25041321/disney-arbitration-tangsuan.pdf",
+   "publisher": "Court filing (copy on DocumentCloud)",
+   "licence": "Court filing, public record (shown for news reporting)"
+  },
+  {
+   "id": "reuters",
+   "title": "Disney agrees to have Florida wrongful death lawsuit decided in court (Daniel Wiessner), Reuters, 20 Aug 2024 (syndicated copy)",
+   "url": "https://investing.com/news/stock-market-news/disney-agrees-to-have-florida-wrongful-death-lawsuit-decided-in-court-3578540",
+   "publisher": "Reuters",
+   "licence": "quoted for reporting"
+  }
+ ],
+ "assets": {
+  "motion": {
+   "kind": "pdf",
+   "url": "https://s3.documentcloud.org/documents/25041321/disney-arbitration-tangsuan.pdf",
+   "source": "motion",
+   "title": "WDPR motion to compel arbitration (31 May 2024)",
+   "creator": "White & Case LLP for Walt Disney Parks and Resorts U.S., Inc.",
+   "licence": "Court filing, public record (shown for news reporting)",
+   "zoom": 3
+  }
+ },
+ "phrases": {
+  "title": {
+   "doc": "motion",
+   "find": "MOTION TO COMPEL ARBITRATION AND STAY CASE",
+   "page": 1
+  },
+  "estate": {
+   "doc": "motion",
+   "find": "ESTATE OF KANOKPORN TANGSUAN",
+   "page": 1
+  },
+  "allergy": {
+   "doc": "motion",
+   "find": "an allergic reaction the decedent allegedly experienced after dining at a restaurant called Raglan Road Irish Pub and Restaurant, located in Disney Springs",
+   "page": 1
+  },
+  "nov19": {
+   "doc": "motion",
+   "find": "In November 2019, Piccolo initially created a Disney account through the Disney+ website",
+   "page": 3
+  },
+  "disneyplus": {
+   "doc": "motion",
+   "find": "In November 2019, Piccolo initially created a Disney account through the Disney+ website",
+   "page": 3,
+   "take": {
+    "from": "through"
+   }
+  },
+  "agree": {
+   "doc": "motion",
+   "find": "By clicking Agree & Continue, you agree to our Subscriber Agreement",
+   "page": 3
+  },
+  "arb": {
+   "doc": "motion",
+   "find": "must be resolved by individual binding arbitration",
+   "page": 3
+  },
+  "all": {
+   "doc": "motion",
+   "find": "agreed to arbitrate all disputes",
+   "page": 2
+  }
+ },
+ "chrome": {
+  "mark": "CLAUSE"
+ },
+ "captions": {
+  "keywords": [
+   "widower",
+   "death",
+   "allergic",
+   "springs",
+   "2019",
+   "agree",
+   "continue",
+   "dispute",
+   "arbitration",
+   "august",
+   "waived",
+   "streaming",
+   "courtroom"
+  ],
+  "max_words": 3
+ },
+ "audio": {
+  "bed": "drone",
+  "sfx": [
+   {
+    "at": 0,
+    "kind": "whoosh",
+    "dur": 0.7,
+    "gain": 0.5
+   },
+   {
+    "at": "b:b2-0.25",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "b:b3-0.3",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:clicking-0.3",
+    "kind": "tick",
+    "gain": 0.6
+   },
+   {
+    "at": "b:b4-0.3",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.42
+   },
+   {
+    "at": "w:arbitration@b4:e+0.05",
+    "kind": "thud",
+    "gain": 0.8
+   },
+   {
+    "at": "b:b5-0.4",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.5
+   },
+   {
+    "at": "w:waived@b5",
+    "kind": "tear",
+    "gain": 0.7
+   },
+   {
+    "at": "w:waived@b5+0.05",
+    "kind": "thud",
+    "dur": 0.3,
+    "gain": 0.6
+   },
+   {
+    "at": "b:b6-0.35",
+    "kind": "whoosh",
+    "dur": 0.7,
+    "gain": 0.5
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "type": "document",
+   "beats": [
+    "b1"
+   ],
+   "sources": [
+    "motion"
+   ],
+   "visual": "the motion's caption page drops in; the title highlighted as spoken; the estate's name dimmed in",
+   "start": 0,
+   "entry": "drop",
+   "highlights": [
+    {
+     "phrase": "title",
+     "from": "w:couldn@b1",
+     "to": "w:account@b1:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "title",
+     "estate"
+    ],
+    "at": "w:widower@b1"
+   },
+   "labels": {
+    "kicker": "DISNEY PARKS · COURT MOTION · 31 MAY 2024",
+    "chips": [
+     {
+      "text": "FILED"
+     }
+    ],
+    "at": 0.4,
+    "chip_at": "w:couldn@b1"
+   },
+   "source": {
+    "text": "SOURCE: WDPR MOTION TO COMPEL ARBITRATION, PICCOLO v. GREAT IRISH PUBS FLA. ET AL., NO. 2024-CA-001616-O (FLA. 9TH CIR. CT., 31 MAY 2024)",
+    "at": 0.6
+   }
+  },
+  {
+   "id": "s2",
+   "type": "document",
+   "beats": [
+    "b2"
+   ],
+   "sources": [
+    "motion",
+    "reuters"
+   ],
+   "visual": "intro of the motion: the allergic reaction at Raglan Road, Disney Springs",
+   "start": "b:b2-0.15",
+   "highlights": [
+    {
+     "phrase": "allergy",
+     "from": "w:allergic@b2",
+     "to": "w:restaurant@b2:e"
+    }
+   ],
+   "labels": {
+    "kicker": "THE MOTION, P.1 · RAGLAN ROAD, DISNEY SPRINGS",
+    "chips": [
+     {
+      "text": "ALLEGED"
+     },
+     {
+      "text": "DIED OCT 2023",
+      "style": "ghost",
+      "size": 28
+     }
+    ],
+    "at": "scene:s+0.2",
+    "chip_at": "w:allergic@b2"
+   },
+   "source": "SOURCE: WDPR MOTION TO COMPEL ARBITRATION, PICCOLO v. GREAT IRISH PUBS FLA. ET AL., NO. 2024-CA-001616-O (FLA. 9TH CIR. CT., 31 MAY 2024)"
+  },
+  {
+   "id": "s3",
+   "type": "document",
+   "beats": [
+    "b3"
+   ],
+   "sources": [
+    "motion"
+   ],
+   "visual": "p.3: the Disney account made through the Disney+ website in Nov 2019; the Agree & Continue line",
+   "start": "b:b3-0.3",
+   "entry_dur": 0.8,
+   "highlights": [
+    {
+     "phrase": "nov19",
+     "from": "w:2019@b3",
+     "to": "w:website@b3:e"
+    },
+    {
+     "phrase": "agree",
+     "from": "w:clicking@b3",
+     "to": "w:continue@b3:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "nov19",
+     "agree"
+    ],
+    "at": "w:2019@b3-0.2"
+   },
+   "labels": {
+    "kicker": "THE MOTION, P.3 · DISNEY+ SUBSCRIBER AGREEMENT",
+    "chips": [
+     {
+      "text": "NOV 2019",
+      "style": "hl",
+      "size": 30
+     }
+    ],
+    "at": "scene:s+0.15",
+    "chip_at": "w:2019@b3"
+   },
+   "source": "SOURCE: WDPR MOTION TO COMPEL ARBITRATION, PICCOLO v. GREAT IRISH PUBS FLA. ET AL., NO. 2024-CA-001616-O (FLA. 9TH CIR. CT., 31 MAY 2024)"
+  },
+  {
+   "id": "s4",
+   "type": "document",
+   "beats": [
+    "b4"
+   ],
+   "sources": [
+    "motion"
+   ],
+   "visual": "p.3: the clause Disney quoted, individual binding arbitration",
+   "start": "b:b4-0.3",
+   "entry_dur": 0.7,
+   "highlights": [
+    {
+     "phrase": "arb",
+     "from": "w:every@b4",
+     "to": "w:arbitration@b4:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "arb"
+    ],
+    "at": "w:every@b4",
+    "until": null
+   },
+   "labels": {
+    "kicker": "SUBSCRIBER AGREEMENT, AS QUOTED · P.3",
+    "chips": [
+     {
+      "text": "INSTEAD OF COURT",
+      "style": "ghost",
+      "size": 28
+     }
+    ],
+    "at": "scene:s+0.15",
+    "chip_at": "w:argued@b4",
+    "out": "w:arbitration@b4:e+0.05"
+   },
+   "source": "SOURCE: WDPR MOTION TO COMPEL ARBITRATION, PICCOLO v. GREAT IRISH PUBS FLA. ET AL., NO. 2024-CA-001616-O (FLA. 9TH CIR. CT., 31 MAY 2024)"
+  },
+  {
+   "id": "tl",
+   "type": "evidence_timeline",
+   "beats": [
+    "b5"
+   ],
+   "sources": [
+    "motion",
+    "reuters"
+   ],
+   "visual": "the clause lifts off as an exhibit strip; motion filed 31 May 2024; Aug 2024 arbitration waived",
+   "start": "w:arbitration@b4:e+0.1",
+   "entry_dur": 0.7,
+   "lift": {
+    "scene": "s4",
+    "highlight": 0,
+    "at": "w:arbitration@b4:e+0.05"
+   },
+   "nodes": [
+    {
+     "date": "THE MOTION · P.3",
+     "chip": {
+      "text": "ARGUED"
+     }
+    },
+    {
+     "date": "31 MAY 2024",
+     "title": "MOTION FILED",
+     "at": "w:then@b5"
+    },
+    {
+     "date": "AUG 2024 · ARBITRATION",
+     "title": "WAIVED",
+     "red": true,
+     "chip": {
+      "text": "TO COURT",
+      "at": "w:waived@b5"
+     }
+    }
+   ],
+   "scroll": {
+    "from": "w:august@b5",
+    "to": "w:down@b5:e"
+   },
+   "source": "SOURCE: REUTERS, 20 AUG 2024 (DISNEY STATEMENT: “WAIVE OUR RIGHT TO ARBITRATION”); WDPR MOTION, 31 MAY 2024"
+  },
+  {
+   "id": "sting",
+   "type": "document",
+   "beats": [
+    "b6"
+   ],
+   "sources": [
+    "motion"
+   ],
+   "visual": "back to p.3: the Disney+ website line; Agree & Continue underlined; pull back",
+   "start": "b:b6-0.35",
+   "end": "end",
+   "entry": "return",
+   "entry_dur": 0.8,
+   "highlights": [
+    {
+     "phrase": "disneyplus",
+     "from": "w:streaming@b6",
+     "to": "w:sign@b6:e"
+    }
+   ],
+   "dim": {
+    "phrases": [
+     "disneyplus"
+    ],
+    "at": "scene:s+0.2",
+    "until": null
+   },
+   "ink": [
+    {
+     "kind": "underline_lines",
+     "phrase": "disneyplus",
+     "from": "w:between@b6",
+     "to": "speech_end"
+    }
+   ],
+   "camera": [
+    {
+     "op": "frame",
+     "phrases": [
+      "disneyplus"
+     ],
+     "pad": 24,
+     "fit": 900,
+     "max_scale": 1.5,
+     "sy": 880,
+     "at": "scene:s",
+     "dur": 0.8
+    },
+    {
+     "op": "drift",
+     "zoom": 1.04,
+     "anchor": [
+      540,
+      880
+     ],
+     "at": "scene:s+0.8",
+     "until": "end"
+    }
+   ],
+   "labels": {
+    "kicker": "THE MOTION, P.3",
+    "chips": [
+     {
+      "text": "DISNEY+ SIGN-UP · 2019",
+      "style": "ghost"
+     }
+    ],
+    "at": "scene:s+0.3",
+    "chip_at": "w:streaming@b6",
+    "out": null
+   },
+   "source": {
+    "text": "SOURCE: WDPR MOTION TO COMPEL ARBITRATION, PICCOLO v. GREAT IRISH PUBS FLA. ET AL., NO. 2024-CA-001616-O (FLA. 9TH CIR. CT., 31 MAY 2024)",
+    "at": "scene:s+0.8"
+   }
+  }
+ ]
+}

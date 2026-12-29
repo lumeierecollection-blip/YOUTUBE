@@ -1,0 +1,457 @@
+{
+ "id": "rl-mbappe-argentina",
+ "channel": "rival-lines",
+ "layout": "portrait",
+ "script": "script.json",
+ "note": "7 AM 2026-12-28 Short: France 4-3 Argentina, World Cup 2018 round of 16, Mbappe's 11th-minute run to the penalty. Only real logged Wyscout events are drawn. | delivery-private-all 2026-12-29: added drone bed + SFX (same HF mix style) per user request; replaces prior voice-only RL exception.",
+ "sources": [
+  {
+   "id": "wyscout",
+   "title": "Pappalardo et al. (2019), A public data set of spatio-temporal match events in soccer competitions, Scientific Data 6:236; figshare collection 4415000",
+   "url": "https://doi.org/10.6084/m9.figshare.c.4415000.v2",
+   "publisher": "figshare / Springer Nature",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "id": "fifa",
+   "title": "FIFA, 'Kylian Mbappe: All by the age of 20' (20 Dec 2018: 'Mbappe turns 20 today', so 19 on 30 June 2018); round of 16 France 4-3 Argentina, Kazan Arena, 30 June 2018",
+   "url": "https://inside.fifa.com/news/kylian-mbappe-all-by-the-age-of-20",
+   "publisher": "FIFA",
+   "note": "age; score, venue and date are also in the Wyscout match record"
+  },
+  {
+   "id": "commons",
+   "title": "Wikimedia Commons (photo found by file search; licence re-read from the Commons API at build time)",
+   "url": "https://commons.wikimedia.org/",
+   "publisher": "Wikimedia Commons"
+  }
+ ],
+ "assets": {
+  "wc": {
+   "kind": "wyscout",
+   "source": "wyscout",
+   "competition": "World_Cup",
+   "match": 2058003,
+   "expect_label": "France - Argentina, 4 - 3"
+  },
+  "mbappe": {
+   "kind": "commons",
+   "source": "commons",
+   "titles": [
+    "File:Kylian Mbappé Russia 2018.jpg",
+    "File:Kylian Mbappé 2018.jpg"
+   ],
+   "search": "Kylian Mbappé 2018",
+   "shows": "Kylian Mbappe"
+  }
+ },
+ "football": {
+  "asset": "wc",
+  "attacking_team": "France",
+  "events": [
+   {
+    "id": 261065336,
+    "as": "acc",
+    "expect": {
+     "event": "Others on the ball",
+     "player": "K. Mbappé",
+     "team": "France",
+     "period": "1H"
+    }
+   },
+   {
+    "id": 261065328,
+    "as": "tag",
+    "expect": {
+     "event": "Duel",
+     "player": "N. Tagliafico",
+     "team": "Argentina",
+     "period": "1H"
+    }
+   },
+   {
+    "id": 261065332,
+    "as": "rojod",
+    "expect": {
+     "event": "Duel",
+     "player": "M. Rojo",
+     "team": "Argentina",
+     "period": "1H"
+    }
+   },
+   {
+    "id": 261065338,
+    "as": "mbd",
+    "expect": {
+     "event": "Duel",
+     "player": "K. Mbappé",
+     "team": "France",
+     "period": "1H"
+    }
+   },
+   {
+    "id": 261065334,
+    "as": "foul",
+    "expect": {
+     "event": "Foul",
+     "player": "M. Rojo",
+     "team": "Argentina",
+     "period": "1H"
+    }
+   },
+   {
+    "id": 261065352,
+    "as": "pen",
+    "expect": {
+     "event": "Free Kick",
+     "player": "A. Griezmann",
+     "team": "France",
+     "period": "1H"
+    }
+   }
+  ],
+  "complete": [
+   {
+    "team": "France",
+    "from": 261065336,
+    "to": 261065334
+   }
+  ],
+  "stats": []
+ },
+ "chrome": {
+  "colors": {
+   "a": "#2f5bea",
+   "b": "#9ad7ff"
+  },
+  "score": {
+   "a": {
+    "name": "FRANCE",
+    "score": 0
+   },
+   "b": {
+    "name": "ARGENTINA",
+    "score": 0
+   },
+   "flip": {
+    "side": "a",
+    "to": 1
+   },
+   "clock_event": "acc",
+   "bump_at": [
+    "w:nil@s2+0.2"
+   ]
+  },
+  "src": {
+   "text": "Positions: Wyscout public dataset (Pappalardo et al. 2019, CC BY 4.0). Each line is one logged event.",
+   "hide": [
+    [
+     "b:s6-0.2",
+     null
+    ]
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "pitch",
+   "type": "pitch_board",
+   "beats": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "sources": [
+    "wyscout"
+   ],
+   "visual": "pitch under a camera; each line one logged Wyscout event, origin to destination; the whole logged move previewed in thin white on the hook",
+   "start": 0,
+   "end": "end",
+   "camera": [
+    {
+     "at": 0.2,
+     "until": "b:s2",
+     "full": true,
+     "frac_y": 0.5,
+     "zoom": 1.07,
+     "ease": "none"
+    },
+    {
+     "at": "b:s2",
+     "until": "b:s3-0.35",
+     "pitch": [
+      30,
+      50
+     ],
+     "zoom": 1.12,
+     "ease": "sine.inOut"
+    },
+    {
+     "at": "b:s3-0.2",
+     "dur": 0.7,
+     "event": "acc",
+     "end": "from",
+     "zoom": 1.8,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "b:s3@0.5",
+     "until": "b:s3:e",
+     "pitch": [
+      50,
+      55
+     ],
+     "dy": -40,
+     "zoom": 1.25,
+     "ease": "power1.inOut"
+    },
+    {
+     "at": "b:s4-0.1",
+     "dur": 0.6,
+     "pitch": [
+      80,
+      60
+     ],
+     "zoom": 1.5,
+     "ease": "power3.inOut"
+    },
+    {
+     "at": "b:s4+0.5",
+     "until": "b:s5:e",
+     "pitch": [
+      86,
+      58
+     ],
+     "zoom": 1.62,
+     "ease": "none"
+    },
+    {
+     "at": "b:s6-0.3",
+     "dur": 0.9,
+     "full": true,
+     "zoom": 1,
+     "ease": "power2.inOut"
+    },
+    {
+     "at": "b:s6+0.7",
+     "until": "end",
+     "full": true,
+     "frac_y": 0.42,
+     "zoom": 1.06,
+     "ease": "sine.inOut"
+    }
+   ],
+   "groups": [
+    {
+     "kind": "chain",
+     "events": [
+      "acc",
+      "tag",
+      "mbd",
+      "foul"
+     ],
+     "style": "thin",
+     "at": "b:s1+0.8",
+     "step": 0.6,
+     "dur": 0.55
+    },
+    {
+     "kind": "move",
+     "event": "acc",
+     "style": "gold",
+     "at": "w:accelerates@s3-0.3",
+     "until": "b:s3:e",
+     "zone": {
+      "at": "b:s3",
+      "until": "b:s3:e",
+      "label": "France's own half"
+     },
+     "from_label": {
+      "text": "{surname}",
+      "at": "b:s3+0.1"
+     }
+    },
+    {
+     "kind": "sequence",
+     "at": "b:s4+0.05",
+     "until": "b:s5:e",
+     "slack": 0.4,
+     "items": [
+      {
+       "event": "tag",
+       "style": "opp",
+       "label": "{surname}"
+      },
+      {
+       "event": "rojod",
+       "style": "opp",
+       "label": "{surname}"
+      },
+      {
+       "event": "mbd",
+       "style": "gold"
+      },
+      {
+       "event": "foul",
+       "style": "opp",
+       "label": "{surname} · FOUL"
+      },
+      {
+       "event": "pen",
+       "style": "goaldash",
+       "to_goal": true,
+       "label": "{surname} · PENALTY",
+       "label_primary": true,
+       "goal": {}
+      }
+     ]
+    }
+   ],
+   "timer": {
+    "from_event": "acc",
+    "to_event": "foul",
+    "label": "SECONDS FROM HIS OWN HALF TO THE FOUL",
+    "reshow_at": "b:s6"
+   },
+   "key": {
+    "items": [
+     {
+      "style": "gold",
+      "text": "logged France event"
+     },
+     {
+      "style": "opp",
+      "text": "logged Argentina event (mirrored)"
+     }
+    ]
+   },
+   "hide": [
+    {
+     "at": "b:s6-0.3",
+     "what": [
+      "key",
+      "ball",
+      "labels"
+     ]
+    }
+   ],
+   "lines_opacity": [
+    [
+     "b:s6-0.3",
+     0.6
+    ],
+    [
+     "b:s6+0.3",
+     1
+    ]
+   ],
+   "sweep": {
+    "at": "b:s6",
+    "events": [
+     "acc",
+     "tag",
+     "mbd",
+     "foul"
+    ]
+   }
+  },
+  {
+   "id": "title",
+   "type": "kinetic_headline",
+   "beats": [
+    "s1",
+    "s2"
+   ],
+   "sources": [
+    "fifa",
+    "wyscout"
+   ],
+   "start": 0,
+   "end": "b:s3-0.25",
+   "lines": [
+    "MBAPPÉ, 19,",
+    "v ARGENTINA"
+   ],
+   "subs": [
+    {
+     "text": "World Cup last 16 · Kazan Arena · 30 June 2018",
+     "at": 0.6
+    },
+    {
+     "text": "0–0, 11th minute",
+     "at": "b:s2"
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "type": "end_card",
+   "beats": [
+    "s6"
+   ],
+   "sources": [
+    "commons",
+    "fifa",
+    "wyscout"
+   ],
+   "start": "w:half@s6",
+   "end": "end",
+   "photo": {
+    "image": "mbappe",
+    "focus": "50% 15%"
+   },
+   "name": [
+    "KYLIAN",
+    "MBAPPÉ"
+   ],
+   "small": "AGED 19 · WON THE PENALTY",
+   "result": {
+    "line1": "FRANCE 4–3",
+    "line2": "Round of 16, 30 June 2018"
+   }
+  }
+ ],
+ "audio": {
+  "bed": "drone",
+  "sfx": [
+   {
+    "at": 0,
+    "kind": "whoosh",
+    "dur": 0.7,
+    "gain": 0.45
+   },
+   {
+    "at": "b:b2-0.25",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.4
+   },
+   {
+    "at": "b:b3-0.3",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.4
+   },
+   {
+    "at": "b:b4-0.3",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.4
+   },
+   {
+    "at": "w:whistle@b4:e+0.05",
+    "kind": "thud",
+    "gain": 0.75
+   },
+   {
+    "at": "b:b5-0.35",
+    "kind": "whoosh",
+    "dur": 0.6,
+    "gain": 0.45
+   }
+  ]
+ }
+}

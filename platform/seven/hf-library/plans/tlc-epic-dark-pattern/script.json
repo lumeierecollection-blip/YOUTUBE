@@ -1,0 +1,53 @@
+{
+ "id": "tlc-epic-dark-pattern",
+ "channel": "the-last-clause",
+ "title": "Epic's Own Staff Flagged Fortnite's One-Press Shop",
+ "formula": "research/reference-library/the-last-clause/shorts/FORMULA.md (claim hook naming the target, escalating evidence chain, sting) + platform/seven/SCRIPT-STANDARD.md",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "whole",
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "hook: claim naming the target (opens: flagged it as what?)",
+   "text": "Epic's own staff flagged Fortnite's one-press shop years before regulators did.",
+   "claim": "Complaint ¶35: in Spring 2018 Epic executives and managers discussed a confirm-purchase button; employees raised concerns. Complaint issued 13 Mar 2023 (order PDF p.14)."
+  },
+  {
+   "id": "b2",
+   "role": "background: what Fortnite sells and with what",
+   "text": "Fortnite is free to play, but its outfits and dances cost V-Bucks, bought with real money.",
+   "claim": "¶1 free to download and play, charges for costumes and dance moves; ¶17 V-Bucks; ¶25 more than 200 million V-Bucks charges totaling more than $4 billion."
+  },
+  {
+   "id": "b3",
+   "role": "evidence 1: who, when, the allegation",
+   "text": "In 2023, the U.S. Federal Trade Commission alleged one stray button press could buy an item, with no confirmation:",
+   "claim": "Complaint issued 13 Mar 2023, Docket C-4790; ¶28 adjacent PURCHASE button immediately deducts; ¶31 no further action required before charging."
+  },
+  {
+   "id": "b4",
+   "role": "evidence 2 (escalation): the scale and the penalty for disputing",
+   "text": "more than one million complaints, and accounts locked for disputing a charge.",
+   "claim": "¶34 more than one million complaints; ¶47 Epic deactivated Fortnite accounts of consumers who disputed charges."
+  },
+  {
+   "id": "b5",
+   "role": "payoff: what was ordered, kept apart from what was never admitted",
+   "text": "Epic agreed to pay two hundred and forty-five million dollars, without admitting or denying the allegations.",
+   "claim": "Decision and Order Part III.A: must pay $245,000,000; Decision: neither admits nor denies any of the allegations (Consent Agreement)."
+  },
+  {
+   "id": "b6",
+   "role": "sting: answers the hook, attributed",
+   "text": "In Spring 2018, staff called skipping confirmation a bit of a dark UX pattern.",
+   "claim": "¶35: employees were concerned that 'it is a bit of a dark UX [user experience] pattern to not have confirmation on ... destructive actions'."
+  }
+ ],
+ "tail_s": 1.2,
+ "max_total_s": 35.0
+}

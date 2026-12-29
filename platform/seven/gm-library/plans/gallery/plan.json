@@ -1,0 +1,43 @@
+{
+  "_doc": "Figure library gallery (issue #45): every figure and view, labelled, 3 s each, no narration. Rendered from this plan by the same engine as a Short.",
+  "production_id": "GM-GALLERY",
+  "slug": "gm-figure-gallery",
+  "status": { "chip": "ESTABLISHED", "source": "gm-library figure gallery" },
+  "figures": { "heart": { "cycle": { "s4": 100, "s6": 101, "s7": 102, "s7end": 103, "contract": 100, "pushBack": 100, "avShut": 100, "avShutEnd": 100, "relax": 101, "fallBack": 101, "slShut": 101, "slShutEnd": 101 } } },
+  "scenes": [
+    { "sentences": ["s1"], "kicker": "GALLERY · HEART", "title": "Four-chamber section", "fig": "heart", "cardTitle": "view: section", "readout": "model, valves, strip",
+      "figure": { "name": "heart", "view": "section", "box": [40, -20, -80, -150], "av": { "ramp": ["@p0.2", "@p0.6"] }, "hot": { "tricuspid": 1, "mitral": 1 }, "strip": "full" },
+      "labels": [ { "anchor": "tricuspid", "x": 92, "y": "+120", "text": "TRICUSPID", "hot": true }, { "anchor": "LV", "x": 930, "y": "+150", "text": "LEFT VENTRICLE", "align": "end" } ] },
+    { "sentences": ["s2"], "kicker": "GALLERY · HEART", "title": "Valve plane", "fig": "heart", "cardTitle": "view: valvePlane", "readout": "4 valves",
+      "figure": { "name": "heart", "view": "valvePlane", "box": [0, 30, 0, -60], "av": { "ramp": ["@p0.1", "@p0.5"] }, "sl": 0.3 },
+      "labels": [ { "anchor": "aortic", "x": 940, "y": 520, "text": "AORTIC", "align": "end", "size": 30 }, { "anchor": "mitral", "x": 930, "y": 1080, "text": "MITRAL", "align": "end", "size": 30 } ] },
+    { "sentences": ["s3"], "kicker": "GALLERY · TORSO", "title": "Where it sits", "fig": "torso", "cardTitle": "view: body", "readout": "heartbeat + stethoscope",
+      "figure": { "name": "torso", "view": "body", "beats": [0.3, 0.7, 1.7, 2.1], "steth": { "ramp": ["@p0.1", "@p0.5"] } },
+      "labels": [ { "anchor": "heart", "x": 150, "y": 1040, "text": "HEART" } ] },
+    { "sentences": ["s4"], "kicker": "GALLERY · LUNGS", "title": "Breathing in", "fig": "lungs", "cardTitle": "view: chest", "readout": "breath 0 -> 1",
+      "figure": { "name": "lungs", "view": "chest", "box": [40, 0, -80, -40], "breath": { "ramp": ["@p0", "@p0.9"] }, "ribArrows": 1, "hot": { "diaphragm": 1 } },
+      "labels": [ { "anchor": "diaphragm", "x": 92, "y": "+130", "text": "DIAPHRAGM", "hot": true }, { "anchor": "leftLung", "x": 990, "y": "-200", "text": "LEFT LUNG", "align": "end" }, { "anchor": "trachea", "x": 640, "y": "-20", "text": "TRACHEA" } ] },
+    { "sentences": ["s5"], "kicker": "GALLERY · DIGESTION", "title": "The tract", "fig": "digestive", "cardTitle": "view: tract", "readout": "bolus 0 -> 1",
+      "figure": { "name": "digestive", "view": "tract", "progress": { "ramp": ["@p0", "@p1"], "lin": true }, "hot": { "stomach": 1 } },
+      "labels": [ { "anchor": "stomach", "x": 990, "y": "-40", "text": "STOMACH", "align": "end", "hot": true }, { "anchor": "liver", "x": 92, "y": "-90", "text": "LIVER" }, { "anchor": "smallIntestine", "x": 92, "y": "+260", "text": "SMALL INTESTINE" }, { "anchor": "largeIntestine", "x": 92, "y": "+120", "text": "LARGE INTESTINE" } ] },
+    { "sentences": ["s6"], "kicker": "GALLERY · KIDNEYS", "title": "Filtering blood", "fig": "kidneys", "cardTitle": "view: pair", "readout": "blood in, urine out",
+      "figure": { "name": "kidneys", "view": "pair", "flow": 1, "hot": { "ureters": 1 } },
+      "labels": [ { "anchor": "leftKidney", "x": 990, "y": "-90", "text": "KIDNEY", "align": "end" }, { "anchor": "ureters", "x": 990, "y": "+60", "text": "URETER", "align": "end", "hot": true }, { "anchor": "bladder", "x": 92, "y": "+60", "text": "BLADDER" }, { "anchor": "artery", "x": 92, "y": "-40", "text": "AORTA" } ] },
+    { "sentences": ["s7"], "kicker": "GALLERY · ARM", "title": "Bone and muscle", "fig": "arm", "cardTitle": "view: flex", "readout": "flex 0 -> 1",
+      "figure": { "name": "arm", "view": "flex", "flex": { "ramp": ["@p0.1", "@p0.8"] }, "hot": { "biceps": { "ramp": ["@p0.1", "@p0.3"] } }, "pull": { "ramp": ["@p0.1", "@p0.3"] } },
+      "labels": [ { "anchor": "biceps", "x": 990, "y": "-160", "text": "BICEPS", "align": "end", "hot": true }, { "anchor": "humerus", "x": 92, "y": "-120", "text": "HUMERUS" }, { "anchor": "triceps", "x": 92, "y": "+80", "text": "TRICEPS" } ] },
+    { "sentences": ["s8"], "kicker": "GALLERY · SKIN", "title": "Three layers", "fig": "skin", "cardTitle": "view: section", "readout": "sweat 0 -> 1",
+      "figure": { "name": "skin", "view": "section", "sweat": { "ramp": ["@p0.2", "@p0.9"] }, "hot": { "dermis": 1 } },
+      "labels": [ { "anchor": "epidermis", "x": 990, "y": "-140", "text": "EPIDERMIS", "align": "end" }, { "anchor": "dermis", "x": 990, "y": "+150", "text": "DERMIS", "align": "end", "hot": true }, { "anchor": "hypodermis", "x": 990, "y": "+180", "text": "FAT", "align": "end" }, { "anchor": "gland", "x": 92, "y": "+170", "text": "SWEAT GLAND" } ] },
+    { "sentences": ["s9"], "kicker": "GALLERY · IMMUNE CELLS", "title": "Eating a bacterium", "fig": "immune", "cardTitle": "view: engulf", "readout": "engulf 0 -> 1",
+      "figure": { "name": "immune", "view": "engulf", "engulf": { "ramp": ["@p0.1", "@p0.9"] }, "antibodies": 1 },
+      "labels": [ { "anchor": "macrophage", "x": 92, "y": "+220", "text": "MACROPHAGE" }, { "anchor": "bacterium", "x": 990, "y": "-180", "text": "BACTERIUM", "align": "end" }, { "anchor": "antibody", "x": 990, "y": "+160", "text": "ANTIBODY", "align": "end" } ] },
+    { "sentences": ["s10"], "kicker": "GALLERY · BRAIN", "title": "Four lobes", "fig": "brain", "cardTitle": "view: side", "readout": "signal: vision",
+      "figure": { "name": "brain", "view": "side", "signal": { "ramp": ["@p0.1", "@p0.9"], "lin": true }, "route": "vision", "hot": { "occipital": 1 } },
+      "labels": [ { "anchor": "frontal", "x": 92, "y": "-150", "text": "FRONTAL" }, { "anchor": "parietal", "x": 990, "y": "-70", "text": "PARIETAL", "align": "end" }, { "anchor": "occipital", "x": 990, "y": "+190", "text": "OCCIPITAL", "align": "end", "hot": true }, { "anchor": "temporal", "x": 92, "y": "+200", "text": "TEMPORAL" }, { "anchor": "cerebellum", "x": 990, "y": "+260", "text": "CEREBELLUM", "align": "end" } ] }
+  ],
+  "thumbnail": {
+    "wide": { "figures": [ { "name": "brain", "view": "side", "box": [700, 60, 560, 600] } ], "texts": [ { "text": "GM FIGURES", "x": 60, "y": 290, "size": 110, "color": "ink" } ], "chip": { "x": 66, "y": 340, "w": 420, "h": 70, "ty": 388, "text": "10 VIEWS", "size": 40 } },
+    "vertical": { "figures": [ { "name": "lungs", "view": "chest", "box": [90, 560, 900, 880] } ], "texts": [ { "text": "GM FIGURES", "x": 540, "y": 300, "size": 130, "color": "ink", "align": "middle" } ], "chip": { "x": 290, "y": 1500, "w": 500, "h": 90, "ty": 1561, "text": "10 VIEWS", "size": 50 } }
+  }
+}

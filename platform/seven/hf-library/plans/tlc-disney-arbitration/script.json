@@ -1,0 +1,53 @@
+{
+ "id": "tlc-disney-arbitration",
+ "channel": "the-last-clause",
+ "title": "Can a Disney+ Account Stop You Suing Disney?",
+ "formula": "research/reference-library/the-last-clause/shorts/FORMULA.md (claim hook naming the target, escalating evidence chain, sting) + platform/seven/SCRIPT-STANDARD.md + am-2026-12-28 BRIEF (hook in second one, payoff late, looping last line)",
+ "voice": {
+  "engine": "edge-tts",
+  "name": "en-US-AndrewNeural",
+  "rate": "+8%",
+  "mode": "whole",
+  "status": "UNVERIFIED until the owner listens"
+ },
+ "beats": [
+  {
+   "id": "b1",
+   "role": "hook: claim naming the target",
+   "text": "Disney said a widower couldn't sue over his wife's death, because of a Disney Plus account.",
+   "claim": "WDPR motion (31 May 2024) p.1: moves to compel Piccolo, personal representative of the estate of Kanokporn Tangsuan, to arbitrate all claims and stay the action; p.3: Disney account created through the Disney+ website."
+  },
+  {
+   "id": "b2",
+   "role": "background: who, where",
+   "text": "She died after an allergic reaction at a Disney Springs restaurant.",
+   "claim": "Motion p.1: allergic reaction the decedent allegedly experienced after dining at Raglan Road Irish Pub and Restaurant, located in Disney Springs. Death: Reuters 20 Aug 2024 (anaphylaxis, Oct 2023)."
+  },
+  {
+   "id": "b3",
+   "role": "evidence 1: the account",
+   "text": "Disney's lawyers said in 2019 he'd made a Disney account on the Disney Plus website, clicking Agree and Continue.",
+   "claim": "Motion p.3: In November 2019, Piccolo initially created a Disney account through the Disney+ website; p.7 quotes '[b]y clicking Agree & Continue, you agree to our Subscriber Agreement'."
+  },
+  {
+   "id": "b4",
+   "role": "evidence 2: the clause",
+   "text": "So every dispute, they argued, belonged in binding arbitration.",
+   "claim": "Motion p.3: the Subscriber Agreement says disputes 'must be resolved by individual binding arbitration'; p.2 agreed to arbitrate 'all disputes'."
+  },
+  {
+   "id": "b5",
+   "role": "payoff: the reversal",
+   "text": "Then, in August 2024, Disney backed down and waived arbitration.",
+   "claim": "Reuters (D. Wiessner), 20 Aug 2024: Josh D'Amaro, chairman of Disney Experiences: 'we've decided to waive our right to arbitration and have the matter proceed in court'; the situation 'warrants a sensitive approach'."
+  },
+  {
+   "id": "b6",
+   "role": "sting, loops to the hook",
+   "text": "Until then, a streaming sign-up stood between him and a courtroom.",
+   "claim": "Motion filed 31 May 2024 asked to compel arbitration; waived Aug 2024 before any ruling (Reuters)."
+  }
+ ],
+ "tail_s": 1.2,
+ "max_total_s": 35.0
+}
