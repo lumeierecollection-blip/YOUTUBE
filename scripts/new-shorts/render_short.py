@@ -45,17 +45,32 @@ probe=subprocess.check_output(['ffprobe','-v','error','-show_entries','format=du
 dur=float(probe)
 print('duration',dur)
 W,H=1080,1920
+
+# Colours come from config/channels.json for configured channels; neutral fallback
+# for delivery-only slots that have no channels.json row yet.
+def channel_colors():
+    cfg=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),'config','channels.json')
+    try:
+        doc=json.load(open(cfg))
+        for ch in doc.get('channels',[]):
+            if ch.get('channel_name')==s.get('channel'):
+                c=ch.get('colors',{})
+                return c.get('accent','#D4A574'), c.get('bg','#0F0A05')
+    except Exception as e:
+        print('channels.json palette unavailable:',e)
+    return '#D4A574','#0F0A05'
+
+accent,bgcolor=channel_colors()
+
 bg=os.path.join(outdir,'bg.png')
-subprocess.check_call(['ffmpeg','-y','-f','lavfi','-i',f'color=c=#0b0f14:s={W}x{H}:d=1','-frames:v','1',bg])
+subprocess.check_call(['ffmpeg','-y','-f','lavfi','-i',f'color=c={bgcolor}:s={W}x{H}:d=1','-frames:v','1',bg])
 durs=[]
 for p in parts:
     d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',p]).decode().strip())
     durs.append(max(0.2,d))
 
-# escape for ffmpeg drawtext textfile is simple when using textfile; but we need to avoid special chars in command.
-# We'll use textfile for main text and simple escaped inline for small labels.
+# escape for ffmpeg drawtext text=... : escape backslash, colon, single quote, percent
 def ffesc(s):
-    # for drawtext text=... : escape backslash, colon, single quote, percent
     return s.replace('\\','\\\\').replace(":", "\\:").replace("'", "\\\'").replace('%','\\%')
 
 slides=[]
@@ -64,11 +79,14 @@ for i,(line,d) in enumerate(zip(sentences,durs)):
     wrapped='\n'.join(textwrap.wrap(line, width=22))[:400]
     txtfile=os.path.join(outdir,f't{i:02d}.txt')
     with open(txtfile,'w') as tf: tf.write(wrapped)
+    cap_raw=(caption_lines[min(i,len(caption_lines)-1)] if caption_lines else line)
+    cap_wrapped='\n'.join(textwrap.wrap(cap_raw, width=24))[:200]
+    capfile=os.path.join(outdir,f'c{i:02d}.txt')
+    with open(capfile,'w') as cf: cf.write(cap_wrapped)
     title_txt=ffesc(s.get('channel','')[:40])
-    cap=ffesc(((caption_lines[min(i,len(caption_lines)-1)] if caption_lines else line)[:48]))
-    vf=("drawbox=x=60:y=760:w=960:h=520:color=white@0.06:t=fill,"+
-        f"drawtext=text='{title_txt}':fontcolor=#d4a574:fontsize=42:x=(w-text_w)/2:y=260,"+
-        f"drawtext=text='{cap}':fontcolor=white:fontsize=56:x=(w-text_w)/2:y=360,"+
+    vf=(f"drawbox=x=60:y=760:w=960:h=520:color=white@0.06:t=fill,"+
+        f"drawtext=text='{title_txt}':fontcolor={accent}:fontsize=40:x=(w-text_w)/2:y=260,"+
+        f"drawtext=textfile='{capfile}':fontcolor=white:fontsize=44:line_spacing=12:x=(w-text_w)/2:y=360,"+
         f"drawtext=textfile='{txtfile}':fontcolor=white:fontsize=64:line_spacing=18:x=(w-text_w)/2:y=(h-text_h)/2+120")
     cmd=['ffmpeg','-y','-i',bg,'-vf',vf,'-frames:v','1',img]
     subprocess.check_call(cmd)
