@@ -1,6 +1,6 @@
-name: e8-rl-discover
+name: e8-rl-photos
 # Discovery only (public open data and free photos); outputs sealed to seven-data. Uploads nothing to YouTube.
-on: { push: { branches: ["seven/e8-rl"], paths: ["platform/seven/e8-rl/discover.py", ".github/workflows/e8-rl-discover.yml"] } }
+on: { push: { branches: ["seven/e8-rl"], paths: ["platform/seven/e8-rl/photos.py", ".github/workflows/e8-rl-discover.yml"] } }
 permissions: { contents: write }
 jobs:
   d:
@@ -8,9 +8,9 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: python3 platform/seven/e8-rl/discover.py
+      - run: python3 platform/seven/e8-rl/photos.py
       - if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          bash platform/seven/seal.sh work/out work/sealed rl-discover
+          bash platform/seven/seal.sh work/out work/sealed rl-photos
           bash platform/seven/publish-data.sh work/sealed "eight/rl/$GITHUB_RUN_ID" "eight rl discovery $GITHUB_RUN_ID (sealed)"
