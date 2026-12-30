@@ -1,0 +1,66 @@
+{
+  "video_id": "AIT-SHORT-20261230",
+  "channel": "ai-tested",
+  "canvas": {"width":1080,"height":1920,"fps":30,"max_duration_s":30},
+  "style": "Warm light editorial. Official documentation UI images are shown as documentation, never as a live test. Original numbered overlays explain the process.",
+  "scenes": [
+    {
+      "index": 0,
+      "duration_s_estimate": 6.5,
+      "narration": "No slash command: Chrome is rolling out automatic skill use—but Gemini decides when one fits.",
+      "function": "hook",
+      "main_visual": "Official chrome://skills library screenshot, cropped to the skill list; editorial label says the feature is rolling out.",
+      "asset_requirement": "CC BY 4.0 skills-library.png from Chrome Developers article; attribution on-screen and in description. Not a live capture or test.",
+      "camera_movement": "Open on broad library context, then continuous supported box/box2 push toward the skills list and the separate FIT? editorial callout.",
+      "transition": "Hard cut carrying the blue focus accent into the next scene.",
+      "on_screen_text": "NO SLASH COMMAND; AUTO-USE ROLLING OUT; label: DOCUMENTED UI, NOT LIVE TEST.",
+      "sfx": "One quiet original pop at the fit decision; no simulated Chrome notification.",
+      "music": "Quiet original generated bed, starts below narration.",
+      "purpose": "Deliver the product change and caveat immediately without implying a result was tested."
+    },
+    {
+      "index": 1,
+      "duration_s_estimate": 7.0,
+      "narration": "The page and your request both matter. You can still run a skill yourself—or disable auto-use per skill.",
+      "function": "user_control",
+      "main_visual": "Official skill detail screenshot; crop to the activation setting and the manual-use menu. Overlay editorial labels outside the UI image, not as fake controls.",
+      "asset_requirement": "CC BY 4.0 download-skill.png; crop must end above the lower About/Saved-to panel, excluding the sample email. The screenshot's displayed setting is on; do not relabel it as off.",
+      "camera_movement": "Supported box/box2 pan from the page/request note to the manual-use option and per-skill activation area.",
+      "transition": "Hard cut from the activation setting to the documented instruction sequence.",
+      "on_screen_text": "PAGE + REQUEST; MANUAL USE REMAINS; AUTO-USE IS PER SKILL. Mark explanatory labels as editorial.",
+      "sfx": "One quiet tick at the manual-control cue; otherwise no effect on each cut.",
+      "music": "Continue the same quiet bed, no new accent.",
+      "purpose": "Make the relevance conditions and user controls concrete without suggesting automation is compulsory."
+    },
+    {
+      "index": 2,
+      "duration_s_estimate": 8.0,
+      "narration": "Chrome’s docs describe a filter: Gemini sees name and description first, then reads the full instructions if the skill fits.",
+      "function": "mechanism",
+      "main_visual": "Same official detail screenshot, cropped to the name/description and instructions fields, with original numbered overlays 1 -> 2 -> 3: NAME + DESCRIPTION -> FIT? -> FULL INSTRUCTIONS.",
+      "asset_requirement": "Reuse the CC BY 4.0 skill detail image, crop to exclude About/Saved-to/email. Original numbers and labels are explanatory overlays, not Chrome UI.",
+      "camera_movement": "Supported sequential box/box2 moves from name/description to the instructions pane; numbered overlays appear with the spoken words.",
+      "transition": "Hard cut carrying the number 3 position into the payoff frame.",
+      "on_screen_text": "1 NAME + DESCRIPTION; 2 RELEVANCE; 3 FULL INSTRUCTIONS; source credit.",
+      "sfx": "Two soft original ticks: one on the first-stage label and one on full instructions.",
+      "music": "Continue unchanged; narration remains dominant.",
+      "purpose": "Translate the developer documentation's selection sequence into a readable visual explanation."
+    },
+    {
+      "index": 3,
+      "duration_s_estimate": 5.0,
+      "narration": "So the description is the first gate—not a promise Gemini will use it.",
+      "function": "payoff",
+      "main_visual": "Return to the name/description region; the editorial flow ends at a conditional FIT? gate, not a successful activation state.",
+      "asset_requirement": "Reuse the same CC BY 4.0 official doc image and retain attribution. Do not invent a result or activation state.",
+      "camera_movement": "Supported box/box2 settle onto the first gate; hold the final frame briefly.",
+      "transition": "Stable end hold; no extra sting.",
+      "on_screen_text": "FIRST GATE ≠ GUARANTEE.",
+      "sfx": "No impact; let the music resolve gently.",
+      "music": "Short quiet resolution.",
+      "purpose": "Pay off the selection question with the documented limitation."
+    }
+  ],
+  "renderer_mapping": "Existing produce.yml `stills` route only: shots.js image regions, card/full layout, box/box2 movement, captions, highlights, number/pill overlays. No browser capture, fake Chrome controls, arbitrary 3D, or local rendering.",
+  "source_credits": "Chrome for Developers, 'Build and import agent skills in Gemini in Chrome', Milica Mihajlija, CC BY 4.0; cropped and annotated. Attribution and license noted in packaging.json."
+}

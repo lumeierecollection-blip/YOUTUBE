@@ -1,0 +1,35 @@
+{
+  "video_id": "AIT-SHORT-20261230",
+  "assets": [
+    {
+      "id": "chrome_skills_library",
+      "url": "https://developer.chrome.com/static/blog/skills-in-gemini-in-chrome/image/skills-library.png",
+      "kind": "image",
+      "out": "skills-library.png",
+      "origin": "licensed",
+      "class": "A",
+      "licence": "CC BY 4.0 per the Chrome Developers article, except where otherwise noted; no image-specific exception was shown in the article",
+      "author": "Milica Mihajlija / Chrome for Developers",
+      "source_url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+      "shows": "Official documentation screenshot of chrome://skills library; used as documentation imagery, not a live test",
+      "story_beat": "b1",
+      "attribution_text": "Chrome for Developers, 'Build and import agent skills in Gemini in Chrome', Milica Mihajlija, CC BY 4.0; cropped and annotated",
+      "modifications": "Cropped for 9:16 composition and editorially annotated; not represented as a live test"
+    },
+    {
+      "id": "chrome_skill_detail",
+      "url": "https://developer.chrome.com/static/blog/skills-in-gemini-in-chrome/image/download-skill.png",
+      "kind": "image",
+      "out": "skill-detail.png",
+      "origin": "licensed",
+      "class": "A",
+      "licence": "CC BY 4.0 per the Chrome Developers article, except where otherwise noted; no image-specific exception was shown in the article",
+      "author": "Milica Mihajlija / Chrome for Developers",
+      "source_url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+      "shows": "Official documentation screenshot of a skill detail page, its description/instructions, and the automatic-activation setting; cropped to exclude the lower About/Saved-to area",
+      "story_beat": "b2, b3, b4",
+      "attribution_text": "Chrome for Developers, 'Build and import agent skills in Gemini in Chrome', Milica Mihajlija, CC BY 4.0; cropped and annotated",
+      "modifications": "Crop restricted to the upper 76 percent of the source image to exclude the lower About/Saved-to row and sample email; not represented as a live test"
+    }
+  ]
+}

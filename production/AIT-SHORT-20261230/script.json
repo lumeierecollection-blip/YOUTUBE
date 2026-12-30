@@ -1,0 +1,59 @@
+{
+  "video_id": "AIT-SHORT-20261230",
+  "channel": "ai-tested",
+  "format": "shorts",
+  "reference_id": "AI Tested faceless visual identity; official product UI evidence + original editorial diagram overlays",
+  "reference_role": "structure only: feature-change hook, user control, documented selection process, limited payoff; no reference wording or frames",
+  "subject": "Gemini in Chrome's saved Skills and automatic selection",
+  "title_draft": "Gemini in Chrome Can Pick a Skill—but That’s Not a Guarantee",
+  "voice": {
+    "engine": "edge-tts (unofficial Microsoft endpoint, no key, disclosed)",
+    "name": "en-US-AndrewNeural",
+    "rate": "+3%",
+    "status": "UNVERIFIED until a human listens"
+  },
+  "music": {
+    "chord": [[196.0, 0.2], [293.66, 0.12], [392.0, 0.08]],
+    "note": "quiet original generated bed, kept below narration"
+  },
+  "timing": {
+    "within_beat_gap_s": 0.08,
+    "between_beat_gap_s": 0.12,
+    "tail_s": 0.6,
+    "max_total_s": 30.0
+  },
+  "architecture": {
+    "hook_type": "specific product change with rollout caveat",
+    "beat_functions_in_order": ["hook", "user_control", "mechanism", "payoff"],
+    "ending_pattern": "documented process is not a guarantee",
+    "evidence_presentation": "official Chrome Developers UI images under CC BY 4.0 plus original explanatory labels; not a live test"
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "function": "hook",
+      "sentences": ["No slash command: Chrome is rolling out automatic skill use—but Gemini decides when one fits."],
+      "facts": ["F1", "F4"]
+    },
+    {
+      "id": "b2",
+      "function": "user_control",
+      "sentences": ["The page and your request both matter.", "You can still run a skill yourself—or disable auto-use per skill."],
+      "facts": ["F1", "F2"]
+    },
+    {
+      "id": "b3",
+      "function": "mechanism",
+      "sentences": ["Chrome’s docs describe a filter: Gemini sees name and description first, then reads the full instructions if the skill fits."],
+      "facts": ["F3"]
+    },
+    {
+      "id": "b4",
+      "function": "payoff",
+      "sentences": ["So the description is the first gate—not a promise Gemini will use it."],
+      "facts": ["I1"]
+    }
+  ],
+  "revision": 1,
+  "revision_note": "Script and qualitative retention review completed. No live feature test or selection-performance claim is made."
+}

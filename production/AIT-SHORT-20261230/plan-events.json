@@ -1,0 +1,14 @@
+{
+  "note": "Word-synchronized editorial labels and sparse original SFX; all event words are present in script.json.",
+  "events": [
+    {"name":"rollout","beat":"b1","word":"rolling"},
+    {"name":"fit_gate","beat":"b1","word":"fits","sfx":"pop"},
+    {"name":"page_request","at_beat_start":"b2","offset":0.0},
+    {"name":"manual_launch","beat":"b2","word":"yourself","sfx":"tick"},
+    {"name":"disable_per_skill","beat":"b2","word":"disable"},
+    {"name":"name_description","beat":"b3","word":"name","sfx":"tick"},
+    {"name":"fit_decision","beat":"b3","word":"fits"},
+    {"name":"full_instructions","beat":"b3","word":"instructions","sfx":"pop"},
+    {"name":"description_first_gate","beat":"b4","word":"description"}
+  ]
+}

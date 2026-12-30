@@ -1,0 +1,10 @@
+{
+  "title": "Gemini in Chrome Can Pick a Skill—but That’s Not a Guarantee",
+  "title_basis": "AI Tested editorial identity; explains a documented feature without claiming a live test",
+  "description": "Google says Gemini in Chrome can automatically apply saved Skills when they fit the current page and request. Chrome's documentation describes the selection sequence: first the skill name and description, then its instructions if it fits. This Short explains the documented process; no live selection test or accuracy result is claimed.\n\nSources:\n- Google, 10 Dec 2026: https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/\n- Chrome for Developers, Milica Mihajlija, CC BY 4.0: https://developer.chrome.com/blog/skills-in-gemini-in-chrome\n- Google Chrome Help: https://support.google.com/chrome/answer/16988996?hl=en&co=GENIE.Platform=Desktop\n\nUI images: Chrome for Developers, “Build and import agent skills in Gemini in Chrome,” Milica Mihajlija, CC BY 4.0. Cropped and annotated; documentation screenshots, not a live test.",
+  "tags": ["Gemini in Chrome", "Chrome Skills", "AI tools", "browser AI", "AI Tested"],
+  "thumb": {"event":"description_first_gate","offset":0.3},
+  "video_id": "AIT-SHORT-20261230",
+  "published": false,
+  "privacy": "private"
+}
