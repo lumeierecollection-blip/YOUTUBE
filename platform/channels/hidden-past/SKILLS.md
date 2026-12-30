@@ -30,3 +30,12 @@ Nothing here needs a Claude session to make a future video.
 ## Not used, and why
 
 No external specialist repository was assigned for this channel beyond the repo skill above, so none was cloned.
+
+## Pheasant Island Short — channel-owned route
+
+- `short-video-scripter` v20.1.0 (Apache-2.0) supplied the frame-one hook, confirmation, evidence beat, loop/payoff, and muted-view text; `yt-hook-scripter` supplied the Shorts Y10 frame-one/title/loop check (its file declares no version/licence).
+- `scene-director` was applied as a per-scene purpose/visual/camera/transition/asset plan; its generic shot-card schema was mapped to the existing `runFixedShort`/Remotion contract, not passed as unsupported fields.
+- `vox-style-treatment` and the existing Hidden Past components govern archival-paper styling, fixed photo framing, source credits, and no Ken Burns on archival images. `motion-graphics` contributes the original river schematic and animated six-month line.
+- `src/skills/asset-sourcing/SKILL.md` was read. This route uses the existing `platform/production/commons.mjs` rights-checking helper, not the separate offline asset-library builder, because `channel-preview` is the selected renderer; no rembg installation, cutout, or image generation is used. Commons metadata licences are CC0 and Public domain. The direct image preview returned HTTP 429, so visual relevance remains pending inspection of the remote render artifact; do not approve/upload until that check passes.
+- `scripts/autopilot/map-vox.mjs` exists but is not used: the island-scale scene uses a clearly labelled original schematic rather than claiming a surveyed map.
+- No dedicated `agent-automation` skill was found in the inspected repository/installed catalogue; the existing channel-preview route is used without recreating that skill.
