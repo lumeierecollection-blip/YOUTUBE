@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-30T01:40:32.892Z",
+  "rebuilt_at": "2026-12-30T01:40:35.132Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -42,9 +42,9 @@
     {
       "key": "ai-tested",
       "agent": "agent-ai-tested",
-      "stage": "started",
-      "status": "running",
-      "at": "2026-12-30T01:39:47.071Z",
+      "stage": "failed",
+      "status": "failed",
+      "at": "2026-12-30T01:40:34.583Z",
       "branch": "preview/ai-tested-gemini-skills-20261230",
       "commit": "116c8f1f",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52656189558#artifacts)",
@@ -54,7 +54,7 @@
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "",
+      "blocker": "Invalid or unexpected token",
       "lastOk": "2026-12-30T01:26:46.385Z",
       "run": "run-52656189558-1"
     },
