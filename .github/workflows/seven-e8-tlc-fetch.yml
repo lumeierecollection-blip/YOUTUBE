@@ -1,9 +1,10 @@
 name: seven-e8-tlc-fetch
+# Public-domain / CC0 source assets for the film, kept as a plain artifact so they can be looked at before cut-outs are made.
 on:
   push:
     branches: [seven/e8-tlc]
     paths: ['platform/seven/e8-tlc/fetch*','.github/workflows/seven-e8-tlc-fetch.yml']
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -11,8 +12,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: platform/seven }
-      - run: sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q pillow
-      - run: python platform/seven/e8-tlc/fetch.py platform/seven/e8-tlc/fetch.json out 2>&1 | tee log.txt; cp log.txt out/; du -sh out
-      - run: bash platform/seven/seal.sh out sealed fetch
-      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: cd sealed && split -b 45m -d fetch.tar.enc fetch.tar.enc.part && rm fetch.tar.enc && cd .. && bash platform/seven/publish-data.sh sealed "eight/tlc/$GITHUB_RUN_ID" "e8 tlc assets (sealed)"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null; pip install -q pillow
+      - run: |
+          python platform/seven/e8-tlc/fetch.py platform/seven/e8-tlc/fetch.json out 2>&1 | tee log.txt; cp log.txt out/; du -sh out
+          mkdir -p look/img && cp log.txt out/provenance-raw.json look/
+          python - <<'P'
+          from PIL import Image; import pathlib
+          for p in pathlib.Path('out/img').glob('*.jpg'):
+              im=Image.open(p); w,h=im.size; im.thumbnail((1200,1200)); im.save('look/img/'+p.name,quality=82); print(p.stem,w,h)
+          P
+          if [ -f out/w190.mp4 ]; then ffmpeg -v error -y -i out/w190.mp4 -vf "fps=1,scale=360:-1,tile=6x5" -frames:v 1 look/w190-sheet.jpg; fi
+          if [ -f out/w292.mp4 ]; then ffmpeg -v error -y -i out/w292.mp4 -vf "fps=1,scale=360:-1,tile=6x5" -frames:v 1 look/w292-sheet.jpg; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: tlc-assets, path: out, retention-days: 30, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: tlc-look, path: look, retention-days: 30 }
