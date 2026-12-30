@@ -59,6 +59,9 @@ jobs:
           CH04_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
           CH04_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
           CH04_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+          CH05_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
+          CH05_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
+          CH05_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
         run: |
           R="${{ steps.req.outputs.file }}"
           S=$(jq -r .slot "$R"); S=$(printf '%02d' "$S")
