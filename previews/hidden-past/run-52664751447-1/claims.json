@@ -1,0 +1,62 @@
+[
+  {
+    "claim_id": "HP1",
+    "claim": "Pheasant Island lies in the Bidasoa River between Irun, Spain, and Hendaye, France.",
+    "source_id": "HP-FR1",
+    "source_url": "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+    "excerpt": "French Ministry description; English wording in narration is a translation/paraphrase from the French notice.",
+    "confidence": "high",
+    "editorial_status": "documented",
+    "context": "The schematic is explicitly marked not to scale; no exact geographic boundary is inferred from the drawing."
+  },
+  {
+    "claim_id": "HP2",
+    "claim": "The Treaty of the Pyrenees was signed on Pheasant Island in 1659.",
+    "source_id": "HP-FR1",
+    "source_url": "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+    "excerpt": "French Ministry historical notice on the Treaty of the Pyrenees and Île des Faisans.",
+    "confidence": "high",
+    "editorial_status": "documented",
+    "context": "The narration does not claim a specific meeting venue beyond the island."
+  },
+  {
+    "claim_id": "HP3",
+    "claim": "The treaty ended 24 years of conflict between France and Spain.",
+    "source_id": "HP-FR1",
+    "source_url": "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+    "excerpt": "The French Ministry notice describes the treaty as ending twenty-four years of conflict.",
+    "confidence": "high",
+    "editorial_status": "documented",
+    "context": "Time-stamped to the 1659 treaty; no broader causal claim is made."
+  },
+  {
+    "claim_id": "HP4",
+    "claim": "The island is a condominium whose administration alternates between France and Spain every six months.",
+    "source_id": "HP-FR1",
+    "source_url": "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+    "excerpt": "French Ministry notice describes alternating administration by the two countries at six-month intervals.",
+    "confidence": "high",
+    "editorial_status": "documented",
+    "context": "This means alternating administration, not a claim that the physical border disappears or that the island changes location."
+  },
+  {
+    "claim_id": "HP5",
+    "claim": "The image of the island was released under CC0 by Wikimedia Commons contributor Zarateman.",
+    "source_id": "HP-C1",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Irun_-_Isla_de_los_Faisanes_sobre_el_r%C3%ADo_Bisasoa_02.jpg",
+    "excerpt": "Commons API LicenseShortName: CC0; image description identifies the island on the Bidasoa, viewed from the Spanish side.",
+    "confidence": "high",
+    "editorial_status": "asset_metadata_verified",
+    "context": "Use unaltered, proportionally displayed, with an optional credit despite CC0."
+  },
+  {
+    "claim_id": "HP6",
+    "claim": "The historical plan is a nineteenth-century lithograph and is marked Public domain in Commons metadata.",
+    "source_id": "HP-C2",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Plan_de_l%27Isle_de_la_Conf%C3%A9rence_(actuelle_Ile_des_Faisans)_-_btv1b10568016r.jpg",
+    "excerpt": "Commons API LicenseShortName: Public domain; description identifies a nineteenth-century lithograph for the Basque Country.",
+    "confidence": "high",
+    "editorial_status": "asset_metadata_verified",
+    "context": "The plan is labelled nineteenth-century; it is not presented as a map drawn in 1659."
+  }
+]

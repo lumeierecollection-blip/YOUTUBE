@@ -1,0 +1,156 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-52664751447-1",
+  "format": "short",
+  "target_seconds": 27,
+  "scenes": [
+    {
+      "kind": "island-hook",
+      "objective": "Open on the island's unusual six-month administrative rotation, without implying a sovereignty transfer beyond the source wording.",
+      "main_point": "Administration alternates every six months.",
+      "visual_objective": "Show the real island photograph in a static, credited frame while an original timeline animates beside it.",
+      "treatment": "archival-paper, framed-photo, rotating timeline",
+      "background": "warm archival paper",
+      "skill": "vox-style-treatment + motion-graphics",
+      "assets": [
+        {
+          "id": "island-photo",
+          "title": "Irun - Isla de los Faisanes sobre el río Bisasoa 02.jpg",
+          "origin": "Wikimedia Commons",
+          "licence": "CC0",
+          "planned_modification": "none beyond proportional display; no pan or zoom",
+          "claim_ids": [
+            "HP4",
+            "HP5"
+          ]
+        }
+      ],
+      "camera": "locked on photograph; timeline line animates left-to-right",
+      "transition": "warm-paper wipe, then the river line carries into the locator schematic",
+      "sound": "quiet original editorial bed; no impact hit",
+      "on_screen_text": [
+        "ONE ISLAND",
+        "ADMINISTRATION ALTERNATES",
+        "CC0 PHOTO · ZARATEMAN"
+      ],
+      "claim_ids": [
+        "HP4",
+        "HP5"
+      ],
+      "sources": [
+        "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+        "https://commons.wikimedia.org/wiki/File:Irun_-_Isla_de_los_Faisanes_sobre_el_r%C3%ADo_Bisasoa_02.jpg"
+      ]
+    },
+    {
+      "kind": "border-schematic",
+      "objective": "Locate the island between France and Spain and make clear the drawing is a schematic, not a surveyed map.",
+      "main_point": "The Bidasoa separates Irun and Hendaye; the island sits in the river.",
+      "visual_objective": "Animate an original two-bank river schematic with a small island marker and labelled towns.",
+      "treatment": "original vector geography diagram",
+      "background": "warm archival paper",
+      "skill": "motion-graphics + sourced geography",
+      "assets": [
+        {
+          "id": "bidasoa-schematic",
+          "origin": "original code-rendered vector",
+          "licence": "original; source facts cited to French Ministry",
+          "claim_ids": [
+            "HP1"
+          ]
+        }
+      ],
+      "camera": "slow push from coast labels into the river island marker",
+      "transition": "the river line straightens into the historical plan's cartographic rule",
+      "sound": "quiet editorial bed only; no separate SFX stem in the existing fixed-short route",
+      "on_screen_text": [
+        "BIDASOA RIVER",
+        "HENDAYE · FRANCE",
+        "IRUN · SPAIN",
+        "SCHEMATIC · NOT TO SCALE"
+      ],
+      "claim_ids": [
+        "HP1"
+      ],
+      "sources": [
+        "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf"
+      ]
+    },
+    {
+      "kind": "historical-plan",
+      "objective": "Connect the island to the 1659 treaty using a correctly dated nineteenth-century source image.",
+      "main_point": "The Treaty of the Pyrenees was signed on the island in 1659 and ended twenty-four years of conflict.",
+      "visual_objective": "Present the nineteenth-century lithograph as a historical plan, with a separate 1659 date card; do not imply the plan itself dates from 1659.",
+      "treatment": "static matted historical map + source label",
+      "background": "warm archival paper",
+      "skill": "article-highlights + vox-style-treatment",
+      "assets": [
+        {
+          "id": "nineteenth-century-plan",
+          "title": "Plan de l'Isle de la Conférence (actuelle Ile des Faisans) - btv1b10568016r.jpg",
+          "origin": "Wikimedia Commons",
+          "licence": "Public domain",
+          "planned_modification": "proportional frame only; no pan or zoom",
+          "claim_ids": [
+            "HP2",
+            "HP3",
+            "HP6"
+          ]
+        }
+      ],
+      "camera": "map remains static; date and short rule reveal separately",
+      "transition": "map rule becomes the six-month rotation line",
+      "sound": "quiet editorial bed only",
+      "on_screen_text": [
+        "19TH-CENTURY LITHOGRAPH",
+        "1659 · TREATY SIGNED ON THE ISLAND",
+        "PUBLIC-DOMAIN MAP"
+      ],
+      "claim_ids": [
+        "HP2",
+        "HP3",
+        "HP6"
+      ],
+      "sources": [
+        "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+        "https://commons.wikimedia.org/wiki/File:Plan_de_l%27Isle_de_la_Conf%C3%A9rence_(actuelle_Ile_des_Faisans)_-_btv1b10568016r.jpg"
+      ]
+    },
+    {
+      "kind": "six-month-cycle",
+      "objective": "Pay off the border anomaly: the island stays in place while administration alternates.",
+      "main_point": "The island is a condominium; administration changes hands every six months.",
+      "visual_objective": "Return to the static island photograph and animate a two-country six-month loop; avoid exact month/day claims.",
+      "treatment": "static photo + original looping timeline",
+      "background": "warm archival paper",
+      "skill": "motion-graphics + vox-style-treatment",
+      "assets": [
+        {
+          "id": "island-photo-return",
+          "origin": "Wikimedia Commons",
+          "licence": "CC0",
+          "planned_modification": "same source image, static and unaltered",
+          "claim_ids": [
+            "HP4",
+            "HP5"
+          ]
+        }
+      ],
+      "camera": "locked photo; animated orbit arrow around a fixed island marker",
+      "transition": "loop arrow returns to the opening marker",
+      "sound": "music resolves gently; no extra SFX",
+      "on_screen_text": [
+        "FRANCE → SIX MONTHS → SPAIN → SIX MONTHS → FRANCE",
+        "ADMINISTRATION ROTATES · THE ISLAND DOESN'T MOVE"
+      ],
+      "claim_ids": [
+        "HP4",
+        "HP5"
+      ],
+      "sources": [
+        "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+        "https://commons.wikimedia.org/wiki/File:Irun_-_Isla_de_los_Faisanes_sobre_el_r%C3%ADo_Bisasoa_02.jpg"
+      ]
+    }
+  ]
+}
