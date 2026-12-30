@@ -29,7 +29,7 @@ jobs:
     needs: voice
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    outputs: { m: "${{ steps.m.outputs.m }}", jobs: "${{ steps.m.outputs.jobs }}", resx: "${{ steps.m.outputs.resx }}", spp: "${{ steps.m.outputs.spp }}" }
+    outputs: { m: "${{ steps.m.outputs.m }}", jobs: "${{ steps.m.outputs.jobs }}", resx: "${{ steps.m.outputs.resx }}", spp: "${{ steps.m.outputs.spp }}", only: "${{ steps.m.outputs.only }}", looks: "${{ steps.m.outputs.looks }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: pre, path: pre }
       - id: m
-        run: python -c "import json;c=json.load(open('$E/render.json'));print('m='+json.dumps(list(range(c['jobs']))));[print(f'{k}={c[k]}') for k in('jobs','resx','spp')]" >> "$GITHUB_OUTPUT"
+        run: python -c "import json;c=json.load(open('$E/render.json'));print('m='+json.dumps(list(range(c['jobs']))));[print(f'{k}={c[k]}') for k in('jobs','resx','spp')];print('only='+c.get('frames',''));print('looks='+' '.join(c.get('looks',['sculpt'])))" >> "$GITHUB_OUTPUT"
       - run: bash $E/setup.sh cast && python $E/film/cast.py cast.blend | tail -3
       - uses: actions/upload-artifact@v4
         with: { name: cast, path: cast.blend, retention-days: 3 }
@@ -57,6 +57,8 @@ jobs:
         with: { name: pre, path: pre }
       - run: |
           L=$(python3 -c "import json;e=json.load(open('pre/shots.json'))['end']-1;print(','.join(map(str,list(range(e))[${{ matrix.j }}::${{ needs.cast.outputs.jobs }}])))")
+          [ -z "${{ needs.cast.outputs.only }}" ] || L="${{ needs.cast.outputs.only }}"
+          read -ra K <<< "${{ needs.cast.outputs.looks }}"; export LOOK=${K[$(( ${{ matrix.j }} % ${#K[@]} ))]}
           SHOTS=$PWD/pre/shots.json python $E/film/film.py cast.blend _lib out ${{ needs.cast.outputs.resx }} ${{ needs.cast.outputs.spp }} "$L" | grep FRAME
           python -c "
           import glob; from PIL import Image
@@ -64,7 +66,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "f-${{ matrix.j }}", path: out/*.jpg, retention-days: 7 }
   finish:
-    needs: [voice, frames]
+    needs: [voice, cast, frames]
+    if: needs.cast.outputs.only == ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

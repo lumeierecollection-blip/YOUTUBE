@@ -7,6 +7,32 @@ FPS=24; END=713
 bpy.ops.wm.open_mainfile(filepath=CAST)
 import world as Wd; from rig import *
 O=bpy.data.objects; sc=bpy.context.scene; BVH=f"{LIB}/bvh"
+# ---------------- faces: 'sculpt' = one smooth matte material, no painted eyes/brows/teeth; 'natural' = painted skin without the heavy lash line
+import rig as _rig
+LOOK=os.environ.get('LOOK','sculpt'); PEOPLE=("man","woman","x1","x2","x3")
+def matte(m,rough=1.,spec=0.):
+    for n in (m.node_tree.nodes if m and m.use_nodes else []):
+        if n.type=='BSDF_PRINCIPLED':
+            for k,v in (('Roughness',rough),('Specular IOR Level',spec),('Coat Weight',0.),('Sheen Weight',0.)):
+                if k in n.inputs:
+                    for l in list(n.inputs[k].links): m.node_tree.links.remove(l)
+                    n.inputs[k].default_value=v
+clay=bpy.data.materials.new("clay"); clay.use_nodes=True; _b=clay.node_tree.nodes["Principled BSDF"]; _b.inputs['Base Color'].default_value=(.50,.27,.17,1); _b.inputs['Roughness'].default_value=.62; _b.inputs['Specular IOR Level'].default_value=.25
+drop=("eyelash","teeth","tongue","eyebrow") if LOOK=='sculpt' else ("eyelash",)
+for p in PEOPLE:
+    for o in list(O[p].children):
+        n=o.name.lower(); print("FRAME NAME",o.name,flush=True)
+        if any(k in n for k in drop): bpy.data.objects.remove(o,do_unlink=True); continue
+        if any(k in n for k in ("long0","short0")):
+            for sl in o.material_slots: matte(sl.material,.85,.08)
+        elif LOOK=='sculpt' and any(k in n for k in ("body","high-poly")):
+            for sl in o.material_slots: sl.material=clay
+_face=_rig.Actor.face
+def _calm(self,**kw):
+    kw.pop("mouth-part-later",None); kw.pop("mouth-open",None)
+    if "mouth-corner-puller" in kw: kw["mouth-corner-puller"]*=.45
+    return _face(self,**kw)
+_rig.Actor.face=_calm
 rest=Wd.build(LIB,cheap=os.environ.get("CHEAP")=="1")
 man,wom=Actor(O["man"],BVH),Actor(O["woman"],BVH)
 S=dict(s1=0,s3=104,s4=203,s5=258,s6=328,s7=399,s8=480,s9=537,s10=575,s11=626,end=END)   # frame starts, cut on the narration
