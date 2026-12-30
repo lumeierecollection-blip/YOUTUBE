@@ -17,3 +17,6 @@ Wyscout events (Pappalardo et al. 2019), CC BY 4.0. Photos from Wikimedia Common
 
 ## Review
 Automated gates pass. Text-margin check flags shirt numbers in photos and two large statistics a few pixels outside the margin. In the last scene captions cross the players' faces.
+
+## Update 2026-12-31
+Re-voiced with Gemini Charon at the owner's request (run 52843475230, sha256 495b54deb362dc03f0408ad58b953991973315b4be07b3a047150c9b86de497d, 30.3 s, gates pass). Uploaded PRIVATE at the owner's request: https://youtu.be/xgsGQbxlyN8 (run 52851676935). Script still says fourteen shots. Audio UNVERIFIED by me.
