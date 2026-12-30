@@ -33,7 +33,7 @@ def chunks():
         ws = T.words[i:i + len(b)]; i += len(b); out.append([[x, w["start"] + T.lead, w["end"] + T.lead] for x, w in zip(b, ws)])
     assert i == len(T.words); return out
 CH = chunks()
-for n, c in enumerate(CH): c.append(min(CH[n + 1][0][1] if n + 1 < len(CH) else 99, c[-1][2] + .45))
+for n, c in enumerate(CH): c.append(min(CH[n + 1][0][1] - .031 if n + 1 < len(CH) else 99, c[-1][2] + .45))
 def captions(im, d, t):
     for c in CH:
         ws, end = c[:-1], c[-1]
