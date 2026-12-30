@@ -1,0 +1,453 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "island-hook",
+      "objective": "Open on the island's unusual six-month administrative rotation, without implying a sovereignty transfer beyond the source wording.",
+      "main_point": "Administration alternates every six months.",
+      "visual_objective": "Show the real island photograph in a static, credited frame while an original timeline animates beside it.",
+      "treatment": "archival-paper, framed-photo, rotating timeline",
+      "background": "warm archival paper",
+      "skill": "vox-style-treatment + motion-graphics",
+      "assets": [
+        {
+          "id": "island-photo",
+          "title": "Irun - Isla de los Faisanes sobre el río Bisasoa 02.jpg",
+          "origin": "Wikimedia Commons",
+          "licence": "CC0",
+          "planned_modification": "none beyond proportional display; no pan or zoom",
+          "claim_ids": [
+            "HP4",
+            "HP5"
+          ]
+        }
+      ],
+      "camera": "locked on photograph; timeline line animates left-to-right",
+      "transition": "warm-paper wipe, then the river line carries into the locator schematic",
+      "sound": "quiet original editorial bed; no impact hit",
+      "on_screen_text": [
+        "ONE ISLAND",
+        "ADMINISTRATION ALTERNATES",
+        "CC0 PHOTO · ZARATEMAN"
+      ],
+      "claim_ids": [
+        "HP4",
+        "HP5"
+      ],
+      "sources": [
+        "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+        "https://commons.wikimedia.org/wiki/File:Irun_-_Isla_de_los_Faisanes_sobre_el_r%C3%ADo_Bisasoa_02.jpg"
+      ],
+      "from": 0,
+      "to": 140,
+      "start_s": 0,
+      "end_s": 4.666666666666667
+    },
+    {
+      "id": "s2",
+      "kind": "border-schematic",
+      "objective": "Locate the island between France and Spain and make clear the drawing is a schematic, not a surveyed map.",
+      "main_point": "The Bidasoa separates Irun and Hendaye; the island sits in the river.",
+      "visual_objective": "Animate an original two-bank river schematic with a small island marker and labelled towns.",
+      "treatment": "original vector geography diagram",
+      "background": "warm archival paper",
+      "skill": "motion-graphics + sourced geography",
+      "assets": [
+        {
+          "id": "bidasoa-schematic",
+          "origin": "original code-rendered vector",
+          "licence": "original; source facts cited to French Ministry",
+          "claim_ids": [
+            "HP1"
+          ]
+        }
+      ],
+      "camera": "slow push from coast labels into the river island marker",
+      "transition": "the river line straightens into the historical plan's cartographic rule",
+      "sound": "quiet editorial bed only; no separate SFX stem in the existing fixed-short route",
+      "on_screen_text": [
+        "BIDASOA RIVER",
+        "HENDAYE · FRANCE",
+        "IRUN · SPAIN",
+        "SCHEMATIC · NOT TO SCALE"
+      ],
+      "claim_ids": [
+        "HP1"
+      ],
+      "sources": [
+        "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf"
+      ],
+      "from": 140,
+      "to": 285,
+      "start_s": 4.666666666666667,
+      "end_s": 9.5
+    },
+    {
+      "id": "s3",
+      "kind": "historical-plan",
+      "objective": "Connect the island to the 1659 treaty using a correctly dated nineteenth-century source image.",
+      "main_point": "The Treaty of the Pyrenees was signed on the island in 1659 and ended twenty-four years of conflict.",
+      "visual_objective": "Present the nineteenth-century lithograph as a historical plan, with a separate 1659 date card; do not imply the plan itself dates from 1659.",
+      "treatment": "static matted historical map + source label",
+      "background": "warm archival paper",
+      "skill": "article-highlights + vox-style-treatment",
+      "assets": [
+        {
+          "id": "nineteenth-century-plan",
+          "title": "Plan de l'Isle de la Conférence (actuelle Ile des Faisans) - btv1b10568016r.jpg",
+          "origin": "Wikimedia Commons",
+          "licence": "Public domain",
+          "planned_modification": "proportional frame only; no pan or zoom",
+          "claim_ids": [
+            "HP2",
+            "HP3",
+            "HP6"
+          ]
+        }
+      ],
+      "camera": "map remains static; date and short rule reveal separately",
+      "transition": "map rule becomes the six-month rotation line",
+      "sound": "quiet editorial bed only",
+      "on_screen_text": [
+        "19TH-CENTURY LITHOGRAPH",
+        "1659 · TREATY SIGNED ON THE ISLAND",
+        "PUBLIC-DOMAIN MAP"
+      ],
+      "claim_ids": [
+        "HP2",
+        "HP3",
+        "HP6"
+      ],
+      "sources": [
+        "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+        "https://commons.wikimedia.org/wiki/File:Plan_de_l%27Isle_de_la_Conf%C3%A9rence_(actuelle_Ile_des_Faisans)_-_btv1b10568016r.jpg"
+      ],
+      "from": 285,
+      "to": 472,
+      "start_s": 9.5,
+      "end_s": 15.733333333333333
+    },
+    {
+      "id": "s4",
+      "kind": "six-month-cycle",
+      "objective": "Pay off the border anomaly: the island stays in place while administration alternates.",
+      "main_point": "The island is a condominium; administration changes hands every six months.",
+      "visual_objective": "Return to the static island photograph and animate a two-country six-month loop; avoid exact month/day claims.",
+      "treatment": "static photo + original looping timeline",
+      "background": "warm archival paper",
+      "skill": "motion-graphics + vox-style-treatment",
+      "assets": [
+        {
+          "id": "island-photo-return",
+          "origin": "Wikimedia Commons",
+          "licence": "CC0",
+          "planned_modification": "same source image, static and unaltered",
+          "claim_ids": [
+            "HP4",
+            "HP5"
+          ]
+        }
+      ],
+      "camera": "locked photo; animated orbit arrow around a fixed island marker",
+      "transition": "loop arrow returns to the opening marker",
+      "sound": "music resolves gently; no extra SFX",
+      "on_screen_text": [
+        "FRANCE → SIX MONTHS → SPAIN → SIX MONTHS → FRANCE",
+        "ADMINISTRATION ROTATES · THE ISLAND DOESN'T MOVE"
+      ],
+      "claim_ids": [
+        "HP4",
+        "HP5"
+      ],
+      "sources": [
+        "https://www.diplomatie.gouv.fr/files/files/le-ministere/lieux-emblematiques/13_notice_hendaye-faisans_complete_v2.pdf",
+        "https://commons.wikimedia.org/wiki/File:Irun_-_Isla_de_los_Faisanes_sobre_el_r%C3%ADo_Bisasoa_02.jpg"
+      ],
+      "from": 472,
+      "to": 664,
+      "start_s": 15.733333333333333,
+      "end_s": 22.133333333333333
+    }
+  ],
+  "captions": [
+    {
+      "text": "Every six months a different",
+      "from": 3,
+      "to": 50,
+      "words": [
+        {
+          "text": "Every",
+          "from": 3
+        },
+        {
+          "text": "six",
+          "from": 12
+        },
+        {
+          "text": "months",
+          "from": 21
+        },
+        {
+          "text": "a",
+          "from": 36
+        },
+        {
+          "text": "different",
+          "from": 39
+        }
+      ]
+    },
+    {
+      "text": "country administers this tiny island",
+      "from": 50,
+      "to": 116,
+      "words": [
+        {
+          "text": "country",
+          "from": 50
+        },
+        {
+          "text": "administers",
+          "from": 62
+        },
+        {
+          "text": "this",
+          "from": 81
+        },
+        {
+          "text": "tiny",
+          "from": 88
+        },
+        {
+          "text": "island",
+          "from": 98
+        }
+      ]
+    },
+    {
+      "text": "Pheasant Island sits in the",
+      "from": 140,
+      "to": 176,
+      "words": [
+        {
+          "text": "Pheasant",
+          "from": 140
+        },
+        {
+          "text": "Island",
+          "from": 151
+        },
+        {
+          "text": "sits",
+          "from": 162
+        },
+        {
+          "text": "in",
+          "from": 170
+        },
+        {
+          "text": "the",
+          "from": 173
+        }
+      ]
+    },
+    {
+      "text": "Bidasoa between French Hendaye and",
+      "from": 176,
+      "to": 233,
+      "words": [
+        {
+          "text": "Bidasoa",
+          "from": 176
+        },
+        {
+          "text": "between",
+          "from": 199
+        },
+        {
+          "text": "French",
+          "from": 210
+        },
+        {
+          "text": "Hendaye",
+          "from": 220
+        },
+        {
+          "text": "and",
+          "from": 230
+        }
+      ]
+    },
+    {
+      "text": "Spanish Irun",
+      "from": 233,
+      "to": 261,
+      "words": [
+        {
+          "text": "Spanish",
+          "from": 233
+        },
+        {
+          "text": "Irun",
+          "from": 246
+        }
+      ]
+    },
+    {
+      "text": "The Treaty of the Pyrenees",
+      "from": 285,
+      "to": 322,
+      "words": [
+        {
+          "text": "The",
+          "from": 285
+        },
+        {
+          "text": "Treaty",
+          "from": 289
+        },
+        {
+          "text": "of",
+          "from": 300
+        },
+        {
+          "text": "the",
+          "from": 302
+        },
+        {
+          "text": "Pyrenees",
+          "from": 306
+        }
+      ]
+    },
+    {
+      "text": "was signed here in 1659 ending",
+      "from": 322,
+      "to": 400,
+      "words": [
+        {
+          "text": "was",
+          "from": 322
+        },
+        {
+          "text": "signed",
+          "from": 327
+        },
+        {
+          "text": "here",
+          "from": 337
+        },
+        {
+          "text": "in 1659",
+          "from": 345
+        },
+        {
+          "text": "ending",
+          "from": 391
+        }
+      ]
+    },
+    {
+      "text": "twenty-four years of conflict",
+      "from": 400,
+      "to": 449,
+      "words": [
+        {
+          "text": "twenty-four",
+          "from": 400
+        },
+        {
+          "text": "years",
+          "from": 416
+        },
+        {
+          "text": "of",
+          "from": 425
+        },
+        {
+          "text": "conflict",
+          "from": 428
+        }
+      ]
+    },
+    {
+      "text": "The French ministry calls it",
+      "from": 472,
+      "to": 511,
+      "words": [
+        {
+          "text": "The",
+          "from": 472
+        },
+        {
+          "text": "French",
+          "from": 476
+        },
+        {
+          "text": "ministry",
+          "from": 486
+        },
+        {
+          "text": "calls",
+          "from": 498
+        },
+        {
+          "text": "it",
+          "from": 508
+        }
+      ]
+    },
+    {
+      "text": "a condominium a border exception",
+      "from": 511,
+      "to": 569,
+      "words": [
+        {
+          "text": "a",
+          "from": 511
+        },
+        {
+          "text": "condominium",
+          "from": 513
+        },
+        {
+          "text": "a",
+          "from": 540
+        },
+        {
+          "text": "border",
+          "from": 542
+        },
+        {
+          "text": "exception",
+          "from": 552
+        }
+      ]
+    },
+    {
+      "text": "whose administration takes turns",
+      "from": 569,
+      "to": 627,
+      "words": [
+        {
+          "text": "whose",
+          "from": 569
+        },
+        {
+          "text": "administration",
+          "from": 575
+        },
+        {
+          "text": "takes",
+          "from": 599
+        },
+        {
+          "text": "turns",
+          "from": 608
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 664,
+  "duration_s": 22.133333333333333
+}

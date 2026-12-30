@@ -1,0 +1,64 @@
+{
+  "channel": "hidden-past",
+  "production_run": "run-52664751447-1",
+  "format": "short",
+  "scenes": [
+    {
+      "scene_id": "s1",
+      "narration": "Every six months, a different country administers this tiny island.",
+      "main_point": "Open on the island's unusual six-month administrative rotation, without implying a sovereignty transfer beyond the source wording.",
+      "visual_objective": "Open on the island's unusual six-month administrative rotation, without implying a sovereignty transfer beyond the source wording.",
+      "treatment": "archival-paper, framed-photo, rotating timeline",
+      "background": "warm archival paper",
+      "skill": "vox-style-treatment + motion-graphics",
+      "claim_ids": [
+        "HP4"
+      ],
+      "start_s": 0,
+      "end_s": 4.666666666666667
+    },
+    {
+      "scene_id": "s2",
+      "narration": "Pheasant Island sits in the Bidasoa, between French Hendaye and Spanish Irun.",
+      "main_point": "Locate the island between France and Spain and make clear the drawing is a schematic, not a surveyed map.",
+      "visual_objective": "Locate the island between France and Spain and make clear the drawing is a schematic, not a surveyed map.",
+      "treatment": "original vector geography diagram",
+      "background": "warm archival paper",
+      "skill": "motion-graphics + sourced geography",
+      "claim_ids": [
+        "HP1"
+      ],
+      "start_s": 4.666666666666667,
+      "end_s": 9.5
+    },
+    {
+      "scene_id": "s3",
+      "narration": "The Treaty of the Pyrenees was signed here in 1659, ending twenty-four years of conflict.",
+      "main_point": "Connect the island to the 1659 treaty using a correctly dated nineteenth-century source image.",
+      "visual_objective": "Connect the island to the 1659 treaty using a correctly dated nineteenth-century source image.",
+      "treatment": "static matted historical map + source label",
+      "background": "warm archival paper",
+      "skill": "article-highlights + vox-style-treatment",
+      "claim_ids": [
+        "HP2",
+        "HP3"
+      ],
+      "start_s": 9.5,
+      "end_s": 15.733333333333333
+    },
+    {
+      "scene_id": "s4",
+      "narration": "The French ministry calls it a condominium: a border exception whose administration takes turns.",
+      "main_point": "Pay off the border anomaly: the island stays in place while administration alternates.",
+      "visual_objective": "Pay off the border anomaly: the island stays in place while administration alternates.",
+      "treatment": "static photo + original looping timeline",
+      "background": "warm archival paper",
+      "skill": "motion-graphics + vox-style-treatment",
+      "claim_ids": [
+        "HP4"
+      ],
+      "start_s": 15.733333333333333,
+      "end_s": 22.133333333333333
+    }
+  ]
+}
