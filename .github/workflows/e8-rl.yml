@@ -21,18 +21,21 @@ jobs:
         run: |
           mkdir -p work/out work/film/fonts; echo "MODE=$(cat $E/MODE)" >> "$GITHUB_ENV"
           for i in 1 2 3; do timeout 120 sudo apt-get update -qq && timeout 150 sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng >/dev/null && break; done; ffmpeg -version | head -1
-      - name: Torch (CPU)
-        timeout-minutes: 8
-        run: for i in 1 2; do timeout 220 pip install -q "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu && break; done
-      - name: Kokoro
-        timeout-minutes: 10
-        run: timeout 560 pip install -q "kokoro==0.9.4" soundfile numpy "transformers==4.46.3" --extra-index-url https://download.pytorch.org/whl/cpu
-      - name: Narration (Kokoro bm_george, free)
+      - name: Narration (Gemini Charon, the Red Space Facts voice)
+        timeout-minutes: 20
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          TTS_GEMINI_PLAIN: "1"
+          TTS_MAX_EXTRA_RATIO: "1.2"
+          TTS_PAUSE_TRIM: "0.45"
+          TTS_ALIGN_MODEL: small.en
         run: |
-          for sp in 1.0 1.04 1.08 1.12; do  # the voice model's own pace setting (no time-stretching); first one that fits 30 s
-            python -c "import json,sys;S=json.load(open('$E/script.json'));S['voice']['speed']=$sp;json.dump(S,open('work/script.json','w'),ensure_ascii=False)"
-            python $L/tools/voice.py work/script.json work/voice 2>&1 | tail -1 | tee work/v.txt; echo "::notice::pace $sp $(cat work/v.txt)"; grep -q '"total"' work/v.txt && break; done
-          python $E/words_fix.py work/voice/words.json work/script.json work/film/words.json && cp work/film/words.json work/voice/voice.wav work/out/
+          pip install -q faster-whisper "av==15.1.0" numpy soundfile
+          python $E/voice_gemini.py $E/script.json work/voice && cp work/voice/words.json work/film/words.json && cp work/voice/words.json work/voice/voice.wav work/out/
       - name: Football data, photographs, cut-outs
         run: |
           python -m venv work/v2 && work/v2/bin/pip install -q "rembg==2.0.61" onnxruntime pillow opencv-python-headless playwright pymupdf
