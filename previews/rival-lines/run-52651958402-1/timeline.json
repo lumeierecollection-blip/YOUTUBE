@@ -1,0 +1,577 @@
+{
+  "scenes": [
+    {
+      "id": "s1",
+      "kind": "intro",
+      "treatment": "broadcast-scoreboard-and-question",
+      "objective": "Introduce the match: the 3-3 scoreboard, the penalty result and the analytical question",
+      "background": "navy broadcast",
+      "from": 0,
+      "to": 241,
+      "start_s": 0,
+      "end_s": 8.033333333333333
+    },
+    {
+      "id": "s2",
+      "kind": "formation",
+      "treatment": "formation-pitches-stacked",
+      "objective": "Show both starting formations on real pitches with the recorded starting XI",
+      "background": "pitch",
+      "from": 241,
+      "to": 377,
+      "start_s": 8.033333333333333,
+      "end_s": 12.566666666666666
+    },
+    {
+      "id": "s3",
+      "kind": "network",
+      "treatment": "passing-networks-first-40",
+      "objective": "Show each team's completed-pass network for the first 40 minutes with the completed-pass counts",
+      "background": "pitch",
+      "from": 377,
+      "to": 580,
+      "start_s": 12.566666666666666,
+      "end_s": 19.333333333333332
+    },
+    {
+      "id": "s4",
+      "kind": "shots",
+      "treatment": "shot-map-with-counters",
+      "objective": "Show every shot before the 79th minute on one pitch, sized by expected goals, with the shot counts",
+      "background": "pitch",
+      "from": 580,
+      "to": 786,
+      "start_s": 19.333333333333332,
+      "end_s": 26.2
+    },
+    {
+      "id": "s5",
+      "kind": "xg",
+      "treatment": "cumulative-xg-line-chart",
+      "objective": "Draw each team's cumulative expected goals through the match with the goals marked",
+      "background": "navy chart",
+      "from": 786,
+      "to": 1045,
+      "start_s": 26.2,
+      "end_s": 34.833333333333336
+    },
+    {
+      "id": "s6",
+      "kind": "close",
+      "treatment": "stat-bars-and-thesis",
+      "objective": "Close on comparison bars and the thesis drawn from the data",
+      "background": "navy broadcast",
+      "from": 1045,
+      "to": 1163,
+      "start_s": 34.833333333333336,
+      "end_s": 38.766666666666666
+    }
+  ],
+  "captions": [
+    {
+      "text": "The 2022 World Cup final",
+      "from": 0,
+      "to": 70,
+      "words": [
+        {
+          "text": "The",
+          "from": 0
+        },
+        {
+          "text": "2022",
+          "from": 10
+        },
+        {
+          "text": "World",
+          "from": 22
+        },
+        {
+          "text": "Cup",
+          "from": 46
+        },
+        {
+          "text": "final",
+          "from": 56
+        }
+      ]
+    },
+    {
+      "text": "Argentina against France three-all",
+      "from": 84,
+      "to": 150,
+      "words": [
+        {
+          "text": "Argentina",
+          "from": 84
+        },
+        {
+          "text": "against",
+          "from": 91
+        },
+        {
+          "text": "France",
+          "from": 114
+        },
+        {
+          "text": "three-all",
+          "from": 127
+        }
+      ]
+    },
+    {
+      "text": "then Argentina won on penalties",
+      "from": 167,
+      "to": 215,
+      "words": [
+        {
+          "text": "then",
+          "from": 167
+        },
+        {
+          "text": "Argentina",
+          "from": 167
+        },
+        {
+          "text": "won",
+          "from": 179
+        },
+        {
+          "text": "on",
+          "from": 200
+        },
+        {
+          "text": "penalties",
+          "from": 205
+        }
+      ]
+    },
+    {
+      "text": "Argentina began in a four-three-three",
+      "from": 241,
+      "to": 300,
+      "words": [
+        {
+          "text": "Argentina",
+          "from": 241
+        },
+        {
+          "text": "began",
+          "from": 253
+        },
+        {
+          "text": "in",
+          "from": 272
+        },
+        {
+          "text": "a",
+          "from": 280
+        },
+        {
+          "text": "four-three-three",
+          "from": 283
+        }
+      ]
+    },
+    {
+      "text": "France in a four-two-three-one",
+      "from": 311,
+      "to": 358,
+      "words": [
+        {
+          "text": "France",
+          "from": 311
+        },
+        {
+          "text": "in",
+          "from": 319
+        },
+        {
+          "text": "a",
+          "from": 331
+        },
+        {
+          "text": "four-two-three-one",
+          "from": 333
+        }
+      ]
+    },
+    {
+      "text": "In the first forty minutes",
+      "from": 377,
+      "to": 419,
+      "words": [
+        {
+          "text": "In",
+          "from": 377
+        },
+        {
+          "text": "the",
+          "from": 385
+        },
+        {
+          "text": "first",
+          "from": 388
+        },
+        {
+          "text": "forty",
+          "from": 395
+        },
+        {
+          "text": "minutes",
+          "from": 406
+        }
+      ]
+    },
+    {
+      "text": "Argentina completed two hundred and",
+      "from": 424,
+      "to": 462,
+      "words": [
+        {
+          "text": "Argentina",
+          "from": 424
+        },
+        {
+          "text": "completed",
+          "from": 434
+        },
+        {
+          "text": "two",
+          "from": 454
+        },
+        {
+          "text": "hundred",
+          "from": 456
+        },
+        {
+          "text": "and",
+          "from": 459
+        }
+      ]
+    },
+    {
+      "text": "thirty passes to France's one",
+      "from": 462,
+      "to": 541,
+      "words": [
+        {
+          "text": "thirty",
+          "from": 462
+        },
+        {
+          "text": "passes",
+          "from": 468
+        },
+        {
+          "text": "to",
+          "from": 504
+        },
+        {
+          "text": "France's",
+          "from": 517
+        },
+        {
+          "text": "one",
+          "from": 532
+        }
+      ]
+    },
+    {
+      "text": "hundred and sixteen By the",
+      "from": 541,
+      "to": 595,
+      "words": [
+        {
+          "text": "hundred",
+          "from": 541
+        },
+        {
+          "text": "and",
+          "from": 551
+        },
+        {
+          "text": "sixteen",
+          "from": 561
+        },
+        {
+          "text": "By",
+          "from": 580
+        },
+        {
+          "text": "the",
+          "from": 591
+        }
+      ]
+    },
+    {
+      "text": "seventy-eighth",
+      "from": 595,
+      "to": 612,
+      "words": [
+        {
+          "text": "seventy-eighth",
+          "from": 595
+        }
+      ]
+    },
+    {
+      "text": "minute Argentina had ten shots",
+      "from": 622,
+      "to": 676,
+      "words": [
+        {
+          "text": "minute",
+          "from": 622
+        },
+        {
+          "text": "Argentina",
+          "from": 629
+        },
+        {
+          "text": "had",
+          "from": 640
+        },
+        {
+          "text": "ten",
+          "from": 654
+        },
+        {
+          "text": "shots",
+          "from": 665
+        }
+      ]
+    },
+    {
+      "text": "France had two",
+      "from": 694,
+      "to": 713,
+      "words": [
+        {
+          "text": "France",
+          "from": 694
+        },
+        {
+          "text": "had",
+          "from": 694
+        },
+        {
+          "text": "two",
+          "from": 701
+        }
+      ]
+    },
+    {
+      "text": "the first in the sixty-seventh",
+      "from": 722,
+      "to": 755,
+      "words": [
+        {
+          "text": "the",
+          "from": 722
+        },
+        {
+          "text": "first",
+          "from": 722
+        },
+        {
+          "text": "in",
+          "from": 730
+        },
+        {
+          "text": "the",
+          "from": 736
+        },
+        {
+          "text": "sixty-seventh",
+          "from": 739
+        }
+      ]
+    },
+    {
+      "text": "minute",
+      "from": 765,
+      "to": 772,
+      "words": [
+        {
+          "text": "minute",
+          "from": 765
+        }
+      ]
+    },
+    {
+      "text": "Then France scored twice in",
+      "from": 786,
+      "to": 833,
+      "words": [
+        {
+          "text": "Then",
+          "from": 786
+        },
+        {
+          "text": "France",
+          "from": 791
+        },
+        {
+          "text": "scored",
+          "from": 800
+        },
+        {
+          "text": "twice",
+          "from": 810
+        },
+        {
+          "text": "in",
+          "from": 819
+        }
+      ]
+    },
+    {
+      "text": "two minutes Over the whole",
+      "from": 833,
+      "to": 887,
+      "words": [
+        {
+          "text": "two",
+          "from": 833
+        },
+        {
+          "text": "minutes",
+          "from": 841
+        },
+        {
+          "text": "Over",
+          "from": 851
+        },
+        {
+          "text": "the",
+          "from": 874
+        },
+        {
+          "text": "whole",
+          "from": 881
+        }
+      ]
+    },
+    {
+      "text": "match expected goals ended nearly",
+      "from": 887,
+      "to": 950,
+      "words": [
+        {
+          "text": "match",
+          "from": 887
+        },
+        {
+          "text": "expected",
+          "from": 905
+        },
+        {
+          "text": "goals",
+          "from": 916
+        },
+        {
+          "text": "ended",
+          "from": 926
+        },
+        {
+          "text": "nearly",
+          "from": 938
+        }
+      ]
+    },
+    {
+      "text": "level two point eight to",
+      "from": 950,
+      "to": 993,
+      "words": [
+        {
+          "text": "level",
+          "from": 950
+        },
+        {
+          "text": "two",
+          "from": 964
+        },
+        {
+          "text": "point",
+          "from": 970
+        },
+        {
+          "text": "eight",
+          "from": 976
+        },
+        {
+          "text": "to",
+          "from": 988
+        }
+      ]
+    },
+    {
+      "text": "two point three",
+      "from": 993,
+      "to": 1035,
+      "words": [
+        {
+          "text": "two",
+          "from": 993
+        },
+        {
+          "text": "point",
+          "from": 1006
+        },
+        {
+          "text": "three",
+          "from": 1019
+        }
+      ]
+    },
+    {
+      "text": "Argentina built the lead",
+      "from": 1045,
+      "to": 1078,
+      "words": [
+        {
+          "text": "Argentina",
+          "from": 1045
+        },
+        {
+          "text": "built",
+          "from": 1045
+        },
+        {
+          "text": "the",
+          "from": 1063
+        },
+        {
+          "text": "lead",
+          "from": 1069
+        }
+      ]
+    },
+    {
+      "text": "France built the comeback",
+      "from": 1091,
+      "to": 1126,
+      "words": [
+        {
+          "text": "France",
+          "from": 1091
+        },
+        {
+          "text": "built",
+          "from": 1093
+        },
+        {
+          "text": "the",
+          "from": 1108
+        },
+        {
+          "text": "comeback",
+          "from": 1115
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 1163,
+  "duration_s": 38.766666666666666
+}
