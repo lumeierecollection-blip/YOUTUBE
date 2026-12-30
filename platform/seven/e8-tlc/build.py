@@ -18,7 +18,11 @@ for name,(src,box) in C['cuts'].items():
     if max(im.size)<900: k=900/max(im.size);im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS)
     im.thumbnail((1600,1600),Image.LANCZOS)
     c=remove(im,session=ses,post_process_mask=True).convert('RGBA')
-    a=c.getchannel('A').point(lambda v:0 if v<40 else v);c.putalpha(a);bb=a.getbbox()
+    a=c.getchannel('A').point(lambda v:0 if v<40 else v);
+    if name in C.get('solid',[]):                                     # studio-white gaps inside a car or coat stay part of the object
+        m=a.point(lambda v:255 if v>=128 else 0);k=Image.new('L',(m.width+2,m.height+2),0);k.paste(m,(1,1));ImageDraw.floodfill(k,(0,0),128)
+        a.paste(255,(0,0),k.crop((1,1,m.width+1,m.height+1)).point(lambda v:255 if v==0 else 0))
+    c.putalpha(a);bb=a.getbbox()
     if not bb: raise SystemExit('empty cut-out '+name)
     c.crop(bb).save(O/(name+'.png'));print(name,c.crop(bb).size)
 subprocess.run(['ffmpeg','-v','error','-y','-i',str(A/'w292.mp4'),'-vf','fps=30','-q:v','3',str(O/'film'/'%04d.jpg')],check=True)
