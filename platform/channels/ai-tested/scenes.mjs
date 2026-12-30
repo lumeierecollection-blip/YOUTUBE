@@ -5,4 +5,8 @@ export const SCENES = {
   "terminal-demo": { purposes: ["demonstration"], background: "white page, dark terminal inset", skill: "terminal-inserts (typed command, cursor, real stdout)", build: "Terminal" },
   "process-diagram": { purposes: ["process", "explanation"], background: "white", skill: "motion-graphics (nodes, drawn connectors, travelling dot)", build: "Pipe" },
   "close-card": { purposes: ["conclusion"], background: "white", skill: "motion-graphics", build: "Close" },
+  "skills-hook": { purposes: ["hook", "decision"], background: "white", skill: "motion-graphics", build: "SkillsHook" },
+  "skills-controls": { purposes: ["user control", "explanation"], background: "white", skill: "motion-graphics", build: "SkillsControls" },
+  "skills-filter": { purposes: ["evidence", "process"], background: "white", skill: "article-highlights + motion-graphics", build: "SkillsFilter" },
+  "skills-close": { purposes: ["payoff", "loop"], background: "white", skill: "motion-graphics", build: "SkillsClose" },
 };

@@ -21,3 +21,18 @@ All three are in-repo skills (SKILL.md only, no scripts or dependencies, no sepa
 
 ## Claim handling
 Claims are recorded in `claims.json`. `demonstrated_feature` is used only when this render itself ran something (the `--help` command). Behaviour that comes from the docs and was not executed (it needs an authenticated account) is `documented_not_run`, not `demonstrated_feature`. No marketing claims are used. No charts: no numeric data was needed.
+
+## Gemini Chrome Skills Short — channel-owned route
+
+Episode package: `episodes/gemini-skills-20261230.mjs`. Rendering route: `gemini-skills-preview.mjs` selected by the `preview/ai-tested-gemini-skills-*` branch name, using existing `runFixedShort`, `AiTestedSkillsShort`, and `channel-preview.yml`. No live browser capture, screenshot, paid API, or model-generated script is used; TTS is explicitly forced to the existing Edge route.
+
+| Skill | Source / version / licence status | Applied contribution |
+|---|---|---|
+| `short-video-scripter` | `.claude/skills/short-video-scripter/SKILL.md`, v20.1.0, Apache-2.0 | Four-beat vertical Short, frame-one hook, muted-view labels, no intro. |
+| `yt-hook-scripter` | `.claude/skills/yt-hook-scripter/SKILL.md`; version/licence not declared in the skill file | Y10 Shorts hook and loop-back payoff; the hook does not promise an untested result. |
+| `deep-research` | `.opencode/skills/deep-research/SKILL.md`; version/licence not declared | Continued the already verified research record and rechecked primary docs; no topic restart. |
+| `scene-director` | `.opencode/skills/scene-director/SKILL.md`; version/licence not declared | Purpose, visual objective, camera action, transition, source requirements, on-screen text, and scene-by-scene plan. |
+| `motion-graphics` | `.agents/skills/motion-graphics/SKILL.md`; no separate licence file | Original white editorial diagrams, node/connector flow, single teal accent, staged camera movement. |
+| `article-highlights` | `.agents/skills/article-highlights/SKILL.md`; no separate licence file | Source-cited typographic documentation excerpt with a draw-on marker; no screenshot. |
+
+No dedicated `agent-automation` skill exists in the inspected repository or installed skill catalog; no replacement was created. The existing channel-preview agent route is used.
