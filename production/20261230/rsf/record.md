@@ -1,5 +1,5 @@
 # Red Space Facts - "What if Saturn replaced your Moon?" (2026-12-30)
-Status: rendered and reviewed. NOT uploaded. Audio UNVERIFIED (nobody has listened). Human approval pending.
+Status: rendered, reviewed, uploaded PRIVATE on 2026-12-30 at the owner's request (run 52836219307, https://youtu.be/M2QYM3XOmpY, privacy verified private). Audio UNVERIFIED (nobody has listened). Human approval pending.
 
 Build: branch seven/e8-rsf, commit 904e6f7, run 52817160830, artifact rsf-film, file rsf.mp4
 sha256 05c2c9992d1a0dd2ced061dd01235b79ac8eeb65de9072edc66f970ffac55fc6
