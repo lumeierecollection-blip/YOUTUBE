@@ -53,10 +53,7 @@ jobs:
       - name: Technical QC
         if: env.MODE == 'full'
         run: pip install -q pillow opencv-python-headless rapidocr onnxruntime; python $L/tools/qc.py work/mix/rl.mp4 work/out | tee work/out/qc-log.txt
-      - name: Seal and publish
-        if: ${{ !cancelled() && hashFiles('work/mix/rl.mp4') != '' }}
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          cp work/script.json $E/moves.json work/out/ || true; [ "$MODE" = prep ] && cp -r work/film work/out/film || true
-          printf '{"run_id":"%s","commit":"%s","mode":"%s"}' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$MODE" > work/out/run.json
-          bash platform/seven/seal.sh work/out work/sealed rl && timeout 1200 bash platform/seven/publish-data.sh work/sealed "eight/rl/$GITHUB_RUN_ID" "eight rl $MODE run $GITHUB_RUN_ID (sealed)"
+      - name: Keep the film for review (no upload anywhere)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: rl-film, path: work/out, retention-days: 90 }
