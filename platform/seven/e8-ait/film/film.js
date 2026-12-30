@@ -107,6 +107,10 @@ cam(t9 - .22, .6, { x: H2 + 660, y: midY + 40, z: 0, s: .72, rx: 0, rz: 3 }, "po
 cam(t9 + .4, T - t9 - .42, { x: H2 + 660, y: A0.y, s: A0.s, rx: A0.rx, rz: A0.rz }, "sine.inOut");
 tl.fromTo(cu2, { x: 1250, y: midY - 500 }, { x: 1010, y: midY + 260, duration: T - t9 - .1, ease: "power1.inOut" }, t9);
 // ---------- HUD: captions in spoken groups, source tags
+// a clean backdrop under the captions while a full page is on screen (opening and closing), so words never sit on the paper's headings
+const scrim = () => $(hud, '<div style="position:absolute;left:0;top:1150px;width:1080px;height:770px;background:linear-gradient(to bottom,rgba(255,255,255,0) 0px,#fff 90px,#fff 100%)"></div>');
+const s0 = scrim(); s0.style.visibility = "visible"; set(t3 - .25, s0, { visibility: "hidden" });
+const s1 = scrim(); s1.style.visibility = "hidden"; set(t9 - .2, s1, { visibility: "visible" });
 F.caps.forEach((c, i) => { const e = $(hud, `<div class="cap"${i ? "" : ` style="visibility:visible"`}><div>${c.text}</div></div>`); if (!i) { set(c.end, e, { visibility: "hidden" }); return; } set(c.start, e, { visibility: "visible" }); set(c.end, e, { visibility: "hidden" }); tl.fromTo(e.firstChild, { y: 16, scale: .97 }, { y: 0, scale: 1, duration: .14, ease: "power2.out" }, c.start); });
 const tag = (a, b, s) => { const e = $(hud, `<div class="tag"><div>${s}</div></div>`); set(a, e, { visibility: "visible" }); set(b, e, { visibility: "hidden" }); tl.fromTo(e, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: .25 }, a); };
 tag(d0, t3 - .4, "Real preprint on arXiv"); tag(t3 + .5, t4 - .2, "What the AI reads"); tag(sev.start + .35, t5 - .15, "TechCrunch, citing Nikkei Asia");
