@@ -1,0 +1,27 @@
+{
+ "voice_af": "highpass=f=70",
+ "music": {"file": "music-Dark_Times.mp3", "start": 0, "db": -31,
+  "auto": [[0, 0], ["kill-.6", 0], ["kill-.05", -14], ["kill+.6", 2], ["l6", -1], ["END", -3]]},
+ "fx": [
+  {"t": 0, "synth": "sub", "d": 1.2, "db": -12, "why": "hook"},
+  {"t": "dd-.14", "synth": "air", "d": 0.45, "db": -20, "why": "camera whips to Doom"},
+  {"t": "mu-.12", "synth": "air", "d": 0.45, "db": -20, "why": "camera whips to the family"},
+  {"t": "nobody+.42", "synth": "snap", "d": 0.5, "db": -14, "why": "red string snaps"},
+  {"t": "l1-.1", "synth": "air", "d": 0.8, "db": -21, "why": "travel to the two universes"},
+  {"t": "loki-.16", "synth": "thud", "d": 0.4, "db": -16, "why": "Loki print stands up"},
+  {"t": "peggy-.28", "synth": "thud", "d": 0.4, "db": -18, "why": "Peggy print rises"},
+  {"t": "another-.12", "synth": "air", "d": 1.4, "db": -22, "why": "truck crosses between worlds"},
+  {"t": "arr-.04", "synth": "sub", "d": 1.2, "db": -12, "why": "arrival shockwave"},
+  {"t": "kill-1.6", "synth": "hum", "d": 1.6, "db": -19, "why": "machine overloads"},
+  {"t": "kill", "synth": "sub", "d": 1.6, "db": -8, "why": "machine blows"},
+  {"t": "kill", "synth": "snap", "d": 0.5, "db": -12, "why": "machine blows"},
+  {"t": "board-.4", "synth": "air", "d": 0.7, "db": -22, "why": "travel to the chalkboard"},
+  {"t": "n", "synth": "tick", "d": 0.12, "db": -20, "why": "chalk digit"},
+  {"t": "l4+.02", "synth": "thud", "d": 0.4, "db": -13, "why": "printed constant slams down"},
+  {"t": "three", "synth": "tick", "d": 0.12, "db": -15, "why": "digit circled"},
+  {"t": "maybe", "synth": "air", "d": 0.9, "db": -22, "why": "string runs back to the lab"},
+  {"t": "l6-.1", "synth": "air", "d": 0.5, "db": -20, "why": "travel to the director"},
+  {"t": "joe-.2", "synth": "thud", "d": 0.4, "db": -18, "why": "Russo cut-out rises"},
+  {"t": "l7", "synth": "air", "d": 0.7, "db": -21, "why": "return to the start"}
+ ]
+}

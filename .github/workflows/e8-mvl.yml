@@ -1,72 +1,41 @@
 name: e8-mvl
-# One finished Marvel film-commentary Short. MODE picks the job (assets | render). Uploads nothing to YouTube; outputs are sealed.
+# One Marvel film-commentary Short: narration -> word times -> trailer crops -> one 3D scene -> mix -> QC. Uploads nothing to YouTube.
 on:
   push:
     branches: [seven/e8-mvl]
-    paths: ['platform/e8/mvl/**', '.github/workflows/e8-mvl.yml']
-permissions: { contents: write }
-concurrency: { group: e8-mvl, cancel-in-progress: false }
+    paths: ['platform/e8/mvl/MODE', '.github/workflows/e8-mvl.yml']
+permissions: { contents: read }
+concurrency: { group: e8-mvl, cancel-in-progress: true }
+env: { A: platform/e8/mvl }
 jobs:
-  mode:
+  voice:
     runs-on: ubuntu-latest
-    outputs: { m: "${{ steps.m.outputs.m }}" }
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: platform/e8/mvl }
-      - id: m
-        run: echo "m=$(tr -d '[:space:]' < platform/e8/mvl/MODE)" >> "$GITHUB_OUTPUT"
-  assets:
-    needs: mode
-    if: contains(needs.mode.outputs.m, 'assets')
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { part: [voice, audio, russo] } }
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: "platform/e8/mvl\nplatform/seven" }
-      - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
-          pip install -q faster-whisper "av==15.1.0" numpy soundfile
-          mkdir -p out
-      - name: Voice audition (free Gemini entitlement)
-        if: matrix.part == 'voice' && contains(needs.mode.outputs.m, 'voice')
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; pip install -q faster-whisper "av==15.1.0" numpy soundfile
+      - uses: actions/cache@v4
+        id: c
+        with: { path: out, key: "e8-mvl-va-${{ hashFiles('platform/e8/mvl/script.json') }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
-        run: python platform/e8/mvl/tools/voice_audition.py platform/e8/mvl/script.json out/voice
-      - name: Music and sound effects
-        if: matrix.part == 'audio' && contains(needs.mode.outputs.m, 'audio')
-        run: python platform/e8/mvl/tools/fetch_audio.py out/audio
-      - name: Free portraits of the director
-        if: matrix.part == 'russo' && contains(needs.mode.outputs.m, 'russo')
-        run: python platform/e8/mvl/tools/fetch_russo.py out/russo
-      - name: Keep for the render job (Actions cache, not public)
-        uses: actions/cache/save@v4
-        with: { path: out, key: "e8-mvl-${{ matrix.part }}-${{ github.run_id }}" }
-      - name: Seal
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          bash platform/seven/seal.sh out sealed ${{ matrix.part }}
-          DATA_BRANCH=seven/e8-mvl-data bash platform/seven/publish-data.sh sealed "eight/mvl/$GITHUB_RUN_ID" "eight mvl assets $GITHUB_RUN_ID (sealed)"
+        run: python $A/tools/voice_audition.py $A/script.json out/voice && python $A/tools/fetch_audio.py out/audio
+      - run: python $A/tools/words.py out/voice $A/script.json pre && cp -r out/audio pre/audio
+      - uses: actions/upload-artifact@v4
+        with: { name: pre, path: pre, retention-days: 30 }
   clips:
-    needs: mode
-    if: contains(needs.mode.outputs.m, 'render')
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    outputs: { key: "${{ steps.k.outputs.key }}" }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: platform/e8/mvl }
-      - id: k
-        run: echo "key=e8-mvl-clips-${{ hashFiles('platform/e8/mvl/clips.json', 'platform/e8/mvl/tools/prep_clips.py') }}" >> "$GITHUB_OUTPUT"
-      - id: c
-        uses: actions/cache@v4
-        with: { path: clips, key: "${{ steps.k.outputs.key }}" }
-      - if: steps.c.outputs.cache-hit != 'true'
-        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
           pip install -q "rembg[cpu]==2.0.67" pillow numpy
@@ -77,66 +46,51 @@ jobs:
             sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$D?ref=claude/doom-short-v2-renders" --jq ".[]|select(.name==\"hd-1_$e.mp4\").sha")
             gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/git/blobs/$sha" > vid/$e.mp4
           done
-          python platform/e8/mvl/tools/prep_clips.py platform/e8/mvl/clips.json vid clips
+          python $A/tools/prep_clips.py $A/clips.json vid clips
+          python $A/tools/add_photo.py clips
+      - uses: actions/upload-artifact@v4
+        with: { name: clips, path: clips, retention-days: 3 }
   frames:
-    needs: clips
+    needs: [voice, clips]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5] } }
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { n: [0, 1, 2, 3, 4, 5, 6, 7] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: platform/e8/mvl }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - uses: actions/cache/restore@v4
-        with: { path: clips, key: "${{ needs.clips.outputs.key }}", fail-on-cache-miss: true }
-      - name: Render this part of the film
-        env: { N: "${{ matrix.n }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: clips, path: clips }
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre }
+      - env: { N: "${{ matrix.n }}" }
         run: |
-          S=platform/e8/mvl/scene; (cd $S && npm ci --no-audit --no-fund -s)
-          mkdir -p data; cp platform/e8/mvl/words.json data/words.json
-          python3 platform/e8/mvl/tools/add_photo.py platform/e8/mvl clips
+          S=$A/scene; (cd $S && npm ci --no-audit --no-fund -s)
+          mkdir -p data; cp pre/words.json data/words.json
           printf '{"/scene":"%s","/clips":"%s","/data":"%s","/nm":"%s"}' "$PWD/$S" "$PWD/clips" "$PWD/data" "$PWD/$S/node_modules" > map.json
           NF=$(python3 -c "import json;print(round(json.load(open('data/words.json'))['total']*30))")
-          cd $S && node render.mjs ../../../../map.json ../../../../frames $((N*NF/6)) $(((N+1)*NF/6))
-      - uses: actions/cache/save@v4
-        with: { path: frames, key: "e8-mvl-frames-${{ matrix.n }}-${{ github.run_id }}" }
+          cd $S && node render.mjs ../../../../map.json ../../../../frames $((N*NF/8)) $(((N+1)*NF/8))
+      - uses: actions/upload-artifact@v4
+        with: { name: "frames-${{ matrix.n }}", path: frames, retention-days: 3, compression-level: 0 }
   finish:
     needs: frames
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "platform/e8/mvl\nplatform/seven" }
-      - uses: actions/cache/restore@v4
-        with: { path: frames, key: "e8-mvl-frames-0-${{ github.run_id }}", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: frames, key: "e8-mvl-frames-1-${{ github.run_id }}", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: frames, key: "e8-mvl-frames-2-${{ github.run_id }}", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: frames, key: "e8-mvl-frames-3-${{ github.run_id }}", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: frames, key: "e8-mvl-frames-4-${{ github.run_id }}", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: frames, key: "e8-mvl-frames-5-${{ github.run_id }}", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: out, key: "e8-mvl-voice-VOICERUN", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: out, key: "e8-mvl-audio-AUDIORUN", fail-on-cache-miss: true }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; pip install -q numpy soundfile
-      - name: Mix, encode, technical QC
-        run: |
-          A=platform/e8/mvl
-          V=$(python3 -c "import json;print(json.load(open('$A/sfx.json'))['voice'])"); ls out out/*
-          mkdir -p mix; ffmpeg -v error -y -i out/voice/$V.wav -af "$(python3 -c "import json;print(json.load(open('$A/sfx.json'))['voice_af'])")" -ar 48000 -ac 1 mix/voice.wav
-          cp frames/info.json mix/; ln -s $PWD/out/audio mix/audio
-          python3 $A/tools/mix.py mix $A/sfx.json mix/mix.wav
-          bash $A/tools/finish.sh frames mix/mix.wav film; cp mix/mix.wav.json film/mix-report.json; cp out/audio/audio-sources.json film/
-          cat film/qc.json
-      - name: Seal
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          bash platform/seven/seal.sh film sealed film
-          DATA_BRANCH=seven/e8-mvl-data bash platform/seven/publish-data.sh sealed "eight/mvl/$GITHUB_RUN_ID" "eight mvl film $GITHUB_RUN_ID (sealed)"
-          timeout 1500 bash platform/seven/publish-data.sh sealed "eight/mvl/$GITHUB_RUN_ID" "eight mvl film $GITHUB_RUN_ID (sealed)" || echo "seven-data push failed; the sealed film is on seven/e8-mvl-data"
+        with: { sparse-checkout: platform/e8/mvl }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", path: frames, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null; pip install -q numpy soundfile
+          mkdir -p mix o; ffmpeg -v error -y -i pre/voice.wav -af "$(python3 -c "import json;print(json.load(open('$A/sfx.json'))['voice_af'])")" -ar 48000 -ac 1 mix/voice.wav
+          cp frames/info.json mix/; ln -s $PWD/pre/audio mix/audio
+          python3 $A/tools/mix.py mix $A/sfx.json mix/mix.wav mix
+          bash $A/tools/finish.sh frames mix/mix.wav o; cp mix/mix.wav.json o/mix-report.json; cp pre/audio/audio-sources.json pre/words.json o/
+          for s in voice music fx; do ffmpeg -v error -y -i mix/$s.wav -b:a 128k o/$s.mp3; done
+          for s in 1 8 16 22 27; do ffmpeg -v error -y -ss $s -i o/mvl.mp4 -frames:v 1 -q:v 3 o/key-$s.jpg || true; done
+      - uses: actions/upload-artifact@v4
+        with: { name: mvl-film, path: o, retention-days: 90 }
