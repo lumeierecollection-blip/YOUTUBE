@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-30T02:01:45.859Z",
+  "rebuilt_at": "2026-12-30T02:01:47.942Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -42,9 +42,9 @@
     {
       "key": "ai-tested",
       "agent": "agent-ai-tested",
-      "stage": "started",
-      "status": "running",
-      "at": "2026-12-30T02:01:02.016Z",
+      "stage": "failed",
+      "status": "failed",
+      "at": "2026-12-30T02:01:47.468Z",
       "branch": "preview/ai-tested-gemini-skills-20261230",
       "commit": "fd77b91e",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52659092506#artifacts)",
@@ -54,7 +54,7 @@
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "",
+      "blocker": "script-package schema failed: [{\"instancePath\":\"/blueprint/beats/3/link_from_previous\",\"schemaPath\":\"story-blueprint.schema.json/properties/beats/items/properties/link_from_previous/enum\",\"keyword\":\"enum\",\"params\":{\"allowedValues\":[\"none\",\"cause\",\"consequence\",\"chronology\",\"comparison\",\"contradiction\",\"explanation\",\"discovery\",\"evidence\",\"change_over_time\"]},\"message\":\"must be equal to one of the ",
       "lastOk": "2026-12-30T01:26:46.385Z",
       "run": "run-52659092506-1"
     },

@@ -2,10 +2,11 @@
   "channel": "ai-tested",
   "production_run": "run-52659092506-1",
   "agent": "agent-ai-tested",
-  "stage": "started",
-  "status": "running",
-  "timestamp": "2026-12-30T02:01:02.016Z",
+  "stage": "failed",
+  "status": "failed",
+  "timestamp": "2026-12-30T02:01:47.468Z",
   "branch": "preview/ai-tested-gemini-skills-20261230",
   "commit": "fd77b91e6d6a36b22a3dc323547947b2477921ee",
-  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52659092506#artifacts"
+  "artifact_url": "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52659092506#artifacts",
+  "error": "script-package schema failed: [{\"instancePath\":\"/blueprint/beats/3/link_from_previous\",\"schemaPath\":\"story-blueprint.schema.json/properties/beats/items/properties/link_from_previous/enum\",\"keyword\":\"enum\",\"params\":{\"allowedValues\":[\"none\",\"cause\",\"consequence\",\"chronology\",\"comparison\",\"contradiction\",\"explanation\",\"discovery\",\"evidence\",\"change_over_time\"]},\"message\":\"must be equal to one of the "
 }

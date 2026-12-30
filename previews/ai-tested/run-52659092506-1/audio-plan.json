@@ -1,0 +1,22 @@
+{
+  "provider": "existing Edge TTS route; TTS_PROVIDER=edge; no paid API or account-specific cloud TTS",
+  "voice": "en-US-AndrewNeural",
+  "direction": "clear, natural tech-journalism delivery; no robotic emphasis or exaggerated reveal",
+  "music": {
+    "generator": "platform/production/music.py",
+    "mood": "editorial",
+    "level": 0.18,
+    "third_party_material": "none",
+    "stem": "music.wav"
+  },
+  "sfx": {
+    "status": "not_added",
+    "reason": "The existing fixed-short route has no separate SFX stem; this explanatory diagram has no discrete event that warrants a synthetic hit."
+  },
+  "stems": [
+    "voice-track.mp3",
+    "music.wav",
+    "voice-and-music.mp3"
+  ],
+  "human_review": "pending; do not mark audio verified and do not upload until an actual person listens to the final MP4 and stems"
+}

@@ -1,0 +1,5 @@
+Error: script-package schema failed: [{"instancePath":"/blueprint/beats/3/link_from_previous","schemaPath":"story-blueprint.schema.json/properties/beats/items/properties/link_from_previous/enum","keyword":"enum","params":{"allowedValues":["none","cause","consequence","chronology","comparison","contradiction","explanation","discovery","evidence","change_over_time"]},"message":"must be equal to one of the allowed values"}]
+    at validatePackage (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/ai-tested/gemini-skills-preview.mjs:20:29)
+    at Module.preview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/ai-tested/gemini-skills-preview.mjs:40:3)
+    at preview (file:///home/runner/work/YOUTUBE/YOUTUBE/platform/channels/ai-tested/preview.mjs:44:124)
+    at async file:///home/runner/work/YOUTUBE/YOUTUBE/platform/preview/run.mjs:20:3

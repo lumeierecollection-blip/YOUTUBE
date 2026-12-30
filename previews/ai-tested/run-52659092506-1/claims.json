@@ -1,0 +1,68 @@
+[
+  {
+    "claim_id": "A1",
+    "claim": "Automatic Skills use depends on relevance to the current page and the user's request.",
+    "source_id": "G1",
+    "source_url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+    "published": "2026-12-10",
+    "excerpt": "when they're relevant to the page you're viewing and what you're trying to get done",
+    "confidence": "high",
+    "editorial_status": "documented_not_run",
+    "context": "The public documentation describes the feature; no account-specific live test was performed."
+  },
+  {
+    "claim_id": "A2",
+    "claim": "A user can invoke a skill manually and disable automatic use for an individual skill.",
+    "source_id": "G3",
+    "source_url": "https://support.google.com/chrome/answer/16988996?hl=en&co=GENIE.Platform=Desktop",
+    "published": null,
+    "excerpt": "You can still run that skill yourself at any time by typing slash (/) and the name. To turn off automatic use for a skill: open the skill and turn off Activate during relevant chats.",
+    "confidence": "high",
+    "editorial_status": "documented_not_run",
+    "context": "Documentation fact; no live Chrome interaction is claimed."
+  },
+  {
+    "claim_id": "A3",
+    "claim": "The first selection stage reads a skill's name and description; if it fits, Gemini reads the full SKILL.md instructions.",
+    "source_id": "G2",
+    "source_url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+    "published": "2026-11-17",
+    "excerpt": "For each request, Gemini sees only the name and description of your skills, and uses them to decide whether one fits. If a skill fits, Gemini reads the full SKILL.md file.",
+    "confidence": "high",
+    "editorial_status": "documented_not_run",
+    "context": "Quoted from Chrome Developers documentation."
+  },
+  {
+    "claim_id": "A4",
+    "claim": "Reference files are opened only when the skill instructions call for them.",
+    "source_id": "G2",
+    "source_url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+    "published": "2026-11-17",
+    "excerpt": "Gemini opens a reference file only when the instructions call for it.",
+    "confidence": "high",
+    "editorial_status": "documented_not_run",
+    "context": "Quoted from Chrome Developers documentation."
+  },
+  {
+    "claim_id": "A5",
+    "claim": "The automatic Skills experience is rolling out gradually and may not be available to every user yet.",
+    "source_id": "G3",
+    "source_url": "https://support.google.com/chrome/answer/16988996?hl=en&co=GENIE.Platform=Desktop",
+    "published": null,
+    "excerpt": "Updates to skills in Gemini in Chrome are rolling out over time, so the new experience may not be available to you yet.",
+    "confidence": "high",
+    "editorial_status": "documented_not_run",
+    "context": "No account or regional availability is inferred."
+  },
+  {
+    "claim_id": "I1",
+    "claim": "The description is the first gate, not a guarantee that the skill will run.",
+    "source_id": "G2",
+    "source_url": "https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+    "published": "2026-11-17",
+    "excerpt": "The description is all Gemini sees when it decides whether to use a skill.",
+    "confidence": "high",
+    "editorial_status": "interpretation",
+    "context": "Editorial inference from the documented filter; no selection accuracy, success rate, or performance statistic is claimed."
+  }
+]
