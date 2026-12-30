@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-30T01:14:24.849Z",
+  "rebuilt_at": "2026-12-30T01:15:23.969Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -99,9 +99,9 @@
     {
       "key": "gray-matter",
       "agent": "agent-gray-matter",
-      "stage": "voice_complete",
+      "stage": "render_complete",
       "status": "running",
-      "at": "2026-12-30T01:10:59.528Z",
+      "at": "2026-12-30T01:15:23.298Z",
       "branch": "preview/gray-matter-20261230",
       "commit": "e83dd8dd",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52651962569#artifacts)",
@@ -109,7 +109,7 @@
       "scenes": "",
       "voice": "[voice-preview.mp3](gray-matter/run-52651962569-1/voice-preview.mp3)",
       "script": "[script-draft.md](gray-matter/run-52651962569-1/script-draft.md)",
-      "plan": "",
+      "plan": "[scene-plan.json](gray-matter/run-52651962569-1/scene-plan.json)",
       "qa": "",
       "blocker": "",
       "lastOk": "2026-12-26T09:24:07.591Z",
