@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-30T01:11:30.789Z",
+  "rebuilt_at": "2026-12-30T01:11:45.744Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -156,9 +156,9 @@
     {
       "key": "rival-lines",
       "agent": "agent-rival-lines",
-      "stage": "script_approved",
-      "status": "pending",
-      "at": "2026-12-30T01:11:24.906Z",
+      "stage": "voice_complete",
+      "status": "ok",
+      "at": "2026-12-30T01:11:45.417Z",
       "branch": "preview/rival-lines-20261230",
       "commit": "e83dd8dd",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52651958402#artifacts)",
@@ -169,7 +169,7 @@
       "plan": "",
       "qa": "",
       "blocker": "",
-      "lastOk": "2026-12-19T12:17:16.719Z",
+      "lastOk": "2026-12-30T01:11:45.417Z",
       "run": "run-52651958402-1"
     },
     {
