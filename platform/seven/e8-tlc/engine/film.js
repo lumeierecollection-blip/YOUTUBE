@@ -129,11 +129,11 @@ let vig;function mkVig(){vig=document.createElement('canvas');vig.width=W;vig.he
 function overlay(t){rings(t);
   label('NOT A CRIME',90,300,t,K.jay1+.15,2.55,{f:'AB',fs:52,bg:YEL,fg:INK});
   big('1906',W/2,360,250,t,K.its+.35,K.then-.35);label('SAN FRANCISCO FILM, 1906',90,250,t,2.75,K.its+.2,{fs:32});label('STATE STREET, CHICAGO, c.1910',90,520,t,K.streets-.2,K.then-.25,{fs:32});
-  label('U.S. CITY TRAFFIC DEATHS',90,290,t,K.three-.1,K.cinci-.25,{fs:36,bg:RED,fg:'#fff'});big('3 IN 4',W/2,440,210,t,K.three+.1,K.cinci-.25,{c:'#fff'});label('WERE ON FOOT',360,590,t,K.foot-.15,K.cinci-.25,{fs:46,f:'AB'});
+  label('U.S. TRAFFIC DEATHS, EARLY 1920s',90,290,t,K.three-.1,K.cinci-.25,{fs:36,bg:RED,fg:'#fff'});big('3 IN 4',W/2,440,210,t,K.three+.1,K.cinci-.25,{c:'#fff'});label('WERE ON FOOT',360,590,t,K.foot-.15,K.cinci-.25,{fs:46,f:'AB'});
   if(t>K.cinci-.05&&t<K.wins){const n=Math.round(42000*eio(seg(t,K.cinci+.25,K.t25+.1)));label('CINCINNATI, 1923',90,270,t,K.cinci+.05,K.wins-.35,{fs:36});big(n.toLocaleString('en-US'),W/2,400,190,t,K.cinci+.2,K.wins-.35,{c:PAPER});label('SIGNATURES',378,530,t,K.sign||K.forty+.5,K.wins-.35,{fs:44,f:'AB'});label('MILES AN HOUR',345,G25(t),t,K.t25+.15,K.wins-.12,{fs:46,f:'AB',bg:YEL,fg:INK})}
   label('SAFETY-MONTH CARTOON, 1926',90,260,t,K.fool-.1,K.jw+.1,{fs:32});
   label('LOS ANGELES, 1925',90,300,t,K.by+.35,K.feels-.4,{fs:46,f:'AB'});label('PHOTO: 1922',90,376,t,K.by+.55,K.feels-.4,{fs:26});
-  label('POSTERS, 1937 AND 1926',90,250,t,K.feels+.3,K.was-.05,{fs:30});
+  label('SAFETY ART, 1930s AND 1926',90,250,t,K.feels+.3,K.was-.05,{fs:30});
   captions(t);}
 const G25=()=>1190;
 async function frame(i,sc=1){const t=i/FPS;await setFilm(t);

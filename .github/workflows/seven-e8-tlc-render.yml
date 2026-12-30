@@ -1,0 +1,68 @@
+name: seven-e8-tlc-render
+# Cut-outs, frames, sound and QA for the jaywalking Short. Output is a plain artifact for owner review; nothing is uploaded anywhere.
+# Commit message tags: [prep] = cut-out/film sheets only, [stills] = half-size stills only.
+on:
+  push:
+    branches: [seven/e8-tlc]
+    paths: ['platform/seven/e8-tlc/engine/**','platform/seven/e8-tlc/build.py','platform/seven/e8-tlc/mix.py','platform/seven/e8-tlc/render.trigger','.github/workflows/seven-e8-tlc-render.yml']
+permissions: { contents: read, actions: read }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/download-artifact@v4
+        with: { name: tlc-assets, path: assets, run-id: 52819827307, github-token: "${{ github.token }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q pillow "rembg[cpu]==2.0.67"
+      - run: python platform/seven/e8-tlc/build.py assets built
+      - uses: actions/upload-artifact@v4
+        with: { name: tlc-built, path: built, retention-days: 7, compression-level: 0 }
+      - uses: actions/upload-artifact@v4
+        with: { name: tlc-sheets, path: "built/sheet-*.jpg", retention-days: 30 }
+  render:
+    needs: build
+    if: ${{ !contains(github.event.head_commit.message, '[prep]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { part: [0,1,2,3,4,5,6,7] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/download-artifact@v4
+        with: { name: tlc-built, path: built }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@23 three@0.170.0 >/dev/null
+      - env: { PART: "${{ matrix.part }}", STILLS: "${{ contains(github.event.head_commit.message, '[stills]') }}" }
+        run: |
+          mkdir -p out; export CHROME=$(which google-chrome); F=$((PART*105)); T=$((F+105))
+          if [ "$STILLS" = true ]; then node platform/seven/e8-tlc/engine/render.mjs built out --from $F --to $T --step 9 --stills --scale .5
+          else node platform/seven/e8-tlc/engine/render.mjs built out/part$PART.mp4 --from $F --to $T; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: "tlc-part-${{ matrix.part }}", path: out, retention-days: 3, compression-level: 0 }
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/seven }
+      - uses: actions/download-artifact@v4
+        with: { pattern: tlc-part-*, path: parts, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: tlc-assets, path: assets, run-id: 52819827307, github-token: "${{ github.token }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy pillow faster-whisper "av==15.1.0"
+      - env: { STILLS: "${{ contains(github.event.head_commit.message, '[stills]') }}" }
+        run: |
+          mkdir -p film
+          if [ "$STILLS" = true ]; then
+            ffmpeg -v error -pattern_type glob -i 'parts/*.jpg' -vf "scale=270:480,tile=8x6" film/sheet-%02d.jpg; cp parts/*.jpg film/
+          else
+            for i in 0 1 2 3 4 5 6 7; do echo "file '../parts/part$i.mp4'"; done > film/list.txt
+            ffmpeg -v error -f concat -safe 0 -i film/list.txt -c copy film/video.mp4
+            python platform/seven/e8-tlc/mix.py assets film
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: tlc-film, path: film, retention-days: 90, compression-level: 0 }
