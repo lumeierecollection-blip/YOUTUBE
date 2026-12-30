@@ -97,7 +97,31 @@ export const metadata = {
   privacy_when_uploaded: "private only"
 };
 
-export const researchMarkdown = `# Gemini in Chrome saved Skills — research record\n\nRetrieval: 2026-12-30. Topic check: distinct from the repo's earlier AI letter-count experiment, Uber-crash Short, and ICML prompt-injection draft. This is the user's requested existing topic; no topic substitution.\n\n## Central question\nWhat does Gemini in Chrome inspect before it selects a saved Skill, and does a match guarantee use?\n\n## Verified facts\n- [A1] Google describes automatic Skills as relevant to both the active page and what the user wants to do. [G1][G3]\n- [A2] Users can manually select a Skill with slash/plus and turn automatic use off for an individual Skill. [G3]\n- [A3] Chrome Developers says the first selection stage sees only each Skill's name and description; if one fits, Gemini reads the full SKILL.md. [G2]\n- [A4] Reference files are opened only when the Skill instructions call for them. [G2]\n- [A5] Rollout is gradual; availability is not confirmed for any account or region in this production. [G2][G3]\n- [I1] “First gate, not a guarantee” is an editorial inference from the documented selection process; there is no selection-accuracy or success-rate statistic in this Short. [G2]\n\n## Hook and risks\nChosen hook: “No slash is required: Chrome is rolling out automatic Skills—but Gemini decides when one fits.” The next beat says manual invocation remains available, avoiding the false impression that slash invocation was removed.\nRisk: the feature may not be available to every viewer yet; the rollout qualifier stays in the hook/description.\n\n## Visual opportunities and asset record\nOriginal white-background diagrams only: page + request to relevance gate; manual versus per-skill control; numbered name/description → fit → instructions → references-if-called flow. No screenshots or live account capture. These are code-rendered illustrative graphics, clearly marked “not Chrome UI”; no third-party visual media or external asset licences are used.\n\n## S... [truncated]
+export const researchMarkdown = [
+  "# Gemini in Chrome saved Skills — research record",
+  "",
+  "Retrieved 2026-12-30. The subject is distinct from the earlier AI letter-count experiment, Uber-crash Short, and ICML prompt-injection draft; it continues the already researched topic.",
+  "",
+  "## Central question",
+  "What does Gemini in Chrome inspect before it selects a saved Skill, and does a match guarantee use?",
+  "",
+  "## Verified findings",
+  "- Automatic use is described as relevant to the active page and the user's request; availability is rolling out gradually. [G1][G3]",
+  "- Manual invocation and per-Skill automatic-use controls are documented. [G3]",
+  "- Chrome Developers documents a first gate using the Skill name and description; if it fits, Gemini reads the full SKILL.md. [G2]",
+  "- Reference files are opened only when the Skill instructions call for them. [G2]",
+  "- ‘First gate, not a guarantee’ is an editorial inference. No selection accuracy, activation rate, account availability, or model-performance statistic is claimed. [G2]",
+  "",
+  "## Visual and rights record",
+  "Four original white-background code-rendered diagrams: page/request relevance gate; manual and per-Skill controls; numbered selection flow; conditional references branch. All are labelled as illustrative, not Chrome UI. No screenshots, live capture, or third-party visual assets.",
+  "",
+  "## Sources",
+  "[G1] Google product announcement, 2026-12-10: https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+  "[G2] Chrome for Developers, 2026-11-17, CC BY 4.0 per page: https://developer.chrome.com/blog/skills-in-gemini-in-chrome",
+  "[G3] Google Chrome Help: https://support.google.com/chrome/answer/16988996?hl=en&co=GENIE.Platform=Desktop",
+  "",
+  "No live feature test or private/account-specific result was performed."
+].join("\n");
 
 export const retentionMarkdown = `# Pre-render retention review — AI Tested / Gemini Chrome Skills\n\nTool check: HOOks is not a suitable pre-render predictor for this planned script/visual package; its inspected path requires a rendered video/retention curve. No simulated curve or audience metric is used. This is a qualitative review only.\n\n## Assessment 1 — script and hook\n- Frame-one promise: Chrome automatic Skills are rolling out; the uncertainty is whether one fits.
 - Risk: “No slash is required” could imply manual invocation was removed. The next beat explicitly preserves manual selection and per-skill control.
