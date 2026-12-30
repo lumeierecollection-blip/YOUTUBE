@@ -1,5 +1,5 @@
 name: seven-e8-ait-render
-# AI Tested Short (2026-12-29): real page captures -> film (HyperFrames CLI 0.10.75, GSAP) -> mix -> QC -> sealed to seven-data. No credentials, no upload.
+# AI Tested Short (2026-12-29, re-run 12-31): real page captures -> film (HyperFrames CLI 0.10.75, GSAP) -> mix -> QC -> sealed to seven-data. No credentials, no upload.
 on:
   push:
     branches: [seven/e8-ait]
