@@ -10,6 +10,7 @@ O=bpy.data.objects; sc=bpy.context.scene; BVH=f"{LIB}/bvh"
 rest=Wd.build(LIB,cheap=os.environ.get("CHEAP")=="1")
 man,wom=Actor(O["man"],BVH),Actor(O["woman"],BVH)
 S=dict(s1=0,s3=104,s4=203,s5=258,s6=328,s7=399,s8=480,s9=537,s10=575,s11=626,end=END)   # frame starts, cut on the narration
+if os.environ.get('SHOTS'): S.update(json.load(open(os.environ['SHOTS']))); END=S['end']   # cuts follow the recorded take
 ease=lambda x: (lambda u:u*u*u*(u*(6*u-15)+10))(max(0.,min(1.,x)))
 eo=lambda x: 1-(1-max(0.,min(1.,x)))**3
 ein=lambda x: max(0.,min(1.,x))**2.2
@@ -154,7 +155,7 @@ def setup(f):
         aim(ko,Wd.deck(1.,t,1.,-1.6,2.4),meet+V(0,-.2,.2)); kl.energy=14
     elif f<S['s6']:    # S5: eighteen men took the number; nine called
         k=f-S['s5']; u=k/(S['s6']-S['s5']); vis(False,True); stand_w(f,t,smile=.2); c18.show(True); c18.upd(f,t)
-        e=eo(u); dv=ein((f-321)/9.); camset(V(lerp(1.5,-.5,e),lerp(-3.4,-6.2,e),lerp(2.5,8.6,e))+h+V(2.5*dv,2*dv,-1.5*dv),V(0,lerp(5.0,9.6,e),lerp(.9,.1,e))+V(1.5*dv,0,-4*dv),lerp(30,31,e),roll=.03*math.sin(t)-.1*dv)
+        e=eo(u); dv=ein((f-(S['s6']-7))/9.); camset(V(lerp(1.5,-.5,e),lerp(-3.4,-6.2,e),lerp(2.5,8.6,e))+h+V(2.5*dv,2*dv,-1.5*dv),V(0,lerp(5.0,9.6,e),lerp(.9,.1,e))+V(1.5*dv,0,-4*dv),lerp(30,31,e),roll=.03*math.sin(t)-.1*dv)
     elif f<S['s7']:    # S6: down the canyon to the low, solid bridge
         k=f-S['s6']; u=k/(S['s7']-S['s6']); vis(False,False); c16.show(True); c16.upd(f,t); e=eo(u*1.15); m=V(Wd.LOWX,CL,LZ); xx=Wd.LOWX+lerp(-70,-2.6,e)
         camset(V(xx,lerp(Wd.rc(xx),CL-17.5,e**2),LZ+lerp(40,5.6,e))+h,m+V(0,lerp(0,-1.6,e),.3),lerp(24,32,e),roll=lerp(-.16,0,e)); aim(ko,V(Wd.LOWX-9,CL-14,LZ+12),m); kl.size=6; kl.energy=2600*e
@@ -177,7 +178,7 @@ def setup(f):
         k=f-S['s10']; u=k/(S['s11']-S['s10']); vis(True,True); stand_w(f,t,smile=.5,bl=(S['s10']+20,)); stand_m(f,t,fear=.3,smile=.25,bl=(S['s10']+33,),arm={'L':(rail(MY,t,1),1.,(.6,.6,-.7))})
         a=lerp(-.95,-.38,u*.75+.25*ease(u)); R=lerp(4.6,3.9,u); camset(V(R*math.cos(a),R*math.sin(a),lerp(2.3,1.85,u))+h,Wd.deck(0,t,.6,0,1.12),31,focus=R,fstop=5.6)
     else:              # S11: them, or the bridge
-        k=f-S['s11']; vis(True,True); o=ease((f-672)/40.); o2=max(0.,(f-672)/40.); stand_w(f,t,smile=.6,bl=(S['s11']+12,)); stand_m(f,t,fear=.25,smile=.35,bl=(S['s11']+27,),arm={'L':(rail(MY,t,1),1.,(.6,.6,-.7))})
+        k=f-S['s11']; vis(True,True); o=ease((f-(S['end']-41))/40.); o2=max(0.,(f-(S['end']-41))/40.); stand_w(f,t,smile=.6,bl=(S['s11']+12,)); stand_m(f,t,fear=.25,smile=.35,bl=(S['s11']+27,),arm={'L':(rail(MY,t,1),1.,(.6,.6,-.7))})
         R=2.75-.35*ease(k/44); R=math.exp(lerp(math.log(R),math.log(78.),o)); a=lerp(-.06,-.30,o); z=lerp(1.50,9.,o); camset(V(R*math.cos(a),R*math.sin(a),z)+h,Wd.deck(0,t,1.-o,0,1.48).lerp(V(0,0,-13),o),lerp(46,23,ease(o2*1.4)),focus=R,fstop=lerp(2.8,16,o))
         aim(fo,Wd.deck(0,t,1.,3.5,2.6),Wd.deck(0,t,1.,0,1.5)); fl.energy=18*(1-o)
     heart(f); bpy.context.view_layer.update()

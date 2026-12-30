@@ -1,69 +1,89 @@
-# Dopamine Loop "afraid of falling": 3D film rendered with Blender (bpy) on GitHub-hosted runners, frames interleaved over parallel jobs.
-# No secrets except GITHUB_TOKEN (publishing the sealed bundle). No upload to YouTube.
+# Dopamine Loop "afraid of falling": voice -> shot cuts from its words -> 3D film (Blender on hosted runners) -> captions, sound, QC.
+# No upload to YouTube. The finished film is a run artifact.
 name: seven-e8-dl-render
 on:
   push:
     branches: [seven/e8-dl]
     paths: [platform/seven/e8-dl/render.json]
-permissions: { contents: write }
+permissions: { contents: read }
+env: { E: platform/seven/e8-dl }
 jobs:
-  cast:
+  voice:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    outputs: { m: "${{ steps.m.outputs.m }}", frames: "${{ steps.m.outputs.frames }}", jobs: "${{ steps.m.outputs.jobs }}", resx: "${{ steps.m.outputs.resx }}", spp: "${{ steps.m.outputs.spp }}", final: "${{ steps.m.outputs.final }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        id: c
+        with: { path: takes, key: "e8-dl-takes-${{ hashFiles('platform/seven/e8-dl/narration.txt') }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper numpy
+      - if: steps.c.outputs.cache-hit != 'true'
+        env: { VOICES: Sulafat, READS: "3", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_1: "${{ secrets.GEMINI_API_KEY_1 }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", GEMINI_API_KEY_4: "${{ secrets.GEMINI_API_KEY_4 }}" }
+        run: python $E/voice_candidates.py takes
+      - run: python $E/finish.py shots takes pre && cat pre/shots.json
+      - uses: actions/upload-artifact@v4
+        with: { name: pre, path: pre, retention-days: 90 }
+  cast:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs: { m: "${{ steps.m.outputs.m }}", jobs: "${{ steps.m.outputs.jobs }}", resx: "${{ steps.m.outputs.resx }}", spp: "${{ steps.m.outputs.spp }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre }
       - id: m
-        run: python -c "import json;c=json.load(open('platform/seven/e8-dl/render.json'));print('m='+json.dumps(list(range(c['jobs']))));[print(f'{k}={str(c[k]).lower()}') for k in('frames','jobs','resx','spp','final')]" >> "$GITHUB_OUTPUT"
-      - run: bash platform/seven/e8-dl/setup.sh cast && python platform/seven/e8-dl/film/cast.py cast.blend | tail -3
-      - run: python platform/seven/e8-dl/film/film.py cast.blend _lib tr 360 4 0-712 tracks | tail -2
+        run: python -c "import json;c=json.load(open('$E/render.json'));print('m='+json.dumps(list(range(c['jobs']))));[print(f'{k}={c[k]}') for k in('jobs','resx','spp')]" >> "$GITHUB_OUTPUT"
+      - run: bash $E/setup.sh cast && python $E/film/cast.py cast.blend | tail -3
       - uses: actions/upload-artifact@v4
-        with: { name: cast, path: "cast.blend\ntr/tracks.json", retention-days: 3 }
+        with: { name: cast, path: cast.blend, retention-days: 3 }
   frames:
     needs: cast
     runs-on: ubuntu-latest
-    timeout-minutes: 200
-    strategy: { fail-fast: false, matrix: { j: "${{ fromJSON(needs.cast.outputs.m) }}" } }
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { j: "${{ fromJSON(needs.cast.outputs.m) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
-      - run: bash platform/seven/e8-dl/setup.sh
+      - run: bash $E/setup.sh
       - uses: actions/download-artifact@v4
         with: { name: cast }
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre }
       - run: |
-          L=$(python - <<'P'
-          s="${{ needs.cast.outputs.frames }}"; o=[]
-          for q in s.split(","):
-              st=1
-              if ":" in q: q,st=q.split(":")
-              a,b=(q.split("-") if "-" in q else (q,q)); o+=range(int(a),int(b)+1,int(st))
-          print(",".join(map(str,o[${{ matrix.j }}::${{ needs.cast.outputs.jobs }}])))
-          P
-          ); [ -n "$L" ] || exit 0
-          python platform/seven/e8-dl/film/film.py cast.blend _lib out ${{ needs.cast.outputs.resx }} ${{ needs.cast.outputs.spp }} "$L" | grep FRAME
+          L=$(python3 -c "import json;e=json.load(open('pre/shots.json'))['end']-1;print(','.join(map(str,list(range(e))[${{ matrix.j }}::${{ needs.cast.outputs.jobs }}])))")
+          SHOTS=$PWD/pre/shots.json python $E/film/film.py cast.blend _lib out ${{ needs.cast.outputs.resx }} ${{ needs.cast.outputs.spp }} "$L" | grep FRAME
           python -c "
           import glob; from PIL import Image
-          for f in glob.glob('out/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=97,subsampling=0)"
+          for f in glob.glob('out/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=95,subsampling=0)"
       - uses: actions/upload-artifact@v4
-        with: { name: "f-${{ matrix.j }}", path: out/*.jpg, retention-days: 3 }
-  join:
-    needs: [cast, frames]
+        with: { name: "f-${{ matrix.j }}", path: out/*.jpg, retention-days: 7 }
+  finish:
+    needs: [voice, frames]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: all, pattern: "f-*", merge-multiple: true }
       - uses: actions/download-artifact@v4
-        with: { name: cast, path: c }
-      - run: |
-          mkdir -p final; cp c/tr/tracks.json final/; ls all | wc -l; sudo apt-get install -y -qq ffmpeg >/dev/null || (sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null)
-          if [ "${{ needs.cast.outputs.final }}" = true ]; then
-            test "$(ls all | wc -l)" = 713; ffmpeg -v error -framerate 24 -i all/f%04d.jpg -c:v libx264 -crf 11 -preset slow -pix_fmt yuv444p final/picture.mkv
-          else cp all/*.jpg final/; fi
-          du -sh final; bash platform/seven/seal.sh final sealed picture; split -b 45M sealed/picture.tar.enc sealed/picture.tar.enc.part- && rm sealed/picture.tar.enc
-      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", DATA_BRANCH: "${{ needs.cast.outputs.final == 'true' && 'seven-data' || 'seven/e8-dl-previews' }}" }
-        run: bash platform/seven/publish-data.sh sealed "eight/dl/${{ github.run_id }}" "e8 dl picture ${{ github.run_id }} (sealed)"
+        with: { name: pre, path: pre }
+      - name: Captions, sound, encode, technical QC
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null; pip install -q numpy
+          python3 $E/finish.py mix pre
+          n=$(python3 -c "import json;print(json.load(open('pre/shots.json'))['end']-1)"); test "$(ls all | wc -l)" = "$n"
+          mkdir -p o
+          ffmpeg -v error -y -framerate 24 -i all/f%04d.jpg -i pre/mix.wav -vf "scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,ass=pre/captions.ass,format=yuv420p" -af "loudnorm=I=-18:TP=-1.5:LRA=11,aresample=48000" -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 192k -shortest -movflags +faststart o/dl.mp4
+          ffmpeg -v error -y -i o/dl.mp4 -vf "fps=2,scale=216:-2,tile=10x6" -frames:v 1 -q:v 3 o/contact-sheet.jpg
+          for s in 1 6 12 18 25; do ffmpeg -v error -y -ss $s -i o/dl.mp4 -frames:v 1 -q:v 3 o/key-$s.jpg; done
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of json o/dl.mp4 > o/ffprobe.json
+          ffmpeg -hide_banner -nostats -i o/dl.mp4 -vf "blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=0.5" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_|freeze_|I:|Peak:" | tail -20 > o/detect.txt; cat o/detect.txt
+          cp pre/words.json pre/shots.json pre/captions.ass o/; for s in voice_stem music sfx; do ffmpeg -v error -y -i pre/$s.wav -b:a 128k o/$s.mp3; done
+      - uses: actions/upload-artifact@v4
+        with: { name: dl-film, path: o, retention-days: 90 }
