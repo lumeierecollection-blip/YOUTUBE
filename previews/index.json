@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-30T01:13:51.822Z",
+  "rebuilt_at": "2026-12-30T01:13:53.455Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -80,9 +80,9 @@
     {
       "key": "dopamine-loop",
       "agent": "agent-dopamine-loop",
-      "stage": "awaiting_approval",
+      "stage": "finished",
       "status": "ok",
-      "at": "2026-12-30T01:13:51.485Z",
+      "at": "2026-12-30T01:13:53.145Z",
       "branch": "preview/dopamine-loop-20261230",
       "commit": "e83dd8dd",
       "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52651971153#artifacts)",
@@ -93,7 +93,7 @@
       "plan": "[scene-plan.json](dopamine-loop/run-52651971153-1/scene-plan.json)",
       "qa": "[qa-report.json](dopamine-loop/run-52651971153-1/qa-report.json)",
       "blocker": "",
-      "lastOk": "2026-12-30T01:13:51.485Z",
+      "lastOk": "2026-12-30T01:13:53.145Z",
       "run": "run-52651971153-1"
     },
     {
