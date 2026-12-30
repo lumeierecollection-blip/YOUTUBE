@@ -4,7 +4,7 @@ on:
   push:
     branches: [seven/e8-ait]
     paths: ['platform/seven/e8-ait/film/**', 'platform/seven/e8-ait/audio/**', '.github/workflows/seven-e8-ait-render.yml']
-permissions: { contents: write }
+permissions: { contents: read }
 concurrency: { group: seven-e8-ait-render, cancel-in-progress: true }
 env: { HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_SKIP_SKILLS: "1", DO_NOT_TRACK: "1", E: platform/seven/e8-ait }
 jobs:
@@ -33,8 +33,7 @@ jobs:
           (time npx hyperframes render . -o ../raw.mp4 --fps 30 --quality looks) 2>&1 | tail -15
       - run: mkdir -p out && python3 $E/film/mix.py hf cues.json raw.mp4 out/ait.mp4 && python3 $E/film/qc.py out/ait.mp4 out
       - if: always()
-        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: |
-          mkdir -p out; cp cues.json cap/shots/shots.json out/ 2>/dev/null; cp $E/audio/CREDITS.md out/; ls -la out
-          bash platform/seven/seal.sh out sealed film
-          python3 $E/publish-api.py sealed "eight/ait/$GITHUB_RUN_ID" "eight ait film $GITHUB_RUN_ID (sealed)"
+        run: mkdir -p out; cp cues.json cap/shots/shots.json out/ 2>/dev/null; cp $E/audio/CREDITS.md out/; ls -la out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ait-film, path: out, retention-days: 90 }

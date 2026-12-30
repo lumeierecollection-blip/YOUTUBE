@@ -37,7 +37,7 @@ put(PA, C["thr"] - .35, -15, ss=8, d=1.6, fade=.6); put(IM, C["thr"] + .25, -13,
 put(CL, T - .16, -15, d=.12)                                                     # the click that starts it again
 x = v + m + s; pk = np.abs(x).max(); x = np.tanh(x / .9) * .9 if pk > .9 else x
 (hf / "stems/mix.f32").write_bytes(x.astype(np.float32).tobytes()); raw = ["-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", str(hf / "stems/mix.f32")]
-e = subprocess.run(["ffmpeg", "-hide_banner", *raw, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; j = json.loads(e[e.rindex("{"):])
+e = subprocess.run(["ffmpeg", "-hide_banner", *raw, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; j = json.loads(re.findall(r"\{[^{}]*input_i[^{}]*\}", e)[-1])
 af = f"loudnorm=I=-18:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, *raw, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", af, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
 sp = env > db(-30); L = lambda q, k: round(20 * np.log10(rms(q[k]) + 1e-9), 1)
