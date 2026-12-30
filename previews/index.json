@@ -1,5 +1,5 @@
 {
-  "rebuilt_at": "2026-12-30T01:40:35.132Z",
+  "rebuilt_at": "2026-12-30T02:01:45.859Z",
   "channels": [
     {
       "key": "_script-engine",
@@ -42,21 +42,21 @@
     {
       "key": "ai-tested",
       "agent": "agent-ai-tested",
-      "stage": "failed",
-      "status": "failed",
-      "at": "2026-12-30T01:40:34.583Z",
+      "stage": "started",
+      "status": "running",
+      "at": "2026-12-30T02:01:02.016Z",
       "branch": "preview/ai-tested-gemini-skills-20261230",
-      "commit": "116c8f1f",
-      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52656189558#artifacts)",
+      "commit": "fd77b91e",
+      "mp4": "[run artifact](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52659092506#artifacts)",
       "sheet": "",
       "scenes": "",
       "voice": "",
       "script": "",
       "plan": "",
       "qa": "",
-      "blocker": "Invalid or unexpected token",
+      "blocker": "",
       "lastOk": "2026-12-30T01:26:46.385Z",
-      "run": "run-52656189558-1"
+      "run": "run-52659092506-1"
     },
     {
       "key": "court-and-spotlight",
