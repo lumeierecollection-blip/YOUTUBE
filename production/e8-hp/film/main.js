@@ -28,12 +28,12 @@ try {
   const win = (t, a, b, i = .16, o = .14) => ss(a, a + i, t) * (1 - ss(b - o, b, t)), pop = (t, a) => .82 + .18 * outBack((t - a) / .26);
   const E = {
     title: mkEl("pl a", "THIS LINE IS A HEDGE", { fontSize: "92px" }), miles: mkEl("lb", "", { fontSize: "150px" }), indus: mkEl("lb", "INDUS", { fontSize: "44px" }),
-    cheap: mkEl("pl", "CHEAPER SALT", { fontSize: "84px" }), tax: mkEl("pl a", "TAXED SALT", { fontSize: "84px" }), ft: mkEl("pl a", "12 FT", { fontSize: "92px" }),
+    cheap: mkEl("pl", "CHEAPER SALT", { fontSize: "84px" }), tax: mkEl("pl a", "TAXED SALT", { fontSize: "84px" }), ft: mkEl("pl a", "UP TO 12 FT", { fontSize: "84px" }),
     men: mkEl("lb", "", { fontSize: "150px" }), agra: mkEl("lb", "AGRA", { fontSize: "46px" }), bom: mkEl("lb", "BOMBAY", { fontSize: "62px" }), delhi: mkEl("lb", "DELHI", { fontSize: "46px" }),
     hume: mkEl("ph", `<img src="${A.hume.src}" style="width:470px"><p style="font-size:46px">ALLAN OCTAVIAN HUME<i style="font-size:33px">Customs commissioner, 1867–70</i></p>`),
     inc: mkEl("ph", `<div style="position:relative"><img src="${A.inc.src}" style="width:${A.inc.w}px"><svg id="ring" viewBox="0 0 100 100" preserveAspectRatio="none" style="width:${A.inc.w}px;height:100%"></svg></div><p style="font-size:44px">FIRST CONGRESS SESSION<i style="font-size:33px">Bombay, December 1885</i></p>`),
     y47: mkEl("pl", "INDEPENDENCE 1947", { fontSize: "82px" }), y46: mkEl("pl a", "SALT TAX ENDED 1946", { fontSize: "82px" }),
-    eta: mkEl("lb", "ONE RAISED BANK<small>Etawah district, found 1998</small>", { fontSize: "74px" }), note: mkEl("", "ILLUSTRATIVE RECONSTRUCTION"), cap: mkEl("", "")
+    eta: mkEl("lb", "ONE EARTH BANK<small>may be all that's left, found 1998</small>", { fontSize: "74px" }), note: mkEl("", "ILLUSTRATIVE RECONSTRUCTION"), cap: mkEl("", "")
   }; E.note.id = "note"; E.cap.id = "cap"; E.eta.querySelector("small").style.fontSize = "46px";
   await Promise.all([...document.images].map(i => i.decode()));
   const rg = $("ring"), RI = A.inc.ring; rg.innerHTML = `<path d="M ${RI[0] - RI[2]} ${RI[1]} C ${RI[0] - RI[2]} ${RI[1] - RI[3] * 1.4}, ${RI[0] + RI[2] * 1.05} ${RI[1] - RI[3] * 1.3}, ${RI[0] + RI[2]} ${RI[1]} S ${RI[0] - RI[2] * 1.1} ${RI[1] + RI[3] * 1.4}, ${RI[0] - RI[2] * .95} ${RI[1] - RI[3] * .2}" fill="none" stroke="#ffb020" stroke-width="9" vector-effect="non-scaling-stroke" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"/>`; const ringP = rg.firstChild;
@@ -49,7 +49,7 @@ try {
     const L = (lon, lat, u = 0) => map.project(lon, lat, u); let s = "";
     // 1 the line
     show(E.title, 540, 470, t < c.eleven - .05 ? 1 - ss(c.eleven - .2, c.eleven - .05, t) : (t > END - .16 ? ss(END - .16, END - .02, t) : 0), 1);
-    { const n = Math.round(1100 * ss(c.eleven - .05, c.hedge1 + .1, t) / 10) * 10; E.miles.innerHTML = `${n.toLocaleString("en-GB")}+ MILES<small style="font-size:52px">of hedge by 1878</small>`; show(E.miles, 540, 480, win(t, c.eleven - .05, c.tostop - .05), pop(t, c.eleven - .05)); }
+    { const n = Math.round(800 * ss(c.eleven - .05, c.hedge1 + .1, t) / 10) * 10; E.miles.innerHTML = `${n.toLocaleString("en-GB")}+ MILES<small style="font-size:52px">of living hedge by 1878</small>`; show(E.miles, 540, 480, win(t, c.eleven - .05, c.tostop - .05), pop(t, c.eleven - .05)); }
     { const p = L(77.2, 28.65); show(E.delhi, p.x + 18, p.y, win(t, c.eleven + .3, c.tostop, .2), 1, 0, .5); if (win(t, c.eleven + .3, c.tostop) > .01) s += `<circle cx="${p.x}" cy="${p.y}" r="8" fill="#fff7e8" stroke="#201609" stroke-width="3" opacity="${win(t, c.eleven + .3, c.tostop)}"/>`; }
     // 2 ground
     { const p = gr.project(-5.2, 2.05, 13.2); show(E.cheap, clamp(p.x, 330, 720), clamp(p.y - 70, 420, 1100), win(t, c.this1 - .02, c.this2 - .1), pop(t, c.this1)); }

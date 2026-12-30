@@ -1,0 +1,113 @@
+# Hidden Past, the salt hedge. Voice + assets -> frames in 8 parts -> mix, mux, QA. No upload anywhere, no YouTube credentials.
+# The owner approved plain Actions artifacts for this film so it can be reviewed.
+name: e8-hp-render
+on:
+  push:
+    branches: [seven/e8-hp]
+    paths: ["production/e8-hp/render/request.json"]
+permissions: { contents: read }
+concurrency: { group: e8-hp-render }
+env: { D: production/e8-hp }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      frames: ${{ steps.n.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: production/e8-hp
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q faster-whisper "av==15.1.0" pillow requests numpy
+      - uses: actions/cache@v4
+        id: vc
+        with: { path: voice, key: "e8-hp-voice-${{ hashFiles('production/e8-hp/script.json', 'production/e8-hp/render/voice.py') }}" }
+      - name: Narration (Gemini, script text only)
+        if: steps.vc.outputs.cache-hit != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: python $D/render/voice.py voice
+      - name: Assets, fonts, three
+        run: |
+          mkdir npm && (cd npm && npm i --silent three@0.170.0 @fontsource/barlow-condensed@5 @fontsource/newsreader@5)
+          python $D/render/prep.py site npm/node_modules
+      - name: Cue times from the narration
+        id: n
+        run: |
+          dur=$(python -c "import json;d=json.load(open('voice/takes.json'))['dur']+0.7;print(round(round(d*30)/30,4))")
+          python $D/film/build_data.py $D/script.json voice/words.json "$dur" site/data.json
+          echo "frames=$(python -c "print(round($dur*30))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: hp-site, path: site, retention-days: 3, include-hidden-files: true }
+      - uses: actions/upload-artifact@v4
+        with: { name: hp-voice, path: voice, retention-days: 90 }
+  frames:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: true, max-parallel: 8, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: production/e8-hp
+      - uses: actions/download-artifact@v4
+        with: { name: hp-site, path: site }
+      - name: Render every eighth frame
+        run: |
+          npm i --silent playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null
+          cp $D/film/render.mjs ./render.mjs
+          node render.mjs site frames 30 ${{ matrix.part }} ${{ needs.build.outputs.frames }} 8
+      - uses: actions/upload-artifact@v4
+        with: { name: "hp-f-${{ matrix.part }}", path: frames, retention-days: 1, compression-level: 0 }
+  film:
+    needs: [build, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            production/e8-hp
+            platform/longform/v2/audio
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: hp-site, path: site }
+      - uses: actions/download-artifact@v4
+        with: { name: hp-voice, path: voice }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "hp-f-*", path: frames, merge-multiple: true }
+      - name: Sound, mux, review sheets
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy
+          test "$(ls frames | wc -l)" = "${{ needs.build.outputs.frames }}"
+          A=platform/longform/v2/audio; mkdir -p o/keys
+          MUSIC_SS=$(jq -r .music_ss $D/render/request.json) python $D/mix.py site/data.json voice/voice.wav $A/music/MUSIC_DOC_PASSING.mp3 $A/sfx/SFX_PAPER.mp3 $A/sfx/SFX_IMPACT.mp3 mix.wav stems
+          ffmpeg -v error -y -framerate 30 -i frames/f%05d.jpg -i mix.wav -map 0:v -map 1:a -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -c:v libx264 -preset slow -crf 18 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -shortest -movflags +faststart o/hp.mp4
+          ffmpeg -v error -y -i o/hp.mp4 -vf "fps=2,scale=216:-2,tile=10x7" -frames:v 1 -q:v 3 o/contact-sheet.jpg
+          python - <<'P'
+          import json, subprocess
+          D = json.load(open("site/data.json")); c = D["cue"]
+          T = [("00-first", 0), ("01-miles", c["hedge1"] + .25), ("02-dive", c["tostop"] + .2), ("03-salt", c["salt"] + .2), ("04-cheaper", c["this1"] + .5), ("05-taxed", c["heavily"] + .6), ("06-twelve", c["feet"] + .15), ("07-men", c["men"] + .3), ("08-hume", c["allan"] + .4), ("09-inc", c["found"] + .6), ("10-1947", c["ended"] + .5), ("11-gone", c["vanished"] + .6), ("12-last", D["dur"] - .05)]
+          for n, t in T: subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", "o/hp.mp4", "-frames:v", "1", "-q:v", "2", f"o/keys/{n}.jpg"], check=True)
+          P
+          for s in voice music sfx; do ffmpeg -v error -y -i stems/$s.wav -b:a 128k o/$s.mp3; done
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames -of json o/hp.mp4 > o/ffprobe.json
+          ffmpeg -hide_banner -nostats -i o/hp.mp4 -vf "blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=0.4" -af "silencedetect=n=-45dB:d=0.6,ebur128=peak=true" -f null - 2> det.log
+          grep -E "black_|freeze_|silence_|I:|Peak:" det.log | tail -30 > o/detect.txt; cat o/detect.txt
+          sha256sum o/hp.mp4 > o/sha256.txt
+          cp site/data.json site/provenance.json voice/takes.json o/
+      - name: Speech recognition on the final mix
+        run: |
+          pip install -q faster-whisper "av==15.1.0"
+          python -c "from faster_whisper import WhisperModel;s,_=WhisperModel('small.en',device='cpu',compute_type='int8').transcribe('o/hp.mp4');print(' '.join(x.text.strip() for x in s))" | tee o/asr.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: hp-film, path: o, retention-days: 90 }

@@ -1,4 +1,4 @@
-"""Sound for the hedge Short. Foley is synthesised here and placed on the picture's own cue times (data.json); paper and impact are the library's CC0 files; music is Kevin MacLeod (CC BY).
+"""Sound for the hedge Short. Foley is synthesised here and placed on the picture's own cue times (data.json); paper and impact are the library's CC0 files; music is Kevin MacLeod, "On the Passing of Time" (CC BY 3.0).
 mix.py <data.json> <voice> <music> <paper> <impact> <out.wav> <stems-dir>"""
 import sys, json, subprocess, numpy as np, os
 SR = 48000; D = json.load(open(sys.argv[1])); c = D["cue"]; N = int(D["dur"] * SR); rnd = np.random.default_rng(4)
@@ -43,11 +43,11 @@ wd = c["vanished"] + .55 - c["hedge2"] + .1; put(rustle(wd, [(0, .2), (wd * .5, 
 fx = fx[:N]
 v = load(sys.argv[2]); v = np.pad(v, (0, max(0, N - len(v))))[:N]
 m = load(sys.argv[3], float(os.environ.get("MUSIC_SS", "0")), D["dur"] + .1); m = np.pad(m, (0, max(0, N - len(m))))[:N]
-m *= env(N, [(0, .75), (.6, .85), (G0, .85), (G0 + .3, .55), (c["heavily"], .7), (c["guarded"], 1), (c["oneman"], .8), (c["but"] - .1, .6), (c["but"] + .5, 1.15), (c["ended"], 1.35), (c["hedge2"] - .15, 1.1), (c["hedge2"] + .5, .45), (c["vanished"] + .3, .22), (D["dur"], .5)])
+m *= env(N, [(0, .75), (.6, .85), (G0, .85), (G0 + .3, .55), (c["heavily"], .7), (c["guarded"], 1), (c["oneman"], .8), (c["but"] - .1, .6), (c["but"] + .5, 1.05), (c["ended"], 1.15), (c["hedge2"] - .15, 1.1), (c["hedge2"] + .5, .45), (c["vanished"] + .3, .22), (D["dur"], .5)])
 def lufs(x, name):
     p = f"{sys.argv[7]}/{name}.wav"; subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s16le", p], input=(x * .5).astype(np.float32).tobytes(), check=True)
     e = subprocess.run(["ffmpeg", "-nostats", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(e.rsplit("I:", 1)[1].split()[0]) + 6.02
-os.makedirs(sys.argv[7], exist_ok=True); T = dict(voice=-18.5, music=-33.0, sfx=-27.0); out = 0; rep = {}
+os.makedirs(sys.argv[7], exist_ok=True); T = dict(voice=-18.5, music=-27.5, sfx=-27.0); out = 0; rep = {}
 for n_, x in (("voice", v), ("music", m), ("sfx", fx)):
     L = lufs(x, n_); y = x * 10 ** ((T[n_] - L) / 20); rep[n_] = T[n_]; lufs(y, n_); out = out + y
 out = np.tanh(out / .8) * .8 if np.abs(out).max() > .8 else out
