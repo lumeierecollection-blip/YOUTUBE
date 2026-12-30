@@ -4,76 +4,307 @@
   "max_shorts_seconds": 30,
   "channels": [
     {
-      "key": "ai-tested", "name": "AI Tested", "legacy_channel_id": "2", "priority": 1, "agent": "agent-ai-tested",
+      "key": "ai-tested",
+      "name": "AI Tested",
+      "legacy_channel_id": "2",
+      "priority": 1,
+      "agent": "agent-ai-tested",
       "editorial": "AI tools, features, comparisons and real workflows. Demonstrates what a tool does instead of repeating announcements.",
       "visual": "Clean technology journalism on white. Restrained colour. Purple must not dominate.",
-      "foundations": ["remotion", ".agents/skills/terminal-inserts", ".agents/skills/article-highlights", ".agents/skills/motion-graphics"],
-      "voice_direction": "Confident, clear, practical.", "tts_voice": "en-US-AndrewNeural",
-      "formats": ["short"], "claim_categories": ["demonstrated_feature", "documented_not_run", "marketing_claim", "measured_statistic"],
-      "upload": { "status": "configured", "secret_prefix": "CHANNEL_02", "youtube_channel_id": "UCZY_vlCgnK839ZJjhCCWuyg" }
+      "foundations": [
+        "remotion",
+        ".agents/skills/terminal-inserts",
+        ".agents/skills/article-highlights",
+        ".agents/skills/motion-graphics"
+      ],
+      "voice_direction": "Confident, clear, practical.",
+      "tts_voice": "en-US-AndrewNeural",
+      "formats": [
+        "short"
+      ],
+      "claim_categories": [
+        "demonstrated_feature",
+        "documented_not_run",
+        "marketing_claim",
+        "measured_statistic"
+      ],
+      "upload": {
+        "status": "configured",
+        "secret_prefix": "CHANNEL_02",
+        "youtube_channel_id": "UCZY_vlCgnK839ZJjhCCWuyg"
+      }
     },
     {
-      "key": "hidden-past", "name": "Hidden Past", "legacy_channel_id": "1", "priority": 2, "agent": "agent-hidden-past",
+      "key": "hidden-past",
+      "name": "Hidden Past",
+      "legacy_channel_id": "1",
+      "priority": 2,
+      "agent": "agent-hidden-past",
       "editorial": "Evidence-led history: mysteries, forgotten people and events, investigations. Never manufactures mystery where the record is plain.",
       "visual": "VOX-inspired editorial on white or warm archival paper. Archival photographs never move.",
-      "foundations": ["remotion", ".agents/skills/vox-style-treatment"],
-      "voice_direction": "Serious, intriguing, documentary.", "tts_voice": "en-GB-RyanNeural",
-      "formats": ["short"], "claim_categories": ["primary_source", "later_interpretation", "established_fact"],
-      "upload": { "status": "configured", "secret_prefix": "CHANNEL_01", "youtube_channel_id": "UCTUvox63wWPYClFTtq0gUkw" }
+      "foundations": [
+        "remotion",
+        ".agents/skills/vox-style-treatment"
+      ],
+      "voice_direction": "Serious, intriguing, documentary.",
+      "tts_voice": "en-GB-RyanNeural",
+      "formats": [
+        "short"
+      ],
+      "claim_categories": [
+        "primary_source",
+        "later_interpretation",
+        "established_fact"
+      ],
+      "upload": {
+        "status": "configured",
+        "secret_prefix": "CHANNEL_01",
+        "youtube_channel_id": "UCTUvox63wWPYClFTtq0gUkw"
+      }
     },
     {
-      "key": "red-space-facts", "name": "Red Space Facts", "legacy_channel_id": null, "priority": 3, "agent": "agent-red-space-facts",
+      "key": "red-space-facts",
+      "name": "Red Space Facts",
+      "legacy_channel_id": null,
+      "priority": 3,
+      "agent": "agent-red-space-facts",
       "editorial": "Planets, astronomy and what-if questions. Separates observations, models, hypotheticals and artistic interpretation.",
       "visual": "Cinematic, scientifically grounded space. Explanatory graphics default to white; space scenes use space.",
-      "foundations": ["SOLSYS (owner-selected; repository to be confirmed)", "three.js or Blender", "remotion"],
-      "voice_direction": "Curious, immersive, scientifically grounded.", "tts_voice": "en-US-GuyNeural",
-      "formats": ["short"], "claim_categories": ["observation", "scientific_model", "hypothetical", "artistic_interpretation"],
-      "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+      "foundations": [
+        "SOLSYS (owner-selected; repository to be confirmed)",
+        "three.js or Blender",
+        "remotion"
+      ],
+      "voice_direction": "Curious, immersive, scientifically grounded.",
+      "tts_voice": "en-US-GuyNeural",
+      "formats": [
+        "short"
+      ],
+      "claim_categories": [
+        "observation",
+        "scientific_model",
+        "hypothetical",
+        "artistic_interpretation"
+      ],
+      "upload": {
+        "status": "not_configured",
+        "reason": "No YouTube channel or OAuth secret is on record for this channel."
+      }
     },
     {
-      "key": "dopamine-loop", "name": "Dopamine Loop", "legacy_channel_id": null, "priority": 3, "agent": "agent-dopamine-loop",
+      "key": "dopamine-loop",
+      "name": "Dopamine Loop",
+      "legacy_channel_id": null,
+      "priority": 3,
+      "agent": "agent-dopamine-loop",
       "editorial": "The subjective experience of emotion. Picture the emotion, not just the mind. Never diagnoses the viewer.",
       "visual": "Cinematic psychological storytelling; expressive Rive characters where they help. Not a cartoon channel.",
-      "foundations": ["rive", "remotion"],
-      "voice_direction": "Empathetic, thoughtful.", "tts_voice": "en-US-EmmaNeural",
-      "formats": ["short"], "claim_categories": ["established_fact", "hypothesis", "interpretation"],
-      "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+      "foundations": [
+        "rive",
+        "remotion"
+      ],
+      "voice_direction": "Empathetic, thoughtful.",
+      "tts_voice": "en-US-EmmaNeural",
+      "formats": [
+        "short"
+      ],
+      "claim_categories": [
+        "established_fact",
+        "hypothesis",
+        "interpretation"
+      ],
+      "upload": {
+        "status": "not_configured",
+        "reason": "No YouTube channel or OAuth secret is on record for this channel."
+      }
     },
     {
-      "key": "gray-matter", "name": "Gray Matter", "legacy_channel_id": null, "priority": 3, "agent": "agent-gray-matter",
+      "key": "gray-matter",
+      "name": "Gray Matter",
+      "legacy_channel_id": null,
+      "priority": 3,
+      "agent": "agent-gray-matter",
       "editorial": "What happens inside the brain during everyday experience. Separates correlation from causation.",
       "visual": "Scientifically grounded, labelled anatomy and processes. Every structure is named on screen.",
-      "foundations": ["https://github.com/Garinmckayl/anima", "remotion"],
-      "voice_direction": "Clear, educational, accessible.", "tts_voice": "en-US-JennyNeural",
-      "formats": ["short"], "claim_categories": ["established_fact", "correlation", "causation", "hypothesis"],
-      "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+      "foundations": [
+        "https://github.com/Garinmckayl/anima",
+        "remotion"
+      ],
+      "voice_direction": "Clear, educational, accessible.",
+      "tts_voice": "en-US-JennyNeural",
+      "formats": [
+        "short"
+      ],
+      "claim_categories": [
+        "established_fact",
+        "correlation",
+        "causation",
+        "hypothesis"
+      ],
+      "upload": {
+        "status": "not_configured",
+        "reason": "No YouTube channel or OAuth secret is on record for this channel."
+      }
     },
     {
-      "key": "rival-lines", "name": "Rival Lines", "legacy_channel_id": "4", "priority": 3, "agent": "agent-rival-lines",
+      "key": "rival-lines",
+      "name": "Rival Lines",
+      "legacy_channel_id": "4",
+      "priority": 3,
+      "agent": "agent-rival-lines",
       "editorial": "Football first. Player documentaries, and match analysis of genuinely significant games with a clear thesis.",
       "visual": "Premium sports documentary and tactical broadcast graphics. Never cartoonish.",
-      "foundations": ["https://github.com/andrewRowlinson/mplsoccer", "https://github.com/haidrrrry/claude-remotion-skill", "remotion"],
-      "voice_direction": "Energetic when earned, professional.", "tts_voice": "en-US-AriaNeural",
-      "formats": ["player_documentary", "match_analysis"], "claim_categories": ["measured_statistic", "estimate_from_video", "established_fact"],
-      "upload": { "status": "configured", "secret_prefix": "CHANNEL_04" }
+      "foundations": [
+        "https://github.com/andrewRowlinson/mplsoccer",
+        "https://github.com/haidrrrry/claude-remotion-skill",
+        "remotion"
+      ],
+      "voice_direction": "Energetic when earned, professional.",
+      "tts_voice": "en-US-AriaNeural",
+      "formats": [
+        "player_documentary",
+        "match_analysis"
+      ],
+      "claim_categories": [
+        "measured_statistic",
+        "estimate_from_video",
+        "established_fact"
+      ],
+      "upload": {
+        "status": "configured",
+        "secret_prefix": "CHANNEL_04"
+      }
     },
     {
-      "key": "court-and-spotlight", "name": "Court & Spotlight", "legacy_channel_id": "3", "priority": 3, "agent": "agent-court-and-spotlight",
+      "key": "court-and-spotlight",
+      "name": "Court & Spotlight",
+      "legacy_channel_id": "3",
+      "priority": 3,
+      "agent": "agent-court-and-spotlight",
       "editorial": "Celebrity and pop culture in three selectable formats: investigation, entertainment magazine, VOX-style explainer.",
       "visual": "Format decides: evidence-panel documentary, glossy magazine, or explanatory graphics.",
-      "foundations": ["https://github.com/GovinduSasanka/opus-motion-library", "https://github.com/haidrrrry/claude-remotion-skill", "https://github.com/remotion-dev/skills", "remotion"],
-      "voice_direction": "Follows the format: serious, energetic or analytical.", "tts_voice": "en-US-GuyNeural",
-      "formats": ["investigation", "entertainment_magazine", "vox_explainer"], "claim_categories": ["allegation", "charge", "conviction", "proven_fact", "disputed_claim", "public_statement", "speculation", "award_won", "nomination"],
-      "upload": { "status": "configured", "secret_prefix": "CHANNEL_03" }
+      "foundations": [
+        "https://github.com/GovinduSasanka/opus-motion-library",
+        "https://github.com/haidrrrry/claude-remotion-skill",
+        "https://github.com/remotion-dev/skills",
+        "remotion"
+      ],
+      "voice_direction": "Follows the format: serious, energetic or analytical.",
+      "tts_voice": "en-US-GuyNeural",
+      "formats": [
+        "investigation",
+        "entertainment_magazine",
+        "vox_explainer"
+      ],
+      "claim_categories": [
+        "allegation",
+        "charge",
+        "conviction",
+        "proven_fact",
+        "disputed_claim",
+        "public_statement",
+        "speculation",
+        "award_won",
+        "nomination"
+      ],
+      "upload": {
+        "status": "configured",
+        "secret_prefix": "CHANNEL_03"
+      }
     },
     {
-      "key": "world-view", "name": "World View", "legacy_channel_id": null, "priority": 3, "agent": "agent-world-view",
+      "key": "world-view",
+      "name": "World View",
+      "legacy_channel_id": null,
+      "priority": 3,
+      "agent": "agent-world-view",
       "editorial": "Serious, neutral geopolitics and political history. Attributes contested interpretations and never treats a group as one political entity.",
       "visual": "VOX-inspired visual journalism with realistic maps. Six scene directions.",
-      "foundations": ["https://github.com/bouclem/OpenAnimateMyMaps", "https://github.com/Cele-san/vox-style-animation", "https://github.com/iart-ai/map-animation-skills", "https://github.com/GovinduSasanka/opus-motion-library", "remotion"],
-      "voice_direction": "Measured, authoritative, globally informed.", "tts_voice": "en-GB-SoniaNeural",
-      "formats": ["short"], "claim_categories": ["established_fact", "historical_interpretation", "allegation", "political_claim", "propaganda", "public_opinion", "documented_policy", "scholarly_disagreement", "speculation"],
-      "upload": { "status": "not_configured", "reason": "No YouTube channel or OAuth secret is on record for this channel." }
+      "foundations": [
+        "https://github.com/bouclem/OpenAnimateMyMaps",
+        "https://github.com/Cele-san/vox-style-animation",
+        "https://github.com/iart-ai/map-animation-skills",
+        "https://github.com/GovinduSasanka/opus-motion-library",
+        "remotion"
+      ],
+      "voice_direction": "Measured, authoritative, globally informed.",
+      "tts_voice": "en-GB-SoniaNeural",
+      "formats": [
+        "short"
+      ],
+      "claim_categories": [
+        "established_fact",
+        "historical_interpretation",
+        "allegation",
+        "political_claim",
+        "propaganda",
+        "public_opinion",
+        "documented_policy",
+        "scholarly_disagreement",
+        "speculation"
+      ],
+      "upload": {
+        "status": "not_configured",
+        "reason": "No YouTube channel or OAuth secret is on record for this channel."
+      }
+    },
+    {
+      "key": "the-last-clause",
+      "name": "The Last Clause",
+      "legacy_channel_id": null,
+      "priority": 3,
+      "agent": "agent-the-last-clause",
+      "editorial": "Provocative cultural, social and behavioural documentary topics inspired by the Moon reference research. Evidence-led, no diagnosis, no manufactured mystery.",
+      "visual": "Vox-inspired documentary storytelling with meaningful camera movement, real contextual imagery and restrained editorial graphics; no generic slideshow.",
+      "foundations": [
+        ".agents/skills/vox-style-treatment",
+        ".agents/skills/motion-graphics",
+        "remotion"
+      ],
+      "voice_direction": "Measured, thoughtful documentary narration; no fearmongering.",
+      "tts_voice": "en-GB-SoniaNeural",
+      "formats": [
+        "short"
+      ],
+      "claim_categories": [
+        "established_fact",
+        "research_finding",
+        "interpretation",
+        "uncertainty"
+      ],
+      "upload": {
+        "status": "not_configured",
+        "reason": "No confirmed YouTube channel mapping or upload credentials; the owner-imposed hold remains in force."
+      }
+    },
+    {
+      "key": "marvel",
+      "name": "Marvel",
+      "legacy_channel_id": null,
+      "priority": 3,
+      "agent": "agent-marvel",
+      "editorial": "Marvel film commentary and character/storyline analysis grounded in official announcements and released material; distinguish fact from interpretation and rumor.",
+      "visual": "Vox-inspired film documentary with original cinematic timelines and motion graphics; use only official or clearly licensed relevant imagery, never cosplay or fan costumes.",
+      "foundations": [
+        ".agents/skills/motion-graphics",
+        ".agents/skills/vox-style-treatment",
+        "remotion"
+      ],
+      "voice_direction": "Natural, clear documentary narration.",
+      "tts_voice": "en-US-AndrewNeural",
+      "formats": [
+        "short"
+      ],
+      "claim_categories": [
+        "official_announcement",
+        "film_fact",
+        "interpretation",
+        "rumour"
+      ],
+      "upload": {
+        "status": "not_configured",
+        "reason": "No confirmed YouTube channel mapping or private-upload credentials are on record."
+      }
     }
   ]
 }
