@@ -1,0 +1,657 @@
+[
+ {
+  "t": 3.26,
+  "sound": "marker",
+  "why": "01-price: highlighter on 'feb'"
+ },
+ {
+  "t": 7.94,
+  "sound": "marker",
+  "why": "01-price: highlighter on 'free'"
+ },
+ {
+  "t": 15.18,
+  "sound": "tick",
+  "why": "01-price: counter"
+ },
+ {
+  "t": 20.77,
+  "sound": "whoosh",
+  "why": "02-suit: scene transition (push)"
+ },
+ {
+  "t": 22.04,
+  "sound": "marker",
+  "why": "02-suit: highlighter on 'name'"
+ },
+ {
+  "t": 26.61,
+  "sound": "whoosh",
+  "why": "03-court: scene transition (zoom)"
+ },
+ {
+  "t": 35.0,
+  "sound": "thud",
+  "why": "03-court: stamp 'not really the question' lands"
+ },
+ {
+  "t": 35.47,
+  "sound": "whoosh",
+  "why": "04-paragraph: scene transition (up)"
+ },
+ {
+  "t": 36.56,
+  "sound": "marker",
+  "why": "04-paragraph: highlighter on 'prem'"
+ },
+ {
+  "t": 38.96,
+  "sound": "impact",
+  "why": "04: the words Arbitration clause stamp onto the contract (the one impact)"
+ },
+ {
+  "t": 38.96,
+  "sound": "thud",
+  "why": "04-paragraph: stamp 'Arbitration clause' lands"
+ },
+ {
+  "t": 40.47,
+  "sound": "whoosh",
+  "why": "05-promise: scene transition (wipe)"
+ },
+ {
+  "t": 50.87,
+  "sound": "whoosh",
+  "why": "06-roads: scene transition (push)"
+ },
+ {
+  "t": 70.77,
+  "sound": "whoosh",
+  "why": "07-trade: scene transition (up)"
+ },
+ {
+  "t": 74.83,
+  "sound": "paper",
+  "why": "07-trade: page or print drops in"
+ },
+ {
+  "t": 75.77,
+  "sound": "paper",
+  "why": "07-trade: page or print drops in"
+ },
+ {
+  "t": 76.79,
+  "sound": "whoosh",
+  "why": "08-noclass: scene transition (push)"
+ },
+ {
+  "t": 76.95,
+  "sound": "paper",
+  "why": "07-trade: page or print drops in"
+ },
+ {
+  "t": 81.34,
+  "sound": "marker",
+  "why": "08-noclass: highlighter on 'nc'"
+ },
+ {
+  "t": 83.76,
+  "sound": "thud",
+  "why": "08-noclass: stamp 'No class cases' lands"
+ },
+ {
+  "t": 85.21,
+  "sound": "whoosh",
+  "why": "09-alone: scene transition (zoom)"
+ },
+ {
+  "t": 87.85,
+  "sound": "whoosh",
+  "why": "10-know: scene transition (wipe)"
+ },
+ {
+  "t": 95.16,
+  "sound": "tick",
+  "why": "10-know: counter"
+ },
+ {
+  "t": 102.18,
+  "sound": "whoosh",
+  "why": "11-century: scene transition (push)"
+ },
+ {
+  "t": 104.38,
+  "sound": "paper",
+  "why": "11-century: page or print drops in"
+ },
+ {
+  "t": 106.06,
+  "sound": "paper",
+  "why": "11-century: page or print drops in"
+ },
+ {
+  "t": 109.34,
+  "sound": "whoosh",
+  "why": "12-refuse: scene transition (up)"
+ },
+ {
+  "t": 121.18,
+  "sound": "whoosh",
+  "why": "13-act: scene transition (push)"
+ },
+ {
+  "t": 126.35,
+  "sound": "thud",
+  "why": "13-act: stamp 'Federal Arbitration Act' lands"
+ },
+ {
+  "t": 133.81,
+  "sound": "marker",
+  "why": "13-act: highlighter on 'valid'"
+ },
+ {
+  "t": 138.93,
+  "sound": "marker",
+  "why": "13-act: highlighter on 'exempt'"
+ },
+ {
+  "t": 144.66,
+  "sound": "whoosh",
+  "why": "14-walsh: scene transition (zoom)"
+ },
+ {
+  "t": 153.09,
+  "sound": "marker",
+  "why": "14-walsh: highlighter on 'tol'"
+ },
+ {
+  "t": 156.05,
+  "sound": "whoosh",
+  "why": "15-broad: scene transition (push)"
+ },
+ {
+  "t": 166.29,
+  "sound": "whoosh",
+  "why": "16-seven: scene transition (wipe)"
+ },
+ {
+  "t": 168.72,
+  "sound": "marker",
+  "why": "16-seven: highlighter on 'seven'"
+ },
+ {
+  "t": 184.43,
+  "sound": "whoosh",
+  "why": "17-oconnor: scene transition (push)"
+ },
+ {
+  "t": 192.75,
+  "sound": "whoosh",
+  "why": "18-gilmer: scene transition (up)"
+ },
+ {
+  "t": 197.28,
+  "sound": "marker",
+  "why": "18-gilmer: highlighter on 'age'"
+ },
+ {
+  "t": 197.28,
+  "sound": "thud",
+  "why": "18-gilmer: stamp 'age 62' lands"
+ },
+ {
+  "t": 205.56,
+  "sound": "marker",
+  "why": "18-gilmer: highlighter on 'reg'"
+ },
+ {
+  "t": 207.82,
+  "sound": "thud",
+  "why": "18-gilmer: stamp 'clause inside' lands"
+ },
+ {
+  "t": 209.33,
+  "sound": "whoosh",
+  "why": "19-held: scene transition (zoom)"
+ },
+ {
+  "t": 214.36,
+  "sound": "marker",
+  "why": "19-held: highlighter on 'ineq'"
+ },
+ {
+  "t": 221.6,
+  "sound": "whoosh",
+  "why": "20-back: scene transition (wipe)"
+ },
+ {
+  "t": 221.87,
+  "sound": "tick",
+  "why": "20-back: counter"
+ },
+ {
+  "t": 225.22,
+  "sound": "whoosh",
+  "why": "21-generous: scene transition (push)"
+ },
+ {
+  "t": 238.31,
+  "sound": "marker",
+  "why": "21-generous: highlighter on 'prem'"
+ },
+ {
+  "t": 238.31,
+  "sound": "tick",
+  "why": "21-generous: counter"
+ },
+ {
+  "t": 242.76,
+  "sound": "whoosh",
+  "why": "22-better: scene transition (up)"
+ },
+ {
+  "t": 245.97,
+  "sound": "thud",
+  "why": "22-better: stamp 'Trial court: better off' lands"
+ },
+ {
+  "t": 250.37,
+  "sound": "thud",
+  "why": "22-better: stamp 'Struck down anyway' lands"
+ },
+ {
+  "t": 258.24,
+  "sound": "whoosh",
+  "why": "23-vote: scene transition (zoom)"
+ },
+ {
+  "t": 265.81,
+  "sound": "marker",
+  "why": "23-vote: highlighter on 'sac'"
+ },
+ {
+  "t": 270.35,
+  "sound": "marker",
+  "why": "23-vote: highlighter on 'risk'"
+ },
+ {
+  "t": 272.32,
+  "sound": "whoosh",
+  "why": "24-override: scene transition (wipe)"
+ },
+ {
+  "t": 272.74,
+  "sound": "paper",
+  "why": "24-override: page or print drops in"
+ },
+ {
+  "t": 276.05,
+  "sound": "whoosh",
+  "why": "25-breyer: scene transition (push)"
+ },
+ {
+  "t": 279.79,
+  "sound": "marker",
+  "why": "25-breyer: highlighter on 'what'"
+ },
+ {
+  "t": 288.05,
+  "sound": "marker",
+  "why": "25-breyer: highlighter on 'lun'"
+ },
+ {
+  "t": 292.43,
+  "sound": "whoosh",
+  "why": "26-sharper: scene transition (wipe)"
+ },
+ {
+  "t": 305.79,
+  "sound": "whoosh",
+  "why": "27-cost: scene transition (up)"
+ },
+ {
+  "t": 318.14,
+  "sound": "tick",
+  "why": "27-cost: counter"
+ },
+ {
+  "t": 321.39,
+  "sound": "whoosh",
+  "why": "28-share: scene transition (push)"
+ },
+ {
+  "t": 326.34,
+  "sound": "thud",
+  "why": "28-share: stamp 'The contract forbade it' lands"
+ },
+ {
+  "t": 327.57,
+  "sound": "whoosh",
+  "why": "29-path: scene transition (zoom)"
+ },
+ {
+  "t": 329.92,
+  "sound": "thud",
+  "why": "29-path: stamp 'Enforced, 5 to 3' lands"
+ },
+ {
+  "t": 334.62,
+  "sound": "marker",
+  "why": "29-path: highlighter on 'path'"
+ },
+ {
+  "t": 339.83,
+  "sound": "whoosh",
+  "why": "30-kagan: scene transition (push)"
+ },
+ {
+  "t": 343.52,
+  "sound": "marker",
+  "why": "30-kagan: highlighter on 'bad'"
+ },
+ {
+  "t": 346.59,
+  "sound": "whoosh",
+  "why": "31-work: scene transition (wipe)"
+ },
+ {
+  "t": 354.97,
+  "sound": "whoosh",
+  "why": "32-200k: scene transition (up)"
+ },
+ {
+  "t": 359.78,
+  "sound": "tick",
+  "why": "32-200k: counter"
+ },
+ {
+  "t": 360.51,
+  "sound": "marker",
+  "why": "32-200k: highlighter on 'two'"
+ },
+ {
+  "t": 361.92,
+  "sound": "tick",
+  "why": "32-200k: counter"
+ },
+ {
+  "t": 367.21,
+  "sound": "whoosh",
+  "why": "33-gorsuch: scene transition (push)"
+ },
+ {
+  "t": 369.6,
+  "sound": "marker",
+  "why": "33-gorsuch: highlighter on 'q'"
+ },
+ {
+  "t": 375.86,
+  "sound": "thud",
+  "why": "33-gorsuch: stamp '5 to 4: enforce them' lands"
+ },
+ {
+  "t": 377.95,
+  "sound": "whoosh",
+  "why": "34-growth: scene transition (zoom)"
+ },
+ {
+  "t": 383.82,
+  "sound": "tick",
+  "why": "34-growth: counter"
+ },
+ {
+  "t": 390.24,
+  "sound": "tick",
+  "why": "34-growth: counter"
+ },
+ {
+  "t": 390.52,
+  "sound": "thud",
+  "why": "34-growth: stamp 'estimate' lands"
+ },
+ {
+  "t": 393.07,
+  "sound": "whoosh",
+  "why": "35-door: scene transition (wipe)"
+ },
+ {
+  "t": 402.08,
+  "sound": "thud",
+  "why": "35-door: stamp '2015 study' lands"
+ },
+ {
+  "t": 407.11,
+  "sound": "whoosh",
+  "why": "36-filings: scene transition (push)"
+ },
+ {
+  "t": 412.22,
+  "sound": "tick",
+  "why": "36-filings: counter"
+ },
+ {
+  "t": 423.65,
+  "sound": "whoosh",
+  "why": "37-decided: scene transition (up)"
+ },
+ {
+  "t": 429.7,
+  "sound": "tick",
+  "why": "37-decided: counter"
+ },
+ {
+  "t": 435.18,
+  "sound": "tick",
+  "why": "37-decided: counter"
+ },
+ {
+  "t": 439.63,
+  "sound": "whoosh",
+  "why": "38-doc32: scene transition (zoom)"
+ },
+ {
+  "t": 440.1,
+  "sound": "marker",
+  "why": "38-doc32: highlighter on 'c32'"
+ },
+ {
+  "t": 440.7,
+  "sound": "marker",
+  "why": "38-doc32: highlighter on 'amt'"
+ },
+ {
+  "t": 440.86,
+  "sound": "marker",
+  "why": "38-doc32: highlighter on 'co'"
+ },
+ {
+  "t": 442.22,
+  "sound": "tick",
+  "why": "38-doc32: counter"
+ },
+ {
+  "t": 450.27,
+  "sound": "whoosh",
+  "why": "39-class: scene transition (wipe)"
+ },
+ {
+  "t": 455.26,
+  "sound": "tick",
+  "why": "39-class: counter"
+ },
+ {
+  "t": 468.05,
+  "sound": "whoosh",
+  "why": "40-unfair: scene transition (push)"
+ },
+ {
+  "t": 475.47,
+  "sound": "whoosh",
+  "why": "41-messy: scene transition (up)"
+ },
+ {
+  "t": 481.08,
+  "sound": "tick",
+  "why": "41-messy: counter"
+ },
+ {
+  "t": 488.66,
+  "sound": "tick",
+  "why": "41-messy: counter"
+ },
+ {
+  "t": 489.93,
+  "sound": "whoosh",
+  "why": "42-fast: scene transition (push)"
+ },
+ {
+  "t": 492.16,
+  "sound": "tick",
+  "why": "42-fast: counter"
+ },
+ {
+  "t": 496.24,
+  "sound": "tick",
+  "why": "42-fast: counter"
+ },
+ {
+  "t": 497.41,
+  "sound": "whoosh",
+  "why": "43-critics: scene transition (up)"
+ },
+ {
+  "t": 510.49,
+  "sound": "whoosh",
+  "why": "44-volume: scene transition (zoom)"
+ },
+ {
+  "t": 510.76,
+  "sound": "thud",
+  "why": "44-volume: stamp 'still disputed' lands"
+ },
+ {
+  "t": 519.03,
+  "sound": "whoosh",
+  "why": "45-rule: scene transition (wipe)"
+ },
+ {
+  "t": 524.0,
+  "sound": "marker",
+  "why": "45-rule: highlighter on 'sum'"
+ },
+ {
+  "t": 531.9,
+  "sound": "thud",
+  "why": "45-rule: stamp 'lasted only months' lands"
+ },
+ {
+  "t": 533.81,
+  "sound": "whoosh",
+  "why": "46-senate: scene transition (push)"
+ },
+ {
+  "t": 544.73,
+  "sound": "whoosh",
+  "why": "47-signed: scene transition (up)"
+ },
+ {
+  "t": 550.54,
+  "sound": "marker",
+  "why": "47-signed: highlighter on 'nf'"
+ },
+ {
+  "t": 551.72,
+  "sound": "thud",
+  "why": "47-signed: stamp 'Repealed' lands"
+ },
+ {
+  "t": 553.57,
+  "sound": "whoosh",
+  "why": "48-unexpected: scene transition (zoom)"
+ },
+ {
+  "t": 572.17,
+  "sound": "whoosh",
+  "why": "49-couriers: scene transition (push)"
+ },
+ {
+  "t": 586.4,
+  "sound": "tick",
+  "why": "49-couriers: counter"
+ },
+ {
+  "t": 588.69,
+  "sound": "whoosh",
+  "why": "50-alsup: scene transition (wipe)"
+ },
+ {
+  "t": 593.3,
+  "sound": "thud",
+  "why": "50-alsup: stamp '5,010 ordered to arbitration' lands"
+ },
+ {
+  "t": 597.1,
+  "sound": "marker",
+  "why": "50-alsup: highlighter on 'hyp'"
+ },
+ {
+  "t": 600.55,
+  "sound": "whoosh",
+  "why": "51-2022: scene transition (up)"
+ },
+ {
+  "t": 603.04,
+  "sound": "thud",
+  "why": "51-2022: stamp 'One exception' lands"
+ },
+ {
+  "t": 608.26,
+  "sound": "marker",
+  "why": "51-2022: highlighter on 'el'"
+ },
+ {
+  "t": 611.91,
+  "sound": "whoosh",
+  "why": "52-rest: scene transition (push)"
+ },
+ {
+  "t": 618.92,
+  "sound": "whoosh",
+  "why": "53-gained: scene transition (wipe)"
+ },
+ {
+  "t": 636.68,
+  "sound": "whoosh",
+  "why": "54-exposed: scene transition (up)"
+ },
+ {
+  "t": 643.37,
+  "sound": "tick",
+  "why": "54-exposed: counter"
+ },
+ {
+  "t": 646.07,
+  "sound": "whoosh",
+  "why": "55-there: scene transition (zoom)"
+ },
+ {
+  "t": 650.95,
+  "sound": "marker",
+  "why": "55-there: highlighter on 'prem'"
+ },
+ {
+  "t": 653.62,
+  "sound": "whoosh",
+  "why": "56-look: scene transition (push)"
+ },
+ {
+  "t": 661.39,
+  "sound": "marker",
+  "why": "56-look: highlighter on 'opt'"
+ },
+ {
+  "t": 666.2,
+  "sound": "whoosh",
+  "why": "57-end: scene transition (wipe)"
+ }
+]
