@@ -13,9 +13,9 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "platform/daily\nplatform/seven/hf-library/tools" }
+        with: { sparse-checkout: platform/daily }
       - uses: actions/checkout@v4
-        with: { ref: seven/e8-rl, path: e8, sparse-checkout: platform/seven/e8-rl }
+        with: { ref: seven/e8-rl, path: e8, sparse-checkout: "platform/seven/e8-rl\nplatform/seven/hf-library/tools" }
       - uses: actions/download-artifact@v4
         with: { name: rl-film, path: approved, run-id: 52843475230, github-token: "${{ github.token }}" }
       - uses: actions/setup-python@v5
@@ -33,11 +33,8 @@ jobs:
       - name: Assets, built by the approved code and by the template
         run: |
           mkdir -p work/old/fonts work/new/fonts work/out work/rec
-          (cd e8 && ../work/v2/bin/python - <<'P'
-          import pathlib, shutil
-          shutil.copytree("../platform/seven/hf-library/tools", "platform/seven/hf-library/tools", dirs_exist_ok=True)
-          P
-          ../work/v2/bin/python platform/seven/e8-rl/assets.py ../work/old ../work/rec/old)
+          mkdir -p platform/seven/hf-library && cp -r e8/platform/seven/hf-library/tools platform/seven/hf-library/
+          (cd e8 && ../work/v2/bin/python platform/seven/e8-rl/assets.py ../work/old ../work/rec/old)
           work/v2/bin/python $E/assets.py $T work/new work/rec/new
           cp approved/words.json work/old/; cp approved/words.json work/new/
           cp e8/platform/seven/e8-rl/film/* work/old/; cp $E/film/* work/new/
