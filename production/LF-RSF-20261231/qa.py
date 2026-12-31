@@ -7,6 +7,8 @@ import subprocess
 import sys
 import difflib
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import film
 
@@ -47,6 +49,22 @@ try:
     asr = dict(script_words=len(a), heard_words=len(b), matched=matched, ratio=round(matched / len(a), 4), differences=diffs)
 except Exception as e:  # noqa: BLE001
     asr = dict(error=str(e))
+
+# slideshow checks (same measure as longform/shared/tools/qa.py): 160x90 grey at 2 samples a second
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", mp4, "-vf", "fps=2,scale=160:90,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+frames = np.frombuffer(raw, np.uint8).reshape(-1, 90, 160).astype(np.float32)
+delta = np.abs(np.diff(frames, axis=0))
+static = (delta.mean((1, 2)) < 0.6) & ((delta > 6).mean((1, 2)) < 0.01)
+runs, i = [], 0
+while i < len(static):
+    j = i
+    while j < len(static) and static[j]:
+        j += 1
+    if j > i:
+        runs.append(dict(start=i / 2, seconds=(j - i) / 2))
+    i = j + 1
+motion = dict(static_fraction=round(float(static.mean()), 3), longest_static_s=max([r_["seconds"] for r_ in runs], default=0),
+              static_runs_over_4s=[r_ for r_ in runs if r_["seconds"] >= 4])
 
 # one frame per shot and a contact sheet of them
 os.makedirs(f"{out}/shots", exist_ok=True)
@@ -89,9 +107,11 @@ checks = {
     "no_silence_over_2s": not sil,
     "decodes_without_errors": not dec_err,
     "asr_match_at_least_0.90": asr.get("ratio", 0) >= 0.90,
+    "static_time_at_most_30pct": motion["static_fraction"] <= 0.30,
+    "no_static_run_over_6s": motion["longest_static_s"] <= 6,
 }
 json.dump(dict(checks=checks, passed=sum(checks.values()), of=len(checks), duration_s=dur, size_bytes=int(probe["format"]["size"]), integrated_lufs=I,
-               true_peak_dbfs=peak, black=black, freezes=freezes, silences=sil, decode_errors=dec_err[:500], probe=probe, asr=asr, ocr=ocr,
+               true_peak_dbfs=peak, motion=motion, black=black, freezes=freezes, silences=sil, decode_errors=dec_err[:500], probe=probe, asr=asr, ocr=ocr,
                audio_listening="UNVERIFIED (human gate)", creative_review="NOT DONE (independent reviewer)"),
           open(f"{out}/technical-qa.json", "w"), indent=1)
 print(json.dumps(dict(checks=checks, lufs=I, peak=peak, dur=dur, freezes=freezes, black=black, asr=asr.get("ratio"))))

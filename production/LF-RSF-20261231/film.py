@@ -1172,7 +1172,7 @@ def cue_time(pid, cue, occurrence=0):
     para = next(p for p in TL["paragraphs"] if p["id"] == pid)
     if cue == 0:
         return para["start"]
-    hits = [w for w in para["words"] if norm(w["text"]).startswith(cue)]
+    hits = [w for w in para["words"] if norm(w["text"]) == cue] or [w for w in para["words"] if norm(w["text"]).startswith(cue)]
     if not hits:
         raise SystemExit(f"storyboard: cue '{cue}' not found in {pid}")
     return hits[min(occurrence, len(hits) - 1)]["start"]
@@ -1312,10 +1312,19 @@ def main():
     if a.cmd == "stills":
         os.makedirs(out, exist_ok=True)
         picks = [(s["id"], int((s["t0"] + (s["t1"] - s["t0"]) * 0.72) * E.FPS)) for s in SCHED]
+        ns = [m for _, n in picks for m in (n - 15, n)]      # each pair measures half a second of motion
+        report = []
         with mp.get_context("fork").Pool(a.jobs) as pool:
-            for (sid, n), im in zip(picks, pool.imap(frame, [n for _, n in picks])):
+            it = pool.imap(frame, ns)
+            for sid, n in picks:
+                before, im = next(it), next(it)
+                g = [cv2.resize(cv2.cvtColor(x, cv2.COLOR_RGB2GRAY), (160, 90), interpolation=cv2.INTER_AREA).astype(np.float32) for x in (before, im)]
+                d = np.abs(g[1] - g[0])
+                mean, moved = float(d.mean()), float((d > 6).mean())
+                report.append(dict(shot=sid, mean=round(mean, 2), moved=round(moved, 4), near_static=bool(mean < 0.6 and moved < 0.01)))
                 cv2.imwrite(f"{out}/{sid}.jpg", cv2.cvtColor(im, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 90])
-                print("still", sid, n, flush=True)
+                print("still", report[-1], flush=True)
+        json.dump(report, open(f"{out}/motion.json", "w"), indent=1)
         return
     lo, hi = (int(x) for x in a.range.split(":")) if a.range else (0, total)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(E.FPS), "-i", "-",

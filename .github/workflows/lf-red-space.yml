@@ -83,7 +83,7 @@ jobs:
           python $D/film.py thumb assets thumbnail.png
           SECONDS=0; python $D/film.py stills tl/timeline.json assets stills
           echo "stills took ${SECONDS}s"
-          mkdir -p rv && cp tl/*.json tl/*.md tl/*.srt rv/ && cp au/audio-levels.json assets/asset-manifest.json thumbnail.png rv/
+          mkdir -p rv && cp tl/*.json tl/*.md tl/*.srt rv/ && cp au/audio-levels.json assets/asset-manifest.json thumbnail.png stills/motion.json rv/
           python - <<'P'
           import cv2, glob, numpy as np
           f = sorted(glob.glob("stills/*.jpg"))
