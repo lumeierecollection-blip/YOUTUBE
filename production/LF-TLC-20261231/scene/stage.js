@@ -15,7 +15,7 @@ const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x 
 function geom(e) { // world box of an element (for camera focus)
   const a = e.asset && D.assets[e.asset];
   const w = e.w || 600, h = e.h || (a ? w * a.h / a.w : 100);
-  return { x: e.x || 0, y: e.y || 0, w, h };
+  return { x: e.x || 0, y: e.top !== undefined ? e.top + h / 2 : e.y || 0, w, h };
 }
 
 function build(e, layer) {
@@ -24,7 +24,7 @@ function build(e, layer) {
     const a = D.assets[e.asset];
     box.style.width = g.w + "px"; box.style.height = g.h + "px";
     if (e.frame) box.classList.add("f-" + e.frame);
-    const im = el("img", "", box); im.src = "../" + a.file;
+    const im = el("img", "", box); im.src = "../build/" + a.file;
     if (e.gray) im.style.filter = "grayscale(1) contrast(1.08)";
     if (e.dark) im.style.filter = `grayscale(1) brightness(${e.dark})`;
     if (e.t === "page") {
@@ -156,8 +156,9 @@ function drawEl(R, t, sc) {
 const scenes = D.scenes.map(sc => {
   const div = el("div", "scene bg-" + (sc.bg || "ink"), root);
   el("div", "backdrop", div);
-  const world = el("div", "world", div), layers = new Map();
+  const world = el("div", "world", div), layers = new Map(), fixed = el("div", "fix", div);
   const els = sc.els.map(e => {
+    if (e.fix) return build(e, fixed);
     const d = e.d || 0;
     if (!layers.has(d)) { const l = el("div", "layer", world); l.style.zIndex = 1000 - Math.round(d); layers.set(d, l); }
     const R = build(e, layers.get(d));
@@ -200,8 +201,8 @@ function camera(S, t) {
     c.s = Math.exp(lerp(Math.log(c.s), Math.log(k.s), v));
   }
   const life = t - S.sc.at; // slow operated-camera drift so a held composition still breathes in depth
-  c.s *= 1 + .0045 * life;
-  c.x += Math.sin(life * .23 + S.sc.at) * 14; c.y += Math.cos(life * .19 + S.sc.at) * 9;
+  c.s *= 1 + .007 * life;
+  c.x += Math.sin(life * .42 + S.sc.at) * 24; c.y += Math.cos(life * .33 + S.sc.at) * 15;
   return c;
 }
 
@@ -210,7 +211,7 @@ const hud = { chap: document.getElementById("chap"), chip: document.getElementBy
 const YEARS = [1925, 1984, 1991, 2011, 2013, 2015, 2017, 2018, 2020, 2022];
 const ticks = YEARS.map(y => { const d = el("div", "yr mono", hud.spine); d.textContent = y; return d; });
 
-window.render = t => {
+const draw = t => {
   const T = .5; let cur = 0;
   for (let i = 0; i < scenes.length; i++) if (t >= scenes[i].sc.at) cur = i;
   scenes.forEach((S, i) => {
@@ -254,9 +255,10 @@ window.render = t => {
   hud.grain.style.transform = `translate(${-rnd(Math.floor(t * 15)) * 200}px,${-rnd(Math.floor(t * 15) + 3) * 200}px)`;
 };
 
-window.ready = (async () => {
+const ready = (async () => {
   await document.fonts.ready;
   await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise((r, j) => { i.onload = r; i.onerror = () => j(new Error("image " + i.src)); })));
   return true;
 })();
+LF.page({ ready, draw });
 })();

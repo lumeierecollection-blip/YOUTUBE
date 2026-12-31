@@ -1,7 +1,7 @@
 {
   "id": "lf-tlc",
   "channel": "the-last-clause",
-  "fps": 30,
+  "fps": 24,
   "width": 1920,
   "height": 1080,
   "chunk_frames": 1500,
@@ -12,6 +12,12 @@
   "engine": { "type": "html", "page": "scene/index.html", "workers": 2 },
   "prepare": "pip install -q PyMuPDF && python production/LF-TLC-20261231/prep.py \"$LF_BUILD\"",
   "hash_paths": ["repo:longform/last-clause/sources.json"],
-  "audio": { "target_lufs": -17, "bed_db_under_voice": 9, "duck_db": 2.5, "music": [], "sfx": [] },
+  "audio": { "target_lufs": -17, "bed_db_under_voice": 9, "duck_db": 2.5,
+    "music": [
+      { "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_HEART.mp3", "from": "start", "to": "chapter:2+1", "offset": 20, "fade_s": 2, "credit": "Heart of Nowhere, Kevin MacLeod, CC BY 3.0" },
+      { "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_PASSING.mp3", "from": "chapter:2-1", "to": "chapter:10+1", "fade_s": 2, "credit": "On the Passing of Time, Kevin MacLeod, CC BY 3.0" },
+      { "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_HEART.mp3", "from": "chapter:10-1", "offset": 90, "fade_s": 2, "credit": "Heart of Nowhere, Kevin MacLeod, CC BY 3.0" }
+    ],
+    "sfx": [ { "at": "start", "file": "build/sfx_track.wav", "why": "effects track built from picture events (see sfx-events.json)" } ] },
   "thumbnail": { "page": "scene/thumb.html" }
 }
