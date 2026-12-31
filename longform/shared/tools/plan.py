@@ -10,9 +10,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
 
-def tree_hash(h, root, skip=("__pycache__", "node_modules")):
+def tree_hash(h, root, skip=("__pycache__", "node_modules", "run.json")):
     for f in sorted(pathlib.Path(root).rglob("*")):
-        if f.is_file() and not any(s in f.parts for s in skip):
+        if f.is_file() and f.suffix != ".md" and not any(s in f.parts for s in skip):
             h.update(f.relative_to(root).as_posix().encode())
             h.update(f.read_bytes())
 

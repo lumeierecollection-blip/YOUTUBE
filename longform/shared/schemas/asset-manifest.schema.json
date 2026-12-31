@@ -1,0 +1,41 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "asset-manifest",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "source_url",
+   "licence",
+   "creator",
+   "used_in"
+  ],
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "source_url": {
+    "type": "string"
+   },
+   "licence": {
+    "type": "string"
+   },
+   "creator": {
+    "type": "string"
+   },
+   "attribution": {
+    "type": "string"
+   },
+   "used_in": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "sha256": {
+    "type": "string"
+   }
+  }
+ }
+}

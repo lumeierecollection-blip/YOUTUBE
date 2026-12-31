@@ -1,0 +1,208 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "job",
+ "type": "object",
+ "required": [
+  "id",
+  "channel",
+  "narration",
+  "voice",
+  "engine"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "channel": {
+   "type": "string"
+  },
+  "fps": {
+   "enum": [
+    24,
+    25,
+    30,
+    60
+   ]
+  },
+  "width": {
+   "type": "integer",
+   "minimum": 1280
+  },
+  "height": {
+   "type": "integer",
+   "minimum": 720
+  },
+  "chunk_frames": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "narration": {
+   "type": "string"
+  },
+  "voice": {
+   "type": "object",
+   "required": [
+    "name"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "style": {
+     "type": "string"
+    },
+    "model": {
+     "type": "string"
+    },
+    "say": {
+     "type": "object"
+    },
+    "gap_s": {
+     "type": "number"
+    },
+    "chapter_gap_s": {
+     "type": "number"
+    }
+   }
+  },
+  "engine": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "html",
+      "remotion",
+      "cmd"
+     ]
+    },
+    "page": {
+     "type": "string"
+    },
+    "entry": {
+     "type": "string"
+    },
+    "composition": {
+     "type": "string"
+    },
+    "command": {
+     "type": "string"
+    },
+    "workers": {
+     "type": "integer"
+    }
+   }
+  },
+  "prepare": {
+   "type": "string"
+  },
+  "setup": {
+   "type": "string"
+  },
+  "build_dir": {
+   "type": "string"
+  },
+  "hash_paths": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "data": {
+   "type": "object"
+  },
+  "audio": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "target_lufs": {
+     "type": "number",
+     "minimum": -18,
+     "maximum": -16
+    },
+    "bed_db_under_voice": {
+     "type": "number"
+    },
+    "duck_db": {
+     "type": "number"
+    },
+    "music": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "file",
+       "credit"
+      ],
+      "properties": {
+       "file": {
+        "type": "string"
+       },
+       "credit": {
+        "type": "string"
+       },
+       "from": {},
+       "to": {},
+       "offset": {
+        "type": "number"
+       },
+       "gain_db": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "sfx": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "at"
+      ],
+      "properties": {
+       "at": {},
+       "file": {
+        "type": "string"
+       },
+       "synth": {
+        "enum": [
+         "impact",
+         "boom",
+         "whoosh",
+         "riser",
+         "tick",
+         "ping",
+         "rumble"
+        ]
+       },
+       "gain_db": {
+        "type": "number"
+       },
+       "pan": {
+        "type": "number"
+       },
+       "why": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "thumbnail": {
+   "type": "object",
+   "required": [],
+   "properties": {
+    "page": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string"
+    },
+    "frame": {}
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "source-register",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "url",
+   "title",
+   "publisher",
+   "fetched",
+   "kind"
+  ],
+  "properties": {
+   "id": {
+    "type": "string"
+   },
+   "url": {
+    "type": "string"
+   },
+   "title": {
+    "type": "string"
+   },
+   "publisher": {
+    "type": "string"
+   },
+   "fetched": {
+    "type": "string"
+   },
+   "kind": {
+    "enum": [
+     "primary",
+     "secondary",
+     "company-claim",
+     "paper",
+     "dataset",
+     "archive"
+    ]
+   },
+   "notes": {
+    "type": "string"
+   }
+  }
+ }
+}

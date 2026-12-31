@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "evidence-register",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "claim",
+   "status",
+   "sources"
+  ],
+  "properties": {
+   "claim": {
+    "type": "string"
+   },
+   "paragraph": {
+    "type": "integer"
+   },
+   "status": {
+    "enum": [
+     "established",
+     "disputed",
+     "estimate",
+     "company-claim",
+     "hypothesis",
+     "speculation",
+     "artistic"
+    ]
+   },
+   "sources": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 1
+   },
+   "quote": {
+    "type": "string"
+   }
+  }
+ }
+}

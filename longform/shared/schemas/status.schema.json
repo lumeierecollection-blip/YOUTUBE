@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "status",
+ "type": "object",
+ "required": [
+  "channel",
+  "stage",
+  "done",
+  "next",
+  "runs",
+  "artifacts",
+  "blockers",
+  "updated"
+ ],
+ "properties": {
+  "channel": {
+   "type": "string"
+  },
+  "stage": {
+   "type": "string"
+  },
+  "done": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "next": {
+   "type": "string"
+  },
+  "runs": {
+   "type": "array",
+   "items": {}
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {}
+  },
+  "blockers": {
+   "type": "array",
+   "items": {}
+  },
+  "updated": {
+   "type": "string"
+  }
+ }
+}
