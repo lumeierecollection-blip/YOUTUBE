@@ -165,6 +165,7 @@ def finish(img, n):
     img = img * VIGNETTE
     ox, oy = (n * 37) % 64, (n * 53) % 64
     img = img + _GRAIN[oy:oy + H, ox:ox + W]
+    img = 0.075 + np.clip(img, 0, 1) * (1 - 0.075)   # deep-space floor: empty sky is dark blue-grey, never pure black
     return (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
