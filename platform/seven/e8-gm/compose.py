@@ -15,7 +15,7 @@ def font(n, s):
     if (n, s) not in _f: _f[(n, s)] = ImageFont.truetype(f"{FT}/{n}.ttf", s)
     return _f[(n, s)]
 B, R, M = "DMSans-700", "DMSans-400", "JetBrainsMono-700"
-SHOT = [("A", 0, C["B"]), ("B", C["B"], C["C"]), ("C", C["C"], C["D"]), ("D", C["D"], C["E"]), ("E", C["E"], C["F"]), ("F", C["F"], C["G"]), ("G", C["G"], C["H"]), ("H", C["H"], C["I"]), ("I", C["I"], C["J"]), ("J", C["J"], 1e9)]
+SHOT = [("A", 0, C["B"]), ("B", C["B"], C["C"]), ("C", C["C"], C["D"]), ("D", C["D"], C["E"]), ("E", C["E"], C["F"]), ("F", C["F"], C["G"]), ("G", C["G"], C["H"]), ("H", C["H"], 1e9)]
 shot = lambda t: next(s for s in SHOT if s[1] <= t < s[2])
 def sm(a, b, x): q = min(1, max(0, (x - a) / (b - a))); return q * q * (3 - 2 * q)
 def back(a, b, x): q = min(1, max(0, (x - a) / (b - a))); return 1 + 2.2 * (q - 1) ** 3 + 1.2 * (q - 1) ** 2
@@ -59,7 +59,7 @@ def captions(l, t):
         a, b = c[0]["s"] - .04, min(c[-1]["e"] + .22, CH[i + 1][0]["s"] - .04 if i + 1 < len(CH) else TOTAL)
         if a <= t < b:
             z = 66; W = [l.tw(w["w"], B, z) for w in c]; sp = 17; tot = sum(W) + sp * (len(W) - 1); z2 = z * min(1, 840 / tot); W = [l.tw(w["w"], B, z2) for w in c]; tot = sum(W) + sp * (len(W) - 1)
-            x = 500 - tot / 2; y = (1560 if shot(t)[0] == "C" else 1430) + (1 - sm(a, a + .10, t)) * 12
+            x = 500 - tot / 2; y = 1430 + (1 - sm(a, a + .10, t)) * 12
             l.box(x - 30, y - 56, x + tot + 30, y + 56, 26, al(INK, .72)); TEXTBOX.append(("caption", x - 30, y - 56, x + tot + 30, y + 56))
             for w, ww in zip(c, W): on = w["s"] - .03 <= t; l.text(x, y, w["w"], B, z2, al(TEAL if w["s"] - .03 <= t < w["e"] + .05 else PAPER, 1 if on else .55), "lm"); x += ww + sp
 
@@ -69,77 +69,43 @@ def src(f, ly="full"):
     if k in FILES: return Image.open(FILES[k]).convert("RGB")
     if not DRAFT: raise SystemExit("missing frame " + k)
     return None
-THUMB = {}
-def thumb(n):
-    if n not in THUMB:
-        t = {"face": C["C"] - .1, "smear": C["F"] + (C["G"] - C["F"]) * .7, "clock": C["I"] - .15}[n]; f = round(t * FPS); im = src(f) if f"{f:05d}_full" in FILES else None
-        if im is None: im = Image.new("RGB", (1080, 1920), {"face": (120, 80, 60), "smear": (90, 120, 120), "clock": (220, 210, 190)}[n])
-        s = im.width / 1080; cy = {"face": 960, "smear": 900, "clock": 1160}[n]; hw = {"face": 540, "smear": 540, "clock": 460}[n]; hh = hw * .86
-        THUMB[n] = im.crop((int((540 - hw) * s), int((cy - hh) * s), int((540 + hw) * s), int((cy + hh) * s))).resize((290, 250), Image.LANCZOS)
-    return THUMB[n]
+def bar(l, y, name, k, col, a):
+    l.box(150, y, 930, y + 92, 30, al(INK, .84 * a)); l.text(188, y + 46, name, M, 30, al(PAPER, a), "lm"); l.box(520, y + 33, 890, y + 59, 13, al((70, 92, 94), a))
+    l.box(520, y + 33, 520 + max(26, 370 * k), y + 59, 13, al(col, a)); TEXTBOX.append((name, 150, y, 930, y + 92))
 
 def frame(f):
     TEXTBOX.clear(); t = f / FPS; n, a, b = shot(t); l = L()
-    if n == "C":
-        top, bot = src(f, "top"), src(f, "bot")
-        if top is None: return None
-        top, bot = [x.resize((1080, 960), Image.LANCZOS) if x.size != (1080, 960) else x for x in (top, bot)]
-        k = back(a, a + .34, t); im = Image.new("RGB", (1080, 1920)); prev = src(round(a * FPS) - 1) if f"{round(a * FPS) - 1:05d}_full" in FILES else None
-        dn = sm(C["dont"] - .05, C["dont"] + .15, t)
-        if dn: top = Image.blend(top, Image.new("RGB", top.size, (8, 20, 22)), .55 * dn)
-        im.paste(bot, (0, 960)); im.paste(top, (0, int(-960 + 960 * k))); y = int(960 * k); d = ImageDraw.Draw(im); d.rectangle([0, y - 5, 1080, y + 5], fill=PAPER)
-        pill(l, 64, 150, "FRIEND'S VIEW", vis(a + .15, b, t) * (1 - .5 * dn), 38, anc="l"); pill(l, 64, 1062, "YOUR VIEW", vis(a + .15, b, t), 38, anc="l")
-        jm = vis(C["jumpA"], C["dont"], t); an = AN.get(f"{f}_top")
-        if an and jm > 0:
-            ax = an["eyeL"][0] * 1080; ay = (1 - an["eyeL"][1]) * 960; k2 = sm(C["jumpA"], C["jumpB"], t); x0 = ax - 120; x1 = x0 + 250 * k2 + 12; yy = ay - 175
-            l.line([(x0, yy), (x1, yy)], al(ORANGE, jm), 9); l.line([(x1 - 26, yy - 22), (x1, yy), (x1 - 26, yy + 22)], al(ORANGE, jm), 9)
-        pill(l, 500, 1445, "no movement", vis(C["dont"] - .05, b, t), 40, dark=True)
-    else:
-        im = src(f)
-        if im is None: return None
-        if im.size != (1080, 1920): im = im.resize((1080, 1920), Image.LANCZOS)
-        an = AN.get(f"{f}_full")
-        if n == "A":
-            o = 1 - sm(b - .5, b - .3, t); z = 96 * (1 + .05 * (1 - sm(0, .25, t))); l.text(540, 430, "YOU NEVER", B, z, al(PAPER, o)); l.text(540, 530, "SEE THIS", B, z, al(ORANGE, o)); TEXTBOX.append(("hook", 220, 375, 860, 585))
-            l.line([(540, 600), (540, 690)], al(ORANGE, o), 8); l.line([(512, 664), (540, 692), (568, 664)], al(ORANGE, o), 8)
-            js = [j for j in C["jumps"]]; cnt = sum(1 for j in js if j <= t)
-            for i in range(3):
-                on = cnt > i; p = 1 + .5 * (1 - sm(js[i], js[i] + .2, t)) if on else 1; l.dot(440 + i * 100, 1240, 30 * p, al(TEAL if on else INK, o * (.95 if on else .55)), al(PAPER, o), 3); l.text(440 + i * 100, 1240, str(i + 1), B, 34, al(INK if on else PAPER, o))
-            if cnt >= 3: pill(l, 540, 1318, "about 3 jumps a second", o * sm(js[2], js[2] + .15, t), 34)
-        elif n == "B" and an:
-            k = sm(C["other"] - .02, C["other"] + .28, t); q = [(1 - k) * an["veL"][i] + k * an["veR"][i] for i in (0, 1)]; x, y = q[0] * 1080, (1 - q[1]) * 1920; r = 150 + 12 * math.sin(t * 7); v = vis(a + .15, b, t)
-            for j in range(4): st = j * 90 + 20 + t * 40; l.d.arc([(x - r) * 2, (y - r) * 2, (x + r) * 2, (y + r) * 2], st, st + 50, fill=al(TEAL, v), width=14)
-        elif n == "D":
-            label(l, an, "fef", 330, 330, "FRONTAL EYE FIELD", vis(C["fef"] - .1, b, t), ORANGE, 38); label(l, an, "sc", 760, 1160, "SUPERIOR COLLICULUS", vis(C["stem"] - .38, b, t), ORANGE, 32); label(l, an, "pons", 330, 1290, "BRAINSTEM", vis(C["stem"], b, t), ORANGE, 36)
-        elif n == "E":
-            v = vis(C["snap1"] - .35, b, t); label(l, an, "lat", 760, 1230, "EYE MUSCLE", v, ORANGE, 34)
-            k = sm(C["snap1"], C["snap1"] + .42, t); vv = vis(C["snap1"] - .2, b, t); l.box(300, 268, 780, 420, 34, al(INK, .82 * vv)); l.text(540, 330, f"{.03 * k:.3f} s", M, 72, al(PAPER, vv)); l.text(540, 393, "SLOWED ABOUT 14x", M, 24, al(TEAL, vv)); TEXTBOX.append(("timer", 300, 268, 780, 420))
-        elif n == "F": pill(l, 540, 330, "what reaches your eyes", vis(a + .1, b + .1, t), 40)
-        elif n == "G":
-            label(l, an, "v1", 800, 560, "VISUAL CORTEX", vis(a + .15, b, t), TEAL, 36); v = vis(a + .2, b, t); k = 1 - .86 * sm(C["down"] - .12, C["down"] + .16, t); l.box(150, 262, 930, 420, 34, al(INK, .82 * v)); l.text(190, 306, "VISUAL SENSITIVITY", M, 30, al(PAPER, v), "lm"); l.box(190, 340, 890, 382, 21, al((70, 92, 94), v)); l.box(190, 340, 190 + 700 * k, 382, 21, al(TEAL if k > .5 else ORANGE, v)); TEXTBOX.append(("gauge", 150, 262, 930, 420))
-    im = im.convert("RGBA")
-    if n in "HI":
-        v = vis(C["H"] + .12, C["I"] + .45, t); 
-        if v > 0:
-            x0, y0, w, h, g = 85, 300, 290, 250, 20; dy = int((1 - v) * -40); card = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); k = sm(C["stretch"], C["gap"] + .1, t)
-            l.box(x0 - 25, y0 - 80 + dy, x0 + 3 * w + 2 * g + 25, y0 + h + 28 + dy, 34, al(INK, .86 * v)); TEXTBOX.append(("strip", x0 - 25, y0 - 80, x0 + 3 * w + 2 * g + 25, y0 + h + 28))
-            for i, (nm, lab) in enumerate((("face", "BEFORE"), ("smear", "JUMP"), ("clock", "AFTER"))):
-                xx = x0 + i * (w + g)
-                if nm == "clock": x1 = xx + w; xx = int(xx - (w + g) * k); th = thumb(nm).resize((int(x1 - xx), h), Image.LANCZOS) if False else thumb(nm); W_ = int(x1 - xx); tl = Image.new("RGB", (W_, h)); [tl.paste(th, (W_ - w - j * w, 0)) for j in range(0, 3)]
-                else: tl = thumb(nm).copy(); tl = Image.blend(tl, Image.new("RGB", tl.size, (60, 70, 72)), .35 if nm == "smear" else 0)
-                tl = rounded(tl.convert("RGBA"), 20)
-                if v < 1: tl.putalpha(tl.getchannel("A").point(lambda q: int(q * v)))
-                card.alpha_composite(tl, (int(xx), y0 + dy))
-                if nm == "clock" and k > 0: l.box(xx + 2, y0 + 2 + dy, x1 - 2, y0 + h - 2 + dy, 20, None, al(TEAL, v), 6)
-                l.text(x0 + i * (w + g) + w / 2, y0 - 42 + dy, lab, M, 28, al(TEAL if nm == "clock" else PAPER, v * (1 if nm != "smear" else 1 - k)))
-            if k > .05: l.line([(x0 + w + g + 60 + (w - 40) * (1 - k), y0 + h / 2 + dy), (x0 + 2 * w + g + 60, y0 + h / 2 + dy)], al(PAPER, v), 8); hx = x0 + w + g + 60 + (w - 40) * (1 - k); l.line([(hx + 26, y0 + h / 2 - 24 + dy), (hx, y0 + h / 2 + dy), (hx + 26, y0 + h / 2 + 24 + dy)], al(PAPER, v), 8)
-            pill(l, 540, y0 + h + 80, "leading explanation", v * sm(C["stretch"], C["stretch"] + .2, t), 30, dark=True)
-            base = l.im.resize((1080, 1920), Image.LANCZOS); l0 = l; # strip pictures sit between the card and its outline
-            under = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); im.alpha_composite(base); im.alpha_composite(card); l = L()
-            if k > .05:
-                l.box(x0 + 2 * (w + g) - (w + g) * k + 2, y0 + 2 + dy, x0 + 3 * w + 2 * g - 2, y0 + h - 2 + dy, 20, None, al(TEAL, v), 6); hx = x0 + 2 * (w + g) - (w + g) * k + 26; yy = y0 + h / 2 + dy; l.line([(hx, yy), (hx + 130, yy)], al(ORANGE, v), 9); l.line([(hx + 26, yy - 24), (hx, yy), (hx + 26, yy + 24)], al(ORANGE, v), 9)
-        if n == "I": pill(l, 540, 400, "first tick feels longer", vis(C["I"] + .55, C["J"], t), 46)
-    captions(l, t); im.alpha_composite(l.im.resize((1080, 1920), Image.LANCZOS)); im = im.convert("RGB")
+    im = src(f)
+    if im is None: return None
+    if im.size != (1080, 1920): im = im.resize((1080, 1920), Image.LANCZOS)
+    an = AN.get(f"{f}_full")
+    held = C["throat"]; stop = C["give"]
+    if n == "A":
+        o = 1 - sm(b - .25, b - .05, t); z = 96 * (1 + .06 * (1 - sm(0, .25, t)))
+        l.text(540, 330, "YOU CAN'T", B, z, al(PAPER, o)); l.text(540, 436, "KEEP THIS UP", B, z, al(ORANGE, o)); TEXTBOX.append(("hook", 210, 276, 870, 492))
+    if n in "BCDE" or (n == "F" and t < stop):
+        v = sm(held - .1, held + .15, t); s = max(0, t - held); pill(l, 540, 180, f"HOLDING  0:{int(s):02d}", v, 46, dark=True, f=M)
+    if n == "F" and t >= stop: pill(l, 540, 180, "BREATH TAKEN", sm(stop, stop + .12, t), 46, f=M, col=INK)
+    if n == "B": label(l, an, "airway", 790, 700, "THROAT CLOSED", vis(C["throat"], b, t), ORANGE, 38)
+    elif n == "C":
+        label(l, an, "stem", 300, 420, "BRAINSTEM", vis(C["stem"], C["stem"] + 1.3, t), ORANGE, 38)
+        pill(l, 540, 320, "rhythm still running", vis(C["stem"] + 1.35, b, t), 40)
+        label(l, an, "dia", 780, 1180, "DIAPHRAGM", vis(b - .9, b, t), ORANGE, 36)
+    elif n == "D":
+        v = vis(C["co2"] - .25, b, t); bar(l, 300, "CARBON DIOXIDE", .28 + .66 * sm(C["co2"], b, t), ORANGE, v)
+        bar(l, 410, "OXYGEN", .9 - .5 * sm(C["o2"], b + .4, t), TEAL, vis(C["o2"] - .2, b, t)); pill(l, 540, 545, "schematic, not to scale", v, 26, dark=True, f=R)
+    elif n == "E":
+        label(l, an, "dia", 760, 1200, "DIAPHRAGM", vis(a + .2, b, t), ORANGE, 40); pill(l, 540, 320, "involuntary", vis(C["jerk"], b, t), 46)
+    elif n == "F":
+        label(l, an, "lung", 290, 420, "LUNGS", vis(C["give"] - .1, b, t), TEAL, 40)
+    elif n == "G":
+        for i, (txt, x, y) in enumerate((("blood chemistry?", 330, 330), ("tired muscle?", 740, 440), ("nerve signals?", 360, 1240))):
+            pill(l, x, y, txt, vis(a + .25 + i * .38, b, t), 40)
+        pill(l, 540, 560, "no single proven answer", vis(C["nobody"], b, t), 40, dark=True)
+    elif n == "H":
+        v = vis(a + .1, TOTAL + .2, t); l.text(540, 340, "YOUR BODY", B, 80, al(PAPER, v)); l.text(540, 432, "OR YOU?", B, 80, al(ORANGE, v)); TEXTBOX.append(("end", 260, 290, 820, 482))
+    if n in "BCDEFG": l.text(540, 1600, "Anatomy: BodyParts3D, DBCLS, CC BY 4.0. Nerve course schematic.", R, 22, al(PAPER, .75))
+    im = im.convert("RGBA"); captions(l, t); im.alpha_composite(l.im.resize((1080, 1920), Image.LANCZOS)); im = im.convert("RGB")
     p = f"{OUT}/c/{f:05d}.jpg"; im.save(p, quality=97, subsampling=0); bad = []
     for (nm, x0, y0, x1, y1) in TEXTBOX:
         if x0 < 48 or x1 > 1032 or y0 < 100 or y1 > 1620 or (y1 > 900 and x1 > 990): bad.append([round(t, 2), nm, round(x0), round(y0), round(x1), round(y1)])

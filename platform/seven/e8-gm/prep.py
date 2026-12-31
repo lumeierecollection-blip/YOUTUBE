@@ -26,4 +26,13 @@ for k, f in PARTS.items():
     used, inv = np.unique(t, return_inverse=True); v = v[used]; t = inv.reshape(-1, 3)
     t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
     out[k + "_v"] = v.astype("f4"); out[k + "_f"] = t.astype("i4"); print(k, len(v), len(t))
+# the chest, joined per organ (same source, same coordinate frame as the head)
+CHEST = {"ribs": [7857, 7882, 7909, 7957, 8066, 8175, 8229, 8283, 8364, 8445, 8531, 8533, 7987, 8012, 8039, 8148, 8093, 8202, 8256, 8310, 8391, 8472, 8532, 8534],
+         "diaphragm": [13295], "lung_r": [7333, 7337, 7383], "lung_l": [7370, 7371], "airway": [7394, 7409, 55099], "heart": [7274]}
+for k, ids in CHEST.items():
+    V, F, n0 = [], [], 0
+    for i in ids:
+        v, t = stl(f"FMA{i}"); V.append((v - O) / 10); F.append(t + n0); n0 += len(v)
+    v = np.concatenate(V); t = np.concatenate(F); t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]
+    out[k + "_v"] = v.astype("f4"); out[k + "_f"] = t.astype("i4"); print(k, len(v), len(t), v.min(0).round(1), v.max(0).round(1))
 np.savez_compressed(OUT, **out)

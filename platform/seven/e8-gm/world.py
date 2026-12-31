@@ -373,7 +373,7 @@ def show(names_prefix, vis, cam=None):
 
 def build(npz, res=(1080, 1920), scale=1.0, spp=32):
     bpy.ops.wm.read_factory_settings(use_empty=True); OBJ.clear(); MAT.clear(); D = np.load(npz)
-    PV.clear(); PS.clear(); DONE.clear(); room(); person(D); brain(D); lights(); camera()
+    PV.clear(); PS.clear(); DONE.clear(); room(); person(D); brain(D); import chest; chest.chest(D); lights(); camera()
     dg = bpy.context.evaluated_depsgraph_get()
     for o in list(OBJ.values()):
         if o.type == "MESH" and o.modifiers: m = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = m

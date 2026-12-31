@@ -10,10 +10,8 @@ assert " ".join(x["w"] for x in words) == " ".join(s["text"] for s in SC)
 def w(sid, k, end=False, nth=0):
     m = [x for x in words if x["id"] == sid and re.sub(r"[^a-z\-']", "", x["w"].lower()).startswith(k)][nth]; return m["e" if end else "s"]
 b = {s["id"]: s for s in S}
-total = round(S[-1]["end"] + .30, 3)
-C = {"jumps": [round(.30 + i / 3, 3) for i in range(12) if .30 + i / 3 < b["s2"]["start"] - .2], "B": b["s2"]["start"] - .12, "macro": w("s1", "and") - .06, "other": w("s2", "other") + .02, "C": b["s3"]["start"] - .14, "jumpA": w("s3", "sees"), "jumpB": w("s3", "jump", True) + .05, "dont": w("s3", "don"),
-     "D": b["s4"]["start"] - .12, "fef": w("s4", "frontal"), "stem": w("s4", "brainstem") + .05, "E": b["s5"]["start"] - .10, "snap1": w("s5", "snap"), "snap2": w("s5", "hundredths") + .15, "F": b["s6"]["start"] - .10, "smear": w("s6", "smear"),
-     "G": w("s6", "but") - .08, "midjump": w("s6", "mid"), "down": w("s6", "down"), "H": b["s7"]["start"] - .08, "stretch": w("s7", "stretches"), "gap": w("s7", "gap"), "I": b["s8"]["start"] - .08, "tick": b["s8"]["end"] + .10, "J": b["s9"]["start"] - .10}
-C["Jland"] = C["J"] + .55
+total = round(S[-1]["end"] + .55, 3)
+C = {"B": b["s2"]["start"] - .14, "throat": w("s2", "throat"), "C": b["s3"]["start"] - .12, "stem": w("s3", "brainstem"), "D": b["s4"]["start"] - .12, "co2": w("s4", "carbon"), "o2": w("s4", "oxygen"),
+     "E": b["s5"]["start"] - .12, "jerk": w("s5", "jerk"), "F": b["s6"]["start"] - .10, "give": w("s6", "give"), "G": b["s7"]["start"] - .12, "nobody": w("s7", "nobody"), "H": b["s8"]["start"] - .12}
 C = {k: (v if isinstance(v, list) else round(v, 3)) for k, v in C.items()}
 json.dump({"total": total, "tempo": tempo, "sentences": S, "words": words, "cues": C}, open(os.path.join(H, "timing.json"), "w"), indent=1); print(total, C)

@@ -11,7 +11,7 @@ env:
   GM_VOICE_LOCK: ${{ github.workspace }}/platform/seven/e8-gm/voice-lock.json
 jobs:
   voice:
-    if: contains(github.event.head_commit.message, '[render]')
+    if: contains(github.event.head_commit.message, '[render]') || contains(github.event.head_commit.message, '[stills]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -38,7 +38,7 @@ jobs:
         with: { name: pre, path: pre, retention-days: 30 }
   # BodyParts3D meshes (CC BY 4.0) -> one compact file; public open data, so a plain cache is enough
   prep:
-    if: contains(github.event.head_commit.message, '[render]')
+    if: contains(github.event.head_commit.message, '[render]') || contains(github.event.head_commit.message, '[stills]')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -50,6 +50,39 @@ jobs:
         run: |
           mkdir -p bp parts && curl -sSL --retry 4 https://codeload.github.com/Kevin-Mattheus-Moerman/BodyParts3D/tar.gz/refs/heads/main | tar xz -C bp --strip-components=1 --wildcards '*/stl/*'
           pip install -q numpy && python3 "$E/prep.py" bp/assets/BodyParts3D_data/stl parts/parts.npz
+  # quick look before the long render: one frame from every shot, with the interface layer
+  stills:
+    if: contains(github.event.head_commit.message, '[stills]')
+    needs: [prep, voice]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/cache/restore@v4
+        with: { path: parts, key: "e8-gm-parts-${{ hashFiles('platform/seven/e8-gm/prep.py') }}", fail-on-cache-miss: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null && pip install -q bpy==5.3.1 numpy pillow fonttools brotli
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre }
+      - run: |
+          cp pre/timing.json pre/voice-edit.json "$E/"
+          T=$(python3 -c "
+          import json; j=json.load(open('pre/timing.json')); C=j['cues']; k=[0]+[C[x] for x in 'BCDEFGH']+[j['total']]
+          p=[.8,C['throat']+.5,C['stem']+.3,(C['C']+C['D'])/2+1.0,C['D']-.2,(C['D']+C['E'])/2+.3,C['jerk']+.1,C['give']-.3,C['give']+.8,(C['G']+C['H'])/2+.5,C['H']+.7,j['total']-.1]
+          print(','.join(f'{x:.2f}' for x in p))")
+          python3 "$E/render.py" --npz parts/parts.npz --out fr --scale .4 --spp 14 --times "$T" 2>&1 | grep -vE "Deprecat|use_nodes|Saved|\| Render|^$"
+          mkdir -p o fonts
+          python3 -c "
+          from fontTools.ttLib import TTFont
+          for n in ('DMSans-700','DMSans-400','JetBrainsMono-700'):
+              f=TTFont(f'src/skills/remotion-render/public/fonts/{n}.woff2'); f.flavor=None; f.save(f'fonts/{n}.ttf')"
+          python3 "$E/compose.py" fr o fonts --draft
+          ffmpeg -v error -y -pattern_type glob -i 'o/c/*.jpg' -vf "scale=360:640,tile=4x3:padding=6:color=white" -frames:v 1 -q:v 3 o/sheet.jpg
+          cp pre/timing.json o/
+      - uses: actions/upload-artifact@v4
+        with: { name: gm-stills, path: o, retention-days: 7 }
+
   frames:
     if: contains(github.event.head_commit.message, '[render]')
     needs: [prep, voice]
