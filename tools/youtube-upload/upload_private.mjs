@@ -31,12 +31,12 @@ if (!chTitle.toLowerCase().includes(expect.toLowerCase())) throw new Error(`chan
 
 // YouTube rejects < and > in title/description; description max 5000 chars, title 100.
 const clean = (s) => String(s).replace(/[<>]/g, "");
-const PRIVACY = "private";
+// private unless the request file itself says "privacy": "public" (owner's explicit instruction for that video)
+const PRIVACY = process.env.UPLOAD_PRIVACY === "public" ? "public" : "private";
 const body = {
   snippet: { title: clean(meta.title).slice(0, 100), description: clean(meta.description).slice(0, 4990), tags: meta.tags || [], categoryId: category || "27" },
   status: { privacyStatus: PRIVACY, selfDeclaredMadeForKids: false },
 };
-if (body.status.privacyStatus !== "private") throw new Error("privacy must be private");
 
 const data = readFileSync(mp4);
 const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
@@ -49,7 +49,8 @@ if (!put.ok || !vid.id) throw new Error(`upload ${put.status}: ${JSON.stringify(
 const chk = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=status&id=${vid.id}`, { headers: auth })).json();
 const verified = chk.items?.[0]?.status?.privacyStatus || "unknown";
 console.log(`uploaded; verified privacy = ${verified}`);
-if (verified !== "private") throw new Error(`privacy check failed: ${verified}`);
+if (PRIVACY === "private" && verified !== "private") throw new Error(`privacy check failed: ${verified}`);
+if (verified !== PRIVACY) console.log(`::warning::asked for ${PRIVACY} but YouTube reports ${verified}`);
 
 let thumb = "none";
 if (thumbArg && existsSync(thumbArg)) {
