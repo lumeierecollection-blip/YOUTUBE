@@ -3,7 +3,7 @@
 usage: prep.py <build-dir> [--no-music]
 BodyParts3D (c) The Database Center for Life Science, CC BY 4.0. Fonts DM Sans / JetBrains Mono (OFL).
 Music: Kevin MacLeod (incompetech.com), CC BY 4.0."""
-import io, json, os, pathlib, struct, sys, tarfile, urllib.request
+import io, json, os, pathlib, struct, sys, tarfile, urllib.request, zipfile
 
 import numpy as np
 
@@ -109,7 +109,10 @@ def anatomy():
         out[g + "_p"] = np.concatenate(P).astype("i2")
         used[g] = [f for f in fs if f in files]
         print(g, len(v), len(t), v.min(0).round(1), v.max(0).round(1))
-    np.savez_compressed(B / "anatomy.npz", **out)
+    with zipfile.ZipFile(B / "anatomy.npz", "w", zipfile.ZIP_DEFLATED) as z:    # fixed dates: same bytes on every run (chunk cache key)
+        for k, a in out.items():
+            with z.open(zipfile.ZipInfo(k + ".npy", date_time=(1980, 1, 1, 0, 0, 0)), "w") as fh:
+                np.lib.format.write_array(fh, a)
     (B / "anatomy-manifest.json").write_text(json.dumps({"source": TARBALL, "licence": "CC BY 4.0", "origin_mm": O.tolist(), "groups": used, "missing": missing}, indent=1))
 
 
@@ -118,7 +121,7 @@ def fonts():
     d = B / "fonts"
     d.mkdir(exist_ok=True)
     for n in ("DMSans-700", "DMSans-400", "JetBrainsMono-700"):
-        f = TTFont(str(REPO / "src/skills/remotion-render/public/fonts" / f"{n}.woff2"))
+        f = TTFont(str(REPO / "src/skills/remotion-render/public/fonts" / f"{n}.woff2"), recalcTimestamp=False)
         f.flavor = None
         f.save(str(d / f"{n}.ttf"))
 

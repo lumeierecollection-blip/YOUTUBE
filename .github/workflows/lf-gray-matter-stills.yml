@@ -10,7 +10,7 @@ permissions:
 concurrency: { group: lf-gray-matter-stills, cancel-in-progress: true }
 jobs:
   stills:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
