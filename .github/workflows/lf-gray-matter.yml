@@ -31,3 +31,4 @@ jobs:
       max_parallel: 3
       sparse: |
         longform/gray-matter
+        src/skills/remotion-render/public/fonts
