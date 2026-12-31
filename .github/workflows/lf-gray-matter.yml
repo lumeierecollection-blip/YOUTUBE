@@ -10,7 +10,7 @@ concurrency: { group: lf-gray-matter, cancel-in-progress: false }
 jobs:
   cfg:
     runs-on: ubuntu-24.04
-    outputs: { mode: "${{ steps.r.outputs.mode }}", test: "${{ steps.r.outputs.test }}" }
+    outputs: { mode: "${{ steps.r.outputs.mode }}", test: "${{ steps.r.outputs.test }}", job: "${{ steps.r.outputs.job }}" }
     steps:
       - uses: actions/checkout@v4
         with: { filter: "blob:none", sparse-checkout: "production/LF-GM-20261231" }
@@ -19,12 +19,13 @@ jobs:
           F=production/LF-GM-20261231/run.json
           echo "mode=$(jq -r '.mode // "tts"' $F)" >> "$GITHUB_OUTPUT"
           echo "test=$(jq -r '.test // false' $F)" >> "$GITHUB_OUTPUT"
+          echo "job=$(jq -r '.job // "production/LF-GM-20261231/job.json"' $F)" >> "$GITHUB_OUTPUT"
   lf:
     needs: cfg
     uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
     secrets: inherit
     with:
-      job: production/LF-GM-20261231/job.json
+      job: ${{ needs.cfg.outputs.job }}
       mode: ${{ needs.cfg.outputs.mode }}
       test: ${{ needs.cfg.outputs.test == 'true' }}
       max_parallel: 3

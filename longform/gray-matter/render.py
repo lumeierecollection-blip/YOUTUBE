@@ -63,7 +63,10 @@ def thumb(R, B, out):
         cv.drawRect(skia.Rect.MakeXYWH(96, 760, 620, 10), D.paint(D.AMBER, 1))
     surf.flushAndSubmit()
     im = skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType).resize(1280, 720, skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+    pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True)
     im.save(str(out), skia.kPNG)
+    if not pathlib.Path(out).is_file():
+        raise SystemExit("thumbnail was not written")
 
 
 def main():

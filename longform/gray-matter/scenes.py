@@ -1,14 +1,17 @@
 """The film: one connected body, a list of shots timed from the narration's word timings.
 Claims and sources: production/LF-GM-20261231/docs/evidence-register.json."""
 import math
+import pathlib
 import re
 
 import numpy as np
 
 import draw2d as D
+import fake_timing
 from gl import Camera, W, H
 
 TAU = 2 * math.pi
+NARRATION = pathlib.Path(__file__).resolve().parents[2] / "production/LF-GM-20261231/narration.txt"
 
 
 def smooth(x):
@@ -204,9 +207,15 @@ TORSO = dict(skin=("g", 0.75), chest=("g", 0.55), spine=("g", 0.5), lungs=("g", 
 class Film:
     def __init__(self, body, timing):
         self.B, self.T = body, timing
-        self.P = timing["paragraphs"]
+        self.P = list(timing["paragraphs"])
+        words = list(timing["words"])
+        if len(self.P) < 19:        # short test render: estimated times after the end, so later shots exist but are never shown
+            est = fake_timing.build(NARRATION)
+            n = len(self.P)
+            self.P += [dict(p, start=p["start"] + timing["duration"], end=p["end"] + timing["duration"]) for p in est["paragraphs"][n:]]
+            words += [dict(w, start=w["start"] + timing["duration"], end=w["end"] + timing["duration"]) for w in est["words"] if w["paragraph"] >= n]
         self.words = [[] for _ in self.P]
-        for w in timing["words"]:
+        for w in words:
             self.words[w["paragraph"]].append(w)
         if len(self.P) != 19:
             raise SystemExit(f"the shot list was written for 19 paragraphs, timing has {len(self.P)}")
