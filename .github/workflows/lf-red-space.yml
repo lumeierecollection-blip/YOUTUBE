@@ -12,7 +12,7 @@ env:
   SPARSE: "production/LF-RSF-20261231\nproduction/e8-rsf/fonts\nsrc/utils\nplatform/longform/v2/audio/music\nplatform/longform/v2/audio/sfx"
 jobs:
   voice:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     outputs:
       stage: ${{ steps.r.outputs.stage }}
@@ -58,7 +58,7 @@ jobs:
 
   prep:
     needs: voice
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -81,9 +81,9 @@ jobs:
       - name: One still per shot and the thumbnail (with render timing)
         run: |
           python $D/film.py thumb assets thumbnail.png
-          /usr/bin/time -v python $D/film.py stills tl/timeline.json assets stills 2> time.txt || { tail -60 time.txt; exit 1; }
-          grep -E "Elapsed|Maximum resident" time.txt
-          mkdir -p rv && cp tl/* rv/ && cp au/audio-levels.json assets/asset-manifest.json thumbnail.png rv/
+          SECONDS=0; python $D/film.py stills tl/timeline.json assets stills
+          echo "stills took ${SECONDS}s"
+          mkdir -p rv && cp tl/*.json tl/*.md tl/*.srt rv/ && cp au/audio-levels.json assets/asset-manifest.json thumbnail.png rv/
           python - <<'P'
           import cv2, glob, numpy as np
           f = sorted(glob.glob("stills/*.jpg"))
@@ -99,12 +99,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: review-stills, path: rv, retention-days: 14 }
       - uses: actions/upload-artifact@v4
-        with: { name: prep, path: "tl\nassets\nau\nthumbnail.png", retention-days: 7 }
+        with: { name: prep, path: "tl\nassets\nthumbnail.png", retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with: { name: audio, path: au, retention-days: 7 }
 
   render:
     needs: [voice, prep]
     if: needs.voice.outputs.stage == 'render'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy: { fail-fast: false, max-parallel: 3, matrix: { part: "${{ fromJSON(needs.voice.outputs.parts) }}" } }
     steps:
@@ -134,13 +136,15 @@ jobs:
 
   assemble:
     needs: [voice, prep, render]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "${{ env.SPARSE }}" }
       - uses: actions/download-artifact@v4
         with: { name: prep, path: prep }
+      - uses: actions/download-artifact@v4
+        with: { name: audio, path: prep/au }
       - uses: actions/download-artifact@v4
         with: { pattern: "part-*", path: parts, merge-multiple: true }
       - uses: actions/setup-python@v5

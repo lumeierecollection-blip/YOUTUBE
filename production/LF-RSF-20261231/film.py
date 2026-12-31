@@ -751,7 +751,7 @@ def earth_scene(t, u, cam, sun_r, sun_col, D, earth=True):
     img = 1 - (1 - img) * (1 - F.hdr(1.0))
     E.sphere(img, cam, (-46, 8, 60), sun_r, AS["sun"], spin=t * 0.05, emissive=True, atmo=sun_col)
     if earth:
-        E.sphere(img, cam, (0, 0, 0), 5.0, AS["earth"], light=(-46, 8, 45), spin=2.0 + t * 0.06, atmo=(0.25, 0.5, 1.0))
+        E.sphere(img, cam, (0, 0, 0), 5.0, AS["earth"], light=(-46, 8, 6), spin=2.0 + t * 0.06, atmo=(0.25, 0.5, 1.0))
     return img
 
 
@@ -1032,7 +1032,7 @@ def s47(t, u, d, D):
         D.text((x + 110, top - 70), val, 46, col, g, "SG7", "ma")
         D.text((x + 110, base_y + 24), name, 28, TEXT, g, "SG5", "ma")
     D.text((W / 2, 120), "Mass, in Suns", 40, TEXT, ss(t, .2, .8), "SG7", "ma")
-    big(D, "more than 2\u00d7", None, t - 5.0, 190, CORAL, 90)
+    big(D, "more than 2\u00d7", None, t - 5.0, 300, CORAL, 90, 360)
     return img
 
 
