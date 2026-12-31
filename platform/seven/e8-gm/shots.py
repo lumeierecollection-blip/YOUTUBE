@@ -58,7 +58,10 @@ def mirror(t, lens, look_z):
     W.look(POVP + drift(t), Vector((0, 2 * MIRROR_Y, look_z)) + drift(t, .5), lens, 3.2, VE)
 
 def orbit(tg, ang, dist, el, lens):
-    a = math.radians(ang); W.look(tg + Vector((math.sin(a) * math.cos(el), -math.cos(a) * math.cos(el), math.sin(el))) * dist, tg, lens, 0)
+    a = math.radians(ang); d = Vector((math.sin(a) * math.cos(el), -math.cos(a) * math.cos(el), math.sin(el)))
+    if tg.y + d.y * dist < -43:      # the mirror wall is at y = -46: stay in front of it and widen the lens to keep the framing
+        near = (-43 - tg.y) / d.y; lens, dist = lens * near / dist, near
+    W.look(tg + d * dist, tg, lens, 0)
 
 def state(t, layer="full"):
     if not ANCH: ANCH.update(CH.ANC)

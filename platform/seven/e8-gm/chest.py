@@ -13,7 +13,7 @@ def organ(name, D, key, mat):
 def tissue(name, colr, rough, tint, hot=(1.0, .42, .08), glass=0.0, rim=.6, body=.03):
     g = W.N(name); nz = g.n("TexNoise", Vector=g.pos(), Scale=.9, Detail=6).outputs[0]
     b = g.n("BsdfPrincipled", Base_Color=g.mix(g.rng(nz, .3, .75), colr, tuple(q * .6 for q in colr)), Roughness=rough, Coat_Weight=.3, Subsurface_Weight=.2, Subsurface_Scale=.3,
-            Normal=g.n("Bump", Strength=.3, Distance=.1, Height=nz), Emission_Color=hot, Emission_Strength=g.math("MULTIPLY", g.val("hot"), 1.4))
+            Normal=g.n("Bump", Strength=.3, Distance=.1, Height=nz), Emission_Color=hot, Emission_Strength=g.math("MULTIPLY", g.val("hot"), .45))
     g.done(W.xray(g, b, g.val("glass", glass), tint=tint, rim=rim, body=body))
 
 def chest(D):
@@ -26,11 +26,11 @@ def chest(D):
     organ("c_ribs", D, "ribs", "rib"); organ("c_airway", D, "airway", "airway"); organ("c_heart", D, "heart", "heart")
     dia, air = CEN["c_dia"], CEN["c_airway"]; top = BOUNDS["c_dia"][1][2]
     lo, hi = BOUNDS["c_lungR"][0], BOUNDS["c_lungR"][1]
-    ANC.update(airway=Vector((air.x, air.y, BOUNDS["c_airway"][1][2] - 2.0)), stem=Vector((.4, 6.6, -1.5)), dia=Vector((dia.x - 6.0, BOUNDS["c_dia"][0][1] + 4.0, top - 1.0)),
+    ANC.update(airway=Vector((air.x, air.y, BOUNDS["c_airway"][1][2] - 2.0)), stem=Vector((.4, 6.6, -1.5)), dia=Vector((dia.x - 6.0, BOUNDS["c_dia"][0][1] + 3.0, dia.z + .5)),
                lung=Vector(((lo[0] + hi[0]) / 2, lo[1] + 2.0, (lo[2] + hi[2]) / 2)), chest=Vector((0, dia.y, (CEN["c_lungR"].z + dia.z) / 2)))
     for s, side in ((-1, "R"), (1, "L")):     # medulla, down the neck, past the lung root, onto the diaphragm
         W.tube("c_phr" + side, [(s * .5, 6.6, -2.0), (s * 1.6, 5.6, -7.0), (s * 3.2, 4.2, -13.0), (s * 3.4, dia.y - 3.0, -22.0), (s * 4.6, dia.y - 2.0, (top - 22.0) / 2), (s * 6.5, dia.y - 1.0, top - .5)],
-               lambda q: .28, W.signal_mat("phr" + side, (1.0, .55, .06), w=.14, strength=9.0), ns=10)
+               lambda q: .17, W.signal_mat("phr" + side, (1.0, .55, .06), w=.14, strength=4.5), ns=10)
     for n, o in W.OBJ.items():
         if n.startswith("c_"): o.cycles.use_motion_blur = False
     # the brainstem can glow on the breathing beat
