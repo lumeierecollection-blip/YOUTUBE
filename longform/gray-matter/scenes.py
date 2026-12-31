@@ -292,7 +292,15 @@ class Film:
             dist = c["d"] * (1 - c.get("push", 0.05) * min(1.6, u / 14.0))
             az = c.get("az", 0) + c.get("turn", 7.0) * (u / 14.0) + 1.6 * math.sin(t * 0.37)
             el = c.get("el", 4) + 0.8 * math.sin(t * 0.29)
-            return tgt, dist, az, el, np.asarray(c.get("shift", (0, 0)), float)
+            shift = np.asarray(c.get("shift", (0, 0)), float)
+            for when, m in c.get("moves", []):        # camera moves inside a shot, tied to words
+                k = ramp(t, when, when + 2.4)
+                tgt = tgt * (1 - k) + np.asarray(m.get("at", tgt), float) * k
+                dist = dist * (1 - k) + m.get("d", dist) * k
+                az = az * (1 - k) + m.get("az", az) * k
+                el = el * (1 - k) + m.get("el", el) * k
+                shift = shift * (1 - k) + np.asarray(m.get("shift", shift), float) * k
+            return tgt, dist, az, el, shift
 
         a, b = camvals(prev), camvals(s)
         mix = [a[k] * (1 - tr) + b[k] * tr for k in range(5)]

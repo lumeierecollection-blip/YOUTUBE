@@ -69,14 +69,34 @@ def build(F):
     F.hold.append((stop + 0.6, fin(0, 0.6)))
     F.twitch += [back, back + 1.5, back + 2.7, at(0, "So something overrules you", 0.6)]
 
-    def o0(cv, t, cam, a):
-        D.big(cv, ["The Breath", "You Can't Hold"], 96, 250, 86, a * win(t, 0.9, stop + 0.2, 0.8, 0.6))
-        k = a * win(t, stop, back)
-        D.big(cv, ["BREATH: HELD"], 96, 470, 34, k, D.TEAL, "m")
-        k = a * win(t, back, rev - 0.2, 0.15, 0.5)
-        D.big(cv, ["Overruled."], 96, 470, 64, k, D.AMBER)
+    thr = at(0, "close your throat")
+    chs = at(0, "hold your chest")
+    over = at(0, "So something overrules")
+    strange = at(0, "The strange part")
+    lar = L["larynx"]
 
-    shot(0.0, dict(at=TOR + [0, 0, 3], d=112, az=-18, shift=(0.32, 0), turn=14, push=0.12), look(**TORSO), o0)
+    def o0(cv, t, cam, a):
+        D.big(cv, ["The Breath", "You Can't Hold"], 96, 250, 86, a * win(t, 0.3, thr, 0.6, 0.5))
+        lab(cv, cam, lar, 420, 420, "Airway closed", "", a * win(t, thr, chs + 1, 0.1, 0.5), t, thr, D.AMBER)
+        k = a * win(t, chs, back)
+        D.big(cv, ["BREATH: HELD"], 96, 470, 40, k, D.TEAL, "m")
+        k = a * win(t, back, over + 0.3, 0.15, 0.4)
+        D.big(cv, ["Overruled."], 96, 470, 72, k, D.AMBER)
+
+    shot(0.0, dict(at=TOR + [0, 0, 5], d=124, az=-20, shift=(0.32, 0), turn=16, push=0.1, moves=[
+        (thr - 0.4, dict(at=lar + np.array([0, 0, -2]), d=52, az=-34)), (chs - 0.2, dict(at=TOR + [0, 0, 2], d=84, az=-6)),
+        (back - 0.7, dict(at=dia + np.array([0, 0, 1]), d=64, az=14, el=10))]), look(**TORSO), o0)
+
+    def o0s(cv, t, cam, a):
+        D.big(cv, ["Something", "overrules you."], 96, 380, 72, a)
+        lab(cv, cam, L["medulla"], 480, 720, "Brainstem", "", a, t, over + 0.8, D.AMBER)
+
+    def d0s(t, I, fx):
+        I["medulla"]["glow"] = 0.5 + 0.5 * math.sin(t * 4) ** 2
+        I["cord"]["pulse"] = I["phrenic"]["pulse"] = 1.0
+
+    shot(over - 0.3, dict(at=HEAD, d=62, az=-42, shift=(0.3, 0), turn=30, moves=[(over + 2.0, dict(at=UPPER, d=130, az=-16))]),
+         look(skin=("g", 0.7), spine=("g", 0.4), lungs=("g", 0.6), diaphragm=1, stem=1, brain=("g", 0.5), cord=1, phrenic=1), o0s, d0s)
 
     def o0b(cv, t, cam, a):
         D.panel(cv, 80, 300, 780, 390, a)
@@ -84,10 +104,18 @@ def build(F):
         D.big(cv, ["“normal subjects appear", "unable to breath-hold", "to unconsciousness.”"], 124, 440, 52, a)
         D.text(cv, "M. J. Parkes, “Breath-holding and its breakpoint”", 124, 640, 22, D.MUTED, a, "r")
         D.source(cv, P13, a)
-        k = a * win(t, nob, F.fin(0, 1))
-        D.big(cv, ["What overrules you?"], 124, 790, 48, k, D.AMBER)
 
-    shot(rev - 0.3, dict(at=TOR + [0, 0, 1], d=88, az=14, shift=(0.45, 0), turn=10), look(**TORSO), o0b)
+    shot(rev - 0.3, dict(at=TOR + [0, 0, 1], d=92, az=18, shift=(0.45, 0), turn=12, moves=[(rev + 3.2, dict(d=70, az=-4, el=10))]),
+         look(skin=("g", 0.75), chest=("g", 0.55), spine=("g", 0.5), lungs=("g", 0.9), diaphragm=1.0, tracheo=("g", 0.8), heart=("g", 0.8)), o0b)
+
+    def o0q(cv, t, cam, a):
+        D.big(cv, ["More than a century", "of experiments."], 96, 330, 60, a)
+        D.text(cv, "Still no complete answer.", 96, 500, 34, D.MUTED, a * ramp(t, nob, nob + .5), "r")
+        D.big(cv, ["What overrules you?"], 96, 700, 56, a * ramp(t, nob + 1.0, nob + 1.5), D.AMBER)
+        D.source(cv, P13, a)
+
+    shot(strange - 0.2, dict(at=TOR + [0, 0, 9], d=150, az=30, shift=(0.42, 0), turn=-22, moves=[(nob, dict(d=110, az=8))]),
+         look(skin=("g", 0.8), chest=("g", 0.4), spine=("g", 0.4), lungs=("g", 0.7), diaphragm=1, stem=1, brain=("g", 0.5), phrenic=1, carotids=1, cbody=1), o0q)
 
     # ================= p1: oxygen is not the whole answer
     ox = at(1, "obvious answer")
@@ -154,7 +182,7 @@ def build(F):
         fx["points"] += flow(F, B_air, t, 60, speed=0.28, alpha=0.9 * ramp(t, press, press + 1) * max(0, math.sin(TAU * t / 4.2)))
 
     B_air = B.extra["airpath"][0][4::8]
-    shot(at(2) - 0.4, dict(at=TOR, d=90, az=-4, el=2, turn=16, push=0.08),
+    shot(at(2) - 0.4, dict(at=TOR, d=90, az=-4, el=2, turn=16, push=0.08, moves=[(ribs_w - 0.3, dict(at=L["rib_lat"] * [0.5, 0.5, 1], d=68, az=-34)), (press - 0.3, dict(at=TOR, d=94, az=6)), (notpull - 0.2, dict(d=76, az=22, el=12))]),
          look(skin=("g", 0.45), ribs=("g", 0.55), sternum=("g", 0.4), cartilage=("g", 0.4), spine=("g", 0.5), intercostal=0.42,
               lungs=("g", 1.0), diaphragm=1, tracheo=1), o2a, d2a)
 
@@ -171,7 +199,7 @@ def build(F):
             I[n]["pulse"] = ramp(t, when, when + .8)
             I[n]["glow"] = 0.18
 
-    shot(orders - 0.4, dict(at=UPPER + [0, 0, 2], d=118, az=-22, turn=18),
+    shot(orders - 0.4, dict(at=UPPER + [0, 0, 2], d=118, az=-22, turn=18, moves=[(travel - 0.3, dict(d=98, az=4)), (phren + 2.2, dict(at=TOR + [0, 0, 6], d=108, az=30))]),
          look(skin=("g", 0.55), chest=("g", 0.3), spine=("g", 0.45), lungs=("g", 0.45), diaphragm=1, stem=1, brain=("g", 0.5),
               cord=1, phrenic=1), o2b, d2b)
 
@@ -201,7 +229,7 @@ def build(F):
         I["phrenic"]["glow"] = 0.15
         I["diaphragm"]["glow"] = 0.18 * ramp(t, supp, supp + 1)
 
-    shot(at(3) - 0.4, dict(at=TOR + [0, 0, 4], d=104, az=26, shift=(0.46, 0), turn=-18),
+    shot(at(3) - 0.4, dict(at=TOR + [0, 0, 4], d=104, az=26, shift=(0.46, 0), turn=-18, moves=[(door - 0.4, dict(d=82, az=6, el=10)), (supp, dict(d=96, az=-20))]),
          look(skin=("g", 0.6), chest=("g", 0.35), spine=("g", 0.4), lungs=("g", 0.8), diaphragm=1, stem=1, phrenic=1, cord=1), o3, d3)
 
     # ================= p4: two gases, carotid bodies
@@ -234,7 +262,7 @@ def build(F):
             fx["points"] += cloud(c, np.array([4.5, 4, 8]), int(70 * (1 - 0.7 * k)) + 1, t, (1.0, 0.3, 0.25), 0.8, 0.8, 3 + i)
             fx["points"] += cloud(c, np.array([4.5, 4, 8]), int(10 + 70 * k), t, (1.0, 0.7, 0.2), 0.8, 0.8, 9 + i)
 
-    shot(at(4) - 0.4, dict(at=TOR + [0, 0, 5], d=88, az=-10, shift=(0.44, 0)),
+    shot(at(4) - 0.4, dict(at=TOR + [0, 0, 5], d=88, az=-10, shift=(0.44, 0), moves=[(o2f - 0.3, dict(d=70, az=12)), (hion, dict(d=84, az=-26))]),
          look(skin=("g", 0.35), chest=("g", 0.25), lungs=("g", 1.1), diaphragm=("g", 1.0), tracheo=("g", 0.8), heart=1, vessels=1), o4a, d4a)
 
     bif = L["bif_r"]
@@ -257,7 +285,7 @@ def build(F):
             fine = np.array([path[0] + (path[1] - path[0]) * u for u in np.linspace(0, 1, 12)] + [path[1] + (path[2] - path[1]) * u for u in np.linspace(0, 1, 12)])
             fx["points"] += flow(F, fine, t, 14 + int(30 * k), (1.0, 0.72, 0.2), 0.45, 0.4 + 0.5 * k, 0.95 * ramp(t, carot + 1, carot + 2))
 
-    shot(two - 0.5, dict(at=(bif + L["bif_l"]) / 2 + [0, 0, 1], d=44, az=-16, el=2, turn=20),
+    shot(two - 0.5, dict(at=(bif + L["bif_l"]) / 2 + [0, 0, 1], d=44, az=-16, el=2, turn=20, moves=[(carot - 0.3, dict(d=34, az=-4)), (lowox - 0.3, dict(at=(bif + L["medulla"]) / 2, d=54, az=28))]),
          look(skin=("g", 0.5), spine=("g", 0.5), carotids=1, cbody=1, stem=1, tracheo=("g", 0.8), skull=("g", 0.35)), o4b, d4b)
 
     # ================= p5: central chemoreceptors
@@ -280,7 +308,7 @@ def build(F):
         I["chemo"]["glow"] = 0.45 + 0.55 * math.sin(t * (2.5 + 3 * ramp(t, drive - 2, drive))) ** 2
         fx["points"] += cloud(L["med_front"] + [0, -1.2, 0], np.array([2.2, 1.2, 2.2]), int(20 + 60 * ramp(t, at(5), drive)), t, (1.0, 0.7, 0.2), 0.16, 0.8, 5)
 
-    shot(at(5) - 0.5, dict(at=L["pons"] * [0, 1, 1] + [0, 0, -1], d=27, az=-34, el=-4, turn=30),
+    shot(at(5) - 0.5, dict(at=L["pons"] * [0, 1, 1] + [0, 0, -1], d=27, az=-34, el=-4, turn=30, moves=[(rtn - 0.3, dict(d=21, az=-10)), (drive - 1.5, dict(d=33, az=24))]),
          look(stem=("h", 1, 0.0), cerebellum=1, chemo=1, spine=("g", 0.25), skull=("g", 0.25)), o5, d5)
 
     # ================= p6: easy phase, struggle phase, breakpoint
@@ -327,7 +355,7 @@ def build(F):
         I["diaphragm"]["glow"] = 0.8 * F.jerk(t)
         I["intercostal"]["glow"] = 0.5 * F.jerk(t)
 
-    shot(at(6) - 0.4, dict(at=TOR + [0, 0, -7], d=96, az=6, el=3, turn=-14),
+    shot(at(6) - 0.4, dict(at=TOR + [0, 0, -7], d=96, az=6, el=3, turn=-14, moves=[(jerks - 0.4, dict(d=74, az=-18)), (strug - 0.3, dict(d=92, az=24)), (again, dict(d=66, az=4, el=8))]),
          look(skin=("g", 0.55), chest=("g", 0.45), spine=("g", 0.4), intercostal=0.3, lungs=("g", 0.9), diaphragm=1, tracheo=("g", 0.7), heart=("g", .6)), o6, d6)
 
     # ================= p7: what moves the breakpoint
@@ -354,7 +382,7 @@ def build(F):
         D.source(cv, P13, a)
         D.chip(cv, "ESTABLISHED", a)
 
-    shot(at(7) - 0.4, dict(at=TOR + [0, 0, 2], d=92, az=-24, shift=(0.5, 0), turn=16),
+    shot(at(7) - 0.4, dict(at=TOR + [0, 0, 2], d=92, az=-24, shift=(0.5, 0), turn=16, moves=[(ox_b - 0.3, dict(d=76, az=-6)), (met - 0.3, dict(d=98, az=14)), (exc - 0.3, dict(d=80, az=34))]),
          look(skin=("g", 0.65), chest=("g", 0.5), lungs=("g", 1.2), diaphragm=1, tracheo=1, heart=1, vessels=1, carotids=1, cbody=1), o7)
 
     # ================= p8: the bag
@@ -387,7 +415,7 @@ def build(F):
         k = ramp(t, bag - .3, bag + .8)
         fx["points"] += flow(F, air8, t, 90, (0.55, 0.85, 1.0), 0.7, 0.22, 0.85 * k, reverse=math.sin(TAU * t / 4.2) < 0)
 
-    shot(at(8) - 0.5, dict(at=HEADC, d=100, az=58, el=2, turn=14),
+    shot(at(8) - 0.5, dict(at=HEADC, d=100, az=58, el=2, turn=14, moves=[(bag - 0.3, dict(at=(bagc + L["mouth"]) / 2, d=66, az=72)), (used, dict(at=HEADC, d=96, az=56)), (relief - 0.4, dict(at=mid("lung_r") + [0, -6, 4], d=80, az=44))]),
          look(skin=("g", 0.85), chest=("g", 0.2), spine=("g", 0.45), skull=("g", 0.4), lungs=("g", 1.2), diaphragm=1, tracheo=1, tube=("g", 1.6), bag=("g", 1.5)), o8, d8)
 
     def o8b(cv, t, cam, a):
@@ -457,7 +485,7 @@ def build(F):
         I["phrenic"]["pulse"] = 1.0
         I["diaphragm"]["glow"] = 0.6 * F.jerk(t) + 0.2
 
-    shot(at(10) - 0.4, dict(at=TOR + [0, 0, 2], d=94, az=-20, shift=(0.44, 0)),
+    shot(at(10) - 0.4, dict(at=TOR + [0, 0, 2], d=94, az=-20, shift=(0.44, 0), moves=[(at(10, "Sensors in") - 0.3, dict(d=74, az=4, el=8))]),
          look(skin=("g", 0.55), chest=("g", 0.3), spine=("g", 0.35), lungs=("g", 0.6), diaphragm=1, stem=1, phrenic=1, cord=1), o10, d10)
 
     def o10b(cv, t, cam, a):
@@ -484,7 +512,7 @@ def build(F):
         I["phrenic"]["pulse"] = 1 - k
         fx["points"] += flow(F, air8, t, 60, (0.55, 0.85, 1.0), 0.6, 0.2, 0.7 * ramp(t, mach, mach + 1), reverse=math.sin(TAU * t / 4.2) < 0)
 
-    shot(camp - 0.4, dict(at=UPPER + [0, 0, -2], d=122, az=34, shift=(0.22, 0), turn=-14),
+    shot(camp - 0.4, dict(at=UPPER + [0, 0, -2], d=122, az=34, shift=(0.22, 0), turn=-14, moves=[(mach - 0.3, dict(at=HEADC, d=92, az=50)), (noh - 0.6, dict(at=TOR, d=96, az=10))]),
          look(skin=("g", 0.7), chest=("g", 0.3), spine=("g", 0.35), intercostal=0.45, lungs=("g", 0.7), diaphragm=1, tracheo=("g", .8), tube=1, phrenic=1, stem=1), o10b, d10b)
 
     # ================= p11: nerve blocks
@@ -522,7 +550,7 @@ def build(F):
         I["vagus"]["pulse"] = 1 - ramp(t, vag + .6, vag + 1.2)
         I["phrenic"]["glow"] = I["vagus"]["glow"] = 0.15
 
-    shot(at(11) - 0.4, dict(at=UPPER + [0, 0, -3], d=108, az=8, shift=(0.14, 0), turn=18),
+    shot(at(11) - 0.4, dict(at=UPPER + [0, 0, -3], d=108, az=8, shift=(0.14, 0), turn=18, moves=[(vag - 0.3, dict(at=HEAD + [0, 0, -9], d=74, az=-14)), (rev11 - 0.3, dict(at=UPPER + [0, 0, -3], d=104, az=24))]),
          look(skin=("g", 0.45), spine=("g", 0.35), lungs=("g", 0.8), diaphragm=1, tracheo=("g", .8), stem=1, phrenic=1, vagus=1, cord=("g", .8)), o11, d11)
 
     # ================= p12: the counter experiment
@@ -568,7 +596,7 @@ def build(F):
         fx["points"] += cloud(L["lung_r"], np.array([4, 4, 7]), 50, t, (1.0, 0.7, 0.2), 0.7, 0.8, 21)
         fx["points"] += cloud(L["lung_l"], np.array([4, 4, 7]), 40, t, (1.0, 0.7, 0.2), 0.7, 0.8, 22)
 
-    shot(at(12) - 0.4, dict(at=UPPER + [0, 0, 1], d=124, az=-28, shift=(0.5, 0), turn=20),
+    shot(at(12) - 0.4, dict(at=UPPER + [0, 0, 1], d=124, az=-28, shift=(0.5, 0), turn=20, moves=[(still - 0.3, dict(at=HEAD, d=84, az=-40)), (stopv - 0.3, dict(at=TOR, d=100, az=-10)), (sep - 0.3, dict(at=UPPER, d=130, az=20)), (spin - 0.3, dict(at=B.cord_pts[3], d=72, az=44))]),
          look(skin=("g", 0.7), chest=("g", 0.3), spine=("g", 0.5), lungs=("g", 0.8), diaphragm=1, intercostal=0.4, stem=1, cord=1, insula=1, brain=("g", 0.35)), o12, d12)
 
     # ================= p13: the collision
@@ -596,7 +624,7 @@ def build(F):
     def d13(t, I, fx):
         I["diaphragm"]["glow"] = 0.3 + 0.3 * math.sin(t * 2.2)
 
-    shot(at(13) - 0.4, dict(at=TOR + [0, 0, 1], d=100, az=0, el=8, turn=34),
+    shot(at(13) - 0.4, dict(at=TOR + [0, 0, 1], d=100, az=0, el=8, turn=34, moves=[(b13 - 0.3, dict(d=82, az=40)), (fair - 0.3, dict(at=TOR + [0, 0, -3], d=108, az=-20, el=2))]),
          look(skin=("g", 0.4), chest=("g", 0.35), lungs=("g", 0.5), diaphragm=1, phrenic=1), o13, d13)
 
     # ================= p14: corollary discharge
@@ -630,7 +658,7 @@ def build(F):
         I["insula"]["glow"] = ramp(t, copy_, copy_ + 1.5) * loud
         fx["points"] += flow(F, up_path, t, int(20 + 40 * loud), (1.0, 0.72, 0.2), 0.55, 0.45, loud * ramp(t, copy_, copy_ + .8))
 
-    shot(at(14) - 0.4, dict(at=L["medulla"] + [0, 0, 1], d=52, az=-38, el=4, turn=24),
+    shot(at(14) - 0.4, dict(at=L["medulla"] + [0, 0, 1], d=52, az=-38, el=4, turn=24, moves=[(copy_ - 0.3, dict(d=66, az=-12)), (shout - 0.3, dict(d=56, az=26))]),
          look(skin=("g", 0.45), skull=("g", 0.25), brain=("g", 0.55), stem=1, insula=1, cord=1), o14, d14)
 
     def o14b(cv, t, cam, a):
@@ -649,7 +677,7 @@ def build(F):
         I["insula"]["glow"] = 1.0 - 0.8 * ramp(t, vagus_ + 2, vagus_ + 4)
         I["lung_r"]["glow"] = I["lung_l"]["glow"] = 0.35 * F.breath(t) * ramp(t, stretch, stretch + .5)
 
-    shot(down - 0.3, dict(at=UPPER + [0, 0, 1], d=122, az=-14, turn=18),
+    shot(down - 0.3, dict(at=UPPER + [0, 0, 1], d=122, az=-14, turn=18, moves=[(stretch - 0.3, dict(at=TOR + [0, 0, 4], d=92, az=4)), (bagx - 0.3, dict(at=UPPER, d=118, az=20))]),
          look(skin=("g", 0.55), spine=("g", 0.3), lungs=("g", 1.2), diaphragm=1, tracheo=("g", .7), stem=1, vagus=1, insula=1, brain=("g", 0.45)), o14b, d14b)
 
     # ================= p15: insula
@@ -671,7 +699,7 @@ def build(F):
     def d15(t, I, fx):
         I["insula"]["glow"] = ramp(t, act, act + .7) * (0.7 + 0.3 * math.sin(t * 3))
 
-    shot(at(15) - 0.4, dict(at=(L["insula_r"] + L["insula_l"]) / 2 + [0, 0, 1], d=50, az=-64, el=8, turn=42),
+    shot(at(15) - 0.4, dict(at=(L["insula_r"] + L["insula_l"]) / 2 + [0, 0, 1], d=50, az=-64, el=8, turn=42, moves=[(fear - 0.3, dict(d=40, az=-30)), (fam, dict(d=62, az=-4))]),
          look(skin=("g", 0.3), brain=("g", 0.7), stem=("g", 0.8), insula=1), o15, d15)
 
     # ================= p16: diving response and spleen
@@ -712,7 +740,7 @@ def build(F):
         fx["beat"] = 1.15 if t < slow else 0.62
         I["heart"]["glow"] = 0.25 * math.exp(-((((t * fx["beat"]) % 1) - 0.18) / 0.1) ** 2)
 
-    shot(at(16) - 0.4, dict(at=TOR + [0, 0, 7], d=80, az=12, shift=(0.3, 0), turn=-14),
+    shot(at(16) - 0.4, dict(at=TOR + [0, 0, 7], d=80, az=12, shift=(0.3, 0), turn=-14, moves=[(slow - 0.3, dict(at=mid("heart") + [0, 0, 2], d=62, az=-6)), (narrow - 0.3, dict(at=TOR + [0, 0, 10], d=104, az=26))]),
          look(skin=("g", 0.6), chest=("g", 0.25), lungs=("g", 0.5), diaphragm=("g", 1.2), heart=1, vessels=1, carotids=1, tracheo=("g", .5)), o16, d16)
 
     def o16b(cv, t, cam, a):
@@ -781,7 +809,7 @@ def build(F):
     def d17(t, I, fx):
         I["medulla"]["glow"] = 0.25
 
-    shot(at(17) - 0.4, dict(at=UPPER + [0, 0, 2], d=118, az=-32, shift=(0.62, 0), turn=20),
+    shot(at(17) - 0.4, dict(at=UPPER + [0, 0, 2], d=118, az=-32, shift=(0.62, 0), turn=20, moves=[(late - 0.3, dict(at=HEAD, d=70, az=-12)), (fall + 0.5, dict(at=UPPER, d=130, az=8))]),
          look(skin=("g", 0.8), lungs=("g", 0.8), diaphragm=("g", 1.0), stem=1, brain=("g", 0.6)), o17, d17)
 
     def person(cv, x, y, c, a):
@@ -840,7 +868,7 @@ def build(F):
         I["phrenic"]["pulse"] = 1.0
         I["medulla"]["glow"] = 0.4 + 0.4 * math.sin(TAU * t / 4.2)
 
-    shot(at(18) - 0.4, dict(at=TOR + [0, 0, 6], d=108, az=30, shift=(0.55, 0), turn=-22),
+    shot(at(18) - 0.4, dict(at=TOR + [0, 0, 6], d=108, az=30, shift=(0.55, 0), turn=-22, moves=[(opn - 0.3, dict(d=90, az=2, el=8)), (nosim - 0.3, dict(d=120, az=-24))]),
          look(**TORSO, stem=1, phrenic=1), o18, d18)
 
     def o18b(cv, t, cam, a):
