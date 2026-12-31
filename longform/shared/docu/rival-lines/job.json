@@ -1,0 +1,976 @@
+{
+ "id": "docu-rival-lines",
+ "channel": "rival-lines",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 240,
+ "lead_s": 0.15,
+ "tail_s": 1.2,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Charon",
+  "style": "Read like a sharp, lively football debate. Confident, a little provocative, with a real pause before the final question."
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/docu/fetch.py longform/shared/docu/rival-lines/job.json",
+ "hash_paths": [
+  "repo:longform/shared/docu"
+ ],
+ "data": {
+  "theme": {
+   "accent": "#d8b23a",
+   "caption": "box",
+   "captionY": 1650,
+   "head": "Head",
+   "body": "Body",
+   "mono": "Mono",
+   "bg": "#050d14",
+   "vignette": 0.4,
+   "grain": 0.035
+  },
+  "fonts": {
+   "Head": "anton/Anton-Regular.ttf",
+   "Body": "archivo/Archivo[wdth,wght].ttf",
+   "Mono": "jetbrainsmono/JetBrainsMono[wght].ttf"
+  },
+  "module": "./rival-lines/sets.js",
+  "speakers": [],
+  "assets": {
+   "kane": {
+    "type": "photo",
+    "commons": "File:Harry Kane 2018.jpg",
+    "context": "Harry Kane at the 2018 World Cup"
+   },
+   "kaneb": {
+    "type": "photo",
+    "commons": "File:Harry Kane 2018-07-03 1.jpg",
+    "context": "Harry Kane, Colombia v England, Moscow, 3 July 2018"
+   },
+   "crowd": {
+    "type": "archive",
+    "commons": "File:Argentina vs France 2018 World Cup 33.jpg",
+    "crop": [
+     0.05,
+     0,
+     0.62,
+     0.33
+    ],
+    "width": 2048,
+    "context": "Real crowd at Kazan Arena, World Cup 2018, repeated as the stand texture"
+   },
+   "report": {
+    "type": "website",
+    "page": "https://inside.fifa.com/en/news/kane-receives-adidas-golden-boot-at-wembley",
+    "viewport": 520,
+    "highlight": {
+     "claim": "goals included three from the penalty spot"
+    },
+    "context": "FIFA's report of the Golden Boot presentation"
+   }
+  },
+  "scenes": [
+   {
+    "from": "start",
+    "narration": "p0",
+    "purpose": "State the claim on the ground it happened on: six goals, three of them from the spot",
+    "subject": "Kane, his six goals and where each was struck",
+    "composition": "Penalty area in the foreground, goal behind it, Kane on the stadium screen above the far stand",
+    "movement": "Camera rises from behind the penalty spot toward the screen as the red penalty paths fly in",
+    "graphics": "Shot paths drawn from the logged positions into the goal; the count hangs on the screen",
+    "transition": "cut",
+    "source": "Photo: Anton Zaytsev, CC BY-SA 3.0 · Positions: Wyscout open log, Pappalardo et al. 2019, CC BY 4.0",
+    "status": "reconstruction",
+    "scrim": 0.6,
+    "camera": [
+     {
+      "at": "start",
+      "pos": [
+       -520,
+       330,
+       2900
+      ],
+      "look": [
+       0,
+       380,
+       -200
+      ]
+     },
+     {
+      "at": "p0.end",
+      "pos": [
+       260,
+       760,
+       3350
+      ],
+      "look": [
+       0,
+       500,
+       -300
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "stadium",
+      "asset": "crowd"
+     },
+     {
+      "type": "screen",
+      "asset": "kane",
+      "w": 620,
+      "y": 950,
+      "z": -700
+     },
+     {
+      "type": "shots",
+      "list": [
+       {
+        "x": 97,
+        "y": 55,
+        "zone": 1201
+       },
+       {
+        "x": 97,
+        "y": 43,
+        "zone": 1204,
+        "header": true
+       },
+       {
+        "x": 89,
+        "y": 58,
+        "zone": 1201
+       },
+       {
+        "x": 90,
+        "y": 50,
+        "zone": 1204,
+        "pen": true,
+        "at": "word:penalties-0.5"
+       },
+       {
+        "x": 89,
+        "y": 50,
+        "zone": 1204,
+        "pen": true,
+        "at": "word:penalties-0.3"
+       },
+       {
+        "x": 89,
+        "y": 50,
+        "zone": 1203,
+        "pen": true,
+        "at": "word:penalties-0.1"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "3 OF 6: PENALTIES",
+      "x": 0,
+      "y": 480,
+      "z": -660,
+      "size": 70,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "color": "#ffffff",
+      "accent": "#ff5a4f",
+      "appear": "word:penalties",
+      "in": "pop"
+     }
+    ]
+   },
+   {
+    "from": "p1-0.1",
+    "narration": "p1",
+    "purpose": "Replay both Tunisia goals from the corner flags they came from",
+    "subject": "Two corners, 18 June 2018",
+    "composition": "Corner deliveries in the air over the penalty area, goal behind",
+    "movement": "Camera swings from the left corner across to the right one, following the two deliveries",
+    "graphics": "Delivery and finish drawn touch by touch in world space",
+    "transition": "cut",
+    "source": "Tunisia 1-2 England, 18 June 2018 · Positions: Wyscout open log, Pappalardo et al. 2019, CC BY 4.0",
+    "status": "reconstruction",
+    "camera": [
+     {
+      "at": "p1-0.1",
+      "pos": [
+       -3300,
+       1700,
+       2500
+      ],
+      "look": [
+       -800,
+       0,
+       300
+      ]
+     },
+     {
+      "at": "p1+1.4",
+      "pos": [
+       -600,
+       2600,
+       3300
+      ],
+      "look": [
+       0,
+       0,
+       300
+      ]
+     },
+     {
+      "at": "p1.end+0.2",
+      "pos": [
+       2500,
+       1800,
+       2500
+      ],
+      "look": [
+       300,
+       60,
+       100
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "stadium",
+      "crowd": "crowd"
+     },
+     {
+      "type": "shots",
+      "ball": 26,
+      "width": 11,
+      "list": [
+       {
+        "x": 97,
+        "y": 55,
+        "zone": 1201,
+        "feed": [
+         [
+          100,
+          0
+         ],
+         [
+          90,
+          61
+         ]
+        ],
+        "at": "p1-0.1"
+       },
+       {
+        "x": 97,
+        "y": 43,
+        "zone": 1204,
+        "header": true,
+        "feed": [
+         [
+          100,
+          100
+         ],
+         [
+          89,
+          47,
+          2.2
+         ]
+        ],
+        "at": "word:corners-0.9"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "TUNISIA: 2",
+      "x": 0,
+      "y": 440,
+      "z": -150,
+      "size": 130,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "appear": "word:Tunisia-0.2",
+      "in": "pop"
+     }
+    ]
+   },
+   {
+    "from": "p2-0.1",
+    "narration": "p2",
+    "purpose": "Three against Panama, and show which two were spot kicks",
+    "subject": "Panama, 24 June 2018",
+    "composition": "Penalty spot and six-yard box from above and behind, goal filling the top",
+    "movement": "Camera drops from high on the left toward the spot as the two penalties are taken",
+    "graphics": "Red paths for penalties, gold for the other goal",
+    "transition": "cut",
+    "source": "England 6-1 Panama, 24 June 2018 · Positions: Wyscout open log, Pappalardo et al. 2019, CC BY 4.0",
+    "status": "reconstruction",
+    "camera": [
+     {
+      "at": "p2-0.1",
+      "pos": [
+       -1100,
+       1500,
+       3400
+      ],
+      "look": [
+       0,
+       0,
+       600
+      ]
+     },
+     {
+      "at": "p2.end+0.2",
+      "pos": [
+       420,
+       640,
+       2650
+      ],
+      "look": [
+       0,
+       150,
+       300
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "stadium",
+      "crowd": "crowd"
+     },
+     {
+      "type": "shots",
+      "ball": 22,
+      "width": 9,
+      "list": [
+       {
+        "x": 90,
+        "y": 50,
+        "zone": 1204,
+        "pen": true,
+        "at": "word:Three-0.2"
+       },
+       {
+        "x": 89,
+        "y": 50,
+        "zone": 1204,
+        "pen": true,
+        "at": "word:two-0.1"
+       },
+       {
+        "x": 89,
+        "y": 58,
+        "zone": 1201,
+        "at": "word:spot-0.3"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "PANAMA: 3",
+      "x": 0,
+      "y": 430,
+      "z": -100,
+      "size": 110,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "appear": "word:Panama-0.2",
+      "in": "pop"
+     },
+     {
+      "type": "text",
+      "text": "2 PENALTIES",
+      "x": 0,
+      "y": 290,
+      "z": -90,
+      "size": 60,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "accent": "#ff5a4f",
+      "appear": "word:two",
+      "in": "rise"
+     }
+    ]
+   },
+   {
+    "from": "p3-0.1",
+    "narration": "p3",
+    "purpose": "The sixth goal from the taker's own view",
+    "subject": "Penalty against Colombia, 3 July 2018",
+    "composition": "Ball on the spot in the foreground, net and crowd behind",
+    "movement": "Camera runs in behind the ball to the net as it is struck",
+    "graphics": "One red path; the total stands behind the goal",
+    "transition": "cut",
+    "source": "Colombia 1-1 England (pens), 3 July 2018 · Positions: Wyscout open log, Pappalardo et al. 2019, CC BY 4.0",
+    "status": "reconstruction",
+    "camera": [
+     {
+      "at": "p3-0.1",
+      "pos": [
+       -460,
+       300,
+       2300
+      ],
+      "look": [
+       0,
+       150,
+       0
+      ]
+     },
+     {
+      "at": "word:Colombia+0.3",
+      "pos": [
+       -200,
+       200,
+       1750
+      ],
+      "look": [
+       0,
+       150,
+       0
+      ]
+     },
+     {
+      "at": "p3.end+0.2",
+      "pos": [
+       60,
+       260,
+       1500
+      ],
+      "look": [
+       0,
+       220,
+       -100
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "stadium",
+      "crowd": "crowd"
+     },
+     {
+      "type": "shots",
+      "ball": 19,
+      "width": 7,
+      "list": [
+       {
+        "x": 89,
+        "y": 50,
+        "zone": 1203,
+        "pen": true,
+        "at": "word:penalty+0.2",
+        "dur": 0.5
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "COLOMBIA: 1",
+      "x": 0,
+      "y": 330,
+      "z": -120,
+      "size": 70,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "appear": "word:Colombia-0.3",
+      "in": "pop"
+     },
+     {
+      "type": "text",
+      "text": "SIX GOALS",
+      "x": 0,
+      "y": 470,
+      "z": -130,
+      "size": 100,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "accent": "#d8b23a",
+      "appear": "word:Six",
+      "in": "pop"
+     }
+    ]
+   },
+   {
+    "from": "p4-0.1",
+    "narration": "p4",
+    "purpose": "Show the three matches with no goal, using the shots he did take",
+    "subject": "Kane's five logged shots against Sweden, Croatia and Belgium",
+    "composition": "The whole penalty area seen from high above, goal at the top",
+    "movement": "Camera climbs high over the box, the empty result of three matches",
+    "graphics": "Grey rings where each missed shot was struck; one name per match",
+    "transition": "dip",
+    "source": "Quarter-final, semi-final, third place · Positions: Wyscout open log, Pappalardo et al. 2019, CC BY 4.0",
+    "camera": [
+     {
+      "at": "p4-0.1",
+      "pos": [
+       -500,
+       3600,
+       4700
+      ],
+      "look": [
+       0,
+       0,
+       1000
+      ]
+     },
+     {
+      "at": "p4.end+0.3",
+      "pos": [
+       250,
+       5200,
+       4600
+      ],
+      "look": [
+       0,
+       0,
+       950
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "stadium",
+      "crowd": "crowd"
+     },
+     {
+      "type": "shots",
+      "ring_scale": 2.2,
+      "list": [
+       {
+        "x": 79,
+        "y": 59,
+        "goal": false,
+        "at": "word:Sweden"
+       },
+       {
+        "x": 98,
+        "y": 70,
+        "goal": false,
+        "at": "word:Croatia"
+       },
+       {
+        "x": 84,
+        "y": 51,
+        "goal": false,
+        "at": "word:Croatia+0.2"
+       },
+       {
+        "x": 86,
+        "y": 57,
+        "goal": false,
+        "at": "word:Belgium"
+       },
+       {
+        "x": 82,
+        "y": 54,
+        "goal": false,
+        "at": "word:Belgium+0.2"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "SWEDEN: 0",
+      "x": -750,
+      "y": 80,
+      "z": 700,
+      "size": 120,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "appear": "word:Sweden-0.2",
+      "in": "pop"
+     },
+     {
+      "type": "text",
+      "text": "CROATIA: 0",
+      "x": -750,
+      "y": 80,
+      "z": 1500,
+      "size": 120,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "appear": "word:Croatia-0.2",
+      "in": "pop"
+     },
+     {
+      "type": "text",
+      "text": "BELGIUM: 0",
+      "x": -750,
+      "y": 80,
+      "z": 2300,
+      "size": 120,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "appear": "word:Belgium-0.2",
+      "in": "pop"
+     }
+    ]
+   },
+   {
+    "from": "p5-0.1",
+    "narration": "p5",
+    "purpose": "Compare the total with the best of the rest, counted in balls",
+    "subject": "Top scorers of the 2018 World Cup",
+    "composition": "Six stacks of balls standing in the goal mouth, one per scorer",
+    "movement": "Camera tracks along the stacks from Kane to the others",
+    "graphics": "Each ball is one goal; red balls are Kane's penalties",
+    "transition": "cut",
+    "source": "Goals counted from the Wyscout open log, CC BY 4.0 · own goals and shoot-outs excluded",
+    "camera": [
+     {
+      "at": "p5-0.1",
+      "pos": [
+       -1250,
+       560,
+       2300
+      ],
+      "look": [
+       -350,
+       260,
+       0
+      ]
+     },
+     {
+      "at": "p5.end+0.3",
+      "pos": [
+       900,
+       700,
+       2900
+      ],
+      "look": [
+       230,
+       260,
+       0
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "stadium",
+      "crowd": "crowd"
+     },
+     {
+      "type": "tallies",
+      "at": "p5-0.1",
+      "z": 420,
+      "columns": [
+       {
+        "name": "KANE",
+        "goals": 6,
+        "pens": 3
+       },
+       {
+        "name": "CHERYSHEV",
+        "goals": 4
+       },
+       {
+        "name": "RONALDO",
+        "goals": 4
+       },
+       {
+        "name": "GRIEZMANN",
+        "goals": 4
+       },
+       {
+        "name": "MBAPPÉ",
+        "goals": 4
+       },
+       {
+        "name": "LUKAKU",
+        "goals": 4
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p6-0.1",
+    "narration": "p6",
+    "purpose": "Put the counter-argument with the written record beside it",
+    "subject": "The published account of the award",
+    "composition": "The article standing on the penalty area as a hoarding, stadium behind it",
+    "movement": "Camera swings round to face the sentence",
+    "graphics": "Highlighter on the sentence itself",
+    "transition": "cut",
+    "source": "FIFA: Kane receives adidas Golden Boot at Wembley",
+    "camera": [
+     {
+      "at": "p6-0.1",
+      "pos": [
+       -1500,
+       900,
+       3900
+      ],
+      "look": [
+       0,
+       700,
+       1200
+      ]
+     },
+     {
+      "at": "word:Somebody",
+      "focus": "page",
+      "fit": 1.15
+     }
+    ],
+    "items": [
+     {
+      "type": "stadium",
+      "crowd": "crowd"
+     },
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "report",
+      "w": 1100,
+      "x": 0,
+      "y": 720,
+      "z": 1200,
+      "ry": -7,
+      "highlight": "claim",
+      "mark_at": "word:penalties+0.1"
+     }
+    ]
+   },
+   {
+    "from": "p7-0.1",
+    "narration": "p7",
+    "purpose": "Leave the verdict to the viewer with all six on the pitch",
+    "subject": "Great or soft",
+    "composition": "All six paths into the goal, Kane on the screen above",
+    "movement": "Camera pulls back from the spot and up to the whole penalty area",
+    "graphics": "Two counts facing each other, gold for open play, red for penalties",
+    "transition": "cut",
+    "source": "Photo: Oleg Bkhambri (Voltmetro), CC BY-SA 4.0 · Positions: Wyscout open log, Pappalardo et al. 2019, CC BY 4.0",
+    "status": "reconstruction",
+    "scrim": 0.6,
+    "camera": [
+     {
+      "at": "p7-0.1",
+      "pos": [
+       360,
+       260,
+       2500
+      ],
+      "look": [
+       0,
+       420,
+       -200
+      ]
+     },
+     {
+      "at": "end",
+      "pos": [
+       -480,
+       1000,
+       3700
+      ],
+      "look": [
+       0,
+       420,
+       -200
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "stadium",
+      "crowd": "crowd"
+     },
+     {
+      "type": "screen",
+      "asset": "kaneb",
+      "w": 820,
+      "y": 1000,
+      "z": -700
+     },
+     {
+      "type": "shots",
+      "list": [
+       {
+        "x": 97,
+        "y": 55,
+        "zone": 1201,
+        "at": "p7+0.05"
+       },
+       {
+        "x": 97,
+        "y": 43,
+        "zone": 1204,
+        "header": true,
+        "at": "p7+0.21"
+       },
+       {
+        "x": 89,
+        "y": 58,
+        "zone": 1201,
+        "at": "p7+0.37"
+       },
+       {
+        "x": 90,
+        "y": 50,
+        "zone": 1204,
+        "pen": true,
+        "at": "p7+0.53"
+       },
+       {
+        "x": 89,
+        "y": 50,
+        "zone": 1204,
+        "pen": true,
+        "at": "p7+0.69"
+       },
+       {
+        "x": 89,
+        "y": 50,
+        "zone": 1203,
+        "pen": true,
+        "at": "p7+0.85"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "3 OPEN PLAY",
+      "x": -260,
+      "y": 330,
+      "z": 250,
+      "size": 56,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "accent": "#d8b23a",
+      "appear": "word:great",
+      "in": "pop"
+     },
+     {
+      "type": "text",
+      "text": "3 PENALTIES",
+      "x": 260,
+      "y": 330,
+      "z": 250,
+      "size": 56,
+      "style": "plate",
+      "font": "Head",
+      "billboard": true,
+      "accent": "#ff5a4f",
+      "appear": "word:soft",
+      "in": "pop"
+     }
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "music": [],
+  "sfx": [
+   {
+    "at": "word:penalties-0.1",
+    "synth": "impact",
+    "gain_db": -7,
+    "why": "the last penalty path hits the net on the opening screen"
+   },
+   {
+    "at": "p1-0.15",
+    "synth": "whoosh",
+    "gain_db": -9,
+    "why": "camera cuts to the corner flag"
+   },
+   {
+    "at": "p1+0.95",
+    "synth": "impact",
+    "gain_db": -10,
+    "why": "first Tunisia finish crosses the line"
+   },
+   {
+    "at": "word:corners+0.55",
+    "synth": "impact",
+    "gain_db": -10,
+    "why": "header crosses the line"
+   },
+   {
+    "at": "word:Three+0.3",
+    "synth": "impact",
+    "gain_db": -10,
+    "why": "first Panama penalty hits the net"
+   },
+   {
+    "at": "word:two+0.4",
+    "synth": "impact",
+    "gain_db": -10,
+    "why": "second Panama penalty hits the net"
+   },
+   {
+    "at": "word:spot+0.2",
+    "synth": "tick",
+    "gain_db": -8,
+    "why": "third Panama goal"
+   },
+   {
+    "at": "word:penalty+0.2",
+    "synth": "whoosh",
+    "gain_db": -10,
+    "why": "the Colombia penalty is struck"
+   },
+   {
+    "at": "word:penalty+0.7",
+    "synth": "boom",
+    "gain_db": -8,
+    "why": "ball into the net"
+   },
+   {
+    "at": "word:Sweden",
+    "synth": "tick",
+    "gain_db": -9,
+    "why": "missed-shot ring lands"
+   },
+   {
+    "at": "word:Croatia",
+    "synth": "tick",
+    "gain_db": -9,
+    "why": "missed-shot rings land"
+   },
+   {
+    "at": "word:Belgium",
+    "synth": "tick",
+    "gain_db": -9,
+    "why": "missed-shot rings land"
+   },
+   {
+    "at": "word:four",
+    "synth": "ping",
+    "gain_db": -12,
+    "why": "the four-goal stacks stand complete"
+   },
+   {
+    "at": "word:penalties#2+0.1",
+    "synth": "tick",
+    "gain_db": -9,
+    "why": "highlighter starts on the sentence"
+   },
+   {
+    "at": "word:soft",
+    "synth": "impact",
+    "gain_db": -8,
+    "why": "the red count lands"
+   }
+  ]
+ },
+ "thumbnail": {
+  "frame": "word:penalties+0.6"
+ }
+}

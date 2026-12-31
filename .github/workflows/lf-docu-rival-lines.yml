@@ -1,5 +1,5 @@
 name: lf-docu-rival-lines
-# Source check only: candidate photographs and pages. Uploads a small artifact, nothing to YouTube.
+# Representative documentary sample. Renders an artifact only; uploads nothing to YouTube.
 on:
   push:
     branches: [feat/documentary-v2]
@@ -7,43 +7,12 @@ on:
 permissions: { contents: read, actions: read }
 concurrency: { group: lf-docu-rival-lines, cancel-in-progress: false }
 jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          pip install -q playwright pillow && python -m playwright install --with-deps chromium >/dev/null
-          cat > probe.py <<'PY'
-          import json,re,time,urllib.request,urllib.parse,os
-          from playwright.sync_api import sync_playwright
-          def get(u):
-              for i in range(5):
-                  try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"doc-research-client/1.0"}),timeout=90).read()
-                  except Exception as e: print("retry",e); time.sleep(15*(i+1))
-          os.makedirs("out",exist_ok=True)
-          names=["Harry Kane in Russia 2","Harry Kane in Russia","Harry Kane 2018-06-28 1","Harry Kane - CRO vs ENG - 2018.07.13 (cropped)","Harry Kane 2018","Harry Kane 2018-07-03 1"]
-          names+=["FWC 2018 - Round of 16 - COL v ENG - Photo %03d"%n for n in (14,15,16,17,22,28,35,97,98)]+["FWC 2018 - Round of 16 - COL v ENG - Team England penalty shootout"]
-          q=urllib.parse.urlencode({"action":"query","format":"json","titles":"|".join(f"File:{n}.jpg" for n in names),"prop":"imageinfo","iiprop":"url|size|extmetadata","iiurlwidth":500,"iiextmetadatafilter":"LicenseShortName|Artist|ImageDescription"})
-          for i,p in enumerate(json.loads(get("https://commons.wikimedia.org/w/api.php?"+q))["query"]["pages"].values()):
-              ii=p.get("imageinfo")
-              if not ii: print("missing",p["title"]); continue
-              ii=ii[0]; print("IMG",i,p["title"],ii["width"],ii["height"],ii["extmetadata"].get("LicenseShortName",{}).get("value"))
-              b=get(ii["thumburl"]); b and open(f"out/{i:02d}.jpg","wb").write(b); time.sleep(3)
-          with sync_playwright() as p:
-              br=p.chromium.launch()
-              for u in ["https://inside.fifa.com/en/news/kane-receives-adidas-golden-boot-at-wembley",
-                        "https://www.tottenhamhotspur.com/news/2018/july/harry-claims-world-cup-golden-boot",
-                        "https://www.skysports.com/football/news/12098/11409328/golden-boot-race-2018-world-cup-top-scorers",
-                        "https://sports.yahoo.com/why-harry-kane-apos-golden-103000128.html",
-                        "https://www.si.com/soccer/2018/07/15/world-cup-golden-boot-harry-kane-england"]:
-                  pg=br.new_page(viewport={"width":820,"height":1200},user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36")
-                  try:
-                      r=pg.goto(u,wait_until="domcontentloaded",timeout=60000); pg.wait_for_timeout(6000)
-                      print("===",r.status,u)
-                      for l in pg.inner_text("body").split("\n"):
-                          if re.search(r"Golden Boot|penalt|six goals",l) and 30<len(l)<600: print(" -",l)
-                  except Exception as e: print("ERR",u,e)
-                  pg.close()
-          PY
-          python probe.py
-      - uses: actions/upload-artifact@v4
-        with: { name: probe-rival, path: out, retention-days: 3 }
+  sample:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@feat/documentary-v2
+    secrets: inherit
+    with:
+      job: longform/shared/docu/rival-lines/job.json
+      sparse: longform/shared/docu
+      mode: full
+      test: true
+      max_parallel: 2
