@@ -49,6 +49,9 @@ jobs:
         run: |
           times=$(python3 -c "import json;T=json.load(open('work/new/words.json'))['total'];print(','.join(f'{i*0.9+0.03:.2f}' for i in range(int((T-0.05)/0.9)+1)))")
           for v in old new; do work/v2/bin/python $E/render.py work/$v work/none.mp4 --times "$times" --stills work/stills-$v; done
+          work/v2/bin/python $E/render.py work/old work/none.mp4 --times "$times" --stills work/stills-old-again
+          echo "BASELINE approved code against itself:"; work/v2/bin/python $E/compare.py work/stills-old work/stills-old-again work/base || true
+          echo "TEMPLATE against approved code:"
           work/v2/bin/python $E/compare.py work/stills-old work/stills-new work/out
       - name: Full film from the template, mix and checks
         run: |
