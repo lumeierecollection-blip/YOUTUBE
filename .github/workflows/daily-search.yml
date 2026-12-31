@@ -1,0 +1,20 @@
+name: daily-search
+on: { push: { branches: [daily/e8-system], paths: [platform/daily/rl/queries.json, platform/daily/rl/search.py, .github/workflows/daily-search.yml] } }
+permissions: { contents: write }
+concurrency: { group: daily-review }
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/daily }
+      - uses: actions/checkout@v4
+        with: { ref: seven/e8-rl, path: e8, sparse-checkout: platform/seven/hf-library/tools }
+      - run: |
+          mkdir -p platform/seven/hf-library && cp -r e8/platform/seven/hf-library/tools platform/seven/hf-library/
+          rm -rf e8; pip install -q pillow
+          git config user.name daily-bot && git config user.email daily-bot@users.noreply.github.com
+          git fetch -q --depth=1 origin daily/review && git worktree add -q ../rev FETCH_HEAD
+          rm -rf ../rev/photos && python3 platform/daily/rl/search.py platform/daily/rl/queries.json ../rev/photos
+          cd ../rev && git add --sparse -A && git commit -qm "photo candidates [skip ci]" && git push -q origin HEAD:refs/heads/daily/review
