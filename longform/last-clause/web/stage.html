@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:head;src:url(../fonts/head.woff2),url(../fonts/head.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#111014}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden}
+.backdrop{position:absolute;inset:0}
+.bg-ink .backdrop{background:radial-gradient(1500px 1000px at 50% 42%,#2a2830 0%,#151419 62%,#0e0d11 100%)}
+.bg-paper .backdrop{background:radial-gradient(1500px 1000px at 50% 42%,#efe8da 0%,#d9cfbc 70%,#c3b7a0 100%)}
+.bg-red .backdrop{background:radial-gradient(1500px 1000px at 50% 42%,#7a1f1c 0%,#4a1012 68%,#2b0a0d 100%)}
+.bg-blue .backdrop{background:radial-gradient(1500px 1000px at 50% 42%,#20344a 0%,#122033 66%,#0a1220 100%)}
+.world,.layer{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:960px 540px}
+.layer{width:0;height:0;transform-origin:0 0}
+.el{position:absolute;transform-origin:50% 50%}
+.el.page,.el.img{box-shadow:0 34px 80px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.4);background:#fff}
+.el img{display:block;width:100%;height:100%;object-fit:cover}
+.el.img.f-print{border:16px solid #f4efe4;box-sizing:content-box}
+.el.img.f-bare{box-shadow:none;background:none}
+.mark{position:absolute;background:#ffd23f;mix-blend-mode:multiply;width:0;border-radius:3px}
+.mark.red{background:#ff8d80}
+.cap{position:absolute;left:0;top:100%;margin-top:26px;font:600 27px/1.3 "DejaVu Sans",sans-serif;color:#f4efe4;background:#16151a;padding:8px 16px;white-space:nowrap}
+.credit{position:absolute;right:0;bottom:0;font:14px "DejaVu Sans Mono",monospace;color:#eee;background:rgba(0,0,0,.62);padding:3px 8px;white-space:nowrap}
+.head{font-family:head,"DejaVu Sans",sans-serif;line-height:1.08;letter-spacing:.005em;font-weight:900}
+.serif{font-family:"DejaVu Serif",Georgia,serif;line-height:1.35}
+.sans{font-family:"DejaVu Sans",sans-serif;line-height:1.3}
+.mono{font-family:"DejaVu Sans Mono",monospace;line-height:1.3}
+.ghost{visibility:hidden}
+.el.stamp{font-family:head,sans-serif;border:8px solid;padding:10px 30px;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase}
+.el.node{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.ns{font-size:26px}
+.strike{position:absolute;left:-6%;top:50%;height:10px;background:#e8483b;width:0;transform:rotate(-6deg)}
+#grain{position:absolute;left:0;top:0;width:2200px;height:1300px;opacity:.07;pointer-events:none;z-index:8;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vig{position:absolute;inset:0;z-index:7;pointer-events:none;box-shadow:inset 0 0 220px rgba(0,0,0,.55)}
+#wipe{position:absolute;left:0;top:-20px;width:2000px;height:1120px;background:#c8322b;z-index:9}
+#chap{position:absolute;left:48px;top:38px;z-index:10;font:700 24px "DejaVu Sans Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#f4efe4;background:#121116;padding:8px 16px;border-left:6px solid #c8322b}
+#chip{position:absolute;right:48px;top:38px;z-index:10;font-weight:700;font-size:24px;letter-spacing:.14em;padding:8px 16px;background:#f4efe4;color:#121116}
+#chip.chip-allegation{background:#ffb02e}#chip.chip-dissent{background:#9fc4ff}#chip.chip-holding{background:#f4efe4}#chip.chip-argument{background:#cbb7ff}#chip.chip-estimate{background:#ffb02e}
+#src{position:absolute;left:48px;bottom:30px;z-index:10;font:20px "DejaVu Sans Mono",monospace;color:#f4efe4;background:rgba(18,17,22,.92);padding:6px 14px;max-width:1200px}
+#src:empty,#chap:empty{display:none}
+#spine{position:absolute;right:48px;bottom:30px;z-index:10;display:flex;gap:4px;background:rgba(18,17,22,.92);padding:6px}
+.yr{font-size:17px;color:#7d786f;padding:2px 7px}
+.yr.on{background:#c8322b;color:#fff;font-weight:700}
+</style></head>
+<body><div id="stage"></div>
+<div id="vig"></div><div id="grain"></div><div id="wipe"></div>
+<div id="chap"></div><div id="chip"></div><div id="src"></div><div id="spine"></div>
+<script src="data.js"></script><script src="stage.js"></script>
+</body></html>
