@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#06080c}canvas{display:block}@font-face{font-family:Anton;src:url(../build/Anton.ttf)}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="/_lfshared/runtime/lf.js"></script>
+<script>
+// One data-driven documentary Short: every film is a list of shots in job.data. Real footage, photographs and documents;
+// a film may also pin its prints to one board and move the camera across it, so archival pictures themselves never zoom.
+const { D, ease, span, lerp, clamp, loadImage, page } = LF;
+const g = document.getElementById("c").getContext("2d"), W = 1080, H = 1920, T = D.timing, P = T.paragraphs, SPEC = D.data;
+const ACC = SPEC.accent || "#35d0ba";
+let M, img = {}, cache = {}, shots = [];
+const ready = (async () => {
+  M = await (await fetch("../build/media.json")).json();
+  await new FontFace("Anton", "url(../build/Anton.ttf)").load().then((f) => document.fonts.add(f));
+  for (const n of M.photos) { img[n] = await loadImage(`../build/img/${n}.jpg`); img[n + "_bg"] = await loadImage(`../build/img/${n}_bg.jpg`); }
+  shots = SPEC.shots.map((s) => ({ ...s, t0: s.p === 0 && !s.frac ? 0 : P[s.p].start + (P[s.p].end - P[s.p].start) * (s.frac || 0) - 0.2 }));
+})();
+const load = async (src) => cache[src] || (cache[src] = await loadImage(src));
+function cover(im, fx, fy, z, x = 0, y = 0, w = W, h = H) {
+  const s = Math.max(w / im.width, h / im.height) * z, vw = w / s, vh = h / s;
+  g.drawImage(im, clamp(fx * im.width - vw / 2, 0, im.width - vw), clamp(fy * im.height - vh / 2, 0, im.height - vh), vw, vh, x, y, w, h);
+}
+function grad(y0, y1, a) { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "rgba(3,5,9,0)"); gr.addColorStop(1, `rgba(3,5,9,${a})`); g.fillStyle = gr; g.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); }
+function plate(text, cx, cy, size, fg, bg, k = 1) {   // one headline line on its own plate, popping in
+  g.save(); g.font = `${size}px Anton`; let w = g.measureText(text).width; const sc = Math.min(1, 980 / (w + 50));
+  g.translate(cx, cy); g.scale(sc * lerp(1.18, 1, ease(k)), sc * lerp(1.18, 1, ease(k))); g.globalAlpha = clamp(k * 2);
+  if (bg) { g.fillStyle = bg; g.fillRect(-w / 2 - 24, -size * 0.92, w + 48, size * 1.14); }
+  g.textAlign = "center"; if (!bg) { g.fillStyle = "rgba(0,0,0,.75)"; g.fillText(text, 4, 6); }
+  g.fillStyle = fg; g.fillText(text, 0, 0); g.restore();
+}
+function board(cam) {   // prints on a table: the camera travels, the photographs do not zoom by themselves
+  g.fillStyle = "#17120d"; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(W / 2, H * 0.47); g.scale(cam[2], cam[2]); g.translate(-cam[0], -cam[1]);
+  g.strokeStyle = "rgba(255,230,190,.06)"; g.lineWidth = 2; for (let x = -1200; x < 4200; x += 120) { g.beginPath(); g.moveTo(x, -1200); g.lineTo(x, 4200); g.stroke(); }
+  for (const q of SPEC.board) {
+    const im = img[q.a], h = q.w * im.height / im.width;
+    g.save(); g.translate(q.x, q.y); g.rotate((q.r || 0) * Math.PI / 180);
+    g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(-q.w / 2 + 14, -h / 2 + 22, q.w + 36, h + 36);
+    g.fillStyle = "#f3ecdc"; g.fillRect(-q.w / 2 - 18, -h / 2 - 18, q.w + 36, h + 36); g.drawImage(im, -q.w / 2, -h / 2, q.w, h);
+    g.restore();
+  }
+  g.restore();
+}
+function captions(t) {
+  const cur = T.words.find((w) => w.end >= t - 0.2); if (!cur) return;
+  const ws = T.words.filter((w) => w.paragraph === cur.paragraph), chunks = []; let c = [];
+  for (const w of ws) { c.push(w); if (c.length === 4 || /[.,?:]$/.test(w.text)) { chunks.push(c); c = []; } } if (c.length) chunks.push(c);
+  const k = chunks.find((q) => t <= q[q.length - 1].end + 0.15) || chunks[chunks.length - 1]; if (t < k[0].start - 0.15) return;
+  g.font = "62px Anton"; const full = k.map((w) => w.text).join(" "), wd = g.measureText(full).width, sc = Math.min(1, 940 / wd);
+  g.save(); g.translate(W / 2, 1600); g.scale(sc, sc); let x = -wd / 2; g.textAlign = "left";
+  g.fillStyle = "rgba(4,6,10,.86)"; g.beginPath(); g.roundRect(x - 30, -72, wd + 60, 102, 16); g.fill();
+  for (const w of k) { g.fillStyle = t >= w.start && t <= w.end + 0.1 ? ACC : "#fff"; g.fillText(w.text + " ", x, 0); x += g.measureText(w.text + " ").width; }
+  g.restore();
+}
+async function draw(t) {
+  let i = 0; while (i < shots.length - 1 && t >= shots[i + 1].t0) i++;
+  const s = shots[i], end = i < shots.length - 1 ? shots[i + 1].t0 : T.duration, u = span(t, s.t0, end), e = ease(u * 0.6 + 0.2) - ease(0.2);
+  g.fillStyle = "#06080c"; g.fillRect(0, 0, W, H);
+  if (s.cam) { const a = s.cam[0], b = s.cam[1], k = ease(clamp(u * 1.5)); board([lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k) * (1 + 0.04 * u)]); }
+  else {
+    const [fx, fy] = s.focus || [0.5, 0.5], z = lerp((s.zoom || [1.03, 1.14])[0], (s.zoom || [1.03, 1.14])[1], u);
+    if (s.video) {
+      const v = M.videos[s.video], n = clamp(Math.floor((t - s.t0) * 30) + 1 + Math.round((s.skip || 0) * 30), 1, v.frames);
+      const im = await load(`../build/v/${s.video}/${String(n).padStart(4, "0")}.jpg`);
+      if (s.wide) { cover(await load(`../build/v/${s.video}_bg/${String(n).padStart(4, "0")}.jpg`), 0.5, 0.5, 1); const h = W * z * im.height / im.width; g.drawImage(im, (W - W * z) / 2, 820 - h / 2, W * z, h); }
+      else cover(im, fx, fy, z);
+    } else if (s.wide) { cover(img[s.photo + "_bg"], 0.5, 0.5, 1.02 + 0.04 * u); const im = img[s.photo], w = 1000 * lerp(1, 1.08, u), h = w * im.height / im.width, hh = Math.min(h, 1150); const ww = hh === h ? w : hh * im.width / im.height; g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect((W - ww) / 2 + 16, 820 - hh / 2 + 22, ww, hh); g.drawImage(im, (W - ww) / 2, 820 - hh / 2, ww, hh); }
+    else cover(img[s.photo], fx, fy, z);
+  }
+  grad(1150, 1920, 0.94); grad(620, 0, 0.82);
+  const since = t - s.t0;
+  (s.title || []).forEach((l, n) => plate(l[0], W / 2, 250 + n * 150, l[2] || 120, l[1] === "plate" ? "#08090c" : l[1] === "acc" ? ACC : "#fff", l[1] === "plate" ? ACC : null, clamp((since - n * 0.18) * 4)));
+  if (s.big) { const k = ease(clamp(since * 1.6)); plate(s.big.replace(/\{(\d+(\.\d+)?)\}/, (_, v, d) => (v * k).toFixed(d ? d.length - 1 : 0)), W / 2, 1330, 250, ACC, null, clamp(since * 4)); }
+  captions(t);
+  if (s.source) { g.font = "26px Inter, DejaVu Sans, sans-serif"; g.textAlign = "center"; g.fillStyle = "rgba(255,255,255,.72)"; g.fillText(s.source, W / 2, 1850); }
+  if (since < 0.12 && i) { g.fillStyle = `rgba(255,255,255,${0.35 * (1 - since / 0.12)})`; g.fillRect(0, 0, W, H); }   // cut flash
+}
+page({ ready, draw });
+</script></body></html>

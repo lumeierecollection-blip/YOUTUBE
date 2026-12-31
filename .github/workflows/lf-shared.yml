@@ -12,6 +12,7 @@ on:
       tools_ref: { type: string, default: "longform/shared" }
 permissions:
   contents: read
+  actions: read
 env:
   PYTHONUNBUFFERED: "1"
   T: _shared/longform/shared/tools
@@ -69,7 +70,7 @@ jobs:
         run: |
           B="$(dirname "$JOB")/$(jq -r '.build_dir // "build"' "$JOB")"; mkdir -p "$B"; echo "B=$B" >> "$GITHUB_ENV"
           CMD=$(jq -r '.prepare // empty' "$JOB")
-          if [ -n "$CMD" ]; then LF_TIMING="$PWD/work/narration/timing.json" LF_BUILD="$PWD/$B" bash -euo pipefail -c "$CMD"; fi
+          if [ -n "$CMD" ]; then GH_TOKEN="${{ github.token }}" LF_TIMING="$PWD/work/narration/timing.json" LF_BUILD="$PWD/$B" bash -euo pipefail -c "$CMD"; fi
       - id: plan
         if: inputs.mode != 'tts'
         env: { JOB: "${{ inputs.job }}" }

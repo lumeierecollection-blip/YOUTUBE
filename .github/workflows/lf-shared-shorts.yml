@@ -1,0 +1,53 @@
+name: lf-shared-shorts
+# New documentary Shorts on one data-driven engine. Uploads nothing to YouTube.
+on:
+  push:
+    branches: [longform/shared]
+    paths: ['.github/workflows/lf-shared-shorts.yml', 'longform/shared/shorts/*/run.json']
+permissions: { contents: read, actions: read }
+jobs:
+  hidden-past:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: longform/shared/shorts/hidden-past/job.json
+      sparse: longform/shared/shorts
+      mode: full
+      test: true
+      max_parallel: 2
+  last-clause:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: longform/shared/shorts/last-clause/job.json
+      sparse: longform/shared/shorts
+      mode: full
+      test: true
+      max_parallel: 2
+  dopamine-loop:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: longform/shared/shorts/dopamine-loop/job.json
+      sparse: longform/shared/shorts
+      mode: full
+      test: true
+      max_parallel: 2
+  gray-matter:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: longform/shared/shorts/gray-matter/job.json
+      sparse: longform/shared/shorts
+      mode: full
+      test: true
+      max_parallel: 2
+  red-space:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: longform/shared/shorts/red-space/job.json
+      sparse: longform/shared/shorts
+      mode: full
+      test: true
+      max_parallel: 2

@@ -1,0 +1,256 @@
+{
+ "id": "short-gray-matter",
+ "channel": "gray-matter",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 420,
+ "lead_s": 0.15,
+ "tail_s": 1,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Rasalgethi",
+  "style": "Read naturally and clearly, a calm science narrator talking to one person."
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/gray-matter/job.json",
+ "hash_paths": [
+  "repo:longform/shared/shorts"
+ ],
+ "data": {
+  "accent": "#46e0ff",
+  "assets": {
+   "body": {
+    "run": "52903853144",
+    "artifact": "lf-lf-gray-matter-deliverables",
+    "file": "*.mp4",
+    "in": 6,
+    "out": 13
+   },
+   "pass": {
+    "run": "52903853144",
+    "artifact": "lf-lf-gray-matter-deliverables",
+    "file": "*.mp4",
+    "in": 38,
+    "out": 46
+   },
+   "stem": {
+    "run": "52903853144",
+    "artifact": "lf-lf-gray-matter-deliverables",
+    "file": "*.mp4",
+    "in": 164,
+    "out": 176
+   },
+   "gas": {
+    "run": "52903853144",
+    "artifact": "lf-lf-gray-matter-deliverables",
+    "file": "*.mp4",
+    "in": 122,
+    "out": 134
+   },
+   "jerk": {
+    "run": "52903853144",
+    "artifact": "lf-lf-gray-matter-deliverables",
+    "file": "*.mp4",
+    "in": 196,
+    "out": 214
+   },
+   "sus": {
+    "run": "52903853144",
+    "artifact": "lf-lf-gray-matter-deliverables",
+    "file": "*.mp4",
+    "in": 306,
+    "out": 316
+   },
+   "end": {
+    "run": "52903853144",
+    "artifact": "lf-lf-gray-matter-deliverables",
+    "file": "*.mp4",
+    "in": 58,
+    "out": 66
+   }
+  },
+  "board": [],
+  "shots": [
+   {
+    "p": 0,
+    "video": "body",
+    "focus": [
+     0.56,
+     0.42
+    ],
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "title": [
+     [
+      "STOP",
+      "white",
+      160
+     ],
+     [
+      "BREATHING",
+      "plate",
+      140
+     ]
+    ]
+   },
+   {
+    "p": 1,
+    "video": "pass",
+    "focus": [
+     0.52,
+     0.42
+    ],
+    "zoom": [
+     1.1,
+     1.2
+    ],
+    "title": [
+     [
+      "YOU CAN'T",
+      "white",
+      130
+     ]
+    ],
+    "source": "Parkes, Experimental Physiology, 2006 (abstract)"
+   },
+   {
+    "p": 2,
+    "video": "stem",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "zoom": [
+     1,
+     1.15
+    ],
+    "title": [
+     [
+      "THE BRAINSTEM",
+      "acc",
+      120
+     ]
+    ]
+   },
+   {
+    "p": 3,
+    "video": "gas",
+    "focus": [
+     0.73,
+     0.45
+    ],
+    "zoom": [
+     1,
+     1.15
+    ],
+    "title": [
+     [
+      "CO₂ UP",
+      "white",
+      140
+     ],
+     [
+      "O₂ DOWN",
+      "plate",
+      140
+     ]
+    ]
+   },
+   {
+    "p": 4,
+    "video": "jerk",
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "zoom": [
+     1.3,
+     1.4
+    ],
+    "title": [
+     [
+      "THE JERKS",
+      "white",
+      150
+     ]
+    ],
+    "source": "Involuntary breathing movements"
+   },
+   {
+    "p": 5,
+    "video": "sus",
+    "focus": [
+     0.66,
+     0.45
+    ],
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "title": [
+     [
+      "UNSOLVED",
+      "plate",
+      150
+     ]
+    ]
+   },
+   {
+    "p": 6,
+    "video": "end",
+    "focus": [
+     0.5,
+     0.42
+    ],
+    "zoom": [
+     1.2,
+     1.35
+    ],
+    "title": [
+     [
+      "HOW LONG?",
+      "white",
+      160
+     ]
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "bed_db_under_voice": 12,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_PASSING.mp3",
+    "offset": 60,
+    "credit": "On the Passing of Time, Kevin MacLeod, CC BY 3.0"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "p0-0.1",
+    "synth": "impact",
+    "why": "the dare"
+   },
+   {
+    "at": "p4",
+    "synth": "impact",
+    "gain_db": -6,
+    "why": "the first jerk"
+   },
+   {
+    "at": "p5-0.2",
+    "synth": "whoosh",
+    "why": "to the open question"
+   }
+  ]
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "id": "short-last-clause",
+ "channel": "last-clause",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 420,
+ "lead_s": 0.15,
+ "tail_s": 1,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Iapetus",
+  "style": "Read low and dry, quietly troubled, a brisk documentary narrator."
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/last-clause/job.json",
+ "hash_paths": [
+  "repo:longform/shared/shorts"
+ ],
+ "data": {
+  "accent": "#ffd21f",
+  "assets": {
+   "contract": {
+    "run": "52900482979",
+    "artifact": "lf-lf-tlc-build",
+    "file": "contract.jpg"
+   },
+   "facts": {
+    "run": "52900482979",
+    "artifact": "lf-lf-tlc-build",
+    "file": "conc_facts.jpg",
+    "crop": [
+     0.12,
+     0.1,
+     0.88,
+     0.75
+    ]
+   },
+   "court": {
+    "run": "52900482979",
+    "artifact": "lf-lf-tlc-build",
+    "file": "court_front.jpg"
+   },
+   "breyer": {
+    "run": "52900482979",
+    "artifact": "lf-lf-tlc-build",
+    "file": "breyer.jpg"
+   },
+   "clause": {
+    "run": "52900482979",
+    "artifact": "lf-lf-tlc-build",
+    "file": "conc_clause.jpg",
+    "crop": [
+     0.12,
+     0.1,
+     0.88,
+     0.75
+    ]
+   },
+   "bench": {
+    "run": "52900482979",
+    "artifact": "lf-lf-tlc-build",
+    "file": "court_session.jpg"
+   }
+  },
+  "board": [],
+  "shots": [
+   {
+    "p": 0,
+    "photo": "contract",
+    "focus": [
+     0.55,
+     0.5
+    ],
+    "zoom": [
+     1.25,
+     1.05
+    ],
+    "big": "$30.22",
+    "title": [
+     [
+      "A FREE PHONE",
+      "white"
+     ]
+    ],
+    "source": "Illustrative contract photograph"
+   },
+   {
+    "p": 1,
+    "photo": "facts",
+    "wide": true,
+    "title": [
+     [
+      "THEY SUED",
+      "plate",
+      140
+     ]
+    ],
+    "source": "AT&T Mobility v. Concepcion, opinion of the Court"
+   },
+   {
+    "p": 2,
+    "photo": "clause",
+    "wide": true,
+    "title": [
+     [
+      "NO CLASS CASES",
+      "plate",
+      120
+     ]
+    ],
+    "source": "The arbitration clause, as quoted by the Court"
+   },
+   {
+    "p": 3,
+    "photo": "court",
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "zoom": [
+     1,
+     1.15
+    ],
+    "title": [
+     [
+      "5 TO 4",
+      "acc",
+      190
+     ]
+    ],
+    "source": "U.S. Supreme Court, Washington"
+   },
+   {
+    "p": 4,
+    "photo": "bench",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "zoom": [
+     1.15,
+     1
+    ],
+    "title": [
+     [
+      "YOU GO ALONE",
+      "white",
+      135
+     ]
+    ],
+    "source": "Supreme Court in session, archive"
+   },
+   {
+    "p": 5,
+    "photo": "breyer",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "zoom": [
+     1,
+     1.12
+    ],
+    "title": [
+     [
+      "\"ONLY A LUNATIC",
+      "white",
+      100
+     ],
+     [
+      "OR A FANATIC\"",
+      "plate",
+      100
+     ]
+    ],
+    "source": "Justice Stephen Breyer, dissenting. Official portrait"
+   },
+   {
+    "p": 6,
+    "photo": "contract",
+    "focus": [
+     0.4,
+     0.45
+    ],
+    "zoom": [
+     1.1,
+     1.35
+    ],
+    "title": [
+     [
+      "SHORTCUT",
+      "white",
+      140
+     ],
+     [
+      "OR SHIELD?",
+      "plate",
+      140
+     ]
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "bed_db_under_voice": 12,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_WINTER.mp3",
+    "offset": 20,
+    "credit": "Winter Reflections, Kevin MacLeod, CC BY 3.0"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "p0-0.1",
+    "synth": "impact",
+    "why": "the charge"
+   },
+   {
+    "at": "p3",
+    "synth": "impact",
+    "gain_db": -4,
+    "why": "the ruling"
+   },
+   {
+    "at": "p5-0.2",
+    "synth": "whoosh",
+    "why": "to the dissent"
+   }
+  ]
+ }
+}

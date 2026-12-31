@@ -1,0 +1,298 @@
+{
+ "id": "short-hidden-past",
+ "channel": "hidden-past",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 420,
+ "lead_s": 0.15,
+ "tail_s": 1,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Charon",
+  "style": "Read as a gripping, unhurried history documentary narrator."
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/hidden-past/job.json",
+ "hash_paths": [
+  "repo:longform/shared/shorts"
+ ],
+ "data": {
+  "accent": "#ffc233",
+  "assets": {
+   "jaw": {
+    "run": "52900491187",
+    "artifact": "lf-lf-hidden-past-build",
+    "file": "jaw13.jpg"
+   },
+   "skull": {
+    "run": "52900491187",
+    "artifact": "lf-lf-hidden-past-build",
+    "file": "skullw.jpg"
+   },
+   "gang": {
+    "run": "52900491187",
+    "artifact": "lf-lf-hidden-past-build",
+    "file": "gang.jpg"
+   },
+   "bust": {
+    "run": "52900491187",
+    "artifact": "lf-lf-hidden-past-build",
+    "file": "bust.jpg"
+   },
+   "keith": {
+    "run": "52900491187",
+    "artifact": "lf-lf-hidden-past-build",
+    "file": "keith.jpg"
+   },
+   "ct": {
+    "run": "52900491187",
+    "artifact": "lf-lf-hidden-past-build",
+    "file": "ct.jpg"
+   }
+  },
+  "board": [
+   {
+    "a": "jaw",
+    "x": 600,
+    "y": 600,
+    "w": 900,
+    "r": -3
+   },
+   {
+    "a": "skull",
+    "x": 1750,
+    "y": 650,
+    "w": 820,
+    "r": 3
+   },
+   {
+    "a": "bust",
+    "x": 2750,
+    "y": 760,
+    "w": 620,
+    "r": -4
+   },
+   {
+    "a": "gang",
+    "x": 800,
+    "y": 1750,
+    "w": 1150,
+    "r": 2
+   },
+   {
+    "a": "keith",
+    "x": 2000,
+    "y": 1800,
+    "w": 520,
+    "r": -5
+   },
+   {
+    "a": "ct",
+    "x": 2750,
+    "y": 1850,
+    "w": 640,
+    "r": 4
+   }
+  ],
+  "shots": [
+   {
+    "p": 0,
+    "cam": [
+     [
+      820,
+      620,
+      1.75
+     ],
+     [
+      520,
+      600,
+      1.45
+     ]
+    ],
+    "title": [
+     [
+      "FILED DOWN",
+      "plate",
+      150
+     ]
+    ],
+    "source": "Piltdown jaw, 1913 diagram"
+   },
+   {
+    "p": 1,
+    "cam": [
+     [
+      1100,
+      640,
+      1.1
+     ],
+     [
+      1750,
+      660,
+      1.2
+     ]
+    ],
+    "title": [
+     [
+      "1912",
+      "acc",
+      170
+     ]
+    ],
+    "source": "Piltdown skull reconstruction"
+   },
+   {
+    "p": 2,
+    "cam": [
+     [
+      1750,
+      660,
+      1.2
+     ],
+     [
+      2750,
+      780,
+      1.45
+     ]
+    ],
+    "title": [
+     [
+      "THE MISSING LINK",
+      "white"
+     ]
+    ],
+    "source": "Reconstruction bust"
+   },
+   {
+    "p": 3,
+    "cam": [
+     [
+      2000,
+      1500,
+      0.9
+     ],
+     [
+      820,
+      1760,
+      0.95
+     ]
+    ],
+    "title": [
+     [
+      "ONE MAN OBJECTED",
+      "white"
+     ]
+    ],
+    "source": "The Piltdown examiners, painted 1915"
+   },
+   {
+    "p": 4,
+    "cam": [
+     [
+      600,
+      700,
+      1.3
+     ],
+     [
+      260,
+      540,
+      2.1
+     ]
+    ],
+    "title": [
+     [
+      "NO JOINT",
+      "plate",
+      150
+     ]
+    ],
+    "source": "Where the joint should be"
+   },
+   {
+    "p": 5,
+    "cam": [
+     [
+      2300,
+      1700,
+      1
+     ],
+     [
+      2750,
+      1850,
+      1.5
+     ]
+    ],
+    "title": [
+     [
+      "1953",
+      "acc",
+      170
+     ]
+    ],
+    "source": "Later CT study of Piltdown teeth"
+   },
+   {
+    "p": 6,
+    "cam": [
+     [
+      800,
+      1700,
+      1
+     ],
+     [
+      1450,
+      1200,
+      0.42
+     ]
+    ],
+    "title": [
+     [
+      "FORGER?",
+      "white",
+      140
+     ],
+     [
+      "OR WISHFUL EXPERTS?",
+      "plate",
+      100
+     ]
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "bed_db_under_voice": 12,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_PASSING.mp3",
+    "offset": 8,
+    "credit": "On the Passing of Time, Kevin MacLeod, CC BY 3.0"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "p0-0.1",
+    "synth": "impact",
+    "why": "the filed jaw"
+   },
+   {
+    "at": "p3-0.3",
+    "synth": "whoosh",
+    "why": "travel to the examiners"
+   },
+   {
+    "at": "p5",
+    "synth": "impact",
+    "gain_db": -5,
+    "why": "the discovery"
+   }
+  ]
+ }
+}

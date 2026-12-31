@@ -1,0 +1,227 @@
+{
+ "id": "short-red-space",
+ "channel": "red-space",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 420,
+ "lead_s": 0.15,
+ "tail_s": 1,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Charon",
+  "style": "Read with quiet wonder, a clear space documentary narrator."
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/red-space/job.json",
+ "hash_paths": [
+  "repo:longform/shared/shorts"
+ ],
+ "data": {
+  "accent": "#ffcf3f",
+  "assets": {
+   "crash": {
+    "run": "52945360128",
+    "artifact": "clips-trimmed",
+    "file": "andromeda_collision.mp4",
+    "in": 40,
+    "out": 56
+   },
+   "approach": {
+    "run": "52945360128",
+    "artifact": "clips-trimmed",
+    "file": "andromeda_collision.mp4",
+    "in": 8,
+    "out": 30
+   },
+   "m31": {
+    "run": "52945360128",
+    "artifact": "clips-trimmed",
+    "file": "m31_tour.mp4",
+    "in": 28,
+    "out": 46
+   },
+   "merge": {
+    "run": "52945360128",
+    "artifact": "clips-trimmed",
+    "file": "andromeda_collision.mp4",
+    "in": 56,
+    "out": 72
+   }
+  },
+  "board": [],
+  "shots": [
+   {
+    "p": 0,
+    "video": "approach",
+    "focus": [
+     0.62,
+     0.5
+    ],
+    "zoom": [
+     1,
+     1.15
+    ],
+    "title": [
+     [
+      "THE CRASH",
+      "white",
+      150
+     ],
+     [
+      "MAY NOT COME",
+      "plate",
+      120
+     ]
+    ],
+    "source": "NASA, ESA visualisation. Not a forecast"
+   },
+   {
+    "p": 1,
+    "video": "crash",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1,
+     1.12
+    ],
+    "title": [
+     [
+      "\"CERTAIN\"",
+      "white",
+      150
+     ]
+    ],
+    "source": "NASA, ESA visualisation (2012)"
+   },
+   {
+    "p": 2,
+    "video": "m31",
+    "wide": true,
+    "zoom": [
+     1,
+     1.1
+    ],
+    "big": "{110} km/s",
+    "source": "Andromeda, NASA Swift tour footage"
+   },
+   {
+    "p": 3,
+    "video": "approach",
+    "skip": 9,
+    "focus": [
+     0.4,
+     0.5
+    ],
+    "zoom": [
+     1.1,
+     1.2
+    ],
+    "title": [
+     [
+      "TOWARD US",
+      "acc",
+      140
+     ]
+    ]
+   },
+   {
+    "p": 4,
+    "video": "m31",
+    "wide": true,
+    "skip": 8,
+    "zoom": [
+     1.05,
+     1.15
+    ],
+    "title": [
+     [
+      "SIDEWAYS?",
+      "white",
+      160
+     ]
+    ]
+   },
+   {
+    "p": 5,
+    "video": "merge",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.15,
+     1
+    ],
+    "title": [
+     [
+      "MAYBE NEVER",
+      "plate",
+      130
+     ]
+    ],
+    "source": "NASA, ESA visualisation of the merger scenario"
+   },
+   {
+    "p": 6,
+    "video": "approach",
+    "focus": [
+     0.55,
+     0.5
+    ],
+    "zoom": [
+     1.2,
+     1.35
+    ],
+    "title": [
+     [
+      "HIT",
+      "white",
+      180
+     ],
+     [
+      "OR MISS?",
+      "plate",
+      150
+     ]
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "bed_db_under_voice": 12,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_HEART.mp3",
+    "offset": 134,
+    "credit": "Heart of Nowhere, Kevin MacLeod, CC BY 3.0"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "p0-0.1",
+    "synth": "impact",
+    "why": "the claim"
+   },
+   {
+    "at": "p2",
+    "synth": "whoosh",
+    "why": "to the measurement"
+   },
+   {
+    "at": "p5",
+    "synth": "impact",
+    "gain_db": -5,
+    "why": "the reversal"
+   }
+  ]
+ }
+}

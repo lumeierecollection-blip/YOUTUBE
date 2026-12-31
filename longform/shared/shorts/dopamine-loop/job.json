@@ -1,0 +1,268 @@
+{
+ "id": "short-dopamine-loop",
+ "channel": "dopamine-loop",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 420,
+ "lead_s": 0.15,
+ "tail_s": 1,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Charon",
+  "style": "Read warmly and intimately, a little wistful, never theatrical."
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/dopamine-loop/job.json",
+ "hash_paths": [
+  "repo:longform/shared/shorts"
+ ],
+ "data": {
+  "accent": "#ffb14a",
+  "assets": {
+   "window": {
+    "run": "52902381116",
+    "artifact": "lf-lf-dopamine-loop-build",
+    "file": "window.jpg"
+   },
+   "alps": {
+    "run": "52902381116",
+    "artifact": "lf-lf-dopamine-loop-build",
+    "file": "alps.jpg",
+    "crop": [
+     0.03,
+     0.03,
+     0.97,
+     0.95
+    ]
+   },
+   "family": {
+    "run": "52902381116",
+    "artifact": "lf-lf-dopamine-loop-build",
+    "file": "family.jpg",
+    "crop": [
+     0.05,
+     0.06,
+     0.95,
+     0.94
+    ]
+   },
+   "friends": {
+    "run": "52902381116",
+    "artifact": "lf-lf-dopamine-loop-build",
+    "file": "friends.jpg",
+    "crop": [
+     0.04,
+     0.05,
+     0.96,
+     0.94
+    ]
+   },
+   "worry": {
+    "run": "52902381116",
+    "artifact": "lf-lf-dopamine-loop-build",
+    "file": "worry.jpg"
+   },
+   "kitchen": {
+    "run": "52902381116",
+    "artifact": "lf-lf-dopamine-loop-build",
+    "file": "kitchen.jpg",
+    "crop": [
+     0.04,
+     0.05,
+     0.96,
+     0.94
+    ]
+   },
+   "dance": {
+    "run": "52902381116",
+    "artifact": "lf-lf-dopamine-loop-build",
+    "file": "dance.jpg",
+    "crop": [
+     0.04,
+     0.05,
+     0.96,
+     0.94
+    ]
+   }
+  },
+  "board": [],
+  "shots": [
+   {
+    "p": 0,
+    "photo": "window",
+    "focus": [
+     0.68,
+     0.45
+    ],
+    "zoom": [
+     1,
+     1.15
+    ],
+    "title": [
+     [
+      "A DEADLY",
+      "white",
+      140
+     ],
+     [
+      "DISEASE",
+      "plate",
+      150
+     ]
+    ]
+   },
+   {
+    "p": 1,
+    "photo": "alps",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "zoom": [
+     1.2,
+     1
+    ],
+    "title": [
+     [
+      "1688",
+      "acc",
+      180
+     ],
+     [
+      "NOSTALGIA",
+      "white",
+      130
+     ]
+    ],
+    "source": "Swiss Alps, photochrom print"
+   },
+   {
+    "p": 2,
+    "photo": "alps",
+    "focus": [
+     0.25,
+     0.6
+    ],
+    "zoom": [
+     1.3,
+     1.55
+    ],
+    "title": [
+     [
+      "SOLDIERS",
+      "white",
+      140
+     ]
+    ]
+   },
+   {
+    "p": 3,
+    "photo": "friends",
+    "focus": [
+     0.45,
+     0.5
+    ],
+    "zoom": [
+     1,
+     1.15
+    ],
+    "big": "80%+",
+    "source": "Study of British undergraduates (Wildschut et al., 2006)"
+   },
+   {
+    "p": 4,
+    "photo": "worry",
+    "focus": [
+     0.4,
+     0.45
+    ],
+    "zoom": [
+     1.02,
+     1.18
+    ],
+    "title": [
+     [
+      "WHEN LONELY",
+      "white",
+      130
+     ]
+    ]
+   },
+   {
+    "p": 5,
+    "photo": "family",
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "zoom": [
+     1.2,
+     1.02
+    ],
+    "title": [
+     [
+      "IT HELPS",
+      "plate",
+      140
+     ]
+    ],
+    "source": "Zhou and colleagues, 2008"
+   },
+   {
+    "p": 6,
+    "photo": "window",
+    "focus": [
+     0.66,
+     0.4
+    ],
+    "zoom": [
+     1.2,
+     1.05
+    ],
+    "title": [
+     [
+      "STUCK?",
+      "white",
+      160
+     ],
+     [
+      "OR CARED FOR?",
+      "plate",
+      120
+     ]
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "bed_db_under_voice": 12,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_HEART.mp3",
+    "offset": 40,
+    "credit": "Heart of Nowhere, Kevin MacLeod, CC BY 3.0"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "p1-0.2",
+    "synth": "whoosh",
+    "gain_db": -6,
+    "why": "back to 1688"
+   },
+   {
+    "at": "p3",
+    "synth": "ping",
+    "gain_db": -8,
+    "why": "the figure"
+   }
+  ]
+ }
+}
