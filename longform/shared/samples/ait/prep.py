@@ -12,17 +12,22 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(B / "clip.mp4"), "-vf",
 for p in B.glob("clip.mp4.raw*"): p.unlink()
 prov = [rec]
 pinned = json.load(open(HERE / "assets-pinned.json"))
-pinned.setdefault("piketon", "File:Portsmouth Gaseous Diffusion Plant.jpg")
-for key in ("piketon", "nvidia_hq", "huang", "hall", "construction", "power"):
+import time
+for key in ("nvidia_hq", "huang", "hall", "construction"):
     title = pinned.get(key)
     c = F.info(titles=[title], width=1920) if title else []
-    if not c: c = [x for x in F.info(search=F.QUERIES[key], width=1920, limit=20) if F.OK_LIC.match(x["licence"] or "") and (x["w"] or 0) >= 1600]
-    if not c: print("no picture for", key); continue
-    x = c[0]
-    if not F.OK_LIC.match(x["licence"] or ""): raise SystemExit(f"non-free picture {x['title']}")
-    import time; time.sleep(20)
-    (B / "img" / f"{key}.jpg").write_bytes(F.get(x["url"]).content)
-    prov.append({"id": key, "title": x["title"], "source_url": x["page"], "licence": x["licence"], "creator": x["creator"]})
+    c += [x for x in F.info(search=F.QUERIES[key], width=1920, limit=20) if F.OK_LIC.match(x["licence"] or "") and (x["w"] or 0) >= 2000]
+    for x in c[:5]:   # a rate-limited or non-free file is skipped, never forced
+        if not F.OK_LIC.match(x["licence"] or ""): continue
+        time.sleep(15)
+        try: data = F.requests.get(x["url"], headers=F.UA, timeout=90); data.raise_for_status()
+        except Exception as e: print("picture skipped", x["title"], e); continue
+        (B / "img" / f"{key}.jpg").write_bytes(data.content)
+        prov.append({"id": key, "title": x["title"], "source_url": x["page"], "licence": x["licence"], "creator": x["creator"]})
+        break
+    else: print("no picture for", key)
+have = {p.stem for p in (B / "img").glob("*.jpg")}
+if "nvidia_hq" not in have or not have & {"construction", "hall"}: raise SystemExit(f"essential pictures missing: have {have}")
 F.PAGES = [p for p in F.PAGES if p[0] in ("blog", "pr_ohio")]
 F.TRANSCRIPT = (F.TRANSCRIPT[0], {"labs": "are growing faster than"})
 docs = F.captures(B / "doc")
