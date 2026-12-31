@@ -1,0 +1,18 @@
+name: lf-docu-hidden-past
+# Representative documentary sample. Renders an artifact only; uploads nothing to YouTube.
+on:
+  push:
+    branches: [feat/documentary-v2]
+    paths: ['longform/shared/docu/hidden-past/run.json', '.github/workflows/lf-docu-hidden-past.yml']
+permissions: { contents: read, actions: read }
+concurrency: { group: lf-docu-hidden-past, cancel-in-progress: false }
+jobs:
+  sample:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@feat/documentary-v2
+    secrets: inherit
+    with:
+      job: longform/shared/docu/hidden-past/job.json
+      sparse: longform/shared/docu
+      mode: full
+      test: true
+      max_parallel: 2

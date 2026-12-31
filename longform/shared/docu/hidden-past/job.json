@@ -1,0 +1,1097 @@
+{
+ "id": "docu-hidden-past",
+ "channel": "hidden-past",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 240,
+ "lead_s": 0.2,
+ "tail_s": 2,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Charon",
+  "style": "Read as a gripping, unhurried history documentary narrator."
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/docu/fetch.py longform/shared/docu/hidden-past/job.json",
+ "hash_paths": [
+  "repo:longform/shared/docu/hidden-past",
+  "repo:longform/shared/docu/stage.js"
+ ],
+ "data": {
+  "module": "./hidden-past/sets.js",
+  "theme": {
+   "accent": "#d9a441",
+   "caption": "serif",
+   "captionY": 1650,
+   "head": "Head",
+   "body": "Body",
+   "mono": "Mono",
+   "bg": "#0a0603",
+   "vignette": 0.5,
+   "grain": 0.06
+  },
+  "fonts": {
+   "Head": "cormorantgaramond/CormorantGaramond[wght].ttf",
+   "Body": "ebgaramond/EBGaramond[wght].ttf",
+   "Mono": "ibmplexmono/IBMPlexMono-Regular.ttf"
+  },
+  "speakers": [],
+  "assets": {
+   "skull": {
+    "type": "photo",
+    "commons": "File:Skull of the \"Eoanthropus Dawsoni\" (Piltdown Man) Wellcome M0013579.jpg",
+    "width": 2400
+   },
+   "england": {
+    "type": "map",
+    "tiles": [
+     -3.6,
+     49.9,
+     2.4,
+     52.4
+    ],
+    "zoom": 9
+   },
+   "recon": {
+    "type": "archive",
+    "commons": "File:PSM V82 D210 Reconstruction of Eoanthropus dawsoni.png",
+    "width": 1054
+   },
+   "wat": {
+    "type": "archive",
+    "commons": "File:Waterston 1913 Figure 1 Piltdown Mandible.jpg",
+    "width": 876
+   },
+   "jawfig": {
+    "type": "archive",
+    "commons": "File:PSM V82 D211 Jaw of eoanthropus dawsoni.png",
+    "width": 1253
+   },
+   "ct": {
+    "type": "scientific",
+    "commons": "File:CT scan Piltdown Man.jpg",
+    "width": 1195
+   },
+   "gang": {
+    "type": "archive",
+    "commons": "File:Piltdown gang (dark).jpg",
+    "width": 1884
+   },
+   "qj_link": {
+    "type": "document",
+    "pdf": "https://archive.org/download/quarterlyjourna691913geol/quarterlyjourna691913geol.pdf",
+    "creator": "Quarterly Journal of the Geological Society 69 (1913), scan at archive.org",
+    "licence": "Public domain (published 1913)",
+    "highlight": {
+     "link": "a missing link between man and the higher apes"
+    }
+   },
+   "qj_chimp": {
+    "type": "document",
+    "pdf": "https://archive.org/download/quarterlyjourna691913geol/quarterlyjourna691913geol.pdf",
+    "creator": "Quarterly Journal of the Geological Society 69 (1913), scan at archive.org",
+    "licence": "Public domain (published 1913)",
+    "highlight": {
+     "chimp": "mandible of the chimpanzee. It was, therefore, very difficult to believe that the two specimens could have come from the same individual."
+    }
+   },
+   "qj_wood": {
+    "type": "document",
+    "pdf": "https://archive.org/download/quarterlyjourna691913geol/quarterlyjourna691913geol.pdf",
+    "creator": "Quarterly Journal of the Geological Society 69 (1913), scan at archive.org",
+    "licence": "Public domain (published 1913)",
+    "highlight": {
+     "condyle": "It lacks the articular condyle and the upper part of the bone in advance of the molars"
+    }
+   },
+   "bm53": {
+    "type": "document",
+    "pdf": "https://archive.org/download/biostor-265698/biostor-265698.pdf",
+    "creator": "Weiner, Oakley & Le Gros Clark, Bulletin of the British Museum (Natural History), 1953",
+    "licence": "short excerpt shown for commentary, attributed (scan marked CC BY-NC 3.0 by BHL)",
+    "highlight": {
+     "scratch": "shows fine vertically disposed scratches (as seen under a binocular microscope) which suggest the application of an abrasive"
+    }
+   },
+   "dg": {
+    "type": "document",
+    "pdf": "https://europepmc.org/articles/PMC5108962?pdf=render",
+    "creator": "De Groote et al., Royal Society Open Science 3:160328 (2016)",
+    "licence": "CC BY 4.0",
+    "highlight": {
+     "alone": "Whether Dawson acted alone is uncertain"
+    }
+   }
+  },
+  "scenes": [
+   {
+    "from": "start",
+    "narration": "p0: these teeth were filed down; for forty years nobody looked closely enough",
+    "purpose": "Open on the object itself, closer than anyone looked",
+    "subject": "The teeth in the Piltdown jaw",
+    "composition": "A print of the reconstructed skull lying on an oak table under one lamp; a brass loupe over the teeth; dark beyond the pool of light",
+    "movement": "Camera starts inches from the loupe and draws back to find the whole skull",
+    "graphics": "The loupe itself magnifies the print under it; one typed slip",
+    "transition": "cut",
+    "source": "Photo of the reconstructed skull: Wellcome Collection, CC BY 4.0",
+    "camera": [
+     {
+      "at": "start",
+      "pos": [
+       -230,
+       -500,
+       800
+      ],
+      "look": [
+       -230,
+       -170,
+       0
+      ],
+      "roll": -3
+     },
+     {
+      "at": "p0.end",
+      "pos": [
+       -60,
+       -840,
+       1850
+      ],
+      "look": [
+       -60,
+       -60,
+       0
+      ],
+      "roll": 0
+     }
+    ],
+    "items": [
+     {
+      "type": "table",
+      "z": -6
+     },
+     {
+      "type": "print",
+      "asset": "skull",
+      "w": 900,
+      "z": 4
+     },
+     {
+      "type": "loupe",
+      "asset": "skull",
+      "w": 900,
+      "z": 70,
+      "r": 150,
+      "zoom": 2.6,
+      "path": [
+       {
+        "at": "start",
+        "u": 0.36,
+        "v": 0.66
+       },
+       {
+        "at": "word:filed",
+        "u": 0.23,
+        "v": 0.71
+       },
+       {
+        "at": "word:forty",
+        "u": 0.17,
+        "v": 0.69
+       },
+       {
+        "at": "p0.end",
+        "u": 0.31,
+        "v": 0.72
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "FILED TEETH",
+      "x": -120,
+      "y": -470,
+      "z": 46,
+      "size": 52,
+      "style": "paper",
+      "font": "Mono",
+      "weight": 500,
+      "appear": "word:filed",
+      "in": "rise"
+     },
+     {
+      "type": "lamp",
+      "x": -190,
+      "y": -130,
+      "z": 210,
+      "w": 3800,
+      "move": [
+       {
+        "at": "p0.end",
+        "x": -40,
+        "y": -40
+       }
+      ]
+     },
+     {
+      "type": "dust",
+      "z": 320,
+      "count": 90,
+      "radius": 900,
+      "opacity": 0.22
+     }
+    ]
+   },
+   {
+    "from": "p1-0.25",
+    "narration": "p1: in 1912, Britain unveiled Piltdown Man",
+    "purpose": "Put the find and its unveiling on the real ground",
+    "subject": "London and Piltdown, Sussex",
+    "composition": "Satellite imagery of southern England as the floor; the two places stand on it",
+    "movement": "Flight from high over the south of England down to the gravel pit",
+    "graphics": "A route drawn from London to Piltdown, ring and names standing on the terrain",
+    "transition": "dip",
+    "source": "Sentinel-2 cloudless 2016, EOX (CC BY 4.0) · site coordinates: Wikipedia",
+    "camera": [
+     {
+      "at": "p1-0.25",
+      "pos": [
+       -200,
+       -1500,
+       3900
+      ],
+      "look": [
+       150,
+       -60,
+       0
+      ]
+     },
+     {
+      "at": "word:Piltdown+0.6",
+      "pos": [
+       960,
+       -880,
+       1620
+      ],
+      "look": [
+       900,
+       -10,
+       0
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "map",
+      "asset": "england",
+      "w": 4000,
+      "lines": [
+       {
+        "lonlat": [
+         [
+          -0.139,
+          51.509
+         ],
+         [
+          -0.02,
+          51.27
+         ],
+         [
+          0.063,
+          50.988
+         ]
+        ],
+        "color": "#d9a441",
+        "width": 9,
+        "draw_at": "word:Britain",
+        "draw_dur": 1.2
+       }
+      ],
+      "marks": [
+       {
+        "lon": -0.139,
+        "lat": 51.509,
+        "ring": 34,
+        "color": "#d9a441",
+        "width": 8
+       },
+       {
+        "lon": -0.139,
+        "lat": 51.509,
+        "text": "LONDON\n18 December 1912",
+        "size": 40,
+        "style": "paper",
+        "font": "Mono",
+        "weight": 500,
+        "dy": 120,
+        "z": 60
+       },
+       {
+        "lon": 0.0628,
+        "lat": 50.9878,
+        "ring": 46,
+        "color": "#d9a441",
+        "width": 9,
+        "draw_at": "word:unveiled"
+       },
+       {
+        "lon": 0.0628,
+        "lat": 50.9878,
+        "text": "PILTDOWN",
+        "size": 58,
+        "dy": -120,
+        "z": 60,
+        "font": "Head",
+        "weight": 700,
+        "appear": "word:unveiled"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "word:human-0.2",
+    "narration": "p1: a human looking skull with an ape like jaw",
+    "purpose": "Show the two halves that did not belong together",
+    "subject": "Cranium and jaw",
+    "composition": "The same print, seen from the other side of the table, each half named where it is",
+    "movement": "Camera crosses from the braincase down to the jaw",
+    "graphics": "Typed slips laid on the print; an amber loop around the jaw",
+    "transition": "cut",
+    "source": "Photo: Wellcome Collection, CC BY 4.0",
+    "status": "reconstruction of 1910s",
+    "camera": [
+     {
+      "at": "word:human-0.2",
+      "pos": [
+       280,
+       -470,
+       1700
+      ],
+      "look": [
+       120,
+       150,
+       0
+      ],
+      "roll": 2
+     },
+     {
+      "at": "p1.end+0.2",
+      "pos": [
+       -170,
+       -790,
+       1750
+      ],
+      "look": [
+       -80,
+       -90,
+       0
+      ],
+      "roll": 0
+     }
+    ],
+    "items": [
+     {
+      "type": "table",
+      "z": -6
+     },
+     {
+      "type": "print",
+      "asset": "skull",
+      "w": 880,
+      "z": 4
+     },
+     {
+      "type": "text",
+      "text": "HUMAN-LIKE SKULL",
+      "x": 110,
+      "y": 470,
+      "z": 46,
+      "size": 46,
+      "style": "paper",
+      "font": "Mono",
+      "weight": 500,
+      "appear": "word:skull-0.2",
+      "in": "rise"
+     },
+     {
+      "type": "text",
+      "text": "APE-LIKE JAW",
+      "x": -150,
+      "y": -470,
+      "z": 46,
+      "size": 46,
+      "style": "paper",
+      "font": "Mono",
+      "weight": 500,
+      "appear": "word:ape",
+      "in": "rise"
+     },
+     {
+      "type": "ring",
+      "x": -150,
+      "y": -190,
+      "z": 30,
+      "rx": 190,
+      "ry": 130,
+      "color": "#d9a441",
+      "width": 9,
+      "draw_at": "word:ape",
+      "draw_dur": 0.8
+     },
+     {
+      "type": "lamp",
+      "x": 60,
+      "y": 60,
+      "z": 210,
+      "w": 3800,
+      "move": [
+       {
+        "at": "p1.end",
+        "x": -90,
+        "y": -100
+       }
+      ]
+     },
+     {
+      "type": "dust",
+      "z": 320,
+      "count": 90,
+      "radius": 900,
+      "opacity": 0.22
+     }
+    ]
+   },
+   {
+    "from": "p2-0.25",
+    "narration": "p2: the missing link; it went into the textbooks",
+    "purpose": "Show the words being said at the time, then the picture the public was given",
+    "subject": "The 1913 record and a 1913 reconstruction",
+    "composition": "The society's printed page and a magazine reconstruction lying side by side",
+    "movement": "From the sentence on the page, across the table to the drawing",
+    "graphics": "Highlighter on the sentence; typed slip on the drawing",
+    "transition": "cut",
+    "source": "Q. J. Geological Society 69, 1913 · Popular Science Monthly 82, 1913",
+    "camera": [
+     {
+      "at": "p2-0.25",
+      "focus": "page",
+      "fit": 1.16,
+      "dy": -200
+     },
+     {
+      "at": "word:It-0.1",
+      "focus": "page",
+      "fit": 1.1,
+      "dy": -110
+     },
+     {
+      "at": "word:textbooks",
+      "pos": [
+       1080,
+       -530,
+       1850
+      ],
+      "look": [
+       1080,
+       30,
+       0
+      ],
+      "roll": 0
+     }
+    ],
+    "items": [
+     {
+      "type": "table",
+      "z": -6
+     },
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "qj_link",
+      "w": 900,
+      "z": 6,
+      "highlight": "link",
+      "mark_at": "word:missing",
+      "mark_dur": 0.9
+     },
+     {
+      "type": "print",
+      "asset": "recon",
+      "w": 640,
+      "x": 1080,
+      "y": 40,
+      "z": 8,
+      "rz": -3,
+      "tone": "#e8d3ac"
+     },
+     {
+      "type": "text",
+      "text": "\"EOANTHROPUS\" · 1913",
+      "x": 1080,
+      "y": -470,
+      "z": 46,
+      "size": 40,
+      "style": "paper",
+      "font": "Mono",
+      "weight": 500,
+      "appear": "word:textbooks-0.2",
+      "in": "rise"
+     },
+     {
+      "type": "lamp",
+      "x": 0,
+      "y": 0,
+      "z": 210,
+      "w": 3800,
+      "move": [
+       {
+        "at": "word:It-0.1",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "at": "word:textbooks",
+        "x": 1080,
+        "y": 20
+       }
+      ]
+     },
+     {
+      "type": "dust",
+      "z": 320,
+      "count": 90,
+      "radius": 900,
+      "opacity": 0.22
+     }
+    ]
+   },
+   {
+    "from": "p3-0.25",
+    "narration": "p3: one anatomist objected on the day; the jaw looked like a chimpanzee's",
+    "purpose": "The objection, in the minutes of the meeting where it was made",
+    "subject": "David Waterston's remark and his figure",
+    "composition": "The printed discussion with Waterston's own tracing lying beside it",
+    "movement": "Down the page to his sentence, then across to the two outlines he compared",
+    "graphics": "Highlighter on the sentence; a slip naming him",
+    "transition": "cut",
+    "source": "Q. J. Geological Society 69, p. 150 · figure: D. Waterston, Nature, 1913",
+    "camera": [
+     {
+      "at": "p3-0.25",
+      "focus": "page",
+      "fit": 1.4,
+      "dy": 320
+     },
+     {
+      "at": "word:anatomist+0.2",
+      "focus": "page",
+      "fit": 1.1,
+      "dy": -60
+     },
+     {
+      "at": "word:looked-0.3",
+      "focus": "page",
+      "fit": 1.07,
+      "dy": -40
+     },
+     {
+      "at": "word:chimpanzees",
+      "pos": [
+       1040,
+       -540,
+       1750
+      ],
+      "look": [
+       1040,
+       -20,
+       0
+      ],
+      "roll": 0
+     }
+    ],
+    "items": [
+     {
+      "type": "table",
+      "z": -6
+     },
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "qj_chimp",
+      "w": 900,
+      "z": 6,
+      "highlight": "chimp",
+      "mark_at": "word:anatomist+0.1",
+      "mark_dur": 2.2
+     },
+     {
+      "type": "text",
+      "text": "PROF. DAVID WATERSTON\nKing's College London",
+      "by": "page",
+      "y": 230,
+      "z": 60,
+      "size": 30,
+      "style": "paper",
+      "font": "Mono",
+      "weight": 500,
+      "appear": "word:anatomist",
+      "until": "word:looked",
+      "in": "rise"
+     },
+     {
+      "type": "print",
+      "asset": "wat",
+      "w": 760,
+      "x": 1040,
+      "y": 0,
+      "z": 8,
+      "rz": 2,
+      "tone": "#efdcb6"
+     },
+     {
+      "type": "text",
+      "text": "solid: Piltdown · dotted: chimpanzee",
+      "x": 1040,
+      "y": -340,
+      "z": 46,
+      "size": 30,
+      "style": "paper",
+      "font": "Mono",
+      "weight": 500,
+      "appear": "word:chimpanzees-0.3",
+      "in": "rise"
+     },
+     {
+      "type": "lamp",
+      "x": 0,
+      "y": -100,
+      "z": 210,
+      "w": 3800,
+      "move": [
+       {
+        "at": "word:looked-0.3",
+        "x": 0,
+        "y": -100
+       },
+       {
+        "at": "word:chimpanzees",
+        "x": 1040,
+        "y": 0
+       }
+      ]
+     },
+     {
+      "type": "dust",
+      "z": 320,
+      "count": 90,
+      "radius": 900,
+      "opacity": 0.22
+     }
+    ]
+   },
+   {
+    "from": "p4-0.25",
+    "narration": "p4: the part that could have settled it, the jaw joint, was missing",
+    "purpose": "Show where the joint would be and that the describers themselves recorded its absence",
+    "subject": "The condyle",
+    "composition": "A 1913 diagram of the jaw on the table above the authors' own description",
+    "movement": "From the joint on the diagram down to the sentence that says it was not there",
+    "graphics": "Loop drawn on the joint; highlighter on the sentence",
+    "transition": "cut",
+    "source": "Diagram: Popular Science Monthly, 1913 · text: Dawson & Smith Woodward, Q.J.G.S. 69",
+    "status": "diagram: restored jaw",
+    "camera": [
+     {
+      "at": "p4-0.25",
+      "pos": [
+       -190,
+       -240,
+       1250
+      ],
+      "look": [
+       -190,
+       90,
+       0
+      ],
+      "roll": 0
+     },
+     {
+      "at": "word:joint+0.1",
+      "pos": [
+       -90,
+       -520,
+       1650
+      ],
+      "look": [
+       -90,
+       40,
+       0
+      ],
+      "roll": 0
+     },
+     {
+      "at": "word:missing#2",
+      "focus": "page",
+      "fit": 1.1,
+      "dy": 150
+     }
+    ],
+    "items": [
+     {
+      "type": "table",
+      "z": -6
+     },
+     {
+      "type": "print",
+      "asset": "jawfig",
+      "w": 900,
+      "y": 60,
+      "z": 8,
+      "tone": "#efdcb6"
+     },
+     {
+      "type": "ring",
+      "x": -240,
+      "y": 170,
+      "z": 34,
+      "rx": 85,
+      "ry": 75,
+      "color": "#c0461f",
+      "width": 10,
+      "draw_at": "word:joint-0.3",
+      "draw_dur": 0.7
+     },
+     {
+      "type": "text",
+      "text": "THE JOINT",
+      "x": -200,
+      "y": 350,
+      "z": 46,
+      "size": 44,
+      "style": "paper",
+      "font": "Mono",
+      "weight": 500,
+      "appear": "word:joint",
+      "in": "rise"
+     },
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "qj_wood",
+      "w": 900,
+      "x": 0,
+      "y": -960,
+      "z": 6,
+      "highlight": "condyle",
+      "mark_at": "word:missing#2-0.4",
+      "mark_dur": 1.1
+     },
+     {
+      "type": "lamp",
+      "x": -150,
+      "y": 80,
+      "z": 210,
+      "w": 3800,
+      "move": [
+       {
+        "at": "word:joint+0.1",
+        "x": -150,
+        "y": 80
+       },
+       {
+        "at": "word:missing#2",
+        "x": 0,
+        "y": -620
+       }
+      ]
+     },
+     {
+      "type": "dust",
+      "z": 320,
+      "count": 90,
+      "radius": 900,
+      "opacity": 0.22
+     }
+    ]
+   },
+   {
+    "from": "p5+0.35",
+    "narration": "p5: in 1953, the microscope found scratch marks; somebody had made it",
+    "purpose": "The exposure, in the report that made it",
+    "subject": "The 1953 findings and a later scan of a tooth",
+    "composition": "The 1953 bulletin page on the table, a CT print pushed in beside it",
+    "movement": "Into the sentence about scratches, then across to the inside of a tooth",
+    "graphics": "Highlighter on the sentence; slip on the scan",
+    "transition": "dip",
+    "source": "Weiner, Oakley & Le Gros Clark, Bull. Brit. Mus. (N.H.), 1953 · CT: De Groote et al. 2016, CC BY 4.0",
+    "camera": [
+     {
+      "at": "p5+0.35",
+      "focus": "page",
+      "fit": 1.4,
+      "dy": 300
+     },
+     {
+      "at": "word:scratch",
+      "focus": "page",
+      "fit": 1.08
+     },
+     {
+      "at": "word:Somebody-0.4",
+      "focus": "page",
+      "fit": 1.05,
+      "dy": -30
+     },
+     {
+      "at": "word:made",
+      "pos": [
+       1060,
+       -430,
+       1800
+      ],
+      "look": [
+       1060,
+       0,
+       0
+      ],
+      "roll": 0
+     }
+    ],
+    "items": [
+     {
+      "type": "table",
+      "z": -6
+     },
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "bm53",
+      "w": 900,
+      "z": 6,
+      "highlight": "scratch",
+      "mark_at": "word:microscope",
+      "mark_dur": 1.8
+     },
+     {
+      "type": "print",
+      "asset": "ct",
+      "w": 620,
+      "x": 1060,
+      "y": 30,
+      "z": 8,
+      "rz": -2
+     },
+     {
+      "type": "text",
+      "text": "CT scan, 2016:\ngravel inside the tooth",
+      "x": 1060,
+      "y": -440,
+      "z": 46,
+      "size": 34,
+      "style": "paper",
+      "font": "Mono",
+      "weight": 500,
+      "appear": "word:Somebody",
+      "in": "rise"
+     },
+     {
+      "type": "lamp",
+      "x": 0,
+      "y": 0,
+      "z": 210,
+      "w": 3800,
+      "move": [
+       {
+        "at": "word:Somebody-0.4",
+        "x": 0,
+        "y": 0
+       },
+       {
+        "at": "word:made",
+        "x": 1060,
+        "y": 0
+       }
+      ]
+     },
+     {
+      "type": "dust",
+      "z": 320,
+      "count": 90,
+      "radius": 900,
+      "opacity": 0.22
+     }
+    ]
+   },
+   {
+    "from": "p6-0.25",
+    "narration": "p6: one clever forger, or experts who wanted it to be true?",
+    "purpose": "Separate what is settled from what is still argued",
+    "subject": "The examiners and the last study's own caveat",
+    "composition": "The 1915 painting of the examiners on the table, the 2016 paper lying below it",
+    "movement": "From the faces, the camera crosses down to the sentence that leaves the question open",
+    "graphics": "Highlighter on the caveat",
+    "transition": "cut",
+    "source": "John Cooke, 1915 (public domain) · De Groote et al., R. Soc. Open Sci. 2016 (CC BY 4.0)",
+    "status": "forgery: settled · acting alone: not",
+    "camera": [
+     {
+      "at": "p6-0.25",
+      "pos": [
+       -200,
+       -200,
+       1250
+      ],
+      "look": [
+       -60,
+       130,
+       0
+      ],
+      "roll": -2
+     },
+     {
+      "at": "word:experts",
+      "pos": [
+       110,
+       -470,
+       1750
+      ],
+      "look": [
+       110,
+       90,
+       0
+      ],
+      "roll": 0
+     },
+     {
+      "at": "p6.end+0.3",
+      "focus": "page",
+      "fit": 1.16,
+      "dy": 170
+     },
+     {
+      "at": "end",
+      "focus": "page",
+      "fit": 1.3,
+      "dy": 230
+     }
+    ],
+    "items": [
+     {
+      "type": "table",
+      "z": -6
+     },
+     {
+      "type": "print",
+      "asset": "gang",
+      "w": 960,
+      "y": 90,
+      "z": 8,
+      "caption": "The Piltdown examiners · painted 1915"
+     },
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "dg",
+      "w": 940,
+      "x": 20,
+      "y": -1150,
+      "z": 6,
+      "highlight": "alone",
+      "mark_at": "word:experts+0.3",
+      "mark_dur": 1.2
+     },
+     {
+      "type": "lamp",
+      "x": 0,
+      "y": 80,
+      "z": 210,
+      "w": 3800,
+      "move": [
+       {
+        "at": "word:experts",
+        "x": 0,
+        "y": 40
+       },
+       {
+        "at": "p6.end+0.3",
+        "x": 20,
+        "y": -640
+       }
+      ]
+     },
+     {
+      "type": "dust",
+      "z": 320,
+      "count": 90,
+      "radius": 900,
+      "opacity": 0.22
+     }
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "bed_db_under_voice": 13,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_HISTORY_DOC.mp3",
+    "offset": 12,
+    "credit": "\"Documentary Background\" by Soundrider/Dope, CC BY 3.0 (jamendo.com/track/1670561)"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "word:filed",
+    "synth": "tick",
+    "gain_db": -9,
+    "why": "the loupe settles on the filed teeth"
+   },
+   {
+    "at": "p1-0.3",
+    "synth": "whoosh",
+    "gain_db": -11,
+    "why": "the flight down to Sussex"
+   },
+   {
+    "at": "word:missing-0.1",
+    "file": "repo:platform/longform/v2/audio/sfx/SFX_PAPER.mp3",
+    "gain_db": -14,
+    "why": "the camera arrives on the printed page"
+   },
+   {
+    "at": "word:jaw#2-0.2",
+    "synth": "tick",
+    "gain_db": -10,
+    "why": "highlighter starts on Waterston's sentence"
+   },
+   {
+    "at": "word:joint-0.3",
+    "synth": "tick",
+    "gain_db": -9,
+    "why": "the loop is drawn on the joint"
+   },
+   {
+    "at": "p5+0.35",
+    "synth": "impact",
+    "gain_db": -7,
+    "why": "cut to the 1953 report"
+   },
+   {
+    "at": "word:experts+0.3",
+    "synth": "tick",
+    "gain_db": -10,
+    "why": "highlighter on the open question"
+   }
+  ]
+ },
+ "thumbnail": {
+  "frame": "word:filed+0.6"
+ }
+}
