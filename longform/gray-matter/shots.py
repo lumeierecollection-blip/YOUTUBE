@@ -136,7 +136,7 @@ def build(F):
     phren = at(2, "including the phrenic")
 
     def o2a(cv, t, cam, a):
-        lab(cv, cam, L["dome_r"], 420, 830, "Diaphragm", "contracts: moves DOWN", a, t, dia_w)
+        lab(cv, cam, L["dia_front"], 420, 830, "Diaphragm", "contracts: moves DOWN", a, t, dia_w)
         x, y = cam.project(L["dome_l"])
         D.arrow(cv, x + 120, y - 30, x + 120, y + 110, D.AMBER, a * ramp(t, at(2, "moves down"), at(2, "moves down") + .3) * (0.4 + 0.6 * F.breath(t)), 7)
         lab(cv, cam, L["rib_lat"], 330, 430, "External intercostals", "lift the ribs up and out", a, t, ribs_w)
@@ -238,11 +238,13 @@ def build(F):
          look(skin=("g", 0.35), chest=("g", 0.25), lungs=("g", 1.1), diaphragm=("g", 1.0), tracheo=("g", 0.8), heart=1, vessels=1), o4a, d4a)
 
     bif = L["bif_r"]
+    cm = B.v("carotid_r")
+    car = cm[np.abs(cm[:, 2] - (bif[2] - 4)) < 0.7].mean(0)
 
     def o4b(cv, t, cam, a):
-        lab(cv, cam, bif + [0, 0, 0.4], 1350, 300, "Carotid body", "where the common carotid splits\n(marker, enlarged)", a, t, carot, D.AMBER)
-        lab(cv, cam, bif + [0, 0, -5], 1350, 640, "Common carotid artery", "", a, t, at(4, "common carotid"), D.RED)
-        lab(cv, cam, L["bif_l"] + [0, 0.5, 0.2], 420, 300, "One on each side", "", a, t, at(4, "tiny clusters"), D.AMBER)
+        lab(cv, cam, bif + [0, 0.5, 0.2], 520, 300, "Carotid body", "where the common carotid splits\n(marker, enlarged)", a, t, carot, D.AMBER)
+        lab(cv, cam, car, 520, 640, "Common carotid artery", "", a, t, at(4, "common carotid"), D.RED)
+        lab(cv, cam, L["bif_l"] + [0, 0.5, 0.2], 1400, 300, "One on each side", "", a, t, at(4, "tiny clusters"), D.AMBER)
         D.big(cv, ["Senses in arterial blood:", "oxygen  ·  carbon dioxide  ·  acidity"], 110, 880, 36, a * ramp(t, at(4, "main sensors"), at(4, "main sensors") + .6))
         D.source(cv, "Iturriaga, Alcayaga & Chapleau, Physiological Reviews 2021", a)
 
@@ -371,7 +373,7 @@ def build(F):
 
     def o8(cv, t, cam, a):
         D.text(cv, "1908", 1600, 230, 96, D.INK, a * win(t, y1908, fow, .4, .4), "b", "c")
-        D.text(cv, "repeated by Fowler, about half a century later", 1330, 190, 28, D.INK, a * ramp(t, fow, fow + .6), "r")
+        D.text(cv, "repeated by Fowler, about half a century later", 110, 190, 28, D.INK, a * ramp(t, fow, fow + .6), "r")
         lab(cv, cam, bagc + [0, -3, -3], 420, 800, "Small closed bag", "used air only", a, t, bag, D.TEAL)
         lab(cv, cam, L["lung_r"] + [0, 0, 3], 1520, 760, "Lungs move", "again", a, t, relief)
         k = a * ramp(t, used + 1, used + 1.6)
@@ -471,7 +473,7 @@ def build(F):
         D.text(cv, "no air hunger", 124, 760, 56, D.INK, k)
         D.text(cv, "but, on a repeat: impending loss of consciousness", 124, 810, 24, D.MUTED, a * ramp(t, at(10, "lose consciousness"), at(10, "lose consciousness") + .5), "r")
         D.big(cv, ["Case closed?"], 110, 960, 46, a * ramp(t, closed, closed + .4), D.AMBER)
-        D.source(cv, BZ, a, 1100, 1040)
+        D.source(cv, BZ, a)
         D.chip(cv, "HISTORICAL", a)
 
     def d10b(t, I, fx):
@@ -584,6 +586,7 @@ def build(F):
             D.text(cv, title, x0 + 34, 340, 26, c, k, "m")
             for i, s in enumerate(items_):
                 D.text(cv, s, x0 + 34, 420 + i * 60, 32, D.INK, k, "r")
+        D.panel(cv, 560, 572, 800, 58, a * ramp(t, small, small + .5))
         D.text(cv, "small studies · a handful of volunteers · different methods", 960, 610, 28, D.MUTED, a * ramp(t, small, small + .5), "r", "c")
         D.text(cv, "Muscle signals are not required to feel air hunger.", 960, 870, 42, D.INK, a * ramp(t, fair + 1, fair + 1.6), "b", "c")
         D.text(cv, "Whether they help set the moment you break: still argued.", 960, 940, 34, D.AMBER, a * ramp(t, argued - 2, argued - 1.4), "b", "c")
@@ -685,7 +688,7 @@ def build(F):
         return 1.15 - 0.6 * ramp(t, slow, slow + 3)
 
     def o16(cv, t, cam, a):
-        lab(cv, cam, L["heart"], 1500, 380, "Heart", "slowed by the vagus nerve", a, t, slow, D.RED)
+        lab(cv, cam, L["heart"], 1600, 330, "Heart", "slowed by the vagus nerve", a, t, slow, D.RED)
         x, y, w_ = 100, 620, 720
         k = a * ramp(t, slow - 1, slow)
         D.panel(cv, 70, 470, 790, 300, k)
@@ -718,7 +721,7 @@ def build(F):
         k = a * ramp(t, third - 2, third - 1.4)
         D.panel(cv, 80, 360, 820, 380, k)
         D.text(cv, "MEAN SPLEEN VOLUME (18 volunteers, normal breathing first)", 116, 414, 21, D.TEAL, k, "m")
-        for i, (s, v, when) in enumerate((("before", 197, third - 1.4), ("during holds", 131, third), ("5 min after", 179 if False else 197, rec))):
+        for i, (s, v, when) in enumerate((("before", 197, third - 1.4), ("during holds", 131, third), ("5 min after", 197, rec))):
             y = 490 + i * 80
             g = ramp(t, when, when + .7)
             D.text(cv, s, 116, y, 28, D.INK, k, "r")
@@ -756,9 +759,9 @@ def build(F):
         axes(cv, x, y, w_, h, "Hyperventilation delays the alarm", a)
         ty, by = y + h * 0.30, y + h * 0.80
         D.line(cv, [(x, ty), (x + w_, ty)], D.AMBER, a * 0.7, 2)
-        D.text(cv, "CO₂ alarm level", x + w_, ty - 12, 22, D.AMBER, a, "r", "r")
+        D.text(cv, "CO₂ alarm level", x + w_ * 0.5, ty - 12, 22, D.AMBER, a, "r", "c")
         D.line(cv, [(x, by), (x + w_, by)], D.RED, a * 0.7, 2)
-        D.text(cv, "blackout: too little O₂", x + 8, by + 32, 22, D.RED, a, "r")
+        D.text(cv, "blackout: too little O₂", x + w_ * 0.45, by - 10, 22, D.RED, a, "r", "c")
         p = ramp(t, at(17, "what makes you"), hyp)
         curve(cv, x, y, w_, h, lambda u: 0.45 + 0.6 * u, D.MUTED, a * (1 - 0.5 * ramp(t, hyp, hyp + 1)), p, 3)
         p2 = ramp(t, hyp, late + 1.5)

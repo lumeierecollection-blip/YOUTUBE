@@ -124,6 +124,8 @@ def fonts():
         f = TTFont(str(REPO / "src/skills/remotion-render/public/fonts" / f"{n}.woff2"), recalcTimestamp=False)
         f.flavor = None
         f.save(str(d / f"{n}.ttf"))
+    for n in ("DejaVuSans", "DejaVuSans-Bold"):    # fallback for subscripts and arrows the brand fonts lack
+        (d / f"{n}.ttf").write_bytes(pathlib.Path(f"/usr/share/fonts/truetype/dejavu/{n}.ttf").read_bytes())
 
 
 def music():

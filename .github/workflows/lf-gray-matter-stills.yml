@@ -44,5 +44,6 @@ jobs:
           T=work/narration/timing.json; if [ ! -f $T ]; then mkdir -p work/narration; python longform/gray-matter/fake_timing.py production/LF-GM-20261231/narration.txt $T; echo "ESTIMATED TIMING"; fi
           python longform/gray-matter/render.py --build build --timing work/narration/timing.json --stills out ${AT:+--at $AT}
           cp work/narration/*.json build/anatomy-manifest.json out/
+          (cd out && ls s*.jpg | sed "s/^/file /" > l.txt && ffmpeg -v error -f concat -safe 0 -i l.txt -vf "scale=640:360,tile=3x4:padding=6:color=white" -q:v 4 sheet-%02d.jpg && rm l.txt)
       - uses: actions/upload-artifact@v4
         with: { name: lf-gm-stills, path: out, retention-days: 14 }

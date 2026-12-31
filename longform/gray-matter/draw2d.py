@@ -21,7 +21,7 @@ FACES = {}
 
 def load_fonts(d):
     d = pathlib.Path(d)
-    for k, n in (("b", "DMSans-700"), ("r", "DMSans-400"), ("m", "JetBrainsMono-700")):
+    for k, n in (("b", "DMSans-700"), ("r", "DMSans-400"), ("m", "JetBrainsMono-700"), ("fb", "DejaVuSans-Bold"), ("fr", "DejaVuSans")):
         FACES[k] = skia.Typeface.MakeFromFile(str(d / f"{n}.ttf"))
         if FACES[k] is None:
             raise SystemExit(f"font {n} did not load")
@@ -47,25 +47,43 @@ def paint(c, a=1.0, stroke=0.0):
     return p
 
 
+def runs(s, k):
+    """split into (font key, text) so glyphs missing from the brand face come from the fallback."""
+    out = []
+    fb = "fr" if k == "r" else "fb"
+    for ch in s:
+        key = k if FACES[k].unicharToGlyph(ord(ch)) else fb
+        if out and out[-1][0] == key:
+            out[-1][1] += ch
+        else:
+            out.append([key, ch])
+    return out
+
+
 def width(s, size, k="b"):
-    return font(k, size).measureText(s)
+    return sum(font(key, size).measureText(part) for key, part in runs(s, k))
 
 
 def text(cv, s, x, y, size, c=INK, a=1.0, k="b", align="l", shadow=True, track=0.0):
     if a <= 0.003:
         return 0
     f = font(k, size)
-    w = f.measureText(s) + track * max(0, len(s) - 1)
+    w = width(s, size, k) + track * max(0, len(s) - 1)
     x = x - w if align == "r" else x - w / 2 if align == "c" else x
 
     def put(p, dx=0, dy=0):
         if track:
             cx = x + dx
             for ch in s:
-                cv.drawString(ch, cx, y + dy, f, p)
-                cx += f.measureText(ch) + track
+                g = font(runs(ch, k)[0][0], size)
+                cv.drawString(ch, cx, y + dy, g, p)
+                cx += g.measureText(ch) + track
         else:
-            cv.drawString(s, x + dx, y + dy, f, p)
+            cx = x + dx
+            for key, part in runs(s, k):
+                g = font(key, size)
+                cv.drawString(part, cx, y + dy, g, p)
+                cx += g.measureText(part)
 
     if shadow:
         sp = paint((0, 0, 0), a * 0.8)
