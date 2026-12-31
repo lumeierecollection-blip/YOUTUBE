@@ -1,0 +1,32 @@
+name: lf-last-clause-stills
+# Cheap visual review before a full render, plus the paperwork (storyboard, registers). Uploads nothing to any platform.
+on:
+  push:
+    branches: [longform/last-clause]
+    paths: ["longform/last-clause/stills.txt"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "production/LF-TLC-20261231\nlongform/last-clause" }
+      - uses: actions/checkout@v4
+        with: { ref: longform/shared, path: _shared, filter: "blob:none", sparse-checkout: "longform/shared" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install -q numpy scipy pillow playwright==1.55.0 PyMuPDF requests
+          python -m playwright install --with-deps chromium >/dev/null
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh run download 52894633946 -R "$GITHUB_REPOSITORY" -n lf-lf-tlc-timing -D work
+          LF_TIMING=work/timing.json python production/LF-TLC-20261231/prep.py production/LF-TLC-20261231/build
+          python longform/last-clause/tools/stills.py _shared/longform/shared/tools production/LF-TLC-20261231/build out
+          B=production/LF-TLC-20261231/build
+          cp $B/{storyboard.md,camera-plan.md,evidence-register.json,source-register.json,asset-manifest.json,sfx-events.json,description.txt,missing-marks.txt} out/
+      - uses: actions/upload-artifact@v4
+        with: { name: lf-tlc-stills, path: out, retention-days: 14 }
