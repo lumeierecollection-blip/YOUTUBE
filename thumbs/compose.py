@@ -42,12 +42,12 @@ for n in ("saturn", "hume", "jaywalk", "street1920", "bridge", "eyes_face"):
     if src and not (S / f"{n}.jpg").exists():
         save(n, Image.open(src))
         if n in missing: missing.remove(n)
-frame("map", "hp", 3.6, (0, .05, 1, .66)); frame("hedge", "hp", 9.0, (0, .1, 1, .68))
-frame("sea", "rsf", 1.0, (0, .0, 1, .62)); frame("rings", "rsf", 13.0, (0, .05, 1, .66))
-frame("her", "dl", 0.4, (0, .14, 1, .62)); frame("him", "dl", 21.8, (0, .18, 1, .66)); frame("pair", "dl", 29.0, (0, .2, 1, .72)); frame("canyon", "dl", 6.0, (0, .12, 1, .7))
-frame("face", "gm", 0.5, (0, .08, 1, .6)); frame("eye", "gm", 3.2, (.1, .14, .9, .52)); frame("brain", "gm", 13.5, (0, .1, 1, .62)); frame("globes", "gm", 17.0, (0, .1, 1, .66))
-frame("cap", "mvl", 0.3, (0, .19, 1, .66)); frame("doom", "mvl", 2.1, (0, .02, 1, .7)); frame("chalk", "mvl", 17.5, (0, .12, 1, .62))
-frame("film1906", "tlc", 0.2, (0, .05, 1, .66)); frame("walker", "tlc", 19.0, (.1, .22, .9, .74))
+frame("map", "hp", 4.3, (0, .0, 1, .68))
+frame("sea", "rsf", 1.0, (0, .12, 1, .62))
+frame("her", "dl", 0.4, (0, .2, 1, .68)); frame("him", "dl", 21.8, (0, .2, 1, .8)); frame("canyon", "dl", 6.0, (0, .12, 1, .7))
+frame("face", "gm", 4.2, (0, .06, 1, .68)); frame("eyes", "gm", 9.3, (0, .2, 1, .56)); frame("brain", "gm", 10.2, (0, .12, 1, .66)); frame("globes", "gm", 14.2, (0, .2, 1, .68))
+frame("cap", "mvl", 0.3, (0, .3, 1, .68)); frame("doom", "mvl", 2.1, (0, .02, 1, .7)); frame("chalk", "mvl", 19.0, (0, .3, 1, .62))
+frame("film1906", "tlc", 1.0, (0, .08, 1, .62)); frame("walker", "tlc", 19.0, (.1, .22, .9, .74))
 
 from rembg import new_session, remove
 human, general = new_session("u2net_human_seg"), new_session("isnet-general-use")
@@ -59,6 +59,7 @@ def cut(name, sess, out=None):
     (im.crop(box) if box else im).save(S / f"{out or name}.png")
 for n in ("huang", "altman", "giroud", "kane", "her", "him", "cap", "walker", "eyes_face"): cut(n, human)
 for n in ("saturn", "hume", "doom", "face", "brain", "globes"): cut(n, general)
+for n in ("face", "her", "him"): pass
 
 # ---- layout helpers: every value is in 1280x720 px
 def bg(n, pos="50% 50%", f="", scale=1.0): return f'<div class="l" style="background:url({n}.jpg) {pos}/cover;filter:{f};transform:scale({scale})"></div>'
@@ -86,27 +87,27 @@ add("hidden-past", "C contrast", "Cheap salt on one side, taxed salt on the othe
 
 add("last-clause", "A poster", "A real 1920s warning poster, exposed as salesmanship.", [fill("#14161c"), pic("jaywalk", 700, 40, 500, 640, "transform:rotate(4deg);box-shadow:0 30px 60px #000"), txt("YOU WERE", 60, 180, 140), txt("SOLD THIS", 60, 340, 140, "#ffd21f")])
 add("last-clause", "B victim", "The pedestrian with the label hung on him.", [bg("street1920", "50% 60%", "grayscale(1) brightness(.5) contrast(1.2)"), cutout("walker", 760, 60, 690, "filter:grayscale(1) contrast(1.15)"), box(690, 360, 470, 150, "#f4ead6", "border:10px solid #111;transform:rotate(-6deg)"), txt("JAYWALKER", 718, 392, 90, "#d3141d", "Anton", "transform:rotate(-6deg);text-shadow:none"), txt("WHO INVENTED", 50, 90, 92), txt("YOUR CRIME?", 50, 200, 92, "#ffd21f")])
-add("last-clause", "C then/now", "The street before the car owned it.", [bg("film1906", "50% 55%", "sepia(.35) contrast(1.15)"), ring(330, 170, 360), LOW_SHADE, txt("NOT A CRIME. YET.", 60, 560, 124)])
+add("last-clause", "C then/now", "The street before the car owned it.", [bg("film1906", "50% 45%", "sepia(.35) contrast(1.15)"), LOW_SHADE, txt("NOT A CRIME. YET.", 60, 560, 124)])
 
 add("rival-lines", "A versus", "Two strikers, two numbers, one question.", [fill("linear-gradient(90deg,#0b2a6f 0 50%,#a3121a 50% 100%)"), cutout("giroud", 20, 90, 660), cutout("kane", 690, 90, 660), box(566, 250, 148, 148, "#ffd23f", "border-radius:50%"), txt("VS", 596, 283, 90, "#111", "Anton", "text-shadow:none"), txt("0", 60, 20, 220, "#ffd23f", "Anton", "", 6), txt("6", 1120, 20, 220, "#fff", "Anton", "", 6)])
 add("rival-lines", "B zero", "A giant zero behind a world champion.", [fill("#101418"), txt("0", 380, -110, 900, "#ffd23f"), cutout("giroud", 390, 60, 690), txt("GOALS.", 50, 440, 130), txt("CHAMPION.", 50, 580, 100, "#59a8ff")])
 add("rival-lines", "C doubt", "The accused striker, the accusation crossed out.", [fill("radial-gradient(circle at 65% 45%,#245c2c,#08130a 75%)"), cutout("giroud", 660, 30, 720), txt("USELESS?", 60, 230, 190), box(40, 318, 640, 26, "#ff2d2d", "transform:rotate(-8deg)")])
 
-add("gray-matter", "A eye", "One enormous eye and the thing it never shows you.", [bg("eye", "50% 50%", "saturate(1.2) contrast(1.12)", 1.08), LOW_SHADE, txt("YOU NEVER SEE IT", 60, 560, 128, "#fff", "Anton", "", 7)])
-add("gray-matter", "B inside", "The head opened: eyes wired to the brain.", [fill("radial-gradient(circle at 70% 50%,#0f4a4c,#04141a 75%)"), cutout("brain", 640, 20, 700), txt("YOUR BRAIN", 60, 190, 120), txt("GOES BLIND", 60, 330, 120, "#38e1c4"), txt("3x a second", 66, 480, 66, "#bfeee6", "Oswald")])
-add("gray-matter", "C mirror", "The same face twice, one looking away: the test you can try.", [fill("#d9d6cf"), pic("face", 0, 0, 640, 720, "", "50% 30%"), pic("face", 640, 0, 640, 720, "transform:scaleX(-1)", "50% 30%"), box(630, 0, 20, 720, "#111"), box(0, 560, 1280, 160, "rgba(0,0,0,.85)"), txt("CATCH YOUR EYES MOVING", 60, 588, 100)])
+add("gray-matter", "A eye", "Your own eyes, and the thing they never show you.", [bg("eyes", "50% 50%", "saturate(1.2) contrast(1.15)", 1.04), LOW_SHADE, txt("YOU NEVER SEE IT", 60, 560, 128, "#fff", "Anton", "", 7)])
+add("gray-matter", "B inside", "The head opened: eyes and muscles that snap across.", [fill("radial-gradient(circle at 72% 50%,#0f4a4c,#04141a 75%)"), pic("globes", 560, 0, 720, 720, "-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)"), txt("YOUR BRAIN", 60, 190, 120), txt("GOES BLIND", 60, 330, 120, "#38e1c4"), txt("3x a second", 66, 480, 66, "#bfeee6", "Oswald")])
+add("gray-matter", "C mirror", "A face, and the test you can try tonight.", [fill("#04181a"), cutout("face", 620, 30, 720), txt("CATCH YOUR", 60, 230, 130), txt("EYES MOVING", 60, 380, 130, "#38e1c4")])
 
 add("red-space", "A giant", "Saturn hanging where the Moon should be.", [bg("sea", "50% 100%", "brightness(.85) saturate(1.2)"), cutout("saturn", 140, 30, 470, "width:1000px;height:auto", "drop-shadow(0 0 40px rgba(255,210,150,.35))"), txt("OUR NEW MOON", 640, 560, 118, "#fff", "Archivo", "transform:translateX(-50%);letter-spacing:6px")])
 add("red-space", "B scale", "The real Moon next to what replaces it.", [fill("#02030a"), cutout("saturn", 470, 90, 560, "width:900px;height:auto"), box(130, 330, 62, 62, "#d9d9d9", "border-radius:50%;box-shadow:0 0 25px #fff8"), arrow(150, 180, 85, "#fff", .6), txt("MOON", 80, 130, 62), txt("75x WIDER", 60, 560, 130, "#ffc46b")])
-add("red-space", "C vanishing", "The rings disappear edge-on.", [bg("rings", "50% 50%", "contrast(1.15) saturate(1.2)"), box(0, 356, 1280, 8, "#fff", "box-shadow:0 0 34px 8px #9fd8ff"), LOW_SHADE, txt("THE RINGS VANISH", 640, 545, 116, "#fff", "Archivo", "transform:translateX(-50%)")])
+add("red-space", "C thin", "Rings wider than worlds, thinner than a building.", [bg("saturn", "22% 50%", "contrast(1.15) saturate(1.2)", 2.3), LOW_SHADE, txt("10 METRES THICK", 640, 545, 116, "#fff", "Archivo", "transform:translateX(-50%)")])
 
-add("dopamine-loop", "A face", "One close face holding your eye.", [bg("her", "50% 30%", "brightness(.8) contrast(1.15)", 1.12), LEFT_SHADE, txt("IS IT THEM?", 60, 470, 130), txt("or the fear", 66, 615, 66, "#ffb36b", "Oswald")])
-add("dopamine-loop", "B bridge", "Two people, a long drop.", [bg("canyon", "50% 60%", "saturate(1.15) brightness(.75)"), cutout("her", -40, 170, 560), cutout("him", 860, 170, 560), txt("WRONG FEELING", 640, 40, 120, "#fff", "Anton", "transform:translateX(-50%)", 6)])
-add("dopamine-loop", "C split", "Heart racing on one side, attraction on the other.", [bg("him", "50% 30%", "grayscale(1) contrast(1.2)"), box(640, 0, 640, 720, "transparent", "background:url(her.jpg) 60% 30%/cover"), box(620, -40, 40, 800, "#ff5a36", "transform:rotate(7deg)"), LOW_SHADE, txt("FEAR", 130, 560, 140), txt("LOVE", 830, 560, 140, "#ff8a5c")])
+add("dopamine-loop", "A face", "One close face holding your eye.", [bg("canyon", "50% 40%", "blur(10px) brightness(.45)", 1.1), cutout("her", 620, 40, 760), txt("IS IT THEM?", 60, 270, 150), txt("or the fear", 66, 440, 80, "#ffb36b", "Oswald")])
+add("dopamine-loop", "B bridge", "Two people, a long drop.", [bg("canyon", "50% 60%", "saturate(1.15) brightness(.75)"), cutout("her", 30, 230, 520), cutout("him", 830, 230, 520), txt("WRONG FEELING", 640, 40, 120, "#fff", "Anton", "transform:translateX(-50%)", 6)])
+add("dopamine-loop", "C split", "Heart racing on one side, attraction on the other.", [fill("linear-gradient(90deg,#1b1f24 0 50%,#6b2413 50% 100%)"), cutout("him", 90, 80, 660, "filter:grayscale(1) contrast(1.2)"), cutout("her", 760, 80, 660), box(620, -40, 40, 800, "#ff5a36", "transform:rotate(7deg)"), LOW_SHADE, txt("FEAR", 130, 560, 140), txt("LOVE", 960, 560, 140, "#ff8a5c")])
 
 add("marvel", "A accused", "The hero, stamped with the charge.", [fill("radial-gradient(circle at 70% 40%,#5a1d0c,#0b0807 75%)"), cutout("cap", 660, 20, 720), txt("GUILTY?", 50, 230, 230, "#ff3b2f", "Anton", "transform:rotate(-7deg)", 8)])
 add("marvel", "B versus", "Doom and Cap, face to face.", [fill("#07120b"), pic("doom", 0, 0, 700, 720, "", "50% 30%"), cutout("cap", 690, 60, 660), grad("linear-gradient(90deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.85) 55%,rgba(0,0,0,0) 68%)"), txt("HE LIED?", 640, 570, 130, "#fff", "Anton", "transform:translateX(-50%)", 8)])
-add("marvel", "C clue", "The one wrong digit, circled.", [bg("chalk", "50% 50%", "contrast(1.2)", 1.15), ring(820, 190, 320, "#ffe100", 16), arrow(540, 200, 15), txt("ONE WRONG DIGIT", 60, 570, 128, "#ffe100", "Anton", "", 8)])
+add("marvel", "C clue", "The one wrong digit, circled.", [bg("chalk", "50% 50%", "contrast(1.2)"), ring(985, 215, 270, "#ffe100", 16), arrow(720, 250, 12), txt("ONE WRONG DIGIT", 60, 570, 128, "#ffe100", "Anton", "", 8)])
 
 FONTS = {"Anton": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
          "Archivo": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
