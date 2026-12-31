@@ -1,0 +1,64 @@
+name: daily-rl
+# Rival Lines from a topic folder. Reuses the approved film's narration (no voice quota). No upload, no login secrets.
+on:
+  push:
+    branches: [daily/e8-system]
+    paths: [platform/daily/rl/**, .github/workflows/daily-rl.yml]
+permissions: { contents: read, actions: read }
+concurrency: { group: daily-rl, cancel-in-progress: true }
+env: { E: platform/daily/rl, T: platform/daily/rl/topics/giroud }
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "platform/daily\nplatform/seven/hf-library/tools" }
+      - uses: actions/checkout@v4
+        with: { ref: seven/e8-rl, path: e8, sparse-checkout: platform/seven/e8-rl }
+      - uses: actions/download-artifact@v4
+        with: { name: rl-film, path: approved, run-id: 52843475230, github-token: "${{ github.token }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/cache@v4
+        with: { path: "~/.u2net\n~/.cache/huggingface", key: e8-rl-models-1 }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          python -m venv work/v2 && work/v2/bin/pip install -q "rembg==2.0.61" onnxruntime pillow numpy opencv-python-headless playwright pymupdf
+          work/v2/bin/playwright install --with-deps chromium >/dev/null 2>&1
+          (mkdir -p work/n && cd work/n && npm init -y >/dev/null && npm i -s three@0.170.0 @fontsource/oswald @fontsource/inter)
+      - name: Assets, built by the approved code and by the template
+        run: |
+          mkdir -p work/old/fonts work/new/fonts work/out work/rec
+          (cd e8 && ../work/v2/bin/python - <<'P'
+          import pathlib, shutil
+          shutil.copytree("../platform/seven/hf-library/tools", "platform/seven/hf-library/tools", dirs_exist_ok=True)
+          P
+          ../work/v2/bin/python platform/seven/e8-rl/assets.py ../work/old ../work/rec/old)
+          work/v2/bin/python $E/assets.py $T work/new work/rec/new
+          cp approved/words.json work/old/; cp approved/words.json work/new/
+          cp e8/platform/seven/e8-rl/film/* work/old/; cp $E/film/* work/new/
+          N=work/n/node_modules
+          for d in work/old work/new; do
+            cp $N/three/build/three.module.js $d/; cp $N/three/build/three.core.js $d/ 2>/dev/null || true
+            cp $N/@fontsource/oswald/files/oswald-latin-700-normal.woff2 $d/fonts/oswald-700.woff2
+            cp $N/@fontsource/oswald/files/oswald-latin-500-normal.woff2 $d/fonts/oswald-500.woff2
+            cp $N/@fontsource/inter/files/inter-latin-600-normal.woff2 $d/fonts/inter-600.woff2
+          done
+      - name: Same moments from both, compared pixel by pixel
+        run: |
+          times=$(python3 -c "import json;T=json.load(open('work/new/words.json'))['total'];print(','.join(f'{i*0.9+0.03:.2f}' for i in range(int((T-0.05)/0.9)+1)))")
+          for v in old new; do work/v2/bin/python $E/render.py work/$v work/none.mp4 --times "$times" --stills work/stills-$v; done
+          work/v2/bin/python $E/compare.py work/stills-old work/stills-new work/out
+      - name: Full film from the template, mix and checks
+        run: |
+          work/v2/bin/python $E/render.py work/new work/raw.mp4 --workers 4
+          curl -sfL -o work/whoosh.wav https://remotion.media/whoosh.wav || true
+          python $E/mix.py work/raw.mp4 approved/voice.wav work/mix work/whoosh.wav; cp work/mix/rl.mp4 work/mix/levels.json work/out/
+          pip install -q pillow numpy opencv-python-headless rapidocr onnxruntime; python platform/seven/hf-library/tools/qc.py work/mix/rl.mp4 work/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: daily-rl, path: work/out, retention-days: 3 }

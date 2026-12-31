@@ -1,0 +1,151 @@
+[
+ {
+  "match": "France - Australia, 2 - 1",
+  "title": "HIS LAY-OFF",
+  "sub": "POGBA'S SHOT GOES IN OFF BEHICH: 2–1",
+  "score": "2–1",
+  "opp": "AUSTRALIA",
+  "legs": [
+   {
+    "id": 258746556,
+    "player": "O. Giroud",
+    "who": "GIROUD",
+    "w": 1
+   },
+   {
+    "id": 0,
+    "player": "P. Pogba",
+    "who": "POGBA",
+    "goal": true,
+    "w": 1,
+    "lift": 1.1,
+    "resolve": {
+     "after": 258746556,
+     "from": [
+      86,
+      55
+     ],
+     "zone": 1207
+    }
+   }
+  ]
+ },
+ {
+  "match": "France - Peru, 1 - 0",
+  "title": "HIS SHOT IS BLOCKED",
+  "sub": "MBAPPÉ TAPS IN THE REBOUND: 1–0",
+  "score": "1–0",
+  "opp": "PERU",
+  "legs": [
+   {
+    "id": 259727974,
+    "player": "P. Pogba",
+    "who": "POGBA",
+    "w": 0.8
+   },
+   {
+    "id": 259727977,
+    "player": "O. Giroud",
+    "who": "GIROUD",
+    "to": [
+     97,
+     49
+    ],
+    "w": 1.1,
+    "lift": 1.6
+   },
+   {
+    "id": 259727979,
+    "player": "K. Mbappé",
+    "who": "MBAPPÉ",
+    "goal": true,
+    "w": 0.7,
+    "lift": 0.1
+   }
+  ]
+ },
+ {
+  "match": "France - Argentina, 4 - 3",
+  "title": "HIS ASSIST",
+  "sub": "MBAPPÉ MAKES IT 4–2. FINAL SCORE 4–3",
+  "score": "4–3",
+  "opp": "ARGENTINA",
+  "legs": [
+   {
+    "id": 261066306,
+    "player": "N. Kanté",
+    "who": "KANTÉ",
+    "w": 1
+   },
+   {
+    "id": 261066308,
+    "player": "A. Griezmann",
+    "who": "GRIEZMANN",
+    "w": 1
+   },
+   {
+    "id": 261066312,
+    "player": "B. Matuidi",
+    "who": "MATUIDI",
+    "w": 1
+   },
+   {
+    "id": 261066314,
+    "player": "O. Giroud",
+    "who": "GIROUD",
+    "w": 0.9
+   },
+   {
+    "id": 261066318,
+    "player": "K. Mbappé",
+    "who": "MBAPPÉ",
+    "goal": true,
+    "w": 0.7,
+    "lift": 0.2
+   }
+  ]
+ },
+ {
+  "match": "France - Belgium, 1 - 0",
+  "title": "HE WINS THE CORNER",
+  "sub": "UMTITI HEADS IT IN: 1–0",
+  "score": "1–0",
+  "opp": "BELGIUM",
+  "legs": [
+   {
+    "id": 262970624,
+    "player": "O. Giroud",
+    "who": "GIROUD",
+    "to": [
+     100,
+     63
+    ],
+    "w": 1,
+    "lift": 0.8
+   },
+   {
+    "id": 262918982,
+    "player": "A. Griezmann",
+    "who": "GRIEZMANN",
+    "from": [
+     99.6,
+     99
+    ],
+    "to": [
+     94,
+     65
+    ],
+    "w": 1.4,
+    "lift": 3.2
+   },
+   {
+    "id": 262918986,
+    "player": "S. Umtiti",
+    "who": "UMTITI",
+    "goal": true,
+    "w": 0.7,
+    "lift": 0.3
+   }
+  ]
+ }
+]
