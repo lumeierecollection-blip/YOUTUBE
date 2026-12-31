@@ -1,4 +1,5 @@
 name: lf-shared-test
+# Calls the shared workflow exactly as a channel does (workflow-template.yml: run.json + remote @longform/shared ref).
 on:
   push:
     branches: [longform/shared]
@@ -7,9 +8,22 @@ permissions:
   contents: read
 concurrency: { group: lf-shared-test, cancel-in-progress: true }
 jobs:
-  test:
-    uses: ./.github/workflows/lf-shared.yml
+  cfg:
+    runs-on: ubuntu-latest
+    outputs: { mode: "${{ steps.r.outputs.mode }}", test: "${{ steps.r.outputs.test }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "longform/shared/example" }
+      - id: r
+        run: |
+          F=longform/shared/example/run.json
+          echo "mode=$(jq -r '.mode // "tts"' $F)" >> "$GITHUB_OUTPUT"
+          echo "test=$(jq -r '.test // false' $F)" >> "$GITHUB_OUTPUT"
+  lf:
+    needs: cfg
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
     secrets: inherit
     with:
       job: longform/shared/example/job.json
-      test: true
+      mode: ${{ needs.cfg.outputs.mode }}
+      test: ${{ needs.cfg.outputs.test == 'true' }}
