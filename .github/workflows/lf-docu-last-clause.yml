@@ -1,5 +1,5 @@
 name: lf-docu-last-clause
-# Temporary probe: find where one sentence sits in the Supreme Court's own recording. Replaced by the render job.
+# Temporary probe: find where one exchange sits in the Supreme Court's own recording. Replaced by the render job.
 on:
   push:
     branches: [feat/documentary-v2]
@@ -9,12 +9,23 @@ concurrency: { group: lf-docu-last-clause, cancel-in-progress: false }
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install -q faster-whisper "av<15"
+          pip install -q faster-whisper
           curl -sSL --retry 5 -A doc-research-client/1.0 -o oa.mp3 https://www.supremecourt.gov/media/audio/mp3files/09-893.mp3
-          ffprobe -v error -show_entries format=duration -of csv=p=0 oa.mp3
-          ffmpeg -v error -ss 3085 -to 3160 -i oa.mp3 -ar 16000 -ac 1 cut.wav
-          python -c "from faster_whisper import WhisperModel as M; [print(round(w.start+3085,2), round(w.end+3085,2), w.word) for s in M('small.en', device='cpu', compute_type='int8').transcribe('cut.wav', word_timestamps=True)[0] for w in s.words]"
+          ffmpeg -v error -i oa.mp3 -ar 16000 -ac 1 full.wav
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          segs,_=WhisperModel("base.en",device="cpu",compute_type="int8").transcribe("full.wav",word_timestamps=True)
+          W=[w for s in segs for w in s.words]
+          hit=[i for i,w in enumerate(W) if any(k in w.word.lower() for k in ("obstacle","7,500","tremendous","million customers"))]
+          last=-999
+          for i in hit:
+              if i-last<150: continue
+              last=i
+              print("HIT", " ".join(f"{w.word.strip()}@{w.start:.2f}" for w in W[max(0,i-60):i+90]))
+          PY
