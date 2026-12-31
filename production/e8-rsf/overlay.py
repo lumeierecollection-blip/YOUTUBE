@@ -115,7 +115,7 @@ def draw(i):
         if g > 0:
             run = [R.project(c, R.surf(u, .02))[:2] for u in np.linspace(0, g, 80)]
             d.line(run, fill=al(ACC, 1), width=8, joint="curve")
-            for q, lab, dy, kk in ((0, "the Sun", 66, g), (1, "the next star", -66, R.clamp((t - nx - 1.0) / .25))):
+            for q, lab, dy, kk in ((0, "the Sun", -66, g), (1, "the next star", -66, R.clamp((t - nx - 1.0) / .25))):
                 x, y, _ = R.project(c, pts[q]); d.ellipse((x - 20, y - 20, x + 20, y + 20), outline=al(INK, kk), width=4); text(d, (min(W - 170, max(170, x)), y + dy), lab, font("JB7", 32), INK, kk)
         k = R.clamp((t - T.word("thousand") + .1) / .15)
         if k > 0: s = max(.02, bez_pop(t, T.word("thousand") - .1)); text(d, (W / 2, 404), "1,000 km", font("SG7", 170 * s), INK, k); text(d, (W / 2, 530), "TO THE NEAREST NEIGHBOUR", font("JB7", 36), DIM, k)
