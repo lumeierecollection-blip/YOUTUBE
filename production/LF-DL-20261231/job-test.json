@@ -1,0 +1,241 @@
+{
+ "id": "lf-dopamine-loop",
+ "channel": "dopamine-loop",
+ "fps": 4,
+ "width": 1920,
+ "height": 1080,
+ "chunk_frames": 900,
+ "lead_s": 0.8,
+ "tail_s": 9,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Sulafat",
+  "style": "",
+  "gap_s": 0.75,
+  "chapter_gap_s": 1.6
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python production/LF-DL-20261231/fetch.py",
+ "thumbnail": {
+  "page": "thumb.html"
+ },
+ "audio": {
+  "target_lufs": -17,
+  "bed_db_under_voice": 9,
+  "duck_db": 2.5,
+  "music": [
+   {
+    "file": "build/audio/hiraeth.mp3",
+    "from": "start",
+    "to": "chapter:2",
+    "offset": 0,
+    "fade_s": 2.5,
+    "credit": "\"Hiraeth\" by Scott Buckley, CC BY 4.0, www.scottbuckley.com.au"
+   },
+   {
+    "file": "build/audio/reverie.mp3",
+    "from": "chapter:2-1",
+    "to": "chapter:6",
+    "offset": 0,
+    "fade_s": 2.5,
+    "credit": "\"Reverie\" by Scott Buckley, CC BY 4.0, www.scottbuckley.com.au"
+   },
+   {
+    "file": "build/audio/snowfall.mp3",
+    "from": "chapter:6-1",
+    "to": "chapter:8",
+    "offset": 0,
+    "fade_s": 2.5,
+    "credit": "\"Snowfall\" by Scott Buckley, CC BY 4.0, www.scottbuckley.com.au"
+   },
+   {
+    "file": "build/audio/hiraeth.mp3",
+    "from": "chapter:8-1",
+    "to": "end",
+    "offset": 60,
+    "fade_s": 2.5,
+    "credit": "\"Hiraeth\" by Scott Buckley, CC BY 4.0, www.scottbuckley.com.au"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "word:1688-0.05",
+    "file": "repo:platform/longform/v2/audio/sfx/SFX_IMPACT.mp3",
+    "gain_db": -2,
+    "why": "the one impact: the year 1688 lands on screen (AudioPapkin, CC0)"
+   },
+   {
+    "at": "start+0.2",
+    "synth": "ping",
+    "gain_db": -14,
+    "pan": 0,
+    "why": "record needle: the first sound ring"
+   },
+   {
+    "at": "word:aches-0.1",
+    "synth": "rumble",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "the gallery cools to blue"
+   },
+   {
+    "at": "word:feel#2",
+    "synth": "riser",
+    "gain_db": -18,
+    "pan": 0,
+    "why": "the question builds"
+   },
+   {
+    "at": "word:nostos",
+    "synth": "ping",
+    "gain_db": -14,
+    "pan": -0.4,
+    "why": "first Greek word appears"
+   },
+   {
+    "at": "word:algos",
+    "synth": "ping",
+    "gain_db": -14,
+    "pan": 0.4,
+    "why": "second Greek word appears"
+   },
+   {
+    "at": "word:weeping",
+    "synth": "tick",
+    "gain_db": -8,
+    "pan": -0.5,
+    "why": "symptom card"
+   },
+   {
+    "at": "word:irregular",
+    "synth": "tick",
+    "gain_db": -8,
+    "pan": 0,
+    "why": "symptom card"
+   },
+   {
+    "at": "word:refusing",
+    "synth": "tick",
+    "gain_db": -8,
+    "pan": 0.5,
+    "why": "symptom card"
+   },
+   {
+    "at": "word:cowbells",
+    "synth": "ping",
+    "gain_db": -10,
+    "pan": 0.4,
+    "why": "cowbell photograph appears"
+   },
+   {
+    "at": "chapter:2-0.4",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "chapter move"
+   },
+   {
+    "at": "word:eighty",
+    "synth": "riser",
+    "gain_db": -20,
+    "pan": 0,
+    "why": "dot grid fills"
+   },
+   {
+    "at": "word:Happy",
+    "synth": "whoosh",
+    "gain_db": -16,
+    "pan": 0,
+    "why": "two glows move together"
+   },
+   {
+    "at": "chapter:3-0.4",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "chapter move"
+   },
+   {
+    "at": "word:colder",
+    "synth": "rumble",
+    "gain_db": -16,
+    "pan": 0,
+    "why": "thermometer falls"
+   },
+   {
+    "at": "chapter:4-0.4",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "chapter move"
+   },
+   {
+    "at": "chapter:5-0.4",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "chapter move"
+   },
+   {
+    "at": "word:dorsal",
+    "synth": "ping",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "brain region lights"
+   },
+   {
+    "at": "word:catch-0.4",
+    "synth": "riser",
+    "gain_db": -14,
+    "pan": 0,
+    "why": "the turn"
+   },
+   {
+    "at": "word:catch+0.3",
+    "synth": "boom",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "photographs drain to grey"
+   },
+   {
+    "at": "word:rosy",
+    "synth": "ping",
+    "gain_db": -16,
+    "pan": 0,
+    "why": "title of the effect"
+   },
+   {
+    "at": "chapter:7-0.4",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "chapter move"
+   },
+   {
+    "at": "word:192",
+    "synth": "tick",
+    "gain_db": -10,
+    "pan": 0,
+    "why": "participant dots start"
+   },
+   {
+    "at": "chapter:8-0.4",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "pan": 0,
+    "why": "chapter move"
+   },
+   {
+    "at": "word:there#3",
+    "synth": "ping",
+    "gain_db": -14,
+    "pan": 0,
+    "why": "last line appears"
+   }
+  ]
+ }
+}

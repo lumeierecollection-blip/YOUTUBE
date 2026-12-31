@@ -37,7 +37,7 @@ for name, spec in picks["images"].items():
     spec = {"id": spec} if isinstance(spec, str) else spec
     c = cands[spec["id"]]
     if spec["id"] not in raw:
-        raw[spec["id"]] = get(c["url"])
+        raw[spec["id"]] = get(c.get("big") or c["url"])
         time.sleep(1.5)
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw[spec["id"]]))).convert("RGB")
     if "crop" in spec:  # fractions: left, top, right, bottom
