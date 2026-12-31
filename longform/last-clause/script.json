@@ -1,0 +1,110 @@
+{
+ "title": "The Paragraph That Took Your Day in Court",
+ "question": "How did one paragraph of fine print move disputes out of public courts, and who gained?",
+ "voice": {"engine": "gemini-tts", "name": "Sadaltager", "style": "Read as a calm, serious documentary narrator. Measured pace, clear diction, quiet tension. Do not sound like an advertisement."},
+ "sections": [
+  {"id": "s1", "chapter": "The thirty dollar question", "sentences": [
+   {"t": "In February 2002, Vincent and Liza Concepcion signed up for mobile phone service that was advertised with free phones.", "src": ["concepcion"], "status": "fact", "note": "Opinion of the Court: agreement entered February 2002; advertised as including free phones."},
+   {"t": "The phones were free.", "src": ["concepcion"], "status": "fact"},
+   {"t": "The sales tax was not. They were charged thirty dollars and twenty-two cents, based on the retail value of the phones.", "src": ["concepcion"], "status": "fact", "note": "$30.22"},
+   {"t": "They sued. Their complaint was folded into a class action alleging false advertising and fraud.", "src": ["concepcion"], "status": "allegation"},
+   {"t": "Five years later the Supreme Court of the United States answered them, and the answer was not really about thirty dollars.", "src": ["concepcion"], "status": "fact", "note": "Filed March 2006; decided April 2011."},
+   {"t": "It was about a paragraph in their contract. The arbitration clause.", "src": ["concepcion"], "status": "fact"},
+   {"t": "This is how that paragraph moved disputes out of public courts, who gained from it, and what the evidence can and cannot tell us.", "src": [], "status": "framing"}
+  ]},
+  {"id": "s2", "chapter": "Two roads", "sentences": [
+   {"t": "A lawsuit goes to a public court. There is a judge, sometimes a jury, a public record, and a right to appeal.", "src": ["cfpbpress", "concepcion"], "status": "explanation"},
+   {"t": "Arbitration sends the same dispute to a private decision maker instead.", "src": ["cfpbpress"], "status": "fact"},
+   {"t": "A court can overturn the arbitrator's award only on narrow grounds.", "src": ["concepcion"], "status": "fact", "note": "Citing 9 U.S.C. section 10."},
+   {"t": "That is not automatically a bad trade. Arbitration can be quicker, simpler and cheaper.", "src": ["concepcion", "cfpb"], "status": "argument"},
+   {"t": "But most clauses the Consumer Financial Protection Bureau examined add one more condition. No class cases. Every person goes alone.", "src": ["cfpb"], "status": "finding", "note": "85 to 100 percent of contracts with arbitration clauses, across the products studied, had no-class provisions."},
+   {"t": "And most people do not know. In the bureau's survey of card holders who said they understood arbitration, more than three quarters did not know whether their own card agreement had such a clause.", "src": ["cfpbpress"], "status": "finding"}
+  ]},
+  {"id": "s3", "chapter": "A law for merchants, 1925", "sentences": [
+   {"t": "The story begins a century ago, with a problem that had little to do with phone bills.", "src": ["faa1925", "southland"], "status": "framing"},
+   {"t": "American courts often refused to enforce an agreement to arbitrate a future dispute. A business could promise arbitration, then walk into court anyway.", "src": ["southland"], "status": "fact", "note": "Southland majority quotes the House Report on courts' historic jealousy and the rule of equity."},
+   {"t": "In February 1925, Congress passed what we now call the Federal Arbitration Act.", "src": ["faa1925"], "status": "fact", "note": "Approved February 12, 1925."},
+   {"t": "A written arbitration agreement in a contract involving commerce would now be valid, irrevocable and enforceable.", "src": ["faa1925", "usc2"], "status": "fact"},
+   {"t": "The same law carved out seamen, railroad employees and other workers engaged in interstate commerce.", "src": ["faa1925"], "status": "fact"},
+   {"t": "At a Senate hearing in 1923, Senator Thomas Walsh of Montana raised a worry about contracts offered on a take it or leave it basis.", "src": ["epic"], "status": "fact", "note": "Quoted in Justice Ginsburg's dissent in Epic Systems; this is the dissent's reading of the legislative history."}
+  ]},
+  {"id": "s4", "chapter": "The wall moves, 1984 and 1991", "sentences": [
+   {"t": "For decades, that law stayed mostly in the background of American life. Then the Supreme Court began to read it broadly.", "src": ["southland", "epic"], "status": "interpretation"},
+   {"t": "In 1984, owners of Seven Eleven franchises in California said state franchise law protected their right to go to court.", "src": ["southland"], "status": "fact"},
+   {"t": "Chief Justice Warren Burger's majority held that the federal act applied in state courts too, and overrode the California protection.", "src": ["southland"], "status": "holding"},
+   {"t": "Justice Sandra Day O'Connor dissented. In her view, Congress had written a rule for federal courts.", "src": ["southland"], "status": "dissent"},
+   {"t": "In 1991 came a man named Robert Gilmer. He was sixty two when his employer let him go, and he claimed age discrimination.", "src": ["gilmer"], "status": "allegation"},
+   {"t": "But to work in the securities business, he had signed a registration form with an arbitration agreement inside it.", "src": ["gilmer"], "status": "fact"},
+   {"t": "The Court held, seven to two, that he had to arbitrate.", "src": ["gilmer"], "status": "holding", "note": "White for the Court; Stevens and Marshall dissented."},
+   {"t": "Unequal bargaining power, the majority wrote, was not by itself enough to set such an agreement aside.", "src": ["gilmer"], "status": "holding"}
+  ]},
+  {"id": "s5", "chapter": "One at a time, 2011", "sentences": [
+   {"t": "Which brings us back to the Concepcions.", "src": [], "status": "framing"},
+   {"t": "AT and T's clause, as it stood when it was litigated, was unusually generous. If an arbitrator awarded a customer more than the company's last settlement offer, AT and T had to pay at least seven thousand five hundred dollars, plus double the lawyer's fees.", "src": ["concepcion"], "status": "fact"},
+   {"t": "A trial court even concluded that the couple were better off under that clause than inside a class action.", "src": ["concepcion"], "status": "finding"},
+   {"t": "It struck the clause down anyway, because California law treated many class waivers in consumer contracts as unconscionable.", "src": ["concepcion"], "status": "fact"},
+   {"t": "The Supreme Court reversed, five to four. Justice Antonin Scalia wrote that forcing class arbitration sacrifices the very informality that makes arbitration work, and raises the risks for defendants.", "src": ["concepcion"], "status": "holding"},
+   {"t": "So the federal act overrode California's rule.", "src": ["concepcion"], "status": "holding"},
+   {"t": "Justice Stephen Breyer answered for the dissent. What rational lawyer, he asked, would take on a fight over thirty dollars and twenty-two cents?", "src": ["concepcion"], "status": "dissent"},
+   {"t": "He quoted an appeals court. Only a lunatic or a fanatic sues for thirty dollars.", "src": ["concepcion"], "status": "dissent", "note": "Breyer quoting Carnegie v. Household Int'l."}
+  ]},
+  {"id": "s6", "chapter": "The restaurant, 2013", "sentences": [
+   {"t": "Two years later the question got sharper.", "src": ["italian"], "status": "framing"},
+   {"t": "A small restaurant called Italian Colors accused American Express of using its market power to impose unlawful terms on merchants.", "src": ["italian"], "status": "allegation"},
+   {"t": "An economist estimated that proving it could cost several hundred thousand dollars, and might exceed a million.", "src": ["italian"], "status": "evidence"},
+   {"t": "The most one merchant could recover, even with triple damages, was thirty eight thousand five hundred and forty nine dollars.", "src": ["italian"], "status": "evidence", "note": "$38,549"},
+   {"t": "Sharing that cost was the only way the case made sense. The contract forbade it.", "src": ["italian"], "status": "fact"},
+   {"t": "The Court enforced the contract, five to three. The antitrust laws, the majority said, do not guarantee an affordable procedural path to the vindication of every claim.", "src": ["italian"], "status": "holding"},
+   {"t": "Justice Elena Kagan summed up that answer in three words. Too darn bad.", "src": ["italian"], "status": "dissent"}
+  ]},
+  {"id": "s7", "chapter": "Into the workplace, 2018", "sentences": [
+   {"t": "Then it was the workplace.", "src": ["epic"], "status": "framing"},
+   {"t": "Employees argued that federal labor law protected their right to bring wage claims together.", "src": ["epic"], "status": "fact"},
+   {"t": "In one related case described in the dissent, a worker would likely have had to spend two hundred thousand dollars to recover less than two thousand dollars in overtime pay, and an equal amount in damages.", "src": ["epic"], "status": "finding", "note": "Ginsburg dissent citing Sutherland v. Ernst & Young, $1,867.02."},
+   {"t": "In Epic Systems against Lewis, Justice Neil Gorsuch wrote for a five to four majority. Arbitration agreements requiring one on one proceedings must be enforced.", "src": ["epic"], "status": "holding"},
+   {"t": "Justice Ruth Bader Ginsburg's dissent cited a survey estimate. In 1992, about two percent of non-union employers imposed mandatory arbitration. By 2017, almost fifty four percent did.", "src": ["epic"], "status": "estimate", "note": "2.1% and 53.9%, A. Colvin / Economic Policy Institute, as cited in the dissent."}
+  ]},
+  {"id": "s8", "chapter": "What the numbers show", "sentences": [
+   {"t": "So what happens to people once the courthouse door closes? In 2015 the Consumer Financial Protection Bureau published the most detailed look at consumer finance disputes we found.", "src": ["cfpb"], "status": "fact", "note": "'we found' refers to this production's research."},
+   {"t": "Across six financial products, from 2010 through 2012, it counted one thousand eight hundred and forty seven arbitration filings at the largest arbitration provider. About six hundred a year, and not all of them filed by consumers.", "src": ["cfpb"], "status": "finding"},
+   {"t": "Among cases from 2010 and 2011 that an arbitrator decided, with a known outcome, there were three hundred and forty one.", "src": ["cfpb"], "status": "finding"},
+   {"t": "Consumers won relief on their own claims in thirty two of them, worth about one hundred and seventy two thousand dollars in total.", "src": ["cfpb"], "status": "finding", "note": "$172,433 affirmative relief; separately, debt forbearance in 46 cases."},
+   {"t": "Companies obtained relief in two hundred and twenty seven of the two hundred and forty four disputes where their claims were decided, worth about two point eight million dollars.", "src": ["cfpb"], "status": "finding", "note": "$2,806,662."},
+   {"t": "Now compare class settlements. Over five years, at least one hundred and sixty million class members were eligible for relief.", "src": ["cfpb"], "status": "finding"},
+   {"t": "Where the bureau could trace the money, about one point one billion dollars in cash had been paid, or was scheduled to be paid.", "src": ["cfpb"], "status": "finding"}
+  ]},
+  {"id": "s9", "chapter": "The case for the clause", "sentences": [
+   {"t": "Defenders of arbitration say that comparison is unfair, and parts of their argument deserve weight.", "src": ["johnston"], "status": "argument"},
+   {"t": "Class actions are far from a clean remedy. In the bureau's own sample, only about twelve percent of class filings had reached an approved class settlement by the end of the review.", "src": ["cfpb"], "status": "finding"},
+   {"t": "Where claim rates could be measured, the median was eight percent.", "src": ["cfpb"], "status": "finding"},
+   {"t": "Many arbitrations ended within five months, and the median fee a consumer first paid was one hundred and twenty five dollars.", "src": ["cfpb"], "status": "finding"},
+   {"t": "And two law professors, Jason Johnston and Todd Zywicki, argued that the study missed the most common result, a private settlement, and so could not show that consumers do worse in arbitration.", "src": ["johnston"], "status": "argument"},
+   {"t": "That question is still disputed. What is less disputed is the volume. Very few people bring a small claim alone.", "src": ["cfpb", "cfpbpress"], "status": "interpretation"}
+  ]},
+  {"id": "s10", "chapter": "Undone by one vote", "sentences": [
+   {"t": "In July 2017, the bureau issued a rule. Banks and other covered companies could keep arbitration, but they could no longer use it to block class actions.", "src": ["frrule"], "status": "fact"},
+   {"t": "It lasted only months.", "src": ["pl115_74"], "status": "fact"},
+   {"t": "The House voted to repeal it. In the Senate, on the night of October 24, the vote was fifty to fifty.", "src": ["senate249b"], "status": "fact"},
+   {"t": "Vice President Mike Pence broke the tie.", "src": ["senate249b"], "status": "fact"},
+   {"t": "The President signed the repeal on November 1. The rule, the law says, shall have no force or effect.", "src": ["pl115_74", "cfpbpress"], "status": "fact"}
+  ]},
+  {"id": "s11", "chapter": "When everyone goes alone at once", "sentences": [
+   {"t": "Then something happened that the designers of one at a time may not have expected.", "src": ["doordash"], "status": "interpretation"},
+   {"t": "If every claim must be filed separately, thousands of people can file separately, all at once. And under many clauses the company pays heavy fees for each case.", "src": ["doordash"], "status": "explanation"},
+   {"t": "In 2019, thousands of DoorDash couriers did exactly that, alleging they had been wrongly classified as independent contractors.", "src": ["doordash"], "status": "allegation"},
+   {"t": "DoorDash had insisted on individual arbitration. Faced with the bill, it sought a way around it.", "src": ["doordash"], "status": "finding"},
+   {"t": "In February 2020, federal judge William Alsup ordered more than five thousand of those cases into arbitration. This hypocrisy, he wrote, will not be blessed.", "src": ["doordash"], "status": "holding"},
+   {"t": "In 2022, Congress made one exception. A person alleging sexual assault or sexual harassment can now choose court, even if they signed a clause in advance.", "src": ["pl117_90"], "status": "fact"},
+   {"t": "For most other consumer and employment disputes, the clause still works as the Court described.", "src": ["concepcion", "epic", "pl117_90"], "status": "interpretation"}
+  ]},
+  {"id": "s12", "chapter": "Who gained, who lost", "sentences": [
+   {"t": "So who gained?", "src": [], "status": "framing"},
+   {"t": "Companies gained a way to choose, in advance, where a dispute is heard, and to keep claims from being combined.", "src": ["concepcion", "italian", "epic"], "status": "interpretation"},
+   {"t": "Some individuals may gain too, when a private forum is faster and a generous clause pays.", "src": ["concepcion", "cfpb"], "status": "interpretation"},
+   {"t": "The people most exposed are those with a small claim that only makes sense together, and those who cannot pay to prove a large one alone.", "src": ["concepcion", "italian"], "status": "interpretation"},
+   {"t": "None of this required hiding the paragraph. It only required that it be there, and that courts enforce it.", "src": ["concepcion", "epic"], "status": "interpretation"},
+   {"t": "So the next time a screen asks you to agree, look for one word. Arbitration.", "src": ["cfpb"], "status": "advice"},
+   {"t": "Some contracts give you a short window to opt out. The deadline is usually written in the clause itself.", "src": ["cfpb"], "status": "finding", "note": "CFPB section 2.5.1: some clauses permit opt-out within a specified period."}
+  ]}
+ ]
+}
