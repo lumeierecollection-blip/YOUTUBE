@@ -1,11 +1,23 @@
 {
  "blur": 4,
+ "erase": {
+  "m_man1": [
+   [
+    0,
+    0,
+    0.48,
+    0.24
+   ]
+  ]
+ },
  "solid": [
   "car",
   "car_side",
   "m_wom2",
   "boy3",
-  "m_man2"
+  "m_man1",
+  "m_man2",
+  "m_man4"
  ],
  "cuts": {
   "car": [
@@ -44,15 +56,6 @@
     920
    ]
   ],
-  "m_wom1": [
-   "market1906a",
-   [
-    470,
-    612,
-    562,
-    802
-   ]
-  ],
   "m_man1": [
    "market1906a",
    [
@@ -69,15 +72,6 @@
     580,
     672,
     732
-   ]
-  ],
-  "m_man3": [
-   "market1906a",
-   [
-    674,
-    574,
-    742,
-    718
    ]
   ],
   "m_man4": [
@@ -237,10 +231,8 @@
   "car_side": "car_side.png",
   "wreck": "wreck.png",
   "victim": "victim.png",
-  "m_wom1": "m_wom1.png",
   "m_man1": "m_man1.png",
   "m_man2": "m_man2.png",
-  "m_man3": "m_man3.png",
   "m_man4": "m_man4.png",
   "m_wom2": "m_wom2.png",
   "cop": "cop.png",
@@ -406,8 +398,8 @@
    "flip": false
   },
   {
-   "n": "m_wom1",
-   "h": 1.7,
+   "n": "m_man2",
+   "h": 1.76,
    "x": 3.9,
    "z": -14,
    "vx": -0.5,
@@ -422,7 +414,7 @@
    "flip": false
   },
   {
-   "n": "m_man3",
+   "n": "m_man4",
    "h": 1.75,
    "x": -2.2,
    "z": -25,
@@ -487,8 +479,8 @@
    "dx": -0.4
   },
   {
-   "n": "m_wom1",
-   "h": 1.72,
+   "n": "victim",
+   "h": 1.8,
    "x": -0.8,
    "o": 1,
    "dx": 0
@@ -501,8 +493,8 @@
    "dx": 0.4
   },
   {
-   "n": "m_man3",
-   "h": 1.76,
+   "n": "cop",
+   "h": 1.8,
    "x": 1.35,
    "o": 3
   }
@@ -654,14 +646,14 @@
  },
  "walkers": [
   "m_man1",
-  "m_wom1",
   "m_man2",
-  "m_man3",
   "m_man4",
   "m_wom2",
   "victim",
   "cop",
   "boy1",
-  "boy3"
+  "boy3",
+  "trike1",
+  "tot"
  ]
 }

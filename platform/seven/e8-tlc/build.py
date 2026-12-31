@@ -19,9 +19,10 @@ for name,(src,box) in C['cuts'].items():
     im.thumbnail((1600,1600),Image.LANCZOS)
     c=remove(im,session=ses,post_process_mask=True).convert('RGBA')
     a=c.getchannel('A')
-    if name.startswith('m_'):                     # the general model drops pale necks and heads against the bright road; add the person model
+    if name.startswith('m_man'):                  # the general model drops pale necks and heads against the bright road; add the person model
         a=ImageChops.lighter(c.getchannel('A'),remove(im,session=human).convert('RGBA').getchannel('A').point(lambda v:255 if v>60 else 0))
-        a=a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5));c=im.convert('RGBA')
+        a=a.filter(ImageFilter.MaxFilter(31)).filter(ImageFilter.MinFilter(31));c=im.convert('RGBA')      # close the neck gap under a hat
+        for x0,y0,x1,y1 in C.get('erase',{}).get(name,[]): a.paste(0,(int(x0*a.width),int(y0*a.height),int(x1*a.width),int(y1*a.height)))
     a=a.point(lambda v:0 if v<40 else v);
     if name in C.get('solid',[]):                                     # studio-white gaps inside a car or coat stay part of the object
         m=a.point(lambda v:255 if v>=128 else 0);k=Image.new('L',(m.width+2,m.height+2),0);k.paste(m,(1,1));ImageDraw.floodfill(k,(0,0),128)
