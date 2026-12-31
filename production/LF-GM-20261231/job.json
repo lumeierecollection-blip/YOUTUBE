@@ -1,0 +1,6 @@
+{
+  "id": "lf-gray-matter", "channel": "gray-matter",
+  "fps": 30, "width": 1920, "height": 1080, "chunk_frames": 1500, "lead_s": 0.6, "tail_s": 4.0,
+  "narration": "narration.txt",
+  "voice": { "name": "Rasalgethi", "style": "", "model": "gemini-3.8-flash-tts", "gap_s": 0.7, "chapter_gap_s": 1.6 }
+}

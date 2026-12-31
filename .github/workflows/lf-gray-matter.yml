@@ -1,0 +1,31 @@
+# Gray Matter long-form LF-GM-20261231 (breath-holding). Calls the shared long-form pipeline. No upload, no YouTube credentials.
+name: lf-gray-matter
+on:
+  push:
+    branches: [longform/gray-matter]
+    paths: ['production/LF-GM-20261231/run.json', '.github/workflows/lf-gray-matter.yml']
+permissions:
+  contents: read
+concurrency: { group: lf-gray-matter, cancel-in-progress: false }
+jobs:
+  cfg:
+    runs-on: ubuntu-latest
+    outputs: { mode: "${{ steps.r.outputs.mode }}", test: "${{ steps.r.outputs.test }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "production/LF-GM-20261231" }
+      - id: r
+        run: |
+          F=production/LF-GM-20261231/run.json
+          echo "mode=$(jq -r '.mode // "tts"' $F)" >> "$GITHUB_OUTPUT"
+          echo "test=$(jq -r '.test // false' $F)" >> "$GITHUB_OUTPUT"
+  lf:
+    needs: cfg
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: production/LF-GM-20261231/job.json
+      mode: ${{ needs.cfg.outputs.mode }}
+      test: ${{ needs.cfg.outputs.test == 'true' }}
+      sparse: |
+        longform/gray-matter
