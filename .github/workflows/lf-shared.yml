@@ -17,7 +17,7 @@ env:
   T: _shared/longform/shared/tools
 jobs:
   prep:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ubuntu-latest is 26.04, which this Playwright cannot install on
     timeout-minutes: 330
     outputs:
       chunks: ${{ steps.plan.outputs.chunks }}
@@ -84,7 +84,7 @@ jobs:
   render:
     needs: prep
     if: inputs.mode != 'tts'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ubuntu-latest is 26.04, which this Playwright cannot install on
     timeout-minutes: 350
     strategy:
       fail-fast: false
@@ -140,7 +140,7 @@ jobs:
 
   final:
     needs: [prep, render]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ubuntu-latest is 26.04, which this Playwright cannot install on
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
