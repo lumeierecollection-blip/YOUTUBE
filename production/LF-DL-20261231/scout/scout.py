@@ -26,11 +26,15 @@ def commons(q, n):
     u = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=30&gsrsearch="
          + urllib.parse.quote(q + " filetype:bitmap filew:>1400") + "&prop=imageinfo&iiprop=size|url|extmetadata&iiurlwidth=500"
          + "&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal")
-    b = get(u)
-    if not b:
-        return []
+    for attempt in range(5):
+        b = get(u)
+        j = json.loads(b) if b else {}
+        if "error" not in j:
+            break
+        print("api", j["error"].get("code"), flush=True)
+        time.sleep(30 * (attempt + 1))
     out = []
-    for p in sorted(json.loads(b).get("query", {}).get("pages", {}).values(), key=lambda p: p["index"]):
+    for p in sorted(j.get("query", {}).get("pages", {}).values(), key=lambda p: p["index"]):
         i = p["imageinfo"][0]; m = i.get("extmetadata", {})
         lic = m.get("LicenseShortName", {}).get("value", "")
         low = lic.lower()
@@ -52,7 +56,7 @@ for key, queries in Q.items():
         for c in commons(q, 6):
             if c["url"] not in seen:
                 seen.add(c["url"]); found.append(c)
-        time.sleep(2)
+        time.sleep(6)
     cells = []
     for c in found[:10]:
         b = get(c["thumb"], 3)
