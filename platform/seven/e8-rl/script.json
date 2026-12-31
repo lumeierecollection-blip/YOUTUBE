@@ -1,14 +1,14 @@
 {
  "id": "rl",
  "channel": "rival-lines",
- "title": "Would You Pick a Striker With Zero Goals?",
+ "title": "Half His Golden Boot Was Penalties",
  "voice": {
   "engine": "kokoro",
   "model": "hexgrad/Kokoro-82M",
   "package": "kokoro==0.9.4",
   "lang_code": "b",
   "name": "bm_george",
-  "speed": 1.0,
+  "speed": 1,
   "lead_s": 0.12,
   "gap_s": 0.2,
   "status": "UNVERIFIED until the owner listens"
@@ -16,54 +16,39 @@
  "beats": [
   {
    "id": "hook",
-   "text": "Would you pick a striker who scored zero goals? This one won the World Cup.",
-   "pause_after": 0.2
-  },
-  {
-   "id": "shots",
-   "text": "Olivier Giroud: fourteen shots, none went in.",
-   "pause_after": 0.18
-  },
-  {
-   "id": "kane",
-   "text": "Harry Kane scored six. England finished fourth.",
-   "pause_after": 0.2
-  },
-  {
-   "id": "turn",
-   "text": "So Kane's better? Look closer.",
-   "pause_after": 0.2
-  },
-  {
-   "id": "four",
-   "text": "France had four one-goal wins. Every winner came through Giroud.",
+   "text": "Harry Kane won the Golden Boot. Half his goals were penalties.",
    "pause_after": 0.22
   },
   {
-   "id": "aus",
-   "text": "His lay-off against Australia.",
-   "pause_after": 0.16
+   "id": "tun",
+   "text": "Six goals. Two against Tunisia, both from corners.",
+   "pause_after": 0.2
   },
   {
-   "id": "per",
-   "text": "The rebound for Mbappé.",
-   "pause_after": 0.16
+   "id": "pan",
+   "text": "Three against Panama, two from the spot.",
+   "pause_after": 0.2
   },
   {
-   "id": "arg",
-   "text": "His assist against Argentina.",
-   "pause_after": 0.16
+   "id": "col",
+   "text": "Then one more penalty, against Colombia.",
+   "pause_after": 0.25
   },
   {
-   "id": "bel",
-   "text": "The corner that beat Belgium.",
+   "id": "dry",
+   "text": "After that, nothing. Not the quarter final, not the semi.",
+   "pause_after": 0.22
+  },
+  {
+   "id": "count",
+   "text": "Penalties still count. Somebody has to score them.",
    "pause_after": 0.22
   },
   {
    "id": "close",
-   "text": "Who are you picking: six goals, or four winners?"
+   "text": "So, a great Golden Boot, or a soft one?"
   }
  ],
  "tail_s": 0.5,
- "max_total_s": 30.0
+ "max_total_s": 30
 }
