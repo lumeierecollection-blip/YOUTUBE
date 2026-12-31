@@ -1,0 +1,53 @@
+{
+  "id": "RL-20261231-2",
+  "channel": "RL",
+  "date": "20261231",
+  "cycle": 2,
+  "status": "ready",
+  "done": [
+    "lessons",
+    "analytics",
+    "topic",
+    "research",
+    "script",
+    "assessment",
+    "scene-plan",
+    "assets",
+    "narration",
+    "sound",
+    "render",
+    "qa",
+    "record"
+  ],
+  "topic": "De Bruyne one goal or Lukaku four goals, Belgium World Cup 2018",
+  "sources": [
+    "https://doi.org/10.6084/m9.figshare.c.4415000.v2"
+  ],
+  "assets": [
+    "Wikimedia Commons photos, CC BY-SA 3.0 and CC BY 4.0",
+    "freesound 831936, CC0"
+  ],
+  "scores": {
+    "first-second hook": 88,
+    "specificity": 92,
+    "accuracy": 92,
+    "clarity": 84,
+    "visual relevance": 86,
+    "variety": 82,
+    "camera": 78,
+    "narration": 82,
+    "sound": 82,
+    "pacing": 84,
+    "payoff": 86
+  },
+  "critical": [],
+  "notes": [
+    "Scores are the orchestrator's judgement from stills, the match log and technical QC. Audio not listened to.",
+    "Render run 52917766518. Uploaded private, run 52919239983."
+  ],
+  "gate": {
+    "pass": true,
+    "score": 85,
+    "reasons": []
+  }
+}
