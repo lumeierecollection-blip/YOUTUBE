@@ -1,0 +1,257 @@
+{
+ "id": "short-rival-lines",
+ "channel": "rival-lines",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 420,
+ "lead_s": 0.15,
+ "tail_s": 1,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Charon",
+  "style": "Read like a sharp, lively football debate. Confident, a little provocative."
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/rival-lines/job.json",
+ "hash_paths": [
+  "repo:longform/shared/shorts/rival-lines",
+  "repo:longform/shared/shorts/prep.py"
+ ],
+ "data": {
+  "accent": "#ffd23f",
+  "assets": {
+   "kane": {
+    "commons": "Harry Kane 2018.jpg"
+   },
+   "kaneb": {
+    "commons": "Harry Kane 2018-07-03 1.jpg"
+   }
+  },
+  "board": [],
+  "shots": [
+   {
+    "p": 0,
+    "photo": "kane",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "title": [
+     [
+      "HALF WERE",
+      "white",
+      150
+     ],
+     [
+      "PENALTIES",
+      "plate",
+      150
+     ]
+    ]
+   },
+   {
+    "p": 1,
+    "photo": "kaneb",
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "zoom": [
+     1,
+     1.1
+    ],
+    "tally": {
+     "n": 2,
+     "from": 0,
+     "pens": []
+    },
+    "title": [
+     [
+      "TUNISIA",
+      "white",
+      140
+     ]
+    ]
+   },
+   {
+    "p": 2,
+    "photo": "kane",
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "zoom": [
+     1.2,
+     1.05
+    ],
+    "tally": {
+     "n": 5,
+     "from": 2,
+     "pens": [
+      2,
+      3
+     ]
+    },
+    "title": [
+     [
+      "PANAMA",
+      "white",
+      140
+     ]
+    ]
+   },
+   {
+    "p": 3,
+    "photo": "kaneb",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "zoom": [
+     1.15,
+     1.3
+    ],
+    "tally": {
+     "n": 6,
+     "from": 5,
+     "pens": [
+      2,
+      3,
+      5
+     ]
+    },
+    "title": [
+     [
+      "COLOMBIA",
+      "white",
+      140
+     ]
+    ]
+   },
+   {
+    "p": 4,
+    "photo": "kane",
+    "focus": [
+     0.5,
+     0.25
+    ],
+    "zoom": [
+     1.3,
+     1.45
+    ],
+    "big": "0",
+    "title": [
+     [
+      "AFTER THAT",
+      "plate",
+      130
+     ]
+    ]
+   },
+   {
+    "p": 5,
+    "photo": "kaneb",
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "zoom": [
+     1.25,
+     1.05
+    ],
+    "tally": {
+     "n": 6,
+     "from": 6,
+     "pens": [
+      2,
+      3,
+      5
+     ]
+    },
+    "title": [
+     [
+      "STILL GOALS",
+      "white",
+      130
+     ]
+    ]
+   },
+   {
+    "p": 6,
+    "photo": "kane",
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "zoom": [
+     1.1,
+     1.25
+    ],
+    "title": [
+     [
+      "GREAT",
+      "white",
+      170
+     ],
+     [
+      "OR SOFT?",
+      "plate",
+      150
+     ]
+    ],
+    "source": "Photos: A. Zaytsev and O. Bkhambri, Wikimedia Commons, CC BY-SA"
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "bed_db_under_voice": 12,
+  "duck_db": 3,
+  "music": [],
+  "sfx": [
+   {
+    "at": "p0-0.1",
+    "synth": "impact",
+    "why": "the claim"
+   },
+   {
+    "at": "p1",
+    "synth": "ping",
+    "gain_db": -6,
+    "why": "goals light up"
+   },
+   {
+    "at": "p2",
+    "synth": "ping",
+    "gain_db": -6,
+    "why": "penalties marked"
+   },
+   {
+    "at": "p3",
+    "synth": "ping",
+    "gain_db": -6,
+    "why": "sixth goal"
+   },
+   {
+    "at": "p4",
+    "synth": "impact",
+    "gain_db": -4,
+    "why": "nothing after"
+   },
+   {
+    "at": "p6-0.2",
+    "synth": "whoosh",
+    "why": "to the question"
+   }
+  ]
+ }
+}

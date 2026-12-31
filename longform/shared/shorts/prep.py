@@ -17,9 +17,20 @@ def pull(run, art):
 import urllib.request
 urllib.request.urlretrieve("https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf", B / "Anton.ttf")
 for name, a in job["data"]["assets"].items():
-    files = sorted(pull(a["run"], a["artifact"]).rglob(a["file"]), key=lambda p: -p.stat().st_size)
-    if not files: raise SystemExit(f"asset {name}: {a['file']} not in {a['artifact']}")   # never render an empty frame
-    f = files[0]
+    if "commons" in a:   # one named free-licence file, fetched politely
+        import time, urllib.parse
+        f = pathlib.Path("dl") / f"{name}.jpg"; f.parent.mkdir(exist_ok=True)
+        url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(a["commons"]) + "?width=1280"
+        for i in range(5):
+            try:
+                f.write_bytes(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "doc-research-client/1.0"}), timeout=90).read()); break
+            except Exception as e:  # noqa: BLE001
+                print("retry", name, e); time.sleep(20 * (i + 1))
+        else: raise SystemExit(f"asset {name}: could not fetch {a['commons']}")
+    else:
+        files = sorted(pull(a["run"], a["artifact"]).rglob(a["file"]), key=lambda p: -p.stat().st_size)
+        if not files: raise SystemExit(f"asset {name}: {a['file']} not in {a['artifact']}")   # never render an empty frame
+        f = files[0]
     if "out" in a:
         for d in (B / "v" / name, B / "v" / f"{name}_bg"): d.mkdir(parents=True, exist_ok=True)
         cut = ["-ss", str(a.get("in", 0)), "-to", str(a["out"]), "-i", str(f)]
