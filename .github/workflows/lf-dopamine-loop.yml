@@ -10,7 +10,7 @@ permissions:
 concurrency: { group: lf-dopamine-loop, cancel-in-progress: false }
 jobs:
   cfg:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs: { mode: "${{ steps.r.outputs.mode }}", test: "${{ steps.r.outputs.test }}" }
     steps:
       - uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
     uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
     secrets: inherit
     with:
-      job: production/LF-DL-20261231/job.json
+      job: ${{ needs.cfg.outputs.test == 'true' && 'production/LF-DL-20261231/job-test.json' || 'production/LF-DL-20261231/job.json' }}
       mode: ${{ needs.cfg.outputs.mode }}
       test: ${{ needs.cfg.outputs.test == 'true' }}
       # sparse: |
