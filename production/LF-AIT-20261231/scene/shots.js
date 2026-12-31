@@ -382,7 +382,12 @@
     mid(cam, () => bigNumber({ x: 960, y: 630, v: 55.2, dp: 1, suf: '%', size: 320, align: 'center', label: 'came from other AI companies', width: 1500 }, t, s));
     source('BIS Bulletin 137, 1 Oct 2026');
   });
-  shot(16, 'congressional', true, (t, s) => { docPage('crs', t, s, { zoom: 1.75, needle: 1 }); source('Congressional Research Service IF13349, 16 Nov 2026', true); });
+  shot(16, 'congressional', false, (t, s, cam) => {   // the CRS page could not be captured: state the point on a card instead of showing an empty frame
+    head(cam, 'Congressional Research Service', 'The Role of Circular Finance in Funding AI Investment (IF13349)');
+    mid(cam, () => rows([['The warning', 'Opacity can make it hard to tell how much demand is organic', C.amber]], 130, 340, 820, t, s, { h: 260 }));
+    front(cam, () => print('racks', 1030 + slide(t, s), 300, 780, 560, { cap: 'Illustrative data hall', rot: -1 }));
+    source('Congressional Research Service IF13349, 16 Nov 2026');
+  });
 
   // ---------- 17: verdict ----------
   shot(17, null, false, (t, s, cam) => {
