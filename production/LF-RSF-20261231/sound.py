@@ -235,7 +235,7 @@ mus = np.zeros((N, 2))
 for path, start, t0, t1 in parts:
     y = bed(path, start, t0, t1)
     on = y[np.abs(y).max(1) > 1e-4]
-    mus += y * 10 ** ((-26.5 - lufs(on)[0]) / 20)
+    mus += y * 10 ** ((-30.0 - lufs(on)[0]) / 20)
 
 voice = dec(voice_file)[:N]
 voice = np.vstack([voice, np.zeros((max(0, N - len(voice)), 2))])

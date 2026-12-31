@@ -148,7 +148,7 @@ def sphere(img, cam, center, radius, tex, light=None, spin=0.0, emissive=False, 
         return
     R = cam.f * radius / math.sqrt(z[0] ** 2 - radius ** 2)
     cx, cy = float(x[0]), float(y[0])
-    x0, x1, y0, y1 = max(0, int(cx - R * 1.25)), min(W, int(cx + R * 1.25) + 1), max(0, int(cy - R * 1.25)), min(H, int(cy + R * 1.25) + 1)
+    x0, x1, y0, y1 = max(0, int(cx - R * 1.9)), min(W, int(cx + R * 1.9) + 1), max(0, int(cy - R * 1.9)), min(H, int(cy + R * 1.9) + 1)
     if x1 <= x0 or y1 <= y0:
         return
     yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
@@ -158,7 +158,7 @@ def sphere(img, cam, center, radius, tex, light=None, spin=0.0, emissive=False, 
     view = np.stack([nx, ny, -nz], -1)          # camera space normal
     world = view @ cam.M                          # M rows are camera axes
     lat = np.arcsin(np.clip(world[..., 1], -1, 1))
-    lon = np.arctan2(world[..., 2], world[..., 0]) + spin
+    lon = spin - np.arctan2(world[..., 2], world[..., 0])
     th, tw = tex.shape[:2]
     u = ((lon / (2 * math.pi)) % 1.0 * (tw - 1)).astype(np.float32)
     v = ((0.5 - lat / math.pi) * (th - 1)).astype(np.float32)
@@ -185,7 +185,7 @@ def card(img, cam, pic, center, width, yaw=0.0, pitch=0.0, alpha=1.0, border=Tru
     h, w = pic.shape[:2]
     hw, hh = width / 2, width * h / w / 2
     cy_, sy_, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
-    right = vec(cy_, 0, sy_)
+    right = vec(-cy_, 0, -sy_)
     up = vec(sy_ * sp, cp, -cy_ * sp)
     c = np.asarray(center, np.float32)
     corners = np.stack([c - right * hw + up * hh, c + right * hw + up * hh, c + right * hw - up * hh, c - right * hw - up * hh])
@@ -238,6 +238,8 @@ class Draw:
         self.im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         self.d = ImageDraw.Draw(self.im)
         self.lines = []
+        self.bg = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        self.bgd = ImageDraw.Draw(self.bg)
 
     def line(self, pts, color, width=2, alpha=1.0, glow=True):
         pts = np.asarray(pts, np.float32)
@@ -278,6 +280,10 @@ class Draw:
         self.d.ellipse([x - r, y - r, x + r, y + r], fill=None if outline else rgb(color) + (int(255 * alpha),),
                        outline=rgb(color) + (int(255 * alpha),) if outline else None, width=outline or 0)
 
+    def panel(self, box, color, alpha=1.0, radius=10):
+        if alpha > 0.01:
+            self.bgd.rounded_rectangle(box, radius=radius, fill=rgb(color) + (int(255 * alpha),))
+
     def rect(self, box, color, alpha=1.0, radius=10, outline=None):
         if alpha <= 0.01:
             return
@@ -304,6 +310,11 @@ class Draw:
         self.d.text((x, y), s, font=f, fill=rgb(color) + (int(255 * alpha),), anchor=anchor)
 
     def composite(self, img):
+        box = self.bg.getbbox()
+        if box:
+            x0, y0, x1, y1 = box
+            s = np.asarray(self.bg)[y0:y1, x0:x1].astype(np.float32) / 255.0
+            img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - s[..., 3:]) + s[..., :3] * s[..., 3:]
         if self.lines:
             lay = np.zeros((H, W, 3), np.float32)
             a = np.zeros((H, W), np.float32)

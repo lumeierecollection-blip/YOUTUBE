@@ -127,12 +127,15 @@ def sim_colors(name):
     return _CACHE[k]
 
 
-def put_sim(F, name, t, ref, gain=1.0):
+def put_sim(F, name, t, ref, gain=1.0, enlarge=1.0):
     p, c1, c2 = sim_state(name, t)
+    if enlarge != 1.0:
+        n1 = SIM[name]["n1"]
+        p = np.concatenate([c1 + (p[:n1] - c1) * enlarge, c2 + (p[n1:] - c2) * enlarge]).astype(np.float32)
     F.particles(p, sim_colors(name), ref, gain=gain, soft_every=3, soft_gain=0.6, fall=0.7)
     for c in (c1, c2):
-        F.glow(c, 2.4, (1.0, 0.78, 0.52), 0.55 * gain)
-        F.glow(c, 9.0, (0.9, 0.7, 0.55), 0.06 * gain, core=False)
+        F.glow(c, 2.4 * enlarge, (1.0, 0.78, 0.52), 0.55 * gain)
+        F.glow(c, 9.0 * enlarge, (0.9, 0.7, 0.55), 0.06 * gain, core=False)
     return p, c1, c2
 
 
@@ -225,14 +228,16 @@ def shot(pid, cue, status, source="", camera="", visual=""):
     return deco
 
 
-def sim_shot(t, u, name, t0, t1, az0, az1, el0, el1, d0, d1, follow="mid", fov=46, gain=1.0):
+def sim_shot(t, u, name, t0, t1, az0, az1, el0, el1, d0, d1, follow="mid", fov=46, gain=1.0, enlarge=1.0, frame_k=1.45):
     gyr = lerp(t0, t1, u)
     _, c1, c2 = sim_state(name, gyr)
     tg = {"mid": (c1 + c2) / 2, "mw": c1, "m31": c2, "bary": np.zeros(3)}[follow]
     d = lerp(d0, d1, ss(u))
+    if follow == "mid":
+        d = max(d, float(np.linalg.norm(c2 - c1)) * frame_k)
     cam = orbit_cam(tg, d, lerp(az0, az1, u), lerp(el0, el1, ss(u)), fov)
     F = base(cam, 0.8)
-    p, c1, c2 = put_sim(F, name, gyr, d, gain)
+    p, c1, c2 = put_sim(F, name, gyr, d, gain, enlarge)
     return cam, F, p, c1, c2, gyr
 
 
@@ -289,7 +294,7 @@ def s04(t, u, d, D):
 
 @shot("p01", "but", "model", "Simplified model for this film: fast sideways motion", "wide crane up as the two galaxies slide past each other", "the galaxies miss")
 def s05(t, u, d, D):
-    cam, F, p, c1, c2, g = sim_shot(t, u, "miss", 3.0, 6.2, 0.0, 0.25, 0.9, 1.25, 760, 900, "bary", 50, 1.5)
+    cam, F, p, c1, c2, g = sim_shot(t, u, "miss", 2.0, 4.2, 0.0, 0.35, 0.9, 1.25, 500, 600, "mid", 50, 1.5, 5.0, 1.35)
     img = F.hdr(1.5)
     big(D, "IT MAY NEVER HAPPEN", None, t - 0.15, 860, TEXT, 92)
     counter(D, g, t)
@@ -307,8 +312,8 @@ def present(t, u, cam, ref, detail=True):
 @shot("p02", 0, "obs", "Distance: NASA. Separation compressed for framing", "pull back from the Milky Way until Andromeda enters frame", "both galaxies in space, the question")
 def s06(t, u, d, D):
     mid = (MW0 + M31) / 2
-    cam = orbit_cam(MW0 * (1 - ss(u)) + mid * ss(u), lerp(55, 270, ss(u)), lerp(-0.5, 0.1, u), lerp(0.75, 0.3, u))
-    img = present(t, u, cam, lerp(55, 190, ss(u))).hdr(1.15)
+    cam = orbit_cam(MW0 * (1 - ss(u)) + mid * ss(u), lerp(55, 390, ss(u)), lerp(-0.5, 0.1, u), lerp(0.75, 0.3, u))
+    img = present(t, u, cam, lerp(55, 290, ss(u))).hdr(1.15)
     label(D, cam, MW0, "MILKY WAY", t - 0.6, CYAN, -60, 110, sub="we are here")
     label(D, cam, M31, "ANDROMEDA", t - 2.0, AMBER, 50, -110, sub="about 2.5 million light-years")
     big(D, "Collision, or not?", None, t - 3.2, 880)
@@ -332,12 +337,12 @@ def s07(t, u, d, D):
 
 @shot("p02", "and", "obs", "ESA: Gaia Data Release 4, 2 December 2026", "fly through a field of catalogued stars", "a new set of measurements arrives")
 def s08(t, u, d, D):
-    cam = E.Cam((0, 0, -60 + 45 * u), (8 * u, 0, 100), 62, 0.06 * u)
+    cam = E.Cam((0, 0, -60 + 45 * u), (60 * u - 20, 0, 100), 62, 0.12 * u)
     F = base(cam)
     if "field" not in _CACHE:
         rng = np.random.default_rng(21)
         p = rng.uniform((-90, -55, -30), (90, 55, 150), (9000, 3)).astype(np.float32)
-        _CACHE["field"] = (p, (np.array([0.55, 0.75, 1.0]) * rng.uniform(0.1, 0.8, (9000, 1))).astype(np.float32))
+        _CACHE["field"] = (p, (np.array([0.55, 0.75, 1.0]) * rng.uniform(0.4, 2.2, (9000, 1))).astype(np.float32))
     p, c = _CACHE["field"]
     F.particles(p, c, 40, soft_every=6)
     img = F.hdr(1.2)
@@ -347,7 +352,7 @@ def s08(t, u, d, D):
     for i in range(40):
         a = ss(t, 0.3 + i * 0.09, 0.8 + i * 0.09)
         if z[i] > 5 and a > 0:
-            D.d.rectangle([x[i] - 11, y[i] - 11, x[i] + 11, y[i] + 11], outline=(127, 214, 255, int(150 * a)), width=1)
+            D.d.rectangle([x[i] - 11, y[i] - 11, x[i] + 11, y[i] + 11], outline=(127, 214, 255, int(220 * a)), width=2)
     big(D, "DECEMBER 2026", "a new measurement of Andromeda", t - 0.8, 450, TEXT, 104)
     return img
 
@@ -357,7 +362,7 @@ def s08(t, u, d, D):
 def s09(t, u, d, D):
     cam = E.Cam((lerp(-6, 4, ss(u)), lerp(1.2, 0, u), -22 + 4 * u), (lerp(-1, 1, u), 0, 0), 44)
     img = base(cam).hdr(1.0)
-    q = photo(img, cam, "roberts", (2.5, 0.3, 0), 17, -0.18 + 0.1 * u, alpha=ss(t, 0, .6))
+    q = photo(img, cam, "roberts", (-3.4, 0.3, 0), 10.5, -0.18 + 0.1 * u, alpha=ss(t, 0, .6))
     cap(D, q, "The Andromeda \"Nebula\", 1899", "Photograph: Isaac Roberts. Public domain", t)
     D.text((120, 330), "1912", 130, AMBER, ss(t, .6, 1.2), "SG7")
     D.text((126, 490), "Lowell Observatory, Arizona", 34, TEXT, ss(t, 1.0, 1.6), "SG5")
@@ -413,8 +418,8 @@ def s10(t, u, d, D):
 
 @shot("p03", "rushing", "obs", "Slipher 1913 (speed relative to the Sun)", "camera looks back along the approach line", "Andromeda closes on us at about 300 km/s")
 def s11(t, u, d, D):
-    cam = orbit_cam((MW0 + M31) / 2, lerp(270, 235, u), lerp(-0.45, -0.2, u), 0.22)
-    img = present(t, u, cam, 210).hdr(1.15)
+    cam = orbit_cam((MW0 + M31) / 2, lerp(370, 330, u), lerp(-0.45, -0.2, u), 0.22)
+    img = present(t, u, cam, 300).hdr(1.15)
     a0, a1 = cam.project(M31 * 0.86), cam.project(M31 * 0.45)
     D.arrow((a0[0][0], a0[1][0]), (a1[0][0], a1[1][0]), CYAN, 7, ss(t, .2, .7), ss(t, .2, 1.6))
     big(D, "about 300 km every second", "toward us, as measured from the Sun", t - 0.9, 850, CYAN, 80)
@@ -432,9 +437,9 @@ def s12(t, u, d, D):
     bright = 0.35 + 0.65 * (math.exp(-ph * 3.2) if ph < 0.85 else (ph - 0.85) / 0.15)
     F.glow(star, 1.1 * (0.7 + bright), (1.0, 0.92, 0.6), 1.6 * bright)
     img = F.hdr(1.1)
-    label(D, cam, star, "Cepheid variable", t - 0.5, AMBER, -70, -120)
+    label(D, cam, star, "Cepheid variable", t - 0.5, AMBER, 70, -120)
     a = ss(t, 1.2, 2.0)
-    D.rect([1180, 660, 1840, 940], "#04060d", 0.78 * a, 14)
+    D.panel([1180, 660, 1840, 940], "#04060d", 0.78 * a, 14)
     D.text((1210, 682), "brightness over time", 24, DIM, a, "JB7")
     xs = np.linspace(0, 1, 240)
     k = ss(t, 1.4, d - 0.5)
@@ -452,9 +457,9 @@ def s12(t, u, d, D):
 def s13(t, u, d, D):
     cam = E.Cam((lerp(5, -5, ss(u)), 0, -23), (lerp(1, -1, u), 0, 0), 46)
     img = base(cam).hdr(1.0)
-    q = photo(img, cam, "hubble", (-7.5, 0.3, 0), 8.2, 0.16, alpha=ss(t, 0, .5))
+    q = photo(img, cam, "hubble", (-5.8, 0.5, 0), 6.2, 0.16, alpha=ss(t, 0, .5))
     cap(D, q, "Edwin Hubble", "Johan Hagemeyer, 1931. Public domain", t)
-    q = photo(img, cam, "v1", (5.5, 0.3, 3), 13.5, -0.18, alpha=ss(t, .4, 1.0))
+    q = photo(img, cam, "v1", (4.6, 0.5, 2), 11.0, -0.18, alpha=ss(t, .4, 1.0))
     cap(D, q, "His variable star V1, seen again by the Hubble telescope", "NASA, ESA, Hubble Heritage Team (CC BY 4.0)", t - 0.5)
     return img
 
@@ -462,8 +467,8 @@ def s13(t, u, d, D):
 @shot("p04", "today", "obs", "NASA: about 2.5 million light-years", "wide lateral move across the gap", "the distance between the galaxies")
 def s14(t, u, d, D):
     mid = (MW0 + M31) / 2
-    cam = orbit_cam(mid, lerp(260, 240, u), lerp(-0.12, 0.15, u), 0.33)
-    img = present(t, u, cam, 215).hdr(1.15)
+    cam = orbit_cam(mid, lerp(370, 340, u), lerp(-0.12, 0.15, u), 0.33)
+    img = present(t, u, cam, 300).hdr(1.15)
     D.line3(cam, np.stack([lerp(MW0, M31, k) for k in np.linspace(0.12, 0.12 + 0.76 * ss(t, .2, 2.0), 40)]), TEXT, 2, 0.8)
     big(D, "2.5 million light-years", "another galaxy entirely", t - 0.6, 860)
     return img
@@ -488,8 +493,8 @@ def s15(t, u, d, D):
 # ---- p05 sideways -----------------------------------------------------------------------------------
 def velocity_scene(t, cam):
     F = base(cam)
-    put_galaxy(F, "mw", MW0, 190, t)
-    put_galaxy(F, "m31", M31, 190, t)
+    put_galaxy(F, "mw", MW0, 300, t)
+    put_galaxy(F, "m31", M31, 300, t)
     return F.hdr(1.1)
 
 
@@ -500,7 +505,7 @@ def varrow(D, cam, a, b, color, alpha, grow):
 
 @shot("p05", 0, "diag", "", "top-down, slow rotation", "velocity split into line-of-sight and sideways parts")
 def s16(t, u, d, D):
-    cam = orbit_cam((MW0 + M31) / 2, 250, 0.05 - 0.15 * u, lerp(0.9, 1.15, u))
+    cam = orbit_cam((MW0 + M31) / 2, 370, 0.05 - 0.15 * u, lerp(0.9, 1.15, u))
     img = velocity_scene(t, cam)
     toward = -M31 / np.linalg.norm(M31)
     side = vec(-toward[2], 0, toward[0])
@@ -589,9 +594,9 @@ def s21(t, u, d, D):
 def s22(t, u, d, D):
     cam = E.Cam((lerp(-6, 6, ss(u)), 0.4, -24), (lerp(-1.5, 1.5, u), 0, 0), 48)
     img = base(cam).hdr(1.0)
-    q = photo(img, cam, "antennae", (-9, 0.6, 1), 13, 0.22, alpha=ss(t, 0, .5))
+    q = photo(img, cam, "antennae", (-5.8, 0.6, 1), 9.5, 0.22, alpha=ss(t, 0, .5))
     cap(D, q, "The Antennae galaxies", "NASA, ESA, Hubble Heritage (STScI/AURA). CC BY 4.0", t)
-    q = photo(img, cam, "arp273", (8.5, 0.2, 3), 12, -0.22, alpha=ss(t, .3, .9))
+    q = photo(img, cam, "arp273", (5.8, 0.6, 2), 8.5, -0.22, alpha=ss(t, .3, .9))
     cap(D, q, "Arp 273", "NASA, ESA, Hubble Heritage (STScI/AURA). CC BY 4.0", t - .3)
     return img
 
@@ -661,7 +666,7 @@ def s26(t, u, d, D):
 
 @shot("p08", "sideways", "obs", "van der Marel et al. 2012: 17 km/s (1-sigma upper limit 34 km/s)", "slow push on the vector diagram", "17 km/s sideways against 110 toward us")
 def s27(t, u, d, D):
-    cam = orbit_cam((MW0 + M31) / 2, lerp(250, 220, u), -0.1 + 0.12 * u, 0.85)
+    cam = orbit_cam((MW0 + M31) / 2, lerp(380, 330, u), -0.1 + 0.12 * u, 0.85)
     img = velocity_scene(t, cam)
     toward = -M31 / np.linalg.norm(M31)
     side = vec(-toward[2], 0, toward[0])
@@ -675,7 +680,7 @@ def s27(t, u, d, D):
 # ---- p09 forecast ------------------------------------------------------------------------------------
 @shot("p09", 0, "model", "Forecast: van der Marel et al. 2012. Picture: simplified model", "descend from wide to close through the first pass", "approach and first pass near 4 billion years")
 def s28(t, u, d, D):
-    cam, F, p, c1, c2, g = sim_shot(t, u, "head", 1.2, 4.0, -0.3, 0.6, 1.2, 0.7, 640, 170, "mid", 48, 1.15)
+    cam, F, p, c1, c2, g = sim_shot(t, u, "head", 1.2, 4.0, -0.3, 0.6, 1.2, 0.7, 640, 170, "mid", 48, 1.15, 1.8, 1.3)
     img = F.hdr(1.3)
     counter(D, g, t)
     big(D, "first close pass: about 4 billion years", None, t - 2.0, 900, TEXT, 54)
@@ -751,7 +756,7 @@ def earth_scene(t, u, cam, sun_r, sun_col, D, earth=True):
     img = 1 - (1 - img) * (1 - F.hdr(1.0))
     E.sphere(img, cam, (-46, 8, 60), sun_r, AS["sun"], spin=t * 0.05, emissive=True, atmo=sun_col)
     if earth:
-        E.sphere(img, cam, (0, 0, 0), 5.0, AS["earth"], light=(-46, 8, 6), spin=2.0 + t * 0.06, atmo=(0.25, 0.5, 1.0))
+        E.sphere(img, cam, (0, 0, 0), 5.0, AS["earth"], light=(-1.0, 0.25, -0.3), spin=2.0 + t * 0.06, atmo=(0.25, 0.5, 1.0))
     return img
 
 
@@ -778,6 +783,7 @@ def s34(t, u, d, D):
     cam = E.Cam((0, 0, z), (0, 0, z + 10), 58)
     img = base(cam).hdr(1.0)
     plates = [("opo_today", "today"), ("opo_2", "about 2 billion years"), ("opo_375", "about 3.75 billion years"), ("opo_39", "about 3.9 billion years")]
+    nearest = None
     for i in range(3, -1, -1):
         zz = i * 17
         dist = zz - z
@@ -785,8 +791,10 @@ def s34(t, u, d, D):
             continue
         a = ss(dist, 2, 8) * (1.0 if i == 0 else 1 - ss(dist, 24, 34) * 0.85)
         q = photo(img, cam, plates[i][0], (0, 0.4, zz), 14, alpha=a)
-        if q is not None and dist < 24:
-            D.text((W / 2, 60), plates[i][1], 40, TEXT, a, "SG7", "ma")
+        if q is not None and dist < 24 and a > 0.3:
+            nearest = (plates[i][1], a)
+    if nearest:
+        D.text((W / 2, 60), nearest[0], 40, TEXT, nearest[1], "SG7", "ma")
     return img
 
 
@@ -808,9 +816,9 @@ def speed_chart(D, t, rows, x0=260, y0=330, title="Andromeda's sideways speed, c
 
 
 def dim_galaxy(t, u, gain=0.45):
-    cam = orbit_cam(M31, lerp(130, 105, u), 0.6 + 0.3 * u, 0.4)
+    cam = orbit_cam(M31, lerp(135, 95, u), 0.6 + 0.9 * u, 0.4)
     F = base(cam)
-    put_galaxy(F, "m31", M31 + vec(-20, 12, 0), 130, t, gain=gain)
+    put_galaxy(F, "m31", M31 + vec(-20, 12, 0), 130, t * 9, gain=gain * 1.25)
     return F.hdr(0.85)
 
 
@@ -825,7 +833,7 @@ def s35(t, u, d, D):
 @shot("p11", "and", "obs", "Companions: M33 (Triangulum) and the Large Magellanic Cloud. Not to scale", "wide arc revealing both companions", "each giant has a heavyweight companion")
 def s36(t, u, d, D):
     mid = (MW0 + M31) / 2
-    cam = orbit_cam(mid, lerp(250, 280, u), lerp(-0.3, 0.25, u), 0.55)
+    cam = orbit_cam(mid, lerp(370, 410, u), lerp(-0.3, 0.25, u), 0.55)
     m33, lmc = M31 + vec(20, -18, 55), MW0 + vec(-18, -30, 32)
     F = base(cam)
     put_galaxy(F, "mw", MW0, 220, t)
@@ -907,8 +915,8 @@ def s38(t, u, d, D):
 # ---- p13 coin toss -------------------------------------------------------------------------------------
 @shot("p13", 0, "model", "Sawala et al. 2025. Pictures: simplified model made for this film", "split screen: the two outcomes play side by side", "merge on the left, miss on the right")
 def s39(t, u, d, D):
-    camA, FA, *_ = sim_shot(t, u, "wide", 3.0, 9.0, 0.2, 0.6, 1.2, 1.0, 520, 420)
-    camB, FB, *_ = sim_shot(t, u, "miss", 3.0, 9.0, 0.0, 0.3, 1.2, 1.0, 900, 1000, "bary", 46, 1.6)
+    camA, FA, *_ = sim_shot(t, u, "wide", 3.0, 9.0, 0.2, 0.6, 1.2, 1.0, 520, 420, "mid", 46, 1.0, 2.5, 2.6)
+    camB, FB, *_ = sim_shot(t, u, "miss", 3.0, 9.0, 0.0, 0.3, 1.2, 1.0, 900, 1000, "mid", 46, 1.6, 8.0, 2.6)
     a, b = FA.hdr(1.35), FB.hdr(1.55)
     img = np.concatenate([a[:, W // 4:W // 4 + W // 2], b[:, W // 4:W // 4 + W // 2]], 1)
     D.line([(W / 2, 0), (W / 2, H)], TEXT, 2, 0.6, False)
@@ -1007,12 +1015,13 @@ def s45(t, u, d, D):
 # ---- p16 ------------------------------------------------------------------------------------------------
 @shot("p16", 0, "hypo", "If the DR4 central value is right. Simplified model made for this film", "very wide, slow rotation as they glide apart", "a fast sideways motion: no collision")
 def s46(t, u, d, D):
-    cam, F, p, c1, c2, g = sim_shot(t, u, "miss", 0.4, 8.5, -0.3, 0.3, 1.0, 1.2, 1150, 1500, "bary", 50, 2.2)
+    cam, F, p, c1, c2, g = sim_shot(t, u, "miss", 0.4, 8.5, -0.3, 0.3, 1.0, 1.2, 1000, 1500, "mid", 50, 2.0, 7.0, 1.35)
     s = SIM["miss"]
     k = max(2, int(g / S.SNAP))
     img = F.hdr(1.6)
     D.line3(cam, s["c1"][:k], CYAN, 3, 0.8)
     D.line3(cam, s["c2"][:k], AMBER, 3, 0.8)
+    D.text((W / 2, 60), "galaxies drawn enlarged so they can be seen", 22, DIM, ss(t, .5, 1.2), "JB7", "ma")
     label(D, cam, c1, "Milky Way", t - .5, CYAN, -60, -80, 30)
     label(D, cam, c2, "Andromeda", t - .5, AMBER, 60, -80, 30)
     big(D, "a merger almost ruled out", "if the measurement holds", t - 3.0, 880, TEXT, 60)
@@ -1037,18 +1046,17 @@ def s47(t, u, d, D):
 
 
 # ---- p17 caution ------------------------------------------------------------------------------------------
-@shot("p17", 0, "diag", "About 70 microarcseconds per year. Hair analogy: our arithmetic (0.08 mm seen from about 230 km)", "long pull along a 200 km sight line above the Earth", "a hair's width seen from more than 200 km")
+@shot("p17", 0, "diag", "About 70 microarcseconds per year. Hair analogy: our arithmetic (0.08 mm seen from about 230 km)", "long pull along a schematic 200 km sight line", "a hair's width seen from more than 200 km")
 def s48(t, u, d, D):
     cam = orbit_cam((0, 0, 0), lerp(16, 30, ss(u)), lerp(0.5, 1.0, u), 0.25, 46)
     img = base(cam).hdr(1.0)
-    E.sphere(img, cam, (0, -52, 0), 49, AS["earth"], light=(0.4, 0.8, 0.3), spin=4.0 + t * 0.01, atmo=(0.25, 0.5, 1.0))
     a_, b_ = vec(-9, 0.5, 0), vec(9, 0.5, 0)
     k = ss(t, 1.0, 4.0)
     D.line3(cam, np.stack([a_, lerp(a_, b_, k)]), TEXT, 2, 0.8)
     x, y, _ = cam.project(np.stack([a_, b_]))
     D.dot((x[0], y[0]), 10, CYAN)
     D.line([(x[1], y[1] - 46), (x[1] + 5, y[1] + 46)], AMBER, 2, ss(t, 3.0, 3.6))
-    label(D, cam, b_, "one human hair", t - 3.4, AMBER, 40, -110, 36)
+    label(D, cam, b_, "one human hair", t - 3.4, AMBER, -40, -110, 36)
     label(D, cam, a_, "you", t - 1.0, CYAN, -40, -110, 36)
     D.text((W / 2, 250), "more than 200 km", 80, TEXT, ss(t, 2.0, 2.8), "SG7", "ma")
     big(D, "70 millionths of an arcsecond per year", "shift of one hair-width per year", t - d * 0.55, 880, TEXT, 52)
@@ -1059,7 +1067,7 @@ def s48(t, u, d, D):
 def s49(t, u, d, D):
     img = dim_galaxy(t, u, 0.3)
     ox, oy, sc = 900, 300, 8.0
-    D.rect([430, 130, 1490, 960], "#04060d", 0.8 * ss(t, 0, .5), 18)
+    D.panel([430, 130, 1490, 960], "#04060d", 0.8 * ss(t, 0, .5), 18)
     D.text((W / 2, 160), "Andromeda's drift on the sky, by star sample", 36, TEXT, ss(t, 0, .5), "SG7", "ma")
     D.line([(ox - 260, oy), (ox + 460, oy)], DIM, 2, .8, False)
     D.line([(ox, oy - 60), (ox, oy + 600)], DIM, 2, .8, False)
@@ -1116,8 +1124,8 @@ def s51(t, u, d, D):
 def s52(t, u, d, D):
     mid = (MW0 + M31) / 2
     k = ss(u)
-    cam = orbit_cam(MW0 * (1 - k) + mid * k, lerp(26, 285, k), lerp(1.3, 0.05, u), lerp(0.3, 0.4, u))
-    img = present(t, u, cam, lerp(30, 220, k)).hdr(1.15)
+    cam = orbit_cam(MW0 * (1 - k) + mid * k, lerp(26, 400, k), lerp(1.3, 0.05, u), lerp(0.3, 0.4, u))
+    img = present(t, u, cam, lerp(30, 320, k)).hdr(1.15)
     big(D, "We do not know.", None, t - d * 0.35, 870, TEXT, 84)
     return img
 
@@ -1140,8 +1148,8 @@ def s53(t, u, d, D):
 @shot("p19", "out", "obs", "", "settle on the two galaxies and hold a slow orbit; end card", "the real collision or miss is under way now")
 def s54(t, u, d, D):
     mid = (MW0 + M31) / 2
-    cam = orbit_cam(mid, lerp(250, 300, ss(u)), lerp(0.05, 0.4, u), lerp(0.35, 0.22, u))
-    img = present(t, u, cam, 225).hdr(1.15)
+    cam = orbit_cam(mid, lerp(370, 430, ss(u)), lerp(0.05, 0.4, u), lerp(0.35, 0.22, u))
+    img = present(t, u, cam, 320).hdr(1.15)
     end = d - 8.0
     big(D, "one hair's width at a time", None, t - 2.0, 870, TEXT, 64, out=end if end > 3 else None)
     a = ss(t, end, end + 0.8)
@@ -1191,6 +1199,7 @@ def schedule():
 
 
 XF = 0.45   # cross-dissolve seconds
+PUSH = {"S08", "S26", "S35", "S38", "S44", "S45", "S47", "S49", "S50", "S51"}
 SCHED = []
 
 
@@ -1198,7 +1207,13 @@ def render_shot(s, T):
     d = s["t1"] - s["t0"]
     t = T - s["t0"]
     D = E.Draw()
-    img = s["fn"](t, min(1.0, max(0.0, t / d)), d, D)
+    u = min(1.0, max(0.0, t / d))
+    img = s["fn"](t, u, d, D)
+    if s["id"] in PUSH:
+        img = D.composite(img.astype(np.float32))
+        z = 1.0 + min(0.14, 0.011 * d) * u
+        img = cv2.warpAffine(img, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR)
+        D = E.Draw()
     chip(D, s["status"], t, s["source"])
     return D.composite(img)
 
@@ -1274,7 +1289,7 @@ def thumb(assets, out):
     put_galaxy(F, "mw", vec(-46, -14, -26), 120, scale=1.55, gain=1.9, n=420000, incl=-0.55, node=0.5)
     put_galaxy(F, "m31", vec(52, 8, 28), 120, scale=1.45, gain=2.0, n=420000, incl=-0.95, node=-0.6)
     D = E.Draw()
-    pa = cam.project(np.float32([[66, 34, 28], [28, 42, 0], [-20, 36, -30], [-66, 24, -52]]))
+    pa = cam.project(np.float32([[60, 34, 28], [28, 42, 0], [-8, 38, -22], [-38, 26, -36]]))
     pts = np.stack([pa[0], pa[1]], 1)
     curve = []
     for s in np.linspace(0, 1, 60):
