@@ -1,5 +1,4 @@
 name: preview-low
-# The full Gray Matter long-form at a smaller size, for the owner to watch. Uploads nothing to YouTube.
 on:
   push:
     branches: [seven/e8-hp]
@@ -8,13 +7,14 @@ permissions: { contents: read, actions: read }
 jobs:
   low:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy: { matrix: { n: [hidden-past, gray-matter] } }
     steps:
       - uses: actions/download-artifact@v4
-        with: { name: lf-lf-sample-ait-deliverables, run-id: "52983273803", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
+        with: { name: "lf-short-${{ matrix.n }}-deliverables", run-id: "52998865408", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
       - run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           f=$(find in -name '*.mp4' -printf '%s %p\n' | sort -n | tail -1 | cut -d' ' -f2-); mkdir out
-          ffmpeg -v error -i "$f" -vf scale=540:-2 -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -c:a aac -b:a 80k -movflags +faststart out/ai-tested-short-new.mp4
+          ffmpeg -v error -i "$f" -vf scale=540:-2 -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "out/${{ matrix.n }}-new.mp4"
       - uses: actions/upload-artifact@v4
-        with: { name: gm-full-low, path: out, retention-days: 3 }
+        with: { name: "new-${{ matrix.n }}", path: out, retention-days: 3 }
