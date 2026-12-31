@@ -16,14 +16,7 @@ jobs:
           import re
           from playwright.sync_api import sync_playwright
           D="https://thewaltdisneycompany.com/news/"
-          pages=[D+"marvel-studios-debuts-trailers-for-black-panther-wakanda-forever-and-she-hulk-attorney-at-law-alongside-major-announcements-at-san-diego-comic-con-2022/",
-            D+"marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
-            D+"avengers-doomsday-record-box-office-opening/",
-            "https://www.newschannel10.com/2023/12/18/actor-jonathan-majors-found-guilty-assaulting-his-former-girlfriend-car-new-york/",
-            "https://www.gamesradar.com/entertainment/superhero-movies/marvel-boss-kevin-feige-reveals-discussions-were-had-with-robert-downey-jr-about-doctor-doom-even-before-ant-man-3-we-had-started-to-realize-that-kang-wasnt-big-enough",
-            "https://www.marvel.com/comics/issue/12894/fantastic_four_1961_5",
-            "https://www.marvel.com/comics/issue/13438/fantastic_four_1961_5",
-            "https://www.comics.org/issue/17720/"]
+          pages=["https://www.marvel.com/comics/issue/13255/fantastic_four_1961_5","https://www.marvel.com/articles/comics/who-is-doctor-doom-the-official-marvel-guide"]
           with sync_playwright() as p:
               b=p.chromium.launch()
               for u in pages:
