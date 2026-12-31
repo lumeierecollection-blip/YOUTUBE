@@ -1,0 +1,192 @@
+name: lf-shared
+# Reusable long-form pipeline: narration (cached per paragraph) -> prep -> chunked frame render -> mix, assemble, QA, thumbnail.
+# Called by each channel's own .github/workflows/lf-<slug>.yml (see longform/shared/README.md). Uploads nothing to YouTube.
+on:
+  workflow_call:
+    inputs:
+      job: { type: string, required: true, description: "repo path of job.json" }
+      sparse: { type: string, default: "", description: "extra folders the job needs, one per line (cone mode)" }
+      mode: { type: string, default: "full", description: "tts (narration only) | full" }
+      test: { type: boolean, default: false, description: "short test render: no 8 minute minimum" }
+      max_parallel: { type: number, default: 3 }
+      tools_ref: { type: string, default: "longform/shared" }
+permissions:
+  contents: read
+env:
+  PYTHONUNBUFFERED: "1"
+  T: _shared/longform/shared/tools
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    outputs:
+      chunks: ${{ steps.plan.outputs.chunks }}
+      id: ${{ steps.meta.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            src/utils
+            platform/longform/v2/audio
+            ${{ inputs.sparse }}
+      - name: Check out the job folder
+        env: { JOB: "${{ inputs.job }}" }
+        run: git sparse-checkout add "$(dirname "$JOB")"
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.tools_ref }}", path: _shared, filter: "blob:none", sparse-checkout: "longform/shared\nsrc/utils\nqc" }
+      - id: meta
+        env: { JOB: "${{ inputs.job }}" }
+        run: echo "id=$(jq -r .id "$JOB")" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          pip install -q -r _shared/longform/shared/requirements.txt
+      - uses: actions/cache/restore@v4
+        with: { path: tts-cache, key: "lf-tts-${{ steps.meta.outputs.id }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "lf-tts-${{ steps.meta.outputs.id }}-" }
+      - name: Narration (per paragraph, cached)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          JOB: ${{ inputs.job }}
+        run: python $T/tts_chunks.py "$JOB" --cache tts-cache --out work/narration
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('tts-cache/**') != ''
+        with: { path: tts-cache, key: "lf-tts-${{ steps.meta.outputs.id }}-${{ github.run_id }}-${{ github.run_attempt }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "lf-${{ steps.meta.outputs.id }}-tts-cache", path: tts-cache, retention-days: 14, if-no-files-found: ignore, overwrite: true }
+      - name: Job prepare hook (assets)
+        if: inputs.mode != 'tts'
+        env: { JOB: "${{ inputs.job }}" }
+        run: |
+          B="$(dirname "$JOB")/$(jq -r '.build_dir // "build"' "$JOB")"; mkdir -p "$B"; echo "B=$B" >> "$GITHUB_ENV"
+          CMD=$(jq -r '.prepare // empty' "$JOB")
+          if [ -n "$CMD" ]; then LF_TIMING="$PWD/work/narration/timing.json" LF_BUILD="$PWD/$B" bash -euo pipefail -c "$CMD"; fi
+      - id: plan
+        if: inputs.mode != 'tts'
+        env: { JOB: "${{ inputs.job }}" }
+        run: |
+          python $T/plan.py "$JOB" work/narration/timing.json > work/plan.json
+          jq -r '"frames: \(.frames), chunks: \(.chunks|length)"' work/plan.json
+          echo "chunks=$(jq -c .chunks work/plan.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: "lf-${{ steps.meta.outputs.id }}-narration", path: work/narration, retention-days: 14, overwrite: true }
+      - uses: actions/upload-artifact@v4
+        if: inputs.mode != 'tts'
+        with: { name: "lf-${{ steps.meta.outputs.id }}-build", path: "${{ env.B }}", retention-days: 3, if-no-files-found: ignore, overwrite: true }
+
+  render:
+    needs: prep
+    if: inputs.mode != 'tts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ inputs.max_parallel }}
+      matrix: { chunk: "${{ fromJSON(needs.prep.outputs.chunks) }}" }
+    steps:
+      - uses: actions/cache/restore@v4
+        id: done
+        with: { path: out, key: "lf-chunk-${{ matrix.chunk.key }}" }
+      - uses: actions/checkout@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            src/utils
+            platform/longform/v2/audio
+            ${{ inputs.sparse }}
+      - if: steps.done.outputs.cache-hit != 'true'
+        env: { JOB: "${{ inputs.job }}" }
+        run: git sparse-checkout add "$(dirname "$JOB")"; echo "B=$(dirname "$JOB")/$(jq -r '.build_dir // "build"' "$JOB")" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with: { ref: "${{ inputs.tools_ref }}", path: _shared, filter: "blob:none", sparse-checkout: "longform/shared\nsrc/utils\nqc" }
+      - uses: actions/setup-python@v5
+        if: steps.done.outputs.cache-hit != 'true'
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with: { name: "lf-${{ needs.prep.outputs.id }}-narration", path: work/narration }
+      - uses: actions/download-artifact@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with: { name: "lf-${{ needs.prep.outputs.id }}-build", path: "${{ env.B }}" }
+      - name: Install
+        if: steps.done.outputs.cache-hit != 'true'
+        env: { JOB: "${{ inputs.job }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu fonts-noto-core >/dev/null
+          pip install -q -r _shared/longform/shared/requirements.txt
+          TYPE=$(jq -r .engine.type "$JOB")
+          if [ "$TYPE" = html ]; then python -m playwright install --with-deps chromium >/dev/null; fi
+          if [ "$TYPE" = remotion ]; then git sparse-checkout add src/skills/remotion-render; npm ci --no-audit --no-fund; fi
+          CMD=$(jq -r '.setup // empty' "$JOB"); if [ -n "$CMD" ]; then bash -euo pipefail -c "$CMD"; fi
+      - name: Render chunk ${{ matrix.chunk.n }} (frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }})
+        if: steps.done.outputs.cache-hit != 'true'
+        env: { JOB: "${{ inputs.job }}" }
+        run: python $T/render.py "$JOB" work/narration/timing.json --start ${{ matrix.chunk.start }} --end ${{ matrix.chunk.end }} --out out/chunk-${{ matrix.chunk.n }}.mp4
+      - uses: actions/cache/save@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with: { path: out, key: "lf-chunk-${{ matrix.chunk.key }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: "lf-${{ needs.prep.outputs.id }}-chunk-${{ matrix.chunk.n }}", path: out, retention-days: 3, overwrite: true }
+
+  final:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            src/utils
+            platform/longform/v2/audio
+            ${{ inputs.sparse }}
+      - env: { JOB: "${{ inputs.job }}" }
+        run: git sparse-checkout add "$(dirname "$JOB")"; echo "B=$(dirname "$JOB")/$(jq -r '.build_dir // "build"' "$JOB")" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.tools_ref }}", path: _shared, filter: "blob:none", sparse-checkout: "longform/shared\nsrc/utils\nqc" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install
+        env: { JOB: "${{ inputs.job }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu fonts-noto-core >/dev/null
+          pip install -q -r _shared/longform/shared/requirements.txt
+          if [ "$(jq -r '.thumbnail.page // empty' "$JOB")" != "" ]; then python -m playwright install --with-deps chromium >/dev/null; fi
+      - uses: actions/download-artifact@v4
+        with: { name: "lf-${{ needs.prep.outputs.id }}-narration", path: work/narration }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: "lf-${{ needs.prep.outputs.id }}-build", path: "${{ env.B }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "lf-${{ needs.prep.outputs.id }}-chunk-*", path: work/chunks }
+      - name: Mix stems
+        env: { JOB: "${{ inputs.job }}" }
+        run: python $T/mix.py "$JOB" work/narration/timing.json work/narration/voice.wav work/audio
+      - name: Assemble, thumbnail, QA
+        env: { JOB: "${{ inputs.job }}", ID: "${{ needs.prep.outputs.id }}", TEST: "${{ inputs.test }}" }
+        run: |
+          mkdir -p deliver
+          python $T/assemble.py "$JOB" work/narration/timing.json work/chunks work/audio/mix.wav "deliver/$ID.mp4"
+          python $T/thumbnail.py "$JOB" work/narration/timing.json "deliver/$ID.mp4" deliver/thumbnail.jpg
+          cp work/narration/{timing.json,narration.srt,tts-report.json} work/audio/audio-report.json deliver/
+          FLAG=""; [ "$TEST" = true ] && FLAG=--test
+          set +e; python $T/qa.py "deliver/$ID.mp4" deliver/qa --job "$JOB" --timing work/narration/timing.json $FLAG; rc=$?; set -e
+          echo "QA_RC=$rc" >> "$GITHUB_ENV"
+          { echo "### $ID"; cat deliver/render-report.json; jq -r '.gates[]|"- \(if .pass then "PASS" else "FAIL" end) \(.gate): \(.value)"' deliver/qa/qa.json; } >> "$GITHUB_STEP_SUMMARY"
+          cat deliver/render-report.json
+      - uses: actions/upload-artifact@v4
+        with: { name: "lf-${{ needs.prep.outputs.id }}-deliverables", path: deliver, retention-days: 14, overwrite: true }
+      - uses: actions/upload-artifact@v4
+        with: { name: "lf-${{ needs.prep.outputs.id }}-stems", path: work/audio, retention-days: 14, overwrite: true }
+      - name: QA verdict
+        run: exit $QA_RC

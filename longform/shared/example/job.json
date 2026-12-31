@@ -1,0 +1,22 @@
+{
+  "id": "lf-shared-test",
+  "channel": "shared-test",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "chunk_frames": 240,
+  "narration": "narration.txt",
+  "voice": { "name": "Charon", "style": "Read as a calm, curious science documentary narrator." },
+  "engine": { "type": "html", "page": "scene/index.html", "workers": 2 },
+  "audio": {
+    "target_lufs": -17,
+    "bed_db_under_voice": 9,
+    "music": [{ "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_HEART.mp3", "offset": 100, "credit": "Heart of Nowhere, Kevin MacLeod, CC BY 3.0" }],
+    "sfx": [
+      { "at": "start+0.1", "synth": "impact", "why": "opening frame" },
+      { "at": "chapter:1-0.8", "synth": "whoosh", "why": "camera travels to the second part" },
+      { "at": "word:older", "synth": "ping", "gain_db": -8, "why": "word highlight" }
+    ]
+  },
+  "thumbnail": { "frame": "p1+1.0" }
+}

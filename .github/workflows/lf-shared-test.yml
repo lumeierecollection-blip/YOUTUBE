@@ -1,0 +1,15 @@
+name: lf-shared-test
+on:
+  push:
+    branches: [longform/shared]
+    paths: ['.github/workflows/lf-shared*.yml', 'longform/shared/tools/**', 'longform/shared/runtime/**', 'longform/shared/example/**', 'longform/shared/requirements.txt']
+permissions:
+  contents: read
+concurrency: { group: lf-shared-test, cancel-in-progress: true }
+jobs:
+  test:
+    uses: ./.github/workflows/lf-shared.yml
+    secrets: inherit
+    with:
+      job: longform/shared/example/job.json
+      test: true
