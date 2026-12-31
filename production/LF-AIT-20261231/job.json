@@ -1,0 +1,19 @@
+{
+  "id": "lf-ai-tested",
+  "channel": "ai-tested",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "chunk_frames": 1500,
+  "lead_s": 0.3,
+  "tail_s": 2.0,
+  "narration": "narration.txt",
+  "voice": {
+    "name": "Iapetus",
+    "style": "Read as a measured, clear business documentary narrator. Plain and confident, unhurried, never salesy.",
+    "say": { "115.8": "115 point 8", "65.3": "65 point 3", "122.7": "122 point 7", "22.3": "22 point 3", "65.5": "65 point 5", "12.7": "12 point 7", "1.5": "1 point 5", "24.4": "24 point 4", "8.1": "8 point 1", "33.4": "33 point 4" },
+    "gap_s": 0.55,
+    "chapter_gap_s": 1.2
+  },
+  "engine": { "type": "html", "page": "scene/index.html", "workers": 2 }
+}
