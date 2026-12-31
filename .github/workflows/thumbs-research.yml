@@ -1,0 +1,24 @@
+name: thumbs-research
+# Reference thumbnails and free-licence assets for the thumbnail experiment. Uploads nothing to YouTube.
+on:
+  push:
+    branches: [thumbs/experiment]
+    paths: ['thumbs/research.py', '.github/workflows/thumbs-research.yml']
+permissions: { contents: read }
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q requests pillow
+      - run: python thumbs/research.py out
+        env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: refs, path: out/refs, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: assets, path: out/assets, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: asset-sheets, path: "out/asset-sheet-*.jpg", retention-days: 14 }
