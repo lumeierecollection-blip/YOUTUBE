@@ -1,0 +1,91 @@
+[
+ {
+  "id": "bodyparts3d-meshes",
+  "source_url": "https://github.com/Kevin-Mattheus-Moerman/BodyParts3D",
+  "licence": "CC BY 4.0",
+  "creator": "The Database Center for Life Science",
+  "used_in": [
+   "all 3D shots",
+   "thumbnail"
+  ],
+  "attribution": "BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International"
+ },
+ {
+  "id": "music-deliberate",
+  "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deliberate%20Thought.mp3",
+  "licence": "CC BY 4.0",
+  "creator": "Kevin MacLeod",
+  "used_in": [
+   "chapters 1-4"
+  ],
+  "attribution": "\"Deliberate Thought\" Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ {
+  "id": "music-mystery",
+  "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery.mp3",
+  "licence": "CC BY 4.0",
+  "creator": "Kevin MacLeod",
+  "used_in": [
+   "chapters 5-8"
+  ],
+  "attribution": "\"Comfortable Mystery\" Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ {
+  "id": "music-echoes",
+  "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Echoes%20of%20Time%20v2.mp3",
+  "licence": "CC BY 4.0",
+  "creator": "Kevin MacLeod",
+  "used_in": [
+   "chapters 9-11"
+  ],
+  "attribution": "\"Echoes of Time v2\" Kevin MacLeod (incompetech.com), CC BY 4.0"
+ },
+ {
+  "id": "font-dmsans",
+  "source_url": "https://fonts.google.com/specimen/DM+Sans",
+  "licence": "OFL 1.1",
+  "creator": "DM Sans authors",
+  "used_in": [
+   "overlays",
+   "thumbnail"
+  ]
+ },
+ {
+  "id": "font-jetbrains",
+  "source_url": "https://www.jetbrains.com/lp/mono/",
+  "licence": "OFL 1.1",
+  "creator": "JetBrains",
+  "used_in": [
+   "overlays",
+   "thumbnail"
+  ]
+ },
+ {
+  "id": "narration",
+  "source_url": "Gemini TTS gemini-3.8-flash-tts, voice Rasalgethi",
+  "licence": "Generated speech (Google Gemini API terms)",
+  "creator": "generated",
+  "used_in": [
+   "narration"
+  ],
+  "attribution": "Neural text to speech; never presented as a human recording"
+ },
+ {
+  "id": "sfx",
+  "source_url": "longform/shared/tools/mix.py synth",
+  "licence": "own synthesis",
+  "creator": "this project",
+  "used_in": [
+   "sfx stem"
+  ]
+ },
+ {
+  "id": "own-geometry",
+  "source_url": "longform/gray-matter/",
+  "licence": "own work",
+  "creator": "this project",
+  "used_in": [
+   "nerves, markers, tube, bag, particles, charts"
+  ]
+ }
+]

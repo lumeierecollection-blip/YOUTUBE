@@ -1,0 +1,48 @@
+# Gray Matter long-form: cheap check frames (no full render). Change production/LF-GM-20261231/stills.json to run.
+name: lf-gray-matter-stills
+on:
+  push:
+    branches: [longform/gray-matter]
+    paths: ['production/LF-GM-20261231/stills.json', '.github/workflows/lf-gray-matter-stills.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency: { group: lf-gray-matter-stills, cancel-in-progress: true }
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            longform/gray-matter
+            production/LF-GM-20261231
+            src/skills/remotion-render/public/fonts
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: cfg
+        run: |
+          F=production/LF-GM-20261231/stills.json
+          echo "run=$(jq -r .run $F)" >> "$GITHUB_OUTPUT"
+          echo "at=$(jq -r '.at // empty' $F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: lf-lf-gray-matter-narration, path: work/narration, run-id: "${{ steps.cfg.outputs.run }}", github-token: "${{ github.token }}" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1 libgl1-mesa-dri ffmpeg >/dev/null
+          pip install -q numpy moderngl skia-python fast-simplification fonttools brotli
+      - uses: actions/cache@v4
+        with: { path: build, key: "lf-gm-build-${{ hashFiles('longform/gray-matter/prep.py') }}" }
+        id: b
+      - if: steps.b.outputs.cache-hit != 'true'
+        run: python longform/gray-matter/prep.py build --no-music
+      - env: { AT: "${{ steps.cfg.outputs.at }}" }
+        run: |
+          python longform/gray-matter/render.py --build build --thumb out/thumb.png
+          T=work/narration/timing.json; if [ ! -f $T ]; then mkdir -p work/narration; python longform/gray-matter/fake_timing.py production/LF-GM-20261231/narration.txt $T; echo "ESTIMATED TIMING"; fi
+          python longform/gray-matter/render.py --build build --timing work/narration/timing.json --stills out ${AT:+--at $AT}
+          cp work/narration/*.json build/anatomy-manifest.json out/
+      - uses: actions/upload-artifact@v4
+        with: { name: lf-gm-stills, path: out, retention-days: 14 }

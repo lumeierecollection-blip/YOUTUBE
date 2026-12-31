@@ -1,6 +1,171 @@
 {
-  "id": "lf-gray-matter", "channel": "gray-matter",
-  "fps": 30, "width": 1920, "height": 1080, "chunk_frames": 1500, "lead_s": 0.6, "tail_s": 4.0,
-  "narration": "narration.txt",
-  "voice": { "name": "Rasalgethi", "style": "", "model": "gemini-3.8-flash-tts", "gap_s": 0.7, "chapter_gap_s": 1.6 }
+ "id": "lf-gray-matter",
+ "channel": "gray-matter",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "chunk_frames": 1500,
+ "lead_s": 0.6,
+ "tail_s": 4,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Rasalgethi",
+  "style": "",
+  "model": "gemini-3.8-flash-tts",
+  "gap_s": 0.7,
+  "chapter_gap_s": 1.6
+ },
+ "engine": {
+  "type": "cmd",
+  "command": "python {repo}/longform/gray-matter/render.py --build {jobdir}/build --timing {timing} --start {start} --end {end} --fps {fps} --out {out}"
+ },
+ "prepare": "sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1 libgl1-mesa-dri >/dev/null && pip install -q moderngl skia-python fast-simplification fonttools brotli && python longform/gray-matter/prep.py \"$LF_BUILD\" && python longform/gray-matter/render.py --build \"$LF_BUILD\" --thumb \"$LF_BUILD/thumb.png\"",
+ "setup": "sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1 libgl1-mesa-dri >/dev/null && pip install -q moderngl skia-python",
+ "hash_paths": [
+  "repo:longform/gray-matter"
+ ],
+ "audio": {
+  "target_lufs": -17,
+  "bed_db_under_voice": 9,
+  "duck_db": 2.5,
+  "music": [
+   {
+    "file": "build/music_deliberate.mp3",
+    "from": "start",
+    "to": "chapter:4",
+    "credit": "Kevin MacLeod (incompetech.com), CC BY 4.0: Deliberate Thought"
+   },
+   {
+    "file": "build/music_mystery.mp3",
+    "from": "chapter:4",
+    "to": "chapter:8",
+    "credit": "Kevin MacLeod (incompetech.com), CC BY 4.0: Comfortable Mystery"
+   },
+   {
+    "file": "build/music_echoes.mp3",
+    "from": "chapter:8",
+    "to": "end",
+    "credit": "Kevin MacLeod (incompetech.com), CC BY 4.0: Echoes of Time v2"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "word:back+0.3",
+    "synth": "boom",
+    "gain_db": -2,
+    "why": "first involuntary diaphragm jolt: the body takes the decision back"
+   },
+   {
+    "at": "chapter:1-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:2-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:3-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:4-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:5-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:6-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:7-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:8-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:9-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "chapter:10-0.55",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "camera moves to the next structure"
+   },
+   {
+    "at": "word:clusters",
+    "synth": "ping",
+    "gain_db": -13,
+    "why": "carotid body marker lights"
+   },
+   {
+    "at": "word:jerks",
+    "synth": "tick",
+    "gain_db": -5,
+    "why": "involuntary breathing movement"
+   },
+   {
+    "at": "word:jerks+1.8",
+    "synth": "tick",
+    "gain_db": -5,
+    "why": "involuntary breathing movement"
+   },
+   {
+    "at": "word:give-2.2",
+    "synth": "riser",
+    "gain_db": -13,
+    "why": "struggle phase builds to the breakpoint"
+   },
+   {
+    "at": "word:give+0.4",
+    "synth": "whoosh",
+    "gain_db": -6,
+    "why": "air finally moves"
+   },
+   {
+    "at": "word:curare",
+    "synth": "ping",
+    "gain_db": -15,
+    "why": "muscles turn grey"
+   },
+   {
+    "at": "word:shrank",
+    "synth": "ping",
+    "gain_db": -15,
+    "why": "spleen volume bar"
+   },
+   {
+    "at": "word:jolt",
+    "synth": "rumble",
+    "gain_db": -12,
+    "why": "final diaphragm jolt"
+   }
+  ]
+ },
+ "thumbnail": {
+  "image": "build/thumb.png"
+ }
 }
