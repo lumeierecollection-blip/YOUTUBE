@@ -1,0 +1,13 @@
+name: daily-find
+on: { push: { branches: [daily/e8-system], paths: [platform/daily/rl/find.py, .github/workflows/daily-find.yml] } }
+permissions: { contents: read }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/daily }
+      - uses: actions/checkout@v4
+        with: { ref: seven/e8-rl, path: e8, sparse-checkout: platform/seven/hf-library/tools }
+      - run: mkdir -p platform/seven/hf-library && cp -r e8/platform/seven/hf-library/tools platform/seven/hf-library/ && python3 platform/daily/rl/find.py

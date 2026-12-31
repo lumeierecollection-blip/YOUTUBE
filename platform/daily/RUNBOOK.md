@@ -51,3 +51,8 @@ State lives on branch `daily/data` (check it out as `../data`). `P="node platfor
 
 ## Report after each cycle
 Per channel, one line: ready, incomplete (why) or failed (why). Then anything only the owner can do.
+
+## Looking at frames (owner approved public stills, 31 December)
+Run artifacts cannot be downloaded from a session. List the films in `platform/daily/review.json` as {name, run_id, artifact, video} and
+push: `daily-review` saves `<name>/sheet.jpg` (one frame a second) and six larger frames to branch `daily/review`. Stills only.
+`git fetch origin daily/review && git archive FETCH_HEAD <name> | tar -x -C /tmp`, then open the pictures. This is how step 8 is done.
