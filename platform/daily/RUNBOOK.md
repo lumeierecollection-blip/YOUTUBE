@@ -36,9 +36,10 @@ State lives on branch `daily/data` (check it out as `../data`). `P="node platfor
    files (script, sources, asset list, scene plan, cue words; new scene code only where the story needs it), keeping palette, type, camera
    language, captions, emotional arc and sound recipe. Read the film's code first. Sound skills: `sfx-sourcing`, `src/skills/music-sourcing`,
    `rival-lines-audio` (Rival Lines: no music, no ambience). Commit; the channel's own workflow renders. Voice: see `channels.json`.
-   - Rival Lines: the topic is data (`platform/daily/rl/topics/giroud/`: topic.json, script.json, moves.json, assets.json). The template drew
-     all 34 compared moments the same as the approved film. `daily-rl` is that comparison; for a new topic, take its render and mix steps
-     into a workflow on the production branch and add the voice step from `seven/e8-rl`'s `e8-rl.yml`. This has not been run yet.
+   - Rival Lines is data only (proven 31 December, RL-20261231-2): copy `platform/daily/rl/topics/debruyne/` (topic, script, moves, assets),
+     point `platform/daily/rl/make.json` at it and push; `daily-rl-make` voices, checks every claim against the match log, renders and QCs.
+     Research helpers: edit `rl/find.py` (match log) and `rl/queries.json` (Commons photos, sheet on branch `daily/review`). Cut the hero
+     and rival from action photos; set `face` from the first stills; keep camera keys holding each move. New topic each time.
    - TLC's render downloads assets from a numbered run: run its fetch first and point the render at that run.
 8. qa: `.opencode/skills/video-review`, `mograph-critic`. Look at real frames from the run. A green workflow is not a passed video.
    Write `record.scores` (the eleven categories) and `record.critical`, then `$P gate ../data <ID>`. Fix and re-render, or leave it incomplete.
