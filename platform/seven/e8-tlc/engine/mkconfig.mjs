@@ -1,7 +1,7 @@
 // node mkconfig.mjs : writes config.json (boxes are in 1200-px look-copy pixels, see build.py)
 import fs from 'fs';
 const cuts={
- car:['modelt_sheet',[712,180,903,381]], car_side:['modelt_sheet',[303,180,658,381]], wreck:['accident1922',[362,240,872,740]],
+ car:['hikers',[207,411,374,628]], car_side:['car1925',[576,562,828,663]], wreck:['accident1922',[362,240,872,740]],
  victim:['state_n',[993,755,1064,920]],
  m_man2:['market1906a',[598,580,672,732]],
  m_man4:['market1906a',[124,574,198,721]], m_wom2:['market1906a',[243,578,322,716]],
@@ -29,6 +29,6 @@ const config={blur:4,fill:{m_man2:[[.37,.06,.54,.16]]},solid:['car','car_side','
   camkeys:[[0,4.5,-7,0,1.2,-24,54,0],[0,13,-7,0,0,-23,52,.012],[.5,17,-10,0,0,-24,50,.02],[0,20.5,-12,0,0,-24.4,50,0],[0,9,-8,0,.5,-26,54,0],[.3,2.2,-6,-.2,1.5,-20,58,-.03]]},
  la:{cam:{W:1144,H:669,px:572,py:317,f:1000,h:14,ox:0,oz:40},box:{L:-34,R:34,near:-6,far:150,top:60,roof:false},
   bars:{n:7,w:.75,d:6,x:0,z:-20,gap:1.35,kerb:6},
-  cars:[{n:'car_side',h:2.1,x0:-13,z:-25,v:6.5,d:.55,flip:true},{n:'car_side',h:2.1,x0:14,z:-30,v:-5.5,d:.9},{n:'car_side',h:2.1,x0:-17,z:-15.5,v:5,d:1.5,flip:true}]},
+  cars:[{n:'car_side',h:2.1,x0:-13,z:-25,v:6.5,d:.55},{n:'car_side',h:2.1,x0:14,z:-30,v:-5.5,d:.9,flip:true},{n:'car_side',h:2.1,x0:-17,z:-15.5,v:5,d:1.5}]},
  walkers:['m_man2','m_man4','m_wom2','victim','cop','boy1','boy3','trike1','tot']};
 fs.writeFileSync(new URL('config.json',import.meta.url),JSON.stringify(config,null,1));
