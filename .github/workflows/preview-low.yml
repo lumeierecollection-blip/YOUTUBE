@@ -11,9 +11,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/download-artifact@v4
-        with: { name: hp-film, run-id: 52860046847, github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
+        with: { name: dl-film, run-id: 52856466430, github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
       - run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
-          mkdir out; ffmpeg -v error -i in/hp.mp4 -vf scale=540:960 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out/hidden-past-low.mp4
+          mkdir out; ffmpeg -v error -i in/dl.mp4 -vf scale=540:960 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out/dopamine-loop-low.mp4
       - uses: actions/upload-artifact@v4
         with: { name: preview-low, path: out, retention-days: 3 }
