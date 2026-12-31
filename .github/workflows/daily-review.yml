@@ -1,0 +1,35 @@
+name: daily-review
+# Still-frame sheets of rendered films, saved to branch daily/review so the orchestrator can look at them (owner approved 31 December,
+# knowing the repo is public). Stills only: never video or audio. Request: platform/daily/review.json = [{name, run_id, artifact, video}].
+on:
+  push:
+    branches: [daily/e8-system]
+    paths: [platform/daily/review.json]
+permissions: { contents: write, actions: read }
+concurrency: { group: daily-review, cancel-in-progress: false }
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/daily }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name daily-bot && git config user.email daily-bot@users.noreply.github.com
+          if git fetch -q --depth=1 origin daily/review 2>/dev/null; then git worktree add -q ../rev FETCH_HEAD
+          else git worktree add -q --orphan -b daily-review-new ../rev; fi
+          jq -c '.[]' platform/daily/review.json | while read -r r; do
+            n=$(jq -r .name <<<"$r"); [[ "$n" =~ ^[A-Za-z0-9-]+$ ]] || exit 1
+            rm -rf a ../rev/$n; mkdir -p a ../rev/$n
+            gh run download "$(jq -r .run_id <<<"$r")" -R "$GITHUB_REPOSITORY" -n "$(jq -r .artifact <<<"$r")" -D a
+            v="a/$(jq -r .video <<<"$r")"
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$v")
+            # one frame a second, 8 per row; then six larger frames for checking text and faces
+            rows=$(python3 -c "import math;print(math.ceil(math.ceil($d)/8))")
+            ffmpeg -v error -i "$v" -vf "fps=1,scale=240:-2,tile=8x$rows" -frames:v 1 -q:v 5 ../rev/$n/sheet.jpg
+            for i in 0 1 2 3 4 5; do t=$(python3 -c "print(round($d*($i+0.08)/6,2))"); ffmpeg -v error -ss $t -i "$v" -frames:v 1 -vf scale=540:-2 -q:v 5 ../rev/$n/frame-$i.jpg; done
+            echo "$n: sheet saved"
+          done
+          cd ../rev && git add --sparse -A && { git diff --cached --quiet || { git commit -qm "review stills [skip ci]" && git push -q origin HEAD:refs/heads/daily/review; }; }
