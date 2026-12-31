@@ -1,0 +1,54 @@
+name: daily-lessons
+# Per channel: the three latest PUBLISHED Shorts -> derived lessons on branch daily/data. No metric is logged, uploaded or committed.
+on:
+  push:
+    branches: [daily/e8-system]
+    paths: [platform/daily/analytics.mjs, platform/daily/lessons.mjs, platform/daily/run-lessons.json, .github/workflows/daily-lessons.yml]
+permissions: { contents: write }
+concurrency: { group: daily-data, cancel-in-progress: false }
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/daily }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node --test platform/daily/test/*.test.mjs
+      - name: Data branch
+        run: |
+          git config user.name daily-bot && git config user.email daily-bot@users.noreply.github.com
+          if git fetch -q --depth=1 origin daily/data 2>/dev/null; then git worktree add -q ../data FETCH_HEAD
+          else git worktree add -q --orphan -b daily-data-new ../data; fi
+      - env:
+          HP_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          HP_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          HP_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+          AIT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+          AIT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+          AIT_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          TLC_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          TLC_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          TLC_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+          RL_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          RL_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          RL_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+          RSF_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+          RSF_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+          RSF_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+          DL_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+          DL_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+          DL_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+          GM_ID: ${{ secrets.GREY_MATTER_ID }}
+          GM_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+          GM_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+          MVL_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+          MVL_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+          MVL_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+        run: node platform/daily/analytics.mjs ../data/lessons
+      - name: Keep the lessons
+        working-directory: ${{ github.workspace }}/../data
+        run: |
+          git add lessons && git commit -qm "lessons $(date -u +%F) [skip ci]" || exit 0
+          git push -q origin HEAD:refs/heads/daily/data

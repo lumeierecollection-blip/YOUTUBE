@@ -1,0 +1,10 @@
+{
+ "HP":  { "name": "Hidden Past",     "youtube": "Hidden Past",     "slot": "01", "branch": "seven/e8-hp",  "dir": "production/e8-hp",    "voice": "Charon",     "music": "documentary tension", "render": "standard", "upload": "ask" },
+ "AIT": { "name": "AI Tested",       "youtube": "AI Tested",       "slot": "02", "branch": "seven/e8-ait", "dir": "platform/seven/e8-ait", "voice": "Charon",   "music": "restrained tech journalism", "render": "standard", "upload": "ask" },
+ "TLC": { "name": "The Last Clause", "youtube": "The Last Clause", "slot": "03", "branch": "seven/e8-tlc", "dir": "platform/seven/e8-tlc", "voice": "Charon",   "music": "cinematic, unsettling, investigative", "render": "standard", "upload": "held" },
+ "RL":  { "name": "Rival Lines",     "youtube": "Rival lines",     "slot": "04", "branch": "seven/e8-rl",  "dir": "platform/seven/e8-rl",  "voice": "Charon",   "music": null, "render": "standard", "upload": "ask" },
+ "RSF": { "name": "Red Space Facts", "youtube": "Red Space Facts", "slot": "05", "branch": "seven/e8-rsf", "dir": "production/e8-rsf",   "voice": "Charon",     "music": "cinematic immersive", "render": "prerender", "upload": "ask" },
+ "DL":  { "name": "Dopamine Loop",   "youtube": "Dopamine Loop",   "slot": "06", "branch": "seven/e8-dl",  "dir": "platform/seven/e8-dl",  "voice": "Sulafat",  "music": "intimate, slightly dark", "render": "prerender", "upload": "ask" },
+ "GM":  { "name": "Gray Matter",     "youtube": "The Grey Matter", "slot": "08", "branch": "seven/e8-gm",  "dir": "platform/seven/e8-gm",  "voice": "Rasalgethi", "music": "subtle scientific", "render": "prerender", "upload": "ask" },
+ "MVL": { "name": "Marvel",          "youtube": "betrayed",        "slot": "54", "branch": "seven/e8-mvl", "dir": "platform/e8/mvl",       "voice": "Charon",   "music": "cinematic dramatic", "render": "standard", "upload": "ask" }
+}
