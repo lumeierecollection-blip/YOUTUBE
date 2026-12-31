@@ -45,7 +45,7 @@ const cutMat=(map,o={})=>new T.ShaderMaterial({transparent:true,side:T.DoubleSid
   vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`uniform sampler2D map;uniform vec3 tint;uniform float red,op,dark,shade,blur,color;uniform vec2 px;varying vec2 v;
   void main(){vec4 c=texture2D(map,v,blur);if(c.a<.04)discard;if(shade>.5){gl_FragColor=vec4(.03,.03,.05,c.a*op);return;}
-  float g=dot(c.rgb,vec3(.299,.587,.114));vec3 k=mix(mix(vec3(.05,.055,.07),vec3(.965,.925,.85),g),c.rgb,color);k=mix(k,mix(vec3(.16,.0,.01),vec3(.93,.13,.13),g),red);gl_FragColor=vec4(k*tint*(1.-dark),c.a*op);}`});
+  float g=dot(c.rgb,vec3(.299,.587,.114));vec3 k=mix(mix(vec3(.05,.055,.07),vec3(.965,.925,.85),g),c.rgb,color);k=mix(k,mix(vec3(.6,.03,.05),vec3(1.,.3,.26),g),red);gl_FragColor=vec4(k*tint*(1.-dark),c.a*op);}`});
 // Paper cut-out standing on the road at (x,z), `ht` metres tall, foot at its bottom edge. Its shadow is the same shape laid on the ground.
 export function cutout(map,ht,o={}){
   const a=map.image.width/map.image.height,g=new T.Group(),G=new T.PlaneGeometry(ht*a,ht);G.translate((o.ax??0)*ht*a,ht/2,0);

@@ -68,5 +68,15 @@ jobs:
             ffmpeg -v error -f concat -safe 0 -i film/list.txt -c copy film/video.mp4
             python platform/seven/e8-tlc/mix.py assets film
           fi
+      - name: small review images
+        run: |
+          mkdir -p review
+          if [ -f film/contact.jpg ]; then
+            cp film/contact.jpg film/measured.json review/
+            for f in film/keys/*.jpg; do ffmpeg -v error -i "$f" -vf scale=540:-1 -q:v 4 "review/$(basename "$f")"; done
+          else cp film/sheet-*.jpg review/; fi
+          du -sh review
+      - uses: actions/upload-artifact@v4
+        with: { name: tlc-review, path: review, retention-days: 30 }
       - uses: actions/upload-artifact@v4
         with: { name: tlc-film, path: film, retention-days: 90, compression-level: 0 }

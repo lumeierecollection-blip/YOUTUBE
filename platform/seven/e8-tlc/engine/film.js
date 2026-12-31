@@ -27,7 +27,7 @@ function paperTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c
 function grainFill(x,w,h,base){x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<w*h/160;i++){x.fillStyle=`rgba(60,45,25,${.02+rnd()*.05})`;x.fillRect(rnd()*w,rnd()*h,1+rnd()*3,1)}}
 // ---------- scene 1: State Street, Chicago (c.1910), the film as a screen in the road
 const Z1=-32;let S1={},S2={},S3={};
-function buildS1(){const s=new T.Scene();s.background=new T.Color('#d9d0bf');scenes.s1=s;const st=CFG.state;
+function buildS1(){const s=new T.Scene();s.background=new T.Color('#e6dfce');scenes.s1=s;const st=CFG.state;
   S1.st=photoStreet(P.state,st.cam,st.box,{con:1.15,bri:.04,fog:'#d9d0bf',fd:[45,260]});s.add(S1.st);
   S1.scr=screen();S1.scr.position.z=Z1;s.add(S1.scr);
   S1.folk=CFG.crowd1.map(c=>{const g=cutout(P[c.n],c.h);g.position.set(c.x,0,c.z);g.c=c;if(c.flip)g.scale.x=-1;s.add(g);return g});
@@ -36,15 +36,18 @@ function buildS1(){const s=new T.Scene();s.background=new T.Color('#d9d0bf');sce
 function posS1(t){
   for(const g of S1.folk){const c=g.c,dt=t-5;g.position.x=c.x+(c.vx||0)*dt;g.position.y=Math.abs(Math.sin(t*5+c.x*3))*(c.vx?.05:.0);g.rotation.z=Math.sin(t*5+c.x*3)*(c.vx?.025:.008);
     const run=seg(t,K.killing-.6,K.killing+.5);g.position.x+=Math.sign(c.x||1)*run*run*5.5;g.visible=t<K.killing+.6}
-  const c=S1.car,tHit=K.three+.05,z0=Z1+.4;c.visible=t>K.then+.15;
-  const zz=t<tHit?lerp(z0,-13.6,Math.pow(seg(t,K.then+.15,tHit),1.25)):t<K.foot+.1?lerp(-13.6,-10.2,seg(t,tHit,K.foot+.1)):lerp(-10.2,1.5,ei(seg(t,K.foot+.1,K.cinci-.02)));
+  // three of the four turn red one by one while the car waits behind them; only then does it drive through
+  const c=S1.car,tHit=K.three+.05,tGo=K.foot+.4,z0=Z1+.4;c.visible=t>K.then+.15;
+  const zz=t<tHit?lerp(z0,-17.6,eo(seg(t,K.then+.15,tHit))):t<tGo?lerp(-17.6,-16.6,seg(t,tHit,tGo)):lerp(-16.6,1.5,Math.pow(seg(t,tGo,K.cinci-.02),2));
   c.position.set(lerp(-.6,.15,seg(t,K.then,K.cinci)),Math.abs(wob(t,1,9))*.05,zz);c.rotation.z=wob(t,2,6)*.012;
-  S1.car2.visible=t>K.killing;S1.car2.position.set(5.2,Math.abs(wob(t,4,9))*.05,lerp(-60,-15,seg(t,K.killing,K.cinci)));
-  S1.four.forEach((g,i)=>{g.visible=t>K.then-.3;const up=eo(seg(t,K.then-.3+i*.06,K.then+.1+i*.06));g.position.y=(up-1)*.0;g.scale.y=Math.max(.001,up);
-    const hit=[tHit+.0,tHit+.17,tHit+.34,1e9][g.c.o];const k=seg(t,hit,hit+.42);const a=k<=0?0:k<.75?ei(k/.75)*1.5:1.5-.09*Math.sin((k-.75)/.25*Math.PI);
-    g.rotation.x=-a;g.rotation.z=(g.c.o-1)*.22*Math.min(1,a);g.position.x=g.c.x+(g.c.dx||0)*eo(seg(t,hit,hit+.5));g.mat.red.value=seg(t,hit,hit+.12);if(g.s)g.s.visible=a<.2;
-    if(g.c.o===3)g.position.x=g.c.x+1.1*eo(seg(t,tHit-.2,tHit+.4))});
+  S1.car2.visible=t>K.killing&&t<K.three-.2;S1.car2.position.set(5.2,Math.abs(wob(t,4,9))*.05,lerp(-60,-15,seg(t,K.killing,K.cinci)));
+  S1.four.forEach((g,i)=>{g.visible=t>K.then-.3;const up=eo(seg(t,K.then-.3+i*.06,K.then+.1+i*.06));
+    const hit=g.c.o<3?tHit+g.c.o*.2:1e9,fall=g.c.o<3?tGo+.14+g.c.o*.07:1e9;const k=seg(t,fall,fall+.34);const a=ei(k)*1.5;
+    const pop=Math.sin(seg(t,hit,hit+.24)*Math.PI)*.1;g.scale.y=Math.max(.001,up*(1+pop));
+    g.rotation.x=-a;g.rotation.z=(g.c.o-1)*.22*Math.min(1,a);g.position.x=g.c.x+(g.c.dx||0)*eo(seg(t,fall,fall+.5));g.mat.red.value=seg(t,hit,hit+.1);if(g.s)g.s.visible=a<.2;
+    if(g.c.o===3)g.position.x=g.c.x+.5*eo(seg(t,tGo,tGo+.4))});
 }
+
 // ---------- scene 2: Fountain Square, Cincinnati: one slip of paper per signature
 const NS=42000;
 function buildS2(){const s=new T.Scene();s.background=new T.Color('#c9c0af');scenes.s2=s;const c=CFG.fountain;
@@ -104,7 +107,7 @@ function posS3(t){const B=CFG.la.bars;S3.bars.forEach((m,i)=>{const mid=(B.n-1)/
 const crop=()=>CFG.film.crop;                                 // centre of the vertical crop on the screen, metres from its middle
 function camera(t){const [cx,cy,lx,ly]=crop(),yS=.35+SH/2;let k;
   if(t<K.cinci){scenes.now='s1';const z=Z1+FILL,j=K.jay1;
-    k=spline([[0,cx,yS,z,cx,yS,Z1,50,0],[.7,cx,yS,z-.15,cx,yS,Z1,50,0],[j-.05,cx+lx*.55,yS+ly*.55,z-1.4,cx+lx*.75,yS+ly*.75,Z1,50,0],[j+.35,cx+lx,yS+ly,z-2.9,cx+lx,yS+ly,Z1,50,-.012],[2.4,cx+lx,yS+ly,z-3.05,cx+lx,yS+ly,Z1,50,-.012],[3.2,cx*.6,yS-.1,z+1.2,cx*.5,yS-.1,Z1,51,0],[4.1,-.5,3.5,Z1+17,-.1,3.4,Z1,54,.004],[5.1,.9,2.7,-6.5,.1,3.3,Z1,57,.006],[6.3,1.5,2.15,-4.2,-.2,3.0,Z1,58,0],[K.then,.9,1.75,-3.9,-.1,2.55,Z1,58,-.006],[K.three,-.5,1.35,-4.4,.0,1.55,-24,56,-.014],[K.foot,-.75,1.25,-4.9,.05,1.35,-24,54,-.02],[K.cinci,-.2,1.2,-3.6,.1,1.2,-24,54,0]],t);
+    k=spline([[0,cx,yS,z,cx,yS,Z1,50,0],[.7,cx,yS,z-.15,cx,yS,Z1,50,0],[j-.05,cx+lx*.55,yS+ly*.55,z-.9,cx+lx*.75,yS+ly*.75,Z1,50,0],[j+.35,cx+lx,yS+ly,z-1.7,cx+lx,yS+ly,Z1,50,-.012],[2.4,cx+lx,yS+ly,z-1.85,cx+lx,yS+ly,Z1,50,-.012],[3.2,cx*.6,yS-.1,z+1.2,cx*.5,yS-.1,Z1,51,0],[4.1,-.5,3.5,Z1+17,-.1,3.4,Z1,54,.004],[5.1,.9,2.7,-6.5,.1,3.3,Z1,57,.006],[6.3,1.5,2.15,-4.2,-.2,3.0,Z1,58,0],[K.then,.9,1.75,-3.9,-.1,2.55,Z1,58,-.006],[K.three,-.5,1.35,-4.4,.0,1.55,-24,56,-.014],[K.foot,-.75,1.25,-4.9,.05,1.35,-24,54,-.02],[K.cinci,-.2,1.2,-3.6,.1,1.2,-24,54,0]],t);
   }else if(t<S3cut()){scenes.now='s2';const c=CFG.fountain.camkeys,G=CFG.fountain.glyph;
     k=spline([[K.cinci,...c[0]],[K.cinci+1.25,...c[1]],[K.cap,...c[2]],[K.t25+.5,...c[3]],[K.wins,...c[4]],[K.wins+.9,...c[5]],[K.dont-.1,-.9,1.35,-6.6,-1.2,1.35,-14,50,.01],[K.dont+.7,-1.5,1.15,-7.2,-1.45,1.3,-14,48,.004],[K.rename,-1.2,1.25,-7.4,-1.2,1.35,-14,48,0],[K.victim,1.75,1.5,-8.3,2.4,1.32,-14,46,-.008],[K.jay,2.15,1.5,-8.5,2.72,1.36,-12,46,-.01],[K.fool-.2,2.0,1.4,-8.35,3.1,1.62,-14,50,-.004],[K.fool+.35,1.8,1.35,-8.1,3.35,1.75,-14,52,0],[K.so,2.2,1.42,-8.6,2.95,1.5,-12.6,48,0],[K.jw+.25,2.72,1.36,-9.75,2.75,1.3,-12,46,.01],[K.jw+.55,2.75,1.33,-10.1,2.75,1.28,-12,46,.004],[S3cut(),2.75,1.44,-11.36,2.75,1.44,-12,46,0]],t);
   }else{scenes.now='s3';const b=CFG.la.bars,c0=S3cut();const m=S3.bars[(b.n-1)/2|0].position.x;
@@ -112,12 +115,12 @@ function camera(t){const [cx,cy,lx,ly]=crop(),yS=.35+SH/2;let k;
   let [x,y,z,tx,ty,tz,fov,roll]=k;const sh=shake(t);cam.position.set(x+wob(t,1,.5)*.03+sh[0],y+wob(t,2,.5)*.025+sh[1],z);if(t<.2||t>DUR-.25){cam.position.set(x,y,z)}
   cam.fov=fov;cam.near=.03;cam.updateProjectionMatrix();cam.up.set(0,1,0);cam.lookAt(tx+sh[0]*.5,ty+sh[1]*.5,tz);cam.rotateZ(roll);cam.updateMatrixWorld();}
 const S3cut=()=>K.by-.12;
-function shake(t){let a=0;const hit=(T0,A,d)=>{const u=t-T0;if(u>0&&u<d*3)a+=A*Math.exp(-u/d)};hit(K.three+.05,.09,.12);hit(K.three+.22,.07,.12);hit(K.three+.39,.07,.12);hit(K.foot+.5,.05,.3);hit(K.wins,.22,.16);hit(K.jw,.03,.08);S3.bars?.forEach((_,i)=>hit(K.by+.05+i*.11,.05,.05));return[a*Math.sin(t*97),a*Math.cos(t*83)]}
+function shake(t){let a=0;const hit=(T0,A,d)=>{const u=t-T0;if(u>0&&u<d*3)a+=A*Math.exp(-u/d)};hit(K.three+.05,.05,.1);hit(K.three+.25,.05,.1);hit(K.three+.45,.05,.1);hit(K.foot+.6,.1,.2);hit(K.wins,.22,.16);hit(K.jw,.03,.08);S3.bars?.forEach((_,i)=>hit(K.by+.05+i*.11,.05,.05));return[a*Math.sin(t*97),a*Math.cos(t*83)]}
 // ---------- overlay
 const V=new T.Vector3();const proj=(x,y,z)=>{V.set(x,y,z).project(cam);return[(V.x*.5+.5)*W,(.5-V.y*.5)*H,V.z]};
 function rings(t){if(t>5.0)return;const fw=CFG.film.w,fh=CFG.film.h;const fr=filmFrame(t);for(const r of CFG.film.rings){const k=eo(seg(t,r.t0,r.t0+.28)),o=1-seg(t,r.t1,r.t1+.2);if(k<=0||o<=0)continue;
    const p=r.p;let i=0;while(i<p.length-2&&fr>p[i+1][0])i++;const u=clamp((fr-p[i][0])/(p[i+1][0]-p[i][0]),-.3,1.3);const px=lerp(p[i][1],p[i+1][1],u),py=lerp(p[i][2],p[i+1][2],u),ht=lerp(p[i][3],p[i+1][3],u);
-   const w=(q,v)=>proj((q/fw-.5)*SW,.35+(1-v/fh)*SH,Z1);const a=w(px,py-ht*.55),b=w(px,py+ht*.55);const cy=(a[1]+b[1])/2,ry=Math.abs(b[1]-a[1])/2*1.08,rx=ry*.52;if(ry>900)continue;
+   const w=(q,v)=>proj((q/fw-.5)*SW,.35+(1-v/fh)*SH,Z1);const a=w(px,py-ht*.55),b=w(px,py+ht*.55);const cy=(a[1]+b[1])/2,ry=Math.abs(b[1]-a[1])/2*.96,rx=ry*.43;if(ry>900)continue;
    X.save();X.globalAlpha=o;X.strokeStyle=YEL;X.lineCap='round';X.lineWidth=clamp(ry*.07,4,13);X.beginPath();for(let j=0;j<=44*k;j++){const an=-2.2+j/44*6.75,wv=1+.035*Math.sin(j*.9+r.t0*9)+j*.0012;const xx=a[0]+Math.cos(an)*rx*wv,yy=cy+Math.sin(an)*ry*wv;j?X.lineTo(xx,yy):X.moveTo(xx,yy)}X.stroke();
    X.restore()}}
 function label(txt,x,y,t,t0,t1,o={}){const a=eo(seg(t,t0,t0+.25)),b=1-seg(t,t1,t1+.18);if(a<=0||b<=0)return;X.save();X.globalAlpha=b;const fs=o.fs||38;X.font=`${fs}px ${o.f||'PM'}`;const w=X.measureText(txt).width+fs*1.1,h=fs*1.62;X.translate(x,y);X.beginPath();X.rect(-4,-h,(w+8)*a,h*2);X.clip();X.fillStyle=o.bg||INK;X.fillRect(0,-h/2,w,h);X.fillStyle=o.fg||PAPER;X.textBaseline='middle';X.fillText(txt,fs*.55,fs*.05);X.restore();}
