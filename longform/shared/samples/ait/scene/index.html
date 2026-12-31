@@ -76,7 +76,7 @@ async function draw(t) {
     text("The chip seller", 56, 1430, 76, "#fff", 800); text("guarantees the buyer", 56, 1525, 76, "#35d0ba", 800);
     source("Jensen Huang, Nvidia chief executive. Photo: Wikimedia Commons");
   } else if (i === 2) {                             // the site, with who does what marked on it
-    const at = photo(img.construction || img.hall, [0.35, 0.55, 1.05], [0.62, 0.52, 1.4], u, 0.22);
+    const at = photo(img.hall || img.racks, [0.35, 0.55, 1.05], [0.62, 0.52, 1.4], u, 0.22);
     shade(1100, 1920, 0.85);
     pin(at(0.56, 0.56), "SB Energy", "builds and owns it", span(u, 0.25, 0.4), false);
     pin(at(0.66, 0.6), "OpenAI", "leases it for 20 years", span(u, 0.55, 0.7), true);
@@ -97,9 +97,9 @@ async function draw(t) {
     text("Colette Kress, Nvidia finance chief", 56, 1570, 36, "#ffd27a", 700);
     source("NVIDIA earnings call transcript, 26 August 2026");
   } else {
-    photo(img.hall || img.construction, [0.5, 0.5, 1.25], [0.5, 0.46, 1.02], u, 0.3); shade(1100, 1920, 0.85);
+    photo(img.racks || img.hall, [0.5, 0.5, 1.25], [0.5, 0.46, 1.02], u, 0.3); shade(1100, 1920, 0.85);
     text("A customer,", W / 2, 1420, 84, "#fff", 800, "center"); text("or a loan?", W / 2, 1520, 84, "#35d0ba", 800, "center");
-    source("Illustrative data hall, Wikimedia Commons");
+    source("Illustrative server racks, Wikimedia Commons");
   }
   captions(t);
 }

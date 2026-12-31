@@ -15,7 +15,7 @@ for p in B.glob("clip.mp4.raw*"): p.unlink()
 prov = [rec]
 pinned = json.load(open(HERE / "assets-pinned.json"))
 import time
-for key in ("nvidia_hq", "huang", "hall", "construction"):
+for key in ("nvidia_hq", "huang", "hall", "racks"):
     title = pinned.get(key)
     def lookup():   # the pinned picture first; search is a fallback and may be refused when the service is busy
         try:
@@ -24,7 +24,7 @@ for key in ("nvidia_hq", "huang", "hall", "construction"):
         except Exception as e: print("lookup failed", title, e)
         try:
             for x in F.info(search=F.QUERIES[key], width=1920, limit=20):
-                if F.OK_LIC.match(x["licence"] or "") and (x["w"] or 0) >= 2000: yield x
+                if key != "racks" and key != "hall" and F.OK_LIC.match(x["licence"] or "") and (x["w"] or 0) >= 2000: yield x
         except Exception as e: print("search failed", key, e)
     c = lookup()
     import itertools
@@ -38,7 +38,7 @@ for key in ("nvidia_hq", "huang", "hall", "construction"):
         break
     else: print("no picture for", key)
 have = {p.stem for p in (B / "img").glob("*.jpg")}
-if "nvidia_hq" not in have or not have & {"construction", "hall"}: raise SystemExit(f"essential pictures missing: have {have}")
+if "nvidia_hq" not in have or not have & {"racks", "hall"}: raise SystemExit(f"essential pictures missing: have {have}")
 F.PAGES = [p for p in F.PAGES if p[0] in ("blog", "pr_ohio")]
 F.TRANSCRIPT = (F.TRANSCRIPT[0], {"labs": "are growing faster than"})
 docs = F.captures(B / "doc")
