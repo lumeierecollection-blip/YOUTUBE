@@ -334,7 +334,7 @@
      {
       "type": "text",
       "text": "now guarantees\nOpenAI's payments",
-      "y": -330,
+      "y": -210,
       "z": 120,
       "size": 56,
       "style": "plate",
@@ -415,17 +415,10 @@
         "color": "#e5e7eb"
        },
        {
-        "lon": -84.51,
-        "lat": 39.12,
-        "text": "Cincinnati",
-        "size": 44,
-        "color": "#e5e7eb"
-       },
-       {
         "lon": -83,
         "lat": 39.06,
-        "text": "SB Energy builds and owns it",
-        "size": 46,
+        "text": "SB Energy\nbuilds and owns it",
+        "size": 38,
         "style": "tag",
         "fill": "#2dd4bf",
         "dy": -200,
@@ -526,12 +519,12 @@
      {
       "at": "word:hundred",
       "pos": [
-       500,
-       -800,
+       850,
+       -850,
        2500
       ],
       "look": [
-       600,
+       900,
        80,
        0
       ]
@@ -659,7 +652,7 @@
         "lat": 33,
         "text": "rent",
         "size": 54,
-        "dy": -110,
+        "dy": 110,
         "z": 90,
         "appear": "word:rent+0.8"
        }
@@ -670,7 +663,7 @@
       "to": 105,
       "prefix": "$",
       "suffix": "B",
-      "x": 1100,
+      "x": 800,
       "y": 420,
       "z": 140,
       "size": 170,
