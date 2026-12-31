@@ -28,7 +28,7 @@ function draw(t) {
     g.font = "46px DejaVu Sans, sans-serif"; g.textAlign = "left";
     const ws = T.words.filter((w) => w.start >= s.start - 0.01 && w.end <= s.end + 0.01);
     const lines = [[]]; let wd = 0;
-    for (const w of ws) { const m = g.measureText(w.text + " ").width; if (wd + m > 1500) { lines.push([]); wd = 0; } lines[lines.length - 1].push([w, m]); wd += m; }
+    for (const w of ws) { const m = g.measureText(w.text + " ").width; if (wd + m > 1700) { lines.push([]); wd = 0; } lines[lines.length - 1].push([w, m]); wd += m; }
     lines.forEach((l, li) => { let x = 960 - l.reduce((a, b) => a + b[1], 0) / 2; for (const [w, m] of l) { g.fillStyle = w.start <= t ? "#fff" : "rgba(255,255,255,.35)"; g.fillText(w.text, x, 940 + li * 62 - (lines.length - 1) * 62); x += m; } });
   }
 }

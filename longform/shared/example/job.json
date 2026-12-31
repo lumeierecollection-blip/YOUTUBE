@@ -15,8 +15,11 @@
     "sfx": [
       { "at": "start+0.1", "synth": "impact", "why": "opening frame" },
       { "at": "chapter:1-0.8", "synth": "whoosh", "why": "camera travels to the second part" },
-      { "at": "word:older", "synth": "ping", "gain_db": -8, "why": "word highlight" }
+      { "at": "word:older", "synth": "ping", "gain_db": -8, "why": "word highlight" },
+      { "at": "p1", "file": "repo:platform/longform/v2/audio/sfx/SFX_PAPER.mp3", "gain_db": -8, "why": "file-based effect" }
     ]
   },
-  "thumbnail": { "frame": "p1+1.0" }
+  "prepare": "echo '{\"ok\":true}' > \"$LF_BUILD/prepared.json\"",
+  "setup": "test -f longform/shared/example/build/prepared.json",
+  "thumbnail": { "page": "thumb.html" }
 }
