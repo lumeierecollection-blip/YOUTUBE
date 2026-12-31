@@ -28,7 +28,7 @@ function grainFill(x,w,h,base){x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;
 // ---------- scene 1: State Street, Chicago (c.1910), the film as a screen in the road
 const Z1=-32;let S1={},S2={},S3={};
 function buildS1(){const s=new T.Scene();s.background=new T.Color('#e6dfce');scenes.s1=s;const st=CFG.state;
-  S1.st=photoStreet(P.state,st.cam,st.box,{con:1.15,bri:.04,fog:'#d9d0bf',fd:[45,260]});s.add(S1.st);
+  S1.st=photoStreet(P.state,st.cam,st.box,{con:1.15,bri:.04,fog:'#d9d0bf',fd:[45,260],road:.55});s.add(S1.st);
   S1.scr=screen();S1.scr.position.z=Z1;s.add(S1.scr);
   S1.folk=CFG.crowd1.map(c=>{const g=cutout(P[c.n],c.h);g.position.set(c.x,0,c.z);g.c=c;if(c.flip)g.scale.x=-1;s.add(g);return g});
   S1.four=CFG.four.map((c,i)=>{const g=cutout(P[c.n],c.h);g.position.set(c.x,0,-13.5-(i%2)*.25);if(c.flip)g.scale.x=-1;g.c=c;s.add(g);return g});
@@ -70,7 +70,7 @@ function buildS2(){const s=new T.Scene();s.background=new T.Color('#c9c0af');sce
   S2.car=cutout(P.car,2.15);s.add(S2.car);
   S2.wreck=cutout(P.wreck,2.55);S2.wreck.position.set(-1.55,0,-12.5);s.add(S2.wreck);
   S2.man=cutout(P.victim,1.82);S2.man.position.set(2.75,0,-11.6);s.add(S2.man);
-  S2.toon=board(P.cartoon,5.2,{lift:1.1});S2.toon.position.set(6.3,0,-19);S2.toon.rotation.y=-.18;s.add(S2.toon);
+  S2.toon=board(P.cartoon,5.2,{lift:1.1});S2.toon.position.set(5.85,0,-19);S2.toon.rotation.y=-.18;s.add(S2.toon);
   // the tag
   S2.tagT=paperTex(1200,760,()=>{});S2.tag=new T.Group();const m=new T.Mesh(new T.PlaneGeometry(1.2,.76),new T.MeshBasicMaterial({map:S2.tagT,transparent:true,side:T.DoubleSide}));m.position.y=-1.5;S2.tag.add(m);
   for(const k of[-.32,.32]){const l=new T.Mesh(new T.BoxGeometry(.012,1.2,.012),new T.MeshBasicMaterial({color:'#e9dfc8'}));l.position.set(k*.55,-.62,0);l.rotation.z=-k*.95;S2.tag.add(l)}
@@ -78,7 +78,7 @@ function buildS2(){const s=new T.Scene();s.background=new T.Color('#c9c0af');sce
 let tagState=-1;
 function drawTag(n,k){const key=n*1000+Math.round(k*60);if(key===tagState)return;tagState=key;S2.tagT.redraw((x,w,h)=>{x.save();x.beginPath();x.moveTo(90,8);x.lineTo(w-90,8);x.lineTo(w-8,90);x.lineTo(w-8,h-8);x.lineTo(8,h-8);x.lineTo(8,90);x.closePath();x.clip();x.fillStyle='#f1e8d6';x.fillRect(0,0,w,h);
    x.fillStyle='rgba(90,70,40,.10)';for(let i=0;i<14;i++)x.fillRect(0,40+i*52,w,2);x.fillStyle='#14161c';x.beginPath();x.arc(w*.35,58,20,0,7);x.arc(w*.65,58,20,0,7);x.fill();
-   x.textAlign='center';x.textBaseline='middle';if(n>=1){x.fillStyle='#14161c';if(n===1){x.font='430px AB';x.fillText('JAY',w/2,h*.55)}else{x.font='330px AB';x.fillText('JAY',w/2,h*.36);x.save();x.translate(w/2,h*.755);const s=lerp(1.9,1,eo(k));x.scale(s,s);x.globalAlpha=clamp(k*3);x.fillStyle='#d3141d';x.font='252px AB';x.fillText('WALKER',0,0);x.restore()}}
+   x.textAlign='center';x.textBaseline='middle';if(n>=1){x.fillStyle='#14161c';if(n===1){x.font='430px AB';x.fillText('JAY',w/2,h*.55)}else{x.font='330px AB';x.fillText('JAY',w/2,h*.36);x.save();x.translate(w/2,h*.755);const s=lerp(1.35,1,eo(k));x.scale(s,s);x.globalAlpha=clamp(k*3);x.fillStyle='#d3141d';x.font='252px AB';x.fillText('WALKER',0,0);x.restore()}}
    x.strokeStyle='#14161c';x.lineWidth=14;x.strokeRect(34,110,w-68,h-146);x.restore()})}
 function posS2(t){const G=CFG.fountain.glyph,u=S2.m.uniforms;u.t.value=t;u.t0.value=K.cinci+.15;u.t1.value=K.t25+.45;
   const hit=K.wins-.02,zs=G.z-G.d/2-2,v=30;u.hit.value=hit;u.v.value=v;u.z0.value=zs;
@@ -109,7 +109,7 @@ function camera(t){const [cx,cy,lx,ly]=crop(),yS=.35+SH/2;let k;
   if(t<K.cinci){scenes.now='s1';const z=Z1+FILL,j=K.jay1;
     k=spline([[0,cx,yS,z,cx,yS,Z1,50,0],[.7,cx,yS,z-.15,cx,yS,Z1,50,0],[j-.05,cx+lx*.55,yS+ly*.55,z-.9,cx+lx*.75,yS+ly*.75,Z1,50,0],[j+.35,cx+lx,yS+ly,z-1.7,cx+lx,yS+ly,Z1,50,-.012],[2.4,cx+lx,yS+ly,z-1.85,cx+lx,yS+ly,Z1,50,-.012],[3.2,cx*.6,yS-.1,z+1.2,cx*.5,yS-.1,Z1,51,0],[4.1,-.5,3.5,Z1+17,-.1,3.4,Z1,54,.004],[5.1,.9,2.7,-6.5,.1,3.3,Z1,57,.006],[6.3,1.5,2.15,-4.2,-.2,3.0,Z1,58,0],[K.then,.9,1.75,-3.9,-.1,2.55,Z1,58,-.006],[K.three,-.5,1.35,-4.4,.0,1.55,-24,56,-.014],[K.foot,-.75,1.25,-4.9,.05,1.35,-24,54,-.02],[K.cinci,-.2,1.2,-3.6,.1,1.2,-24,54,0]],t);
   }else if(t<S3cut()){scenes.now='s2';const c=CFG.fountain.camkeys,G=CFG.fountain.glyph;
-    k=spline([[K.cinci,...c[0]],[K.cinci+1.25,...c[1]],[K.cap,...c[2]],[K.t25+.5,...c[3]],[K.wins,...c[4]],[K.wins+.9,...c[5]],[K.dont-.1,-.9,1.35,-6.6,-1.2,1.35,-14,50,.01],[K.dont+.7,-1.5,1.15,-7.2,-1.45,1.3,-14,48,.004],[K.rename,-1.2,1.25,-7.4,-1.2,1.35,-14,48,0],[K.victim,1.75,1.5,-8.3,2.4,1.32,-14,46,-.008],[K.jay,2.15,1.5,-8.5,2.72,1.36,-12,46,-.01],[K.fool-.2,2.0,1.4,-8.35,3.1,1.62,-14,50,-.004],[K.fool+.35,1.8,1.35,-8.1,3.35,1.75,-14,52,0],[K.so,2.2,1.42,-8.6,2.95,1.5,-12.6,48,0],[K.jw+.25,2.72,1.36,-9.75,2.75,1.3,-12,46,.01],[K.jw+.55,2.75,1.33,-10.1,2.75,1.28,-12,46,.004],[S3cut(),2.75,1.44,-11.36,2.75,1.44,-12,46,0]],t);
+    k=spline([[K.cinci,...c[0]],[K.cinci+1.25,...c[1]],[K.cap,...c[2]],[K.t25+.5,...c[3]],[K.wins,...c[4]],[K.wins+.9,...c[5]],[K.dont-.1,-.9,1.35,-6.6,-1.2,1.35,-14,50,.01],[K.dont+.7,-1.5,1.15,-7.2,-1.45,1.3,-14,48,.004],[K.rename,-1.2,1.25,-7.4,-1.2,1.35,-14,48,0],[K.victim,1.75,1.5,-8.3,2.4,1.32,-14,46,-.008],[K.jay,2.15,1.5,-8.5,2.72,1.36,-12,46,-.01],[K.fool-.2,2.0,1.4,-8.35,3.1,1.62,-14,50,-.004],[K.fool+.35,1.8,1.35,-8.1,3.35,1.75,-14,52,0],[K.so,2.2,1.42,-8.6,2.95,1.5,-12.6,48,0],[K.jw+.25,2.74,1.34,-8.3,2.75,1.3,-12,46,.01],[K.jw+.55,2.75,1.31,-8.45,2.75,1.26,-12,46,.004],[S3cut(),2.75,1.3,-9.4,2.75,1.26,-12,46,0]],t);
   }else{scenes.now='s3';const b=CFG.la.bars,c0=S3cut();const m=S3.bars[(b.n-1)/2|0].position.x;
     k=spline([[c0,m,.5,b.z+.05,m,.02,b.z-.02,46,0],[c0+.28,m,3.2,b.z+3.0,m,0,b.z-1,50,.03],[K.by+.95,.2,13.2,b.z+16.5,0,0,b.z-3,54,.02],[K.los,-.3,14.2,b.z+18,0,.2,b.z-4,54,0],[K.feels-.35,-.2,13.4,b.z+15.5,-.2,1.2,b.z-12,54,-.01],[K.feels+.45,-1.2,5.4,-19,-1.9,4.6,-46,54,-.03],[K.sense+.15,.2,5.1,-29.5,1.0,4.8,-50,53,.03],[K.was+.15,.6,4.5,-40,.3,4.0,Z3,51,.015],[27.55,cx*.9,yS,Z3+FILL+1.6,cx*.95,yS,Z3,50,.002],[DUR,cx,yS,Z3+FILL,cx,yS,Z3,50,0]],t);}
   let [x,y,z,tx,ty,tz,fov,roll]=k;const sh=shake(t);cam.position.set(x+wob(t,1,.5)*.03+sh[0],y+wob(t,2,.5)*.025+sh[1],z);if(t<.2||t>DUR-.25){cam.position.set(x,y,z)}

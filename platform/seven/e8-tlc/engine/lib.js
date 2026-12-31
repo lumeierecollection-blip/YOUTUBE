@@ -27,12 +27,13 @@ const GRADE=`
 export function photoStreet(map,cam,box,look={}){
   const u={map:{value:map},W:{value:new T.Vector2(cam.W,cam.H)},P:{value:new T.Vector2(cam.px,cam.py)},f:{value:cam.f},h:{value:cam.h},
     off:{value:new T.Vector2(cam.ox??0,cam.oz??0)},con:{value:look.con??1.12},bri:{value:look.bri??0},lo:{value:new T.Color(look.lo??'#0d0f14')},hi:{value:new T.Color(look.hi??'#efe6d3')},
-    fog:{value:new T.Color(look.fog??'#b9b0a0')},fd:{value:new T.Vector2(...(look.fd??[60,260]))},dark:{value:0},spot:{value:new T.Vector4(0,0,0,0)}};
+    fog:{value:new T.Color(look.fog??'#b9b0a0')},fd:{value:new T.Vector2(...(look.fd??[60,260]))},road:{value:look.road??0},dark:{value:0},spot:{value:new T.Vector4(0,0,0,0)}};
   const m=new T.ShaderMaterial({uniforms:u,side:T.DoubleSide,
     vertexShader:`varying vec3 w;varying float d;void main(){vec4 p=modelMatrix*vec4(position,1.);w=position;vec4 e=viewMatrix*p;d=-e.z;gl_Position=projectionMatrix*e;}`,
-    fragmentShader:`uniform sampler2D map;uniform vec2 W,P,fd,off;uniform float f,h,con,bri,dark;uniform vec3 lo,hi,fog;uniform vec4 spot;varying vec3 w;varying float d;${GRADE}
+    fragmentShader:`uniform sampler2D map;uniform vec2 W,P,fd,off;uniform float f,h,con,bri,dark,road;uniform vec3 lo,hi,fog;uniform vec4 spot;varying vec3 w;varying float d;${GRADE}
     void main(){float z=max(off.y-w.z,.01);vec2 q=vec2(P.x+f*(w.x+off.x)/z,P.y-f*(w.y-h)/z)/W;q=clamp(q,vec2(.002),vec2(.998));vec3 c=texture2D(map,vec2(q.x,1.-q.y)).rgb;
-    c=grade(c,con,bri,lo,hi);c=mix(c,fog,smoothstep(fd.x,fd.y,d)*.75);float s=1.;if(spot.w>0.)s=mix(1.,smoothstep(spot.w,spot.w*.35,distance(w.xz,spot.xy)),spot.z);c*=(1.-dark)*mix(.28,1.,s);gl_FragColor=vec4(c,1.);}`});
+    c=grade(c,con,bri,lo,hi);if(w.y<.05)c=mix(c,vec3(.70,.66,.58),road);   // the projected road smears parked traffic: flatten it
+    c=mix(c,fog,smoothstep(fd.x,fd.y,d)*.75);float s=1.;if(spot.w>0.)s=mix(1.,smoothstep(spot.w,spot.w*.35,distance(w.xz,spot.xy)),spot.z);c*=(1.-dark)*mix(.28,1.,s);gl_FragColor=vec4(c,1.);}`});
   const g=new T.Group();g.u=u; const {L,R,near,far,top}=box;
   const quad=(a,b,c,d)=>{const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));const M=new T.Mesh(G,m);M.renderOrder=-10;g.add(M)};
   quad([L*1.02,0,-near],[R*1.02,0,-near],[R*1.02,0,-far],[L*1.02,0,-far]);
