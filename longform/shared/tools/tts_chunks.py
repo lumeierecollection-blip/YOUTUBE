@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-paragraph Gemini narration with caching and word timing. Reuses src/utils/tts_gemini.py (synth, pause trim, lead guard,
+"""Continuous Gemini narration (the whole script as one performance) with caching and word timing. Reuses src/utils/tts_gemini.py (synth, pause trim, lead guard,
 faster-whisper alignment). No other voice, no Edge-TTS fallback.
 
     python tts_chunks.py JOB.json --cache DIR --out DIR [--dry]
@@ -7,7 +7,7 @@ faster-whisper alignment). No other voice, no Edge-TTS fallback.
 Narration file: paragraphs separated by a blank line. "## Title" lines are chapter markers (not spoken). "# ..." lines are comments.
 job.voice = {"name": "Charon", "style": "...", "model": optional pin, "say": {"written": "spoken"}, "gap_s": 0.6, "chapter_gap_s": 1.4}
 
-Cache: one <sha>.mp3 + <sha>.json per paragraph, keyed by (voice, style, spoken text). Unchanged text is never regenerated.
+Cache: one <sha>.mp3 + <sha>.json per request block, keyed by (voice, style, spoken text). Unchanged text is never regenerated.
 Exit codes: 0 all done; 3 quota/API failure (everything synthesised so far IS cached: run again later, only the rest is requested).
 Writes OUT/voice.wav (48 kHz mono, not levelled), OUT/timing.json, OUT/narration.srt, OUT/tts-report.json."""
 import argparse
@@ -121,40 +121,66 @@ def main():
         for k, r in v.get("say", {}).items():
             p = p.replace(k, r)
         spoken.append(p)
-    keys = [key_of(voice, style, s) for s in spoken]
-    todo = [i for i, k in enumerate(keys) if not (cache / f"{k}.mp3").exists()]
     words_total = sum(len(s.split()) for s in spoken)
-    print(f"tts: {len(paras)} paragraphs, {words_total} words (about {words_total / 150:.1f} min), {len(todo)} to request, {len(paras) - len(todo)} cached")
+    starts = sorted({c["paragraph"] for c in chapters} | {0})
+    print(f"tts: ONE continuous performance requested for {len(paras)} paragraphs, {words_total} words (about {words_total / 150:.1f} min)")
     if a.dry:
         return 0
-    pace, failed, report = [0.0], None, []
-    for i, (s, k) in enumerate(zip(spoken, keys)):
+    os.environ.setdefault("TTS_HTTP_TIMEOUT", "900")
+    os.environ.setdefault("TTS_PAUSE_TRIM", str(v.get("pause_trim", 0.9)))   # only dead air is cut; breaths and beats stay
+    pace, failed, units, splits = [0.0], None, [], []
+
+    def speak(lo, hi):
+        """Paragraphs lo..hi-1 as ONE request. Split only if the provider cannot return all of it, and only at a chapter or paragraph break."""
+        text = "\n\n".join(spoken[lo:hi])
+        k = key_of(voice, style, text)
         mp3, meta = cache / f"{k}.mp3", cache / f"{k}.json"
-        if not mp3.exists():
-            if failed:
-                continue
-            try:
-                model = synth_one(s, voice, style, mp3, pace)
-            except RuntimeError as e:
-                failed = f"paragraph {i}: {e}"
-                print(f"tts: STOPPED {failed}", flush=True)
-                continue
-            meta.write_text(json.dumps({"model": model, "text": s}), encoding="utf-8")
-        m = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {"text": s}
-        if "words" not in m:
-            words, matched, total = aligned(mp3, s)
-            m.update(words=words, matched=matched, total=total)
-            meta.write_text(json.dumps(m), encoding="utf-8")
-        report.append({"paragraph": i, "key": k, "model": m.get("model"), "matched": m["matched"], "words": m["total"],
-                       "seconds": round(C.duration(mp3), 2)})
-        print(f"tts: paragraph {i}: {report[-1]['seconds']} s, {m['matched']}/{m['total']} words matched", flush=True)
-    rep = {"voice": voice, "style": style, "paragraphs": len(paras), "done": len(report), "failed": failed, "items": report,
-           "models": sorted({r["model"] for r in report if r["model"]})}
+        why = None
+        try:
+            if not mp3.exists():
+                model = synth_one(text, voice, style, mp3, pace)
+                meta.write_text(json.dumps({"model": model, "text": text}), encoding="utf-8")
+            m = json.loads(meta.read_text(encoding="utf-8"))
+            if "words" not in m:
+                words, matched, total = aligned(mp3, text)
+                m.update(words=words, matched=matched, total=total)
+                meta.write_text(json.dumps(m), encoding="utf-8")
+            if m["matched"] / m["total"] < 0.92:
+                why = f"only {m['matched']}/{m['total']} words came back (truncated or misread)"
+        except RuntimeError as e:
+            why = str(e)[:300]
+            if "429" in why or "quota" in why.lower():
+                raise
+        if why is None:
+            units.append((lo, hi, k, m))
+            return
+        mp3.unlink(missing_ok=True)
+        meta.unlink(missing_ok=True)
+        if hi - lo < 2:
+            raise RuntimeError(f"paragraph {lo}: {why}")
+        inner = [p for p in starts if lo < p < hi] or list(range(lo + 1, hi))
+        half = sum(len(s.split()) for s in spoken[lo:hi]) / 2
+        cut = min(inner, key=lambda p: abs(sum(len(s.split()) for s in spoken[lo:p]) - half))
+        splits.append({"paragraphs": [lo, hi], "at": cut, "reason": why})
+        print(f"tts: paragraphs {lo}-{hi - 1} could not be one request ({why}); splitting at paragraph {cut}", flush=True)
+        speak(lo, cut)
+        speak(cut, hi)
+
+    try:
+        speak(0, len(paras))
+    except RuntimeError as e:
+        failed = str(e)
+        print(f"tts: STOPPED {failed}", flush=True)
+    report = [{"paragraphs": [lo, hi - 1], "key": k, "model": m.get("model"), "matched": m["matched"], "words": m["total"],
+               "seconds": round(C.duration(cache / f"{k}.mp3"), 2)} for lo, hi, k, m in units]
+    rep = {"voice": voice, "style": style, "paragraphs": len(paras), "requests_used": len(units),
+           "continuity": "single request" if len(units) == 1 and not splits else f"{len(units)} blocks (provider limit, see splits)",
+           "splits": splits, "failed": failed, "items": report, "models": sorted({r["model"] for r in report if r["model"]})}
     (out / "tts-report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8")
     if failed:
         return 3
 
-    # assemble one timeline
+    # assemble one timeline: each block's words are sliced back into paragraphs; no gaps are added inside a block
     pcm, t, tp, words, sentences = bytearray(), 0.0, [], [], []
 
     def silence(sec):
@@ -164,25 +190,29 @@ def main():
         t += n / SR
 
     silence(job["lead_s"])
-    starts = {c["paragraph"] for c in chapters}
-    for i, k in enumerate(keys):
-        if i:
-            silence(v.get("chapter_gap_s", 1.4) if i in starts else v.get("gap_s", 0.6))
+    for u, (lo, hi, k, m) in enumerate(units):
+        if u:
+            silence(v.get("chapter_gap_s", 1.4) if lo in starts else v.get("gap_s", 0.6))
         data = subprocess.run(["ffmpeg", "-v", "error", "-i", str(cache / f"{k}.mp3"), "-f", "s16le", "-ar", str(SR), "-ac", "1", "-"],
                               check=True, capture_output=True).stdout
-        t0, d = t, len(data) / 2 / SR
+        t0 = t
         pcm.extend(data)
-        t += d
-        m = json.loads((cache / f"{k}.json").read_text(encoding="utf-8"))
-        ws = [{"text": w["text"], "start": round(w["start"] + t0, 3), "end": round(w["end"] + t0, 3), "paragraph": i} for w in m["words"]]
-        words += ws
-        tp.append({"i": i, "text": paras[i], "start": round(t0, 3), "end": round(t0 + d, 3)})
-        cur = 0
-        for s0, s1 in G.sentence_spans(spoken[i]):
-            n = len([x for x in spoken[i][s0:s1].split() if C.norm(x)])
-            if n and ws[cur:cur + n]:
-                sentences.append({"text": spoken[i][s0:s1].strip(), "start": ws[cur]["start"], "end": ws[cur:cur + n][-1]["end"], "paragraph": i})
-            cur += n
+        t += len(data) / 2 / SR
+        at = 0
+        for i in range(lo, hi):
+            n = len([x for x in spoken[i].split() if C.norm(x)])
+            ws = [{"text": w["text"], "start": round(w["start"] + t0, 3), "end": round(w["end"] + t0, 3), "paragraph": i} for w in m["words"][at:at + n]]
+            at += n
+            if not ws:
+                continue
+            words += ws
+            tp.append({"i": i, "text": paras[i], "start": ws[0]["start"], "end": ws[-1]["end"]})
+            cur = 0
+            for s0, s1 in G.sentence_spans(spoken[i]):
+                n2 = len([x for x in spoken[i][s0:s1].split() if C.norm(x)])
+                if n2 and ws[cur:cur + n2]:
+                    sentences.append({"text": spoken[i][s0:s1].strip(), "start": ws[cur]["start"], "end": ws[cur:cur + n2][-1]["end"], "paragraph": i})
+                cur += n2
     silence(job["tail_s"])
     raw = out / "voice.raw"
     raw.write_bytes(bytes(pcm))
@@ -191,9 +221,8 @@ def main():
     ch = [{"title": c["title"], "paragraph": c["paragraph"], "start": tp[c["paragraph"]]["start"]} for c in chapters if c["paragraph"] < len(tp)]
     (out / "timing.json").write_text(json.dumps({"duration": round(t, 3), "paragraphs": tp, "chapters": ch, "sentences": sentences, "words": words}, indent=1), encoding="utf-8")
     (out / "narration.srt").write_text("".join(f"{n + 1}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n" for n, c in enumerate(sentences)), encoding="utf-8")
-    print(f"tts: timeline {t:.1f} s")
+    print(f"tts: timeline {t:.1f} s, {rep['continuity']}")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

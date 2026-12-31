@@ -65,7 +65,7 @@ def synth(text, voice, style):
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body,
                                          headers={"x-goog-api-key": key, "Content-Type": "application/json"})
             try:
-                with urllib.request.urlopen(req, timeout=240) as r:
+                with urllib.request.urlopen(req, timeout=float(os.environ.get("TTS_HTTP_TIMEOUT", "240"))) as r:
                     j = json.loads(r.read())
                 part = j["candidates"][0]["content"]["parts"][0]["inlineData"]
                 print(f"tts_gemini: {model} answered (voice {voice})", file=sys.stderr)
