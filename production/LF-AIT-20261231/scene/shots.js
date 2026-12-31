@@ -6,7 +6,7 @@
   const g = () => K.ctx;
   const S = [];
   const shot = (p, cue, dark, draw, o = {}) => S.push({ p, cue, dark, draw, ...o });
-  const head = (cam, title, sub, color) => layer(cam, 1.6, () => {
+  const head = (cam, title, sub, color) => layer({ x: cam.x * 0.1, y: cam.y * 0.1, z: 1 + (cam.z - 1) * 0.12 }, 1, () => {
     text(title, 120, 150, { font: serif(72, 700), color: color || C.ink });
     if (sub) text(sub, 122, 206, { font: sans(30, 500), color: color ? '#bdb6a8' : C.mute });
   });
@@ -85,7 +85,7 @@
     mid(cam, () => { print('altman', 200 - slide(t, s), 290, 640, 580, { cap: 'Sam Altman, OpenAI', rot: -2 }); });
     front(cam, () => { print('amodei', 1060 + slide(t, s, 0.4), 330, 640, 580, { cap: 'Dario Amodei, Anthropic', rot: 2 }); });
   });
-  shot(3, 'colette', true, (t, s) => { docPage('call_labs', t, s, { zoom: 1.35, pw: 1100 }); source(CALL, true); });
+  shot(3, 'colette', true, (t, s) => { docPage('call_labs', t, s, { zoom: 1.6, pw: 1100 }); source(CALL, true); });
   shot(3, 'demand', false, (t, s, cam) => {
     mid(cam, () => quote({ q: 'They are growing faster than what their balance sheets and credit profiles can support.', x: 250, y: 330, width: 1420, size: 82,
       who: 'Colette Kress, Nvidia chief financial officer', where: 'Earnings call, 26 August 2026' }, t, s));
@@ -93,7 +93,7 @@
   });
 
   // ---------- 4: the investor, OpenAI ----------
-  shot(4, null, true, (t, s) => { docPage('pr_loi', t, s, { zoom: 1.45 }); source('NVIDIA newsroom, 22 Sep 2025 (letter of intent)', true); });
+  shot(4, null, true, (t, s) => { docPage('pr_loi', t, s, { zoom: 1.45, needle: 0 }); source('NVIDIA newsroom, 22 Sep 2025 (letter of intent)', true); });
   shot(4, 'released', false, (t, s, cam) => {
     head(cam, 'Money in, stage by stage', 'The September 2025 plan: investment follows deployment');
     mid(cam, () => bars({ x: 260, y: 330, w: 1400, h: 530, max: 105, items: [
@@ -119,7 +119,7 @@
     head(cam, 'Not only OpenAI', 'Anthropic: up to $10 billion');
     source('CNBC and NVIDIA, Nov 2025; Yahoo Finance');
   }, { cam: [{ x: 250, y: 20, z: 1.04 }, { x: 290, y: 40, z: 1.14 }] });
-  shot(5, 'august', true, (t, s) => { docPage('call_fifty', t, s, { zoom: 1.35, pw: 1100 }); source(CALL, true); });
+  shot(5, 'august', true, (t, s) => { docPage('call_fifty', t, s, { zoom: 1.6, pw: 1100 }); source(CALL, true); });
   shot(5, 'watch', false, (t, s, cam) => {
     head(cam, 'On the balance sheet', 'Stakes in private companies (non-marketable securities)');
     mid(cam, () => bars({ x: 320, y: 330, w: 1280, h: 540, max: 70, items: [
@@ -164,7 +164,7 @@
     head(cam, 'What Nvidia puts in', '$1.5 billion of equity, plus support for defined payments');
     source('NVIDIA blog and press release, 17 Aug 2026');
   }, { cam: [{ x: 300, y: -10, z: 1.18 }, { x: 340, y: 0, z: 1.3 }] });
-  shot(7, 'return', true, (t, s) => { docPage('pr_ohio', t, s, { zoom: 1.45, needle: 0 }); source('NVIDIA newsroom, 17 Aug 2026', true); });
+  shot(7, 'return', true, (t, s) => { docPage('pr_ohio', t, s, { zoom: 1.08, needle: 0 }); source('NVIDIA newsroom, 17 Aug 2026', true); });
   shot(7, 'estimated', false, (t, s, cam) => {
     head(cam, 'What one hardware generation could be worth', 'Revenue to Nvidia, per generation installed at the site');
     mid(cam, () => text('$150–200B', 960, 620, { font: serif(260, 700), align: 'center', color: C.green, a: pop(t, s.t0 + 0.2) }));
@@ -214,7 +214,7 @@
     head(cam, 'A guaranteed floor', 'Lenders fund the project; Nvidia shares revenue above the floor');
     source(CALL);
   }, { cam: [{ x: -300, y: 60, z: 1.2 }, { x: -340, y: 90, z: 1.34 }] });
-  shot(9, 'loans', true, (t, s) => { docPage('call_loans', t, s, { zoom: 1.35, pw: 1100 }); source(CALL, true); });
+  shot(9, 'loans', true, (t, s) => { docPage('call_loans', t, s, { zoom: 1.6, pw: 1100 }); source(CALL, true); });
 
   // ---------- 10: the wider web ----------
   shot(10, null, false, (t, s, cam) => {
@@ -382,7 +382,7 @@
     mid(cam, () => bigNumber({ x: 960, y: 630, v: 55.2, dp: 1, suf: '%', size: 320, align: 'center', label: 'came from other AI companies', width: 1500 }, t, s));
     source('BIS Bulletin 137, 1 Oct 2026');
   });
-  shot(16, 'congressional', true, (t, s) => { docPage('crs', t, s, { zoom: 1.4, needle: 1 }); source('Congressional Research Service IF13349, 16 Nov 2026', true); });
+  shot(16, 'congressional', true, (t, s) => { docPage('crs', t, s, { zoom: 1.75, needle: 1 }); source('Congressional Research Service IF13349, 16 Nov 2026', true); });
 
   // ---------- 17: verdict ----------
   shot(17, null, false, (t, s, cam) => {
@@ -404,8 +404,8 @@
   shot(18, 'pay', true, (t, s) => { docPage('blog', t, s, { zoom: 1.7 }); source('NVIDIA blog by Jensen Huang, 17 Aug 2026', true); });
   shot(18, 'twenty', false, (t, s, cam) => {
     mid(cam, () => flow(['invest', 'chips', 'anth', 'anthchips', 'guar', 'lease', 'amdw', 'orc', 'goog', 'cloud'], t, s, { instant: 10 }));
-    layer(cam, 1.6, () => text('A twenty-year promise, barely begun', 100, 1000, { font: serif(52, 700), a: pop(t, s.t0 + 0.6) }));
-  }, { cam: [{ x: 160, y: 60, z: 1.25 }, { x: 0, y: -10, z: 0.99 }] });
+    text('A twenty-year promise, barely begun', 60, 1052, { font: serif(46, 700), a: pop(t, s.t0 + 0.6) });
+  }, { cam: [{ x: 50, y: 20, z: 1.0 }, { x: 0, y: 0, z: 0.9 }] });
 
   // ---------- timing and rendering ----------
   await K.load();

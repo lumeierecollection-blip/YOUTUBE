@@ -49,7 +49,7 @@
   // ---- camera: a slow, always moving push and drift; depth < 1 moves more (nearer), > 1 less (farther) ----
   function camAt(shot, t) {
     const u = span(t, shot.t0 - 0.5, shot.t1 + 0.5);
-    const k = shot.cam || [{ x: -55, y: 18, z: 1.0 }, { x: 55, y: -18, z: 1.11 }];
+    const k = shot.cam || [{ x: -36, y: 12, z: 1.0 }, { x: 36, y: -12, z: 1.08 }];
     const e = lerp(u, ease(u), 0.35);
     return { x: lerp(k[0].x, k[1].x, e), y: lerp(k[0].y, k[1].y, e), z: lerp(k[0].z, k[1].z, e) };
   }
@@ -208,7 +208,7 @@
     stake: ['nvidia', 'sb', '$1.5B stake', C.green, 90], cloud: ['nvidia', 'neo', '$32B capacity commitments', C.amber, 0],
     lend: ['lenders', 'neo', 'finance', C.mute, 0], floor: ['nvidia', 'lenders', 'minimum revenue guarantee', C.amber, -40],
     amdw: ['amd', 'openai', 'warrant: up to 160M shares', C.red, -250], orc: ['openai', 'oracle', 'reported $300B+ deal', C.ink, -90],
-    goog: ['google', 'anthropic', 'invest and supply', C.blue, 40], q: ['openai', 'nvidia', 'the same money?', C.red, -170],
+    goog: ['google', 'anthropic', 'invest and supply', C.blue, 40], q: ['openai', 'nvidia', 'the same money?', C.red, 230],
   };
   function flow(edges, t, shot, o = {}) {
     const nodes = new Set(['nvidia']);
@@ -267,7 +267,7 @@
   }
 
   function timeline(points, y, t, shot) {
-    const x0 = 220, x1 = 1700;
+    const x0 = 320, x1 = 1600;
     const u = ease(span(t, shot.t0 + 0.2, shot.t0 + 2.6));
     ctx.fillStyle = C.ink; ctx.fillRect(x0, y, (x1 - x0) * u, 6);
     points.forEach((p, i) => {
