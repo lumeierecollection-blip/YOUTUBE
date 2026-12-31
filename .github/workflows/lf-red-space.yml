@@ -1,0 +1,167 @@
+# Red Space Facts long-form (LF-RSF-20261231): voice -> stills -> frames in parts -> assembly and QA.
+# No YouTube credentials, no upload, no schedule. Outputs are Actions artifacts only (14 days).
+name: lf-red-space
+on:
+  push:
+    branches: ["longform/red-space"]
+    paths: ["production/LF-RSF-20261231/request.json"]
+permissions: { contents: read }
+concurrency: { group: lf-red-space, cancel-in-progress: false }
+env:
+  D: production/LF-RSF-20261231
+  SPARSE: "production/LF-RSF-20261231\nproduction/e8-rsf/fonts\nsrc/utils\nplatform/longform/v2/audio/music\nplatform/longform/v2/audio/sfx"
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      stage: ${{ steps.r.outputs.stage }}
+      parts: ${{ steps.r.outputs.parts }}
+      n: ${{ steps.r.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "production/LF-RSF-20261231\nsrc/utils" }
+      - id: r
+        run: |
+          echo "stage=$(jq -r .stage $D/request.json)" >> "$GITHUB_OUTPUT"
+          n=$(jq -r '.parts // 12' $D/request.json); echo "n=$n" >> "$GITHUB_OUTPUT"; echo "parts=$(jq -nc "[range($n)]")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: voice
+          key: lf-rsf-voice-${{ hashFiles('production/LF-RSF-20261231/script.json') }}
+          restore-keys: lf-rsf-voice-
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Narration, paragraph by paragraph (cached takes are never regenerated)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          TTS_GEMINI_PLAIN: "1"
+          TTS_MAX_EXTRA_RATIO: "1.2"
+          TTS_PAUSE_TRIM: "0.9"
+          TTS_ALIGN_MODEL: small.en
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper "av==15.1.0"
+          python $D/voice.py synth voice
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: voice
+          key: lf-rsf-voice-${{ hashFiles('production/LF-RSF-20261231/script.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: voice, path: voice, retention-days: 14 }
+
+  prep:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "${{ env.SPARSE }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: voice }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy scipy pillow opencv-python-headless
+      - name: Assets, timeline, storyboard, soundtrack
+        run: |
+          python $D/fetch.py assets
+          python $D/voice.py timeline voice tl
+          python $D/film.py board tl/timeline.json tl
+          python -c "import sys,json;sys.path.insert(0,'$D');import sim;print(json.dumps([sim.summary(k) for k in sim.SCEN],indent=1))" | tee tl/sim-summary.json
+          python $D/sound.py tl/timeline.json tl/narration.wav assets au
+      - name: One still per shot and the thumbnail (with render timing)
+        run: |
+          python $D/film.py thumb assets thumbnail.png
+          /usr/bin/time -v python $D/film.py stills tl/timeline.json assets stills 2> time.txt || { tail -60 time.txt; exit 1; }
+          grep -E "Elapsed|Maximum resident" time.txt
+          mkdir -p rv && cp tl/* rv/ && cp au/audio-levels.json assets/asset-manifest.json thumbnail.png rv/
+          python - <<'P'
+          import cv2, glob, numpy as np
+          f = sorted(glob.glob("stills/*.jpg"))
+          for k in range(0, len(f), 12):
+              tiles = []
+              for p in f[k:k + 12]:
+                  im = cv2.resize(cv2.imread(p), (640, 360), interpolation=cv2.INTER_AREA)
+                  cv2.putText(im, p.split("/")[-1][:-4], (10, 350), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
+                  tiles.append(im)
+              tiles += [np.zeros_like(tiles[0])] * (-len(tiles) % 3)
+              cv2.imwrite(f"rv/stills-{k // 12 + 1}.jpg", np.vstack([np.hstack(tiles[i:i + 3]) for i in range(0, len(tiles), 3)]), [cv2.IMWRITE_JPEG_QUALITY, 82])
+          P
+      - uses: actions/upload-artifact@v4
+        with: { name: review-stills, path: rv, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: prep, path: "tl\nassets\nau\nthumbnail.png", retention-days: 7 }
+
+  render:
+    needs: [voice, prep]
+    if: needs.voice.outputs.stage == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { part: "${{ fromJSON(needs.voice.outputs.parts) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "${{ env.SPARSE }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: prep }
+      - uses: actions/cache@v4
+        id: c
+        with:
+          path: part
+          key: lf-rsf-part-${{ matrix.part }}-${{ needs.voice.outputs.n }}-${{ hashFiles('production/LF-RSF-20261231/film.py', 'production/LF-RSF-20261231/engine.py', 'production/LF-RSF-20261231/sim.py', 'production/LF-RSF-20261231/assets.json') }}-${{ hashFiles('prep/tl/timeline.json') }}
+      - uses: actions/setup-python@v5
+        if: steps.c.outputs.cache-hit != 'true'
+        with: { python-version: "3.12" }
+      - name: Render this part
+        if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy pillow opencv-python-headless
+          total=$(python -c "import json;print(round(json.load(open('prep/tl/timeline.json'))['total']*30))")
+          P=${{ needs.voice.outputs.n }}; p=${{ matrix.part }}
+          mkdir -p part
+          python $D/film.py frames prep/tl/timeline.json prep/assets part/p$(printf %02d $p).mp4 --range $((total*p/P)):$((total*(p+1)/P))
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.part }}", path: part, retention-days: 3, compression-level: 0 }
+
+  assemble:
+    needs: [voice, prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "${{ env.SPARSE }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: prep }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: parts, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Join, mux, measure
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr >/dev/null
+          pip install -q numpy pillow opencv-python-headless faster-whisper "av==15.1.0"
+          ls parts/*.mp4 | sed "s/^/file '/; s/$/'/" > list.txt
+          mkdir -p o rv
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -i prep/au/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart o/red-space-andromeda.mp4
+          for s in voice music sfx mix; do ffmpeg -v error -y -i prep/au/$s.wav -b:a 192k o/audio-$s.mp3; done
+          python $D/qa.py o/red-space-andromeda.mp4 prep/tl/timeline.json qa
+          cp qa/technical-qa.json qa/contact-sheet-*.jpg o/
+          cp prep/tl/{timeline.json,narration.srt,storyboard.md,camera-plan.json,sim-summary.json} prep/au/audio-levels.json prep/assets/asset-manifest.json prep/thumbnail.png o/
+          cp $D/*.md $D/script.json o/
+          # small audio review package: three excerpts of the final mix
+          for p in "0 open" "200 middle" "$(python -c "import json;print(int(json.load(open('prep/tl/timeline.json'))['total']-60))") end"; do set -- $p; ffmpeg -v error -y -ss $1 -t 40 -i o/red-space-andromeda.mp4 -vn -b:a 128k o/audio-review-$2.mp3; done
+          (cd o && sha256sum red-space-andromeda.mp4 > SHA256.txt)
+          cp o/technical-qa.json o/contact-sheet-*.jpg o/thumbnail.png o/audio-levels.json o/SHA256.txt rv/
+      - uses: actions/upload-artifact@v4
+        with: { name: review-final, path: rv, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: rsf-longform-deliverables, path: o, retention-days: 14, compression-level: 0 }
