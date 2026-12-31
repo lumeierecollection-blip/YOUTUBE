@@ -68,6 +68,9 @@ jobs:
           CH08_ID: ${{ secrets.GREY_MATTER_ID }}
           CH08_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
           CH08_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+          CH54_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+          CH54_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+          CH54_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
         run: |
           R="${{ steps.req.outputs.file }}"
           S=$(jq -r .slot "$R"); S=$(printf '%02d' "$S")
