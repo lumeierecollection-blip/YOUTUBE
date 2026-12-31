@@ -35,7 +35,1016 @@
     "credit": "Kevin MacLeod, 'On the Passing of Time' and 'Winter Reflections', CC BY 3.0, via Wikimedia Commons"
    }
   ],
-  "sfx": []
+  "sfx": [
+   {
+    "at": 0,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img skullw on board hook"
+   },
+   {
+    "at": 3.45,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg8 on board hook"
+   },
+   {
+    "at": 6.87,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board hook"
+   },
+   {
+    "at": 8.63,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "circle  on board hook"
+   },
+   {
+    "at": 12.31,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board hook"
+   },
+   {
+    "at": 12.31,
+    "file": "build/sfx/stamp.wav",
+    "gain_db": -3,
+    "why": "stamp FILED on board hook"
+   },
+   {
+    "at": 14.29,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board hook"
+   },
+   {
+    "at": 21.51,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img mcgregor on board hook"
+   },
+   {
+    "at": 22.15,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board hook"
+   },
+   {
+    "at": 22.15,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img amj_a on board hook"
+   },
+   {
+    "at": 23.31,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img compar on board hook"
+   },
+   {
+    "at": 26.842,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img skullphoto on board fake"
+   },
+   {
+    "at": 27.212,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to fake"
+   },
+   {
+    "at": 28.822,
+    "file": "repo:platform/longform/v2/audio/sfx/SFX_IMPACT.mp3",
+    "gain_db": 0,
+    "why": "stamp A FAKE on board fake"
+   },
+   {
+    "at": 30.302,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board fake"
+   },
+   {
+    "at": 31.842,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board fake"
+   },
+   {
+    "at": 36.182,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img gang on board dawson"
+   },
+   {
+    "at": 36.552,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to dawson"
+   },
+   {
+    "at": 40.202,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dawson on board dawson"
+   },
+   {
+    "at": 46.262,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dawson"
+   },
+   {
+    "at": 54.842,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dawson"
+   },
+   {
+    "at": 61.862,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dawson"
+   },
+   {
+    "at": 61.862,
+    "file": "build/sfx/marker.wav",
+    "gain_db": -14,
+    "why": "hl  on board dawson"
+   },
+   {
+    "at": 61.862,
+    "file": "build/sfx/type.wav",
+    "gain_db": -13,
+    "why": "text “I have been waiting for the big ‘find’  on board dawson"
+   },
+   {
+    "at": 62.682,
+    "file": "build/sfx/marker.wav",
+    "gain_db": -14,
+    "why": "hl  on board dawson"
+   },
+   {
+    "at": 64.502,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip FACT on board dawson"
+   },
+   {
+    "at": 65.793,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj172 on board gravel"
+   },
+   {
+    "at": 66.163,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to gravel"
+   },
+   {
+    "at": 69.753,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip CLAIM on board gravel"
+   },
+   {
+    "at": 72.233,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj173 on board gravel"
+   },
+   {
+    "at": 72.753,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board gravel"
+   },
+   {
+    "at": 78.373,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board gravel"
+   },
+   {
+    "at": 78.373,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj182 on board gravel"
+   },
+   {
+    "at": 82.913,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board gravel"
+   },
+   {
+    "at": 87.113,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board gravel"
+   },
+   {
+    "at": 93.273,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip CLAIM on board gravel"
+   },
+   {
+    "at": 94.115,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img woodward on board dig"
+   },
+   {
+    "at": 94.485,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to dig"
+   },
+   {
+    "at": 97.815,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dig"
+   },
+   {
+    "at": 99.815,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj212 on board dig"
+   },
+   {
+    "at": 102.035,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dig"
+   },
+   {
+    "at": 107.555,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dig"
+   },
+   {
+    "at": 108.655,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj216 on board dig"
+   },
+   {
+    "at": 113.145,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to london"
+   },
+   {
+    "at": 117.675,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img gang on board london"
+   },
+   {
+    "at": 121.735,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board london"
+   },
+   {
+    "at": 121.735,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img recon13 on board london"
+   },
+   {
+    "at": 123.975,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board london"
+   },
+   {
+    "at": 123.975,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img jaw13 on board london"
+   },
+   {
+    "at": 129.815,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board london"
+   },
+   {
+    "at": 137.135,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board london"
+   },
+   {
+    "at": 138.855,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip CLAIM on board london"
+   },
+   {
+    "at": 139.533,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img keith on board room"
+   },
+   {
+    "at": 139.903,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to room"
+   },
+   {
+    "at": 147.253,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board room"
+   },
+   {
+    "at": 147.253,
+    "file": "build/sfx/marker.wav",
+    "gain_db": -14,
+    "why": "hl  on board room"
+   },
+   {
+    "at": 147.973,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj229 on board room"
+   },
+   {
+    "at": 152.133,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board room"
+   },
+   {
+    "at": 152.133,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj231 on board room"
+   },
+   {
+    "at": 154.733,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board room"
+   },
+   {
+    "at": 162.373,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board room"
+   },
+   {
+    "at": 164.693,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip FACT on board room"
+   },
+   {
+    "at": 166.533,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board room"
+   },
+   {
+    "at": 168.578,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img jaw13 on board missing"
+   },
+   {
+    "at": 168.948,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to missing"
+   },
+   {
+    "at": 175.358,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board missing"
+   },
+   {
+    "at": 175.358,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "circle  on board missing"
+   },
+   {
+    "at": 180.678,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board missing"
+   },
+   {
+    "at": 180.678,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "circle  on board missing"
+   },
+   {
+    "at": 184.818,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board missing"
+   },
+   {
+    "at": 187.534,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to expect"
+   },
+   {
+    "at": 198.044,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board expect"
+   },
+   {
+    "at": 204.304,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board expect"
+   },
+   {
+    "at": 205.344,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "arrow  on board expect"
+   },
+   {
+    "at": 209.284,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img recon13b on board expect"
+   },
+   {
+    "at": 213.084,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board expect"
+   },
+   {
+    "at": 213.084,
+    "file": "build/sfx/stamp.wav",
+    "gain_db": -3,
+    "why": "stamp ENGLISH on board expect"
+   },
+   {
+    "at": 214.159,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to cue"
+   },
+   {
+    "at": 225.049,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board cue"
+   },
+   {
+    "at": 232.149,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board cue"
+   },
+   {
+    "at": 232.149,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg3 on board cue"
+   },
+   {
+    "at": 237.169,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board cue"
+   },
+   {
+    "at": 239.029,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg1 on board cue"
+   },
+   {
+    "at": 244.958,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj173 on board second"
+   },
+   {
+    "at": 245.328,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to second"
+   },
+   {
+    "at": 250.838,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "circle  on board second"
+   },
+   {
+    "at": 254.858,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board second"
+   },
+   {
+    "at": 261.578,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board second"
+   },
+   {
+    "at": 265.218,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board second"
+   },
+   {
+    "at": 271.038,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip FACT on board second"
+   },
+   {
+    "at": 272.835,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to taung"
+   },
+   {
+    "at": 280.885,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img taung on board taung"
+   },
+   {
+    "at": 282.045,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dart on board taung"
+   },
+   {
+    "at": 284.765,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board taung"
+   },
+   {
+    "at": 291.185,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board taung"
+   },
+   {
+    "at": 293.585,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board taung"
+   },
+   {
+    "at": 305.284,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to fluorine"
+   },
+   {
+    "at": 311.394,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board fluorine"
+   },
+   {
+    "at": 317.574,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board fluorine"
+   },
+   {
+    "at": 325.454,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board fluorine"
+   },
+   {
+    "at": 335.042,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img orang1 on board tests"
+   },
+   {
+    "at": 335.412,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to tests"
+   },
+   {
+    "at": 343.242,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip EVIDENCE on board tests"
+   },
+   {
+    "at": 349.042,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board tests"
+   },
+   {
+    "at": 350.542,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board tests"
+   },
+   {
+    "at": 350.542,
+    "file": "build/sfx/rise.wav",
+    "gain_db": -16,
+    "why": "bar  on board tests"
+   },
+   {
+    "at": 351.682,
+    "file": "build/sfx/rise.wav",
+    "gain_db": -16,
+    "why": "bar  on board tests"
+   },
+   {
+    "at": 352.842,
+    "file": "build/sfx/rise.wav",
+    "gain_db": -16,
+    "why": "bar  on board tests"
+   },
+   {
+    "at": 353.462,
+    "file": "build/sfx/rise.wav",
+    "gain_db": -16,
+    "why": "bar  on board tests"
+   },
+   {
+    "at": 356.442,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip EVIDENCE on board tests"
+   },
+   {
+    "at": 357.902,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board tests"
+   },
+   {
+    "at": 357.902,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg5 on board tests"
+   },
+   {
+    "at": 364.352,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to verdict"
+   },
+   {
+    "at": 373.042,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board verdict"
+   },
+   {
+    "at": 373.042,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "arrow  on board verdict"
+   },
+   {
+    "at": 376.042,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board verdict"
+   },
+   {
+    "at": 382.022,
+    "file": "build/sfx/type.wav",
+    "gain_db": -13,
+    "why": "text “…were the victims of a most elaborate a on board verdict"
+   },
+   {
+    "at": 383.262,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board verdict"
+   },
+   {
+    "at": 384.102,
+    "file": "build/sfx/marker.wav",
+    "gain_db": -14,
+    "why": "hl  on board verdict"
+   },
+   {
+    "at": 388.542,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board verdict"
+   },
+   {
+    "at": 394.022,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip EVIDENCE on board verdict"
+   },
+   {
+    "at": 396.34,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to suspects"
+   },
+   {
+    "at": 401.77,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board suspects"
+   },
+   {
+    "at": 405.15,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board suspects"
+   },
+   {
+    "at": 405.15,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img woodward on board suspects"
+   },
+   {
+    "at": 407.31,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board suspects"
+   },
+   {
+    "at": 415.11,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board suspects"
+   },
+   {
+    "at": 421.17,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board suspects"
+   },
+   {
+    "at": 421.17,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip THEORY on board suspects"
+   },
+   {
+    "at": 428.496,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to dna"
+   },
+   {
+    "at": 439.406,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dna"
+   },
+   {
+    "at": 445.346,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg4 on board dna"
+   },
+   {
+    "at": 446.386,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dna"
+   },
+   {
+    "at": 448.126,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dna"
+   },
+   {
+    "at": 448.126,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg2 on board dna"
+   },
+   {
+    "at": 452.686,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board dna"
+   },
+   {
+    "at": 456.386,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip EVIDENCE on board dna"
+   },
+   {
+    "at": 457.796,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to method"
+   },
+   {
+    "at": 463.706,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img ct on board method"
+   },
+   {
+    "at": 465.086,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board method"
+   },
+   {
+    "at": 465.086,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg5 on board method"
+   },
+   {
+    "at": 470.486,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg6 on board method"
+   },
+   {
+    "at": 472.126,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board method"
+   },
+   {
+    "at": 473.586,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg7 on board method"
+   },
+   {
+    "at": 477.226,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board method"
+   },
+   {
+    "at": 478.646,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board method"
+   },
+   {
+    "at": 483.806,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip INFERENCE on board method"
+   },
+   {
+    "at": 485.146,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board method"
+   },
+   {
+    "at": 486.602,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dawson on board case"
+   },
+   {
+    "at": 486.972,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to case"
+   },
+   {
+    "at": 491.482,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "arrow  on board case"
+   },
+   {
+    "at": 494.142,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board case"
+   },
+   {
+    "at": 495.522,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "arrow  on board case"
+   },
+   {
+    "at": 497.342,
+    "file": "build/sfx/pencil.wav",
+    "gain_db": -14,
+    "why": "arrow  on board case"
+   },
+   {
+    "at": 499.702,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board case"
+   },
+   {
+    "at": 503.722,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board case"
+   },
+   {
+    "at": 504.902,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip DISPUTED on board case"
+   },
+   {
+    "at": 506.502,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board case"
+   },
+   {
+    "at": 508.682,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip SPECULATION on board case"
+   },
+   {
+    "at": 515.007,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img dg8 on board close"
+   },
+   {
+    "at": 515.377,
+    "file": "build/sfx/whoosh.wav",
+    "gain_db": -5,
+    "why": "board change to close"
+   },
+   {
+    "at": 524.187,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board close"
+   },
+   {
+    "at": 532.127,
+    "file": "build/sfx/click.wav",
+    "gain_db": -12,
+    "why": "chip INTERPRETATION on board close"
+   },
+   {
+    "at": 535.547,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board close"
+   },
+   {
+    "at": 535.547,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img qj231 on board close"
+   },
+   {
+    "at": 539.607,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board close"
+   },
+   {
+    "at": 539.607,
+    "file": "build/sfx/paper.wav",
+    "gain_db": -11,
+    "why": "img gang on board close"
+   },
+   {
+    "at": 543.327,
+    "file": "build/sfx/move.wav",
+    "gain_db": -16,
+    "why": "camera travel on board close"
+   }
+  ]
  },
  "thumbnail": {
   "page": "thumb.html"

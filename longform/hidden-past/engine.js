@@ -124,7 +124,7 @@
     const drift = (s, u) => { // slow continuous push across the layout while holding
       const hold = Math.max(0, u - s.t);
       const f = 1 - .13 * (1 - Math.exp(-hold / 11)) - .0015 * hold; // strong enough that a held board never reads as a still
-      return { x: s.x + (s.dx || 10) * hold * s.w / 1920, y: s.y + (s.dy || 4) * hold * s.w / 1920, w: s.w * 1.07 * f, r: s.r || 0 };
+      return { x: s.x + (s.dx || 15) * hold * s.w / 1920, y: s.y + (s.dy || 2) * hold * s.w / 1920, w: s.w * 1.07 * f, r: s.r || 0 };
     };
     const cur = sh[i];
     if (i === 0) return drift(cur, t);
