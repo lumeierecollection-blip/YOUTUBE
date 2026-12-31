@@ -351,7 +351,7 @@ def build(F):
             D.text(cv, r, 950, y + 61, 36, c, k, "b", "r")
         D.big(cv, ["Gases drift. Sensors notice.", "A threshold breaks you?"], 110, 830, 40, a * ramp(t, story, story + .6))
         D.big(cv, ["One experiment does not fit."], 110, 970, 40, a * ramp(t, exc, exc + .4), D.AMBER)
-        D.source(cv, P13, a, 1000, 1040)
+        D.source(cv, P13, a)
         D.chip(cv, "ESTABLISHED", a)
 
     shot(at(7) - 0.4, dict(at=TOR + [0, 0, 2], d=92, az=-24, shift=(0.5, 0), turn=16),
@@ -380,7 +380,7 @@ def build(F):
         D.text(cv, "no fresh O₂", 110, 260, 44, D.RED, k)
         D.text(cv, "nowhere to put CO₂", 110, 320, 44, D.AMBER, k)
         D.text(cv, "…yet relief.", 110, 400, 56, D.INK, a * ramp(t, relief, relief + .5))
-        D.source(cv, BZ + " (describing the 1908 and Fowler experiments)", a)
+        D.source(cv, BZ, a)
         D.chip(cv, "HISTORICAL", a)
 
     def d8(t, I, fx):
@@ -399,7 +399,7 @@ def build(F):
         curve(cv, x, y, w_, h, lambda u: (0.1 + 0.75 * u / 0.55) if u < 0.55 else (0.25 + 0.6 * (u - 0.55) / 0.45), D.INK, a, p, 6)
         D.text(cv, "urge to breathe", x + 16, y + 30, 26, D.INK, a * p)
         D.text(cv, "O₂ keeps falling", x + w_ - 6, y + h - 30, 24, D.RED, a * p, "b", "r")
-        D.text(cv, "CO₂ keeps rising", x + w_ - 6, y + 90, 24, D.AMBER, a * p, "b", "r")
+        D.text(cv, "CO₂ keeps rising", x + w_ - 6, y + 185, 24, D.AMBER, a * p, "b", "r")
         D.line(cv, [(x + w_ * 0.55, y + 20), (x + w_ * 0.55, y + h)], D.TEAL, a * p, 2)
         D.text(cv, "bag", x + w_ * 0.55 + 10, y + h - 8, 24, D.TEAL, a * p)
         D.big(cv, ["Lungs stretched?", "Chest moved?", "Order obeyed?"], 130, 850, 36, a * ramp(t, report, report + .6), D.TEAL)
@@ -500,21 +500,21 @@ def build(F):
         D.line(cv, [(x - 22, y + 22), (x + 22, y - 22)], D.RED, a, 8)
 
     ph, va = B.extra["phrenic"][0], B.extra["vagus"][0]
-    ph_pts = [ph[len(ph) // 2 * i + len(ph) // 6] for i in (0, 1)]
-    va_pts = [va[len(va) // 2 * i + len(va) // 6] for i in (0, 1)]
+    ph_pts = [ph[int(len(ph) / 2 * (i + 0.62))] for i in (0, 1)]
+    va_pts = [va[int(len(va) / 2 * (i + 0.2))] for i in (0, 1)]
 
     def o11(cv, t, cam, a):
         for p in ph_pts:
             cross(cv, cam, p, a * ramp(t, phb + 1, phb + 1.3))
         for p in va_pts:
             cross(cv, cam, p, a * ramp(t, vag + .6, vag + .9))
-        lab(cv, cam, ph[len(ph) // 4], 1540, 640, "Phrenic nerves", "blocked: longer holds", a, t, phb, D.AMBER)
-        lab(cv, cam, va[len(va) // 4], 1540, 300, "Vagus nerves", "lungs ↔ brainstem\nblocked: similar effect", a, t, vag, D.TEAL)
+        lab(cv, cam, ph_pts[1], 1540, 640, "Phrenic nerves", "blocked: longer holds", a, t, phb, D.AMBER)
+        lab(cv, cam, va_pts[1], 1540, 300, "Vagus nerves", "lungs ↔ brainstem\nblocked: similar effect", a, t, vag, D.TEAL)
         D.big(cv, ["Block the nerve,", "hold longer."], 100, 300, 60, a * ramp(t, long_, long_ + .5))
         D.text(cv, "2006 review: diaphragm signals may matter", 100, 500, 28, D.INK, a * ramp(t, rev11, rev11 + .5), "r")
         D.text(cv, "more than had been thought", 100, 540, 28, D.INK, a * ramp(t, rev11, rev11 + .5), "r")
         D.text(cv, "nerve paths drawn schematically", 100, 1010, 18, D.MUTED, a, "r")
-        D.source(cv, P13, a, 1100, 1040)
+        D.source(cv, P13, a)
         D.chip(cv, "EVIDENCE", a)
 
     def d11(t, I, fx):
@@ -665,7 +665,7 @@ def build(F):
         D.big(cv, ["pain  ·  thirst  ·  hunger  ·  air hunger"], 100, 940, 40, a * ramp(t, fam, fam + .5))
         D.big(cv, ["Built to be hard to ignore."], 100, 1000, 34, a * ramp(t, ignore - .6, ignore), D.AMBER)
         D.text(cv, "brain imaging", 1844, 1040, 18, D.MUTED, a, "r", "r")
-        D.source(cv, BZ, a, 1100, 1040)
+        D.source(cv, BZ, a)
         D.chip(cv, "EVIDENCE", a)
 
     def d15(t, I, fx):
@@ -725,11 +725,11 @@ def build(F):
             y = 490 + i * 80
             g = ramp(t, when, when + .7)
             D.text(cv, s, 116, y, 28, D.INK, k, "r")
-            D.line(cv, [(340, y - 9), (340 + v * 2.2 * g, y - 9)], D.VIOLET, k * g, 30)
+            D.line(cv, [(340, y - 9), (340 + v * 1.8 * g, y - 9)], D.VIOLET, k * g, 30)
             if i < 2:
-                D.text(cv, f"{v} mL", 360 + v * 2.2, y, 28, D.INK, k * g, "m")
+                D.text(cv, f"{v} mL", 360 + v * 1.8, y, 28, D.INK, k * g, "m")
             else:
-                D.text(cv, "back to normal", 360 + v * 2.2 - 40, y - 34, 24, D.MUTED, k * g, "r")
+                D.text(cv, "back to normal", 362 + v * 1.8, y, 24, D.MUTED, k * g, "r")
         D.text(cv, "about one third smaller during the holds", 116, 712, 28, D.AMBER, k * ramp(t, third, third + .5), "b")
         D.source(cv, "Pernett et al., European Journal of Applied Physiology 2023", a)
         D.chip(cv, "EVIDENCE", a)
@@ -770,6 +770,8 @@ def build(F):
         D.text(cv, "CO₂ after hyperventilating", x + 14, y + h * 0.93 - 8, 22, D.AMBER, a * p2, "r")
         D.text(cv, "O₂", x + 14, y + 52, 28, D.RED, a * ramp(t, late, late + .5))
         k = a * ramp(t, fall, fall + .5)
+        D.panel(cv, 1140, 320, 620, 240, k)
+        D.text(cv, "CO₂, normal start", x + w_ * 0.74, y + h * 0.04, 22, D.MUTED, a * p, "r", "r")
         D.big(cv, ["No warning."], 1180, 420, 76, k, D.RED)
         D.text(cv, "Oxygen can run too low before", 1180, 480, 30, D.INK, k, "r")
         D.text(cv, "you feel you must come up.", 1180, 520, 30, D.INK, k, "r")
@@ -844,6 +846,7 @@ def build(F):
     def o18b(cv, t, cam, a):
         lab(cv, cam, L["dome_r"], 360, 780, "The first jolt", "", a, t, jolt, D.AMBER)
         D.big(cv, ["A rhythm you never started."], 960, 940, 54, a * ramp(t, at(18, "a rhythm you"), at(18, "a rhythm you") + .6), D.INK, "b", "c")
+        D.panel(cv, 830, 985, 260, 52, a * ramp(t, F.end - 4.5, F.end - 3.5))
         D.big(cv, ["Gray Matter"], 960, 1020, 34, a * ramp(t, F.end - 4.5, F.end - 3.5), D.TEAL, "m", "c")
 
     shot(last - 0.5, dict(at=TOR + [0, 0, -1], d=84, az=-12, turn=18, push=0.14),

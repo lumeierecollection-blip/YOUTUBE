@@ -151,8 +151,11 @@ def label(cv, anchor, tx, ty, title, sub="", a=1.0, c=TEAL, progress=1.0):
     cv.drawCircle(ax, ay, 11.0, paint(c, a * 0.45, 2.0))
     al = "l" if right else "r"
     ta = a * max(0, min(1, progress * 2 - 1))
+    subs = sub.split("\n") if sub else []
+    bw = max([width(title, 30, "b")] + [width(s, 21, "r") for s in subs]) + 28
+    panel(cv, tx - 14 if right else tx - bw + 14, ty - 38, bw, 52 + 27 * len(subs), ta * 0.8, (40, 56, 72), 10)
     text(cv, title, tx, ty, 30, INK, ta, "b", al)
-    for i, s in enumerate(sub.split("\n") if sub else []):
+    for i, s in enumerate(subs):
         text(cv, s, tx, ty + 30 + i * 27, 21, MUTED, ta, "r", al)
 
 
