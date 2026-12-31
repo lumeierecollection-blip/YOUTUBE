@@ -113,4 +113,14 @@ jobs:
           python -c "from faster_whisper import WhisperModel;s,_=WhisperModel('small.en',device='cpu',compute_type='int8').transcribe('o/hp.mp4');print(' '.join(x.text.strip() for x in s))" | tee o/asr.txt
       - uses: actions/upload-artifact@v4
         if: always()
+        with:
+          name: hp-review
+          retention-days: 30
+          path: |
+            o/*.jpg
+            o/keys
+            o/*.txt
+            o/*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: hp-film, path: o, retention-days: 90 }
