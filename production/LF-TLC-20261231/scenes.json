@@ -126,7 +126,7 @@
 {"id":"21-generous","at":"s5.2","bg":"ink","trans":"push","year":2011,"source":"Concepcion, opinion of the Court; guaranteed minimum later raised to $10,000 (2009)","els":[
  {"t":"page","asset":"conc_clause","id":"p","x":-520,"top":-430,"w":900,"rot":-1,"marks":[["prem","s5.2:seven",2.2]]},
  {"t":"node","label":"Award beats AT&T's last offer?","x":430,"y":-270,"w":780,"h":120,"size":38,"in":"s5.2","enter":"right"},
- {"t":"arrow","pts":[430,-200,430,-120],"in":"s5.2:company"},
+ {"t":"arrow","pts":[430,-200,430,-120],"in":"s5.2:company's"},
  {"t":"num","to":7500,"prefix":"$","x":430,"y":0,"size":190,"in":"s5.2:seven","dur":1.6},
  {"t":"text","text":"minimum recovery","font":"sans","x":430,"y":130,"size":40,"in":"s5.2:thousand"},
  {"t":"text","text":"+ 2 x attorney's fees","x":430,"y":270,"size":64,"in":"s5.2:double","enter":"pop","bg":"#ffd23f","color":"#121116"}],

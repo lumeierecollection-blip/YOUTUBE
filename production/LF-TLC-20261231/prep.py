@@ -63,6 +63,9 @@ def sentence_table():
 SENT = sentence_table()
 
 
+BAD = []
+
+
 def cue(c):
     if isinstance(c, (int, float)):
         return float(c)
@@ -76,7 +79,7 @@ def cue(c):
     if word:
         hits = [w for w in words if wnorm(w["text"]) == wnorm(word)]
         if len(hits) < int(nth or 1):
-            raise SystemExit(f"cue {c!r}: word not in: {' '.join(w['text'] for w in words)}")
+            BAD.append(f"cue {c!r}: word not in: " + " ".join(w["text"] for w in words)); return words[0]["start"]
         t = hits[int(nth or 1) - 1]["start"]
     else:
         t = words[-1]["end"] if end else words[0]["start"]
@@ -102,6 +105,8 @@ def resolve_scenes():
                 mk[1] = cue(mk[1])
         for c in sc.get("cam", [])[1:]:
             c["at"] = cue(c["at"])
+    if BAD:
+        raise SystemExit("\n".join(BAD))
     for a, b in zip(SC, SC[1:]):
         if b["at"] <= a["at"] + 0.8:
             raise SystemExit(f"scene order: {a['id']} {a['at']} -> {b['id']} {b['at']}")
