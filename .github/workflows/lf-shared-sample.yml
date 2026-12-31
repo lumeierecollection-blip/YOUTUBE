@@ -1,0 +1,16 @@
+name: lf-shared-sample
+# Documentary-standard samples, one channel at a time. Uploads nothing to YouTube.
+on:
+  push:
+    branches: [longform/shared]
+    paths: ['.github/workflows/lf-shared-sample.yml', 'longform/shared/samples/*/run.json']
+permissions: { contents: read }
+concurrency: { group: lf-shared-sample, cancel-in-progress: true }
+jobs:
+  ait:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: longform/shared/samples/ait/job.json
+      mode: full
+      test: true

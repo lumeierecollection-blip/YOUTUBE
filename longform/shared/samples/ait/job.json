@@ -1,0 +1,64 @@
+{
+ "id": "lf-sample-ait",
+ "channel": "ai-tested",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 450,
+ "lead_s": 0.2,
+ "tail_s": 1.2,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Iapetus",
+  "style": "Read as a measured, clear business documentary narrator. Plain and confident, never salesy.",
+  "inserts": [
+   {
+    "after_paragraph": 0,
+    "title": "File:The White House - American AI investment.webm",
+    "in": 0,
+    "out": 17.96,
+    "label": "speaker"
+   }
+  ]
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/samples/ait/prep.py",
+ "hash_paths": [],
+ "data": {},
+ "audio": {
+  "target_lufs": -17,
+  "bed_db_under_voice": 12,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_PASSING.mp3",
+    "offset": 20,
+    "credit": "On the Passing of Time, Kevin MacLeod, CC BY 3.0"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "p1-0.4",
+    "synth": "whoosh",
+    "gain_db": -6,
+    "why": "from the podium to the Ohio site"
+   },
+   {
+    "at": "word:hundred",
+    "synth": "impact",
+    "gain_db": -4,
+    "why": "the guarantee figure lands on the building"
+   },
+   {
+    "at": "word:lease#2",
+    "synth": "ping",
+    "gain_db": -10,
+    "why": "the sentence is highlighted in the original post"
+   }
+  ]
+ }
+}

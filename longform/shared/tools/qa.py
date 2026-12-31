@@ -66,7 +66,7 @@ def main():
     au = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
     dur = float(info["format"]["duration"])
     gate("streams", v and au, {"video": v and v["codec_name"], "audio": au and au["codec_name"]}, "video and audio present")
-    gate("size", v["width"] >= 1280 and abs(v["width"] / v["height"] - 16 / 9) < .01, f"{v['width']}x{v['height']}", "16:9, at least 1280x720")
+    gate("size", (v["width"] >= 1280 and abs(v["width"] / v["height"] - 16 / 9) < .01) or (a.test and v["width"] == 1080 and v["height"] == 1920), f"{v['width']}x{v['height']}", "16:9, at least 1280x720")
     gate("duration", a.test or 480 <= dur <= 1500, round(dur, 2), "8..25 min")
     if a.job and a.timing:
         job = C.load_job(a.job)

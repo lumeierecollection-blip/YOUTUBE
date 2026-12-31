@@ -49,4 +49,16 @@ def main():
         (O / "review" / f"{c['id']}.txt").write_text(text or "(no speech)\n", encoding="utf-8")
     (O / "review" / "provenance.json").write_text(json.dumps(prov, indent=1, ensure_ascii=False), encoding="utf-8")
 
-main()
+def fetch(title, dest, start=0, end=None):
+    """One free-licence Commons video, trimmed to dest (mp4). Returns its licence record; raises on a non-free licence."""
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": title, "prop": "imageinfo", "iiprop": "url|extmetadata"})
+    ii = next(iter(json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"].values()))["imageinfo"][0]
+    lic = ii["extmetadata"].get("LicenseShortName", {}).get("value", "")
+    if not FREE.match(lic): raise SystemExit(f"licence not accepted for {title}: {lic}")
+    raw = str(dest) + ".raw" + pathlib.Path(urllib.parse.urlparse(ii["url"]).path).suffix
+    pathlib.Path(raw).write_bytes(get(ii["url"]))
+    trim = ["-ss", str(start or 0)] + (["-to", str(end)] if end else [])
+    run("ffmpeg", "-v", "error", "-y", *trim, "-i", raw, "-vf", "fps=30", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", str(dest))
+    return {"title": title, "source_url": ii["descriptionurl"], "licence": lic}
+
+if __name__ == "__main__": main()

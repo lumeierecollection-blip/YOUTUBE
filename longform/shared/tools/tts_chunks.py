@@ -214,12 +214,34 @@ def main():
                     sentences.append({"text": spoken[i][s0:s1].strip(), "start": ws[cur]["start"], "end": ws[cur:cur + n2][-1]["end"], "paragraph": i})
                 cur += n2
     silence(job["tail_s"])
+    inserts, shift = [], []
+    for n, x in enumerate(sorted(v.get("inserts", []), key=lambda x: x["after_paragraph"])):
+        import clips as K
+        mp4 = out / f"insert{n}.mp4"
+        rec = K.fetch(x["title"], mp4, x.get("in", 0), x.get("out"))
+        data = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vn", "-af", "loudnorm=I=-18:TP=-2:LRA=11", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-"], check=True, capture_output=True).stdout
+        i, added = x["after_paragraph"], sum(d for _, d in shift)
+        cut = (tp[i]["end"] + (tp[i + 1]["start"] if i + 1 < len(tp) else tp[i]["end"] + 0.4)) / 2 + added
+        pre, post = 0.25, 0.35
+        block = b"\x00\x00" * int(pre * SR) + data + b"\x00\x00" * int(post * SR)
+        at = int(round(cut * SR)) * 2
+        pcm[at:at] = block
+        dur = len(block) / 2 / SR
+        shift.append((cut - added, dur))
+        inserts.append({"start": round(cut + pre, 3), "end": round(cut + pre + len(data) / 2 / SR, 3), "after_paragraph": i, "label": x.get("label", ""), **rec})
+        mp4.unlink()
+        pathlib.Path(str(mp4) + ".raw" + pathlib.Path(x["title"]).suffix).unlink(missing_ok=True)
+    moved = lambda s: round(s + sum(d for c, d in shift if s >= c), 3)
+    for group in (words, sentences, tp):
+        for w in group:
+            w["start"], w["end"] = moved(w["start"]), moved(w["end"])
+    t = len(pcm) / 2 / SR
     raw = out / "voice.raw"
     raw.write_bytes(bytes(pcm))
     C.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", str(raw), str(out / "voice.wav")])
     raw.unlink()
     ch = [{"title": c["title"], "paragraph": c["paragraph"], "start": tp[c["paragraph"]]["start"]} for c in chapters if c["paragraph"] < len(tp)]
-    (out / "timing.json").write_text(json.dumps({"duration": round(t, 3), "paragraphs": tp, "chapters": ch, "sentences": sentences, "words": words}, indent=1), encoding="utf-8")
+    (out / "timing.json").write_text(json.dumps({"duration": round(t, 3), "paragraphs": tp, "chapters": ch, "sentences": sentences, "words": words, "inserts": inserts}, indent=1), encoding="utf-8")
     (out / "narration.srt").write_text("".join(f"{n + 1}\n{ts(c['start'])} --> {ts(c['end'])}\n{c['text']}\n\n" for n, c in enumerate(sentences)), encoding="utf-8")
     print(f"tts: timeline {t:.1f} s, {rep['continuity']}")
     return 0

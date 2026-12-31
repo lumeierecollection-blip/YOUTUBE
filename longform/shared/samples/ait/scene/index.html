@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07090d}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="/_lfshared/runtime/lf.js"></script>
+<script>
+// AI Tested documentary sample. Every picture is a real clip, photograph or document; graphics are drawn onto them.
+const { D, ease, span, lerp, clamp, loadImage, page } = LF;
+const g = document.getElementById("c").getContext("2d"), W = 1080, H = 1920, T = D.timing, P = T.paragraphs, IN = T.inserts[0];
+const SANS = "Inter, DejaVu Sans, sans-serif";
+let M, img = {}, doc = {}, frames = {};
+const ready = (async () => {
+  M = await (await fetch("../build/media.json")).json();
+  for (const k of ["piketon", "nvidia_hq", "huang", "hall", "construction", "power"]) img[k] = await loadImage(`../build/img/${k}.jpg`).catch(() => null);
+  for (const k of ["blog", "pr_ohio", "call_labs"]) doc[k] = await loadImage(`../build/${M.docs[k].file}`);
+})();
+const clipFrame = async (n) => { n = clamp(Math.round(n), 1, M.clip_frames); return frames[n] || (frames[n] = await loadImage(`../build/clip/${String(n).padStart(4, "0")}.jpg`)); };
+// full-bleed photograph seen by a camera: from [cx, cy, zoom] to [cx, cy, zoom] (cx, cy in 0..1 of the picture)
+function photo(im, a, b, u, dim = 0) {
+  const e = ease(u), cx = lerp(a[0], b[0], e), cy = lerp(a[1], b[1], e), z = lerp(a[2], b[2], e);
+  const s = Math.max(W / im.width, H / im.height) * z, vw = W / s, vh = H / s;
+  const x = clamp(cx * im.width - vw / 2, 0, im.width - vw), y = clamp(cy * im.height - vh / 2, 0, im.height - vh);
+  g.drawImage(im, x, y, vw, vh, 0, 0, W, H);
+  if (dim) { g.fillStyle = `rgba(5,8,12,${dim})`; g.fillRect(0, 0, W, H); }
+  return (px, py) => [(px * im.width - x) * s, (py * im.height - y) * s];   // picture point -> screen point
+}
+const shade = (y0, y1, a) => { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "rgba(4,7,11,0)"); gr.addColorStop(1, `rgba(4,7,11,${a})`); g.fillStyle = gr; g.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
+function text(s, x, y, size, color = "#fff", weight = 700, align = "left") { g.font = `${weight} ${size}px ${SANS}`; g.textAlign = align; g.fillStyle = color; g.shadowColor = "rgba(0,0,0,.65)"; g.shadowBlur = 18; g.fillText(s, x, y); g.shadowBlur = 0; }
+const source = (s) => text(s, 56, 1840, 27, "rgba(255,255,255,.78)", 500);
+function pin(pt, label, sub, u, right = true) {   // a label tied to a place in the photograph
+  const e = ease(u); if (e <= 0) return; const [x, y] = pt, ex = x + (right ? 90 : -90) * e, ey = y - 170 * e;
+  g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
+  g.fillStyle = "#35d0ba"; g.beginPath(); g.arc(x, y, 11 * e, 0, 7); g.fill();
+  g.globalAlpha = e; text(label, ex, ey - 46, 44, "#fff", 800, right ? "left" : "right"); text(sub, ex, ey - 6, 30, "#bfeee6", 500, right ? "left" : "right"); g.globalAlpha = 1;
+}
+// a real document page under the camera: moves from the top of the page to the quoted line, which is marked in place
+function page_(key, needle, u, z0 = 1.0, z1 = 1.9) {
+  const d = M.docs[key], im = doc[key], rects = d.rects[needle] || Object.values(d.rects).flat(), r = rects[0];
+  const tx = rects.reduce((a, q) => a + q[0] + q[2] / 2, 0) / rects.length, ty = rects.reduce((a, q) => a + q[1] + q[3] / 2, 0) / rects.length;
+  const e = ease(span(u, 0.05, 0.6)), base = W / im.width, z = lerp(z0, z1, e) + 0.06 * u, s = base * z;
+  const cx = lerp(im.width / 2, tx, e), cy = lerp(H / 2 / s, ty, e);
+  g.fillStyle = "#e9e7e2"; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(W / 2, H * 0.46); g.rotate(lerp(-0.012, 0, e)); g.scale(s, s); g.translate(-cx, -cy); g.drawImage(im, 0, 0);
+  const m = ease(span(u, 0.55, 0.8)); g.globalCompositeOperation = "multiply"; g.fillStyle = "#ffe14a";
+  for (const q of rects) g.fillRect(q[0] - 4, q[1] - 3, (q[2] + 8) * m, q[3] + 6);
+  g.globalCompositeOperation = "source-over"; g.restore();
+  shade(1480, 1920, 0.92);
+}
+function captions(t) {
+  const ws = T.words.filter((w) => w.paragraph === (T.words.find((x) => x.end >= t - 0.25) || {}).paragraph);
+  if (!ws.length || (t >= IN.start - 0.2 && t <= IN.end + 0.1)) return;
+  const chunks = []; let c = [];
+  for (const w of ws) { c.push(w); if (c.length === 4 || /[.,?]$/.test(w.text)) { chunks.push(c); c = []; } } if (c.length) chunks.push(c);
+  const k = chunks.find((q) => t <= q[q.length - 1].end + 0.2) || chunks[chunks.length - 1]; if (t < k[0].start - 0.15) return;
+  g.font = `800 52px ${SANS}`; const full = k.map((w) => w.text).join(" "), wd = g.measureText(full).width, sc = Math.min(1, 960 / wd);
+  g.save(); g.translate(W / 2, 1690); g.scale(sc, sc); g.textAlign = "left"; let x = -wd / 2;
+  g.fillStyle = "rgba(6,9,14,.82)"; g.beginPath(); g.roundRect(x - 26, -60, wd + 52, 86, 14); g.fill();
+  for (const w of k) { g.fillStyle = t >= w.start && t <= w.end + 0.1 ? "#35d0ba" : "#fff"; g.fillText(w.text + " ", x, 0); x += g.measureText(w.text + " ").width; }
+  g.restore();
+}
+async function draw(t) {
+  const starts = [0, IN.start - 0.25, P[1].start - 0.35, P[2].start - 0.3, P[3].start - 0.3, P[4].start - 0.3, P[5].start - 0.3, T.duration];
+  let i = 0; while (i < 6 && t >= starts[i + 1]) i++;
+  const u = span(t, starts[i], starts[i + 1]);
+  g.fillStyle = "#07090d"; g.fillRect(0, 0, W, H);
+  if (i <= 1) {                                     // the announcement: the room fills the frame, the speaker speaks
+    const f = await clipFrame(i === 0 ? 1 + t * 30 : (t - IN.start) * 30 + 1);
+    g.save(); g.filter = "blur(38px) brightness(.42)"; g.drawImage(f, 380, 0, 320, 608, -40, -40, W + 80, H + 80); g.restore();
+    const z = lerp(1.0, 1.1, i === 0 ? u * 0.3 : u), w = W * z, h = 608 * z;
+    g.drawImage(f, (W - w) / 2, 640 - (h - 608) / 2, w, h);
+    text("THE WHITE HOUSE", 56, 230, 34, "#35d0ba", 800); text("21 January 2025", 56, 290, 52);
+    if (i === 1) { g.globalAlpha = ease(span(t, IN.start, IN.start + 0.6)); text("President Donald Trump", 56, 1390, 46, "#fff", 800); text("original audio", 56, 1440, 30, "#bfeee6", 500); g.globalAlpha = 1; }
+    source("Video: The White House, public domain, via Wikimedia Commons");
+  } else if (i === 2) {                             // the site, with who does what marked on it
+    const at = photo(img.piketon || img.construction, [0.35, 0.55, 1.05], [0.62, 0.52, 1.45], u, 0.18);
+    shade(1100, 1920, 0.85);
+    pin(at(0.56, 0.56), "SB Energy", "builds and owns it", span(u, 0.25, 0.4), false);
+    pin(at(0.66, 0.6), "OpenAI", "leases it for 20 years", span(u, 0.55, 0.7), true);
+    text("OHIO", 56, 230, 34, "#35d0ba", 800); text(img.piketon ? "The Portsmouth site, Piketon" : "Illustrative construction site", 56, 290, 46);
+    source("Archive photograph, Wikimedia Commons. Deal: NVIDIA release, 17 August 2026");
+  } else if (i === 3) {                             // the guarantor: the figure stands on Nvidia's own building
+    const at = photo(img.nvidia_hq, [0.3, 0.5, 1.0], [0.6, 0.5, 1.3], u, 0.12);
+    shade(900, 1920, 0.9); shade(560, 0, 0.6);
+    const w = T.words.find((x) => x.paragraph === 2 && /hundred/i.test(x.text)), v = ease(span(t, w.start - 0.1, w.start + 0.9));
+    if (t > w.start - 0.1) { text("up to", 56, 1230, 54, "#bfeee6", 600); text(`$${Math.round(105 * v)}B`, 50, 1440, 230, "#35d0ba", 900); text("Nvidia's guarantee on lease and power payments", 56, 1520, 36, "#fff", 600); text("a ceiling, not a payment", 56, 1570, 32, "#ffd27a", 600); }
+    source("NVIDIA release and blog, 17 August 2026. Photo: Wikimedia Commons");
+  } else if (i === 4) {                             // the sentence, in the post where he wrote it
+    page_("blog", "OpenAI will pay the lease", u, 1.0, 2.1);
+    if (img.huang) { const x = lerp(-420, 56, ease(span(u, 0.1, 0.35))); g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 40; g.fillStyle = "#fff"; g.fillRect(x - 12, 1208, 364, 424); g.shadowBlur = 0; const im = img.huang, s = Math.max(340 / im.width, 400 / im.height); g.beginPath(); g.rect(x, 1220, 340, 400); g.clip(); g.drawImage(im, x - (im.width * s - 340) / 2, 1220, im.width * s, im.height * s); g.restore(); text("Jensen Huang, Nvidia", 420, 1600, 34, "#fff", 700); }
+    source("NVIDIA blog by Jensen Huang, 17 August 2026");
+  } else if (i === 5) {                             // the finance chief, in the call transcript
+    page_("call_labs", "are growing faster than", u, 1.0, 2.0);
+    text("Colette Kress, Nvidia finance chief", 56, 1570, 36, "#ffd27a", 700);
+    source("NVIDIA earnings call transcript, 26 August 2026");
+  } else {
+    photo(img.hall || img.construction, [0.5, 0.5, 1.25], [0.5, 0.46, 1.02], u, 0.3); shade(1100, 1920, 0.85);
+    text("Who signs the guarantee?", W / 2, 1480, 64, "#fff", 800, "center");
+    source("Illustrative data hall, Wikimedia Commons");
+  }
+  captions(t);
+}
+page({ ready, draw });
+</script></body></html>
