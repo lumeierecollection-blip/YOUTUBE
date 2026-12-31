@@ -60,7 +60,7 @@ class Layout(unittest.TestCase):
 
     def test_brief_fault_is_tolerated(self):
         ok = state([200, 300, 800, 380])
-        self.assertEqual(audit.judge([(0, state([-200, 300, 300, 380])), (0.5, ok)]), [])
+        self.assertEqual(audit.judge([(0, state([-200, 300, 300, 380])), (0.5, ok), (1.0, ok)]), [])
 
     def test_unreadable_passage_fails(self):
         self.assertTrue(audit.judge(held(state([100, 500, 900, 512], line=12, kind="passage"))))
