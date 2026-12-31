@@ -157,10 +157,10 @@ def build_C(fr):
     em = M("earth"); uv = em("TexCoord"); t_ = em.img(f"{TEX}/earth/color.png", uv.outputs["UV"]); g = em("HueSaturation", {"Saturation": 1.2, "Value": 1.5, "Color": t_.outputs[0]})
     no = em("TexNoise", {0: uv.outputs["Object"], 2: 14., 3: 10}); bump = em("Bump", {"Strength": .5, "Distance": .03, "Height": no.outputs[0]})
     em.surf(em("BsdfPrincipled", {"Base Color": g, "Roughness": .75, "Normal": bump, "Specular IOR Level": .3})); earth = sphere("earth", R.RE, em, 512, 256)
-    cm = M("clouds"); cu = cm("TexCoord"); ct = cm.img(f"{TEX}/earth/clouds_seamless.png", cu.outputs["UV"]); cm.surf(cm("MixShader", {0: cm.math("MULTIPLY", ct.outputs[1], .7), 1: cm("BsdfTransparent"), 2: cm("BsdfDiffuse", {0: (.95, .95, .95, 1)})})); clouds = sphere("clouds", R.RE * 1.0022, cm, 256, 128)
+    cm = M("clouds"); cu = cm("TexCoord"); ct = cm.img(f"{TEX}/earth/clouds_seamless.png", cu.outputs["UV"]); cm.surf(cm("MixShader", {0: cm.math("MULTIPLY", ct.outputs[1], .3), 1: cm("BsdfTransparent"), 2: cm("BsdfDiffuse", {0: (.95, .95, .95, 1)})})); clouds = sphere("clouds", R.RE * 1.0022, cm, 256, 128)
     pm = M("ball"); pm.surf(pm("AddShader", {0: pm("BsdfPrincipled", {"Base Color": (1., .42, .05, 1), "Roughness": .35}), 1: pm("Emission", {0: (1., .45, .06, 1), 1: 1.4})}))
     for u in (0, 1):
-        b = sphere(f"ball{u}", .022, pm, 64, 32); b.location = Vector(R.surf(u, .03))
+        b = sphere(f"ball{u}", .028, pm, 64, 32); b.location = Vector(R.surf(u, .03))
     lm = sun((-.2, .3, .9), .5, (.8, .85, 1), 20)
     for i in fr:
         put_cam(cam, R.cam(T, i), i); earth.rotation_euler = (0, 0, 0)

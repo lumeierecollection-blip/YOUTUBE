@@ -99,9 +99,9 @@ def draw(i):
     if shot == "G":
         s, proj, C = g_state(t)
         k = fade(t, T.tG + .15, T.word("five") + .3)
-        for c, name, dy in ((C[0], "MILKY WAY  (you)", 190), (C[1], "ANDROMEDA", -190)):
+        for c, name, dy in ((C[0], "MILKY WAY  (you)", 150), (C[1], "ANDROMEDA", -190)):
             if k > 0:
-                x, y, _ = proj(c); x = min(W - 260, max(260, x)); text(d, (x, y + dy), name, font("JB7", 36), INK, k); d.line([(x, y + dy - 34 if dy > 0 else y + dy + 34), (x, y + dy * .45)], fill=al(ACC, k), width=4)
+                x, y, _ = proj(c); x = min(W - 260, max(260, x)); y = min(1060, y); text(d, (x, y + dy), name, font("JB7", 36), INK, k); d.line([(x, y + dy - 34 if dy > 0 else y + dy + 34), (x, y + dy * .45)], fill=al(ACC, k), width=4)
         hit = T.word("five"); yrs = 5.0 * R.clamp((t - T.tG) / max(hit - T.tG + .5, .5))
         k = fade(t, T.tG + .1, L[4] - .1)
         if k > 0: text(d, (W / 2, 392), f"+{yrs:.1f}", font("SG7", 180), INK, k); text(d, (W / 2, 516), "BILLION YEARS, IF IT HITS", font("JB7", 36), DIM, k)

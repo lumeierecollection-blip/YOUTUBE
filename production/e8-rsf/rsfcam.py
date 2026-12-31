@@ -57,9 +57,8 @@ def surf(u, lift=0.0): a = ARC * u; return (math.cos(a) * N0 + math.sin(a) * TAN
 def camC(T, t):
     x = clamp((t - T.tC) / (T.tH - T.tC)); a = T.word("next") if T.L else 0
     k = ss(t, a - .25, a + 1.35)
-    side = unit(np.cross(TAN, N0))
-    p0 = surf(0) + N0 * .16 - TAN * .34 + side * .06; t0 = surf(0, .03)
-    p1 = surf(.5) + unit(surf(.5)) * 1.75 - TAN * .25 + side * 1.05; t1 = surf(.5)
+    p0 = surf(0) + N0 * .34 - TAN * .52; t0 = surf(0, .03)
+    p1 = surf(.5) + unit(surf(.5)) * 2.5 - TAN * 1.1; t1 = surf(.5)          # behind the Sun ball, so the 1,000 km runs up the screen
     pos = mix(p0, p1, k) - TAN * .05 * (1 - x); tgt = mix(t0, t1, k)
     return pos, tgt, 0.0, mix(46, 42, k)
 
