@@ -22,8 +22,8 @@ zone = lambda e: next((t for t in tg(e) if 1201 <= t <= 1216), 0)
 def shot(e):
     t = tg(e); return {"id": e["id"], "match": lab[e["matchId"]], "x": e["positions"][0]["x"], "y": e["positions"][0]["y"], "zone": 0 if 2101 in t else zone(e), "on": 1801 in t, "goal": 101 in t, "pen": e["subEventName"] == "Penalty"}
 HN, RN = TP["hero"]["name"], TP["rival"]["name"]
-gi = [shot(e) for e in events if nm.get(e["playerId"]) == HN and e["eventName"] == "Shot"]
-ka = [shot(e) for e in events if nm.get(e["playerId"]) == RN and e["matchPeriod"] != "P" and (e["eventName"] == "Shot" or e["subEventName"] == "Penalty") and 101 in tg(e)]
+gi = [shot(e) for e in events if nm.get(e["playerId"]) == HN and (e["eventName"] == "Shot" or e["subEventName"] == "Free kick shot") and e["matchPeriod"] != "P"]
+ka = [shot(e) for e in events if nm.get(e["playerId"]) == RN and e["matchPeriod"] != "P" and (e["eventName"] == "Shot" or e["subEventName"] in ("Penalty", "Free kick shot")) and 101 in tg(e)]
 # every number the script and the screen state is checked against the log; a wrong one stops the render
 assert len(gi) == CL["hero_shots"] and sum(s["goal"] for s in gi) == CL["hero_goals"], ("hero shots/goals", len(gi), sum(s["goal"] for s in gi))
 assert len(ka) == CL["rival_goals"] and sum(s["pen"] for s in ka) == CL["rival_penalties"], ("rival goals", len(ka))
