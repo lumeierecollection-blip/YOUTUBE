@@ -14,7 +14,7 @@
   "ital_cost": {"doc": "italian", "find": "several hundred thousand dollars", "marks": {"cost": "at least several hundred thousand dollars, and might exceed $1 million", "max": "$38,549 when trebled"}},
   "ital_held": {"doc": "italian", "find": "affordable procedural path", "marks": {"path": "affordable procedural path to the vindication of every claim"}},
   "ital_kagan": {"doc": "italian", "find": "Too darn bad", "marks": {"bad": "Too darn bad", "owner": "The owner of a small restau"}},
-  "epic_q": {"doc": "epic", "find": "Should employees and employers be allowed", "marks": {"q": "Should employees and employers be allowed to agree that any disputes between them will be resolved through one-on-one arbitration?"}},
+  "epic_q": {"doc": "epic", "find": "Should employees and employers be allowed", "marks": {"q": "Should employees and employers be allowed to agree that any disputes between them will be resolved through one-on-one arbitration?", "oo": "one-on-one arbitration"}},
   "epic_200": {"doc": "epic", "find": "$200,000 to recover only", "marks": {"two": "would likely have to spend $200,000 to recover only $1,867.02 in overtime pay"}},
   "epic_53": {"doc": "epic", "find": "53.9% do today", "marks": {"pct": "only 2.1% of nonunionized companies imposed mandatory arbitration agreements on their employees in 1992, but 53.9% do today"}},
   "cfpb_noclass": {"doc": "cfpb", "find": "Nearly all the arbitration clauses studied include provisions", "marks": {"nc": "Nearly all the arbitration clauses studied include provisions stating that arbitration may not proceed on a class basis"}},

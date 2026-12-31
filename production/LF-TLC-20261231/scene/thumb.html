@@ -18,9 +18,9 @@ h1 b{color:#ff4a3d;font-weight:400}
 <script src="../build/data.js"></script>
 <script>
 /* one dominant authentic evidence element: the real clause on the real opinion page, highlighted */
-const a = window.DATA.assets.conc_clause, m = a.marks.prem || [[.2, .5, .6, .02]];
+const a = window.DATA.assets.epic_q, m = a.marks.oo || [[.2, .5, .6, .02]];
 const x0 = Math.min(...m.map(r => r[0])), y0 = Math.min(...m.map(r => r[1])), y1 = Math.max(...m.map(r => r[1] + r[3])), x1 = Math.max(...m.map(r => r[0] + r[2]));
-const w = 560 / (x1 - x0), h = w * a.h / a.w, p = document.getElementById("page");
+const w = 540 / (x1 - x0), h = w * a.h / a.w, p = document.getElementById("page");
 p.style.width = w + "px"; p.style.height = h + "px";
 p.style.left = (940 - (x0 + x1) / 2 * w) + "px"; p.style.top = (360 - (y0 + y1) / 2 * h) + "px";
 p.style.transform = "rotate(-4deg)"; p.style.transformOrigin = `${(x0 + x1) / 2 * 100}% ${(y0 + y1) / 2 * 100}%`;

@@ -44,13 +44,12 @@
  {"t":"arrow","pts":[-590,30,-380,230],"in":"s2.2","color":"#e8483b"},
  {"t":"node","label":"ARBITRATION","sub":"a private decision maker","x":-60,"y":250,"w":600,"h":170,"stroke":"#e8483b","in":"s2.2:private-0.6","enter":"left"},
  {"t":"text","text":"review only on narrow grounds","font":"sans","x":540,"y":250,"size":40,"in":"s2.3","enter":"right","bg":"#e8483b","color":"#fff"}],
- "cam":[{"s":1.25,"x":-420},{"at":"s2.1:court","s":1.05,"x":20,"y":-90,"dur":2.5},{"at":"s2.2","s":1.02,"x":-60,"y":90,"dur":2},{"at":"s2.3","s":1.12,"x":120,"y":160,"dur":2}]},
+ "cam":[{"s":1.1,"x":-240},{"at":"s2.1:court","s":1.0,"x":20,"y":-40,"dur":2.5},{"at":"s2.2","s":1.0,"y":40,"dur":2},{"at":"s2.3","s":1.04,"x":60,"y":60,"dur":2}]},
 {"id":"07-trade","at":"s2.4","bg":"paper","trans":"up","source":"Concepcion (2011); CFPB Arbitration Study (2015)","els":[
  {"t":"text","text":"NOT AUTOMATICALLY\nA BAD TRADE","x":0,"y":-220,"size":100,"color":"#121116","in":"s2.4"},
  {"t":"node","label":"QUICKER","x":-480,"y":130,"w":420,"h":200,"stroke":"#121116","color":"#121116","size":58,"in":"s2.4:quicker","enter":"drop"},
  {"t":"node","label":"SIMPLER","x":0,"y":130,"w":420,"h":200,"stroke":"#121116","color":"#121116","size":58,"in":"s2.4:simpler","enter":"drop"},
  {"t":"node","label":"CHEAPER","x":480,"y":130,"w":420,"h":200,"stroke":"#121116","color":"#121116","size":58,"in":"s2.4:cheaper","enter":"drop"},
- {"t":"text","text":"can be","font":"mono","x":0,"y":320,"size":36,"color":"#121116","in":"s2.4"}],
  "cam":[{"s":1.12,"y":-80},{"at":"s2.4","s":0.98,"y":20,"dur":3}]},
 {"id":"08-noclass","at":"s2.5","bg":"ink","trans":"push","source":"CFPB Arbitration Study, Section 1.4.1: 85 to 100 percent of clauses, by product","els":[
  {"t":"page","asset":"cfpb_noclass","id":"p","x":-420,"top":-420,"w":1050,"rot":-1.5,"marks":[["nc","s2.5:add",2]]},
@@ -70,20 +69,20 @@
 
 {"id":"11-century","at":"s3.1","bg":"ink","trans":"push","year":1925,"source":"","els":[
  {"t":"text","text":"1925","x":0,"y":-40,"size":420,"color":"#ffd23f","in":"s3.1","enter":"pop","d":250},
- {"t":"img","asset":"coolidge","x":-640,"y":90,"w":420,"gray":true,"frame":"print","rot":-4,"in":"s3.1:century","enter":"drop","cap":"President Calvin Coolidge"},
+ {"t":"img","asset":"coolidge","x":-600,"y":20,"w":400,"gray":true,"frame":"print","rot":-4,"in":"s3.1:century","enter":"drop","cap":"President Calvin Coolidge"},
  {"t":"img","asset":"capitol","x":610,"y":70,"w":700,"gray":true,"frame":"print","rot":3,"in":"s3.1:problem","enter":"drop","cap":"The U.S. Capitol (modern photograph)"}],
- "cam":[{"s":1.18},{"at":"s3.1+1","s":0.96,"dur":5}]},
+ "cam":[{"s":1.1},{"at":"s3.1+1","s":0.96,"dur":5}]},
 {"id":"12-refuse","at":"s3.2","bg":"paper","trans":"up","year":1925,"source":"Southland v. Keating (1984), quoting the 1924 House Report","els":[
  {"t":"node","label":"AGREEMENT TO ARBITRATE","sub":"signed before any dispute","x":-520,"y":-120,"w":660,"h":190,"stroke":"#121116","color":"#121116","in":"s3.2","enter":"left","set":[{"at":"s3.2:walk","strike":1}]},
  {"t":"arrow","pts":[-160,-120,190,-120],"in":"s3.2:promise","color":"#c8322b"},
  {"t":"node","label":"COURT","sub":"walk in anyway","x":540,"y":-120,"w":620,"h":190,"stroke":"#121116","color":"#121116","in":"s3.2:walk","enter":"right"},
  {"t":"text","text":"Courts often refused to enforce it.","font":"serif","x":0,"y":190,"size":56,"color":"#121116","in":"s3.2:refused","type":"s3.2:refused"}],
- "cam":[{"s":1.2,"x":-240},{"at":"s3.2","s":1,"x":0,"dur":2},{"at":"s3.2:walk","s":1.1,"x":150,"dur":2}]},
+ "cam":[{"s":1.15,"x":-200},{"at":"s3.2:promise","s":1,"x":0,"dur":2},{"at":"s3.2:walk","s":1.05,"x":30,"dur":2}]},
 {"id":"13-act","at":"s3.3","bg":"ink","trans":"push","year":1925,"source":"United States Arbitration Act, 43 Stat. 883, approved February 12, 1925","els":[
  {"t":"page","asset":"faa","id":"p","x":0,"top":-430,"w":1150,"rot":0.6,"marks":[["valid","s3.4:valid",2],["exempt","s3.5:seamen",2.4]]},
- {"t":"stamp","text":"Federal Arbitration Act","x":0,"y":330,"size":72,"in":"s3.3:federal","rot":-3,"fix":true,"bg":"rgba(20,10,10,.93)","out":"s3.4"},
- {"t":"text","text":"VALID. IRREVOCABLE. ENFORCEABLE.","x":0,"y":340,"size":60,"in":"s3.4:enforceable-0.6","fix":true,"bg":"#ffd23f","color":"#121116","out":"s3.5"},
- {"t":"text","text":"Carved out: seamen, railroad employees,\nother workers in interstate commerce","font":"sans","x":0,"y":340,"size":42,"in":"s3.5:carved","fix":true,"bg":"#121116"}],
+ {"t":"stamp","text":"Federal Arbitration Act","x":0,"y":400,"size":72,"in":"s3.3:federal","rot":-3,"fix":true,"bg":"rgba(20,10,10,.93)","out":"s3.4"},
+ {"t":"text","text":"VALID. IRREVOCABLE. ENFORCEABLE.","x":0,"y":410,"size":60,"in":"s3.4:enforceable-0.6","fix":true,"bg":"#ffd23f","color":"#121116","out":"s3.5"},
+ {"t":"text","text":"Carved out: seamen, railroad employees,\nother workers in interstate commerce","font":"sans","x":0,"y":410,"size":42,"in":"s3.5:carved","fix":true,"bg":"#121116"}],
  "cam":[{"s":0.82,"y":80},{"at":"s3.3+0.8","s":0.95,"y":-40,"dur":3},{"at":"s3.4","on":"p.valid","s":1.7,"dur":2},{"at":"s3.5","on":"p.exempt","s":1.65,"dur":1.8}]},
 {"id":"14-walsh","at":"s3.6","bg":"blue","trans":"zoom","year":1925,"source":"Ginsburg dissent in Epic Systems (2018), quoting the 1923 Senate hearing","els":[
  {"t":"img","asset":"walsh","x":-520,"y":20,"w":600,"gray":true,"frame":"print","rot":-2,"in":"s3.6","enter":"left","cap":"Senator Thomas J. Walsh of Montana"},
@@ -103,10 +102,10 @@
  {"t":"text","text":"Burger, C.J., for the majority","font":"mono","x":520,"y":330,"size":32,"color":"#121116","in":"s4.3"}],
  "cam":[{"s":0.95},{"at":"s4.2+0.5","on":"p.seven","s":1.5,"dx":200,"dur":2},{"at":"s4.2:state","s":1.05,"x":80,"y":0,"dur":2},{"at":"s4.3","s":1.18,"x":300,"y":60,"dur":3}]},
 {"id":"17-oconnor","at":"s4.4","bg":"ink","trans":"push","year":1984,"source":"O'Connor, J., dissenting, Southland","els":[
- {"t":"img","asset":"oconnor","x":-500,"y":30,"w":620,"frame":"print","rot":-2,"enter":"left","cap":"Justice Sandra Day O'Connor (official portrait)"},
- {"t":"text","text":"DISSENT","x":380,"y":-220,"size":130,"color":"#9fc4ff","in":"s4.4:dissented","enter":"pop"},
- {"t":"text","text":"In her view, Congress had\nwritten a rule for\nfederal courts.","font":"serif","x":380,"y":90,"size":64,"in":"s4.4:view","type":"s4.4:view","tdur":3}],
- "cam":[{"s":1.1,"x":-150},{"at":"s4.4:view","s":1,"x":40,"dur":3}]},
+ {"t":"img","asset":"oconnor","x":-520,"y":10,"w":500,"frame":"print","rot":-2,"enter":"left","cap":"Justice Sandra Day O'Connor (official portrait)"},
+ {"t":"text","text":"DISSENT","x":320,"y":-220,"size":130,"color":"#9fc4ff","in":"s4.4:dissented","enter":"pop"},
+ {"t":"text","text":"In her view, Congress had\nwritten a rule for\nfederal courts.","font":"serif","x":320,"y":90,"size":64,"in":"s4.4:view","type":"s4.4:view","tdur":3}],
+ "cam":[{"s":1.04,"x":-20},{"at":"s4.4:view","s":1,"x":0,"dur":3}]},
 {"id":"18-gilmer","at":"s4.5","bg":"paper","trans":"up","year":1991,"source":"Gilmer v. Interstate/Johnson Lane, 500 U.S. 20 (1991)","els":[
  {"t":"img","asset":"nyse","x":620,"y":0,"w":640,"gray":true,"frame":"print","rot":3,"cap":"New York Stock Exchange floor (illustrative photograph)"},
  {"t":"page","asset":"gilmer1","id":"p","x":-420,"top":-430,"w":900,"rot":-1.5,"marks":[["age","s4.5:sixty",1.4],["reg","s4.6:registration",1]]},
@@ -134,23 +133,23 @@
 {"id":"22-better","at":"s5.3","bg":"paper","trans":"up","year":2011,"source":"District Court findings as recounted in Concepcion","els":[
  {"t":"node","label":"INSIDE THIS CLAUSE","sub":"informal, quick, premium if underpaid","x":-450,"y":-80,"w":720,"h":240,"stroke":"#121116","color":"#121116","enter":"left"},
  {"t":"node","label":"INSIDE A CLASS ACTION","sub":"months or years; maybe a few dollars","x":450,"y":-80,"w":720,"h":240,"stroke":"#8a8274","color":"#121116","enter":"right"},
- {"t":"stamp","text":"Trial court: better off","x":-450,"y":150,"size":60,"in":"s5.3:better","rot":-5,"color":"#1d6b3a","bg":"#f4efe4"},
+ {"t":"stamp","text":"Trial court: better off","x":-400,"y":150,"size":50,"in":"s5.3:better","rot":-5,"color":"#1d6b3a","bg":"#f4efe4"},
  {"t":"stamp","text":"Struck down anyway","x":0,"y":330,"size":88,"in":"s5.4:struck","rot":-3,"bg":"#f4efe4"}],
- "cam":[{"s":1.15,"x":-220},{"at":"s5.3:inside","s":1,"x":0,"dur":2},{"at":"s5.4","s":1.08,"y":100,"dur":2}]},
+ "cam":[{"s":1.06,"x":-60},{"at":"s5.3:inside","s":0.98,"x":0,"dur":2},{"at":"s5.4","s":1.04,"y":60,"dur":2}]},
 {"id":"23-vote","at":"s5.5","bg":"ink","trans":"zoom","year":2011,"source":"Concepcion: Scalia, J., for the Court; Breyer, J., dissenting","els":[
  {"t":"dots","n":9,"cols":9,"gap":150,"r":56,"x":0,"y":-270,"color":"#5b5750","states":[{"at":"s5.5:five","from":0,"to":5,"color":"#e8483b","dur":0.8},{"at":"s5.5:four","from":5,"to":9,"color":"#6ea2ff","dur":0.6}]},
  {"t":"text","text":"REVERSED, 5 TO 4","x":0,"y":-140,"size":70,"in":"s5.5:reversed","enter":"pop"},
  {"t":"page","asset":"conc_held","id":"p","x":0,"top":-30,"w":1150,"in":"s5.5","enter":"rise","marks":[["sac","s5.5:sacrifices",2],["risk","s5.5:raises",1.4]]}],
- "cam":[{"s":1.05,"y":-200},{"at":"s5.5","on":"p.sac","s":1.55,"dur":2},{"at":"s5.5:raises","on":"p.risk","s":1.55,"dur":1.6}]},
+ "cam":[{"s":1.05,"y":-200},{"at":"s5.5:sacrifices-0.4","on":"p.sac","s":1.55,"dur":2},{"at":"s5.5:raises","on":"p.risk","s":1.55,"dur":1.6}]},
 {"id":"24-override","at":"s5.6","bg":"red","trans":"wipe","year":2011,"source":"Concepcion: California's Discover Bank rule is pre-empted","els":[
  {"t":"node","label":"CALIFORNIA'S RULE","sub":"many class waivers unconscionable","x":0,"y":120,"w":900,"h":230,"enter":"rise","set":[{"at":"s5.6:overrode","strike":1,"opacity":0.55,"y":220}]},
  {"t":"node","label":"FEDERAL ARBITRATION ACT","x":0,"y":-280,"w":1100,"h":160,"size":60,"stroke":"#ffd23f","color":"#ffd23f","in":"s5.6","enter":"drop","set":[{"at":"s5.6:overrode-0.3","y":-90}]}],
  "cam":[{"s":1},{"at":"s5.6:overrode","s":1.1,"y":30,"dur":1.5}]},
 {"id":"25-breyer","at":"s5.7","bg":"blue","trans":"push","year":2011,"source":"Breyer, J., dissenting, Concepcion, quoting Carnegie v. Household International","els":[
- {"t":"img","asset":"breyer","x":-590,"y":30,"w":500,"frame":"print","rot":-2,"enter":"left","cap":"Justice Stephen Breyer (official portrait)"},
+ {"t":"img","asset":"breyer","x":-660,"y":20,"w":420,"fix":true,"frame":"print","rot":-2,"enter":"left","cap":"Justice Stephen Breyer (official portrait)"},
  {"t":"page","asset":"conc_breyer","id":"p","x":340,"top":-430,"w":900,"rot":1,"marks":[["what","s5.7:rational",2],["lun","s5.8:lunatic",2]]},
  {"t":"text","text":"\"only a lunatic or a fanatic\nsues for $30\"","font":"serif","x":180,"y":300,"size":58,"in":"s5.8:only","fix":true,"bg":"#f4efe4","color":"#121116"}],
- "cam":[{"s":1,"x":0},{"at":"s5.7","on":"p.what","s":1.45,"dx":-200,"dur":2},{"at":"s5.8","on":"p.lun","s":1.45,"dx":-200,"dur":2.4}]},
+ "cam":[{"s":1,"x":-60},{"at":"s5.7:rational-0.4","on":"p.what","s":1.4,"dx":-300,"dur":2},{"at":"s5.8","on":"p.lun","s":1.4,"dx":-300,"dur":2.4}]},
 
 {"id":"26-sharper","at":"s6.1","bg":"ink","trans":"wipe","year":2013,"source":"American Express v. Italian Colors Restaurant, 570 U.S. 228 (2013)","els":[
  {"t":"img","asset":"restaurant","x":-470,"y":20,"w":640,"frame":"print","rot":-3,"enter":"drop","cap":"Illustrative photograph, not the restaurant"},
@@ -167,7 +166,7 @@
  {"t":"rect","x":-585,"y":160,"w":50,"h":150,"fill":"#121116","sw":0,"in":"s6.4:thirty","enter":"left"},
  {"t":"num","to":38549,"prefix":"$","x":-260,"y":160,"size":110,"color":"#121116","in":"s6.4:thirty","dur":1.6},
  {"t":"text","text":"even with triple damages","font":"sans","x":330,"y":160,"size":38,"color":"#121116","in":"s6.4:triple"}],
- "cam":[{"s":1.06},{"at":"s6.4","s":1.12,"x":-160,"y":90,"dur":2}]},
+ "cam":[{"s":1.02},{"at":"s6.4","s":1.0,"x":0,"y":20,"dur":2}]},
 {"id":"28-share","at":"s6.5","bg":"ink","trans":"push","year":2013,"source":"Italian Colors","els":[
  {"t":"dots","n":200,"cols":25,"gap":48,"r":14,"x":0,"y":20,"color":"#f4efe4","appear":["s6.5",1.2],"states":[{"at":"s6.5:forbade","from":0,"to":200,"color":"#4b4740","dur":1.2},{"at":"s6.5:forbade+0.4","from":87,"to":88,"color":"#e8483b","grow":2.4,"dur":0.3}]},
  {"t":"text","text":"Shared, the cost might make sense","x":0,"y":-330,"size":62,"in":"s6.5","fix":true,"out":"s6.5"},
@@ -178,10 +177,10 @@
  {"t":"stamp","text":"Enforced, 5 to 3","x":560,"y":-330,"size":56,"in":"s6.6:five","rot":5,"fix":true,"bg":"#f4efe4"}],
  "cam":[{"s":0.85,"y":60},{"at":"s6.6","on":"p.path","s":1.7,"dur":2.5}]},
 {"id":"30-kagan","at":"s6.7","bg":"blue","trans":"push","year":2013,"source":"Kagan, J., dissenting, Italian Colors","els":[
- {"t":"img","asset":"kagan","x":-600,"y":30,"w":480,"frame":"print","rot":-2,"enter":"left","cap":"Justice Elena Kagan (official portrait)"},
+ {"t":"img","asset":"kagan","x":-660,"y":20,"w":420,"fix":true,"frame":"print","rot":-2,"enter":"left","cap":"Justice Elena Kagan (official portrait)"},
  {"t":"page","asset":"ital_kagan","id":"p","x":330,"top":-430,"w":880,"rot":1.2,"marks":[["bad","s6.7:too",0.9]]},
  {"t":"text","text":"TOO DARN BAD.","x":200,"y":290,"size":140,"in":"s6.7:too","enter":"stamp","fix":true,"bg":"#121116","color":"#ffd23f"}],
- "cam":[{"s":1,"x":0},{"at":"s6.7+0.6","s":1.08,"x":120,"dur":3},{"at":"s6.7","on":"p.bad","s":1.7,"dx":-120,"dur":1.4}]},
+ "cam":[{"s":1,"x":-60},{"at":"s6.7+0.6","s":1.08,"x":-20,"dur":3},{"at":"s6.7:too-0.3","on":"p.bad","s":1.6,"dx":-280,"dur":1.4}]},
 
 {"id":"31-work","at":"s7.1","bg":"ink","trans":"wipe","year":2018,"source":"Epic Systems Corp. v. Lewis (2018)","els":[
  {"t":"img","asset":"epiccampus","x":0,"y":0,"w":2100,"d":300,"dark":0.55,"enter":"fade"},
@@ -190,10 +189,10 @@
  {"t":"text","text":"Epic Systems campus, Verona, Wisconsin","font":"mono","x":0,"y":390,"size":24,"fix":true}],
  "cam":[{"s":1,"x":90},{"at":"s7.2","s":1.12,"x":-70,"dur":6}]},
 {"id":"32-200k","at":"s7.3","bg":"paper","trans":"up","year":2018,"source":"Ginsburg dissent, citing Sutherland v. Ernst & Young (S.D.N.Y. 2011)","els":[
- {"t":"num","to":200000,"prefix":"$","x":-470,"y":-170,"size":170,"color":"#c8322b","in":"s7.3:two","dur":1.6},
- {"t":"text","text":"likely cost of pursuing it","font":"sans","x":-470,"y":-40,"size":40,"color":"#121116","in":"s7.3:two+0.6"},
- {"t":"num","to":1867,"prefix":"$","x":490,"y":-170,"size":170,"color":"#121116","in":"s7.3:recover","dur":1.4},
- {"t":"text","text":"unpaid overtime to recover\n(plus an equal amount in damages)","font":"sans","x":490,"y":-20,"size":38,"color":"#121116","in":"s7.3:overtime"},
+ {"t":"num","to":200000,"prefix":"$","x":-440,"y":-170,"size":130,"color":"#c8322b","in":"s7.3:two","dur":1.6},
+ {"t":"text","text":"likely cost of pursuing it","font":"sans","x":-440,"y":-40,"size":40,"color":"#121116","in":"s7.3:two+0.6"},
+ {"t":"num","to":1867,"prefix":"$","x":440,"y":-170,"size":130,"color":"#121116","in":"s7.3:recover","dur":1.4},
+ {"t":"text","text":"unpaid overtime to recover\n(plus an equal amount in damages)","font":"sans","x":440,"y":-20,"size":38,"color":"#121116","in":"s7.3:overtime"},
  {"t":"page","asset":"epic_200","id":"p","x":0,"top":100,"w":1000,"in":"s7.3+1.5","enter":"rise","marks":[["two","s7.3:thousand",3]]}],
  "cam":[{"s":1.08,"y":-60},{"at":"s7.3:equal","on":"p.two","s":1.6,"dur":2}]},
 {"id":"33-gorsuch","at":"s7.4","bg":"ink","trans":"push","year":2018,"source":"Epic Systems, opinion of the Court (Gorsuch, J.)","els":[
@@ -212,10 +211,10 @@
  "cam":[{"s":1.08,"y":60},{"at":"s7.5","s":0.98,"y":0,"dur":2.5}]},
 
 {"id":"35-door","at":"s8.1","bg":"ink","trans":"wipe","year":2015,"source":"CFPB, Arbitration Study: Report to Congress (March 2015)","els":[
- {"t":"text","text":"What happens once the\ncourthouse door closes?","x":-420,"y":-100,"size":74,"in":"s8.1","type":"s8.1","tdur":2.6},
+ {"t":"text","text":"What happens once the\ncourthouse door closes?","x":-400,"y":-100,"size":64,"in":"s8.1","type":"s8.1","tdur":2.6},
  {"t":"page","asset":"cfpb_32","x":520,"top":-400,"w":720,"rot":4,"in":"s8.1","enter":"right","marks":[]},
  {"t":"stamp","text":"2015 study","x":-420,"y":190,"size":80,"color":"#ffd23f","in":"s8.1:published","rot":-4}],
- "cam":[{"s":1.12,"x":-200},{"at":"s8.1","s":0.98,"x":40,"dur":3},{"at":"s8.1:consumer","s":1.07,"x":140,"dur":3}]},
+ "cam":[{"s":1.04,"x":-40},{"at":"s8.1:published","s":0.98,"x":0,"dur":3},{"at":"s8.1:consumer","s":1.03,"x":30,"dur":3}]},
 {"id":"36-filings","at":"s8.2","bg":"paper","trans":"push","year":2015,"source":"CFPB Study: AAA filings, six consumer finance products, 2010 to 2012","els":[
  {"t":"dots","n":1847,"cols":71,"gap":20,"r":7,"x":0,"y":110,"color":"#3b362e","appear":["s8.2:counted",3]},
  {"t":"num","to":1847,"x":-420,"y":-300,"size":150,"color":"#121116","in":"s8.2:counted","dur":2.6},
@@ -228,13 +227,13 @@
  {"t":"text","text":"cases an arbitrator decided","font":"sans","x":620,"y":-120,"size":36,"in":"s8.3:three"},
  {"t":"num","to":32,"x":620,"y":80,"size":150,"in":"s8.4:thirty","dur":1},
  {"t":"text","text":"consumers won relief\n$172,433 in total","font":"sans","x":620,"y":230,"size":40,"in":"s8.4:worth"}],
- "cam":[{"s":1.15,"x":-200},{"at":"s8.4","s":1,"x":40,"dur":2},{"at":"s8.4:worth","s":1.08,"x":180,"dur":2}]},
+ "cam":[{"s":1.04,"x":-30},{"at":"s8.4","s":1,"x":20,"dur":2},{"at":"s8.4:worth","s":1.04,"x":50,"dur":2}]},
 {"id":"38-doc32","at":"s8.4>+0.1","bg":"paper","trans":"zoom","year":2015,"source":"CFPB Study, p. 12: the source paragraph","els":[
  {"t":"page","asset":"cfpb_32","id":"p","x":0,"top":-440,"w":1150,"marks":[["c32","s8.4>+0.3",0.8],["amt","s8.4>+0.9",0.8],["co","s8.5:companies+0.3",2]]},
  {"t":"num","to":227,"x":-560,"y":300,"size":130,"in":"s8.5:two","dur":1.2,"fix":true,"color":"#c8322b"},
  {"t":"text","text":"of 244: companies\nobtained relief","font":"sans","x":-200,"y":300,"size":36,"in":"s8.5:disputes","fix":true,"bg":"#121116"},
  {"t":"text","text":"about $2.8 million","x":480,"y":300,"size":66,"in":"s8.5:worth","fix":true,"bg":"#c8322b"}],
- "cam":[{"s":1.3,"y":-100},{"at":"s8.4>+0.2","on":"p.c32","s":1.7,"dur":1},{"at":"s8.5","on":"p.co","s":1.55,"dur":2}]},
+ "cam":[{"s":1.2,"y":-100},{"at":"s8.4>+0.2","on":"p.c32","s":1.35,"dur":1},{"at":"s8.5","on":"p.co","s":1.25,"dur":2}]},
 {"id":"39-class","at":"s8.6","bg":"red","trans":"wipe","year":2015,"source":"CFPB Study, Section 1.4.7: federal class settlements approved 2008 to 2012","els":[
  {"t":"dots","n":2400,"cols":80,"gap":24,"r":8,"x":0,"y":0,"color":"#8a4a45","appear":["s8.6",2],"states":[{"at":"s8.6:sixty","from":0,"to":2400,"color":"#f4efe4","dur":2.2}]},
  {"t":"num","to":160,"suffix":" million+","x":0,"y":-90,"size":200,"in":"s8.6:sixty","dur":1.6,"fix":true},
@@ -247,20 +246,20 @@
  {"t":"text","text":"Parts of the argument deserve weight.","font":"serif","x":0,"y":220,"size":50,"in":"s9.1:deserve","type":"s9.1:parts"}],
  "cam":[{"s":1.2},{"at":"s9.1+0.3","s":0.95,"dur":5}]},
 {"id":"41-messy","at":"s9.2","bg":"paper","trans":"up","year":2015,"source":"CFPB Study, Section 1.4.4 and 1.4.7","els":[
- {"t":"dots","n":100,"cols":10,"gap":56,"r":20,"x":-480,"y":40,"color":"#b9ae99","appear":["s9.2",1],"states":[{"at":"s9.2:twelve","from":0,"to":12,"color":"#c8322b","dur":0.9}]},
- {"t":"num","to":12,"suffix":"%","x":-480,"y":-350,"size":110,"color":"#c8322b","in":"s9.2:twelve","dur":0.9},
- {"t":"text","text":"of class filings had an approved\nclass settlement by the review's end","font":"sans","x":-480,"y":380,"size":34,"color":"#121116","in":"s9.2:class"},
- {"t":"dots","n":100,"cols":10,"gap":56,"r":20,"x":480,"y":40,"color":"#b9ae99","appear":["s9.2",1],"states":[{"at":"s9.3:eight","from":0,"to":8,"color":"#121116","dur":0.8}]},
- {"t":"num","to":8,"suffix":"%","x":480,"y":-350,"size":110,"color":"#121116","in":"s9.3:median","dur":0.8},
- {"t":"text","text":"median claim rate\n(where measurable)","font":"sans","x":480,"y":380,"size":34,"color":"#121116","in":"s9.3:claim"}],
- "cam":[{"s":1.25,"x":-380},{"at":"s9.2:twelve","s":1.02,"x":-60,"dur":2.5},{"at":"s9.3","s":1.1,"x":250,"dur":2}]},
+ {"t":"dots","n":100,"cols":10,"gap":56,"r":20,"x":-420,"y":0,"color":"#b9ae99","appear":["s9.2",1],"states":[{"at":"s9.2:twelve","from":0,"to":12,"color":"#c8322b","dur":0.9}]},
+ {"t":"num","to":12,"suffix":"%","x":-420,"y":-360,"size":110,"color":"#c8322b","in":"s9.2:twelve","dur":0.9},
+ {"t":"text","text":"of class filings had an approved\nclass settlement by the review's end","font":"sans","x":-420,"y":340,"size":34,"color":"#121116","in":"s9.2:class"},
+ {"t":"dots","n":100,"cols":10,"gap":56,"r":20,"x":420,"y":0,"color":"#b9ae99","appear":["s9.2",1],"states":[{"at":"s9.3:eight","from":0,"to":8,"color":"#121116","dur":0.8}]},
+ {"t":"num","to":8,"suffix":"%","x":420,"y":-360,"size":110,"color":"#121116","in":"s9.3:median","dur":0.8},
+ {"t":"text","text":"median claim rate\n(where measurable)","font":"sans","x":420,"y":340,"size":34,"color":"#121116","in":"s9.3:claim"}],
+ "cam":[{"s":1.05,"x":-90},{"at":"s9.2:twelve","s":0.98,"x":0,"dur":2.5},{"at":"s9.3","s":1.02,"x":60,"dur":2}]},
 {"id":"42-fast","at":"s9.4","bg":"blue","trans":"push","year":2015,"source":"CFPB Study, Section 1.4.3","els":[
  {"t":"num","to":5,"suffix":" months","x":-470,"y":-40,"size":170,"in":"s9.4:five","dur":0.9},
  {"t":"text","text":"when decided or settled,\ngenerally within","font":"sans","x":-470,"y":-220,"size":44,"in":"s9.4"},
  {"t":"num","to":125,"prefix":"$","x":480,"y":-40,"size":190,"color":"#f4efe4","in":"s9.4:hundred","dur":1.2},
  {"t":"text","text":"median arbitrator fee\nconsumers first paid","font":"sans","x":480,"y":-220,"size":44,"in":"s9.4:median"},
  {"t":"arrow","pts":[-820,180,820,180],"in":"s9.4","dur":5,"color":"#ffd23f"}],
- "cam":[{"s":1.15,"x":-250},{"at":"s9.4:median","s":1,"x":60,"dur":2.5}]},
+ "cam":[{"s":1.08,"x":-90},{"at":"s9.4:median","s":0.98,"x":0,"dur":2.5}]},
 {"id":"43-critics","at":"s9.5","bg":"ink","trans":"up","year":2015,"source":"Johnston and Zywicki (George Mason University), 2015","els":[
  {"t":"node","label":"THE CRITIQUE","sub":"Jason Johnston and Todd Zywicki","x":0,"y":-280,"w":900,"h":180,"enter":"drop"},
  {"t":"text","text":"The most common result is a private\nsettlement, and the study has no data\non what those settlements pay.","font":"serif","x":0,"y":20,"size":52,"in":"s9.5:study","type":"s9.5:study","tdur":4,"bg":"#f4efe4","color":"#121116"},
@@ -270,7 +269,7 @@
  {"t":"stamp","text":"still disputed","x":0,"y":-270,"size":100,"in":"s9.6","rot":-5},
  {"t":"dots","n":300,"cols":30,"gap":44,"r":13,"x":0,"y":120,"color":"#b9ae99","states":[{"at":"s9.6:few","from":150,"to":152,"color":"#c8322b","grow":2,"dur":0.3}]},
  {"t":"text","text":"Very few people bring a small claim alone.","x":0,"y":400,"size":54,"color":"#121116","in":"s9.6","fix":true}],
- "cam":[{"s":1.1,"y":-60},{"at":"s9.6","s":1,"y":60,"dur":2},{"at":"s9.6:few","s":1.6,"x":0,"y":110,"dur":2}]},
+ "cam":[{"s":1.06,"y":-40},{"at":"s9.6","s":1,"y":30,"dur":2},{"at":"s9.6:few","s":1.22,"x":0,"y":80,"dur":2}]},
 
 {"id":"45-rule","at":"s10.1","bg":"ink","trans":"wipe","year":2017,"source":"CFPB, Arbitration Agreements rule, 82 Fed. Reg. 33210 (July 19, 2017)","els":[
  {"t":"page","asset":"frrule","id":"p","x":0,"top":-420,"w":1200,"marks":[["sum","s10.1:banks",3]]},
@@ -285,7 +284,7 @@
  "cam":[{"s":0.95},{"at":"s10.3","s":1.08,"dur":3},{"at":"s10.4","s":1.0,"dur":1}]},
 {"id":"47-signed","at":"s10.5","bg":"paper","trans":"up","year":2017,"source":"Public Law 115-74, November 1, 2017","els":[
  {"t":"page","asset":"pl115","id":"p","x":0,"top":-420,"w":1100,"rot":-0.8,"marks":[["nf","s10.5:no",1.6]]},
- {"t":"img","asset":"contract","x":760,"y":160,"w":520,"frame":"print","rot":7,"d":-60},
+ {"t":"img","asset":"contract","x":690,"y":160,"w":420,"frame":"print","rot":7,"d":-60},
  {"t":"stamp","text":"Repealed","x":-500,"y":230,"size":110,"in":"s10.5:effect","rot":-10,"fix":true,"bg":"#f4efe4"}],
  "cam":[{"s":0.9},{"at":"s10.5","on":"p.nf","s":1.75,"dur":2}]},
 
@@ -299,10 +298,10 @@
  {"t":"node","label":"COURIERS","sub":"$300 filing fee each","x":-520,"y":-190,"w":620,"h":200,"stroke":"#121116","color":"#121116","in":"s11.3","enter":"left"},
  {"t":"node","label":"DOORDASH","sub":"$1,900 filing fee per case","x":520,"y":-190,"w":620,"h":200,"stroke":"#c8322b","color":"#121116","in":"s11.3:classified","enter":"right"},
  {"t":"arrow","pts":[-190,-190,190,-190],"in":"s11.3:couriers","color":"#c8322b"},
- {"t":"num","to":12,"prefix":"nearly $","suffix":" million","x":0,"y":150,"size":150,"color":"#c8322b","in":"s11.4:bill","dur":1.2},
+ {"t":"num","to":12,"prefix":"nearly $","suffix":" million","x":0,"y":150,"size":130,"color":"#c8322b","in":"s11.4:bill","dur":1.2},
  {"t":"text","text":"in administrative fees DoorDash would not tender","font":"sans","x":0,"y":290,"size":40,"color":"#121116","in":"s11.4:way"},
  {"t":"text","text":"Allegation: couriers wrongly classified as independent contractors","font":"sans","x":0,"y":420,"size":32,"color":"#121116","in":"s11.3:wrongly","fix":true}],
- "cam":[{"s":1.2,"x":-260,"y":-80},{"at":"s11.3:classified","s":1,"x":0,"y":0,"dur":2},{"at":"s11.4","s":1.12,"y":80,"dur":2}]},
+ "cam":[{"s":1.04,"x":-30},{"at":"s11.3:classified","s":0.98,"x":0,"dur":2},{"at":"s11.4","s":1.03,"y":40,"dur":2}]},
 {"id":"50-alsup","at":"s11.5","bg":"ink","trans":"wipe","year":2020,"source":"Judge William Alsup, order of February 10, 2020, p. 8","els":[
  {"t":"page","asset":"doordash","id":"p","x":0,"top":-430,"w":1100,"rot":-0.5,"marks":[["hyp","s11.5:hypocrisy",1.8]]},
  {"t":"stamp","text":"5,010 ordered to arbitration","x":0,"y":330,"size":64,"in":"s11.5:five","rot":-3,"fix":true,"bg":"rgba(20,10,10,.93)","out":"s11.5"},
@@ -315,7 +314,7 @@
 {"id":"52-rest","at":"s11.7","bg":"ink","trans":"push","year":2022,"source":"","els":[
  {"t":"node","label":"SEXUAL ASSAULT AND HARASSMENT","sub":"claimant may choose court","x":-470,"y":0,"w":820,"h":220,"size":36,"stroke":"#57b97a","enter":"left"},
  {"t":"node","label":"MOST OTHER CONSUMER AND\nWORK DISPUTES","sub":"the clause still works","x":470,"y":0,"w":820,"h":220,"size":36,"stroke":"#e8483b","in":"s11.7:consumer","enter":"right"}],
- "cam":[{"s":1.2,"x":-240},{"at":"s11.7:consumer","s":1,"x":0,"dur":2},{"at":"s11.7:clause","s":1.08,"x":150,"dur":2.5}]},
+ "cam":[{"s":1.05,"x":-60},{"at":"s11.7:consumer","s":1,"x":0,"dur":2},{"at":"s11.7:clause","s":1.04,"x":50,"dur":2.5}]},
 
 {"id":"53-gained","at":"s12.1","bg":"red","trans":"wipe","source":"","els":[
  {"t":"text","text":"WHO GAINED?","x":0,"y":-30,"size":190,"enter":"pop","set":[{"at":"s12.2","y":-350,"scale":0.42}]},
@@ -328,14 +327,14 @@
  {"t":"text","text":"a claim too small to bring alone","font":"sans","x":-460,"y":130,"size":40,"in":"s12.4:sense"},
  {"t":"num","to":38549,"prefix":"$","x":460,"y":-30,"size":170,"color":"#f4efe4","in":"s12.4:pay","dur":1.2},
  {"t":"text","text":"a claim too costly to prove alone","font":"sans","x":460,"y":130,"size":40,"in":"s12.4:prove"}],
- "cam":[{"s":1.18,"x":-200},{"at":"s12.4:pay","s":1,"x":20,"dur":2}]},
+ "cam":[{"s":1.06,"x":-60},{"at":"s12.4:pay","s":1,"x":0,"dur":2}]},
 {"id":"55-there","at":"s12.5","bg":"paper","trans":"zoom","source":"","els":[
  {"t":"page","asset":"conc_clause","id":"p","x":0,"top":-440,"w":1100,"rot":1,"marks":[["prem","s12.5:there",2]]},
  {"t":"text","text":"No hiding required.","x":0,"y":250,"size":84,"in":"s12.5","fix":true,"bg":"#121116"},
  {"t":"text","text":"Only that it be there, and that courts enforce it.","x":0,"y":390,"size":46,"in":"s12.5:courts","fix":true,"bg":"#c8322b"}],
  "cam":[{"s":1.4,"y":-100},{"at":"s12.5+0.3","s":0.9,"y":40,"dur":6}]},
 {"id":"56-look","at":"s12.6","bg":"ink","trans":"push","source":"CFPB Study, Section 2.5.1 (opt-outs)","els":[
- {"t":"text","text":"ARBITRATION","x":0,"y":-60,"size":220,"color":"#ffd23f","in":"s12.6:arbitration","enter":"stamp"},
+ {"t":"text","text":"ARBITRATION","x":0,"y":-60,"size":170,"color":"#ffd23f","in":"s12.6:arbitration","enter":"stamp"},
  {"t":"text","text":"Look for one word.","font":"serif","x":0,"y":-300,"size":66,"in":"s12.6:look","type":"s12.6:look","tdur":1.2},
  {"t":"page","asset":"cfpb_opt","id":"p","x":0,"top":260,"w":1100,"in":"s12.7","enter":"rise","marks":[["opt","s12.7:short",2.5]]}],
  "cam":[{"s":1.05,"y":-60},{"at":"s12.6:arbitration","s":1.15,"y":-40,"dur":1},{"at":"s12.7","on":"p.opt","s":1.5,"dur":2.5}]},
