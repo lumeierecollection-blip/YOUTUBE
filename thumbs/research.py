@@ -40,8 +40,9 @@ def details(ids):
                         "seconds": secs, "url": "https://youtu.be/" + v["id"], "thumb": (th.get("medium") or th["default"])["url"]})
     return out
 
+MODE = sys.argv[2]; T0 = time.time()
 cache, records = {}, {}
-for niche, handles in NICHES.items():
+for niche, handles in (NICHES.items() if MODE == "refs" else []):
     cells = []
     for h in handles:
         try:
@@ -75,6 +76,7 @@ for niche, handles in NICHES.items():
         y += 540
     sheet.save(O / "refs" / f"{niche}.jpg", quality=80)
 (O / "refs" / "records.json").write_text(json.dumps(records, indent=1), encoding="utf-8")
+if MODE == "refs": sys.exit(0)
 
 # ---- real assets: Wikimedia Commons, free licences only
 FREE = re.compile(r"^(public domain|cc0|cc by(-sa)? \d)", re.I)
@@ -88,13 +90,14 @@ ASSETS = {
     "jaywalk": "Don't jay walk LCCN", "street1920": "1920s street traffic automobiles pedestrians", "modelt": "Ford Model T 1920 automobile",
 }
 def get(url, **kw):
-    for i in range(5):
+    for i in range(3):
         r = requests.get(url, headers=UA, timeout=90, **kw)
         if r.status_code == 200 and "too-busy" not in r.text[:300]: return r
-        time.sleep(15 * (i + 1))
+        time.sleep(8 * (i + 1))
     raise RuntimeError(f"{r.status_code} {url[:90]}")
 prov, sheetrows = [], []
 for key, q in ASSETS.items():
+    if time.time() - T0 > 22 * 60: print("time budget reached before", key); break
     row = Image.new("RGB", (4 * 400, 300), "white"); n = 0
     try:
         j = get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20,
