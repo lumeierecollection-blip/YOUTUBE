@@ -49,7 +49,7 @@
  {"t":"text","text":"NOT AUTOMATICALLY\nA BAD TRADE","x":0,"y":-220,"size":100,"color":"#121116","in":"s2.4"},
  {"t":"node","label":"QUICKER","x":-480,"y":130,"w":420,"h":200,"stroke":"#121116","color":"#121116","size":58,"in":"s2.4:quicker","enter":"drop"},
  {"t":"node","label":"SIMPLER","x":0,"y":130,"w":420,"h":200,"stroke":"#121116","color":"#121116","size":58,"in":"s2.4:simpler","enter":"drop"},
- {"t":"node","label":"CHEAPER","x":480,"y":130,"w":420,"h":200,"stroke":"#121116","color":"#121116","size":58,"in":"s2.4:cheaper","enter":"drop"},
+ {"t":"node","label":"CHEAPER","x":480,"y":130,"w":420,"h":200,"stroke":"#121116","color":"#121116","size":58,"in":"s2.4:cheaper","enter":"drop"}],
  "cam":[{"s":1.12,"y":-80},{"at":"s2.4","s":0.98,"y":20,"dur":3}]},
 {"id":"08-noclass","at":"s2.5","bg":"ink","trans":"push","source":"CFPB Arbitration Study, Section 1.4.1: 85 to 100 percent of clauses, by product","els":[
  {"t":"page","asset":"cfpb_noclass","id":"p","x":-420,"top":-420,"w":1050,"rot":-1.5,"marks":[["nc","s2.5:add",2]]},
