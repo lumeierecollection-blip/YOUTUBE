@@ -10,7 +10,7 @@
   "narration": "narration.txt",
   "voice": { "name": "Sadaltager", "style": "Read as a calm, serious documentary narrator. Measured pace, clear diction, quiet tension. Do not sound like an advertisement.", "gap_s": 0.9, "chapter_gap_s": 1.2 },
   "engine": { "type": "html", "page": "scene/index.html", "workers": 2 },
-  "prepare": "pip install -q PyMuPDF && python production/LF-TLC-20261231/prep.py \"$LF_BUILD\"",
+  "prepare": "pip install -q PyMuPDF requests && python production/LF-TLC-20261231/prep.py \"$LF_BUILD\"",
   "hash_paths": ["repo:longform/last-clause/sources.json"],
   "audio": { "target_lufs": -17, "bed_db_under_voice": 9, "duck_db": 2.5,
     "music": [
