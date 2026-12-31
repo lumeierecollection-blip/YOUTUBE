@@ -1,0 +1,45 @@
+name: lf-docu-rival-lines
+# Source check only (first push): prints the logged goals the film is built from. Uploads nothing.
+on:
+  push:
+    branches: [feat/documentary-v2]
+    paths: ['longform/shared/docu/rival-lines/run.json', '.github/workflows/lf-docu-rival-lines.yml']
+permissions: { contents: read, actions: read }
+concurrency: { group: lf-docu-rival-lines, cancel-in-progress: false }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > probe.py <<'PY'
+          import json,urllib.request,urllib.parse,io,zipfile,collections,time
+          def get(u):
+              for i in range(5):
+                  try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"doc-research-client/1.0"}),timeout=300).read()
+                  except Exception as e: print("retry",e); time.sleep(10*(i+1))
+          files={}
+          for art in json.loads(get("https://api.figshare.com/v2/collections/4415000/articles?page_size=30")):
+              for f in json.loads(get(f"https://api.figshare.com/v2/articles/{art['id']}"))["files"]: files[f["name"]]=f["download_url"]
+          def zj(z,hint):
+              z=zipfile.ZipFile(io.BytesIO(get(files[z]))); return json.loads(z.read(next(n for n in z.namelist() if hint in n)))
+          M,E=zj("matches.zip","World_Cup"),zj("events.zip","World_Cup")
+          P={p["wyId"]:p["shortName"].encode().decode("unicode_escape") for p in json.loads(get(files["players.json"]))}
+          lab={m["wyId"]:(m["label"],m["dateutc"]) for m in M}
+          order=sorted(E,key=lambda e:(e["matchId"],e["matchPeriod"],e["eventSec"]))
+          tags=lambda e:{t["id"] for t in e["tags"]}
+          goals=collections.Counter()
+          for i,e in enumerate(order):
+              if e["matchPeriod"]!="P" and (e["eventName"]=="Shot" or e["subEventName"] in("Penalty","Free kick shot")) and 101 in tags(e):
+                  goals[P.get(e["playerId"])]+=1
+                  if P.get(e["playerId"])=="H. Kane":
+                      print("GOAL",lab[e["matchId"]],e["matchPeriod"],round(e["eventSec"]/60,1),e["subEventName"],e["positions"],sorted(tags(e)),e["id"])
+                      for b in order[i-5:i]: print("   before",P.get(b["playerId"]),b["eventName"],b["subEventName"],b["positions"])
+          print("TOP",goals.most_common(8))
+          print("ENGLAND",[v for v in lab.values() if "England" in v[0]])
+          for t in ["File:Harry Kane 2018.jpg","File:Harry Kane 2018-07-03 1.jpg"]:
+              print(t,get("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","titles":t,"prop":"imageinfo","iiprop":"size|extmetadata","iiextmetadatafilter":"LicenseShortName|Artist"}))[:900])
+          for q in ["Harry Kane 2018 World Cup","England Panama 2018 World Cup","England Tunisia 2018 World Cup","Colombia England 2018 World Cup Spartak"]:
+              r=json.loads(get("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode({"action":"query","format":"json","list":"search","srsearch":q,"srnamespace":6,"srlimit":20})))
+              print("SEARCH",q,[x["title"] for x in r["query"]["search"]])
+          PY
+          python probe.py

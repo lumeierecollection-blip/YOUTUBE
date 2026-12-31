@@ -1,0 +1,40 @@
+name: lf-docu-marvel
+# Source check only (first push): prints the passages the film cites. Uploads nothing.
+on:
+  push:
+    branches: [feat/documentary-v2]
+    paths: ['longform/shared/docu/marvel/run.json', '.github/workflows/lf-docu-marvel.yml']
+permissions: { contents: read, actions: read }
+concurrency: { group: lf-docu-marvel, cancel-in-progress: false }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+          cat > probe.py <<'PY'
+          import re
+          from playwright.sync_api import sync_playwright
+          D="https://thewaltdisneycompany.com/news/"
+          pages=[D+"marvel-studios-debuts-trailers-for-black-panther-wakanda-forever-and-she-hulk-attorney-at-law-alongside-major-announcements-at-san-diego-comic-con-2022/",
+            D+"marvel-studios-announces-robert-downey-jr-and-the-russo-brothers-to-return-for-avengers-doomsday/",
+            D+"avengers-doomsday-record-box-office-opening/",
+            "https://www.newschannel10.com/2023/12/18/actor-jonathan-majors-found-guilty-assaulting-his-former-girlfriend-car-new-york/",
+            "https://www.gamesradar.com/entertainment/superhero-movies/marvel-boss-kevin-feige-reveals-discussions-were-had-with-robert-downey-jr-about-doctor-doom-even-before-ant-man-3-we-had-started-to-realize-that-kang-wasnt-big-enough",
+            "https://www.marvel.com/comics/issue/12894/fantastic_four_1961_5",
+            "https://www.marvel.com/comics/issue/13438/fantastic_four_1961_5",
+            "https://www.comics.org/issue/17720/"]
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              for u in pages:
+                  pg=b.new_page(user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36")
+                  try:
+                      r=pg.goto(u,wait_until="domcontentloaded",timeout=60000); pg.wait_for_timeout(5000)
+                      print("=== ",r.status,u,pg.title())
+                      for l in pg.inner_text("body").split("\n"):
+                          if re.search(r"Kang|Doom|guilty|Majors|million|big enough|audacious|Ant-Man 3|Fantastic Four",l) and 30<len(l)<700: print(" -",l)
+                      print(" IMGS",[s for s in pg.eval_on_selector_all("img","e=>e.map(i=>i.currentSrc||i.src)") if re.search("upload|cover|annihil|marvel",s)][:14])
+                  except Exception as e: print("ERR",u,e)
+                  pg.close()
+          PY
+          python probe.py
