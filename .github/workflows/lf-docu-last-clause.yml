@@ -1,0 +1,20 @@
+name: lf-docu-last-clause
+# Temporary probe: find where one sentence sits in the Supreme Court's own recording. Replaced by the render job.
+on:
+  push:
+    branches: [feat/documentary-v2]
+    paths: ['longform/shared/docu/last-clause/run.json', '.github/workflows/lf-docu-last-clause.yml']
+permissions: { contents: read }
+concurrency: { group: lf-docu-last-clause, cancel-in-progress: false }
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper
+          curl -sSL --retry 5 -A doc-research-client/1.0 -o oa.mp3 https://www.supremecourt.gov/media/audio/mp3files/09-893.mp3
+          ffprobe -v error -show_entries format=duration -of csv=p=0 oa.mp3
+          ffmpeg -v error -ss 3085 -to 3160 -i oa.mp3 -ar 16000 -ac 1 cut.wav
+          python -c "from faster_whisper import WhisperModel as M; [print(round(w.start+3085,2), round(w.end+3085,2), w.word) for s in M('small.en', device='cpu', compute_type='int8').transcribe('cut.wav', word_timestamps=True)[0] for w in s.words]"
