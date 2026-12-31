@@ -145,7 +145,8 @@ def main():
                 words, matched, total = aligned(mp3, text)
                 m.update(words=words, matched=matched, total=total)
                 meta.write_text(json.dumps(m), encoding="utf-8")
-            if m["matched"] / m["total"] < 0.92:
+            # numbers and names are often transcribed differently, so truncation is judged mainly by length
+            if m["matched"] / m["total"] < 0.65 or C.duration(mp3) < m["total"] * 0.25:
                 why = f"only {m['matched']}/{m['total']} words came back (truncated or misread)"
         except RuntimeError as e:
             why = str(e)[:300]
