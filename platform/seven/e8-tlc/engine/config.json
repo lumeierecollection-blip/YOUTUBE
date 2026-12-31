@@ -1,15 +1,5 @@
 {
  "blur": 4,
- "erase": {
-  "m_man1": [
-   [
-    0,
-    0,
-    0.36,
-    0.24
-   ]
-  ]
- },
  "fill": {
   "m_man2": [
    [
@@ -25,7 +15,6 @@
   "car_side",
   "m_wom2",
   "boy3",
-  "m_man1",
   "m_man2",
   "m_man4"
  ],
@@ -64,15 +53,6 @@
     755,
     1064,
     920
-   ]
-  ],
-  "m_man1": [
-   "market1906a",
-   [
-    358,
-    588,
-    438,
-    790
    ]
   ],
   "m_man2": [
@@ -241,7 +221,6 @@
   "car_side": "car_side.png",
   "wreck": "wreck.png",
   "victim": "victim.png",
-  "m_man1": "m_man1.png",
   "m_man2": "m_man2.png",
   "m_man4": "m_man4.png",
   "m_wom2": "m_wom2.png",
@@ -400,7 +379,7 @@
    "flip": false
   },
   {
-   "n": "m_man1",
+   "n": "m_man4",
    "h": 1.78,
    "x": -3.4,
    "z": -16,
@@ -482,7 +461,7 @@
  ],
  "four": [
   {
-   "n": "m_man1",
+   "n": "m_man4",
    "h": 1.8,
    "x": -1.85,
    "o": 0,
@@ -655,7 +634,6 @@
   ]
  },
  "walkers": [
-  "m_man1",
   "m_man2",
   "m_man4",
   "m_wom2",

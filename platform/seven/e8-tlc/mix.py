@@ -88,7 +88,9 @@ I2,TP=lufs(out)
 det=ff('-i',str(out),'-vf','blackdetect=d=0.2:pix_th=0.08,freezedetect=n=-55dB:d=0.5','-af','silencedetect=n=-45dB:d=0.6','-f','null','-')
 probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-print_format','json','-show_streams','-show_format',str(out)]))
 from faster_whisper import WhisperModel
-hyp=' '.join(s.text for s in WhisperModel('small.en',device='cpu',compute_type='int8').transcribe(str(out),language='en',beam_size=5)[0])
+asr=WhisperModel('small.en',device='cpu',compute_type='int8')
+def hear(p): return ' '.join(s.text for s in asr.transcribe(str(p),language='en',beam_size=5)[0])
+hyp=hear(out);voice_only=hear(F/'stem-voice.wav')
 def norm(s): return re.sub('[^a-z0-9 ]',' ',s.lower().replace('-',' ').replace("'",'')).split()
 r=norm((D/'narration.txt').read_text());h=norm(hyp);dp=list(range(len(h)+1))
 for i,x in enumerate(r,1):
@@ -97,7 +99,7 @@ for i,x in enumerate(r,1):
 v=probe['streams'][0]
 q=dict(file=out.name,sha256=hashlib.sha256(out.read_bytes()).hexdigest(),duration=float(probe['format']['duration']),width=v['width'],height=v['height'],fps=v['r_frame_rate'],vcodec=v['codec_name'],acodec=probe['streams'][1]['codec_name'],
   lufs=I2,true_peak_dbtp=TP,black=re.findall(r'black_start:[\d.]+ black_end:[\d.]+',det),freeze=re.findall(r'freeze_(?:start|end): [\d.]+',det),silence=re.findall(r'silence_(?:start|end): -?[\d.]+',det),
-  asr_text=hyp,asr_word_error_rate_raw=round(dp[-1]/len(r),3),audio_listening='UNVERIFIED')
+  asr_text=hyp,asr_voice_stem=voice_only,asr_word_error_rate_raw=round(dp[-1]/len(r),3),audio_listening='UNVERIFIED')
 json.dump(q,open(F/'measured.json','w'),indent=1);print(json.dumps(q,indent=1))
 ff('-i',str(out),'-vf','fps=2,scale=270:480,drawtext=text=%{pts}:fontsize=22:fontcolor=yellow:x=6:y=6:box=1:boxcolor=black,tile=8x7','-frames:v','1','-q:v','3',str(F/'contact.jpg'))
 (F/'keys').mkdir(exist_ok=True)
