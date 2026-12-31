@@ -23,6 +23,9 @@ with sync_playwright() as p:
     pg.on("console", lambda m: m.type == "error" and errors.append(m.text))
     pg.add_init_script(f"window.LF_DATA = {json.dumps(lf)};")
     pg.goto(f"http://127.0.0.1:{port}/{job}/scene/index.html", wait_until="load")
+    pg.wait_for_timeout(3000)
+    if errors or not pg.evaluate("!!window.LF_PAGE"):
+        sys.exit(f"page errors: {errors[:5]}")
     pg.evaluate("async () => { await window.LF_PAGE.ready; await document.fonts.ready; }")
     for sid, a, t in shots:
         pg.evaluate("f => window.LF_PAGE.seek(f)", int(t * 24))
