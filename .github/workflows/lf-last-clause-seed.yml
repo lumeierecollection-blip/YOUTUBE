@@ -1,0 +1,36 @@
+name: lf-last-clause-seed
+# One-off: hand the narration already synthesised (same voice, style and text) to the shared pipeline's cache, so the shared
+# free TTS quota is not spent twice. Uploads nothing.
+on:
+  push:
+    branches: [longform/last-clause]
+    paths: [".github/workflows/lf-last-clause-seed.yml"]
+permissions:
+  contents: read
+jobs:
+  seed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "production/LF-TLC-20261231" }
+      - uses: actions/cache/restore@v4
+        with: { path: ttscache, key: lf-tlc-tts-none, restore-keys: lf-tlc-tts-, fail-on-cache-miss: true }
+      - run: |
+          python3 - <<'EOF'
+          import hashlib, json, pathlib, shutil
+          S = json.load(open("production/LF-TLC-20261231/script.json")); V = S["voice"]
+          src, dst = pathlib.Path("ttscache"), pathlib.Path("tts-cache"); dst.mkdir()
+          n = 0
+          for sec in S["sections"]:
+              text = " ".join(s["t"] for s in sec["sentences"])
+              old = hashlib.sha256(f"{V['name']}|{V['style']}|{text}".encode()).hexdigest()[:20]
+              new = hashlib.sha256(json.dumps([V["name"], V["style"], text], ensure_ascii=False).encode()).hexdigest()[:20]
+              if (src / f"{old}.mp3").exists() and (src / f"{old}.json").exists():
+                  m = json.loads((src / f"{old}.json").read_text()); m["text"] = text
+                  shutil.copy(src / f"{old}.mp3", dst / f"{new}.mp3"); (dst / f"{new}.json").write_text(json.dumps(m)); n += 1
+          print("seeded", n, "of", len(S["sections"]))
+          assert n == len(S["sections"])
+          EOF
+      - uses: actions/cache/save@v4
+        with: { path: tts-cache, key: "lf-tts-lf-tlc-seed-${{ github.run_id }}" }
