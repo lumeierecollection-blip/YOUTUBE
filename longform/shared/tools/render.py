@@ -78,12 +78,24 @@ def html_range(args):
         cdp = pg.context.new_cdp_session(pg)
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(job["fps"]), "-c:v", "mjpeg", "-i", "-",
                                "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709", *ENC, str(out)], stdin=subprocess.PIPE)
+        import time
+        t_seek = t_shot = 0.0
+        print(f"render: frames {start}-{end} begin", flush=True)
         for f in range(start, end):
+            t0 = time.time()
             pg.evaluate("async f => { await window.LF_PAGE.seek(f); }", f)
+            t1 = time.time()
             shot = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 94, "optimizeForSpeed": True})
             ff.stdin.write(base64.b64decode(shot["data"]))
+            t_seek += t1 - t0
+            t_shot += time.time() - t1
+            n = f - start + 1
+            if n in (1, 5) or n % 30 == 0:
+                print(f"render: {n}/{end - start} frames, draw {t_seek / n:.2f} s, capture {t_shot / n:.2f} s per frame", flush=True)
             if errors:
                 raise SystemExit(f"page error at frame {f}: {errors[:5]}")
+            if n == 30 and (t_seek + t_shot) / n > 1.5:
+                raise SystemExit(f"too slow to finish: draw {t_seek / n:.2f} s + capture {t_shot / n:.2f} s per frame")
         ff.stdin.close()
         if ff.wait():
             raise SystemExit("ffmpeg failed")
