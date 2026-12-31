@@ -1,0 +1,43 @@
+name: thumbs-compose
+# Composes 24 thumbnail concepts from real photos and film frames. Uploads nothing to YouTube.
+on:
+  push:
+    branches: [thumbs/experiment]
+    paths: ['thumbs/compose.py', '.github/workflows/thumbs-compose.yml']
+permissions: { contents: read, actions: read }
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: lf-lf-ai-tested-build, run-id: "52938581115", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in/ait }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: mvl-film, run-id: "52862068700", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in/mvl }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: rsf-film, run-id: "52817160830", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in/rsf }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: dl-film, run-id: "52856466430", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in/dl }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: gm-film, run-id: "52845711346", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in/gm }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: hp-film, run-id: "52860046847", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in/hp }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: tlc-film, run-id: "52881873801", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in/tlc }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: assets, run-id: "52985870163", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in/assets }
+      - run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null); pip install -q requests pillow "rembg[cpu]==2.0.67" playwright==1.49.1; python -m playwright install --with-deps chromium >/dev/null
+      - run: python thumbs/compose.py in out
+      - uses: actions/upload-artifact@v4
+        with: { name: thumbnails, path: out, retention-days: 30 }
