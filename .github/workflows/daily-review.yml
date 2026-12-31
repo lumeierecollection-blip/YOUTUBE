@@ -4,7 +4,7 @@ name: daily-review
 on:
   push:
     branches: [daily/e8-system]
-    paths: [platform/daily/review.json]
+    paths: [platform/daily/review.json, .github/workflows/daily-review.yml]
 permissions: { contents: write, actions: read }
 concurrency: { group: daily-review, cancel-in-progress: false }
 jobs:
@@ -20,7 +20,7 @@ jobs:
           git config user.name daily-bot && git config user.email daily-bot@users.noreply.github.com
           if git fetch -q --depth=1 origin daily/review 2>/dev/null; then git worktree add -q ../rev FETCH_HEAD
           else git worktree add -q --orphan -b daily-review-new ../rev; fi
-          jq -c '.[]' platform/daily/review.json | while read -r r; do
+          while read -r r <&3; do
             n=$(jq -r .name <<<"$r"); [[ "$n" =~ ^[A-Za-z0-9-]+$ ]] || exit 1
             rm -rf a ../rev/$n; mkdir -p a ../rev/$n
             gh run download "$(jq -r .run_id <<<"$r")" -R "$GITHUB_REPOSITORY" -n "$(jq -r .artifact <<<"$r")" -D a
@@ -31,5 +31,5 @@ jobs:
             ffmpeg -v error -i "$v" -vf "fps=1,scale=240:-2,tile=8x$rows" -frames:v 1 -q:v 5 ../rev/$n/sheet.jpg
             for i in 0 1 2 3 4 5; do t=$(python3 -c "print(round($d*($i+0.08)/6,2))"); ffmpeg -v error -ss $t -i "$v" -frames:v 1 -vf scale=540:-2 -q:v 5 ../rev/$n/frame-$i.jpg; done
             echo "$n: sheet saved"
-          done
+          done 3< <(jq -c '.[]' platform/daily/review.json) < /dev/null
           cd ../rev && git add --sparse -A && { git diff --cached --quiet || { git commit -qm "review stills [skip ci]" && git push -q origin HEAD:refs/heads/daily/review; }; }
