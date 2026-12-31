@@ -70,7 +70,8 @@ def commons(cfg):
                 thumbs.append((n, Image.open(io.BytesIO(get(ii["thumburl"]).content)).convert("RGB")))
             except Exception as e:
                 print("thumb", n, e)
-        time.sleep(1.0)
+        print("query", q, "->", sum(r["q"] == q for r in rows), flush=True)
+        time.sleep(2.0)
     (OUT / "commons.json").write_text(json.dumps(rows, indent=1))
     cols, cw, ch, per = 6, 300, 230, 48
     for s in range(0, len(thumbs), per):

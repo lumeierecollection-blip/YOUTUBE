@@ -1,52 +1,118 @@
 {
-  "docs": [
-    {"id": "faa1925", "url": "https://www.govinfo.gov/content/pkg/STATUTE-43/pdf/STATUTE-43-Pg883.pdf", "title": "United States Arbitration Act, Pub. L. 68-401, 43 Stat. 883 (1925)", "publisher": "U.S. Government Publishing Office"},
-    {"id": "usc2", "url": "https://www.law.cornell.edu/uscode/text/9/2", "title": "9 U.S.C. § 2", "publisher": "Cornell Legal Information Institute"},
-    {"id": "southland", "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep465/usrep465001/usrep465001.pdf", "title": "Southland Corp. v. Keating, 465 U.S. 1 (1984)", "publisher": "Library of Congress, U.S. Reports"},
-    {"id": "gilmer", "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep500/usrep500020/usrep500020.pdf", "title": "Gilmer v. Interstate/Johnson Lane Corp., 500 U.S. 20 (1991)", "publisher": "Library of Congress, U.S. Reports"},
-    {"id": "concepcion", "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep563/usrep563333/usrep563333.pdf", "title": "AT&T Mobility LLC v. Concepcion, 563 U.S. 333 (2011)", "publisher": "Library of Congress, U.S. Reports"},
-    {"id": "italian", "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep570/usrep570228/usrep570228.pdf", "title": "American Express Co. v. Italian Colors Restaurant, 570 U.S. 228 (2013)", "publisher": "Library of Congress, U.S. Reports"},
-    {"id": "epic", "url": "https://www.law.cornell.edu/supct/pdf/16-285.pdf", "title": "Epic Systems Corp. v. Lewis, 584 U.S. 497 (2018), slip opinion", "publisher": "Cornell Legal Information Institute (U.S. Supreme Court opinion)"},
-    {"id": "cfpb", "url": "https://files.consumerfinance.gov/f/201503_cfpb_arbitration-study-report-to-congress-2015.pdf", "title": "CFPB, Arbitration Study: Report to Congress (March 2015)", "publisher": "Consumer Financial Protection Bureau"},
-    {"id": "frrule", "url": "https://www.govinfo.gov/content/pkg/FR-2017-07-19/pdf/2017-14225.pdf", "title": "CFPB, Arbitration Agreements, final rule, 82 Fed. Reg. 33210 (July 19, 2017)", "publisher": "Federal Register"},
-    {"id": "pl115_74", "url": "https://www.govinfo.gov/content/pkg/PLAW-115publ74/pdf/PLAW-115publ74.pdf", "title": "Public Law 115-74 (Nov. 1, 2017)", "publisher": "U.S. Government Publishing Office"},
-    {"id": "senate249", "url": "https://democrats.senate.gov/2017/10/24/roll-call-vote-on-passage-of-hjres111-cfpb-cra", "title": "Roll call vote on passage of H.J.Res. 111 (Oct. 24, 2017)", "publisher": "U.S. Senate Democrats"},
-    {"id": "senate249b", "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1151/vote_115_1_00249.htm", "title": "U.S. Senate roll call vote 249, 115th Congress", "publisher": "U.S. Senate"},
-    {"id": "doordash", "url": "https://assets.documentcloud.org/documents/6773862/Alsup-Order.pdf", "title": "Abernathy v. DoorDash, No. C 19-07545 WHA, order on motions to compel arbitration (N.D. Cal., Feb. 10, 2020)", "publisher": "U.S. District Court (copy hosted on DocumentCloud)"},
-    {"id": "pl117_90", "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ90/pdf/PLAW-117publ90.pdf", "title": "Ending Forced Arbitration of Sexual Assault and Sexual Harassment Act of 2021, Pub. L. 117-90", "publisher": "U.S. Government Publishing Office"},
-    {"id": "epi", "url": "https://www.epi.org/publication/the-growing-use-of-mandatory-arbitration-access-to-the-courts-is-now-barred-for-more-than-60-million-american-workers/", "title": "Colvin, The growing use of mandatory arbitration (2018)", "publisher": "Economic Policy Institute"},
-    {"id": "johnston", "url": "https://www.law.gmu.edu/pubs/papers/ls15_07", "title": "Johnston and Zywicki, The CFPB's Arbitration Study: A Summary and Critique (2015)", "publisher": "George Mason University, Law and Economics Center"},
-    {"id": "ilr", "url": "https://instituteforlegalreform.com/research/fairer-faster-better-an-empirical-assessment-of-employment-arbitration/", "title": "Fairer, Faster, Better: An Empirical Assessment of Employment Arbitration", "publisher": "U.S. Chamber Institute for Legal Reform"},
-    {"id": "cfpbpress", "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-study-finds-that-arbitration-agreements-limit-relief-for-consumers/", "title": "CFPB study finds that arbitration agreements limit relief for consumers (Mar. 10, 2015)", "publisher": "Consumer Financial Protection Bureau"}
-  ],
-  "commons_search": [
-    "United States Supreme Court building west facade",
-    "Supreme Court of the United States courtroom",
-    "Antonin Scalia official portrait",
-    "Elena Kagan official portrait",
-    "Ruth Bader Ginsburg official portrait 2016",
-    "Stephen Breyer official portrait",
-    "Sandra Day O'Connor official portrait",
-    "Neil Gorsuch official portrait",
-    "Thomas J. Walsh senator Montana",
-    "Calvin Coolidge portrait 1924",
-    "United States Capitol 1920s",
-    "United States Capitol dome night",
-    "Mike Pence official vice president portrait",
-    "cell phone store 2006",
-    "flip phone 2006 Nokia Motorola",
-    "Italian restaurant interior table",
-    "American Express card",
-    "7-Eleven store 1980s",
-    "DoorDash delivery courier",
-    "Phillip Burton Federal Building San Francisco courthouse",
-    "William Alsup judge",
-    "federal courtroom empty",
-    "New York Stock Exchange floor 1980s",
-    "cargo ship merchants New York harbor 1920s",
-    "credit card statement envelope mail",
-    "smartphone terms of service screen",
-    "office workers cubicles software company",
-    "Epic Systems campus Verona Wisconsin"
-  ]
+ "docs": [
+  {
+   "id": "faa1925",
+   "url": "https://www.govinfo.gov/content/pkg/STATUTE-43/pdf/STATUTE-43-Pg883.pdf",
+   "title": "United States Arbitration Act, Pub. L. 68-401, 43 Stat. 883 (1925)",
+   "publisher": "U.S. Government Publishing Office"
+  },
+  {
+   "id": "usc2",
+   "url": "https://www.law.cornell.edu/uscode/text/9/2",
+   "title": "9 U.S.C. § 2",
+   "publisher": "Cornell Legal Information Institute"
+  },
+  {
+   "id": "southland",
+   "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep465/usrep465001/usrep465001.pdf",
+   "title": "Southland Corp. v. Keating, 465 U.S. 1 (1984)",
+   "publisher": "Library of Congress, U.S. Reports"
+  },
+  {
+   "id": "gilmer",
+   "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep500/usrep500020/usrep500020.pdf",
+   "title": "Gilmer v. Interstate/Johnson Lane Corp., 500 U.S. 20 (1991)",
+   "publisher": "Library of Congress, U.S. Reports"
+  },
+  {
+   "id": "concepcion",
+   "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep563/usrep563333/usrep563333.pdf",
+   "title": "AT&T Mobility LLC v. Concepcion, 563 U.S. 333 (2011)",
+   "publisher": "Library of Congress, U.S. Reports"
+  },
+  {
+   "id": "italian",
+   "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep570/usrep570228/usrep570228.pdf",
+   "title": "American Express Co. v. Italian Colors Restaurant, 570 U.S. 228 (2013)",
+   "publisher": "Library of Congress, U.S. Reports"
+  },
+  {
+   "id": "epic",
+   "url": "https://www.law.cornell.edu/supct/pdf/16-285.pdf",
+   "title": "Epic Systems Corp. v. Lewis, 584 U.S. 497 (2018), slip opinion",
+   "publisher": "Cornell Legal Information Institute (U.S. Supreme Court opinion)"
+  },
+  {
+   "id": "cfpb",
+   "url": "https://files.consumerfinance.gov/f/201503_cfpb_arbitration-study-report-to-congress-2015.pdf",
+   "title": "CFPB, Arbitration Study: Report to Congress (March 2015)",
+   "publisher": "Consumer Financial Protection Bureau"
+  },
+  {
+   "id": "frrule",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2017-07-19/pdf/2017-14225.pdf",
+   "title": "CFPB, Arbitration Agreements, final rule, 82 Fed. Reg. 33210 (July 19, 2017)",
+   "publisher": "Federal Register"
+  },
+  {
+   "id": "pl115_74",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-115publ74/pdf/PLAW-115publ74.pdf",
+   "title": "Public Law 115-74 (Nov. 1, 2017)",
+   "publisher": "U.S. Government Publishing Office"
+  },
+  {
+   "id": "senate249b",
+   "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1151/vote_115_1_00249.htm",
+   "title": "U.S. Senate roll call vote 249, 115th Congress",
+   "publisher": "U.S. Senate"
+  },
+  {
+   "id": "doordash",
+   "url": "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_19-cv-07545/pdf/USCOURTS-cand-3_19-cv-07545-0.pdf",
+   "title": "Abernathy v. DoorDash, No. C 19-07545 WHA, order on motions to compel arbitration (N.D. Cal., Feb. 10, 2020)",
+   "publisher": "U.S. District Court, Northern District of California (govinfo)"
+  },
+  {
+   "id": "pl117_90",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ90/pdf/PLAW-117publ90.pdf",
+   "title": "Ending Forced Arbitration of Sexual Assault and Sexual Harassment Act of 2021, Pub. L. 117-90",
+   "publisher": "U.S. Government Publishing Office"
+  },
+  {
+   "id": "johnston",
+   "url": "https://www.law.gmu.edu/pubs/papers/ls15_07",
+   "title": "Johnston and Zywicki, The CFPB's Arbitration Study: A Summary and Critique (2015)",
+   "publisher": "George Mason University, Law and Economics Center"
+  },
+  {
+   "id": "cfpbpress",
+   "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-study-finds-that-arbitration-agreements-limit-relief-for-consumers/",
+   "title": "CFPB study finds that arbitration agreements limit relief for consumers (Mar. 10, 2015)",
+   "publisher": "Consumer Financial Protection Bureau"
+  }
+ ],
+ "commons_search": [
+  "US Supreme Court building",
+  "Supreme Court facade columns",
+  "Antonin Scalia portrait",
+  "Justice Elena Kagan portrait",
+  "Ruth Bader Ginsburg portrait",
+  "Neil Gorsuch portrait",
+  "Calvin Coolidge portrait",
+  "Mike Pence official portrait",
+  "restaurant dining room tables",
+  "small Italian restaurant",
+  "American Express sign",
+  "7-Eleven storefront",
+  "courtroom interior",
+  "bicycle food delivery rider",
+  "DoorDash",
+  "San Francisco federal building",
+  "William Howard Taft Supreme Court 1925",
+  "US Capitol 1925",
+  "mobile phones 2006",
+  "signing contract pen",
+  "mailbox letters",
+  "Wall Street 1991"
+ ]
 }
