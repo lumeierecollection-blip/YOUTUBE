@@ -48,7 +48,7 @@
       n.style.top = spec.y + (spec.h ? (spec.h - vh) / 2 : 0) - pad + "px";
       n.classList.add(frame); n.style.padding = pad + "px";
       const v = el("div", "view", n); v.style.width = vw + "px"; v.style.height = vh + "px";
-      const im = el("img", "", v); im.src = "assets/" + m.file;
+      const im = el("img", "", v); im.src = (window.ASSET_BASE || "assets/") + m.file;
       im.style.width = m.w * s + "px"; im.style.height = m.h * s + "px";
       im.style.left = -m.w * c[0] * s + "px"; im.style.top = -m.h * c[1] * s + "px";
       if (spec.bw) im.style.filter = "grayscale(1) contrast(1.06)";
@@ -123,8 +123,8 @@
     let i = 0; while (i + 1 < sh.length && t >= sh[i + 1].t) i++;
     const drift = (s, u) => { // slow continuous push across the layout while holding
       const hold = Math.max(0, u - s.t);
-      const f = 1 - .045 * (1 - Math.exp(-hold / 9)) - .0009 * hold;
-      return { x: s.x + (s.dx || 3) * hold, y: s.y + (s.dy || 1) * hold, w: s.w * f, r: s.r || 0 };
+      const f = 1 - .13 * (1 - Math.exp(-hold / 11)) - .0015 * hold; // strong enough that a held board never reads as a still
+      return { x: s.x + (s.dx || 10) * hold * s.w / 1920, y: s.y + (s.dy || 4) * hold * s.w / 1920, w: s.w * 1.07 * f, r: s.r || 0 };
     };
     const cur = sh[i];
     if (i === 0) return drift(cur, t);

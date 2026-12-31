@@ -1,155 +1,74 @@
-# HIDDEN PAST long-form documentary LF-HP-20261231. Renders and QAs on GitHub only; no YouTube credentials, no upload, no schedule.
+# HIDDEN PAST long-form LF-HP-20261231 on the shared pipeline (longform/shared). No YouTube credentials, no upload, no schedule.
 name: lf-hidden-past
 on:
   push:
-    branches: ["lfrun/hidden-past"]
-    paths: ["longform/hidden-past/request.json"]
-permissions: { contents: read }
-concurrency: { group: lf-hidden-past, cancel-in-progress: true }
+    branches: [longform/hidden-past]
+    paths: ['production/LF-HP-20261231/run.json', '.github/workflows/lf-hidden-past.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency: { group: lf-hidden-past, cancel-in-progress: false }
 env:
-  P: production/LF-HP-20261231
-  L: longform/hidden-past
+  J: production/LF-HP-20261231
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      stage: ${{ steps.r.outputs.stage }}
+  cfg:
+    runs-on: ubuntu-24.04
+    outputs: { mode: "${{ steps.r.outputs.mode }}", test: "${{ steps.r.outputs.test }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "longform/hidden-past" }
+        with: { filter: "blob:none", sparse-checkout: "production/LF-HP-20261231" }
       - id: r
-        run: echo "stage=$(jq -r .stage $L/request.json)" >> "$GITHUB_OUTPUT"
-  assets:
-    needs: plan
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+        run: |
+          echo "mode=$(jq -r '.mode // "tts"' $J/run.json)" >> "$GITHUB_OUTPUT"
+          echo "test=$(jq -r '.test // false' $J/run.json)" >> "$GITHUB_OUTPUT"
+  seed:
+    needs: cfg
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "longform/hidden-past" }
-      - uses: actions/cache/restore@v4
-        with: { path: assets, key: "lf-hp-assets-${{ github.run_id }}", restore-keys: "lf-hp-assets-" }
-      - run: pip install -q pillow && python $L/fetch_assets.py assets
+        with: { filter: "blob:none", sparse-checkout: "production/LF-HP-20261231\nlongform/hidden-past" }
+      - name: Seed the shared narration cache with takes already synthesised (run 52871650958), no new TTS requests
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh run download 52871650958 -R "$GITHUB_REPOSITORY" -n lf-hp-voice -D voice
+          python -I longform/hidden-past/seed_cache.py voice $J/script.json tts-cache
       - uses: actions/cache/save@v4
-        if: always()
-        with: { path: assets, key: "lf-hp-assets-${{ github.run_id }}-${{ github.run_attempt }}" }
+        with: { path: tts-cache, key: "lf-tts-lf-hidden-past-0seed-${{ github.run_id }}" }
       - uses: actions/upload-artifact@v4
-        with: { name: lf-hp-assets, path: "assets/media\nassets/manifest.json", retention-days: 3 }
-      - uses: actions/upload-artifact@v4
-        with: { name: lf-hp-asset-review, path: "assets/review\nassets/manifest.json", retention-days: 14 }
-  voice:
-    needs: plan
-    runs-on: ubuntu-latest
+        with: { name: lf-hp-seed, path: tts-cache, retention-days: 3 }
+  stills:
+    needs: [cfg, seed]
+    if: needs.cfg.outputs.mode == 'stills'
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "longform/hidden-past\nproduction/LF-HP-20261231\nsrc/utils" }
-      - uses: actions/cache/restore@v4
-        with: { path: voice, key: "lf-hp-voice-${{ github.run_id }}", restore-keys: "lf-hp-voice-" }
+        with: { filter: "blob:none", sparse-checkout: "production/LF-HP-20261231\nlongform/hidden-past\nsrc/utils\nplatform/longform/v2/audio" }
+      - uses: actions/checkout@v4
+        with: { ref: longform/shared, path: _shared, filter: "blob:none", sparse-checkout: "longform/shared\nsrc/utils" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Gemini TTS per paragraph (existing free keys, script text only)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
-          TTS_PAUSE_TRIM: "0.7"
-          TTS_ALIGN_MODEL: small.en
+      - uses: actions/download-artifact@v4
+        with: { name: lf-hp-seed, path: tts-cache }
+      - name: Timing (cache only), assets, stills
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install -q faster-whisper "av==15.1.0"
-          python $L/voice.py $P/script.json voice
-      - uses: actions/cache/save@v4
-        if: always()
-        with: { path: voice, key: "lf-hp-voice-${{ github.run_id }}" }
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          pip install -q -r _shared/longform/shared/requirements.txt
+          python -m playwright install --with-deps chromium >/dev/null
+          python _shared/longform/shared/tools/tts_chunks.py $J/job.json --cache tts-cache --out work/narration
+          mkdir -p $J/build
+          LF_BUILD=$PWD/$J/build LF_TIMING=$PWD/work/narration/timing.json python longform/hidden-past/prepare.py
+          python longform/hidden-past/stills.py
       - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: lf-hp-voice, path: voice, retention-days: 14 }
-  prep:
-    needs: [plan, assets, voice]
-    if: needs.plan.outputs.stage != 'assets'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: "longform/hidden-past\nproduction/LF-HP-20261231" }
-      - uses: actions/download-artifact@v4
-        with: { name: lf-hp-assets, path: longform/hidden-past/assets }
-      - uses: actions/download-artifact@v4
-        with: { name: lf-hp-voice, path: voice }
-      - name: Timeline, cue list, preview stills
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install -q numpy
-          mkdir -p work && python $L/timeline.py $P/script.json voice work
-          cd $L && npm install --no-audit --no-fund -s && npx playwright install --with-deps chromium >/dev/null && cd ../..
-          node $L/check-anchors.mjs
-          node $L/render.mjs work cues
-          node $L/render.mjs work stills auto
-          cd work/stills && ffmpeg -v error -framerate 1 -pattern_type glob -i '*.jpg' -vf "scale=480:-2,tile=3x6" -q:v 5 ../sheet-%02d.jpg
-      - uses: actions/upload-artifact@v4
-        with: { name: lf-hp-work, path: "work/*.json\nwork/*.wav\nwork/*.srt", retention-days: 5 }
-      - uses: actions/upload-artifact@v4
-        with: { name: lf-hp-preview, path: "work/sheet-*.jpg\nwork/scenes.json", retention-days: 5 }
-  frames:
-    needs: [plan, prep]
-    if: needs.plan.outputs.stage == 'full'
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      max-parallel: 3
-      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] }
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: "longform/hidden-past" }
-      - uses: actions/download-artifact@v4
-        with: { name: lf-hp-assets, path: longform/hidden-past/assets }
-      - uses: actions/download-artifact@v4
-        with: { name: lf-hp-work, path: work }
-      - uses: actions/cache@v4
-        id: fc
-        with: { path: "work/part-*.mp4", key: "lf-hp-part-${{ matrix.part }}-${{ hashFiles('longform/hidden-past/plan.mjs','longform/hidden-past/engine.js','longform/hidden-past/index.html','longform/hidden-past/render.mjs','longform/hidden-past/fetch_assets.py','work/timeline.json') }}" }
-      - if: steps.fc.outputs.cache-hit != 'true'
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          cd $L && npm install --no-audit --no-fund -s && npx playwright install --with-deps chromium >/dev/null && cd ../..
-          node $L/render.mjs work ${{ matrix.part }} 8
-      - uses: actions/upload-artifact@v4
-        with: { name: "lf-hp-part-${{ matrix.part }}", path: "work/part-*.mp4", retention-days: 3, compression-level: 0 }
-  assemble:
-    needs: [plan, frames]
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: "longform/hidden-past\nproduction/LF-HP-20261231\nplatform/longform/v2/audio/sfx" }
-      - uses: actions/download-artifact@v4
-        with: { name: lf-hp-assets, path: longform/hidden-past/assets }
-      - uses: actions/download-artifact@v4
-        with: { name: lf-hp-work, path: work }
-      - uses: actions/download-artifact@v4
-        with: { pattern: "lf-hp-part-*", path: work, merge-multiple: true }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - name: Sound, mux, thumbnail, QA
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr >/dev/null
-          pip install -q numpy scipy pillow faster-whisper "av==15.1.0"
-          mkdir -p o/audio
-          python $L/audio.py work $L/assets platform/longform/v2/audio/sfx/SFX_IMPACT.mp3
-          for i in work/part-*.mp4; do echo "file '$(basename $i)'"; done > work/list.txt
-          ffmpeg -v error -y -f concat -safe 0 -i work/list.txt -i work/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -shortest -movflags +faststart o/LF-HP-20261231.mp4
-          for s in voice music sfx mix; do ffmpeg -v error -y -i work/$s.wav -c:a libmp3lame -b:a 160k o/audio/$s.mp3; done
-          cp work/levels.json work/timeline.json work/scenes.json o/; cp work/captions.srt o/
-          cd $L && npm install --no-audit --no-fund -s && npx playwright install --with-deps chromium >/dev/null && node thumb.mjs "$GITHUB_WORKSPACE/o/thumbnail-1280x720.jpg" && cd ../..
-          python $L/qa.py work o
-          python $L/ocr.py o
-          cp $L/assets/manifest.json o/asset-manifest.json; cp $P/*.md $P/script.json o/ 2>/dev/null || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: lf-hp-final, path: o, retention-days: 14 }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: lf-hp-review, path: "o/review\no/contact-sheet.jpg\no/thumbnail-1280x720.jpg\no/technical-qa.json\no/levels.json\no/ocr.json", retention-days: 14 }
+        with: { name: lf-hp-stills, path: "stills/sheet-*.jpg\nwork/narration/timing.json\nwork/narration/tts-report.json\nproduction/LF-HP-20261231/build/review\nproduction/LF-HP-20261231/build/manifest.json", retention-days: 7 }
+  lf:
+    needs: [cfg, seed]
+    if: needs.cfg.outputs.mode != 'stills'
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: production/LF-HP-20261231/job.json
+      mode: ${{ needs.cfg.outputs.mode }}
+      test: ${{ needs.cfg.outputs.test == 'true' }}
+      max_parallel: 3
+      sparse: longform/hidden-past

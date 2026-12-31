@@ -1,11 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<link rel="stylesheet" href="node_modules/@fontsource/playfair-display/700.css">
-<link rel="stylesheet" href="node_modules/@fontsource/playfair-display/900.css">
-<link rel="stylesheet" href="node_modules/@fontsource/playfair-display/700-italic.css">
-<link rel="stylesheet" href="node_modules/@fontsource/inter/500.css">
-<link rel="stylesheet" href="node_modules/@fontsource/inter/800.css">
-<link rel="stylesheet" href="node_modules/@fontsource/special-elite/400.css">
+<link rel="stylesheet" href="../build/fonts/fonts.css">
 <style>
 html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#171411}
 #stage{position:relative;width:1920px;height:1080px;overflow:hidden}
@@ -52,4 +47,13 @@ html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;backgrou
 #grain{position:absolute;left:0;top:0;width:2100px;height:1220px;z-index:901;opacity:.05;mix-blend-mode:overlay;pointer-events:none}
 </style></head>
 <body><div id="stage"><div id="vig"></div><canvas id="grain" width="1050" height="610"></canvas></div>
-<script src="engine.js"></script></body></html>
+<script src="/_lfshared/runtime/lf.js"></script>
+<script src="/longform/hidden-past/engine.js"></script>
+<script type="module">
+import plan from "/longform/hidden-past/plan.mjs";
+const D = LF.D, paras = {};
+D.timing.paragraphs.forEach((p) => { paras["p" + String(p.i + 1).padStart(2, "0")] = { start: p.start, end: p.end, words: D.timing.words.filter((w) => w.paragraph === p.i) }; });
+window.ASSET_BASE = "../build/";
+const ready = fetch("../build/manifest.json").then((r) => r.json()).then((man) => window.setup({ total: D.timing.duration, fps: D.fps, paras }, plan, man));
+LF.page({ ready, draw: (t) => window.render(t) });
+</script></body></html>

@@ -74,7 +74,7 @@ for i in range(1, 9):
 
 # Dawson & Woodward 1913, Quarterly Journal of the Geological Society vol. 69 (scan: Internet Archive / BHL). Published 1913, public domain.
 ID = "quarterlyjourna691913geol"
-for n in [*range(162, 171), 172, 173, 174, *range(179, 189), *range(211, 227), 228, 229, 230, *range(233, 237)]:
+for n in [172, 173, 174, 182, 186, 188, 212, 216, 220, 224, 226, 228, 229, 230, *range(231, 237)]:
     save(f"qj{n}", get(f"https://archive.org/download/{ID}/page/n{n}_w1500.jpg"),
          {"title": f"Dawson & Woodward 1913, QJGS 69, scan leaf n{n}", "source": f"https://archive.org/details/{ID}/page/n{n}", "licence": "Public domain (published 1913)", "author": "Dawson, Woodward and others", "date": "1913"}, cap=1800)
     time.sleep(1)

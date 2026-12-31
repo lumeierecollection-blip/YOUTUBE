@@ -1,0 +1,43 @@
+{
+ "id": "lf-hidden-past",
+ "channel": "hidden-past",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "chunk_frames": 1500,
+ "lead_s": 0.45,
+ "tail_s": 5,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Sadaltager",
+  "style": "Read this as a calm, intelligent documentary narrator, warm and curious, measured pace:",
+  "gap_s": 0.7,
+  "chapter_gap_s": 1.5
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/hidden-past/prepare.py",
+ "hash_paths": [
+  "repo:longform/hidden-past"
+ ],
+ "audio": {
+  "target_lufs": -16.8,
+  "bed_db_under_voice": 9,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "build/bed.wav",
+    "from": "start",
+    "to": "end",
+    "credit": "Kevin MacLeod, 'On the Passing of Time' and 'Winter Reflections', CC BY 3.0, via Wikimedia Commons"
+   }
+  ],
+  "sfx": []
+ },
+ "thumbnail": {
+  "page": "thumb.html"
+ }
+}
