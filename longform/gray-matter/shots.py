@@ -596,7 +596,7 @@ def build(F):
         fx["points"] += cloud(L["lung_r"], np.array([4, 4, 7]), 50, t, (1.0, 0.7, 0.2), 0.7, 0.8, 21)
         fx["points"] += cloud(L["lung_l"], np.array([4, 4, 7]), 40, t, (1.0, 0.7, 0.2), 0.7, 0.8, 22)
 
-    shot(at(12) - 0.4, dict(at=UPPER + [0, 0, 1], d=124, az=-28, shift=(0.5, 0), turn=20, moves=[(still - 0.3, dict(at=HEAD, d=84, az=-40)), (stopv - 0.3, dict(at=TOR, d=100, az=-10)), (sep - 0.3, dict(at=UPPER, d=130, az=20)), (spin - 0.3, dict(at=B.cord_pts[3], d=72, az=44))]),
+    shot(at(12) - 0.4, dict(at=UPPER + [0, 0, 1], d=124, az=-28, shift=(0.5, 0), turn=20, moves=[(still - 0.3, dict(at=HEAD, d=84, az=-40)), (stopv - 0.3, dict(at=TOR, d=100, az=-10)), (sep - 0.3, dict(at=UPPER, d=100, az=28)), (sep + 2.6, dict(at=TOR, d=78, az=52)), (sep + 5.4, dict(at=UPPER, d=108, az=6)), (spin - 0.3, dict(at=B.cord_pts[3], d=72, az=44))]),
          look(skin=("g", 0.7), chest=("g", 0.3), spine=("g", 0.5), lungs=("g", 0.8), diaphragm=1, intercostal=0.4, stem=1, cord=1, insula=1, brain=("g", 0.35)), o12, d12)
 
     # ================= p13: the collision
@@ -836,7 +836,7 @@ def build(F):
             D.text(cv, s, 960, 390 + i * 150, 42, D.INK, kk, "b", "c")
         D.chip(cv, "SAFETY", a)
 
-    shot(ny - 0.4, dict(at=TOR + [0, 0, 10], d=190, az=0, turn=26),
+    shot(ny - 0.4, dict(at=TOR + [0, 0, 10], d=190, az=0, turn=26, moves=[(four - 0.3, dict(d=150, az=28)), (never - 0.3, dict(d=115, az=-20))]),
          look(skin=("g", 0.3), lungs=("g", 0.35), diaphragm=("g", 0.4)), o17b)
 
     # ================= p18: what we know
