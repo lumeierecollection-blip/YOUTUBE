@@ -65,6 +65,9 @@ jobs:
           CH06_ID: ${{ secrets.DOPAMINE_LOOP_ID }}
           CH06_SECRET: ${{ secrets.DOPAMINE_LOOP_SECRET }}
           CH06_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH }}
+          CH08_ID: ${{ secrets.GREY_MATTER_ID }}
+          CH08_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+          CH08_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
         run: |
           R="${{ steps.req.outputs.file }}"
           S=$(jq -r .slot "$R"); S=$(printf '%02d' "$S")
