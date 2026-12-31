@@ -1,0 +1,42 @@
+name: learning-analytics
+# Read-only analytics for the learning loop. The repository is public, so the result is encrypted before it is stored.
+on:
+  push:
+    branches: [analytics/learning]
+permissions: { contents: read }
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node learning/fetch.mjs
+        env:
+          CH01_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          CH01_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          CH01_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+          CH02_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+          CH02_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+          CH02_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          CH03_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          CH03_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          CH03_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+          CH04_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          CH04_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          CH04_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+          CH54_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+          CH54_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+          CH54_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+          DL_ID: ${{ secrets.DOPAMINE_LOOP_ID }}
+          GM_ID: ${{ secrets.GREY_MATTER_ID }}
+          DL_SECRET: ${{ secrets.DOPAMINE_LOOP_SECRET }}
+          GM_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+          DL_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH }}
+          GM_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+          RSF_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
+          RSF_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
+          RSF_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with: { name: analytics-encrypted, path: out, retention-days: 3 }
