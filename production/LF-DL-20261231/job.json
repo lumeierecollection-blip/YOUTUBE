@@ -1,0 +1,7 @@
+{
+  "id": "lf-dopamine-loop", "channel": "dopamine-loop",
+  "fps": 30, "width": 1920, "height": 1080, "chunk_frames": 1800, "lead_s": 0.8, "tail_s": 9,
+  "narration": "narration.txt",
+  "voice": { "name": "Sulafat", "style": "", "gap_s": 0.75, "chapter_gap_s": 1.6 },
+  "engine": { "type": "html", "page": "scene/index.html", "workers": 2 }
+}

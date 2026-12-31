@@ -1,0 +1,32 @@
+# Copy to .github/workflows/lf-dopamine-loop.yml on your branch longform/dopamine-loop and replace dopamine-loop and DL.
+# workflow_dispatch does not work for a file that is not on main, so this runs on push: change run.json to start a run.
+name: lf-dopamine-loop
+on:
+  push:
+    branches: [longform/dopamine-loop]
+    paths: ['production/LF-DL-20261231/run.json', '.github/workflows/lf-dopamine-loop.yml']
+permissions:
+  contents: read
+concurrency: { group: lf-dopamine-loop, cancel-in-progress: false }
+jobs:
+  cfg:
+    runs-on: ubuntu-latest
+    outputs: { mode: "${{ steps.r.outputs.mode }}", test: "${{ steps.r.outputs.test }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "production/LF-DL-20261231" }
+      - id: r
+        run: |
+          F=production/LF-DL-20261231/run.json
+          echo "mode=$(jq -r '.mode // "tts"' $F)" >> "$GITHUB_OUTPUT"
+          echo "test=$(jq -r '.test // false' $F)" >> "$GITHUB_OUTPUT"
+  lf:
+    needs: cfg
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@longform/shared
+    secrets: inherit
+    with:
+      job: production/LF-DL-20261231/job.json
+      mode: ${{ needs.cfg.outputs.mode }}
+      test: ${{ needs.cfg.outputs.test == 'true' }}
+      # sparse: |
+      #   longform/dopamine-loop
