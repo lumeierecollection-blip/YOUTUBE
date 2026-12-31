@@ -45,6 +45,7 @@ jobs:
             cp $N/@fontsource/oswald/files/oswald-latin-500-normal.woff2 $d/fonts/oswald-500.woff2
             cp $N/@fontsource/inter/files/inter-latin-600-normal.woff2 $d/fonts/inter-600.woff2
           done
+          work/v2/bin/python $E/compare_assets.py work/old work/new
       - name: Same moments from both, compared pixel by pixel
         run: |
           times=$(python3 -c "import json;T=json.load(open('work/new/words.json'))['total'];print(','.join(f'{i*0.9+0.03:.2f}' for i in range(int((T-0.05)/0.9)+1)))")
