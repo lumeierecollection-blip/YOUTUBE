@@ -1,7 +1,8 @@
 # Shared long-form pipeline
 
 Narration, stems, chunked frame rendering, assembly, QA and thumbnail for the six long-form channels. Everything runs on GitHub
-Actions. Only the infrastructure agent edits this folder and `.github/workflows/lf-shared*.yml`: ask through `blockers` in your
+Actions. Status: the `html` engine is proven end to end on GitHub, called exactly as a channel calls it; `remotion` and `cmd` are
+written but **not yet run**. Only the infrastructure agent edits this folder and `.github/workflows/lf-shared*.yml`: ask through `blockers` in your
 status file, or copy a tool into your own folder if you cannot wait. Repo survey: [REPO-MAP.md](REPO-MAP.md).
 
 ## Use it (3 files on your branch `longform/<slug>`)
@@ -13,15 +14,18 @@ production/LF-<CODE>-20261231/job.json    see below (example: longform/shared/ex
 production/LF-<CODE>-20261231/narration.txt
 ```
 
-A push that changes `run.json` (or the workflow) starts a run. You do not need to copy any tool: the workflow is called from
+Only a push that changes `run.json` or the workflow file starts a run, so push your other files first (or in the same commit).
+`run.json` may also hold `"test": true` for short test renders. You do not need to copy any tool: the workflow is called from
 `longform/shared`, so fixes reach you automatically.
 
-**Do this first: `{"mode":"tts"}` as soon as the script is final.** It gives you `timing.json` (real word times) to build scenes on,
-and the free TTS quota is shared by six channels.
+**Do this first: `{"mode":"tts"}` as soon as the script is final.** It gives you `timing.json` (real word times) to build scenes on
+(artifact `lf-<id>-timing`, a few KB), and the free TTS quota is shared by six channels.
 
 ## narration.txt
 
 Paragraphs separated by a blank line. `## Title` = chapter marker (not spoken). `# ...` = comment.
+`voice.say` replaces text before synthesis, so `timing.sentences`, `timing.words`, the SRT and `word:` anchors show the spoken
+form (`timing.paragraphs[].text` keeps the written form).
 One TTS request per paragraph, cached by (voice, style, spoken text) in the Actions cache and in artifact `lf-<id>-tts-cache`.
 **Unchanged paragraphs are never requested again**; editing one costs one request. Aim for paragraphs of 50-120 words
 (an 8-10 minute script is then 15-25 requests). If the quota runs out the job fails with `tts: STOPPED ...`, everything done is
@@ -52,8 +56,9 @@ kept, and pushing `run.json` again (change any field, e.g. `"n": 2`) continues f
 
 Paths are relative to the job folder; `repo:` = repo root. Folders outside the job folder, `src/utils` and
 `platform/longform/v2/audio` must be listed in the workflow's `sparse:` input (never check out the whole 28 GB repo).
-Large media is never committed: fetch it in `prepare`.
-Time anchors: seconds, `start`, `end-2`, `p3`, `p3.end+0.5`, `chapter:1`, `word:Saturn`, `word:Saturn#2`.
+Large media is never committed: fetch it in `prepare`. `prepare` has Python with `requirements.txt` only (install anything else in
+the command). Its output is part of the chunk cache key, so make it deterministic. `setup` runs in render jobs only.
+Time anchors (paragraph and chapter numbers start at 0): seconds, `start`, `end-2`, `p3`, `p3.end+0.5`, `chapter:1`, `word:Saturn`, `word:Saturn#2`.
 Synth effects: `impact boom whoosh riser tick ping rumble`; or `file`. Music in the repo (`platform/longform/v2/audio/music/`,
 licences in `config/longform-audio-library.json` and the register in `docs/longform/SOUND-LIBRARY-REGISTER.md`): five beds for
 six channels, so fetch your own CC0 / CC BY bed in `prepare` if you want a unique one, and check its licence at the source.
@@ -71,12 +76,13 @@ six channels, so fetch your own CC0 / CC BY bed in `prepare` if you want a uniqu
 
 ## What comes out (artifacts, 14 days)
 
-* `lf-<id>-deliverables`: `<id>.mp4`, `thumbnail.jpg`, `qa/qa.json`, `qa/contact-*.jpg`, `qa/repo-gates.json`, `timing.json`,
-  `narration.srt`, `tts-report.json`, `audio-report.json`, `render-report.json` (measured frames/s)
-* `lf-<id>-stems`: `voice.wav`, `music.wav`, `sfx.wav`, `mix.wav`
-* `lf-<id>-narration`, `lf-<id>-tts-cache`
-
-* `lf-<id>-review`: **the only one to download** (a few MB): contact sheets, 6 frames, thumbnail, QA and report JSON.
+| Artifact | Contents | Download locally? |
+|---|---|---|
+| `lf-<id>-review` | contact sheets, 6 frames, thumbnail, QA and report JSON (under 1 MB for the test) | yes |
+| `lf-<id>-timing` | `timing.json`, `narration.srt`, `tts-report.json` | yes |
+| `lf-<id>-deliverables` | `<id>.mp4`, `thumbnail.jpg`, `qa/`, reports | no |
+| `lf-<id>-stems` | `voice.wav`, `music.wav`, `sfx.wav`, `mix.wav` | no |
+| `lf-<id>-narration`, `lf-<id>-tts-cache` | voice WAV and timing; per-paragraph audio | no |
 
 `gh run download <run-id> -R lumeierecollection-blip/YOUTUBE -n lf-<id>-review -D <new empty folder>`
 
@@ -85,19 +91,24 @@ Owner rule: do not download the MP4, stems or any video/zip over about 5 MB to t
 ## Resume
 
 Re-run only failed jobs, or push again (`run.json` with a new `"n"`): finished chunks come from the Actions cache (key = job
-folder without `run.json` and `*.md` + runtime + renderer + timing + frame range) and finished paragraphs from the TTS cache.
-Changing any other file in the job folder re-renders all chunks.
+folder without `run.json` and `*.md` + runtime + renderer + timing + frame range) and finished paragraphs from the TTS cache
+(proven: an unchanged re-run requested 0 paragraphs, restored all chunks and finished in under 3 minutes). Changing any other
+file in the job folder re-renders all chunks; a QA or workflow-only fix does not.
 
 ## QA gates (tools/qa.py; the job goes red on failure, artifacts are still uploaded)
 
-16:9 >= 1280x720; 8-25 min (`"test": true` skips); duration equals timeline; no black >= 0.5 s; no freeze >= 2.5 s; -18..-16 LUFS;
+16:9 >= 1280x720; 8-25 min (`"test": true` skips); duration equals timeline; no near-pure-black segment >= 0.5 s (a dark backdrop with content passes); no freeze >= 2.5 s; -18..-16 LUFS;
 true peak <= -1 dBTP; static time <= 30 %; no static run > 6 s; held stills <= 25 % of runtime. `repo-gates.json` is the repo's
 `qc/technical_gates.py` for reference (its long profile wants 1080p, 180 s+, -20..-17 LUFS). This is technical QA only: the
 creative review is independent and **audio is UNVERIFIED until a person listens**.
 
 Schemas for `job.json`, the status file, source and evidence registers and the asset manifest: `longform/shared/schemas/`.
 
-## Cost
+## Cost and speed
 
-Render time = frames / (fps per job x 3 parallel jobs). 9 min at 30 fps = 16,200 frames. Measure with your real scene: see
-`render-report.json` and each chunk's log. Keep one chunk under about 1 hour (`chunk_frames` 1500 is safe down to 0.5 frames/s).
+Measured on the test scene (1920x1080, light canvas 2D, 2 workers per job): **6 to 11 frames/s per job, about 8 on average**.
+9 minutes at 30 fps is 16,200 frames: at 8 frames/s that is about 34 job-minutes, so about 11-12 minutes of rendering with 3 jobs
+in parallel. This is an estimate from a 22-second test; three.js or many large images will be several times slower, so read
+`render-report.json` from a `"test": true` render of your own scene first. Add setup per chunk (usually under 2 minutes; one
+runner took 10 minutes on a slow package mirror) and GitHub queue time (seen: up to 10 minutes between jobs). Keep one chunk under
+about an hour (`chunk_frames` 1500 is safe down to 0.5 frames/s).

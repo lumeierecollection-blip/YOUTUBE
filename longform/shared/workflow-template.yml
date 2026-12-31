@@ -10,7 +10,7 @@ permissions:
 concurrency: { group: lf-<slug>, cancel-in-progress: false }
 jobs:
   cfg:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs: { mode: "${{ steps.r.outputs.mode }}", test: "${{ steps.r.outputs.test }}" }
     steps:
       - uses: actions/checkout@v4
