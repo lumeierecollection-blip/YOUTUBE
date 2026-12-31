@@ -67,6 +67,7 @@ jobs:
             for i in 0 1 2 3 4 5 6 7; do echo "file '../parts/part$i.mp4'"; done > film/list.txt
             ffmpeg -v error -f concat -safe 0 -i film/list.txt -c copy film/video.mp4
             python platform/seven/e8-tlc/mix.py assets film
+            rm film/video.mp4
           fi
       - name: small review images
         run: |

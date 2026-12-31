@@ -29,7 +29,10 @@ for name,(src,box) in C['cuts'].items():
         a.paste(255,(0,0),k.crop((1,1,m.width+1,m.height+1)).point(lambda v:255 if v==0 else 0))
     c.putalpha(a);bb=a.getbbox()
     if not bb: raise SystemExit('empty cut-out '+name)
-    c.crop(bb).save(O/(name+'.png'));print(name,c.crop(bb).size)
+    c=c.crop(bb)
+    for x0,y0,x1,y1 in C.get('fill',{}).get(name,[]):                   # neck under the hat, in fractions of the cut-out
+        al=c.getchannel('A');al.paste(255,(int(x0*c.width),int(y0*c.height),int(x1*c.width),int(y1*c.height)));c.putalpha(al)
+    bb=(0,0,c.width,c.height);c.save(O/(name+'.png'));print(name,c.crop(bb).size)
 subprocess.run(['ffmpeg','-v','error','-y','-i',str(A/'w292.mp4'),'-vf','fps=30','-q:v','3',str(O/'film'/'%04d.jpg')],check=True)
 print('film frames',len(list((O/'film').glob('*.jpg'))))
 # review sheets

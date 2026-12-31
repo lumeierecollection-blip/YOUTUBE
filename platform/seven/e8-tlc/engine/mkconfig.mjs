@@ -14,7 +14,7 @@ const plates={state:['state_n',[14,14,1186,950]],fountain:['fountain1907',[78,72
  poster:['poster1937',[20,10,990,1190]],cartoon:['cartoon1926',[168,14,1178,812]]};
 const tex={};for(const k in plates)tex[k]=k+'.jpg';for(const k in cuts)tex[k]=k+'.png';
 const c=(n,h,x,z,vx=0,flip=false)=>({n,h,x,z,vx,flip});
-const config={blur:4,erase:{m_man1:[[0,0,.48,.24]]},solid:['car','car_side','m_wom2','boy3','m_man1','m_man2','m_man4'],cuts,plates,tex,
+const config={blur:4,erase:{m_man1:[[0,0,.36,.24]]},fill:{m_man2:[[.37,.06,.54,.16]]},solid:['car','car_side','m_wom2','boy3','m_man1','m_man2','m_man4'],cuts,plates,tex,
  state:{cam:{W:1172,H:936,px:731,py:561,f:950,h:3.8,ox:-4.8,oz:9},box:{L:-13,R:11,near:-6,far:75,top:34,roof:false}},
  film:{start:360,count:780,rate:1,w:720,h:540,crop:[0,0,.15,-1.0],rings:[
    {t0:1.05,t1:2.3,p:[[384,315,352,230],[396,378,372,245],[408,445,385,275],[420,560,403,280]]},

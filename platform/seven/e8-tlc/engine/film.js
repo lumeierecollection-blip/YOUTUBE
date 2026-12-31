@@ -28,7 +28,7 @@ function grainFill(x,w,h,base){x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;
 // ---------- scene 1: State Street, Chicago (c.1910), the film as a screen in the road
 const Z1=-32;let S1={},S2={},S3={};
 function buildS1(){const s=new T.Scene();s.background=new T.Color('#eee5d3');scenes.s1=s;const st=CFG.state;
-  S1.st=photoStreet(P.state,st.cam,st.box,{con:1.15,bri:.04,fog:'#d9d0bf',fd:[45,260],road:.55});s.add(S1.st);
+  S1.st=photoStreet(P.state,st.cam,st.box,{con:1.15,bri:.04,fog:'#d9d0bf',fd:[45,260],road:.72});s.add(S1.st);
   S1.scr=screen();S1.scr.position.z=Z1;s.add(S1.scr);
   S1.folk=CFG.crowd1.map(c=>{const g=cutout(P[c.n],c.h);g.position.set(c.x,0,c.z);g.c=c;if(c.flip)g.scale.x=-1;s.add(g);return g});
   S1.four=CFG.four.map((c,i)=>{const g=cutout(P[c.n],c.h);g.position.set(c.x,0,-13.5-(i%2)*.25);if(c.flip)g.scale.x=-1;g.c=c;s.add(g);return g});
@@ -69,8 +69,8 @@ function buildS2(){const s=new T.Scene();s.background=new T.Color('#c9c0af');sce
   S2.pts=new T.Points(g,S2.m);S2.pts.frustumCulled=false;s.add(S2.pts);
   S2.car=cutout(P.car,2.15);s.add(S2.car);
   S2.wreck=cutout(P.wreck,2.55);S2.wreck.position.set(-1.55,0,-12.5);s.add(S2.wreck);
-  S2.man=cutout(P.victim,1.82);S2.man.position.set(2.75,0,-11.6);s.add(S2.man);
-  S2.toon=board(P.cartoon,5.2,{lift:1.1});S2.toon.position.set(5.85,0,-19);S2.toon.rotation.y=-.18;s.add(S2.toon);
+  S2.man=cutout(P.victim,1.82);S2.man.position.set(1.5,0,-11.6);s.add(S2.man);
+  S2.toon=board(P.cartoon,5.2,{lift:1.1});S2.toon.position.set(4.6,0,-19);S2.toon.rotation.y=-.18;s.add(S2.toon);
   // the tag
   S2.tagT=paperTex(1200,760,()=>{});S2.tag=new T.Group();const m=new T.Mesh(new T.PlaneGeometry(1.2,.76),new T.MeshBasicMaterial({map:S2.tagT,transparent:true,side:T.DoubleSide}));m.position.y=-1.5;S2.tag.add(m);
   for(const k of[-.32,.32]){const l=new T.Mesh(new T.BoxGeometry(.012,1.2,.012),new T.MeshBasicMaterial({color:'#e9dfc8'}));l.position.set(k*.55,-.62,0);l.rotation.z=-k*.95;S2.tag.add(l)}
@@ -84,10 +84,10 @@ function posS2(t){const G=CFG.fountain.glyph,u=S2.m.uniforms;u.t.value=t;u.t0.va
   const hit=K.wins-.02,zs=G.z-G.d/2-2,v=30;u.hit.value=hit;u.v.value=v;u.z0.value=zs;
   const c=S2.car;const z=zs+(t-hit)*v;c.visible=t>K.lobby-1.2&&t<K.dont-.05;c.position.set(G.x+wob(t,1,3)*.12,Math.abs(wob(t,3,10))*.09,Math.min(z,-6));
   S2.pts.visible=t<K.jw+1;const D=t>K.dont-.05;S2.wreck.visible=D;S2.man.visible=D;
-  const on=eio(seg(t,K.dont-.05,K.dont+.4));const su=S2.st.u;su.dark.value=lerp(0,.42,on);su.spot.value.set(lerp(-1.4,2.75,eio(seg(t,K.rename-.1,K.rename+.5))),-12,on,7);
+  const on=eio(seg(t,K.dont-.05,K.dont+.4));const su=S2.st.u;su.dark.value=lerp(0,.42,on);su.spot.value.set(lerp(-1.4,1.5,eio(seg(t,K.rename-.1,K.rename+.5))),-12,on,7);
   S2.wreck.mat.dark.value=lerp(0,.62,eio(seg(t,K.rename,K.rename+.5)));S2.wreck.rotation.z=wob(t,2,.7)*.006;S2.man.rotation.z=wob(t,5,.6)*.012;
   const b=back(seg(t,K.fool-.45,K.fool+.05),1.2);S2.toon.visible=t>K.fool-.45;S2.toon.position.y=(b-1)*5.5;S2.toon.mat.dark.value=lerp(.1,.35,seg(t,K.jw,K.jw+.3));
-  const dt=t-(K.jay-.08);S2.tag.visible=dt>0;if(dt>0){const k=back(clamp(dt/.32),1.3);const sw=Math.exp(-dt*1.6)*Math.sin(dt*8.5)*.42;S2.tag.position.set(2.75,1.72+1.14-.18+(1-k)*3.2,-11.42);S2.tag.rotation.z=sw;const hitk=Math.max(0,1-(t-K.jw)/.18);if(t>K.jw)S2.tag.position.z-=.06*hitk;}
+  const dt=t-(K.jay-.08);S2.tag.visible=dt>0;if(dt>0){const k=back(clamp(dt/.32),1.3);const sw=Math.exp(-dt*1.6)*Math.sin(dt*8.5)*.42;S2.tag.position.set(1.5,1.72+1.14-.18+(1-k)*3.2,-11.42);S2.tag.rotation.z=sw;const hitk=Math.max(0,1-(t-K.jw)/.18);if(t>K.jw)S2.tag.position.z-=.06*hitk;}
   drawTag(t>=K.jw-.04?2:1,seg(t,K.jw-.04,K.jw+.12));}
 // ---------- scene 3: North Broadway at Sunset, Los Angeles (1922): the road is repainted, then the posters, then the film again
 const Z3=-62;
@@ -96,8 +96,8 @@ function buildS3(){const s=new T.Scene();s.background=new T.Color('#cfc6b5');sce
   S3.bars=[];const B=c.bars;const bm=new T.MeshBasicMaterial({color:'#f1e8d6'});for(let i=0;i<B.n;i++){const m=new T.Mesh(new T.PlaneGeometry(B.w,B.d),bm.clone());m.rotation.x=-Math.PI/2;m.position.set(B.x+(i-(B.n-1)/2)*B.gap,.04,B.z);m.renderOrder=-6;s.add(m);S3.bars.push(m)}
   S3.folk=[];const names=CFG.walkers;for(let i=0;i<46;i++){const n=names[i%names.length],g=cutout(P[n],1.62+rnd()*.24);const side=rnd()<.5?-1:1;const x0=(rnd()-.5)*15,z0=B.z-7+rnd()*15;g.a={x0,z0,side,x1:B.x+side*(B.kerb+rnd()*2.6),d:rnd()*.35+Math.abs(z0-B.z)*.012,p:rnd()*6};if(rnd()<.5)g.scale.x=-1;s.add(g);S3.folk.push(g)}
   S3.cars=c.cars.map(k=>{const g=cutout(P[k.n],k.h);if(k.flip)g.scale.x=-1;g.k=k;s.add(g);return g});
-  S3.p1=board(P.poster,6.2,{lift:1.3});S3.p1.position.set(-4.5,0,-35);S3.p1.rotation.y=.3;s.add(S3.p1);
-  S3.p2=board(P.cartoon,7,{lift:1.5});S3.p2.position.set(4.9,0,-44);S3.p2.rotation.y=-.28;s.add(S3.p2);
+  S3.p1=board(P.cartoon,7,{lift:1.3});S3.p1.position.set(-4.6,0,-35);S3.p1.rotation.y=.3;s.add(S3.p1);
+  S3.p2=board(P.poster,6,{lift:1.3});S3.p2.position.set(4.8,0,-44);S3.p2.rotation.y=-.28;s.add(S3.p2);
   S3.scr=screen();S3.scr.position.z=Z3;s.add(S3.scr);}
 function posS3(t){const B=CFG.la.bars;S3.bars.forEach((m,i)=>{const mid=(B.n-1)/2|0,o=Math.abs(i-mid)*2-(i>mid?1:0),a=K.by+.05+o*.11;const k=i===mid?1:eo(seg(t,a,a+.13));m.visible=k>0;m.scale.set(1,Math.max(k,.001),1);m.position.y=.04+(1-k)*1.2;m.material.color.set(k<1?'#ffffff':'#f1e8d6')});
   const t0=K.law-.12;for(const g of S3.folk){const a=g.a,k=eo(seg(t,t0+a.d,t0+a.d+.55));g.position.x=lerp(a.x0+Math.sin(a.p)*.5*(t-K.by)*(1-k),a.x1,k);g.position.z=a.z0+Math.cos(a.p)*.5*(t-K.by)*(1-k);const mv=k>0&&k<1;g.rotation.z=mv?-a.side*.2*Math.sin(k*Math.PI):Math.sin(t*4+a.p)*.018;g.position.y=mv?Math.abs(Math.sin(k*9))*.12:0;}
@@ -109,7 +109,7 @@ function camera(t){const [cx,cy,lx,ly]=crop(),yS=.35+SH/2;let k;
   if(t<K.cinci){scenes.now='s1';const z=Z1+FILL,j=K.jay1;
     k=spline([[0,cx,yS,z,cx,yS,Z1,50,0],[.7,cx,yS,z-.15,cx,yS,Z1,50,0],[j-.05,cx+lx*.55,yS+ly*.55,z-.9,cx+lx*.75,yS+ly*.75,Z1,50,0],[j+.35,cx+lx,yS+ly,z-1.7,cx+lx,yS+ly,Z1,50,-.012],[2.4,cx+lx,yS+ly,z-1.85,cx+lx,yS+ly,Z1,50,-.012],[3.2,cx*.6,yS-.1,z+1.2,cx*.5,yS-.1,Z1,51,0],[4.1,-.5,3.5,Z1+17,-.1,3.4,Z1,54,.004],[5.1,.9,2.7,-6.5,.1,3.3,Z1,57,.006],[6.3,1.5,2.15,-4.2,-.2,3.0,Z1,58,0],[K.then,.9,1.75,-3.9,-.1,2.55,Z1,58,-.006],[K.three,-.5,1.35,-4.4,.0,1.55,-24,56,-.014],[K.foot,-.75,1.25,-4.9,.05,1.35,-24,54,-.02],[K.cinci,-.2,1.2,-3.6,.1,1.2,-24,54,0]],t);
   }else if(t<S3cut()){scenes.now='s2';const c=CFG.fountain.camkeys,G=CFG.fountain.glyph;
-    k=spline([[K.cinci,...c[0]],[K.cinci+1.25,...c[1]],[K.cap,...c[2]],[K.t25+.5,...c[3]],[K.wins,...c[4]],[K.wins+.9,...c[5]],[K.dont-.1,-.9,1.35,-6.6,-1.2,1.35,-14,50,.01],[K.dont+.7,-1.5,1.15,-7.2,-1.45,1.3,-14,48,.004],[K.rename,-1.2,1.25,-7.4,-1.2,1.35,-14,48,0],[K.victim,1.75,1.5,-8.3,2.4,1.32,-14,46,-.008],[K.jay,2.15,1.5,-8.5,2.72,1.36,-12,46,-.01],[K.fool-.2,2.0,1.4,-8.35,3.1,1.62,-14,50,-.004],[K.fool+.35,1.8,1.35,-8.1,3.35,1.75,-14,52,0],[K.so,2.2,1.42,-8.6,2.95,1.5,-12.6,48,0],[K.jw+.25,2.74,1.34,-8.3,2.75,1.3,-12,46,.01],[K.jw+.55,2.75,1.31,-8.45,2.75,1.26,-12,46,.004],[S3cut(),2.75,1.3,-9.4,2.75,1.26,-12,46,0]],t);
+    k=spline([[K.cinci,...c[0]],[K.cinci+1.25,...c[1]],[K.cap,...c[2]],[K.t25+.5,...c[3]],[K.wins,...c[4]],[K.wins+.9,...c[5]],[K.dont-.1,-.9,1.35,-6.6,-1.2,1.35,-14,50,.01],[K.dont+.7,-1.5,1.15,-7.2,-1.45,1.3,-14,48,.004],[K.rename,-1.2,1.25,-7.4,-1.2,1.35,-14,48,0],[K.victim,.5,1.5,-8.3,1.15,1.32,-14,46,-.008],[K.jay,.9,1.5,-8.5,1.47,1.36,-12,46,-.01],[K.fool-.2,.75,1.4,-8.35,1.85,1.62,-14,50,-.004],[K.fool+.35,.55,1.35,-8.1,2.1,1.75,-14,52,0],[K.so,.95,1.42,-8.6,1.7,1.5,-12.6,48,0],[K.jw+.25,1.49,1.34,-8.2,1.5,1.3,-12,46,.01],[K.jw+.55,1.5,1.31,-8.3,1.5,1.26,-12,46,.004],[S3cut(),1.5,1.3,-8.6,1.5,1.26,-12,46,0]],t);
   }else{scenes.now='s3';const b=CFG.la.bars,c0=S3cut();const m=S3.bars[(b.n-1)/2|0].position.x;
     k=spline([[c0,m,.5,b.z+.05,m,.02,b.z-.02,46,0],[c0+.28,m,3.2,b.z+3.0,m,0,b.z-1,50,.03],[K.by+.95,.2,13.2,b.z+16.5,0,0,b.z-3,54,.02],[K.los,-.3,14.2,b.z+18,0,.2,b.z-4,54,0],[K.feels-.35,-.2,13.4,b.z+15.5,-.2,1.2,b.z-12,54,-.01],[K.feels+.45,-1.2,5.4,-19,-1.9,4.6,-46,54,-.03],[K.sense+.15,.2,5.1,-29.5,1.0,4.8,-50,53,.03],[K.was+.15,.6,4.5,-40,.3,4.0,Z3,51,.015],[27.55,cx*.9,yS,Z3+FILL+1.6,cx*.95,yS,Z3,50,.002],[DUR,cx,yS,Z3+FILL,cx,yS,Z3,50,0]],t);}
   let [x,y,z,tx,ty,tz,fov,roll]=k;const sh=shake(t);cam.position.set(x+wob(t,1,.5)*.03+sh[0],y+wob(t,2,.5)*.025+sh[1],z);if(t<.2||t>DUR-.25){cam.position.set(x,y,z)}
@@ -141,7 +141,7 @@ function overlay(t){rings(t);
 const G25=()=>1190;
 async function frame(i,sc=1){const t=i/FPS;await setFilm(t);
   const fast=(t>2.4&&t<4.6)||(t>K.foot&&t<K.cinci+.9)||(t>K.wins&&t<K.dont+.1)||(t>K.rename-.1&&t<K.victim+.2)||(t>K.jw+.4&&t<K.los)||(t>K.feels-.4&&t<27.6)||(t>K.three&&t<K.three+.6);
-  const n=fast&&sc===1?CFG.blur||4:1;X.globalAlpha=1;
+  const n=fast&&sc===1?(t>K.feels-.4&&t<K.was+.4?12:CFG.blur||4):1;X.globalAlpha=1;
   for(let j=0;j<n;j++){const u=t+(n>1?(j/n-.5+.5/n)*.5/FPS:0);const tt=clamp(u,0,DUR);
     // subframes may not straddle a scene change
     const q=(t<K.cinci)?Math.min(tt,K.cinci-1e-4):(t<S3cut()?clamp(tt,K.cinci,S3cut()-1e-4):Math.max(tt,S3cut()));
