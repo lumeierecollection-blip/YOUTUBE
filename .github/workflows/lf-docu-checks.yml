@@ -1,0 +1,16 @@
+name: lf-docu-checks
+# Tests for the documentary gates. No secrets, uploads nothing.
+on:
+  push:
+    branches: [feat/documentary-v2]
+    paths: ['longform/shared/**', '.github/workflows/lf-docu-checks.yml']
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "longform/shared" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m unittest discover -s longform/shared/docu -v

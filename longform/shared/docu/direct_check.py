@@ -11,6 +11,8 @@ import sys
 
 FIELDS = ("narration", "purpose", "subject", "composition", "movement", "graphics", "transition")
 VISUAL = {"photo", "video", "doc", "map", "sphere"}
+BUILTIN = VISUAL | {"text", "count", "line", "ring", "box", "rect", "stars", "dust", "group"}
+IDENTITIES = json.loads((pathlib.Path(__file__).resolve().parent / "identities.json").read_text(encoding="utf-8"))
 EVIDENCE = {"footage", "interview", "archive", "document", "website", "scientific", "map", "cutscene"}
 
 
@@ -32,8 +34,17 @@ def plan(job):
             if not str(s.get(f, "")).strip():
                 bad.append(f"{tag}: missing '{f}'")
         items = list(walk(s.get("items", [])))
-        pics = [e for e in items if e.get("type") in VISUAL]
-        if not pics and not d.get("module"):
+        # a channel set (data.module) adds its own element types; those count as pictures
+        custom = [e for e in items if d.get("module") and e.get("type") not in BUILTIN]
+        pics = [e for e in items if e.get("type") in VISUAL] + custom
+        cuts = [e for e in pics if assets.get(e.get("asset"), {}).get("cutout")]
+        stills = [e for e in pics if e.get("type") == "photo" and e not in cuts]
+        if cuts and stills and not custom:
+            bad.append(f"{tag}: a cut-out figure pasted over a photograph (use footage, the whole photograph, or a built set)")
+        grounded = custom or any(e.get("type") in ("video", "map", "doc", "sphere") or e.get("cover") or e.get("w", 1080) >= 900 for e in pics)
+        if pics and not grounded:
+            bad.append(f"{tag}: only small pictures on a flat colour (floating cards); give the scene a ground")
+        if not pics:
             bad.append(f"{tag}: only text and shapes (a slide, not a scene)")
         words = [e for e in items if e.get("type") == "text"]
         if sum(e.get("size", 60) >= 70 for e in words) > 2:
@@ -80,10 +91,18 @@ def plan(job):
         if ("url" in a or "run" in a or "git" in a) and not all(a.get(k) for k in ("source_url", "licence", "creator")):
             bad.append(f"asset {name}: no provenance")
     audio = job.get("audio", {})
-    if job.get("channel") == "rival-lines" and audio.get("music"):
-        bad.append("Rival Lines must have no music")
-    if job.get("channel") != "rival-lines" and not audio.get("music"):
-        bad.append("no music bed")
+    channel = job.get("channel")
+    ident = IDENTITIES.get(channel)
+    if not ident:
+        bad.append(f"unknown channel identity: {channel!r}")
+    else:
+        for key, want in ident["theme"].items():
+            if d.get("theme", {}).get(key) != want:
+                bad.append(f"theme.{key} must be {want!r} for {channel}")
+        if ident["music"] and not audio.get("music"):
+            bad.append("no music bed")
+        if not ident["music"] and audio.get("music"):
+            bad.append(f"{channel} must have no music")
     for fx in audio.get("sfx", []):
         if not fx.get("why"):
             bad.append(f"sound effect at {fx.get('at')} has no picture reason")

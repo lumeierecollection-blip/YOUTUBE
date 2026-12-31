@@ -74,15 +74,9 @@
     "commons": "File:NVIDIA Headquarters.jpg",
     "context": "Nvidia headquarters"
    },
-   "huang": {
-    "type": "photo",
-    "commons": "File:Jensen huang stanford 2026-04-30 011.jpg",
-    "cutout": true,
-    "context": "Jensen Huang"
-   },
    "huang2": {
     "type": "photo",
-    "commons": "File:Jensen Huang Stanford 2026-04-30 010 (cropped).jpg",
+    "commons": "File:Jensen huang stanford 2026-04-30 011.jpg",
     "cutout": true,
     "context": "Jensen Huang"
    },
@@ -99,7 +93,7 @@
    "pr": {
     "type": "document",
     "page": "https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute",
-    "viewport": 760,
+    "viewport": 520,
     "highlight": {
      "lease": "SB Energy will build, own and operate the data center under a 20-year lease to OpenAI"
     }
@@ -118,18 +112,19 @@
     "pdf": "https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf",
     "creator": "NVIDIA / FactSet transcript",
     "highlight": {
-     "labs": "are growing faster than what their balance sheets and credit profiles can support"
+     "labs": "faster than what their balance sheets"
     }
    },
-   "hall": {
-    "type": "photo",
-    "commons": "File:Racks Amravati Data Center.jpg",
-    "context": "Illustrative data hall, not the Ohio site"
-   },
-   "openai": {
-    "type": "photo",
-    "commons": "File:Pioneer Building, San Francisco (2019) -1.jpg",
-    "context": "Pioneer Building, former OpenAI office"
+   "us": {
+    "type": "map",
+    "tiles": [
+     -126,
+     29,
+     -76,
+     47
+    ],
+    "zoom": 5,
+    "context": "Santa Clara, San Francisco and Pike County"
    }
   },
   "scenes": [
@@ -208,45 +203,45 @@
       "font": "Head",
       "weight": 700,
       "color": "#2dd4bf",
-      "appear": "word:billion",
+      "appear": "insert0+2.4",
       "in": "pop"
      }
     ]
    },
    {
-    "from": "p0-0.25",
-    "narration": "p0",
-    "purpose": "Who is now backing the buyer",
-    "subject": "Nvidia and Jensen Huang",
-    "composition": "Huang in the foreground, the real headquarters behind at depth",
-    "movement": "Camera tracks right, parallax between the man and the building",
-    "graphics": "Labels fixed to the building and beside the man",
     "transition": "dip",
-    "source": "Photos: Wikimedia Commons · Nvidia headquarters; Jensen Huang",
+    "from": "p0-0.25",
+    "narration": "p0: nineteen months later",
+    "purpose": "Place the new backer",
+    "subject": "Nvidia headquarters",
+    "composition": "The real headquarters fills the frame; the date stands above its roof",
+    "movement": "Camera travels along the building from the lamps to the entrance",
+    "graphics": "Labels fixed in the space of the building",
+    "source": "Photo: Wikimedia Commons · Nvidia headquarters",
     "camera": [
      {
       "at": "p0-0.25",
       "pos": [
-       -230,
-       40,
-       2720
+       -260,
+       -60,
+       2500
       ],
       "look": [
-       -60,
+       -200,
        0,
        0
       ]
      },
      {
-      "at": "p0.end+0.4",
+      "at": "word:guaranteeing",
       "pos": [
-       210,
-       -20,
-       2500
+       240,
+       40,
+       2300
       ],
       "look": [
-       50,
-       0,
+       180,
+       30,
        0
       ]
      }
@@ -256,27 +251,14 @@
       "type": "photo",
       "asset": "hq",
       "w": 2300,
-      "h": 2700,
+      "h": 2800,
       "cover": true,
-      "focus": [
-       0.5,
-       0.5
-      ],
       "z": -700
-     },
-     {
-      "type": "rect",
-      "w": 3000,
-      "h": 3400,
-      "z": -660,
-      "color": "#06090f",
-      "opacity": 0.22
      },
      {
       "type": "text",
       "text": "19 MONTHS LATER",
-      "x": 0,
-      "y": 760,
+      "y": 640,
       "z": -200,
       "size": 66,
       "style": "plate",
@@ -286,10 +268,9 @@
      {
       "type": "text",
       "text": "NVIDIA · sells the chips",
-      "x": -120,
-      "y": 470,
-      "z": -500,
-      "size": 46,
+      "y": 420,
+      "z": -300,
+      "size": 52,
       "style": "tag",
       "font": "Body",
       "weight": 700,
@@ -298,24 +279,68 @@
       "in": "rise"
      },
      {
+      "type": "dust",
+      "z": 250
+     }
+    ]
+   },
+   {
+    "transition": "cut",
+    "from": "word:guaranteeing-0.15",
+    "narration": "p0: was guaranteeing OpenAI's payments",
+    "purpose": "Show the man whose company gives the guarantee",
+    "subject": "Jensen Huang",
+    "composition": "Huang's own photograph fills the frame, not cut out",
+    "movement": "Camera starts off his shoulder and arrives level with his eyes",
+    "graphics": "One label below the face, clear of the captions",
+    "source": "Photo: Wikimedia Commons · Jensen Huang, 30 April 2026",
+    "camera": [
+     {
+      "at": "word:guaranteeing-0.15",
+      "pos": [
+       260,
+       -120,
+       2350
+      ],
+      "look": [
+       60,
+       0,
+       0
+      ]
+     },
+     {
+      "at": "p0.end+0.4",
+      "pos": [
+       -80,
+       60,
+       2200
+      ],
+      "look": [
+       0,
+       80,
+       0
+      ]
+     }
+    ],
+    "items": [
+     {
       "type": "photo",
-      "asset": "huang",
-      "w": 820,
-      "x": 110,
-      "y": -430,
-      "z": 180
+      "asset": "huang2",
+      "w": 1500,
+      "h": 2500,
+      "cover": true,
+      "z": -300
      },
      {
       "type": "text",
       "text": "now guarantees\nOpenAI's payments",
-      "x": -190,
-      "y": -90,
-      "z": 320,
-      "size": 44,
+      "y": -330,
+      "z": 120,
+      "size": 56,
       "style": "plate",
       "font": "Head",
       "weight": 700,
-      "appear": "word:guaranteeing",
+      "appear": "word:payments-0.3",
       "in": "pop"
      }
     ]
@@ -460,205 +485,195 @@
     ]
    },
    {
+    "transition": "dip",
     "from": "p2-0.2",
     "narration": "p2",
-    "purpose": "Show who owes what to whom",
-    "subject": "Nvidia, OpenAI, SB Energy",
-    "composition": "Three real places standing on one floor, money moving between them",
-    "movement": "Camera arcs around the triangle",
-    "graphics": "Flows drawn between the objects, figure in the middle",
-    "transition": "dip",
-    "source": "Amount: Nvidia 10-Q as reported by 24/7 Wall St. · terms: NVIDIA, 17 Aug 2026",
+    "purpose": "Show who owes what to whom, where it physically is",
+    "subject": "Nvidia in Santa Clara, OpenAI in San Francisco, the site in Pike County",
+    "composition": "Satellite map of the United States as the floor; money drawn from California to Ohio",
+    "movement": "Camera leaves California and flies with the money to Ohio",
+    "graphics": "Flows and names standing on the real places",
+    "source": "Amount: Nvidia 10-Q as reported by 24/7 Wall St. · Sentinel-2 cloudless, EOX (CC BY 4.0)",
     "status": "a ceiling, not a payment",
     "bg": "#0b1119",
     "camera": [
      {
       "at": "p2-0.2",
       "pos": [
-       -760,
-       120,
-       3050
+       -1250,
+       -750,
+       1900
       ],
       "look": [
+       -1200,
        0,
-       -20,
+       0
+      ]
+     },
+     {
+      "at": "word:rent",
+      "pos": [
+       -200,
+       -1000,
+       2800
+      ],
+      "look": [
+       -100,
+       0,
+       0
+      ]
+     },
+     {
+      "at": "word:hundred",
+      "pos": [
+       500,
+       -800,
+       2500
+      ],
+      "look": [
+       600,
+       80,
        0
       ]
      },
      {
       "at": "p2.end+0.3",
       "pos": [
-       520,
-       -80,
-       2820
+       1150,
+       -600,
+       1900
       ],
       "look": [
-       0,
-       -40,
+       1150,
+       80,
        0
       ]
      }
     ],
     "items": [
      {
-      "type": "photo",
-      "asset": "hq",
-      "w": 460,
-      "h": 330,
-      "cover": true,
-      "frame": 12,
-      "shadow": true,
-      "x": -300,
-      "y": 420,
-      "z": -320
-     },
-     {
-      "type": "text",
-      "text": "NVIDIA",
-      "x": -300,
-      "y": 205,
-      "z": -300,
-      "size": 40,
-      "style": "tag",
-      "font": "Body",
-      "weight": 700,
-      "fill": "#ffffff",
-      "color": "#111827",
-      "in": "rise"
-     },
-     {
-      "type": "photo",
-      "asset": "openai",
-      "w": 460,
-      "h": 330,
-      "cover": true,
-      "frame": 12,
-      "shadow": true,
-      "x": 300,
-      "y": 420,
-      "z": -320
-     },
-     {
-      "type": "text",
-      "text": "OPENAI",
-      "x": 300,
-      "y": 205,
-      "z": -300,
-      "size": 40,
-      "style": "tag",
-      "font": "Body",
-      "weight": 700,
-      "fill": "#ffffff",
-      "color": "#111827",
-      "in": "rise"
-     },
-     {
-      "type": "photo",
-      "asset": "hall",
-      "w": 460,
-      "h": 330,
-      "cover": true,
-      "frame": 12,
-      "shadow": true,
-      "x": 0,
-      "y": -330,
-      "z": 220
-     },
-     {
-      "type": "text",
-      "text": "SB ENERGY CAMPUS",
-      "x": 0,
-      "y": -545,
-      "z": 240,
-      "size": 40,
-      "style": "tag",
-      "font": "Body",
-      "weight": 700,
-      "fill": "#ffffff",
-      "color": "#111827",
-      "in": "rise"
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        -340,
-        160,
-        -300
-       ],
-       [
-        -390,
-        -90,
-        -60
-       ],
-       [
-        -200,
-        -260,
-        200
-       ]
+      "type": "map",
+      "asset": "us",
+      "w": 3600,
+      "lines": [
+       {
+        "lonlat": [
+         [
+          -121.96,
+          37.35
+         ],
+         [
+          -112,
+          43
+         ],
+         [
+          -97,
+          44
+         ],
+         [
+          -83,
+          39.06
+         ]
+        ],
+        "color": "#2dd4bf",
+        "width": 22,
+        "pulses": 8,
+        "draw_at": "word:backs",
+        "draw_dur": 2.2
+       },
+       {
+        "lonlat": [
+         [
+          -122.42,
+          37.77
+         ],
+         [
+          -112,
+          33
+         ],
+         [
+          -97,
+          33
+         ],
+         [
+          -83,
+          39.06
+         ]
+        ],
+        "color": "#f8fafc",
+        "width": 14,
+        "pulses": 6,
+        "draw_at": "word:rent",
+        "draw_dur": 1.6
+       }
       ],
-      "color": "#2dd4bf",
-      "width": 14,
-      "pulses": 6,
-      "draw_at": "word:backs"
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        340,
-        160,
-        -300
-       ],
-       [
-        390,
-        -90,
-        -60
-       ],
-       [
-        200,
-        -260,
-        200
-       ]
-      ],
-      "color": "#f8fafc",
-      "width": 8,
-      "pulses": 4,
-      "draw_at": "word:rent"
-     },
-     {
-      "type": "text",
-      "text": "guarantees",
-      "x": -330,
-      "y": -40,
-      "z": 40,
-      "size": 38,
-      "style": "plain",
-      "font": "Body",
-      "weight": 700,
-      "color": "#2dd4bf",
-      "appear": "word:backs"
-     },
-     {
-      "type": "text",
-      "text": "rent",
-      "x": 340,
-      "y": -40,
-      "z": 40,
-      "size": 38,
-      "style": "plain",
-      "font": "Body",
-      "weight": 700,
-      "appear": "word:rent"
+      "marks": [
+       {
+        "lon": -121.96,
+        "lat": 37.35,
+        "text": "NVIDIA",
+        "size": 58,
+        "style": "tag",
+        "fill": "#2dd4bf",
+        "dy": 150,
+        "z": 80
+       },
+       {
+        "lon": -122.42,
+        "lat": 37.77,
+        "text": "OPENAI",
+        "size": 58,
+        "style": "tag",
+        "fill": "#f8fafc",
+        "dy": -190,
+        "z": 80
+       },
+       {
+        "lon": -83,
+        "lat": 39.06,
+        "ring": 90,
+        "color": "#2dd4bf",
+        "width": 14
+       },
+       {
+        "lon": -83,
+        "lat": 39.06,
+        "text": "SB ENERGY\nPike County",
+        "size": 54,
+        "style": "plate",
+        "dy": -240,
+        "z": 110
+       },
+       {
+        "lon": -97,
+        "lat": 44,
+        "text": "guarantees",
+        "size": 54,
+        "color": "#2dd4bf",
+        "dy": 110,
+        "z": 90,
+        "appear": "word:backs+1"
+       },
+       {
+        "lon": -97,
+        "lat": 33,
+        "text": "rent",
+        "size": 54,
+        "dy": -110,
+        "z": 90,
+        "appear": "word:rent+0.8"
+       }
+      ]
      },
      {
       "type": "count",
       "to": 105,
       "prefix": "$",
       "suffix": "B",
-      "y": 60,
-      "z": 120,
-      "size": 150,
+      "x": 1100,
+      "y": 420,
+      "z": 140,
+      "size": 170,
       "style": "plain",
       "font": "Head",
       "weight": 700,
@@ -674,7 +689,7 @@
     "narration": "p3",
     "purpose": "The chief executive's own written answer",
     "subject": "Huang's post",
-    "composition": "Huang stands in front of the page he wrote",
+    "composition": "The page he wrote, angled in a dark room",
     "movement": "Camera pushes across the page to the sentence, the man passing in the foreground",
     "graphics": "Highlighter on the sentence",
     "transition": "cut",
@@ -712,13 +727,8 @@
       "mark_dur": 0.7
      },
      {
-      "type": "photo",
-      "asset": "huang2",
-      "w": 380,
-      "by": "page",
-      "x": 230,
-      "y": -430,
-      "z": 260
+      "type": "dust",
+      "z": 250
      }
     ]
    },
@@ -786,25 +796,25 @@
     ]
    },
    {
+    "transition": "dip",
     "from": "p5-0.2",
     "narration": "p5",
-    "purpose": "Leave the question open",
-    "subject": "A data hall",
-    "composition": "The hall fills the frame, the question stands inside the aisle",
-    "movement": "Camera slides sideways and in, the words at a nearer depth than the hall",
-    "graphics": "The question",
-    "transition": "dip",
-    "source": "Illustrative data hall, not the Ohio site · Wikimedia Commons",
+    "purpose": "Leave the question open on the ground it will be decided on",
+    "subject": "The Ohio site",
+    "composition": "The site seen from above; the question stands on the terrain either side of the ring",
+    "movement": "Camera lifts away from the site as the question is asked",
+    "graphics": "Ring on the site, two words standing on the land",
+    "source": "Sentinel-2 cloudless 2016, EOX (CC BY 4.0) · site: NVIDIA release",
     "camera": [
      {
       "at": "p5-0.2",
       "pos": [
-       -220,
-       0,
-       2760
+       -200,
+       -700,
+       1700
       ],
       "look": [
-       -40,
+       0,
        0,
        0
       ]
@@ -812,62 +822,50 @@
      {
       "at": "end",
       "pos": [
-       180,
-       30,
-       2380
+       160,
+       -1250,
+       2800
       ],
       "look": [
-       30,
        0,
+       60,
        0
       ]
      }
     ],
     "items": [
      {
-      "type": "photo",
-      "asset": "hall",
-      "w": 2300,
-      "h": 2800,
-      "cover": true,
-      "z": -700
-     },
-     {
-      "type": "rect",
-      "w": 3200,
-      "h": 3600,
-      "z": -650,
-      "color": "#06090f",
-      "opacity": 0.4
-     },
-     {
-      "type": "text",
-      "text": "A customer,",
-      "y": 150,
-      "z": 0,
-      "size": 110,
-      "style": "plain",
-      "font": "Head",
-      "weight": 700,
-      "appear": "word:customer",
-      "in": "rise"
-     },
-     {
-      "type": "text",
-      "text": "or a loan?",
-      "y": -20,
-      "z": 120,
-      "size": 110,
-      "style": "plain",
-      "font": "Head",
-      "weight": 700,
-      "color": "#2dd4bf",
-      "appear": "word:loan",
-      "in": "pop"
-     },
-     {
-      "type": "dust",
-      "z": 300
+      "type": "map",
+      "asset": "ohio",
+      "w": 3800,
+      "marks": [
+       {
+        "lon": -83,
+        "lat": 39.06,
+        "ring": 130,
+        "color": "#2dd4bf",
+        "width": 16
+       },
+       {
+        "lon": -83,
+        "lat": 39.06,
+        "text": "A customer,",
+        "size": 104,
+        "dy": 380,
+        "z": 120,
+        "appear": "word:customer"
+       },
+       {
+        "lon": -83,
+        "lat": 39.06,
+        "text": "or a loan?",
+        "size": 104,
+        "color": "#2dd4bf",
+        "dy": -300,
+        "z": 180,
+        "appear": "word:loan"
+       }
+      ]
      }
     ]
    }

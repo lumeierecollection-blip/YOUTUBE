@@ -9,7 +9,7 @@ on:
       mode: { type: string, default: "full", description: "tts (narration only) | full" }
       test: { type: boolean, default: false, description: "short test render: no 8 minute minimum" }
       max_parallel: { type: number, default: 3 }
-      tools_ref: { type: string, default: "docu/visual-v1" }
+      tools_ref: { type: string, default: "feat/documentary-v2" }
 permissions:
   contents: read
   actions: read
@@ -76,6 +76,18 @@ jobs:
           B="$(dirname "$JOB")/$(jq -r '.build_dir // "build"' "$JOB")"; mkdir -p "$B"; echo "B=$B" >> "$GITHUB_ENV"
           CMD=$(jq -r '.prepare // empty' "$JOB")
           if [ -n "$CMD" ]; then GH_TOKEN="${{ github.token }}" LF_TIMING="$PWD/work/narration/timing.json" LF_BUILD="$PWD/$B" bash -euo pipefail -c "$CMD"; fi
+      - name: Layout audit (labels clipped, under captions or unreadable stop the render)
+        if: inputs.mode != 'tts'
+        env: { JOB: "${{ inputs.job }}" }
+        run: |
+          A=_shared/longform/shared/docu/audit.py
+          if [ -f "$A" ] && [ "$(jq -r '.data.scenes // empty | length' "$JOB")" != "" ]; then
+            python -m playwright install --with-deps chromium >/dev/null
+            python "$A" "$JOB" work/narration/timing.json work/audit
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('work/audit/**') != ''
+        with: { name: "lf-${{ steps.meta.outputs.id }}-audit", path: work/audit, retention-days: 14, overwrite: true }
       - id: plan
         if: inputs.mode != 'tts'
         env: { JOB: "${{ inputs.job }}" }

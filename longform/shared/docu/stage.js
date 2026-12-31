@@ -135,17 +135,20 @@ const F = {
     const s = docSurface(image, rects || [], e.marker), group = new THREE.Group(), mesh = plane(w, h, s.t);
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.03, h * 1.02), new THREE.MeshBasicMaterial({ color: "#000", transparent: true, opacity: 0.4, depthWrite: false })); sh.position.set(18, -22, -8);
     group.add(sh, mesh);
+    if (rects) mesh.userData.audit = { kind: "passage", label: e.asset + ":" + e.highlight, rects: rects.map((r) => [(r[0] - image.width / 2) * k, (image.height / 2 - r[1]) * k, r[2] * k, r[3] * k]) };
     const t0 = anchor(e.mark_at ?? sc.t0 + 1), dur = e.mark_dur || 1.1;
     return { obj: group, mesh, size: [w, h], update(t) { s.draw(ease(span(t, t0, t0 + dur))); } };
   },
   async text(e) {
     const c = textCanvas(e.text, e), t = tex(c), mesh = plane(c.width, c.height, t, { ghost: true });
+    mesh.userData.audit = { kind: "label", label: e.text, w: c.width, h: c.height, line: (e.size || 60) };
     return { obj: mesh, mesh, size: [c.width, c.height] };
   },
   async count(e, sc) {   // a figure that counts up where it stands
     const fmt = (v) => `${e.prefix || ""}${v.toLocaleString("en-US", { minimumFractionDigits: e.decimals || 0, maximumFractionDigits: e.decimals || 0 })}${e.suffix || ""}`;
     const full = textCanvas(fmt(e.to), e), c = canvas(full.width, full.height), x = c.getContext("2d"), t = tex(c), mesh = plane(c.width, c.height, t, { ghost: true });
     const t0 = anchor(e.count_at ?? sc.t0), dur = e.count_dur || 0.9;
+    mesh.userData.audit = { kind: "label", label: fmt(e.to), w: c.width, h: c.height, line: (e.size || 60) };
     let last = null;
     return {
       obj: mesh, mesh, size: [c.width, c.height],
@@ -419,4 +422,26 @@ async function draw(t) {
   renderer.render(sc.scene, sc.camera);
   overlay(sc, t, end);
 }
-page({ ready: setup(), draw });
+// ---------- layout audit: where every label and highlighted passage lands on screen at the frame just drawn (audit.py)
+window.__AUDIT = () => {
+  const t = lastT; let i = 0; while (i < scenes.length - 1 && t >= scenes[i + 1].t0) i++;
+  const sc = scenes[i], out = [], v = new THREE.Vector3();
+  sc.scene.updateMatrixWorld(true);
+  sc.scene.traverse((o) => {
+    const a = o.userData.audit; if (!a) return;
+    for (let p = o; p; p = p.parent) if (!p.visible) return;
+    if (o.material.opacity < 0.6) return;
+    const px = (x, y) => { v.set(x, y, 0).applyMatrix4(o.matrixWorld).project(sc.camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.z]; };
+    const boxes = a.kind === "label" ? [[-a.w / 2, a.h / 2, a.w, a.h]] : a.rects;
+    const pts = boxes.flatMap(([x, y, w, h]) => [px(x, y), px(x + w, y), px(x, y - h), px(x + w, y - h)]).filter((p) => p[2] < 1);
+    if (!pts.length) return;
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const [x, y, w, h] = boxes[0], top = px(x + w / 2, y), bottom = px(x + w / 2, y - h);
+    const tall = Math.hypot(top[0] - bottom[0], top[1] - bottom[1]);
+    out.push({ scene: i, kind: a.kind, label: a.label, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
+      line: a.kind === "label" ? tall * a.line / a.h : tall });
+  });
+  return { scene: i, items: out, width: W, height: H, captionY: TH.captionY };
+};
+let lastT = 0;
+page({ ready: setup(), draw: async (t) => { lastT = t; await draw(t); } });
