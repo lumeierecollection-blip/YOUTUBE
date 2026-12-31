@@ -17,9 +17,18 @@ pinned = json.load(open(HERE / "assets-pinned.json"))
 import time
 for key in ("nvidia_hq", "huang", "hall", "construction"):
     title = pinned.get(key)
-    c = F.info(titles=[title], width=1920) if title else []
-    c += [x for x in F.info(search=F.QUERIES[key], width=1920, limit=20) if F.OK_LIC.match(x["licence"] or "") and (x["w"] or 0) >= 2000]
-    for x in c[:5]:   # a rate-limited or non-free file is skipped, never forced
+    def lookup():   # the pinned picture first; search is a fallback and may be refused when the service is busy
+        try:
+            if title:
+                for x in F.info(titles=[title], width=1920): yield x
+        except Exception as e: print("lookup failed", title, e)
+        try:
+            for x in F.info(search=F.QUERIES[key], width=1920, limit=20):
+                if F.OK_LIC.match(x["licence"] or "") and (x["w"] or 0) >= 2000: yield x
+        except Exception as e: print("search failed", key, e)
+    c = lookup()
+    import itertools
+    for x in itertools.islice(c, 5):   # a rate-limited or non-free file is skipped, never forced
         if not F.OK_LIC.match(x["licence"] or ""): continue
         time.sleep(15)
         try: data = F.requests.get(x["url"], headers=F.UA, timeout=90); data.raise_for_status()
