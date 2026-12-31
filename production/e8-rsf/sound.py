@@ -33,40 +33,35 @@ def rise(t0, t1, g, why, lo=300, hi=6500):
     for k in range(6): c = lo * (hi / lo) ** (k / 5); y += filt(x, c * .8, c * 1.25) * np.exp(-((u * 5 - k) ** 2) / .9)
     y *= u ** 2.2 * np.minimum((1 - u) / .02, 1); put(np.stack([y * (1 - .3 * u), y * (.7 + .3 * u)], 1), t0, g, why=why)
 def ping(f, d=.5, h=(1, .4, .2)): t = np.arange(int(d * SR)) / SR; return sum(a * np.sin(2 * np.pi * f * (k * 2.01 + 1) * t) for k, a in enumerate(h)) * env(len(t), .002, d / 4)
-# 1 hook: the giant is already there; the real Moon winks out
-boom(0.0, .75, "deep hit: Saturn on frame 0"); x = noise(L[2] + 1.0); n = len(x); tt = np.arange(n) / SR
+# 1 hook: the sea, and the smudge that is coming
+boom(0.0, .72, "deep hit on frame 0"); x = noise(T.tG + .6); n = len(x); tt = np.arange(n) / SR
 sea = filt(x, 180, 1400) * (.45 + .4 * np.sin(2 * np.pi * tt / 3.1 - 1) ** 2)
-sea = sea * np.minimum(tt / .05, 1) * np.clip((L[2] + .6 - tt) / 1.2, 0, 1); put(np.stack([sea, np.roll(sea, 900)], 1), 0, .16, why="sea around the boat (fades as the camera leaves the water)")
-put(swp(1500, 240, .34, .8) * np.linspace(0, 1, int(.34 * SR)) ** 2, .46, .22, -.5, "the real Moon is swallowed")
-# 2 seventy-five Moons landing
-for k in range(R.N_MOONS):
-    f = 420 * 2 ** (k / 75 * 1.6); put(ping(f, .16, (1, .5, .3)), R.a_moon_t(T, k), .16 + .10 * k / 75, -.8 + 1.6 * k / 75)
-LOG.append({"t": round(R.a_moon_t(T, 0), 2), "sound": "75 ticks, one per Moon, rising in pitch and moving left to right"}); boom(R.a_moon_t(T, 74), .45, "count lands on 75", 80); put(verb(ping(880, 1.2)), R.a_moon_t(T, 74), .10)
-# 3 rings close
-d = 1.95; m = int(d * SR); u = np.linspace(0, 1, m); y = sum(np.sin(2 * np.pi * np.cumsum(f0 * (1 - .5 * u ** 1.5)) / SR) for f0 in (392, 523, 659)) * .33 * np.minimum(u / .1, 1) * (1 - u) ** .6 * (.55 + .45 * np.sign(np.sin(2 * np.pi * (6 + 10 * u) * u * d)))
-put(verb(filt(y, 200, 3000)), L[2] + .12, .34, why="falling, pulsing chord while the rings close"); put(verb(ping(2637, 1.4, (1, .2)), 2.6, .6), L[2] + 2.02, .10, why="thin glass note: rings edge-on, gone")
-rise(T.tC - .85, T.tC + .04, .55, "dive into the ring plane")
-# 4 inside the ring: rumble and ice
-boom(T.tC, .55, "we enter the ring", 48); d = T.tD - T.tC; x = filt(noise(d), 35, 170) * np.minimum(np.linspace(0, d, int(d * SR)) / .1, 1) * np.linspace(1, .35, int(d * SR)); put(np.stack([x, np.roll(x, 2000)], 1), T.tC, .16, why="low rumble of the fly-through")
-for j in range(46):
-    t = T.tC + d * rng.random() ** 1.6; f = rng.uniform(1700, 5200); put(verb(ping(f, .10, (1, .7, .5)), .8, .3), t, rng.uniform(.04, .15) * (1.15 - (t - T.tC) / d), rng.uniform(-1, 1))
-LOG.append({"t": round(T.tC, 2), "sound": "ice chips passing left and right"})
-put(ping(300, .12), L[3] + 1.35, .10); put(ping(450, .12), L[3] + 1.78, .10, why="10 m bracket opens"); boom(T.word("ten") - .04, .38, '"10 m" lands', 90)
-# 5 tides
-rise(T.tD - .30, T.tD + .02, .25, "leave the ring", 500, 4000); put(verb(ping(660, .6)), L[4] + .40, .18, why="x1: the Moon's pull, one small note")
-boom(L[5] - .02, 1.05, "x7,700: the ocean is dragged out", 52); d = 2.6; x = noise(d); n = len(x); u = np.arange(n) / SR; w_ = filt(x, 90, 900) * np.minimum(u / .12, 1) * np.exp(-u / .9) * (1 + .5 * np.cos(9 * u)); put(np.stack([w_, np.roll(w_, 1500)], 1), L[5], .34, why="water surge, following the bulge's wobble")
-# 6 we are the moon
-rise(L[6] - .1, L[6] + 1.25, .22, "swing round to reveal Saturn behind Earth", 200, 2500); put(verb(swp(55, 55, 3.2) * env(int(3.2 * SR), .5, 1.1)), L[6] + 1.0, .40, why="low swell as Saturn enters")
-for j, f in enumerate((392, 493.9, 587.3, 784)): put(verb(ping(f, .8)), L[7] - .15 + .12 * j, .15, -.6 + .4 * j)
-LOG.append({"t": round(L[7] - .15, 2), "sound": "four notes, one per moon orbit"}); put(verb(ping(1174.7, 1.6)), T.word("dione"), .24, .3, "Dione's orbit lights up")
-rise(T.end_voice + .1, T.total, .55, "fall back to Earth, cut by the opening hit on the loop")
+sea = sea * np.minimum(tt / .05, 1) * np.clip((T.tG + .2 - tt) / 1.2, 0, 1); put(np.stack([sea, np.roll(sea, 900)], 1), 0, .15, why="sea around the boat")
+rise(L[1] - .4, L[1] + .75, .25, "zoom up to the galaxy", 300, 5000)
+for k in range(R.N_MOONS): put(verb(ping(420 * 2 ** (k / 5), .3, (1, .5, .3))), R.a_moon_t(T, k), .2 + .03 * k, -.6 + .24 * k)
+LOG.append({"t": round(R.a_moon_t(T, 0), 2), "sound": "six notes, one per Moon"}); boom(R.a_moon_t(T, 5), .4, "six lands", 80)
+for j in range(int((T.tG - .5 - L[2]) / .25)): put(ping(1500, .05, (1, .2)), L[2] + .05 + .25 * j, .07)
+rise(T.tG - .8, T.tG + .03, .5, "dive into the galaxy")
+# 2 the model galaxies
+boom(T.tG, .6, "two galaxies", 48); d = T.tC - T.tG; x = filt(noise(d), 35, 170) * np.minimum(np.linspace(0, d, int(d * SR)) / .2, 1); put(np.stack([x, np.roll(x, 2000)], 1), T.tG, .15, why="low rumble")
+boom(T.word("five") + .5, .75, "first pass", 55); put(verb(ping(988, 1.4, (1, .2)), 2.4, .5), L[4] + .05, .12, why="glass note: stars slip past")
+# 3 the ping pong ball
+def tock(t_, g): put(verb(ping(1900, .07, (1, .8, .4)), .6, .25), t_, g)
+tock(T.tC + .25, .3); tock(T.tC + .62, .18); tock(T.tC + .85, .1); LOG.append({"t": round(T.tC + .25, 2), "sound": "ping pong ball"})
+rise(T.word("next") - .2, T.word("thousand"), .3, "rise over the Earth", 250, 3500); tock(T.word("thousand"), .25); boom(T.word("thousand") - .05, .45, '"1,000 km" lands', 85)
+# 4 coin flip
+boom(T.tH, .5, "two paths", 60)
+ct = T.word("coin")
+for j in range(9): put(ping(2400 + 180 * (j % 2), .06, (1, .4)), ct + j * .055 * (1 + j * .09), .12, (-1) ** j * .5)
+LOG.append({"t": round(ct, 2), "sound": "coin spinning"}); put(verb(ping(587.3, 1.0)), L[8] + .1, .18, -.5); put(verb(ping(784, 1.0)), L[8] + .75, .18, .5)
+rise(T.end_voice + .1, T.total, .55, "loop back to the sea")
 fx = fx[:N]; fx[-240:] *= np.linspace(1, 0, 240)[:, None]
 # music: slow choir and strings, dipped where the rings vanish, lifted at the tide and the reveal
 mus = dec(f"{repo}/platform/longform/v2/audio/music/MUSIC_DOC_HEART.mp3", float(os.environ.get("MUS_SS", "134")), T.total + .1)[:N]; mus = np.vstack([mus, np.zeros((N - len(mus), 2))]); tt = np.arange(N) / SR
-g = np.interp(tt, [0, .25, L[2] + 1.6, L[2] + 2.1, T.tC, T.tC + .3, L[5] - .1, L[5], L[6], L[6] + 1.2, T.end_voice, T.total], [.5, .85, .85, .30, .35, .85, .8, 1.15, 1.0, 1.25, 1.25, .5]); mus = mus * g[:, None]
-bt = T.tC + .3; j = 0      # a soft heartbeat under the ring flight and the tide, growing until the reveal lets go of it
-while bt < L[6] + .1:
-    p_ = swp(74, 42, .30, .5) * env(int(.30 * SR), .004, .07); i0 = int(bt * SR); mus[i0:i0 + len(p_)] += p_[:, None] * (.05 + .13 * R.ss(bt, T.tC, L[6])) * (1 if j % 2 == 0 else .55); bt += .425 if j % 2 else .425; j += 1
+g = np.interp(tt, [0, .25, T.tG - .3, T.tG, T.tC, T.tC + .3, T.tH, T.end_voice, T.total], [.5, .85, .85, 1.15, .7, .5, 1.0, 1.15, .5]); mus = mus * g[:, None]
+bt = T.tG + .3; j = 0      # a soft heartbeat under the ring flight and the tide, growing until the reveal lets go of it
+while bt < T.tC:
+    p_ = swp(74, 42, .30, .5) * env(int(.30 * SR), .004, .07); i0 = int(bt * SR); mus[i0:i0 + len(p_)] += p_[:, None] * (.05 + .13 * R.ss(bt, T.tG, T.tC)) * (1 if j % 2 == 0 else .55); bt += .425 if j % 2 else .425; j += 1
 voice = dec(vfile, -T.lead)[:N]; voice = np.vstack([voice, np.zeros((max(0, N - len(voice)), 2))]).mean(1, keepdims=True).repeat(2, 1)
 voice = filt(voice, 65)
 import wave
