@@ -12,7 +12,7 @@ def work(port, frames, d, q):
         b = p.chromium.launch(executable_path=a.exe, args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"]); pg = b.new_page(viewport={"width": 1080, "height": 1920}); pg.on("console", lambda m: print("page:", m.text, flush=True)); pg.on("pageerror", lambda e: print("PAGE ERROR", e, flush=True))
         pg.goto(f"http://127.0.0.1:{port}/index.html"); pg.wait_for_function("window.READY===true", timeout=180000)
         if q is not None: q.put(pg.evaluate("({dur:window.DUR,ev:window.EVENTS})"))
-        for n, t in frames: pg.evaluate("t=>window.seek(t)", t); pg.screenshot(path=f"{d}/{n}.jpg", type="jpeg", quality=96)
+        for n, t in frames: pg.evaluate("t=>window.seek(t)", t); pg.screenshot(path=f"{d}/{n}.jpg", type="jpeg", quality=96, timeout=180000)
         b.close()
 if __name__ == "__main__":
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=a.film)); port = srv.server_port; threading.Thread(target=srv.serve_forever, daemon=True).start()
