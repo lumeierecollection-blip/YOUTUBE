@@ -1,0 +1,28 @@
+name: lf-last-clause-research
+# Long-form documentary for The Last Clause. Fetches primary sources and licensed image candidates. Uploads nothing to any platform.
+on:
+  push:
+    branches: [longform/last-clause]
+    paths: ["longform/last-clause/sources.json", "longform/last-clause/tools/extract.py"]
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: longform/last-clause
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null
+          pip install -q requests pillow
+      - run: python longform/last-clause/tools/extract.py out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lf-tlc-research
+          path: |
+            out/*.txt
+            out/*.json
+            out/*.jpg
+          retention-days: 14
