@@ -4,9 +4,15 @@ You orchestrate. Skills do the creative work, GitHub Actions renders, you check 
 The owner's spec is the authority; this file says how to run it. All times are South African (UTC+2).
 
 ## Never
-Publish or schedule publicly. Upload without the owner's yes. Upload The Last Clause at all. Push to main or force-push.
-Change an `seven/e8-*` branch. Commit a token, key or metric (the repo is public). Restyle a film. Use a paid API.
-Re-enable a disabled workflow. Claim audio was listened to.
+Publish or schedule publicly. Push to main or force-push. Change an `seven/e8-*` branch. Commit a token, key or metric (the repo is
+public). Restyle a film. Use a paid API. Re-enable a disabled workflow. Claim audio was listened to.
+
+## Uploading (owner, 31 December: "Don't wait for approval do everything and send to privates for all channels")
+Private uploads go without asking, on all eight channels, The Last Clause and Marvel included. After a production renders: on branch
+`rebuild/reference-first` commit `production/<ID>/packaging.json` (title, description with attributions and "Narration is a synthetic
+voice", tags), then `production/uploads/<ID>.json` = {run_id, artifact, video, meta, slot (channels.json), expect_channel (the
+`youtube` name), category}. One request file per push; wait for `upload-private` to say "verified privacy = private". Never upload the
+same film twice. Say in the report if QA did not pass or frames were not looked at.
 
 ## The two cycles
 - 03:00: refresh lessons (commit a change to `platform/daily/run-lessons.json` on `daily/e8-system`), then produce cycle 1. Ready by 07:00.
