@@ -1,0 +1,10 @@
+{
+  "channel": "ai-tested",
+  "stage": "script done; narration and picture probe queued",
+  "done": ["topic research", "source register", "evidence register", "script", "storyboard and camera plan", "scene engine draft", "thumbnail page draft"],
+  "next": "pin picture assets from the probe, check TTS timing, test render, full render",
+  "runs": ["https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52868705574", "https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52868960835"],
+  "artifacts": [],
+  "blockers": ["GitHub runner queue saturated by concurrent channel runs"],
+  "updated": "2026-12-31T00:45:00Z"
+}
