@@ -1,0 +1,20 @@
+name: lf-ai-tested-assets
+# Picture probe: candidate photographs and source captures as small contact sheets, for choosing what goes in the film.
+on:
+  push:
+    branches: [longform/ai-tested]
+    paths: ['production/LF-AIT-20261231/probe.txt', '.github/workflows/lf-ai-tested-assets.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "production/LF-AIT-20261231" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python production/LF-AIT-20261231/fetch.py probe out
+      - uses: actions/upload-artifact@v4
+        with: { name: lf-ai-tested-probe, path: out, retention-days: 3 }
