@@ -1,0 +1,67 @@
+# HIDDEN PAST long-form documentary LF-HP-20261231. Renders and QAs on GitHub only; no YouTube credentials, no upload, no schedule.
+name: lf-hidden-past
+on:
+  push:
+    branches: ["longform/hidden-past"]
+    paths: ["longform/hidden-past/request.json"]
+permissions: { contents: read }
+concurrency: { group: lf-hidden-past, cancel-in-progress: true }
+env:
+  P: production/LF-HP-20261231
+  L: longform/hidden-past
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      stage: ${{ steps.r.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "longform/hidden-past" }
+      - id: r
+        run: echo "stage=$(jq -r .stage $L/request.json)" >> "$GITHUB_OUTPUT"
+  assets:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "longform/hidden-past" }
+      - uses: actions/cache@v4
+        id: c
+        with: { path: assets, key: "lf-hp-assets-${{ hashFiles('longform/hidden-past/fetch_assets.py') }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: pip install -q pillow && python $L/fetch_assets.py assets
+      - uses: actions/upload-artifact@v4
+        with: { name: lf-hp-assets, path: assets, retention-days: 3 }
+      - uses: actions/upload-artifact@v4
+        with: { name: lf-hp-asset-review, path: "assets/review\nassets/manifest.json", retention-days: 14 }
+  voice:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "longform/hidden-past\nproduction/LF-HP-20261231\nsrc/utils" }
+      - uses: actions/cache/restore@v4
+        with: { path: voice, key: "lf-hp-voice-${{ github.run_id }}", restore-keys: "lf-hp-voice-" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Gemini TTS per paragraph (existing free keys, script text only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          TTS_PAUSE_TRIM: "0.7"
+          TTS_ALIGN_MODEL: small.en
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper "av==15.1.0"
+          python $L/voice.py $P/script.json voice
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: voice, key: "lf-hp-voice-${{ github.run_id }}" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lf-hp-voice, path: voice, retention-days: 14 }
