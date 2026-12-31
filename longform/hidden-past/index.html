@@ -1,0 +1,55 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/playfair-display/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/playfair-display/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/playfair-display/700-italic.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/inter/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/special-elite/400.css">
+<style>
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#171411}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;box-shadow:-30px 0 60px rgba(0,0,0,.45)}
+.scene.paper{background:radial-gradient(ellipse at 45% 40%,#e9dfc8 0%,#d9ccb0 62%,#bfae8c 100%)}
+.scene.dark{background:radial-gradient(ellipse at 50% 45%,#34302a 0%,#211e1a 60%,#121009 100%)}
+.scene.blue{background:radial-gradient(ellipse at 50% 45%,#24414a 0%,#162b33 60%,#0c181d 100%)}
+.world{position:absolute;left:0;top:0;transform-origin:0 0;width:0;height:0}
+/* ruled ground that moves with the camera, so travel reads as travel */
+.world::before{content:"";position:absolute;left:-4000px;top:-3000px;width:12000px;height:8000px;
+ background-image:linear-gradient(rgba(90,70,40,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(90,70,40,.09) 2px,transparent 2px);background-size:160px 160px}
+.dark .world::before,.blue .world::before{background-image:linear-gradient(rgba(255,240,210,.055) 2px,transparent 2px),linear-gradient(90deg,rgba(255,240,210,.055) 2px,transparent 2px)}
+.el{position:absolute;box-sizing:content-box}
+.img.print{background:#f7f2e6;box-shadow:0 18px 40px rgba(20,12,0,.38),0 3px 8px rgba(20,12,0,.3)}
+.img.doc{background:#fbf6ea;box-shadow:0 22px 46px rgba(20,12,0,.42)}
+.img.plain{filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.view{position:relative;overflow:hidden}
+.view img{position:absolute;max-width:none}
+.cap{position:absolute;left:4px;top:calc(100% + 8px);font:500 17px Inter,sans-serif;color:#5b5141;white-space:nowrap;letter-spacing:.02em}
+.dark .cap,.blue .cap{color:#b9ae99}
+.tape{position:absolute;left:50%;top:-20px;width:150px;height:40px;margin-left:-75px;background:rgba(215,190,130,.72);transform:rotate(-3deg)}
+.text{color:#1d1b18;white-space:pre-line;line-height:1.14}
+.dark .text,.blue .text{color:#f1e9d6}
+.text .ghost{opacity:0}
+.text.h1{font:900 96px/1.05 'Playfair Display',serif}
+.text.h2{font:700 56px/1.12 'Playfair Display',serif}
+.text.quote{font:700 italic 50px/1.25 'Playfair Display',serif}
+.text.body{font:500 34px/1.35 Inter,sans-serif}
+.text.label{font:800 25px/1.25 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.text.mono{font:400 38px/1.45 'Special Elite',monospace}
+.text.big{font:900 260px/1 'Playfair Display',serif}
+.rect .shadow,.rect.shadow{box-shadow:0 18px 40px rgba(20,12,0,.32)}
+/* text laid on a paper card stays dark on dark boards */
+.scene .text.ink{color:#1d1b18}
+.hl{background:#ffd93b;mix-blend-mode:multiply}
+.chip{font:800 24px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:10px 20px 10px 22px;color:#fff;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.28)}
+.chip.fact,.chip.evidence{background:#1f6b4a}
+.chip.disputed{background:#b4641a}
+.chip.theory,.chip.speculation,.chip.inference{background:#6d3f7f}
+.chip.claim,.chip.as{background:#9b2d22}
+.stamp{font:900 150px/1 Inter,sans-serif;font-weight:800;color:#c0261d;border:12px solid #c0261d;border-radius:14px;padding:18px 42px;letter-spacing:.08em;white-space:nowrap;background:rgba(245,238,222,.9)}
+.bar{box-shadow:0 4px 10px rgba(0,0,0,.25)}
+#vig{position:absolute;inset:0;z-index:900;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 62%,rgba(10,6,0,.34) 100%)}
+#grain{position:absolute;left:0;top:0;width:2100px;height:1220px;z-index:901;opacity:.05;mix-blend-mode:overlay;pointer-events:none}
+</style></head>
+<body><div id="stage"><div id="vig"></div><canvas id="grain" width="1050" height="610"></canvas></div>
+<script src="engine.js"></script></body></html>

@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 """Runs on GitHub Actions only. Downloads every archival asset, records licence/provenance from the source,
 writes media/*.jpg, manifest.json and a small labelled review sheet. A missing asset fails the run."""
-import json, os, re, sys, time, urllib.parse, urllib.request, html, io
+import hashlib, json, os, re, sys, time, urllib.parse, urllib.request, html, io
 from PIL import Image, ImageDraw
 Image.MAX_IMAGE_PIXELS = None
 OUT = sys.argv[1]; M = f"{OUT}/media"; os.makedirs(M, exist_ok=True)
 UA = {"User-Agent": "documentary-asset-fetcher/1.0 (GitHub Actions)"}
 
-def get(url, tries=6):
+def get(url, tries=8):
+    c = f"{OUT}/raw/" + hashlib.sha1(url.encode()).hexdigest()
+    if os.path.exists(c):
+        return open(c, "rb").read()
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-                return r.read()
+                data = r.read()
+            if "/w/api.php" not in url:
+                os.makedirs(f"{OUT}/raw", exist_ok=True); open(c, "wb").write(data); time.sleep(4)
+            return data
         except Exception as e:  # noqa: BLE001
-            print("retry", url[:120], e, flush=True); time.sleep(6 * (i + 1))
+            wait = getattr(e, "headers", None) and e.headers.get("Retry-After")
+            print("retry", url[:120], e, wait, flush=True); time.sleep(min(180, int(wait) if wait and wait.isdigit() else 15 * (i + 1)))
     raise SystemExit(f"cannot fetch {url}")
 
 COMMONS = {
@@ -46,7 +53,7 @@ def save(key, data, rec, cap=2600):
     print("ok", key, im.size, rec.get("licence"), flush=True)
 
 for key, title in COMMONS.items():
-    q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": "File:" + title, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 2560})
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": "File:" + title, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1920})
     for i in range(6):
         j = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))
         if "query" in j: break
