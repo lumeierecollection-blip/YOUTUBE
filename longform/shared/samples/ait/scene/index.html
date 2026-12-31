@@ -71,7 +71,7 @@ async function draw(t) {
     if (i === 1) { g.globalAlpha = ease(span(t, IN.start, IN.start + 0.6)); text("President Donald Trump", 56, 1390, 46, "#fff", 800); text("original audio", 56, 1440, 30, "#bfeee6", 500); g.globalAlpha = 1; }
     source("Video: The White House, public domain, via Wikimedia Commons");
   } else if (i === 2) {                             // the site, with who does what marked on it
-    const at = photo(img.piketon || img.construction, [0.35, 0.55, 1.05], [0.62, 0.52, 1.45], u, 0.18);
+    const at = photo(img.piketon || img.construction || img.hall, [0.35, 0.55, 1.05], [0.62, 0.52, 1.45], u, 0.18);
     shade(1100, 1920, 0.85);
     pin(at(0.56, 0.56), "SB Energy", "builds and owns it", span(u, 0.25, 0.4), false);
     pin(at(0.66, 0.6), "OpenAI", "leases it for 20 years", span(u, 0.55, 0.7), true);
