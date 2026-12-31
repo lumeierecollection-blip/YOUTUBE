@@ -77,11 +77,12 @@ TRANSCRIPT = ("https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-
 
 
 def get(url, **kw):
-    for i in range(6):
+    for i in range(8):
         r = requests.get(url, headers=UA, timeout=90, **kw)
         if r.status_code == 200 and "cirrussearch-too-busy" not in r.text[:400]:
             return r
-        time.sleep(8 * (i + 1))
+        wait = r.headers.get("Retry-After", "")
+        time.sleep(min(int(wait), 120) if wait.isdigit() else 10 * (i + 1))
     r.raise_for_status()
     raise RuntimeError(f"giving up on {url}")
 

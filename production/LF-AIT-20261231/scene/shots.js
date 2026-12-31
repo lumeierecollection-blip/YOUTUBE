@@ -35,7 +35,7 @@
   shot(0, 'customer', false, (t, s, cam) => { mid(cam, () => flow(['guar', 'lease'], t, s, { step: 1.3 })); head(cam, 'Who owes whom', 'If certain payments are not covered, the guarantor may have to cover them'); source('NVIDIA blog, 17 Aug 2026'); },
     { cam: [{ x: 240, y: 0, z: 1.14 }, { x: 290, y: 0, z: 1.24 }] });
   shot(0, 'building', true, (t, s, cam) => {
-    mid(cam, () => print('piketon', 90, 90, 1340, 820, { cap: 'Piketon, Ohio: the former federal enrichment site near the new campus', fy: 0.5 }));
+    mid(cam, () => print('hall', 90, 90, 1340, 820, { cap: 'A data hall (illustrative, not the Ohio campus)', fy: 0.5 }));
     front(cam, () => { rows([['Exclusive', 'Nvidia is the sole AI compute supplier at the campus'], ['20 years', 'OpenAI leases from SB Energy']], 1350 + slide(t, s, 0.3), 330, 500, t, s, { h: 220, step: 1.4 }); });
   });
 
@@ -60,7 +60,7 @@
   // ---------- 2: the richest seller ----------
   shot(2, null, false, (t, s, cam) => {
     head(cam, 'The richest seller', 'Three months to 25 October 2026');
-    mid(cam, () => print('nvidia_hw', 120 - slide(t, s), 290, 780, 560, { cap: 'Nvidia AI hardware', rot: -1 }));
+    mid(cam, () => print('nvidia_hw', 120 - slide(t, s), 290, 780, 560, { cap: 'Nvidia system in a research computing center', rot: -1 }));
     front(cam, () => bigNumber({ x: 1010, y: 560, v: 115.8, dp: 1, pre: '$', suf: 'B', size: 230, label: 'quarterly revenue, up 103% on a year earlier', width: 780 }, t, s));
     source('NVIDIA results release, 17 Nov 2026');
   });
@@ -155,7 +155,7 @@
   // ---------- 7: the guarantor ----------
   shot(7, null, false, (t, s, cam) => {
     head(cam, 'The second tool: credit', 'PORTS-Pike Technology Campus, Ohio');
-    mid(cam, () => print('construction', 120 - slide(t, s), 280, 1000, 620, { cap: 'Data center construction (illustrative, not the Ohio site)', rot: -1 }));
+    mid(cam, () => print('cabling', 120 - slide(t, s), 280, 1000, 620, { cap: 'Server cabling (illustrative, not the Ohio site)', rot: -1 }));
     front(cam, () => rows([['SB Energy', 'builds and owns the data center', C.blue], ['OpenAI', 'leases it for 20 years', C.ink], ['Nvidia', 'exclusive compute supplier', C.green]], 1180, 300, 640, t, s, { h: 200, step: 1.2 }));
     source('NVIDIA press release, 17 Aug 2026');
   });
@@ -164,7 +164,7 @@
     head(cam, 'What Nvidia puts in', '$1.5 billion of equity, plus support for defined payments');
     source('NVIDIA blog and press release, 17 Aug 2026');
   }, { cam: [{ x: 300, y: -10, z: 1.18 }, { x: 340, y: 0, z: 1.3 }] });
-  shot(7, 'return', true, (t, s) => { docPage('pr_ohio', t, s, { zoom: 1.45 }); source('NVIDIA newsroom, 17 Aug 2026', true); });
+  shot(7, 'return', true, (t, s) => { docPage('pr_ohio', t, s, { zoom: 1.45, needle: 0 }); source('NVIDIA newsroom, 17 Aug 2026', true); });
   shot(7, 'estimated', false, (t, s, cam) => {
     head(cam, 'What one hardware generation could be worth', 'Revenue to Nvidia, per generation installed at the site');
     mid(cam, () => text('$150–200B', 960, 620, { font: serif(260, 700), align: 'center', color: C.green, a: pop(t, s.t0 + 0.2) }));
@@ -191,7 +191,7 @@
     source('TechCrunch, 18 Nov 2026', true);
   });
   shot(8, 'limits', true, (t, s, cam) => {
-    mid(cam, () => { print('hall', 160, 150, 900, 620, { cap: 'The risk is real only once the buildings are', rot: -1.5 }); });
+    mid(cam, () => { print('hall', 160, 150, 900, 620, { cap: 'Illustrative data hall', rot: -1.5 }); });
     front(cam, () => rows([['Real limits', 'Conditional, phased, and shrinking as rent is paid', C.green2]], 1120, 400, 700, t, s, { h: 240 }));
     source(FIL, true);
   });
@@ -291,14 +291,14 @@
     source('The Information, as reported by Investing.com, 1 Dec 2026', true);
   });
   shot(12, 'reporting', true, (t, s, cam) => {
-    mid(cam, () => { print('openai', 130, 130, 1100, 760, { cap: 'San Francisco', rot: -1 }); });
+    mid(cam, () => { print('openai', 130, 130, 1100, 760, { cap: 'Pioneer Building, San Francisco: an OpenAI office', rot: -1 }); });
     front(cam, () => rows([['The next cheque', 'Much depends on continued fundraising', C.amber]], 1280, 420, 560, t, s, { h: 240 }));
   });
 
   // ---------- 13: Lucent ----------
   shot(13, null, false, (t, s, cam) => {
     head(cam, 'We have seen this before', 'The telecom boom');
-    mid(cam, () => { print('bell', 130 - slide(t, s), 280, 1040, 620, { cap: 'Bell Labs, Holmdel: research home of AT&T, then Lucent', rot: -1, fy: 0.5 }); });
+    mid(cam, () => { print('bell', 130 - slide(t, s), 280, 1040, 620, { cap: 'The former Bell Labs complex in Holmdel, later part of Lucent', rot: -1, fy: 0.5 }); });
     front(cam, () => rows([['Lucent', 'equipment maker', C.red], ['Its buyers', 'young telecom firms, financed by Lucent', C.ink]], 1220, 350, 600, t, s, { h: 210, step: 1.6 }));
     source('Lazonick & March, The Rise and Fall of Lucent Technologies');
   });
@@ -324,7 +324,7 @@
   shot(14, 'differences', false, (t, s, cam) => {
     head(cam, 'The differences are real');
     mid(cam, () => rows([['Enormously profitable', '$65.3B net income in one quarter'], ['Redeployable machines', '“Our risk is limited” — Colette Kress', C.blue], ['Paying users', 'The labs sell products people buy', C.ink]], 130, 280, 1000, t, s, { h: 215, step: Math.max(1.3, (s.t1 - s.t0) / 3.6) }));
-    front(cam, () => print('nvidia_hw', 1210 + slide(t, s), 330, 600, 480, { cap: 'Nvidia AI hardware', rot: 1.5 }));
+    front(cam, () => print('nvidia_hw', 1210 + slide(t, s), 330, 600, 480, { cap: 'Nvidia system in a research computing center', rot: 1.5 }));
     source('NVIDIA results 17 Nov 2026; earnings call 26 Aug 2026');
   });
   shot(14, 'anthropic', false, (t, s, cam) => {
@@ -376,7 +376,7 @@
     front(cam, () => text('of Nvidia’s business expected from demand by AI labs it supports with its balance sheet', 920, 540, { font: serif(56, 600), width: 860, a: pop(t, s.t0 + 1) }));
     source(CALL);
   });
-  shot(16, 'bank', true, (t, s) => { docPage('bis', t, s, { zoom: 1.4 }); source('BIS Bulletin 137, 1 Oct 2026', true); });
+  shot(16, 'bank', true, (t, s) => { docPage('bis', t, s, { zoom: 1.4, needle: 0 }); source('BIS Bulletin 137, 1 Oct 2026', true); });
   shot(16, 'found', false, (t, s, cam) => {
     head(cam, 'AI money from AI companies', 'Share of incoming investment in AI firms, 2021–2025');
     mid(cam, () => bigNumber({ x: 960, y: 630, v: 55.2, dp: 1, suf: '%', size: 320, align: 'center', label: 'came from other AI companies', width: 1500 }, t, s));
@@ -388,7 +388,7 @@
   shot(17, null, false, (t, s, cam) => {
     head(cam, 'So is it circular?', 'Partly.');
     mid(cam, () => rows([['Real', 'Chips, data centers, fast-growing revenue', C.green]], 130, 320, 780, t, s, { h: 240 }));
-    front(cam, () => print('hall', 1010 + slide(t, s), 300, 800, 580, { cap: 'The buildings are being built', rot: 1 }));
+    front(cam, () => print('hall', 1010 + slide(t, s), 300, 800, 580, { cap: 'Illustrative data hall', rot: 1 }));
   });
   shot(17, 'independent', false, (t, s, cam) => {
     head(cam, 'But not fully independent', 'A meaningful share of future demand leans on');

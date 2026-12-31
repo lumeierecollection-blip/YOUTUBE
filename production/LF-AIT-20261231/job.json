@@ -1,7 +1,7 @@
 {
   "id": "lf-ai-tested",
   "channel": "ai-tested",
-  "fps": 30,
+  "fps": 3,
   "width": 1920,
   "height": 1080,
   "chunk_frames": 1500,
@@ -15,5 +15,34 @@
     "gap_s": 0.55,
     "chapter_gap_s": 1.2
   },
-  "engine": { "type": "html", "page": "scene/index.html", "workers": 2 }
+  "engine": { "type": "html", "page": "scene/index.html", "workers": 2 },
+  "prepare": "python production/LF-AIT-20261231/fetch.py",
+  "audio": {
+    "target_lufs": -17,
+    "bed_db_under_voice": 9,
+    "duck_db": 2.5,
+    "music": [
+      { "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_PASSING.mp3", "from": "start", "to": "chapter:3+1.5", "credit": "On the Passing of Time, Kevin MacLeod (incompetech.com), CC BY 3.0" },
+      { "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_WINTER.mp3", "from": "chapter:3", "to": "chapter:5+1.5", "credit": "Winter Reflections, Kevin MacLeod (incompetech.com), CC BY 3.0" },
+      { "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_PASSING.mp3", "from": "chapter:5", "to": "end", "offset": 70, "credit": "On the Passing of Time, Kevin MacLeod (incompetech.com), CC BY 3.0" }
+    ],
+    "sfx": [
+      { "at": "word:ceiling-0.25", "synth": "impact", "why": "the $105B figure lands" },
+      { "at": "chapter:1-0.3", "synth": "whoosh", "gain_db": -8, "why": "board push into the seller chapter" },
+      { "at": "chapter:2-0.3", "synth": "whoosh", "gain_db": -8, "why": "board push into the investor chapter" },
+      { "at": "chapter:3-0.3", "synth": "whoosh", "gain_db": -8, "why": "board push into the guarantor chapter" },
+      { "at": "chapter:4-0.3", "synth": "whoosh", "gain_db": -8, "why": "board push into the wider web" },
+      { "at": "chapter:5-0.3", "synth": "whoosh", "gain_db": -8, "why": "board push into the precedent" },
+      { "at": "chapter:6-0.3", "synth": "whoosh", "gain_db": -8, "why": "board push into the verdict" },
+      { "at": "p1+0.8", "file": "repo:platform/longform/v2/audio/sfx/SFX_PAPER.mp3", "gain_db": -9, "why": "the blog page arrives" },
+      { "at": "word:colette-0.2", "file": "repo:platform/longform/v2/audio/sfx/SFX_PAPER.mp3", "gain_db": -9, "why": "the transcript page arrives" },
+      { "at": "p4+0.1", "file": "repo:platform/longform/v2/audio/sfx/SFX_PAPER.mp3", "gain_db": -9, "why": "the letter-of-intent page arrives" },
+      { "at": "word:loans-0.2", "synth": "ping", "gain_db": -14, "why": "transcript line highlighted" },
+      { "at": "word:congressional-0.2", "file": "repo:platform/longform/v2/audio/sfx/SFX_PAPER.mp3", "gain_db": -9, "why": "the CRS page arrives" },
+      { "at": "p11+0.3", "synth": "tick", "gain_db": -10, "why": "Anthropic figure counts up" },
+      { "at": "p13+0.1", "synth": "rumble", "gain_db": -12, "why": "cut back to the telecom boom" },
+      { "at": "p16+0.4", "synth": "riser", "gain_db": -14, "why": "the one-quarter ring fills" }
+    ]
+  },
+  "thumbnail": { "page": "thumb.html" }
 }

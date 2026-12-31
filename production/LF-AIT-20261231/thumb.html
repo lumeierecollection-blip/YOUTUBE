@@ -19,6 +19,6 @@
 <script>
   window.LF_PAGE = { ready: (async () => {
     const m = await (await fetch('build/media.json')).json();
-    const i = document.getElementById('p'); i.src = 'build/' + m.img.huang.file; await i.decode();
+    const i = document.getElementById('p'); i.src = 'build/' + m.img.huang_close.file; await i.decode();
   })() };
 </script>
