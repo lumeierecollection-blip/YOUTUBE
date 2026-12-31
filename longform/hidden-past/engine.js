@@ -63,7 +63,7 @@
       if (spec.align) n.style.textAlign = spec.align;
       e.full = spec.text;
       n.textContent = spec.text;
-      e.typed = spec.anim === "type";
+      if (spec.anim === "type") { n.textContent = ""; el("span", "", n); el("span", "ghost", n).textContent = e.full; }
     } else if (k === "rect") {
       n.style.width = spec.w + "px"; n.style.height = spec.h + "px"; n.style.background = spec.fill || "#efe6d2";
       if (spec.shadow !== false) n.classList.add("shadow");
@@ -109,7 +109,7 @@
     else if (anim === "fade") op *= clamp(dt / .6);
     else if (anim === "pop") { const u = out(clamp(dt / .3)); sc = .7 + .3 * u; op *= u; }
     else if (anim === "slam") { const u = clamp(dt / .22); sc = 2.3 - 1.3 * u * u; op *= clamp(dt / .1); }
-    else if (anim === "type") { const c = Math.floor(dt * (s.cps || 34)); if (n.textContent.length !== Math.min(c, e.full.length) || !n.firstChild) n.innerHTML = ""; if (!n.firstChild) { const a = el("span", "", n); el("span", "ghost", n); a.textContent = ""; } n.firstChild.textContent = e.full.slice(0, c); n.lastChild.textContent = e.full.slice(c); }
+    else if (anim === "type") { const c = Math.max(0, Math.floor(dt * (s.cps || 34))); n.firstChild.textContent = e.full.slice(0, c); n.lastChild.textContent = e.full.slice(c); }
     if (k === "hl") n.style.clipPath = `inset(0 ${(1 - out(clamp(dt / (s.dur || .8)))) * 100}% 0 0)`;
     if (e.path) { const L = e.len || (e.len = e.path.getTotalLength()); e.path.style.strokeDasharray = L + " " + L; e.path.style.strokeDashoffset = L * (1 - ease(clamp(dt / (s.dur || .9)))); }
     if (k === "bar") n.style.width = s.w * ease(clamp(dt / (s.dur || 1.1))) + "px";
