@@ -19,7 +19,8 @@
  },
  "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/red-space/job.json",
  "hash_paths": [
-  "repo:longform/shared/shorts"
+  "repo:longform/shared/shorts/red-space",
+  "repo:longform/shared/shorts/prep.py"
  ],
  "data": {
   "accent": "#ffcf3f",
@@ -29,42 +30,45 @@
     "artifact": "clips-trimmed",
     "file": "andromeda_collision.mp4",
     "in": 40,
-    "out": 56
-   },
-   "approach": {
-    "run": "52945360128",
-    "artifact": "clips-trimmed",
-    "file": "andromeda_collision.mp4",
-    "in": 8,
-    "out": 30
-   },
-   "m31": {
-    "run": "52945360128",
-    "artifact": "clips-trimmed",
-    "file": "m31_tour.mp4",
-    "in": 28,
-    "out": 46
+    "out": 56,
+    "bright": 0.06
    },
    "merge": {
     "run": "52945360128",
     "artifact": "clips-trimmed",
     "file": "andromeda_collision.mp4",
     "in": 56,
-    "out": 72
+    "out": 72,
+    "bright": 0.04
+   },
+   "m31": {
+    "run": "52945360128",
+    "artifact": "clips-trimmed",
+    "file": "m31_tour.mp4",
+    "in": 30,
+    "out": 46
+   },
+   "sky": {
+    "run": "52945360128",
+    "artifact": "clips-trimmed",
+    "file": "andromeda_collision.mp4",
+    "in": 44,
+    "out": 60,
+    "bright": 0.06
    }
   },
   "board": [],
   "shots": [
    {
     "p": 0,
-    "video": "approach",
+    "video": "crash",
     "focus": [
-     0.62,
+     0.5,
      0.5
     ],
     "zoom": [
-     1,
-     1.15
+     1.35,
+     1.6
     ],
     "title": [
      [
@@ -82,20 +86,20 @@
    },
    {
     "p": 1,
-    "video": "crash",
+    "video": "merge",
     "focus": [
      0.5,
      0.5
     ],
     "zoom": [
-     1,
-     1.12
+     1.1,
+     1.25
     ],
     "title": [
      [
-      "\"CERTAIN\"",
+      "CERTAIN?",
       "white",
-      150
+      160
      ]
     ],
     "source": "NASA, ESA visualisation (2012)"
@@ -103,25 +107,28 @@
    {
     "p": 2,
     "video": "m31",
-    "wide": true,
+    "focus": [
+     0.5,
+     0.45
+    ],
     "zoom": [
      1,
-     1.1
+     1.12
     ],
     "big": "{110} km/s",
     "source": "Andromeda, NASA Swift tour footage"
    },
    {
     "p": 3,
-    "video": "approach",
-    "skip": 9,
+    "video": "sky",
+    "skip": 6,
     "focus": [
-     0.4,
+     0.45,
      0.5
     ],
     "zoom": [
-     1.1,
-     1.2
+     1.2,
+     1.35
     ],
     "title": [
      [
@@ -134,11 +141,14 @@
    {
     "p": 4,
     "video": "m31",
-    "wide": true,
     "skip": 8,
+    "focus": [
+     0.55,
+     0.45
+    ],
     "zoom": [
-     1.05,
-     1.15
+     1.15,
+     1.3
     ],
     "title": [
      [
@@ -151,13 +161,14 @@
    {
     "p": 5,
     "video": "merge",
+    "skip": 7,
     "focus": [
      0.5,
      0.5
     ],
     "zoom": [
-     1.15,
-     1
+     1.25,
+     1.1
     ],
     "title": [
      [
@@ -170,14 +181,15 @@
    },
    {
     "p": 6,
-    "video": "approach",
+    "video": "crash",
+    "skip": 9,
     "focus": [
-     0.55,
+     0.5,
      0.5
     ],
     "zoom": [
-     1.2,
-     1.35
+     1.35,
+     1.55
     ],
     "title": [
      [

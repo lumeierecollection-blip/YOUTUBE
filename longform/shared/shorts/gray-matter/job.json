@@ -19,7 +19,8 @@
  },
  "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/gray-matter/job.json",
  "hash_paths": [
-  "repo:longform/shared/shorts"
+  "repo:longform/shared/shorts/gray-matter",
+  "repo:longform/shared/shorts/prep.py"
  ],
  "data": {
   "accent": "#46e0ff",

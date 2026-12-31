@@ -23,7 +23,7 @@ for name, a in job["data"]["assets"].items():
     if "out" in a:
         for d in (B / "v" / name, B / "v" / f"{name}_bg"): d.mkdir(parents=True, exist_ok=True)
         cut = ["-ss", str(a.get("in", 0)), "-to", str(a["out"]), "-i", str(f)]
-        subprocess.run(["ffmpeg", "-v", "error", "-y", *cut, "-vf", "fps=30,scale=-2:'min(1920,ih*1.5)':flags=lanczos,unsharp=3:3:0.6,eq=contrast=1.08:saturation=1.15", "-q:v", "3", str(B / "v" / name / "%04d.jpg")], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *cut, "-vf", "fps=30,scale=-2:'min(1920,ih*1.5)':flags=lanczos,unsharp=3:3:0.6,eq=contrast=1.08:saturation=1.15:brightness=" + str(a.get("bright", 0)), "-q:v", "3", str(B / "v" / name / "%04d.jpg")], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", *cut, "-vf", "fps=30,scale=108:192:force_original_aspect_ratio=increase,crop=108:192,gblur=sigma=5,eq=brightness=-0.2", "-q:v", "5", str(B / "v" / f"{name}_bg" / "%04d.jpg")], check=True)
         media["videos"][name] = {"frames": len(list((B / "v" / name).glob("*.jpg")))}
     else:

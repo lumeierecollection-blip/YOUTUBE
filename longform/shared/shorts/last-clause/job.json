@@ -19,7 +19,8 @@
  },
  "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/last-clause/job.json",
  "hash_paths": [
-  "repo:longform/shared/shorts"
+  "repo:longform/shared/shorts/last-clause",
+  "repo:longform/shared/shorts/prep.py"
  ],
  "data": {
   "accent": "#ffd21f",
@@ -34,10 +35,10 @@
     "artifact": "lf-lf-tlc-build",
     "file": "conc_facts.jpg",
     "crop": [
-     0.12,
-     0.1,
-     0.88,
-     0.75
+     0.27,
+     0.2,
+     0.73,
+     0.38
     ]
    },
    "court": {
@@ -53,12 +54,12 @@
    "clause": {
     "run": "52900482979",
     "artifact": "lf-lf-tlc-build",
-    "file": "conc_clause.jpg",
+    "file": "conc_breyer.jpg",
     "crop": [
-     0.12,
-     0.1,
-     0.88,
-     0.75
+     0.27,
+     0.34,
+     0.73,
+     0.52
     ]
    },
    "bench": {
@@ -113,7 +114,7 @@
       120
      ]
     ],
-    "source": "The arbitration clause, as quoted by the Court"
+    "source": "AT&T Mobility v. Concepcion, the opinions of the Court"
    },
    {
     "p": 3,

@@ -19,7 +19,8 @@
  },
  "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/hidden-past/job.json",
  "hash_paths": [
-  "repo:longform/shared/shorts"
+  "repo:longform/shared/shorts/hidden-past",
+  "repo:longform/shared/shorts/prep.py"
  ],
  "data": {
   "accent": "#ffc233",

@@ -19,7 +19,8 @@
  },
  "prepare": "python longform/shared/shorts/prep.py longform/shared/shorts/dopamine-loop/job.json",
  "hash_paths": [
-  "repo:longform/shared/shorts"
+  "repo:longform/shared/shorts/dopamine-loop",
+  "repo:longform/shared/shorts/prep.py"
  ],
  "data": {
   "accent": "#ffb14a",
@@ -96,12 +97,12 @@
     "p": 0,
     "photo": "window",
     "focus": [
-     0.68,
+     0.6,
      0.45
     ],
     "zoom": [
      1,
-     1.15
+     1.08
     ],
     "title": [
      [
