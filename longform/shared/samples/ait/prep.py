@@ -15,11 +15,12 @@ pinned = json.load(open(HERE / "assets-pinned.json"))
 pinned.setdefault("piketon", "File:Portsmouth Gaseous Diffusion Plant.jpg")
 for key in ("piketon", "nvidia_hq", "huang", "hall", "construction", "power"):
     title = pinned.get(key)
-    c = F.info(titles=[title], width=2400) if title else []
-    if not c: c = [x for x in F.info(search=F.QUERIES[key], width=2400, limit=20) if F.OK_LIC.match(x["licence"] or "") and (x["w"] or 0) >= 1600]
+    c = F.info(titles=[title], width=1920) if title else []
+    if not c: c = [x for x in F.info(search=F.QUERIES[key], width=1920, limit=20) if F.OK_LIC.match(x["licence"] or "") and (x["w"] or 0) >= 1600]
     if not c: print("no picture for", key); continue
     x = c[0]
     if not F.OK_LIC.match(x["licence"] or ""): raise SystemExit(f"non-free picture {x['title']}")
+    import time; time.sleep(20)
     (B / "img" / f"{key}.jpg").write_bytes(F.get(x["url"]).content)
     prov.append({"id": key, "title": x["title"], "source_url": x["page"], "licence": x["licence"], "creator": x["creator"]})
 F.PAGES = [p for p in F.PAGES if p[0] in ("blog", "pr_ohio")]
