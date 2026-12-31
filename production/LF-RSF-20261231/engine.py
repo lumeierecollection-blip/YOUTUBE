@@ -74,6 +74,20 @@ def stars_shell(n=14000, seed=7, radius=(2500, 9000)):
     return p, (tint * lum[:, None]).astype(np.float32)
 
 
+_BAND_AXIS = np.float32([0.32, 0.92, -0.22]) / np.linalg.norm([0.32, 0.92, -0.22])
+
+
+def _band_tex():
+    rng = np.random.default_rng(91)
+    t = np.zeros((512, 1024), np.float32)
+    for cells, amp in ((8, 0.55), (24, 0.3), (72, 0.15)):
+        t += cv2.resize(rng.random((cells // 2 + 1, cells + 1)).astype(np.float32), (1024, 512), interpolation=cv2.INTER_CUBIC) * amp
+    return np.clip(t - 0.22, 0, 1) * 0.17
+
+
+_BAND = _band_tex()
+
+
 class Frame:
     """One HDR frame: far stars -> glows -> particles -> (tonemap) -> overlays."""
 
@@ -90,6 +104,19 @@ class Frame:
         x = W / 2 + self.cam.f * q[k, 0] / q[k, 2]
         y = H / 2 - self.cam.f * q[k, 1] / q[k, 2]
         splat(self.sharp, x, y, c[k] * gain)
+
+    def band(self, gain=1.0):
+        h, w = self.soft.shape[:2]
+        xx, yy = np.meshgrid((np.arange(w, dtype=np.float32) * 4 - W / 2) / self.cam.f, (H / 2 - np.arange(h, dtype=np.float32) * 4) / self.cam.f)
+        d = np.stack([xx, yy, np.ones_like(xx)], -1) @ self.cam.M
+        d /= np.linalg.norm(d, axis=-1, keepdims=True)
+        n = _BAND_AXIS
+        lat = np.arcsin(np.clip(d @ n, -1, 1))
+        u = ((np.arctan2(d[..., 2], d[..., 0]) / (2 * math.pi)) % 1.0 * 1023).astype(np.float32)
+        v = (np.clip(lat / 1.6 + 0.5, 0, 1) * 511).astype(np.float32)
+        tex = cv2.remap(_BAND, u, v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+        lum = tex * (np.exp(-(lat / 0.34) ** 2) * 0.9 + 0.1)
+        self.soft += (lum * gain)[..., None] * np.float32([0.60, 0.66, 1.0])
 
     def particles(self, pos, col, ref, gain=1.0, soft_every=5, soft_gain=1.0, fall=1.2):
         x, y, z = self.cam.project(pos)

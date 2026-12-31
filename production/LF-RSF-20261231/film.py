@@ -149,6 +149,7 @@ def base(cam, stars=1.0):
         STARS = E.stars_shell()
     F = E.Frame(cam)
     F.sky(STARS, stars)
+    F.band(min(1.0, 0.55 + 0.45 * stars))
     return F
 
 
@@ -1214,7 +1215,7 @@ def render_shot(s, T):
     img = s["fn"](t, u, d, D)
     if s["id"] in PUSH:
         img = D.composite(img.astype(np.float32))
-        z = 1.0 + min(0.07, 0.009 * d) * u
+        z = 1.0 + (min(0.17, 0.012 * d) if s["id"] == "S49" else min(0.07, 0.009 * d)) * u
         img = cv2.warpAffine(img, np.float32([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), flags=cv2.INTER_LINEAR)
         D = E.Draw()
     chip(D, s["status"], t, s["source"])
