@@ -1,0 +1,42 @@
+name: daily-probe
+# Read-only check of the eight channel logins. No upload, no metric in the log, no artifact.
+on:
+  push:
+    branches: [daily/e8-system]
+    paths: [platform/daily/probe-access.mjs, .github/workflows/daily-probe.yml]
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: platform/daily }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - env:
+          HP_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          HP_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          HP_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+          AIT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+          AIT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+          AIT_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          TLC_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          TLC_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          TLC_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+          RL_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          RL_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          RL_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+          RSF_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID || secrets.RED_SPACE_FACTS_ID }}
+          RSF_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET || secrets.RED_SPACE_FACTS_SECRET }}
+          RSF_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN || secrets.RED_SPACE_FACTS_REFRESH }}
+          DL_ID: ${{ secrets.DOPAMINE_LOOP_CLIENT_ID || secrets.DOPAMINE_LOOP_ID }}
+          DL_SECRET: ${{ secrets.DOPAMINE_LOOP_CLIENT_SECRET || secrets.DOPAMINE_LOOP_SECRET }}
+          DL_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH_TOKEN || secrets.DOPAMINE_LOOP_REFRESH }}
+          GM_ID: ${{ secrets.GREY_MATTER_ID }}
+          GM_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+          GM_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+          MVL_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+          MVL_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+          MVL_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+        run: node platform/daily/probe-access.mjs
