@@ -1,5 +1,5 @@
 name: preview-low
-# Makes a small review copy of a film from another run's artifact. Uploads nothing to YouTube.
+# Makes small review copies of films from other runs' artifacts. Uploads nothing to YouTube.
 on:
   push:
     branches: [seven/e8-hp]
@@ -8,12 +8,18 @@ permissions: { contents: read, actions: read }
 jobs:
   low:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { art: mvl-film, run: "52862068700", file: mvl.mp4, out: marvel-low }
+          - { art: tlc-film, run: "52881873801", file: tlc-jaywalking.mp4, out: last-clause-final-low }
     steps:
       - uses: actions/download-artifact@v4
-        with: { name: tlc-film, run-id: 52875567787, github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
+        with: { name: "${{ matrix.art }}", run-id: "${{ matrix.run }}", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
       - run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
-          mkdir out; ffmpeg -v error -i in/tlc-jaywalking.mp4 -vf scale=540:960 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out/last-clause-low.mp4
+          mkdir out; ffmpeg -v error -i "in/${{ matrix.file }}" -vf scale=540:960 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart "out/${{ matrix.out }}.mp4"
       - uses: actions/upload-artifact@v4
-        with: { name: preview-low, path: out, retention-days: 3 }
+        with: { name: "${{ matrix.out }}", path: out, retention-days: 3 }
