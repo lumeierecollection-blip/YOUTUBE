@@ -15,6 +15,8 @@ voice", tags), then `production/uploads/<ID>.json` = {run_id, artifact, video, m
 same film twice. Say in the report if QA did not pass or frames were not looked at.
 
 ## The two cycles
+The 03:00 and 08:00 scheduled runs cannot write to this repo (31 December), so they are only a clock: when one fires, the main
+chat asks the build thread, which can write, to run that cycle.
 - 03:00: refresh lessons (commit a change to `platform/daily/run-lessons.json` on `daily/e8-system`), then produce cycle 1. Ready by 07:00.
 - 08:00: refresh lessons again, produce cycle 2 with a new topic and its own script. Ready by 10:00.
 - Order: HP, AIT, TLC, RL, MVL first (short renders). RSF, DL and GM take hours of runner time: start their NEXT day's two after 10:00.
