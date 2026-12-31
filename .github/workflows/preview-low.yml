@@ -1,0 +1,19 @@
+name: preview-low
+# Makes a small review copy of a film from another run's artifact. Uploads nothing to YouTube.
+on:
+  push:
+    branches: [seven/e8-hp]
+    paths: ['.github/workflows/preview-low.yml']
+permissions: { contents: read, actions: read }
+jobs:
+  low:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: hp-film, run-id: 52860046847, github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          mkdir out; ffmpeg -v error -i in/hp.mp4 -vf scale=540:960 -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart out/hidden-past-low.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: preview-low, path: out, retention-days: 3 }
