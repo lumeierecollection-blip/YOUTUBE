@@ -184,6 +184,20 @@ jobs:
           echo "QA_RC=$rc" >> "$GITHUB_ENV"
           { echo "### $ID"; cat deliver/render-report.json; jq -r '.gates[]|"- \(if .pass then "PASS" else "FAIL" end) \(.gate): \(.value)"' deliver/qa/qa.json; } >> "$GITHUB_STEP_SUMMARY"
           cat deliver/render-report.json
+      - name: Small review pack (the only thing to download to a low-memory machine)
+        env: { ID: "${{ needs.prep.outputs.id }}" }
+        run: |
+          mkdir -p review
+          cp deliver/qa/*.json deliver/qa/contact-*.jpg deliver/{render-report,audio-report,tts-report}.json review/
+          cp deliver/thumbnail.jpg review/
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "deliver/$ID.mp4")
+          for k in 1 2 3 4 5 6; do
+            t=$(python3 -c "print(round($D*($k-0.5)/6,2))")
+            ffmpeg -v error -ss "$t" -i "deliver/$ID.mp4" -frames:v 1 -vf scale=960:-2 -q:v 5 "review/frame-$k.jpg"
+          done
+          du -sh review
+      - uses: actions/upload-artifact@v4
+        with: { name: "lf-${{ needs.prep.outputs.id }}-review", path: review, retention-days: 14, overwrite: true }
       - uses: actions/upload-artifact@v4
         with: { name: "lf-${{ needs.prep.outputs.id }}-deliverables", path: deliver, retention-days: 14, overwrite: true }
       - uses: actions/upload-artifact@v4

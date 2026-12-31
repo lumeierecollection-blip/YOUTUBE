@@ -76,7 +76,11 @@ six channels, so fetch your own CC0 / CC BY bed in `prepare` if you want a uniqu
 * `lf-<id>-stems`: `voice.wav`, `music.wav`, `sfx.wav`, `mix.wav`
 * `lf-<id>-narration`, `lf-<id>-tts-cache`
 
-Download: `gh run download <run-id> -R lumeierecollection-blip/YOUTUBE -n lf-<id>-deliverables -D <new empty folder>`
+* `lf-<id>-review`: **the only one to download** (a few MB): contact sheets, 6 frames, thumbnail, QA and report JSON.
+
+`gh run download <run-id> -R lumeierecollection-blip/YOUTUBE -n lf-<id>-review -D <new empty folder>`
+
+Owner rule: do not download the MP4, stems or any video/zip over about 5 MB to the local PC, and process nothing there.
 
 ## Resume
 
