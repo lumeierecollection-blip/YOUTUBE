@@ -67,10 +67,10 @@ const GOLD = 0xffd23f, BLUE = 0x59a8ff, RED = 0xff5a4f, WHITE = 0xffffff;
 // logged finish zone -> point in or beside the goal mouth (zone names are Wyscout's; the point inside a zone is a drawing choice)
 const Z = { 1201: [0, .35], 1202: [2.5, .35], 1203: [0, 1.2], 1204: [-2.5, 1.2], 1205: [-2.6, .35], 1206: [2.5, 1.2], 1207: [0, 2.05], 1208: [-2.5, 2], 1209: [2.5, 2], 1210: [6.2, .5], 1211: [-6, 1.4], 1212: [-6.4, .5], 1213: [6, 1.4], 1214: [0, 4.6], 1215: [-6, 4.4], 1216: [6, 4.4] };
 const giS = D.hero_shots.map((s, i) => { const a = P(s.x, s.y), jz = ((i * 37) % 10 - 5) * .16, jy = ((i * 53) % 7) * .11; let b; const blocked = s.zone === 0; if (blocked) { const g = V3(105, .6, jz * 3); b = a.clone().lerp(g, .45); b.y = .7; } else { const z = Z[s.zone]; b = V3(s.on ? 104.2 : 107.2, z[1] + (s.on ? 0 : jy), z[0] + jz); }
-  return { s, blocked, p: path(a, b, blocked ? .5 : 1.3 + (i % 3) * .5, RED, .075), ball: mkBall(.26), r: ring(a, WHITE) }; });
+  return { s, blocked, p: path(a, b, blocked ? .5 : 1.3 + (i % 3) * .5, s.goal ? GOLD : RED, .075), ball: mkBall(.26), r: ring(a, WHITE) }; });
 const kaS = D.rival_goals.map((s, i) => { const z = Z[s.zone], a = P(s.x, s.y), b = V3(106.1, z[1] + (i % 2) * .25, z[0] + ((i * 29) % 7 - 3) * .16); return { s, p: path(M(a), M(b), s.pen ? .35 : .5, GOLD, .085), ball: mkBall(.26), r: ring(M(a), GOLD) }; });
 // the four deciding goals: each leg one logged event (from -> to); the last leg ends in the logged goal zone
-const board = [...giS.map((g) => path(g.p.a.clone().setY(1), g.p.b.clone().setY(1), 0, RED, .3)), ...kaS.map((g) => path(g.p.a.clone().setY(1), g.p.b.clone().setY(1), 0, GOLD, .34))];
+const board = [...giS.map((g) => path(g.p.a.clone().setY(1), g.p.b.clone().setY(1), 0, g.s.goal ? GOLD : RED, .3)), ...kaS.map((g) => path(g.p.a.clone().setY(1), g.p.b.clone().setY(1), 0, GOLD, .34))];
 const mv = D.moves.map((m) => { const legs = m.legs.map((l) => { const a = P(...l.from), b = l.zone ? V3(106, Z[l.zone][1], Z[l.zone][0]) : P(...l.to); return { ...l, p: path(a, b, l.lift || .25, l.who === HERO.short ? GOLD : l.dash ? 0xcfd8d4 : BLUE, l.who === HERO.short ? .125 : .09), r: ring(a, l.who === HERO.short ? GOLD : WHITE) }; }); return { ...m, legs, ball: mkBall(.34) }; });
 // ---------- photos
 const PH = TP.photos, SUP = TP.support;

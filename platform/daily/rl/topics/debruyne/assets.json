@@ -1,0 +1,62 @@
+{
+ "photos": {
+  "trophy": {
+   "title": "File:Kevin De Bruyne celebrating Belgium's 2–1 win over Brazil.jpg",
+   "by": "Эдгар Брещанов",
+   "shows": "Kevin De Bruyne celebrating Belgium's 2-1 win over Brazil, Kazan, 6 July 2018",
+   "changes": "cropped; a ring drawn on screen",
+   "crop": [
+    0.4,
+    0,
+    0.88,
+    1
+   ]
+  },
+  "hero": {
+   "title": "File:Kevin De Bruyne.jpg",
+   "by": "Светлана Бекетова",
+   "shows": "Kevin De Bruyne, World Cup 2018",
+   "changes": "cropped, background removed, scaled",
+   "cut": true,
+   "crop": [
+    0.02,
+    0.02,
+    0.98,
+    0.55
+   ]
+  },
+  "rival": {
+   "title": "File:Bel-Tun (7).jpg",
+   "by": "Дмитрий Садовников",
+   "shows": "Romelu Lukaku, Belgium v Tunisia, 23 June 2018",
+   "changes": "background removed, scaled",
+   "cut": true
+  },
+  "rivalb": {
+   "title": "File:Bel-Tun (7).jpg",
+   "by": "Дмитрий Садовников",
+   "shows": "Romelu Lukaku, Belgium v Tunisia, 23 June 2018",
+   "changes": "cropped, background removed, scaled",
+   "cut": true,
+   "crop": [
+    0.18,
+    0.08,
+    0.78,
+    0.85
+   ]
+  },
+  "crowd": {
+   "title": "File:Brazil vs Belgium 2018 World Cup 24.jpg",
+   "by": "Министерство спорта Республики Татарстан",
+   "shows": "crowd at Brazil v Belgium, Kazan Arena, 6 July 2018",
+   "changes": "cropped, repeated as the stand texture, darkened",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.33
+   ],
+   "maxw": 2048
+  }
+ }
+}

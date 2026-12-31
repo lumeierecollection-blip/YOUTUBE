@@ -1,0 +1,164 @@
+[
+ {
+  "match": "Belgium - Panama, 3 - 0",
+  "title": "HIS CROSS",
+  "sub": "LUKAKU MAKES IT 2–0. FINAL SCORE 3–0",
+  "score": "3–0",
+  "opp": "PANAMA",
+  "legs": [
+   {
+    "id": 259197026,
+    "player": "E. Hazard",
+    "who": "HAZARD",
+    "w": 1
+   },
+   {
+    "id": 259197027,
+    "player": "K. De Bruyne",
+    "who": "DE BRUYNE",
+    "w": 1,
+    "label": ""
+   },
+   {
+    "id": 259197030,
+    "player": "K. De Bruyne",
+    "who": "DE BRUYNE",
+    "w": 1,
+    "lift": 1.4
+   },
+   {
+    "id": 259197032,
+    "player": "R. Lukaku",
+    "who": "LUKAKU",
+    "w": 1,
+    "goal": true,
+    "lift": 0.3
+   }
+  ]
+ },
+ {
+  "match": "Brazil - Belgium, 1 - 2",
+  "title": "HIS WINNER",
+  "sub": "LUKAKU SETS IT UP: 2–0. FINAL SCORE 2–1",
+  "score": "2–1",
+  "opp": "BRAZIL",
+  "legs": [
+   {
+    "id": 262119245,
+    "player": "R. Lukaku",
+    "who": "LUKAKU",
+    "w": 1,
+    "dash": true
+   },
+   {
+    "id": 262119248,
+    "player": "R. Lukaku",
+    "who": "LUKAKU",
+    "w": 1,
+    "label": ""
+   },
+   {
+    "id": 262119256,
+    "player": "K. De Bruyne",
+    "who": "DE BRUYNE",
+    "w": 1
+   },
+   {
+    "id": 262119252,
+    "player": "K. De Bruyne",
+    "who": "DE BRUYNE",
+    "w": 1,
+    "goal": true,
+    "label": "",
+    "lift": 0.3
+   }
+  ]
+ },
+ {
+  "match": "Belgium - Japan, 3 - 2",
+  "title": "HIS RUN",
+  "sub": "CHADLI FINISHES IT: 3–2",
+  "score": "3–2",
+  "opp": "JAPAN",
+  "legs": [
+   {
+    "id": 261447487,
+    "player": "T. Courtois",
+    "who": "COURTOIS",
+    "w": 1,
+    "lift": 0.6
+   },
+   {
+    "id": 261447488,
+    "player": "K. De Bruyne",
+    "who": "DE BRUYNE",
+    "w": 1,
+    "dash": true
+   },
+   {
+    "id": 261447493,
+    "player": "K. De Bruyne",
+    "who": "DE BRUYNE",
+    "w": 1,
+    "label": ""
+   },
+   {
+    "id": 261534737,
+    "player": "T. Meunier",
+    "who": "MEUNIER",
+    "w": 1
+   },
+   {
+    "id": 261447495,
+    "player": "R. Lukaku",
+    "who": "LUKAKU",
+    "w": 1
+   },
+   {
+    "id": 261447496,
+    "player": "N. Chadli",
+    "who": "CHADLI",
+    "w": 1,
+    "goal": true,
+    "lift": 0.2
+   }
+  ]
+ },
+ {
+  "match": "Belgium - England, 2 - 0",
+  "title": "HIS PASS",
+  "sub": "HAZARD MAKES IT 2–0. BELGIUM FINISH 3RD",
+  "score": "2–0",
+  "opp": "ENGLAND",
+  "legs": [
+   {
+    "id": 263649428,
+    "player": "A. Witsel",
+    "who": "WITSEL",
+    "w": 1
+   },
+   {
+    "id": 263649429,
+    "player": "K. De Bruyne",
+    "who": "DE BRUYNE",
+    "w": 1,
+    "dash": true
+   },
+   {
+    "id": 263649430,
+    "player": "K. De Bruyne",
+    "who": "DE BRUYNE",
+    "w": 1,
+    "label": ""
+   },
+   {
+    "id": 263649435,
+    "player": "E. Hazard",
+    "who": "HAZARD",
+    "w": 1,
+    "goal": true,
+    "lift": 0.3
+   }
+  ]
+ }
+]

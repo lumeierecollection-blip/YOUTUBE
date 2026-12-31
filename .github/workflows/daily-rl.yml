@@ -3,7 +3,7 @@ name: daily-rl
 on:
   push:
     branches: [daily/e8-system]
-    paths: [platform/daily/rl/**, .github/workflows/daily-rl.yml]
+    paths: [platform/daily/rl/film/**, platform/daily/rl/assets.py, platform/daily/rl/render.py, platform/daily/rl/mix.py, platform/daily/rl/topics/giroud/**, .github/workflows/daily-rl.yml]
 permissions: { contents: read, actions: read }
 concurrency: { group: daily-rl, cancel-in-progress: true }
 env: { E: platform/daily/rl, T: platform/daily/rl/topics/giroud }
