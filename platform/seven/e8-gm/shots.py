@@ -19,7 +19,7 @@ POVP = Vector((0, -1.8, -.2)); VE = Vector((W.EYE["L"].x, 2 * MIRROR_Y, 0))
 ANCH = {}
 
 def reset():
-    W.show(FACE, True, True); W.show(BR, False); W.show(["c_"], False)
+    W.show(FACE, True, True); W.show(BR, False); W.show(["c_"], False); W.show(["brush", "cup", "shelf"], True)
     for m in ("skin", "hair"): W.setv(m, "edge", 60)
     W.setv("skin", "scan", 0); W.setv("skin", "rim", .9); W.setv("eye", "lift", 0); W.setv("shirt", "fade", 0); W.setv("stem", "beat", 0)
     for m in ("cortexL", "cortexR", "cereb", "stem", "nerve", "coll"): W.setv(m, "glass", 0)
@@ -40,7 +40,7 @@ def organs(breath, jerk):
 
 def glass(t, k=1.0, neck=False):
     """the front of the body turns to glass and the organs show"""
-    W.show(["c_"], True); W.show(["b_"], True); W.show(["mus_", "sig", "vis"], False); W.show(["lashes", "brows"], k < .85); W.show(["shirt"], k < .5)
+    W.show(["c_"], True); W.show(["brush", "cup", "shelf"], False); W.show(["b_"], True); W.show(["mus_", "sig", "vis"], False); W.show(["lashes", "brows"], k < .85); W.show(["shirt"], k < .5)
     for m in ("skin", "hair"): W.setv(m, "edge", lerp(18, -40, k))
     W.setv("eye", "lift", .2 * k); W.setv("skin", "scan", 1 if 0 < k < 1 else 0); W.setv("shirt", "fade", smooth(0, .45, k)); W.setv("skin", "rim", lerp(.9, .42, k))
     for m in ("cortexL", "cortexR"): W.setv(m, "glass", .8)
