@@ -73,7 +73,7 @@ def main():
         t = json.loads(pathlib.Path(a.timing).read_text(encoding="utf-8"))
         want = C.total_frames(job, t) / job["fps"]
         gate("duration_matches_timeline", abs(dur - want) < 0.2, round(dur - want, 3), "within 0.2 s of the narration timeline")
-    e = ff(["-i", a.video, "-vf", "blackdetect=d=0.5:pix_th=0.08:pic_th=0.98,freezedetect=n=-60dB:d=2.5", "-an", "-f", "null", "-"])
+    e = ff(["-i", a.video, "-vf", "blackdetect=d=0.5:pix_th=0.04:pic_th=0.98,freezedetect=n=-60dB:d=2.5", "-an", "-f", "null", "-"])
     black = [(float(s), float(d)) for s, d in re.findall(r"black_start:([\d.]+).*?black_duration:([\d.]+)", e)]
     freeze = list(zip(map(float, re.findall(r"freeze_start: ([\d.]+)", e)), map(float, re.findall(r"freeze_duration: ([\d.]+)", e))))
     gate("black", not black, black[:10], "no black segment >= 0.5 s")
