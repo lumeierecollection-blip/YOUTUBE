@@ -28,3 +28,10 @@ test("missing analytics is reported, never invented", () => {
   assert.ok(d.unavailable.some((u) => u.includes("likes")));
   assert.match(markdown("X", derive([]), "d"), /nothing to learn/);
 });
+
+test("a Short younger than three days is listed but never compared", () => {
+  const d = derive([video("new", { published: "2026-12-09", views: 1 }), video("a", { views: 500 }), video("b", { views: 100 })], new Date("2026-12-10"));
+  assert.equal(d.listed, 3);
+  assert.equal(d.compared, 2);
+  assert.deepEqual(d.videos[0].weaknesses, []);
+});

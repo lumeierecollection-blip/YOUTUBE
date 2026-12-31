@@ -80,7 +80,7 @@ for (const [key, c] of Object.entries(CHANNELS)) {
     mkdirSync(`${OUT}/${key}`, { recursive: true });
     writeFileSync(`${OUT}/${key}/lessons.md`, markdown(c.name, d, today));
     appendFileSync(`${OUT}/${key}/history.jsonl`, JSON.stringify({ date: today, ...d }) + "\n");
-    console.log(`${c.name}: lessons written, ${d.compared} video(s), analytics ${refused ? "refused" : "ok"}`);
+    console.log(`${c.name}: lessons written, ${d.listed} video(s), analytics ${refused ? "refused" : "ok"}`);
   } catch (e) { failed++; console.log(`${c.name}: FAILED (${e.message})`); }
 }
 if (failed === Object.keys(CHANNELS).length) process.exit(1);
