@@ -6,7 +6,7 @@ for root in (pathlib.Path("_shared"), pathlib.Path(".")):
     if (root / "longform/shared/tools/clips.py").exists(): sys.path.insert(0, str(root.resolve() / "longform/shared/tools")); break
 import clips as K
 B = pathlib.Path(os.environ["LF_BUILD"]); (B / "clip").mkdir(parents=True, exist_ok=True); (B / "img").mkdir(exist_ok=True)
-rec = K.fetch("File:The White House - American AI investment.webm", B / "clip.mp4", 0, 17.96)
+rec = K.fetch("File:The White House - American AI investment.webm", B / "clip.mp4", 6.4, 14.6)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(B / "clip.mp4"), "-vf", "crop=iw:iw*9/16:0:ih*0.312,scale=1080:608:flags=lanczos", "-q:v", "3", str(B / "clip" / "%04d.jpg")], check=True)
 (B / "bg").mkdir(exist_ok=True)   # the soft backdrop is blurred once here, not on every frame in the browser
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(B / "clip.mp4"), "-vf", "crop=iw*0.3:iw*9/16:iw*0.35:ih*0.312,scale=108:192,gblur=sigma=5,eq=brightness=-0.22", "-q:v", "5", str(B / "bg" / "%04d.jpg")], check=True)

@@ -221,8 +221,8 @@ def main():
         rec = K.fetch(x["title"], mp4, x.get("in", 0), x.get("out"))
         data = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vn", "-af", "loudnorm=I=-18:TP=-2:LRA=11", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-"], check=True, capture_output=True).stdout
         i, added = x["after_paragraph"], sum(d for _, d in shift)
-        cut = (tp[i]["end"] + (tp[i + 1]["start"] if i + 1 < len(tp) else tp[i]["end"] + 0.4)) / 2 + added
-        pre, post = 0.25, 0.35
+        cut = 0.0 if i < 0 else (tp[i]["end"] + (tp[i + 1]["start"] if i + 1 < len(tp) else tp[i]["end"] + 0.4)) / 2 + added
+        pre, post = (0.0, 0.35) if i < 0 else (0.25, 0.35)
         block = b"\x00\x00" * int(pre * SR) + data + b"\x00\x00" * int(post * SR)
         at = int(round(cut * SR)) * 2
         pcm[at:at] = block

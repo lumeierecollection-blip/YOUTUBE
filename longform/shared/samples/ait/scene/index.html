@@ -47,7 +47,7 @@ function page_(key, needle, u, z0 = 1.0, z1 = 1.9) {
 }
 function captions(t) {
   const ws = T.words.filter((w) => w.paragraph === (T.words.find((x) => x.end >= t - 0.25) || {}).paragraph);
-  if (!ws.length || (t >= IN.start - 0.2 && t <= IN.end + 0.1)) return;
+  if (!ws.length || t <= IN.end + 0.1) return;
   const chunks = []; let c = [];
   for (const w of ws) { c.push(w); if (c.length === 4 || /[.,?]$/.test(w.text)) { chunks.push(c); c = []; } } if (c.length) chunks.push(c);
   const k = chunks.find((q) => t <= q[q.length - 1].end + 0.2) || chunks[chunks.length - 1]; if (t < k[0].start - 0.15) return;
@@ -58,25 +58,30 @@ function captions(t) {
   g.restore();
 }
 async function draw(t) {
-  const starts = [0, IN.start - 0.25, P[1].start - 0.35, P[2].start - 0.3, P[3].start - 0.3, P[4].start - 0.3, P[5].start - 0.3, T.duration];
+  const starts = [0, P[0].start - 0.2, P[1].start - 0.3, P[2].start - 0.3, P[3].start - 0.25, P[4].start - 0.3, P[5].start - 0.3, T.duration];
   let i = 0; while (i < 6 && t >= starts[i + 1]) i++;
   const u = span(t, starts[i], starts[i + 1]);
   g.fillStyle = "#07090d"; g.fillRect(0, 0, W, H);
-  if (i <= 1) {                                     // the announcement: the room fills the frame, the speaker speaks
-    const f = await clipFrame(i === 0 ? 1 + t * 30 : (t - IN.start) * 30 + 1);
-    const n = clamp(Math.round(i === 0 ? 1 + t * 30 : (t - IN.start) * 30 + 1), 1, M.clip_frames); g.drawImage(await loadImage(`../build/bg/${String(n).padStart(4, "0")}.jpg`), 0, 0, W, H);
-    const z = lerp(1.0, 1.1, i === 0 ? u * 0.3 : u), w = W * z, h = 608 * z;
-    g.drawImage(f, (W - w) / 2, 640 - (h - 608) / 2, w, h);
-    text("THE WHITE HOUSE", 56, 230, 34, "#35d0ba", 800); text("21 January 2025", 56, 290, 52);
-    if (i === 1) { g.globalAlpha = ease(span(t, IN.start, IN.start + 0.6)); text("President Donald Trump", 56, 1390, 46, "#fff", 800); text("original audio", 56, 1440, 30, "#bfeee6", 500); g.globalAlpha = 1; }
+  if (i === 0) {                                     // cold open: the promise, in the speaker's own voice
+    const n = clamp(Math.round(t * 30) + 1, 1, M.clip_frames), f = await clipFrame(n);
+    g.drawImage(await loadImage(`../build/bg/${String(n).padStart(4, "0")}.jpg`), 0, 0, W, H);
+    const z = lerp(1.04, 1.16, u), w = W * z, h = 608 * z;
+    g.drawImage(f, (W - w) / 2, 700 - (h - 608) / 2, w, h);
+    text("$500 BILLION", W / 2, 400, 128, "#35d0ba", 900, "center"); text("the promise, 21 January 2025", W / 2, 476, 42, "#fff", 600, "center");
+    text("President Donald Trump, The White House", W / 2, 1450, 38, "#fff", 700, "center");
     source("Video: The White House, public domain, via Wikimedia Commons");
+  } else if (i === 1) {                             // who is paying
+    photo(img.huang || img.nvidia_hq, [0.5, 0.45, 1.0], [0.5, 0.42, 1.18], u, 0.15); shade(900, 1920, 0.92);
+    text("19 MONTHS LATER", 56, 230, 40, "#35d0ba", 800);
+    text("The chip seller", 56, 1430, 76, "#fff", 800); text("guarantees the buyer", 56, 1525, 76, "#35d0ba", 800);
+    source("Jensen Huang, Nvidia chief executive. Photo: Wikimedia Commons");
   } else if (i === 2) {                             // the site, with who does what marked on it
-    const at = photo(img.piketon || img.construction || img.hall, [0.35, 0.55, 1.05], [0.62, 0.52, 1.45], u, 0.18);
+    const at = photo(img.construction || img.hall, [0.35, 0.55, 1.05], [0.62, 0.52, 1.4], u, 0.22);
     shade(1100, 1920, 0.85);
     pin(at(0.56, 0.56), "SB Energy", "builds and owns it", span(u, 0.25, 0.4), false);
     pin(at(0.66, 0.6), "OpenAI", "leases it for 20 years", span(u, 0.55, 0.7), true);
-    text("OHIO", 56, 230, 34, "#35d0ba", 800); text(img.piketon ? "The Portsmouth site, Piketon" : "Illustrative construction site", 56, 290, 46);
-    source("Archive photograph, Wikimedia Commons. Deal: NVIDIA release, 17 August 2026");
+    text("OHIO", 56, 230, 34, "#35d0ba", 800); text("A planned data center", 56, 290, 46);
+    source("Illustrative photograph, not the site. Deal: NVIDIA release, 17 August 2026");
   } else if (i === 3) {                             // the guarantor: the figure stands on Nvidia's own building
     const at = photo(img.nvidia_hq, [0.3, 0.5, 1.0], [0.6, 0.5, 1.3], u, 0.12);
     shade(900, 1920, 0.9); shade(560, 0, 0.6);
@@ -93,7 +98,7 @@ async function draw(t) {
     source("NVIDIA earnings call transcript, 26 August 2026");
   } else {
     photo(img.hall || img.construction, [0.5, 0.5, 1.25], [0.5, 0.46, 1.02], u, 0.3); shade(1100, 1920, 0.85);
-    text("Who signs the guarantee?", W / 2, 1480, 64, "#fff", 800, "center");
+    text("A customer,", W / 2, 1420, 84, "#fff", 800, "center"); text("or a loan?", W / 2, 1520, 84, "#35d0ba", 800, "center");
     source("Illustrative data hall, Wikimedia Commons");
   }
   captions(t);
