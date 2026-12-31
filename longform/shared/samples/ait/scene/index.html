@@ -10,7 +10,7 @@ const SANS = "Inter, DejaVu Sans, sans-serif";
 let M, img = {}, doc = {}, frames = {};
 const ready = (async () => {
   M = await (await fetch("../build/media.json")).json();
-  for (const k of ["piketon", "nvidia_hq", "huang", "hall", "construction", "power"]) img[k] = await loadImage(`../build/img/${k}.jpg`).catch(() => null);
+  for (const k of M.img) img[k] = await loadImage(`../build/img/${k}.jpg`);
   for (const k of ["blog", "pr_ohio", "call_labs"]) doc[k] = await loadImage(`../build/${M.docs[k].file}`);
 })();
 const clipFrame = async (n) => { n = clamp(Math.round(n), 1, M.clip_frames); return frames[n] || (frames[n] = await loadImage(`../build/clip/${String(n).padStart(4, "0")}.jpg`)); };

@@ -48,5 +48,5 @@ for k, d in docs.items():
     prov.append({"id": k, "source_url": d["url"], "licence": "excerpt of a published document, shown for commentary with attribution"})
 for need in ("blog", "pr_ohio", "call_labs"):
     if need not in docs: raise SystemExit(f"evidence capture missing: {need}")   # never render an empty frame
-(B / "media.json").write_text(json.dumps({"docs": docs, "clip_frames": len(list((B / "clip").glob("*.jpg")))}), encoding="utf-8")
+(B / "media.json").write_text(json.dumps({"docs": docs, "clip_frames": len(list((B / "clip").glob("*.jpg"))), "img": sorted(p.stem for p in (B / "img").glob("*.jpg"))}), encoding="utf-8")
 (B / "provenance.json").write_text(json.dumps(prov, indent=1, ensure_ascii=False), encoding="utf-8")

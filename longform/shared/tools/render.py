@@ -93,7 +93,9 @@ def html_range(args):
             if n in (1, 5) or n % 30 == 0:
                 print(f"render: {n}/{end - start} frames, draw {t_seek / n:.2f} s, capture {t_shot / n:.2f} s per frame", flush=True)
             if errors:
-                raise SystemExit(f"page error at frame {f}: {errors[:5]}")
+                print(f"page error at frame {f}: {errors[:5]}", flush=True)
+                ff.kill()
+                os._exit(1)
             if n == 30 and (t_seek + t_shot) / n > 1.5:
                 raise SystemExit(f"too slow to finish: draw {t_seek / n:.2f} s + capture {t_shot / n:.2f} s per frame")
         ff.stdin.close()
