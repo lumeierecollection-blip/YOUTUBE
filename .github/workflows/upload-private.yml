@@ -1,6 +1,6 @@
 name: upload-private
 
-# Owner-authorised PRIVATE YouTube upload (2026-12-18). Never public.
+# Owner-authorised YouTube upload (2026-12-18). Private unless a request file says "privacy": "public" (owner, 2026-12-31).
 # Trigger: commit production/uploads/<name>.json = { run_id, artifact, video, meta, thumb, slot, expect_channel, category }.
 #   video = path of the mp4 inside the artifact; meta = repo path of packaging JSON (title, description, tags); thumb = repo path (optional).
 # The mp4 comes from a build run's artifact, so no media is ever committed to this public repo.
@@ -45,7 +45,7 @@ jobs:
           run-id: ${{ steps.req.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: art
-      - name: Upload private
+      - name: Upload
         env:
           CH01_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
           CH01_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
@@ -79,6 +79,7 @@ jobs:
           jq '{title, description, tags}' "$(jq -r .meta "$R")" > up/episode-meta.json
           TH=$(jq -r '.thumb // empty' "$R"); [ "$TH" = "artifact" ] && TH=art/thumb.jpg
           v=CH${S}_ID; export CH_CLIENT_ID=${!v}; v=CH${S}_SECRET; export CH_CLIENT_SECRET=${!v}; v=CH${S}_TOKEN; export CH_REFRESH_TOKEN=${!v}
+          export UPLOAD_PRIVACY=$(jq -r '.privacy // "private"' "$R")
           node tools/youtube-upload/upload_private.mjs up "$S" "$(jq -r .expect_channel "$R")" "$(jq -r '.category // "27"' "$R")" "$TH"
       - uses: actions/upload-artifact@v4
         if: always()
