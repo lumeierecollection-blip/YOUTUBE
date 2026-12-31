@@ -35,8 +35,11 @@ def plan(job):
         pics = [e for e in items if e.get("type") in VISUAL]
         if not pics and not d.get("module"):
             bad.append(f"{tag}: only text and shapes (a slide, not a scene)")
-        if sum(e.get("type") == "text" for e in items) > 4:
-            bad.append(f"{tag}: more than 4 text objects")
+        words = [e for e in items if e.get("type") == "text"]
+        if sum(e.get("size", 60) >= 70 for e in words) > 2:
+            bad.append(f"{tag}: more than 2 headline-sized texts")
+        if len(words) > 7:
+            bad.append(f"{tag}: more than 7 text objects")
         for name in {e["asset"] for e in pics if e.get("asset")}:
             if name not in assets:
                 bad.append(f"{tag}: unknown asset {name}")
