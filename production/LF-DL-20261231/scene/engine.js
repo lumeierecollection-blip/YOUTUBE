@@ -88,7 +88,15 @@ function text(g, str, x, y, size, o = {}) {
   g.fillText(str, x, y);
   g.shadowBlur = 0; g.shadowColor = 'transparent'; g.letterSpacing = '0px';
 }
-function label(str, X, Y, Z, size, o = {}) { plane(X, Y, Z, (g) => text(g, str, 0, 0, size, o), { alpha: o.alpha, rot: o.rot }); }
+// low labels are lifted clear of the captions and study card, and get a backing so they read over photographs
+function label(str, X, Y, Z, size, o = {}) {
+  const low = Y >= 240;
+  plane(X, low ? 228 + (Y - 240) * 0.22 : Y, Z, (g) => {
+    if (low) { g.font = `${o.weight || 500} ${size}px ${o.font || 'SG'}`; const w = g.measureText(str).width + size * 0.8;
+      g.fillStyle = 'rgba(10,9,11,0.78)'; g.beginPath(); g.roundRect(-w / 2, -size * 0.72, w, size * 1.44, 12); g.fill(); }
+    text(g, str, 0, 0, size, o);
+  }, { alpha: o.alpha, rot: o.rot });
+}
 
 // line that draws on (u 0..1) along points
 function path(g, pts, u, color, width) {

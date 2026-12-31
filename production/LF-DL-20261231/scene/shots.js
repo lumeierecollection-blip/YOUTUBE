@@ -126,7 +126,7 @@ const SHOTS = [
     path(g, [[-600, 20], [-380, -10], [-180, 170]], on('the story turned', s, 1.2), C.cool, 10);
     path(g, [[-180, 170], [20, 150], [220, -20], [420, -130], [600, -150]], on('made right', s, 1.4), C.amber, 10);
     text(g, 'something went wrong', -200, 235, 38, { color: C.cool }); g.globalAlpha = on('made right', s); text(g, 'then it was made right', 370, -210, 38, { color: C.amber }); g.globalAlpha = 1; });
-  label('warm feelings far outnumbered painful ones', 0, 440, 940, 40, { alpha: on('warm feelings', s), color: C.dim }); }],
+  label('warm feelings far outnumbered painful ones', 0, -150, 940, 40, { alpha: on('warm feelings', s), color: C.dim }); }],
 ['Happy and sad', (u, s) => { move(u, [0, 30, -60], [0, -20, 130]); room('dance', { blur: 9, grade: 'dim' }); motes(s, 9);
   plane(0, 0, 1000, (g) => { const k = on('Happy', s, 1.4);
     glow(g, -240 + 150 * k, 0, 420, 'rgba(240,169,92,0.75)'); glow(g, 240 - 150 * k, 0, 420, 'rgba(120,165,220,0.7)');
@@ -139,7 +139,7 @@ const SHOTS = [
   label('“when I feel bad”', -430, -80, 940, 80, { alpha: on('I feel bad', s) }); label('most often: when I feel lonely', -430, 70, 940, 46, { color: C.amber, alpha: on('lonely', s) }); }],
 ['The researchers tested', (u, s) => { move(u, [-120, 0, 0], [120, -10, 130]); room('students', { blur: 9 });
   [['a devastating tsunami', 'tsunami', -500, C.cool], ['neutral news', 'neutral', 0, C.dim], ['cheerful news', 'cheerful', 500, C.amber]].forEach(([t, k, x, c], i) => {
-    const a = on(k, s), hit = i === 0 ? on('missing more', s) : 0;
+    const a = i === 0 ? 1 : on(k, s), hit = i === 0 ? on('missing more', s) : 0;
     plane(x, -60, 1000 - hit * 80, (g) => { panel(g, 450, 330, { stroke: hit ? C.amber : undefined }); text(g, 'students read about', 0, -100, 28, { font: 'JB', color: C.dim });
       for (let j = 0; j < 5; j++) { g.fillStyle = '#57514d'; g.fillRect(-160, -40 + j * 34, 320 - (j % 3) * 50, 10); } text(g, t, 0, 140, 36, { color: c }); }, { alpha: a }); });
   label('then reported missing more of their past', -340, 230, 920, 44, { color: C.amber, alpha: on('missing more', s) }); }],
@@ -199,7 +199,7 @@ const SHOTS = [
   plane(0, 0, 1000, (g) => { panel(g, 1500, 680); text(g, 'when the remembered songs date from', 0, -280, 34, { font: 'JB', color: C.dim });
     const f = (v) => 210 - 90 * v - 330 * Math.exp(-Math.pow((v - 0.22) / 0.11, 2));
     g.fillStyle = 'rgba(240,169,92,0.14)'; g.fillRect(-650 + 1300 * 0.12, -230, 1300 * 0.2, 470);
-    path(g, curve((x) => f((x + 650) / 1300), -650, 650), clamp((s - 0.3) / 3), C.amber, 9);
+    path(g, curve((v) => f(v), -650, 650), clamp((s - 0.3) / 3), C.amber, 9);
     path(g, [[-660, 240], [660, 240]], 1, C.line, 4); text(g, 'childhood', -560, 285, 32, { color: C.dim }); text(g, 'teens', -650 + 1300 * 0.22, 285, 36, { color: C.amber }); text(g, 'later life', 540, 285, 32, { color: C.dim });
     text(g, 'illustrative shape, not the study’s data', 330, -210, 26, { font: 'JB', color: C.dim }); });
   label('4,824 people · 102 countries', 0, 430, 960, 46, { alpha: on('five thousand', s) }); }],
@@ -208,14 +208,14 @@ const SHOTS = [
   label('the past you long for', 0, -60, 760, 70, { alpha: on('past you long', s) }); label('may not be the past you lived', 0, 40, 760, 70, { alpha: on('may not', s), color: C.rose }); }],
 ['In studies of a trip', (u, s) => { move(u, [-300, 0, 0], [300, 0, 90]); room('europe', { blur: 10 });
   [['europe', 'a trip to Europe', 'Europe', -720], ['thanksgiving', 'a Thanksgiving break', 'Thanksgiving', 0], ['bicycle', 'a bicycle tour', 'bicycle', 720]].forEach(([k, t, w, x], i) => {
-    const a = on(w, s, 0.6); print(k, x, -70, 1150 + (i === 1 ? -80 : 0), 420, { maxw: 560, rot: [-0.02, 0.012, -0.012][i], alpha: a }); label(t, x, 230, 1100, 44, { alpha: a }); });
+    const a = i === 0 ? 1 : on(w, s, 0.6); print(k, x, -70, 1150 + (i === 1 ? -80 : 0), 420, { maxw: 560, rot: [-0.02, 0.012, -0.012][i], alpha: a }); label(t, x, 230, 1100, 44, { alpha: a }); });
   label('remembered more positively than it was rated at the time', 0, 390, 960, 46, { alpha: on('more positively', s), color: C.amber }); }],
 ['Researchers called it', (u, s) => { person(u, 'couple', { x: 300, y: 620, h: 1050, bg: 'europe', rim: 'rgba(240,150,140,0.45)' }); side(0); label('the rosy view', -430, -40, 940, 110, { weight: 700, color: C.rose, alpha: on('rosy', s) }); label('Mitchell and colleagues, 1997', -430, 80, 940, 34, { font: 'JB', color: C.dim }); }],
 ['And memory treats', (u, s) => { move(u, [-80, 0, -30], [80, 0, 120]); room('window', { blur: 15 });
   plane(0, 0, 1000, (g) => { panel(g, 1500, 660); path(g, [[-620, 220], [640, 220]], 1, C.line, 4); path(g, [[-620, 220], [-620, -250]], 1, C.line, 4);
     text(g, 'strength of the feeling', -440, -275, 30, { font: 'JB', color: C.dim }); text(g, 'time since the event →', 440, 275, 30, { font: 'JB', color: C.dim });
-    path(g, curve((x) => 220 - 420 * (0.30 + 0.70 * Math.exp(-(x + 620) / 1300)), -620, 620), clamp((s - q('sting') + 0.8) / 4), C.amber, 9);
-    path(g, curve((x) => 220 - 420 * (0.08 + 0.92 * Math.exp(-(x + 620) / 340)), -620, 620), clamp((s - q('sting')) / 4), C.cool, 9);
+    path(g, curve((v) => 220 - 420 * (0.30 + 0.70 * Math.exp(-v * 1240 / 1300)), -620, 620), clamp((s - q('sting') + 0.8) / 4), C.amber, 9);
+    path(g, curve((v) => 220 - 420 * (0.08 + 0.92 * Math.exp(-v * 1240 / 340)), -620, 620), clamp((s - q('sting')) / 4), C.cool, 9);
     g.globalAlpha = on('warmth of a good', s); text(g, 'good moment', 480, -130, 38, { color: C.amber }); g.globalAlpha = on('sting', s); text(g, 'bad moment', 480, 130, 38, { color: C.cool }); g.globalAlpha = 1;
     text(g, 'schematic', 640, -280, 26, { font: 'JB', color: C.dim }); });
   label('the fading affect bias', 0, 430, 940, 54, { alpha: on('fading affect', s) }); }],
@@ -237,14 +237,14 @@ const SHOTS = [
   label('recalled when asked', -430, 280, 1000, 46, { color: C.amber, alpha: on('when asked', s) }); label('ambushed by it', 440, 280, 1000, 46, { color: C.cool, alpha: on('ambushes', s) });
   label('rosier', -430, 355, 1000, 34, { font: 'JB', color: C.dim, alpha: on('rosier', s) }); }],
 ['And because nostalgia often', (u, s) => { move(u, [0, 0, -30], [0, -10, 130]); room('snow', { blur: 10, grade: 'cool' });
-  node(-520, -40, 1000, 'a bad day', on('bad days', s), C.cool, 340); node(60, -40, 1000, 'nostalgia', on('bad days', s), C.amber, 340); node(620, -40, 1000, 'feeling low', on('trouble', s), C.cool, 340);
+  node(-520, -40, 1000, 'a bad day', 1, C.cool, 340); node(60, -40, 1000, 'nostalgia', on('bad days', s), C.amber, 340); node(620, -40, 1000, 'feeling low', on('trouble', s), C.cool, 340);
   plane(0, -40, 1000, (g) => { arrow(g, -340, 0, -120, 0, on('bad days', s), C.cool); arrow(g, 240, 0, 440, 0, on('next day results', s), C.amber); arrow(g, -500, 75, 600, 80, 0, C.cool);
-    path(g, curve((x) => 75 + 190 * Math.sin(Math.PI * (x + 520) / 1140), -520, 620), on('trouble', s, 1.2), C.cool, 6); });
+    path(g, curve((v) => 75 + 130 * Math.sin(Math.PI * v), -520, 620), on('trouble', s, 1.2), C.cool, 6); });
   label('part of the link may be the trouble itself', 40, 300, 1000, 40, { alpha: on('trouble', s) }); label('but probably not all of it', 40, 370, 1000, 40, { color: C.amber, alpha: on('whole story', s) }); }],
 ['There may also be people', (u) => feature(u, 'worry', { grade: 'cool', a: [120, 0, 40], b: [-100, -10, 200] })],
 ['In one online experiment', (u, s) => { move(u, [-70, 0, -30], [70, 0, 110]); room('worry', { blur: 15 });
-  plane(-420, 10, 1000, (g) => { for (let i = 0; i < 192; i++) { const x = (i % 12 - 5.5) * 52, y = (Math.floor(i / 12) - 7.5) * 40; dot(g, x, y, 13 * on('192', s, 0.4, i * 0.006 - 0.2), i % 2 ? C.cool : '#6b6368'); } });
-  label('192 participants', -420, 390, 1000, 42, { alpha: on('192', s) });
+  plane(-420, 10, 1000, (g) => { for (let i = 0; i < 192; i++) { const x = (i % 12 - 5.5) * 52, y = (Math.floor(i / 12) - 7.5) * 36 - 80; dot(g, x, y, 13 * on('192', s, 0.4, i * 0.006 - 0.2), i % 2 ? C.cool : '#6b6368'); } });
+  label('192 participants', -420, 230, 1000, 42, { alpha: on('192', s) });
   label('habitual worriers', 460, -250, 990, 56, { color: C.cool, alpha: on('worriers', s) });
   label('enjoyed the memory', 460, -100, 990, 46, { color: C.amber, alpha: on('enjoyed', s) }); label('then: more anxiety', 460, 30, 990, 46, { alpha: on('more anxiety', s) }); label('and low mood', 460, 96, 990, 46, { alpha: on('low mood', s) });
   label('than worriers who recalled an everyday event', 460, 230, 990, 30, { color: C.dim, alpha: on('everyday event', s) }); }],
@@ -257,7 +257,7 @@ const SHOTS = [
   plane(0, -60, 1100, (g) => { const cut = on('cut off', s, 1); path(g, [[-340, 0], [-30 - 60 * cut, 0]], 1, C.amber, 8); path(g, [[30 + 60 * cut, 0], [340, 0]], 1, C.amber, 8); if (cut < 0.05) path(g, [[-30, 0], [30, 0]], 1, C.amber, 8); });
   label('still connected: it can lift', 0, 250, 1000, 48, { color: C.amber, alpha: on('lift you', s) }); label('cut off: it can pull the other way', 0, 330, 1000, 48, { color: C.cool, alpha: on('other way', s) }); }],
 ['And much of this field', (u, s) => { move(u, [160, 0, 0], [-160, 0, 120]); room('students', { blur: 8, grade: 'dim' });
-  [['students', 'students', -520], ['self reports', 'reports', 0], ['measured minutes later', 'minutes later', 520]].forEach(([t, k, x], i) => node(x, -20, 1000 + i % 2 * 100, t, on(k, s), C.text, 470));
+  [['students', 'students', -520], ['self reports', 'reports', 0], ['measured minutes later', 'minutes later', 520]].forEach(([t, k, x], i) => node(x, -20, 1000 + i % 2 * 100, t, i === 0 ? 1 : on(k, s), C.text, 470));
   label('over years: far less clear', 0, 230, 940, 56, { color: C.rose, alpha: on('over years', s) }); }],
 // ---- Warm and sore
 ['So why both', (u) => person(u, 'window', { x: 330, bg: 'lake', blur: 6 })],
