@@ -1,0 +1,123 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#0c0b0d}canvas{display:block}
+@font-face{font-family:SG;src:url(../build/fonts/SpaceGrotesk.ttf);font-weight:300 700}
+@font-face{font-family:JB;src:url(../build/fonts/JetBrainsMono.ttf);font-weight:100 800}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="/_lfshared/runtime/lf.js"></script>
+<script src="engine.js"></script>
+<script src="shots.js"></script>
+<script>
+'use strict';
+const D = LF.D, words = D.timing.words, TOTAL = D.timing.duration;
+const main = document.getElementById('c');
+const buf = [0, 1].map(() => canvas(W, H));
+const nw = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+const W_ = words.map((w) => nw(w.text));
+// index of the first word of `phrase` at or after word `from`
+function find(phrase, from = 0) {
+  const p = phrase.split(/\s+/).map(nw).filter(Boolean);
+  for (let i = from; i <= W_.length - p.length; i++) if (p.every((x, k) => W_[i + k] === x)) return i;
+  return -1;
+}
+function need(phrase, from) { const i = find(phrase, from); if (i < 0) throw new Error('phrase not spoken: ' + phrase); return i; }
+
+let shots = [], cards = [], caps = [], chapters = [];
+function plan() {
+  let from = 0;
+  shots = SHOTS.map(([a, fn]) => {
+    if (a === '@0') return { t: 0, i: 0, fn, a };
+    const i = need(a, from); from = i + 1;
+    return { t: Math.max(0, words[i].start - 0.25), i, fn, a };
+  });
+  shots.forEach((s, k) => { s.d = (k + 1 < shots.length ? shots[k + 1].t : TOTAL) - s.t; if (s.d <= 0.2) throw new Error('shot too short: ' + s.a); });
+  let c = 0;
+  cards = CARDS.map(([a, b, cite, tier]) => { const i = need(a, c), j = need(b, i + 1); c = i; return { t0: words[i].start + 0.6, t1: words[j].start - 0.3, cite, tier }; });
+  chapters = D.timing.chapters.map((ch, k) => ({ t: ch.start, title: ch.title }));
+  // captions: phrases of up to 7 words, broken at sentence ends and pauses
+  let cur = [];
+  const full = D.timing.paragraphs.map((p) => p.text.split(/\s+/).filter((x) => nw(x)));
+  const count = {};
+  words.forEach((w, i) => {
+    const k = count[w.paragraph] = (count[w.paragraph] ?? -1) + 1;
+    const shown = (full[w.paragraph] || [])[k] || w.text;
+    cur.push({ ...w, shown });
+    const next = words[i + 1];
+    if (/[.?!:]$/.test(shown) || cur.length >= 8 || (cur.length >= 5 && /,$/.test(shown)) || !next || next.start - w.end > 0.45) { caps.push(cur); cur = []; }
+  });
+}
+
+function drawShot(k, t, target) {
+  const sh = shots[k], s = t - sh.t;
+  ctx = target.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  still();
+  q = (phrase) => words[need(phrase, sh.i)].start - sh.t;
+  ctx.save(); sh.fn(clamp(s / (sh.d + 0.6)), s, sh.d); ctx.restore();
+  still(); motes(t, 40, 26, '255,220,190', 0.22);
+}
+
+function overlays(t, frame) {
+  post(frame);
+  // study card, lower left
+  for (const c of cards) {
+    if (t < c.t0 || t > c.t1) continue;
+    const a = Math.min(out3((t - c.t0) / 0.6), clamp((c.t1 - t) / 0.5));
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(64 - (1 - a) * 40, 892);
+    ctx.font = '500 26px JB'; const w = Math.max(ctx.measureText(c.cite).width, 200) + 48;
+    ctx.fillStyle = 'rgba(12,11,13,0.82)'; ctx.fillRect(0, -52, w, 92);
+    ctx.fillStyle = C.amber; ctx.fillRect(0, -52, 5, 92);
+    text(ctx, c.tier, 26, -26, 20, { font: 'JB', align: 'left', color: C.amber, shadow: false, track: 3 });
+    text(ctx, c.cite, 26, 12, 26, { font: 'JB', align: 'left', shadow: false });
+    ctx.restore();
+  }
+  // chapter tag, top left
+  for (const [k, ch] of chapters.entries()) {
+    if (k === 0) continue;
+    const s = t - ch.t + 0.3; if (s < 0 || s > 4) continue;
+    const a = Math.min(out3(s / 0.6), clamp((4 - s) / 0.6));
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.fillStyle = C.amber; ctx.fillRect(64, 58, 56 * a, 4);
+    text(ctx, ch.title.toUpperCase(), 64, 96, 30, { font: 'JB', align: 'left', track: 6 });
+    ctx.restore();
+  }
+  // captions
+  const g = caps.find((c, i) => t >= c[0].start - 0.08 && t < (caps[i + 1] ? Math.min(caps[i + 1][0].start - 0.08, c[c.length - 1].end + 0.7) : c[c.length - 1].end + 0.7));
+  if (g) {
+    ctx.save(); ctx.font = '500 40px SG';
+    const sp = ctx.measureText(' ').width, ws = g.map((w) => ctx.measureText(w.shown).width);
+    const total = ws.reduce((a, b) => a + b, 0) + sp * (g.length - 1);
+    let x = W / 2 - total / 2; const y = 1008;
+    ctx.fillStyle = 'rgba(8,7,9,0.72)'; ctx.beginPath(); ctx.roundRect(x - 24, y - 34, total + 48, 68, 12); ctx.fill();
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    g.forEach((w, i) => { ctx.fillStyle = t >= w.start - 0.04 ? C.text : '#8f8984'; ctx.fillText(w.shown, x, y + 2); x += ws[i] + sp; });
+    ctx.restore();
+  }
+}
+
+const XF = 0.45;
+function draw(t, frame) {
+  let k = 0; while (k + 1 < shots.length && shots[k + 1].t <= t) k++;
+  const out = main.getContext('2d');
+  drawShot(k, t, buf[0]);
+  const s = t - shots[k].t;
+  out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = 1;
+  if (k > 0 && s < XF) {
+    drawShot(k - 1, t, buf[1]);
+    out.drawImage(buf[1], 0, 0); out.globalAlpha = sm(s / XF); out.drawImage(buf[0], 0, 0); out.globalAlpha = 1;
+  } else out.drawImage(buf[0], 0, 0);
+  ctx = out; overlays(t, frame);
+}
+
+async function load() {
+  const man = await (await fetch('../build/assets.json')).json();
+  await Promise.all([
+    ...man.images.map(async (id) => { IMG[id] = await LF.loadImage(`../build/img/${id}.jpg`); }),
+    ...man.cutouts.map(async (id) => { CUT[id] = await LF.loadImage(`../build/cut/${id}.png`); }),
+    document.fonts.load('500 40px SG'), document.fonts.load('500 26px JB'), document.fonts.load('700 100px SG'),
+  ]);
+  initPost(); plan();
+}
+LF.page({ ready: load(), draw });
+</script>

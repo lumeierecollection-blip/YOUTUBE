@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#0c0b0d}
+@font-face{font-family:SG;src:url(build/fonts/SpaceGrotesk.ttf);font-weight:300 700}</style>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+'use strict';
+const g = document.getElementById('c').getContext('2d');
+const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(src)); i.src = src; });
+window.LF_PAGE = { ready: (async () => {
+  const [bg, person] = await Promise.all([load('build/img/family.jpg'), load('build/cut/window.png'), document.fonts.load('700 100px SG')]);
+  // the warm past behind, the cool present in front
+  const k = Math.max(1280 / bg.width, 720 / bg.height) * 1.08;
+  g.filter = 'sepia(0.5) saturate(1.3) brightness(0.72) contrast(1.1) blur(2px)';
+  g.drawImage(bg, 640 - bg.width * k / 2, 360 - bg.height * k / 2, bg.width * k, bg.height * k); g.filter = 'none';
+  let gr = g.createLinearGradient(0, 0, 1280, 0);
+  gr.addColorStop(0, 'rgba(10,9,11,0.92)'); gr.addColorStop(0.5, 'rgba(10,9,11,0.55)'); gr.addColorStop(1, 'rgba(20,40,70,0.35)');
+  g.fillStyle = gr; g.fillRect(0, 0, 1280, 720);
+  const h = 690, w = h * person.width / person.height, x = Math.min(1310 - w, 1000 - w / 2);
+  g.save(); g.filter = 'grayscale(0.45) brightness(0.95) contrast(1.12)'; g.shadowColor = 'rgba(143,190,235,0.9)'; g.shadowBlur = 34; g.drawImage(person, x, 720 - h, w, h); g.restore();
+  g.font = '700 150px SG'; g.textBaseline = 'alphabetic'; g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 30;
+  g.fillStyle = '#f3efe8'; g.fillText('WHY IT', 60, 260); g.fillText('HURTS', 60, 420);
+  g.fillStyle = '#f0a95c'; g.font = '700 96px SG'; g.fillText('to miss it', 62, 545);
+})() };
+</script>
