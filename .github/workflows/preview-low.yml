@@ -8,10 +8,10 @@ jobs:
   low:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    strategy: { matrix: { n: [hidden-past, gray-matter] } }
+    strategy: { matrix: { n: [rival-lines, red-space, last-clause, dopamine-loop] } }
     steps:
       - uses: actions/download-artifact@v4
-        with: { name: "lf-short-${{ matrix.n }}-deliverables", run-id: "52998865408", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
+        with: { name: "lf-short-${{ matrix.n }}-deliverables", run-id: "53001502431", github-token: "${{ secrets.GITHUB_TOKEN }}", path: in }
       - run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           f=$(find in -name '*.mp4' -printf '%s %p\n' | sort -n | tail -1 | cut -d' ' -f2-); mkdir out
