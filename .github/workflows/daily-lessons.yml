@@ -50,5 +50,7 @@ jobs:
       - name: Keep the lessons
         working-directory: ${{ github.workspace }}/../data
         run: |
-          git add lessons && git commit -qm "lessons $(date -u +%F) [skip ci]" || exit 0
+          git add --sparse lessons
+          git diff --cached --quiet && exit 0
+          git commit -qm "lessons $(date -u +%F) [skip ci]"
           git push -q origin HEAD:refs/heads/daily/data
