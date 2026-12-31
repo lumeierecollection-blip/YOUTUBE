@@ -85,7 +85,7 @@
     mid(cam, () => { print('altman', 200 - slide(t, s), 290, 640, 580, { cap: 'Sam Altman, OpenAI', rot: -2 }); });
     front(cam, () => { print('amodei', 1060 + slide(t, s, 0.4), 330, 640, 580, { cap: 'Dario Amodei, Anthropic', rot: 2 }); });
   });
-  shot(3, 'colette', true, (t, s) => { docPage('call_labs', t, s, { zoom: 1.6, pw: 1100 }); source(CALL, true); });
+  shot(3, 'colette', true, (t, s) => { docPage('call_labs', t, s, { zoom: 1.55, pw: 1100, follow: 0.1 }); source(CALL, true); });
   shot(3, 'demand', false, (t, s, cam) => {
     mid(cam, () => quote({ q: 'They are growing faster than what their balance sheets and credit profiles can support.', x: 250, y: 330, width: 1420, size: 82,
       who: 'Colette Kress, Nvidia chief financial officer', where: 'Earnings call, 26 August 2026' }, t, s));
@@ -109,7 +109,7 @@
   shot(4, 'announcement', false, (t, s, cam) => {
     mid(cam, () => flow(['invest', 'chips'], t, s, { step: 1.2 }));
     head(cam, 'The first loop', 'Nvidia invests; OpenAI commits to Nvidia systems');
-    front(cam, () => text('3 GW inference  +  2 GW training on Vera Rubin', 960, 900, { font: sans(38, 700), align: 'center', color: C.green, a: pop(t, s.t0 + 2) }));
+    text('3 GW inference  +  2 GW training on Vera Rubin', 960, 900, { font: sans(38, 700), align: 'center', color: C.green, a: pop(t, s.t0 + 2) });
     source('CNBC, 27 Feb 2026');
   }, { cam: [{ x: 250, y: -30, z: 1.1 }, { x: 300, y: -60, z: 1.22 }] });
 
@@ -119,7 +119,7 @@
     head(cam, 'Not only OpenAI', 'Anthropic: up to $10 billion');
     source('CNBC and NVIDIA, Nov 2025; Yahoo Finance');
   }, { cam: [{ x: 250, y: 20, z: 1.04 }, { x: 290, y: 40, z: 1.14 }] });
-  shot(5, 'august', true, (t, s) => { docPage('call_fifty', t, s, { zoom: 1.6, pw: 1100 }); source(CALL, true); });
+  shot(5, 'august', true, (t, s) => { docPage('call_fifty', t, s, { zoom: 1.55, pw: 1100, follow: 0.1 }); source(CALL, true); });
   shot(5, 'watch', false, (t, s, cam) => {
     head(cam, 'On the balance sheet', 'Stakes in private companies (non-marketable securities)');
     mid(cam, () => bars({ x: 320, y: 330, w: 1280, h: 540, max: 70, items: [
@@ -214,7 +214,7 @@
     head(cam, 'A guaranteed floor', 'Lenders fund the project; Nvidia shares revenue above the floor');
     source(CALL);
   }, { cam: [{ x: -300, y: 60, z: 1.2 }, { x: -340, y: 90, z: 1.34 }] });
-  shot(9, 'loans', true, (t, s) => { docPage('call_loans', t, s, { zoom: 1.6, pw: 1100 }); source(CALL, true); });
+  shot(9, 'loans', true, (t, s) => { docPage('call_loans', t, s, { zoom: 1.55, pw: 1100, follow: 0.1 }); source(CALL, true); });
 
   // ---------- 10: the wider web ----------
   shot(10, null, false, (t, s, cam) => {

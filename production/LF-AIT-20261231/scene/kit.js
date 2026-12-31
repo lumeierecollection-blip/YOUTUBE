@@ -122,7 +122,7 @@
     const e = ease(span(u, 0.02, 0.55));
     const z = lerp(0.94, o.zoom || 1.42, e) + 0.1 * u;
     const startY = Math.max(fy * s - 160, 520);
-    const cy = lerp(startY, fy * s, e) + 14 * u, cx = lerp(pw / 2, pw / 2 + (fx * s - pw / 2) * 0.8, e) - 30 * (1 - u);
+    const cy = lerp(startY, fy * s, e) + 14 * u, cx = lerp(pw / 2, pw / 2 + (fx * s - pw / 2) * (o.follow === undefined ? 0.8 : o.follow), e) - 30 * (1 - u);
     const tx = o.left ? 1250 : 960;
     ctx.save();
     ctx.translate(tx, 540); ctx.rotate(lerp(-1.1, -0.2, u) * Math.PI / 180); ctx.scale(z, z); ctx.translate(-cx, -cy);
@@ -207,7 +207,7 @@
     guar: ['nvidia', 'sb', 'guarantee ≤ $105B', C.amber, 0], lease: ['openai', 'sb', 'pays 20-year lease', C.ink, 70],
     stake: ['nvidia', 'sb', '$1.5B stake', C.green, 90], cloud: ['nvidia', 'neo', '$32B capacity commitments', C.amber, 0],
     lend: ['lenders', 'neo', 'finance', C.mute, 0], floor: ['nvidia', 'lenders', 'minimum revenue guarantee', C.amber, -40],
-    amdw: ['amd', 'openai', 'warrant: up to 160M shares', C.red, -250], orc: ['openai', 'oracle', 'reported $300B+ deal', C.ink, -90],
+    amdw: ['amd', 'openai', 'warrant: up to 160M shares', C.red, 210], orc: ['openai', 'oracle', 'reported $300B+ deal', C.ink, -90],
     goog: ['google', 'anthropic', 'invest and supply', C.blue, 40], q: ['openai', 'nvidia', 'the same money?', C.red, 230],
   };
   function flow(edges, t, shot, o = {}) {
