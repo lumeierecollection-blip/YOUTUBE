@@ -44,8 +44,8 @@ for n in ("saturn", "hume", "jaywalk", "street1920", "bridge", "eyes_face"):
         if n in missing: missing.remove(n)
 frame("map", "hp", 4.3, (0, .0, 1, .68))
 frame("sea", "rsf", 1.0, (0, .12, 1, .62))
-frame("her", "dl", 0.4, (0, .2, 1, .68)); frame("him", "dl", 21.8, (0, .2, 1, .8)); frame("canyon", "dl", 6.0, (0, .12, 1, .7))
-frame("face", "gm", 4.2, (0, .06, 1, .68)); frame("eyes", "gm", 9.3, (0, .2, 1, .56)); frame("brain", "gm", 10.2, (0, .12, 1, .66)); frame("globes", "gm", 14.2, (0, .2, 1, .68))
+frame("her", "dl", 0.4, (0, .2, 1, .68)); frame("him", "dl", 21.8, (0, .2, 1, .72)); frame("canyon", "dl", 6.0, (0, .12, 1, .7))
+frame("face", "gm", 4.2, (0, .06, 1, .68)); frame("eyes", "gm", 9.3, (0, .33, 1, .65)); frame("brain", "gm", 10.2, (0, .12, 1, .66)); frame("globes", "gm", 14.2, (0, .2, 1, .68))
 frame("cap", "mvl", 0.3, (0, .3, 1, .68)); frame("doom", "mvl", 2.1, (0, .02, 1, .7)); frame("chalk", "mvl", 19.0, (0, .3, 1, .62))
 frame("film1906", "tlc", 1.0, (0, .08, 1, .62)); frame("walker", "tlc", 19.0, (.1, .22, .9, .74))
 
@@ -97,7 +97,7 @@ add("gray-matter", "A eye", "Your own eyes, and the thing they never show you.",
 add("gray-matter", "B inside", "The head opened: eyes and muscles that snap across.", [fill("radial-gradient(circle at 72% 50%,#0f4a4c,#04141a 75%)"), pic("globes", 560, 0, 720, 720, "-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)"), txt("YOUR BRAIN", 60, 190, 120), txt("GOES BLIND", 60, 330, 120, "#38e1c4"), txt("3x a second", 66, 480, 66, "#bfeee6", "Oswald")])
 add("gray-matter", "C mirror", "A face, and the test you can try tonight.", [fill("#04181a"), cutout("face", 620, 30, 720), txt("CATCH YOUR", 60, 230, 130), txt("EYES MOVING", 60, 380, 130, "#38e1c4")])
 
-add("red-space", "A giant", "Saturn hanging where the Moon should be.", [bg("sea", "50% 100%", "brightness(.85) saturate(1.2)"), cutout("saturn", 140, 30, 470, "width:1000px;height:auto", "drop-shadow(0 0 40px rgba(255,210,150,.35))"), txt("OUR NEW MOON", 640, 560, 118, "#fff", "Archivo", "transform:translateX(-50%);letter-spacing:6px")])
+add("red-space", "A giant", "Saturn hanging where the Moon should be.", [bg("sea", "50% 80%", "brightness(.95) saturate(1.2)", 1.2), LOW_SHADE, txt("OUR NEW MOON", 640, 560, 118, "#fff", "Archivo", "transform:translateX(-50%);letter-spacing:6px")])
 add("red-space", "B scale", "The real Moon next to what replaces it.", [fill("#02030a"), cutout("saturn", 470, 90, 560, "width:900px;height:auto"), box(130, 330, 62, 62, "#d9d9d9", "border-radius:50%;box-shadow:0 0 25px #fff8"), arrow(150, 180, 85, "#fff", .6), txt("MOON", 80, 130, 62), txt("75x WIDER", 60, 560, 130, "#ffc46b")])
 add("red-space", "C thin", "Rings wider than worlds, thinner than a building.", [bg("saturn", "22% 50%", "contrast(1.15) saturate(1.2)", 2.3), LOW_SHADE, txt("10 METRES THICK", 640, 545, 116, "#fff", "Archivo", "transform:translateX(-50%)")])
 
@@ -107,7 +107,7 @@ add("dopamine-loop", "C split", "Heart racing on one side, attraction on the oth
 
 add("marvel", "A accused", "The hero, stamped with the charge.", [fill("radial-gradient(circle at 70% 40%,#5a1d0c,#0b0807 75%)"), cutout("cap", 660, 20, 720), txt("GUILTY?", 50, 230, 230, "#ff3b2f", "Anton", "transform:rotate(-7deg)", 8)])
 add("marvel", "B versus", "Doom and Cap, face to face.", [fill("#07120b"), pic("doom", 0, 0, 700, 720, "", "50% 30%"), cutout("cap", 690, 60, 660), grad("linear-gradient(90deg,rgba(0,0,0,0) 42%,rgba(0,0,0,.85) 55%,rgba(0,0,0,0) 68%)"), txt("HE LIED?", 640, 570, 130, "#fff", "Anton", "transform:translateX(-50%)", 8)])
-add("marvel", "C clue", "The one wrong digit, circled.", [bg("chalk", "50% 50%", "contrast(1.2)"), ring(985, 215, 270, "#ffe100", 16), arrow(720, 250, 12), txt("ONE WRONG DIGIT", 60, 570, 128, "#ffe100", "Anton", "", 8)])
+add("marvel", "C clue", "The one wrong digit, circled.", [bg("chalk", "50% 50%", "contrast(1.2)"), ring(1000, 385, 270, "#ffe100", 16), arrow(730, 330, 22), txt("ONE WRONG DIGIT", 60, 60, 140, "#ffe100", "Anton", "", 8)])
 
 FONTS = {"Anton": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
          "Archivo": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
