@@ -1,6 +1,6 @@
 # Long-form run dashboard
 
-Built 2026-12-31T02:46Z from the status files on the longform/* branches.
+Built 2026-12-31T02:48Z from the status files on the longform/* branches.
 
 | Channel | Stage | Next | Latest runs | Blockers | Updated |
 |---|---|---|---|---|---|
@@ -10,7 +10,7 @@ Built 2026-12-31T02:46Z from the status files on the longform/* branches.
 | hidden-past | assets+voice | storyboard, engine, render | [52869050328](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52869050328) failure | 0 | 2026-12-31 |
 | the-last-clause | research | extract primary sources on Actions | [52871958349](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52871958349) success<br>[52870990651](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52870990651) success | 0 | 2026-12-31 |
 | red-space | stills | voice and stills on Actions, review, then full render | [52870486954](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52870486954) failure | 0 | 2026-12-31 |
-| Shared infrastructure | pipeline pushed, test render running | verify test run and record measured speed | [52888432934](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52888432934) success<br>[52886489899](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52886489899) success | 0 | 2026-12-31T00:12Z |
+| Shared infrastructure | done: pipeline proven on GitHub | channels add job.json, narration.txt, run.json and lf-<slug>.yml | [52888432934](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52888432934) success<br>[52886489899](https://github.com/lumeierecollection-blip/YOUTUBE/actions/runs/52886489899) success | 0 | 2026-12-31T03:05Z |
 
 ## ai-tested (`longform/ai-tested`)
 
@@ -56,6 +56,6 @@ Artifacts: -
 
 ## Shared infrastructure (`longform/shared`)
 
-Done: repo map; shared pipeline; README
+Done: repo map; shared pipeline; README; end-to-end test render with QA pass; resume from cache proven; channel-style caller proven
 
-Artifacts: -
+Artifacts: lf-lf-shared-test-review (run 52888432934)
