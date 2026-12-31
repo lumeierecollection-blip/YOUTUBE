@@ -9,7 +9,7 @@ on:
       mode: { type: string, default: "full", description: "tts (narration only) | full" }
       test: { type: boolean, default: false, description: "short test render: no 8 minute minimum" }
       max_parallel: { type: number, default: 3 }
-      tools_ref: { type: string, default: "longform/shared" }
+      tools_ref: { type: string, default: "docu/visual-v1" }
 permissions:
   contents: read
   actions: read
@@ -195,6 +195,7 @@ jobs:
           python $T/assemble.py "$JOB" work/narration/timing.json work/chunks work/audio/mix.wav "deliver/$ID.mp4"
           python $T/thumbnail.py "$JOB" work/narration/timing.json "deliver/$ID.mp4" deliver/thumbnail.jpg
           cp work/narration/{timing.json,narration.srt,tts-report.json} work/audio/audio-report.json deliver/
+          if [ -f "$B/provenance.json" ]; then cp "$B/provenance.json" deliver/; fi
           FLAG=""; [ "$TEST" = true ] && FLAG=--test
           set +e; python $T/qa.py "deliver/$ID.mp4" deliver/qa --job "$JOB" --timing work/narration/timing.json $FLAG; rc=$?; set -e
           echo "QA_RC=$rc" >> "$GITHUB_ENV"
@@ -206,6 +207,7 @@ jobs:
           mkdir -p review
           cp deliver/qa/*.json deliver/qa/contact-*.jpg deliver/{render-report,audio-report,tts-report}.json review/
           cp deliver/thumbnail.jpg review/
+          if [ -f deliver/provenance.json ]; then cp deliver/provenance.json review/; fi
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "deliver/$ID.mp4")
           for k in 1 2 3 4 5 6; do
             t=$(python3 -c "print(round($D*($k-0.5)/6,2))")
@@ -218,5 +220,10 @@ jobs:
         with: { name: "lf-${{ needs.prep.outputs.id }}-deliverables", path: deliver, retention-days: 14, overwrite: true }
       - uses: actions/upload-artifact@v4
         with: { name: "lf-${{ needs.prep.outputs.id }}-stems", path: work/audio, retention-days: 14, overwrite: true }
+      - name: Direction verdict (one narration performance, provenance delivered)
+        env: { JOB: "${{ inputs.job }}" }
+        run: |
+          D=_shared/longform/shared/docu/direct_check.py
+          if [ -f "$D" ] && [ "$(jq -r '.data.scenes // empty | length' "$JOB")" != "" ]; then python "$D" "$JOB" deliver; fi
       - name: QA verdict
         run: exit $QA_RC

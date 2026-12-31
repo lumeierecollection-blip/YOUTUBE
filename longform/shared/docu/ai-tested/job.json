@@ -1,0 +1,941 @@
+{
+ "id": "docu-ai-tested",
+ "channel": "ai-tested",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "chunk_frames": 240,
+ "lead_s": 0,
+ "tail_s": 1,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Iapetus",
+  "style": "Read as a measured, clear business documentary narrator. Plain and confident, never salesy.",
+  "inserts": [
+   {
+    "after_paragraph": -1,
+    "title": "File:The White House - American AI investment.webm",
+    "in": 6.4,
+    "out": 14.6,
+    "label": "speaker"
+   }
+  ]
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/docu/fetch.py longform/shared/docu/ai-tested/job.json",
+ "hash_paths": [
+  "repo:longform/shared/docu"
+ ],
+ "data": {
+  "theme": {
+   "accent": "#2dd4bf",
+   "captionHi": "#0e7490",
+   "caption": "pill",
+   "captionY": 1620,
+   "head": "Head",
+   "body": "Body",
+   "mono": "Mono",
+   "bg": "#0b1016",
+   "vignette": 0.45,
+   "grain": 0.035
+  },
+  "fonts": {
+   "Head": "spacegrotesk/SpaceGrotesk[wght].ttf",
+   "Body": "inter/Inter[opsz,wght].ttf",
+   "Mono": "jetbrainsmono/JetBrainsMono[wght].ttf"
+  },
+  "speakers": [
+   {
+    "name": "Donald Trump",
+    "role": "US President · Stargate announcement, 21 January 2025"
+   }
+  ],
+  "assets": {
+   "stargate": {
+    "type": "footage",
+    "commons": "File:The White House - American AI investment.webm",
+    "in": 6.4,
+    "out": 14.6,
+    "crop": [
+     0,
+     0.318,
+     1,
+     0.76
+    ],
+    "height": 900,
+    "context": "Announcement of the Stargate AI infrastructure company"
+   },
+   "hq": {
+    "type": "photo",
+    "commons": "File:NVIDIA Headquarters.jpg",
+    "context": "Nvidia headquarters"
+   },
+   "huang": {
+    "type": "photo",
+    "commons": "File:Jensen huang stanford 2026-04-30 011.jpg",
+    "cutout": true,
+    "context": "Jensen Huang"
+   },
+   "huang2": {
+    "type": "photo",
+    "commons": "File:Jensen Huang Stanford 2026-04-30 010 (cropped).jpg",
+    "cutout": true,
+    "context": "Jensen Huang"
+   },
+   "ohio": {
+    "type": "map",
+    "tiles": [
+     -86,
+     37.4,
+     -80,
+     42.6
+    ],
+    "zoom": 9
+   },
+   "pr": {
+    "type": "document",
+    "page": "https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute",
+    "viewport": 760,
+    "highlight": {
+     "lease": "SB Energy will build, own and operate the data center under a 20-year lease to OpenAI"
+    }
+   },
+   "blog": {
+    "type": "website",
+    "page": "https://blogs.nvidia.com/blog/securing-the-infrastructure-of-intelligence/",
+    "viewport": 700,
+    "highlight": {
+     "limited": "Our support is limited to defined portions of lease and power payments",
+     "pay": "No. OpenAI will pay the lease."
+    }
+   },
+   "call": {
+    "type": "document",
+    "pdf": "https://s201.q4cdn.com/141608511/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf",
+    "creator": "NVIDIA / FactSet transcript",
+    "highlight": {
+     "labs": "are growing faster than what their balance sheets and credit profiles can support"
+    }
+   },
+   "hall": {
+    "type": "photo",
+    "commons": "File:Racks Amravati Data Center.jpg",
+    "context": "Illustrative data hall, not the Ohio site"
+   },
+   "openai": {
+    "type": "photo",
+    "commons": "File:Pioneer Building, San Francisco (2019) -1.jpg",
+    "context": "Pioneer Building, former OpenAI office"
+   }
+  },
+  "scenes": [
+   {
+    "from": "start",
+    "narration": "original speaker: the $500 billion promise",
+    "purpose": "Open on the promise in the speaker's own voice",
+    "subject": "The Stargate announcement",
+    "composition": "Real footage in a window over its own darkened enlargement; speaker card and subtitles below",
+    "movement": "Slow lateral track across the two layers",
+    "graphics": "Figure above the footage",
+    "transition": "cut",
+    "source": "Video: The White House (public domain), via Wikimedia Commons",
+    "scrim": 0.5,
+    "camera": [
+     {
+      "at": "start",
+      "pos": [
+       -130,
+       30,
+       2720
+      ],
+      "look": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "at": "end",
+      "pos": [
+       110,
+       -10,
+       2560
+      ],
+      "look": [
+       0,
+       0,
+       0
+      ],
+      "linear": true
+     }
+    ],
+    "items": [
+     {
+      "type": "video",
+      "asset": "stargate",
+      "w": 1900,
+      "h": 2900,
+      "cover": true,
+      "z": -600
+     },
+     {
+      "type": "rect",
+      "w": 2600,
+      "h": 3600,
+      "z": -560,
+      "color": "#06090f",
+      "opacity": 0.74
+     },
+     {
+      "type": "video",
+      "asset": "stargate",
+      "w": 1060,
+      "h": 1020,
+      "cover": true,
+      "y": 210
+     },
+     {
+      "type": "text",
+      "text": "$500 BILLION",
+      "y": 830,
+      "z": 30,
+      "size": 104,
+      "style": "plain",
+      "font": "Head",
+      "weight": 700,
+      "color": "#2dd4bf",
+      "appear": "word:billion",
+      "in": "pop"
+     }
+    ]
+   },
+   {
+    "from": "p0-0.25",
+    "narration": "p0",
+    "purpose": "Who is now backing the buyer",
+    "subject": "Nvidia and Jensen Huang",
+    "composition": "Huang in the foreground, the real headquarters behind at depth",
+    "movement": "Camera tracks right, parallax between the man and the building",
+    "graphics": "Labels fixed to the building and beside the man",
+    "transition": "dip",
+    "source": "Photos: Wikimedia Commons · Nvidia headquarters; Jensen Huang",
+    "camera": [
+     {
+      "at": "p0-0.25",
+      "pos": [
+       -230,
+       40,
+       2720
+      ],
+      "look": [
+       -60,
+       0,
+       0
+      ]
+     },
+     {
+      "at": "p0.end+0.4",
+      "pos": [
+       210,
+       -20,
+       2500
+      ],
+      "look": [
+       50,
+       0,
+       0
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "photo",
+      "asset": "hq",
+      "w": 2300,
+      "h": 2700,
+      "cover": true,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "z": -700
+     },
+     {
+      "type": "rect",
+      "w": 3000,
+      "h": 3400,
+      "z": -660,
+      "color": "#06090f",
+      "opacity": 0.22
+     },
+     {
+      "type": "text",
+      "text": "19 MONTHS LATER",
+      "x": 0,
+      "y": 760,
+      "z": -200,
+      "size": 66,
+      "style": "plate",
+      "font": "Head",
+      "weight": 700
+     },
+     {
+      "type": "text",
+      "text": "NVIDIA · sells the chips",
+      "x": -120,
+      "y": 470,
+      "z": -500,
+      "size": 46,
+      "style": "tag",
+      "font": "Body",
+      "weight": 700,
+      "fill": "#ffffff",
+      "appear": "word:sells",
+      "in": "rise"
+     },
+     {
+      "type": "photo",
+      "asset": "huang",
+      "w": 820,
+      "x": 110,
+      "y": -430,
+      "z": 180
+     },
+     {
+      "type": "text",
+      "text": "now guarantees\nOpenAI's payments",
+      "x": -190,
+      "y": -90,
+      "z": 320,
+      "size": 44,
+      "style": "plate",
+      "font": "Head",
+      "weight": 700,
+      "appear": "word:guaranteeing",
+      "in": "pop"
+     }
+    ]
+   },
+   {
+    "from": "p1-0.2",
+    "narration": "p1: In Ohio, a company called SB Energy",
+    "purpose": "Put the deal on the ground",
+    "subject": "Pike County, Ohio",
+    "composition": "Satellite map as the floor of the scene, viewed obliquely",
+    "movement": "Flight from the whole state down to the site",
+    "graphics": "Ring and names standing on the terrain",
+    "transition": "cut",
+    "source": "Sentinel-2 cloudless 2016, EOX (CC BY 4.0) · site: NVIDIA release, 17 Aug 2026",
+    "camera": [
+     {
+      "at": "p1-0.2",
+      "pos": [
+       320,
+       -1500,
+       3900
+      ],
+      "look": [
+       0,
+       500,
+       0
+      ]
+     },
+     {
+      "at": "word:lease",
+      "pos": [
+       -60,
+       -950,
+       1500
+      ],
+      "look": [
+       0,
+       60,
+       0
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "map",
+      "asset": "ohio",
+      "w": 3800,
+      "y": 760,
+      "marks": [
+       {
+        "lon": -83,
+        "lat": 39.06,
+        "ring": 120,
+        "color": "#2dd4bf",
+        "width": 16,
+        "draw_at": "p1+0.5"
+       },
+       {
+        "lon": -83,
+        "lat": 39.06,
+        "text": "PIKE COUNTY SITE",
+        "size": 54,
+        "dy": 190,
+        "z": 90,
+        "appear": "p1+0.7"
+       },
+       {
+        "lon": -83,
+        "lat": 39.98,
+        "text": "Columbus",
+        "size": 44,
+        "color": "#e5e7eb"
+       },
+       {
+        "lon": -84.51,
+        "lat": 39.12,
+        "text": "Cincinnati",
+        "size": 44,
+        "color": "#e5e7eb"
+       },
+       {
+        "lon": -83,
+        "lat": 39.06,
+        "text": "SB Energy builds and owns it",
+        "size": 46,
+        "style": "tag",
+        "fill": "#2dd4bf",
+        "dy": -200,
+        "z": 120,
+        "appear": "word:build"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": "word:lease-0.15",
+    "narration": "p1: and lease it to OpenAI for twenty years",
+    "purpose": "Show the announcement that says so",
+    "subject": "NVIDIA press release",
+    "composition": "The real page lying at an angle in a dark room",
+    "movement": "Camera travels from the page to the sentence",
+    "graphics": "Highlighter on the sentence itself",
+    "transition": "cut",
+    "source": "NVIDIA press release, 17 August 2026",
+    "bg": "#10161f",
+    "camera": [
+     {
+      "at": "word:lease-0.15",
+      "pos": [
+       -420,
+       -260,
+       2500
+      ],
+      "look": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "at": "word:twenty+0.3",
+      "focus": "page",
+      "fit": 1.2
+     }
+    ],
+    "items": [
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "pr",
+      "w": 1300,
+      "ry": 11,
+      "rz": -1.5,
+      "highlight": "lease",
+      "mark_at": "word:lease+0.2"
+     },
+     {
+      "type": "dust",
+      "z": 200
+     }
+    ]
+   },
+   {
+    "from": "p2-0.2",
+    "narration": "p2",
+    "purpose": "Show who owes what to whom",
+    "subject": "Nvidia, OpenAI, SB Energy",
+    "composition": "Three real places standing on one floor, money moving between them",
+    "movement": "Camera arcs around the triangle",
+    "graphics": "Flows drawn between the objects, figure in the middle",
+    "transition": "dip",
+    "source": "Amount: Nvidia 10-Q as reported by 24/7 Wall St. · terms: NVIDIA, 17 Aug 2026",
+    "status": "a ceiling, not a payment",
+    "bg": "#0b1119",
+    "camera": [
+     {
+      "at": "p2-0.2",
+      "pos": [
+       -760,
+       120,
+       3050
+      ],
+      "look": [
+       0,
+       -20,
+       0
+      ]
+     },
+     {
+      "at": "p2.end+0.3",
+      "pos": [
+       520,
+       -80,
+       2820
+      ],
+      "look": [
+       0,
+       -40,
+       0
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "photo",
+      "asset": "hq",
+      "w": 460,
+      "h": 330,
+      "cover": true,
+      "frame": 12,
+      "shadow": true,
+      "x": -300,
+      "y": 420,
+      "z": -320
+     },
+     {
+      "type": "text",
+      "text": "NVIDIA",
+      "x": -300,
+      "y": 205,
+      "z": -300,
+      "size": 40,
+      "style": "tag",
+      "font": "Body",
+      "weight": 700,
+      "fill": "#ffffff",
+      "color": "#111827",
+      "in": "rise"
+     },
+     {
+      "type": "photo",
+      "asset": "openai",
+      "w": 460,
+      "h": 330,
+      "cover": true,
+      "frame": 12,
+      "shadow": true,
+      "x": 300,
+      "y": 420,
+      "z": -320
+     },
+     {
+      "type": "text",
+      "text": "OPENAI",
+      "x": 300,
+      "y": 205,
+      "z": -300,
+      "size": 40,
+      "style": "tag",
+      "font": "Body",
+      "weight": 700,
+      "fill": "#ffffff",
+      "color": "#111827",
+      "in": "rise"
+     },
+     {
+      "type": "photo",
+      "asset": "hall",
+      "w": 460,
+      "h": 330,
+      "cover": true,
+      "frame": 12,
+      "shadow": true,
+      "x": 0,
+      "y": -330,
+      "z": 220
+     },
+     {
+      "type": "text",
+      "text": "SB ENERGY CAMPUS",
+      "x": 0,
+      "y": -545,
+      "z": 240,
+      "size": 40,
+      "style": "tag",
+      "font": "Body",
+      "weight": 700,
+      "fill": "#ffffff",
+      "color": "#111827",
+      "in": "rise"
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -340,
+        160,
+        -300
+       ],
+       [
+        -390,
+        -90,
+        -60
+       ],
+       [
+        -200,
+        -260,
+        200
+       ]
+      ],
+      "color": "#2dd4bf",
+      "width": 14,
+      "pulses": 6,
+      "draw_at": "word:backs"
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        340,
+        160,
+        -300
+       ],
+       [
+        390,
+        -90,
+        -60
+       ],
+       [
+        200,
+        -260,
+        200
+       ]
+      ],
+      "color": "#f8fafc",
+      "width": 8,
+      "pulses": 4,
+      "draw_at": "word:rent"
+     },
+     {
+      "type": "text",
+      "text": "guarantees",
+      "x": -330,
+      "y": -40,
+      "z": 40,
+      "size": 38,
+      "style": "plain",
+      "font": "Body",
+      "weight": 700,
+      "color": "#2dd4bf",
+      "appear": "word:backs"
+     },
+     {
+      "type": "text",
+      "text": "rent",
+      "x": 340,
+      "y": -40,
+      "z": 40,
+      "size": 38,
+      "style": "plain",
+      "font": "Body",
+      "weight": 700,
+      "appear": "word:rent"
+     },
+     {
+      "type": "count",
+      "to": 105,
+      "prefix": "$",
+      "suffix": "B",
+      "y": 60,
+      "z": 120,
+      "size": 150,
+      "style": "plain",
+      "font": "Head",
+      "weight": 700,
+      "color": "#2dd4bf",
+      "count_at": "word:hundred-0.2",
+      "appear": "word:hundred-0.2",
+      "in": "pop"
+     }
+    ]
+   },
+   {
+    "from": "p3-0.2",
+    "narration": "p3",
+    "purpose": "The chief executive's own written answer",
+    "subject": "Huang's post",
+    "composition": "Huang stands in front of the page he wrote",
+    "movement": "Camera pushes across the page to the sentence, the man passing in the foreground",
+    "graphics": "Highlighter on the sentence",
+    "transition": "cut",
+    "source": "NVIDIA blog by Jensen Huang, 17 August 2026",
+    "bg": "#10161f",
+    "camera": [
+     {
+      "at": "p3-0.2",
+      "pos": [
+       380,
+       120,
+       2300
+      ],
+      "look": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "at": "p3.end",
+      "focus": "page",
+      "fit": 1.35
+     }
+    ],
+    "items": [
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "blog",
+      "w": 1150,
+      "ry": -9,
+      "highlight": "pay",
+      "mark_at": "word:pay-0.2",
+      "mark_dur": 0.7
+     },
+     {
+      "type": "photo",
+      "asset": "huang2",
+      "w": 380,
+      "by": "page",
+      "x": 230,
+      "y": -430,
+      "z": 260
+     }
+    ]
+   },
+   {
+    "from": "p4-0.2",
+    "narration": "p4",
+    "purpose": "The finance chief's warning, in the record",
+    "subject": "Earnings call transcript",
+    "composition": "The transcript page, angled, with the speaker named beside the passage",
+    "movement": "Camera travels down the page to the passage and drifts along it",
+    "graphics": "Highlighter and name card on the page",
+    "transition": "cut",
+    "source": "NVIDIA Q2 FY2027 earnings call transcript, 26 August 2026",
+    "bg": "#10161f",
+    "camera": [
+     {
+      "at": "p4-0.2",
+      "pos": [
+       -330,
+       420,
+       2600
+      ],
+      "look": [
+       0,
+       120,
+       0
+      ]
+     },
+     {
+      "at": "word:faster",
+      "focus": "page",
+      "fit": 1.12,
+      "dx": -70
+     },
+     {
+      "at": "p4.end+0.3",
+      "focus": "page",
+      "fit": 1.05,
+      "dx": 90
+     }
+    ],
+    "items": [
+     {
+      "type": "doc",
+      "id": "page",
+      "asset": "call",
+      "w": 1250,
+      "ry": 8,
+      "highlight": "labs",
+      "mark_at": "word:growing-0.2",
+      "mark_dur": 2.2
+     },
+     {
+      "type": "text",
+      "text": "COLETTE KRESS\nCFO, Nvidia",
+      "by": "page",
+      "y": 190,
+      "z": 60,
+      "size": 40,
+      "style": "tag",
+      "font": "Body",
+      "weight": 700,
+      "appear": "word:finance"
+     }
+    ]
+   },
+   {
+    "from": "p5-0.2",
+    "narration": "p5",
+    "purpose": "Leave the question open",
+    "subject": "A data hall",
+    "composition": "The hall fills the frame, the question stands inside the aisle",
+    "movement": "Camera slides sideways and in, the words at a nearer depth than the hall",
+    "graphics": "The question",
+    "transition": "dip",
+    "source": "Illustrative data hall, not the Ohio site · Wikimedia Commons",
+    "camera": [
+     {
+      "at": "p5-0.2",
+      "pos": [
+       -220,
+       0,
+       2760
+      ],
+      "look": [
+       -40,
+       0,
+       0
+      ]
+     },
+     {
+      "at": "end",
+      "pos": [
+       180,
+       30,
+       2380
+      ],
+      "look": [
+       30,
+       0,
+       0
+      ]
+     }
+    ],
+    "items": [
+     {
+      "type": "photo",
+      "asset": "hall",
+      "w": 2300,
+      "h": 2800,
+      "cover": true,
+      "z": -700
+     },
+     {
+      "type": "rect",
+      "w": 3200,
+      "h": 3600,
+      "z": -650,
+      "color": "#06090f",
+      "opacity": 0.4
+     },
+     {
+      "type": "text",
+      "text": "A customer,",
+      "y": 150,
+      "z": 0,
+      "size": 110,
+      "style": "plain",
+      "font": "Head",
+      "weight": 700,
+      "appear": "word:customer",
+      "in": "rise"
+     },
+     {
+      "type": "text",
+      "text": "or a loan?",
+      "y": -20,
+      "z": 120,
+      "size": 110,
+      "style": "plain",
+      "font": "Head",
+      "weight": 700,
+      "color": "#2dd4bf",
+      "appear": "word:loan",
+      "in": "pop"
+     },
+     {
+      "type": "dust",
+      "z": 300
+     }
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -16,
+  "bed_db_under_voice": 13,
+  "duck_db": 3,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_DOC_PASSING.mp3",
+    "offset": 20,
+    "credit": "On the Passing of Time, Kevin MacLeod, CC BY 3.0"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "p0-0.2",
+    "synth": "impact",
+    "gain_db": -8,
+    "why": "cut from the promise to the backer"
+   },
+   {
+    "at": "p1-0.3",
+    "synth": "whoosh",
+    "gain_db": -10,
+    "why": "the flight down to Ohio"
+   },
+   {
+    "at": "word:lease+0.2",
+    "synth": "tick",
+    "gain_db": -8,
+    "why": "highlighter starts on the sentence"
+   },
+   {
+    "at": "word:backs",
+    "synth": "riser",
+    "gain_db": -14,
+    "why": "money starts to move"
+   },
+   {
+    "at": "word:hundred+0.6",
+    "synth": "impact",
+    "gain_db": -6,
+    "why": "the figure lands"
+   },
+   {
+    "at": "word:pay",
+    "synth": "tick",
+    "gain_db": -8,
+    "why": "highlighter on his sentence"
+   },
+   {
+    "at": "p4-0.3",
+    "synth": "whoosh",
+    "gain_db": -12,
+    "why": "move to the transcript"
+   },
+   {
+    "at": "word:loan",
+    "synth": "boom",
+    "gain_db": -10,
+    "why": "the question"
+   }
+  ]
+ },
+ "thumbnail": {
+  "frame": "word:hundred+1.2"
+ }
+}

@@ -219,8 +219,29 @@ def main():
     for n, x in enumerate(sorted(v.get("inserts", []), key=lambda x: x["after_paragraph"])):
         import clips as K
         mp4 = out / f"insert{n}.mp4"
-        rec = K.fetch(x["title"], mp4, x.get("in", 0), x.get("out"))
+        if "url" in x:   # an official recording (video or audio only) with its licence stated in the job
+            if not (x.get("licence") and x.get("source_url")):
+                raise SystemExit("an insert fetched by url needs licence and source_url")
+            raw = out / f"insert{n}.src"
+            raw.write_bytes(K.get(x["url"]))
+            C.run(["ffmpeg", "-v", "error", "-y", "-ss", str(x.get("in", 0)), *(["-to", str(x["out"])] if x.get("out") else []), "-i", str(raw), "-c:a", "aac", "-b:a", "192k", "-vn", str(mp4)])
+            raw.unlink()
+            rec = {"title": x.get("title", x["url"]), "source_url": x["source_url"], "licence": x["licence"]}
+        else:
+            rec = K.fetch(x["title"], mp4, x.get("in", 0), x.get("out"))
         data = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vn", "-af", "loudnorm=I=-18:TP=-2:LRA=11", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-"], check=True, capture_output=True).stdout
+        # subtitles carry what the speaker actually said: aligned to "text" when given (and checked), else transcribed
+        heard_f = out / f"insert{n}.wav"
+        C.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-vn", "-ar", "16000", "-ac", "1", str(heard_f)])
+        if x.get("text"):
+            said, matched, total = G.align(str(heard_f), x["text"])
+            if matched / max(total, 1) < 0.7:
+                raise SystemExit(f"insert {n}: the subtitle text does not match the recording ({matched}/{total} words)")
+        else:
+            from faster_whisper import WhisperModel
+            segs, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(str(heard_f), language="en", word_timestamps=True)
+            said = [{"text": w.word.strip(), "start": w.start, "end": w.end} for sg in segs for w in sg.words]
+        heard_f.unlink()
         i, added = x["after_paragraph"], sum(d for _, d in shift)
         cut = 0.0 if i < 0 else (tp[i]["end"] + (tp[i + 1]["start"] if i + 1 < len(tp) else tp[i]["end"] + 0.4)) / 2 + added
         pre, post = (0.0, 0.35) if i < 0 else (0.25, 0.35)
@@ -229,9 +250,10 @@ def main():
         pcm[at:at] = block
         dur = len(block) / 2 / SR
         shift.append((cut - added, dur))
-        inserts.append({"start": round(cut + pre, 3), "end": round(cut + pre + len(data) / 2 / SR, 3), "after_paragraph": i, "label": x.get("label", ""), **rec})
+        inserts.append({"words": [{"text": w["text"], "start": round(w["start"] + cut + pre, 3), "end": round(w["end"] + cut + pre, 3)} for w in said], "start": round(cut + pre, 3), "end": round(cut + pre + len(data) / 2 / SR, 3), "after_paragraph": i, "label": x.get("label", ""), **rec})
         mp4.unlink()
-        pathlib.Path(str(mp4) + ".raw" + pathlib.Path(x["title"]).suffix).unlink(missing_ok=True)
+        for junk in out.glob(f"insert{n}.mp4.raw*"):
+            junk.unlink()
     moved = lambda s: round(s + sum(d for c, d in shift if s >= c), 3)
     for group in (words, sentences, tp):
         for w in group:

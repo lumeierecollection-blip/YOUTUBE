@@ -1,0 +1,18 @@
+name: lf-docu-ai-tested
+# Representative documentary sample. Renders an artifact only; uploads nothing to YouTube.
+on:
+  push:
+    branches: [docu/visual-v1]
+    paths: ['longform/shared/docu/ai-tested/run.json', '.github/workflows/lf-docu-ai-tested.yml']
+permissions: { contents: read, actions: read }
+concurrency: { group: lf-docu-ai-tested, cancel-in-progress: false }
+jobs:
+  sample:
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@docu/visual-v1
+    secrets: inherit
+    with:
+      job: longform/shared/docu/ai-tested/job.json
+      sparse: longform/shared/docu
+      mode: full
+      test: true
+      max_parallel: 2
