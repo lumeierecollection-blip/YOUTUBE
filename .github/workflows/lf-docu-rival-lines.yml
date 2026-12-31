@@ -34,6 +34,9 @@ jobs:
                   if P.get(e["playerId"])=="H. Kane":
                       print("GOAL",lab[e["matchId"]],e["matchPeriod"],round(e["eventSec"]/60,1),e["subEventName"],e["positions"],sorted(tags(e)),e["id"])
                       for b in order[i-5:i]: print("   before",P.get(b["playerId"]),b["eventName"],b["subEventName"],b["positions"])
+          for i,e in enumerate(order):
+              if P.get(e["playerId"])=="H. Kane" and e["eventName"]=="Shot" and 101 not in tags(e) and any(o in lab[e["matchId"]][0] for o in ("Sweden","Croatia","Belgium")):
+                  print("MISS",lab[e["matchId"]],e["matchPeriod"],round(e["eventSec"]/60,1),e["positions"][0],sorted(tags(e)))
           print("TOP",goals.most_common(8))
           print("ENGLAND",[v for v in lab.values() if "England" in v[0]])
           for t in ["File:Harry Kane 2018.jpg","File:Harry Kane 2018-07-03 1.jpg"]:
