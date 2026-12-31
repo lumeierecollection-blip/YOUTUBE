@@ -62,6 +62,9 @@ jobs:
           CH05_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
           CH05_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
           CH05_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
+          CH06_ID: ${{ secrets.DOPAMINE_LOOP_ID }}
+          CH06_SECRET: ${{ secrets.DOPAMINE_LOOP_SECRET }}
+          CH06_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH }}
         run: |
           R="${{ steps.req.outputs.file }}"
           S=$(jq -r .slot "$R"); S=$(printf '%02d' "$S")
