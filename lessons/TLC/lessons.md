@@ -1,6 +1,6 @@
 # Current lessons: The Last Clause
 
-Updated 2026-12-31. Compared 2 published Short(s). Confidence: low (two retention curves).
+Updated 2026-12-31. Listed 2 published Short(s), compared 2 (three days or older). Confidence: low (two retention curves).
 Read this before picking a topic or writing. These are comparisons between this channel's own videos, not predictions.
 
 Shared drop-off point: opening (first 3 s).
