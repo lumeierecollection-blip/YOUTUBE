@@ -91,7 +91,7 @@ def strip(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
 
 
-def info(titles=None, search=None, width=2400, limit=10):
+def info(titles=None, search=None, width=1920, limit=10):
     p = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": width}
     if titles:
         p["titles"] = "|".join(titles)
@@ -245,7 +245,7 @@ def prepare():
     pinned = json.loads((HERE / "assets-pinned.json").read_text(encoding="utf-8"))
     imgs, manifest = {}, []
     for key, title in pinned.items():
-        x = info(titles=[title], width=2400)[0]
+        x = info(titles=[title], width=1920)[0]
         if not OK_LIC.match(x["licence"] or ""):
             raise SystemExit(f"licence not allowed for {title}: {x['licence']}")
         raw = get(x["url"]).content
@@ -257,7 +257,7 @@ def prepare():
                          "attribution": f"{x['title'][5:]} by {x['creator']}, {x['licence']}, via Wikimedia Commons",
                          "used_in": ["film"], "sha256": hashlib.sha256(raw).hexdigest()})
         print("image", key, im.size, x["licence"])
-        time.sleep(1.5)
+        time.sleep(4)
     docs = captures(build / "doc")
     for k, d in docs.items():
         im = Image.open(build / d["file"])
