@@ -1,0 +1,19 @@
+name: lf-dopamine-loop-scout
+on:
+  push:
+    branches: [longform/dopamine-loop]
+    paths: ['production/LF-DL-20261231/scout/**', '.github/workflows/lf-dopamine-loop-scout.yml']
+permissions:
+  contents: read
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "production/LF-DL-20261231/scout" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow && python production/LF-DL-20261231/scout/scout.py
+      - uses: actions/upload-artifact@v4
+        with: { name: lf-dl-scout, path: scout-out, retention-days: 3 }
