@@ -1,7 +1,7 @@
 """Cut-outs, street plates and film frames on the runner. build.py ASSETS OUT
 Boxes are in the pixels of the 1200-px look copies (longest side 1200), so they were chosen by eye on those."""
 import sys,json,pathlib,subprocess
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageChops,ImageFilter
 from rembg import remove,new_session
 Image.MAX_IMAGE_PIXELS=None
 A=pathlib.Path(sys.argv[1]);O=pathlib.Path(sys.argv[2]);(O/'film').mkdir(parents=True,exist_ok=True)
@@ -12,13 +12,17 @@ def crop(n,b):
     im,s=load(n);return im.crop(tuple(round(v*s) for v in b))
 for name,(src,box) in C['plates'].items():
     im=crop(src,box);im.thumbnail((4096,4096),Image.LANCZOS);im.save(O/(name+'.jpg'),quality=92)
-ses=new_session('isnet-general-use')
+ses=new_session('isnet-general-use');human=new_session('u2net_human_seg')
 for name,(src,box) in C['cuts'].items():
     im=crop(src,box)
     if max(im.size)<900: k=900/max(im.size);im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS)
     im.thumbnail((1600,1600),Image.LANCZOS)
     c=remove(im,session=ses,post_process_mask=True).convert('RGBA')
-    a=c.getchannel('A').point(lambda v:0 if v<40 else v);
+    a=c.getchannel('A')
+    if name.startswith('m_'):                     # the general model drops pale necks and heads against the bright road; add the person model
+        a=ImageChops.lighter(c.getchannel('A'),remove(im,session=human).convert('RGBA').getchannel('A').point(lambda v:255 if v>60 else 0))
+        a=a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5));c=im.convert('RGBA')
+    a=a.point(lambda v:0 if v<40 else v);
     if name in C.get('solid',[]):                                     # studio-white gaps inside a car or coat stay part of the object
         m=a.point(lambda v:255 if v>=128 else 0);k=Image.new('L',(m.width+2,m.height+2),0);k.paste(m,(1,1));ImageDraw.floodfill(k,(0,0),128)
         a.paste(255,(0,0),k.crop((1,1,m.width+1,m.height+1)).point(lambda v:255 if v==0 else 0))

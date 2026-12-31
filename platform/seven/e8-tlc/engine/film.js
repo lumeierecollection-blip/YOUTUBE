@@ -27,7 +27,7 @@ function paperTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c
 function grainFill(x,w,h,base){x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<w*h/160;i++){x.fillStyle=`rgba(60,45,25,${.02+rnd()*.05})`;x.fillRect(rnd()*w,rnd()*h,1+rnd()*3,1)}}
 // ---------- scene 1: State Street, Chicago (c.1910), the film as a screen in the road
 const Z1=-32;let S1={},S2={},S3={};
-function buildS1(){const s=new T.Scene();s.background=new T.Color('#e6dfce');scenes.s1=s;const st=CFG.state;
+function buildS1(){const s=new T.Scene();s.background=new T.Color('#eee5d3');scenes.s1=s;const st=CFG.state;
   S1.st=photoStreet(P.state,st.cam,st.box,{con:1.15,bri:.04,fog:'#d9d0bf',fd:[45,260],road:.55});s.add(S1.st);
   S1.scr=screen();S1.scr.position.z=Z1;s.add(S1.scr);
   S1.folk=CFG.crowd1.map(c=>{const g=cutout(P[c.n],c.h);g.position.set(c.x,0,c.z);g.c=c;if(c.flip)g.scale.x=-1;s.add(g);return g});
@@ -96,8 +96,8 @@ function buildS3(){const s=new T.Scene();s.background=new T.Color('#cfc6b5');sce
   S3.bars=[];const B=c.bars;const bm=new T.MeshBasicMaterial({color:'#f1e8d6'});for(let i=0;i<B.n;i++){const m=new T.Mesh(new T.PlaneGeometry(B.w,B.d),bm.clone());m.rotation.x=-Math.PI/2;m.position.set(B.x+(i-(B.n-1)/2)*B.gap,.04,B.z);m.renderOrder=-6;s.add(m);S3.bars.push(m)}
   S3.folk=[];const names=CFG.walkers;for(let i=0;i<46;i++){const n=names[i%names.length],g=cutout(P[n],1.62+rnd()*.24);const side=rnd()<.5?-1:1;const x0=(rnd()-.5)*15,z0=B.z-7+rnd()*15;g.a={x0,z0,side,x1:B.x+side*(B.kerb+rnd()*2.6),d:rnd()*.35+Math.abs(z0-B.z)*.012,p:rnd()*6};if(rnd()<.5)g.scale.x=-1;s.add(g);S3.folk.push(g)}
   S3.cars=c.cars.map(k=>{const g=cutout(P[k.n],k.h);if(k.flip)g.scale.x=-1;g.k=k;s.add(g);return g});
-  S3.p1=board(P.poster,6.2,{lift:1.3});S3.p1.position.set(-5.6,0,-35);S3.p1.rotation.y=.3;s.add(S3.p1);
-  S3.p2=board(P.cartoon,8.2,{lift:1.5});S3.p2.position.set(6.2,0,-44);S3.p2.rotation.y=-.28;s.add(S3.p2);
+  S3.p1=board(P.poster,6.2,{lift:1.3});S3.p1.position.set(-4.5,0,-35);S3.p1.rotation.y=.3;s.add(S3.p1);
+  S3.p2=board(P.cartoon,7,{lift:1.5});S3.p2.position.set(4.9,0,-44);S3.p2.rotation.y=-.28;s.add(S3.p2);
   S3.scr=screen();S3.scr.position.z=Z3;s.add(S3.scr);}
 function posS3(t){const B=CFG.la.bars;S3.bars.forEach((m,i)=>{const mid=(B.n-1)/2|0,o=Math.abs(i-mid)*2-(i>mid?1:0),a=K.by+.05+o*.11;const k=i===mid?1:eo(seg(t,a,a+.13));m.visible=k>0;m.scale.set(1,Math.max(k,.001),1);m.position.y=.04+(1-k)*1.2;m.material.color.set(k<1?'#ffffff':'#f1e8d6')});
   const t0=K.law-.12;for(const g of S3.folk){const a=g.a,k=eo(seg(t,t0+a.d,t0+a.d+.55));g.position.x=lerp(a.x0+Math.sin(a.p)*.5*(t-K.by)*(1-k),a.x1,k);g.position.z=a.z0+Math.cos(a.p)*.5*(t-K.by)*(1-k);const mv=k>0&&k<1;g.rotation.z=mv?-a.side*.2*Math.sin(k*Math.PI):Math.sin(t*4+a.p)*.018;g.position.y=mv?Math.abs(Math.sin(k*9))*.12:0;}
