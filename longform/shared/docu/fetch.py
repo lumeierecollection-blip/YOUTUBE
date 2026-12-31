@@ -52,7 +52,7 @@ def get(url, timeout=600):
 
 
 def clean(s):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(s or ""))).strip()
 
 
 def commons(title, width):
