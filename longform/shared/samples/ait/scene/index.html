@@ -24,7 +24,7 @@ function photo(im, a, b, u, dim = 0) {
   return (px, py) => [(px * im.width - x) * s, (py * im.height - y) * s];   // picture point -> screen point
 }
 const shade = (y0, y1, a) => { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, "rgba(4,7,11,0)"); gr.addColorStop(1, `rgba(4,7,11,${a})`); g.fillStyle = gr; g.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
-function text(s, x, y, size, color = "#fff", weight = 700, align = "left") { g.font = `${weight} ${size}px ${SANS}`; g.textAlign = align; g.fillStyle = color; g.shadowColor = "rgba(0,0,0,.65)"; g.shadowBlur = 18; g.fillText(s, x, y); g.shadowBlur = 0; }
+function text(s, x, y, size, color = "#fff", weight = 700, align = "left") { g.font = `${weight} ${size}px ${SANS}`; g.textAlign = align; g.fillStyle = color; g.fillStyle = "rgba(0,0,0,.6)"; g.fillText(s, x + 2, y + 3); g.fillStyle = color; g.fillText(s, x, y); }
 const source = (s) => text(s, 56, 1840, 27, "rgba(255,255,255,.78)", 500);
 function pin(pt, label, sub, u, right = true) {   // a label tied to a place in the photograph
   const e = ease(u); if (e <= 0) return; const [x, y] = pt, ex = x + (right ? 90 : -90) * e, ey = y - 170 * e;
@@ -64,7 +64,7 @@ async function draw(t) {
   g.fillStyle = "#07090d"; g.fillRect(0, 0, W, H);
   if (i <= 1) {                                     // the announcement: the room fills the frame, the speaker speaks
     const f = await clipFrame(i === 0 ? 1 + t * 30 : (t - IN.start) * 30 + 1);
-    g.save(); g.filter = "blur(38px) brightness(.42)"; g.drawImage(f, 380, 0, 320, 608, -40, -40, W + 80, H + 80); g.restore();
+    const n = clamp(Math.round(i === 0 ? 1 + t * 30 : (t - IN.start) * 30 + 1), 1, M.clip_frames); g.drawImage(await loadImage(`../build/bg/${String(n).padStart(4, "0")}.jpg`), 0, 0, W, H);
     const z = lerp(1.0, 1.1, i === 0 ? u * 0.3 : u), w = W * z, h = 608 * z;
     g.drawImage(f, (W - w) / 2, 640 - (h - 608) / 2, w, h);
     text("THE WHITE HOUSE", 56, 230, 34, "#35d0ba", 800); text("21 January 2025", 56, 290, 52);
@@ -85,7 +85,7 @@ async function draw(t) {
     source("NVIDIA release and blog, 17 August 2026. Photo: Wikimedia Commons");
   } else if (i === 4) {                             // the sentence, in the post where he wrote it
     page_("blog", "OpenAI will pay the lease", u, 1.0, 2.1);
-    if (img.huang) { const x = lerp(-420, 56, ease(span(u, 0.1, 0.35))); g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 40; g.fillStyle = "#fff"; g.fillRect(x - 12, 1208, 364, 424); g.shadowBlur = 0; const im = img.huang, s = Math.max(340 / im.width, 400 / im.height); g.beginPath(); g.rect(x, 1220, 340, 400); g.clip(); g.drawImage(im, x - (im.width * s - 340) / 2, 1220, im.width * s, im.height * s); g.restore(); text("Jensen Huang, Nvidia", 420, 1600, 34, "#fff", 700); }
+    if (img.huang) { const x = lerp(-420, 56, ease(span(u, 0.1, 0.35))); g.save(); g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(x, 1222, 364, 424); g.fillStyle = "#fff"; g.fillRect(x - 12, 1208, 364, 424); const im = img.huang, s = Math.max(340 / im.width, 400 / im.height); g.beginPath(); g.rect(x, 1220, 340, 400); g.clip(); g.drawImage(im, x - (im.width * s - 340) / 2, 1220, im.width * s, im.height * s); g.restore(); text("Jensen Huang, Nvidia", 420, 1600, 34, "#fff", 700); }
     source("NVIDIA blog by Jensen Huang, 17 August 2026");
   } else if (i === 5) {                             // the finance chief, in the call transcript
     page_("call_labs", "are growing faster than", u, 1.0, 2.0);
