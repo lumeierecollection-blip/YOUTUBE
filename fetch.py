@@ -10,7 +10,9 @@ def get(u, tries=5):
 def api(base, **p): time.sleep(3); return json.loads(get(base + "?" + urllib.parse.urlencode(p)))
 os.makedirs("public", exist_ok=True); os.makedirs("build", exist_ok=True); credits = {}
 for key, spec in cfg["assets"].items():
-    if "openverse" in spec:
+    if "url" in spec:
+        url = spec["url"]; credits[key] = spec["credit"]
+    elif "openverse" in spec:
         q, page = spec["openverse"]
         res = api("https://api.openverse.org/v1/images/", q=q, license="cc0,by,pdm", page_size=10)["results"]
         r = (res[page] if page < len(res) else None) if isinstance(page, int) else next((x for x in res if x["foreign_landing_url"] == page), None)

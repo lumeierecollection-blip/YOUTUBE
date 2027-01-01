@@ -85,22 +85,31 @@
   "first": 2,
   "assets": {
    "laptop": {
-    "openverse": [
-     "laptop dark room night",
-     "https://www.flickr.com/photos/26519208@N04/2498157861"
-    ]
+    "url": "https://live.staticflickr.com/2078/2498157861_9b347405b0_b.jpg",
+    "credit": {
+     "title": "Hacking",
+     "license": "by",
+     "author": "Johan.V.",
+     "page": "https://www.flickr.com/photos/26519208@N04/2498157861"
+    }
    },
    "scanner": {
-    "openverse": [
-     "MRI scanner",
-     "https://www.flickr.com/photos/103189636@N05/24848988506"
-    ]
+    "url": "https://live.staticflickr.com/1707/24848988506_39ea80f567_b.jpg",
+    "credit": {
+     "title": "MRI Scanner",
+     "license": "by",
+     "author": "Joyce Kaes",
+     "page": "https://www.flickr.com/photos/103189636@N05/24848988506"
+    }
    },
    "mri": {
-    "openverse": [
-     "brain MRI sagittal",
-     "https://commons.wikimedia.org/w/index.php?curid=2719261"
-    ],
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Sagittal_MRI_scan_of_brain_of_patient_with_Chiari_malformation.jpg",
+    "credit": {
+     "title": "Sagittal MRI scan of brain of patient with Chiari malformation",
+     "license": "by",
+     "author": "Raymond F Sekula Jr, Peter J Jannetta, Kenneth F Casey, Edward M Marchan, L Kathleen Sekula and Christine S McCrady",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=2719261"
+    },
     "crop": [
      0,
      0,
@@ -244,19 +253,25 @@
   ],
   "assets": {
    "alone": {
-    "openverse": [
-     "woman sitting alone by window",
-     0
-    ]
+    "url": "https://live.staticflickr.com/8204/8192128105_462cc2884a_b.jpg",
+    "credit": {
+     "title": "hospital-sitting-lonely.jpg",
+     "license": "by",
+     "author": "r.nial.bradshaw",
+     "page": "https://www.flickr.com/photos/33227787@N05/8192128105"
+    }
    },
    "friends": {
     "commons": "DSC 7089 Three friends laugh and toast over drinks during a lively evening dinner at a cozy plant-filled restaurant.jpg"
    },
    "scanner": {
-    "openverse": [
-     "MRI scanner",
-     "https://www.flickr.com/photos/103189636@N05/24848988506"
-    ]
+    "url": "https://live.staticflickr.com/1707/24848988506_39ea80f567_b.jpg",
+    "credit": {
+     "title": "MRI Scanner",
+     "license": "by",
+     "author": "Joyce Kaes",
+     "page": "https://www.flickr.com/photos/103189636@N05/24848988506"
+    }
    }
   },
   "cut": [],
@@ -292,10 +307,13 @@
     "wiki": "Offset printing"
    },
    "comics": {
-    "openverse": [
-     "comic book shop shelves",
-     0
-    ]
+    "url": "https://live.staticflickr.com/4061/4385119699_82464de12f_b.jpg",
+    "credit": {
+     "title": "Comic Books Baskets",
+     "license": "by",
+     "author": "Enokson",
+     "page": "https://www.flickr.com/photos/47823583@N03/4385119699"
+    }
    }
   },
   "cut": [
