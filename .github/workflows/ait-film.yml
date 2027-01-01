@@ -5,35 +5,80 @@ on:
 permissions:
   contents: read
 jobs:
-  stills:
+  voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: daily/e8-system, path: lib, sparse-checkout: src/utils }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper "av==15.1.0"
+      - run: |
+          mkdir -p build
+          for i in 1 2 3 4; do
+            python lib/src/utils/tts_gemini.py --voice Puck --style "Read as a sharp, confident tech reporter: energetic, lively varied pitch, punch the first word, brisk pace:" \
+              --file shorts/ai-tested/narration.txt --mp3 build/voice.mp3 --srt build/voice.srt --words build/words.json && break
+            sleep 45
+          done
+          test -s build/words.json
+        env:
+          TTS_PAUSE_TRIM: "0.25"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: build, retention-days: 14 }
+  film:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     defaults:
       run: { working-directory: shorts/ai-tested }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: daily/e8-system, path: lib, sparse-checkout: platform/longform/v2/audio }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: shorts/ai-tested/build }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq poppler-utils imagemagick >/dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg poppler-utils imagemagick >/dev/null
           pip install -q "rembg[cpu]"
           npm install --silent --no-audit --no-fund
           npx playwright install --with-deps chromium >/dev/null
-      - run: node assets.mjs && python cutout.py && node shots.mjs
+      - run: node assets.mjs && python cutout.py && node shots.mjs && node mix.mjs ../../lib
       - run: |
           mkdir -p out/stills
           node stills.mjs
           montage -label '%t' -pointsize 18 -tile 6x -geometry 360x640+8+8 -background '#222' -fill white out/stills/*.jpg out/sheet.jpg
       - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ait-stills
-          path: |
-            shorts/ai-tested/out
-            shorts/ai-tested/public/credits.json
-            shorts/ai-tested/public/rects.json
-            shorts/ai-tested/public/shot_*.png
-            shorts/ai-tested/public/*.png
-          retention-days: 14
+        with: { name: ait-stills, path: "shorts/ai-tested/out\nshorts/ai-tested/public", retention-days: 14 }
+      - run: npx remotion render src/index.jsx AITested out/ai-tested.mp4 --crf=19 --log=error
+      - uses: actions/upload-artifact@v4
+        with: { name: ait-film, path: shorts/ai-tested/out/ai-tested.mp4, retention-days: 30 }
+  score:
+    needs: film
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ait-film, path: film }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q opencv-python-headless librosa faster-whisper "av==15.1.0" pydantic python-dotenv
+          git clone -q https://github.com/aarchi4/HOOks.git "$RUNNER_TEMP/hooks"
+          git -C "$RUNNER_TEMP/hooks" checkout -q 088e0ccd5a2526fd022d6626695f344435c59451
+          python shorts/ai-tested/score.py "$RUNNER_TEMP/hooks/RGIT/backend" film/ai-tested.mp4 "$RUNNER_TEMP/score"
+          cp "$RUNNER_TEMP/score/score.json" score.json
+      - uses: actions/upload-artifact@v4
+        with: { name: ait-score, path: score.json, retention-days: 30 }

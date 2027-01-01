@@ -14,7 +14,7 @@ const pages = {
 };
 const b = await chromium.launch();
 for (const [k, url] of Object.entries(pages)) {
-  const p = await b.newPage({viewport: {width: 540, height: 960}, deviceScaleFactor: 2, colorScheme: 'light'});
+  const p = await b.newPage({viewport: {width: k === 'code' ? 1000 : 540, height: 960}, deviceScaleFactor: 2, colorScheme: 'light'});
   const r = await p.goto(url, {waitUntil: 'domcontentloaded', timeout: 60000});
   await sleep(6000);
   if (r.status() !== 200) throw new Error(k + ' ' + r.status());

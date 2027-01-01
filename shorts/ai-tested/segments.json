@@ -1,0 +1,22 @@
+[
+ {"scene": "hook", "say": "Wait. What number from one to a hundred will your AI pick? I can guess it.",
+  "caps": [["Wait.", 1], ["What number from", 3], ["1 to 100", 4], ["will your AI pick?", 4], ["I can guess it.", 4]]},
+ {"scene": "four", "say": "Forty two. Forty seven. Fifty seven. Or seventy three.",
+  "caps": [["42.", 2], ["47.", 2], ["57.", 2], ["Or 73.", 3]]},
+ {"scene": "test", "say": "I asked three models the same question, again and again.",
+  "caps": [["I asked 3 models", 4], ["the same question,", 3], ["again and again.", 3]]},
+ {"scene": "wall", "say": "One hundred and eighty one answers. Not one was anything else.",
+  "caps": [["181 answers.", 6], ["Not one was", 3], ["anything else.", 2]]},
+ {"scene": "google", "say": "Google's Flash Lite said forty two, seventy eight times in a hundred.",
+  "caps": [["Google's Flash-Lite", 3], ["said 42,", 3], ["78 times", 3], ["in 100.", 3]]},
+ {"scene": "openai", "say": "OpenAI's open model liked seventy three.",
+  "caps": [["OpenAI's open model", 3], ["liked 73.", 3]]},
+ {"scene": "study", "say": "A twenty twenty five study saw GPT four o mini favour the same four.",
+  "caps": [["A 2025 study saw", 6], ["GPT-4o mini", 4], ["favour the same four.", 4]]},
+ {"scene": "why", "say": "Likely because they learned from our writing, and we made forty two famous.",
+  "caps": [["Likely because", 2], ["they learned from", 3], ["our writing,", 2], ["and we made", 3], ["42 famous.", 3]]},
+ {"scene": "raffle", "say": "So don't let a chatbot draw your raffle.",
+  "caps": [["So don't let", 3], ["a chatbot draw", 3], ["your raffle.", 2]]},
+ {"scene": "loop", "say": "Ask yours. Think it will surprise me?",
+  "caps": [["Ask yours.", 2], ["Think it will", 3], ["surprise me?", 2]]}
+]

@@ -2,8 +2,11 @@
 import {bundle} from '@remotion/bundler';
 import {selectComposition, renderStill} from '@remotion/renderer';
 import path from 'node:path';
+import fs from 'node:fs';
 
-const FRAMES = [12, 66, 100, 165, 215, 296, 322, 415, 450, 535, 640, 700, 800, 850, 930, 1000, 1025, 1095];
+// Hook shots, then two points in every scene.
+const timing = JSON.parse(fs.readFileSync('public/timing.json'));
+const FRAMES = [10, 55, 100, ...timing.scenes.slice(1).flatMap(([, from, d]) => [from + Math.floor(d * 0.45), from + d - 5])];
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.jsx'), publicDir: path.resolve('public')});
 const composition = await selectComposition({serveUrl, id: 'AITested'});
 for (const [i, frame] of FRAMES.entries()) {
