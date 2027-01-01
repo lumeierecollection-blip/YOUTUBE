@@ -1,0 +1,3 @@
+- cipher-excerpt.mp3: "Cipher" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/ (excerpt, level changes)
+- tick_*, pluck_001, drop_001, click_001, confirmation_001: Kenney Interface Sounds 1.0 (kenney.nl), CC0 1.0
+- 347544_5662401.mp3 mouse click (Masgame), 344433_3278936.mp3 paper rustle (Eipeiknip), 430978_8698658.mp3 low impact (AudioPapkin), 351256_2247456.mp3 deep whoosh (Kinoton): freesound.org, CC0 1.0

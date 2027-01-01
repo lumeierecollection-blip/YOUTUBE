@@ -1,0 +1,2 @@
+import { chromium } from "playwright"; import fs from "node:fs"; const b = await chromium.launch(); const g = await b.newPage(); const e = []; g.on("pageerror", (x) => e.push(x.message)); await g.goto("file://" + process.argv[2] + "/index.html"); await g.waitForTimeout(3000);
+const c = await g.evaluate(() => window.CUES); if (e.length || !c) { console.error(e); process.exit(1); } fs.writeFileSync(process.argv[3], JSON.stringify(c)); await b.close();

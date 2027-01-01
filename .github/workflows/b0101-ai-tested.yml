@@ -1,6 +1,5 @@
+# AI Tested "Gemini code" (b0101): the 30 Dec HyperFrames desk engine with a new story. voice -> real page capture -> film -> mix -> QC -> SEALED artifact. No upload to YouTube, no channel secrets.
 name: b0101-ai-tested
-# AI Tested Short, batch b0101. Reuses the approved 30 Dec engine (seven/e8-ait). The first word of render.trigger picks the job.
-# No upload anywhere; finished film leaves the runner encrypted.
 on:
   push:
     branches: [claude/modest-wright-b6krlf]
@@ -9,21 +8,45 @@ permissions: { contents: read }
 concurrency: { group: b0101-ai-tested, cancel-in-progress: false }
 env: { HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_SKIP_SKILLS: "1", DO_NOT_TRACK: "1", E: production/b0101/ai-tested }
 jobs:
-  build:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "production/b0101\nplatform/seven" }
+        with: { sparse-checkout: production/b0101 }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - id: mode
-        run: echo "mode=$(head -n1 $E/render.trigger | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy faster-whisper "av==15.1.0" requests
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright && npx playwright install --with-deps chromium >/dev/null 2>&1
-      - if: steps.mode.outputs.mode == 'research'
-        run: cp $E/capture/probe.mjs /tmp/pw/ && (cd /tmp/pw && node probe.mjs "$GITHUB_WORKSPACE/probe" "$GITHUB_WORKSPACE/$E/capture/probe.json")
-      - if: steps.mode.outputs.mode == 'research'
+      - uses: actions/cache/restore@v4
+        id: vc
+        with: { path: voice, key: "b0101-ait-voice-${{ hashFiles('production/b0101/ai-tested/voice/script.json', 'production/b0101/ai-tested/voice/make.py') }}" }
+      - name: Narration (Gemini, script text only)
+        if: steps.vc.outputs.cache-hit != 'true'
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_1: "${{ secrets.GEMINI_API_KEY_1 }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", GEMINI_API_KEY_4: "${{ secrets.GEMINI_API_KEY_4 }}" }
+        run: python $E/voice/make.py $E/voice/script.json voice
+      - uses: actions/cache/save@v4
+        if: steps.vc.outputs.cache-hit != 'true'
+        with: { path: voice, key: "b0101-ait-voice-${{ hashFiles('production/b0101/ai-tested/voice/script.json', 'production/b0101/ai-tested/voice/make.py') }}" }
+      - name: Real page capture, film, cues
+        run: |
+          python $E/voice/pick.py voice
+          cp $E/capture/shots.mjs $E/film/cues.mjs /tmp/pw/ && (cd /tmp/pw && node shots.mjs "$GITHUB_WORKSPACE/cap")
+          python $E/film/prep.py voice/final.wav voice/final.words.json cap hf
+          (cd /tmp/pw && node cues.mjs "$GITHUB_WORKSPACE/hf" "$GITHUB_WORKSPACE/cues.json"); cat cues.json
+      - working-directory: hf
+        run: |
+          npm init -y >/dev/null && npm i --no-audit --no-fund -s hyperframes@0.10.75 && npx hyperframes browser ensure 2>&1 | tail -1
+          npx hyperframes render . -o ../raw.mp4 --fps 30 --quality looks 2>&1 | tail -15
+      - run: mkdir -p o && python $E/film/mix.py hf cues.json raw.mp4 o/ait.mp4 && python $E/film/qc.py o/ait.mp4 o
+      - name: Seal
+        if: always()
+        run: |
+          mkdir -p o; cp cues.json cap/shots.json cap/blog.jpg voice/voice-log.json $E/audio/CREDITS.md $E/img/provenance.json o/ 2>/dev/null || true
+          bash $E/../shared/seal.sh o sealed ai-tested
+      - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: probe, path: probe, retention-days: 1 }
+        with: { name: ai-tested-sealed, path: sealed, retention-days: 90 }
