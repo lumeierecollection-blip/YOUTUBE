@@ -66,7 +66,7 @@ jobs:
         continue-on-error: true
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/aarchi4/HOOks ../hooks && git -C ../hooks sparse-checkout set --no-cone '/RGIT/backend/services/' '/RGIT/backend/core/' '/RGIT/backend/models/'
-          pip install -q librosa opencv-python-headless pydantic pydantic-settings python-dotenv soundfile
+          pip install -q librosa "opencv-python-headless<5" pydantic pydantic-settings python-dotenv soundfile
           python score.py ../hooks out/${{ matrix.channel }}.mp4 ${{ matrix.channel }}
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.channel }}-check", path: "out/${{ matrix.channel }}_*", retention-days: 14 }

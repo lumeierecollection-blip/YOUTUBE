@@ -71,13 +71,13 @@ export default { hi: "#ffcf3f", scenes: [
     <Credit>Hartheim 2005, CC BY-SA 2.5 · Sonnenstein memorial, CC BY-SA 4.0</Credit>
   </>),
   // 5 the count
-  ({ s, d, data }) => { const cx = 700, cy = 900, z = 1.05, n = Math.round(70273 * k(s, 0.5, 1.6)); return (<>
+  ({ s, d, data }) => { const cx = 812, cy = 700, z = 0.75, n = Math.round(70273 * k(s, 0.5, 1.6)); return (<>
     <Layer s={s} d={d} depth={0.4}><MapBg map={data.map} cx={cx} cy={cy} z={z}>{SITES.map(([name, a, b], i) => { const [x, y] = geo(a, b, cx, cy, z), p = k(s, 0.15 + i * 0.2, 0.3); return <g key={name} opacity={p}><circle cx={x} cy={y} r={19 * p + 30 * (1 - p)} fill={ACC} stroke={CREAM} strokeWidth="5" /><text x={x} y={y - 30} textAnchor="middle" style={{ font: `700 34px ${SERIF}` }} fill={INK}>{name}</text></g>; })}</MapBg></Layer>
     <T s={s} y={90} size={230} color="#fff" align="center" x={0} w={1080}>{n.toLocaleString("en-US")}</T>
     <T s={s} from={1.4} y={330} size={36} font={SANS} weight={400} align="center" x={0} w={1080}>dead by August 1941: the programme’s own count</T>
     <Layer s={s} d={d} depth={1.6}>
-      <Print s={s} from={2.0} src="cemetery.jpg" x={40} y={1070} w={460} h={270} rot={-4} tag="Graves at Hadamar, 1945" />
-      <Print s={s} from={2.4} src="hartheim.jpg" x={600} y={1090} w={420} h={250} rot={4} tag="Hartheim" />
+      <Print s={s} from={2.0} src="cemetery.jpg" x={40} y={1160} w={440} h={220} rot={-4} tag="Graves at Hadamar, 1945" />
+      <Print s={s} from={2.4} src="hartheim.jpg" x={600} y={1170} w={420} h={210} rot={4} tag="Hartheim" />
     </Layer>
     <Credit>Natural Earth outlines, modern borders · US Army photo</Credit>
   </>); },
@@ -100,7 +100,7 @@ export default { hi: "#ffcf3f", scenes: [
     <Credit>US Army photographs, 1945 · public domain</Credit>
   </>),
   // 8 east, and the letter again
-  ({ s, d, data }) => { const cx = 330, cy = 900, z = 0.95, [ox, oy] = geo(13.5, 50.9, cx, cy, z); return (<>
+  ({ s, d, data }) => { const cx = 230, cy = 820, z = 0.62, [ox, oy] = geo(13.5, 50.9, cx, cy, z); return (<>
     <Layer s={s} d={d} depth={0.5}><MapBg map={data.map} cx={cx} cy={cy} z={z}>{[["Belzec", 23.46, 50.37], ["Sobibor", 23.59, 51.45], ["Treblinka", 22.05, 52.63]].map(([n, a, b], i) => { const [x, y] = geo(a, b, cx, cy, z); return <g key={n}><Stroke color={ACC} width={9} p={k(s, 0.2 + i * 0.3, 0.8)} d={`M ${ox} ${oy} Q ${(ox + x) / 2} ${y - 260} ${x} ${y}`} /><g opacity={k(s, 0.8 + i * 0.3, 0.3)}><rect x={x - 16} y={y - 16} width="32" height="32" fill={INK} transform={`rotate(45 ${x} ${y})`} /><text x={x - 24} y={y + 60} textAnchor="middle" style={{ font: `700 42px ${SERIF}` }} fill={INK}>{n}</text></g></g>; })}</MapBg></Layer>
     <T s={s} y={120} size={96}>Then the staff<br />went east</T>
     <Layer s={s} d={d} depth={1.4}>
