@@ -120,7 +120,7 @@ def draw(i):
         k = R.clamp((t - (T.t_tear + .9)) / .3) * R.clamp((T.tG - t) / .15)
         if k > 0: text(d, (W / 2, 386), "EARTH'S RING", font("SG7", 110), INK, k); text(d, (W / 2, 478), "MADE FROM YOUR MOON", font("JB7", 36), DIM, k)
     if shot == "G":
-        k = R.clamp((t - T.tG - .1) / .25) * R.clamp((T.total - .45 - t) / .2)
+        k = R.clamp((t - T.tG - .1) / .25) * R.clamp((T.total - .04 - t) / .2)
         if k > 0:
             mz = R.D_MOON / 1000; e = P(i, (0, 0, 0)); m = P(i, (0, 0, mz))
             rm = max(30, abs(P(i, (0, 0, mz + R.RM))[1] - m[1]) + 16); marker(d, m[0], m[1], rm, ACC, k, 4)
@@ -143,7 +143,7 @@ def draw(i):
             if k2 > 0: s = max(.02, bez_pop(t, L[9], .3)); text(d, (W * .3, 900), "+3.8 cm", font("SG7", 112 * s), INK, k2); text(d, (W * .3, 986), "EVERY YEAR", font("JB7", 36), DIM, k2)
     status(d, t, [(-1, T.tB, "HYPOTHETICAL", "19,200 km from Earth's centre"), (T.tB, T.tW, "MODEL", "orbit to scale, time-lapse"), (T.tW, T.tD, "MODEL", "same orbit direction as today"),
                   (T.tD + .02, L[6] + .1, "MODEL", "water bulge exaggerated"), (L[6] + .15, T.t_tear, "MODEL", "solid rock could survive closer"), (T.t_tear, T.tG, "ARTIST'S IMPRESSION", "simplified break-up"),
-                  (T.tG, T.total - .5, "OBSERVED", "laser ranging. Sizes and distance to scale")])
+                  (T.tG, T.total - .2, "OBSERVED", "laser ranging. Sizes and distance to scale")])
     captions(im, d, t)
     return im
 def mix_(a, b, k): return a + (b - a) * k
@@ -153,7 +153,7 @@ def load(i):
     s = cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hi = np.clip(s - .62, 0, 1); bl = cv2.GaussianBlur(hi, (0, 0), 7) * .5 + cv2.GaussianBlur(hi, (0, 0), 26) * .45; f = f + cv2.resize(bl, (W, H), interpolation=cv2.INTER_LINEAR)
     g = np.random.default_rng(i).normal(0, .009, (H, W, 1)).astype(np.float32); return np.clip(f * vig + g, 0, 1)
 def comp(i):
-    f = load(i); XF = 8
+    f = load(i); XF = 24
     if i >= T.n - XF: k = (i - (T.n - XF) + 1) / (XF + 1); f = f * (1 - k) + load(0) * k
     o = np.asarray(draw(i)); al_ = o[..., 3:].astype(np.float32) / 255; rgb = o[..., 2::-1].astype(np.float32) / 255
     sh = cv2.GaussianBlur(al_[..., 0], (0, 0), 9)[..., None] * .55; f = f * (1 - sh); return ((f * (1 - al_) + rgb * al_) * 255 + .5).astype(np.uint8)
