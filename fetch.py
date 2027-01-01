@@ -13,9 +13,9 @@ for key, spec in cfg["assets"].items():
     if "openverse" in spec:
         q, page = spec["openverse"]
         res = api("https://api.openverse.org/v1/images/", q=q, license="cc0,by,pdm", page_size=10)["results"]
-        r = next((x for x in res if x["foreign_landing_url"] == page), None)
+        r = (res[page] if page < len(res) else None) if isinstance(page, int) else next((x for x in res if x["foreign_landing_url"] == page), None)
         if not r: raise SystemExit(f"{key}: chosen image not returned by search")
-        url = r["url"]; credits[key] = {"title": r["title"], "license": r["license"], "author": r["creator"], "page": page}
+        url = r["url"]; credits[key] = {"title": r["title"], "license": r["license"], "author": r["creator"], "page": r["foreign_landing_url"]}
     else:
         if "wiki" in spec:
             j = api("https://en.wikipedia.org/w/api.php", action="query", format="json", titles=spec["wiki"], prop="pageimages", piprop="name")

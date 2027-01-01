@@ -1,20 +1,307 @@
 {
  "hp": {
-  "voice": ["Charon", "Read as a serious, controlled documentary narrator. Grave, urgent opening, brisk pace:"], "music": "MUSIC_HISTORY_DOC.mp3",
+  "voice": [
+   "Charon",
+   "Read as a serious, controlled documentary narrator. Grave, urgent opening, brisk pace:"
+  ],
+  "music": "MUSIC_HISTORY_DOC.mp3",
   "text": "Why did Hitler sign a death order in 1939? Here's why: to protect the killers. He wrote it on his own notepaper. Doctors could now kill patients judged incurable, and the law would not touch them. Then he backdated it. Signed in October, dated September the first, the day the war began. The targets were disabled people in institutions. By August 1941, the programme's own count was 70,273 dead at six gassing sites. Protests came, and he ordered a halt. The killing went on anyway. Many of the staff moved on to the death camps. All of it, under one short letter.",
-  "cuts": ["He wrote it", "Doctors could", "Then he backdated", "The targets", "By August", "Protests came", "The killing went", "Many of the"],
-  "first": 2.0,
-  "assets": {"order": {"commons": "Erlass von Hitler - Nürnberger Dokument PS-630 - datiert 1. September 1939.jpg"}, "hitler": {"commons": "Adolf Hitler cropped restored.jpg"}, "bouhler": {"commons": "Bundesarchiv Bild 183-H13374, Philipp Bouhler.jpg"}, "brandt": {"commons": "Karl Brandt SS-Arzt.jpg"}, "galen": {"wiki": "Clemens August Graf von Galen"},
-    "study": {"commons": "Bundesarchiv Bild 183-H26034, Berlin, Neue Reichskanzlei, Arbeitszimmer Hitlers.jpg"}, "gallery": {"commons": "Bundesarchiv Bild 183-K1216-501, Berlin, Neue Reichskanzlei, Marmorgalerie.jpg"}, "war": {"commons": "Bundesarchiv Bild 183-51909-0003, Polen, Schlagbaum, deutsche Soldaten.jpg"},
-    "hartheim": {"commons": "Alkoven Schloss Hartheim 2005-08-18 3589.jpg"}, "plaque": {"commons": "20120918020DR Pirna Schloß Sonnenstein Euthanasiegedenkstätte.jpg"}, "cemetery": {"commons": "Hadamar cemetry 1945.jpg"}, "hadamar": {"commons": "Hadamar April 5 1945.jpg"}},
-  "cut": ["hitler", "bouhler", "brandt", "galen"], "extra": ["map"]
+  "cuts": [
+   "He wrote it",
+   "Doctors could",
+   "Then he backdated",
+   "The targets",
+   "By August",
+   "Protests came",
+   "The killing went",
+   "Many of the"
+  ],
+  "first": 2,
+  "assets": {
+   "order": {
+    "commons": "Erlass von Hitler - Nürnberger Dokument PS-630 - datiert 1. September 1939.jpg"
+   },
+   "hitler": {
+    "commons": "Adolf Hitler cropped restored.jpg"
+   },
+   "bouhler": {
+    "commons": "Bundesarchiv Bild 183-H13374, Philipp Bouhler.jpg"
+   },
+   "brandt": {
+    "commons": "Karl Brandt SS-Arzt.jpg"
+   },
+   "galen": {
+    "wiki": "Clemens August Graf von Galen"
+   },
+   "study": {
+    "commons": "Bundesarchiv Bild 183-H26034, Berlin, Neue Reichskanzlei, Arbeitszimmer Hitlers.jpg"
+   },
+   "gallery": {
+    "commons": "Bundesarchiv Bild 183-K1216-501, Berlin, Neue Reichskanzlei, Marmorgalerie.jpg"
+   },
+   "war": {
+    "commons": "Bundesarchiv Bild 183-51909-0003, Polen, Schlagbaum, deutsche Soldaten.jpg"
+   },
+   "hartheim": {
+    "commons": "Alkoven Schloss Hartheim 2005-08-18 3589.jpg"
+   },
+   "plaque": {
+    "commons": "20120918020DR Pirna Schloß Sonnenstein Euthanasiegedenkstätte.jpg"
+   },
+   "cemetery": {
+    "commons": "Hadamar cemetry 1945.jpg"
+   },
+   "hadamar": {
+    "commons": "Hadamar April 5 1945.jpg"
+   }
+  },
+  "cut": [
+   "hitler",
+   "bouhler",
+   "brandt",
+   "galen"
+  ],
+  "extra": [
+   "map"
+  ]
  },
  "tlc": {
-  "voice": ["Charon", "Read as a calm but gripping investigative narrator. Plain and direct, brisk pace:"], "music": "MUSIC_MYSTERY.mp3",
+  "voice": [
+   "Charon",
+   "Read as a calm but gripping investigative narrator. Plain and direct, brisk pace:"
+  ],
+  "music": "MUSIC_MYSTERY.mp3",
   "text": "What if porn changes your brain? In 64 men, more porn went with less grey matter. Scientists in Berlin scanned them, and found it in one part of the reward system. But the study can't say which came first. Maybe those brains were different to begin with, and that's why they watched more. Either way, the difference showed up on the scan. An age gate only asks if you're eighteen. After that, it's just the next video. So who's training who?",
-  "cuts": ["In 64", "Scientists in", "and found it", "But the study", "Either way", "An age gate", "After that", "So who's"],
-  "first": 2.0,
-  "assets": {"laptop": {"openverse": ["laptop dark room night", "https://www.flickr.com/photos/26519208@N04/2498157861"]}, "scanner": {"openverse": ["MRI scanner", "https://www.flickr.com/photos/103189636@N05/24848988506"]}, "mri": {"openverse": ["brain MRI sagittal", "https://commons.wikimedia.org/w/index.php?curid=2719261"], "crop": [0, 0, 1, 0.88]}},
-  "cut": [], "extra": ["anima"]
+  "cuts": [
+   "In 64",
+   "Scientists in",
+   "and found it",
+   "But the study",
+   "Either way",
+   "An age gate",
+   "After that",
+   "So who's"
+  ],
+  "first": 2,
+  "assets": {
+   "laptop": {
+    "openverse": [
+     "laptop dark room night",
+     "https://www.flickr.com/photos/26519208@N04/2498157861"
+    ]
+   },
+   "scanner": {
+    "openverse": [
+     "MRI scanner",
+     "https://www.flickr.com/photos/103189636@N05/24848988506"
+    ]
+   },
+   "mri": {
+    "openverse": [
+     "brain MRI sagittal",
+     "https://commons.wikimedia.org/w/index.php?curid=2719261"
+    ],
+    "crop": [
+     0,
+     0,
+     1,
+     0.88
+    ]
+   }
+  },
+  "cut": [],
+  "extra": [
+   "anima"
+  ]
+ },
+ "rl": {
+  "voice": [
+   "Puck",
+   "Read as an energetic football storyteller. Punchy, brisk pace:"
+  ],
+  "music": null,
+  "sfx": "SFX_CROWD_GOAL",
+  "first": 2.2,
+  "text": "Did you know a man scored 3 goals in a World Cup final and still lost? Argentina led France two nil with ten minutes left. Then Mbappé scored twice in about ninety seconds. Messi put Argentina ahead again in extra time. Mbappé answered from the spot. The first final hat-trick since 1966. It finished three all, and Argentina won on penalties, four to two. He took home the golden boot, not the cup. So how do you score three and lose?",
+  "cuts": [
+   "Argentina led",
+   "Then Mbappé",
+   "Messi put",
+   "Mbappé answered",
+   "It finished",
+   "He took"
+  ],
+  "assets": {
+   "mbappe": {
+    "commons": "Picture with Mbappé (cropped and rotated).jpg"
+   },
+   "action": {
+    "commons": "Messi Neymar Mbappé PSG 2022 (cropped).jpg"
+   },
+   "messi": {
+    "wiki": "Lionel Messi"
+   },
+   "stadium": {
+    "wiki": "Lusail Stadium"
+   }
+  },
+  "cut": [
+   "mbappe",
+   "messi"
+  ],
+  "extra": []
+ },
+ "rsf": {
+  "voice": [
+   "Charon",
+   "Read with wonder, like a space documentary narrator. Brisk pace:"
+  ],
+  "music": "MUSIC_DOC_HEART.mp3",
+  "first": 2.2,
+  "text": "What if you fell through Earth? You'd reach the other side in 38 minutes. Picture a tunnel straight through, with no air and nothing to rub against. You speed up all the way to the middle. Then gravity turns on you, and you slow down. You arrive at the far side just as you stop. Grab the edge, or you fall all the way back. The old textbook answer was 42 minutes. It assumed Earth is the same all the way through. It isn't. So where would you come out?",
+  "cuts": [
+   "Picture a",
+   "You speed",
+   "Then gravity",
+   "Grab the",
+   "The old",
+   "So where"
+  ],
+  "assets": {
+   "astro": {
+    "commons": "Chris Cassidy - Official NASA Astronaut Portrait in EMU (cropped).jpg"
+   },
+   "earth": {
+    "commons": "Land ocean ice 2048.jpg"
+   }
+  },
+  "cut": [
+   "astro"
+  ],
+  "extra": []
+ },
+ "gm": {
+  "voice": [
+   "Rasalgethi",
+   "Read as a curious science narrator speaking directly to one person. Brisk pace:"
+  ],
+  "music": "MUSIC_DOC_PASSING.mp3",
+  "first": 2,
+  "text": "Wait. Did you know there's a hole in your vision right now? Close your left eye. Now stare at the cross with your right eye, and move the phone slowly closer. Watch the dot. It vanishes. That's where your optic nerve leaves the eye. There are no light sensors there at all. So why don't you see a black patch? Your brain fills the gap with whatever is around it. You are seeing something it made up. Do it again. Where did the dot go?",
+  "cuts": [
+   "Now stare",
+   "Watch the",
+   "That's where",
+   "There are",
+   "So why",
+   "You are",
+   "Do it"
+  ],
+  "assets": {
+   "retina": {
+    "commons": "Yeux et fonds d'œil.png"
+   },
+   "eyes": {
+    "commons": "Yeux et fonds d'œil.png",
+    "crop": [
+     0,
+     0,
+     1,
+     0.37
+    ]
+   },
+   "fundus": {
+    "commons": "Yeux et fonds d'œil.png",
+    "crop": [
+     0,
+     0.39,
+     0.5,
+     1
+    ]
+   }
+  },
+  "cut": [],
+  "extra": [
+   "eye"
+  ]
+ },
+ "dl": {
+  "voice": [
+   "Kore",
+   "Read as a warm, thoughtful psychology narrator. Brisk pace:"
+  ],
+  "music": "MUSIC_DOC_WINTER.mp3",
+  "first": 2.2,
+  "text": "Why does being left out hurt so much? Here's why. In 2003, scientists put 13 people in a brain scanner and had them play a simple game of catch. Then the other two players stopped throwing to them. It was only a game, with strangers. But a region tied to the distress of physical pain became more active. The more it fired, the worse people said they felt. Your brain seems to treat rejection as damage. So is it really only in your head?",
+  "cuts": [
+   "In 2003",
+   "and had",
+   "Then the",
+   "But a",
+   "The more",
+   "Your brain",
+   "So is"
+  ],
+  "assets": {
+   "alone": {
+    "openverse": [
+     "woman sitting alone by window",
+     0
+    ]
+   },
+   "friends": {
+    "commons": "DSC 7089 Three friends laugh and toast over drinks during a lively evening dinner at a cozy plant-filled restaurant.jpg"
+   },
+   "scanner": {
+    "openverse": [
+     "MRI scanner",
+     "https://www.flickr.com/photos/103189636@N05/24848988506"
+    ]
+   }
+  },
+  "cut": [],
+  "extra": [
+   "anima"
+  ]
+ },
+ "mvl": {
+  "voice": [
+   "Puck",
+   "Read as an excited comics historian. Punchy, brisk pace:"
+  ],
+  "music": "MUSIC_MYSTERY.mp3",
+  "first": 2.2,
+  "text": "Did you know the Hulk was grey in 1962? Here's why he turned green. Stan Lee wanted a grey monster. But the printers couldn't keep the grey the same. On one page he looked pale, on another almost black, and in places even greenish. So by the second issue, Marvel made him green. It stuck for decades. One printing problem decided the colour of one of the most famous monsters ever drawn. Which one would you have picked?",
+  "cuts": [
+   "Stan Lee",
+   "But the",
+   "On one",
+   "So by",
+   "It stuck",
+   "One printing",
+   "Which one"
+  ],
+  "assets": {
+   "stanlee": {
+    "wiki": "Stan Lee"
+   },
+   "kirby": {
+    "wiki": "Jack Kirby"
+   },
+   "press": {
+    "wiki": "Offset printing"
+   },
+   "comics": {
+    "openverse": [
+     "comic book shop shelves",
+     0
+    ]
+   }
+  },
+  "cut": [
+   "stanlee",
+   "kirby"
+  ],
+  "extra": []
  }
 }
