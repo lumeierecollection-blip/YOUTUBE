@@ -5,6 +5,12 @@ import { k, Layer, Env, Cut, Print, T, Tag, Stroke, Svg, CREAM, SANS } from "../
 const ACC = "#c6ff3d", BLUE = "#1f4fd8", HEAD = "'Oswald','Inter','DejaVu Sans',sans-serif";
 const H = (p) => <T font={HEAD} weight={800} color="#fff" {...p} />;
 const Pitch = ({ dim = 0.55, src = 'stadium', pos }) => <Env src={src + '.jpg'} dim={dim} pos={pos} tone="saturate(.9)" />;
+// broadcast ticker: real facts from the final, scrolling under the subject
+const Ticker = ({ s, speed }) => (
+  <div style={{ position: 'absolute', left: 0, top: 1570, width: 1080, height: 250, overflow: 'hidden', background: ACC, boxShadow: '0 -18px 40px rgba(0,0,0,.6)' }}>
+    <div style={{ position: 'absolute', left: 40 - s * speed, whiteSpace: 'nowrap', font: `900 170px/250px ${HEAD}`, color: '#0c0c10' }}>ARGENTINA 3-3 FRANCE &#160; ARGENTINA WIN 4-2 ON PENALTIES &#160; LUSAIL, 18 DECEMBER 2022 &#160; MBAPPÉ: 3 GOALS</div>
+  </div>
+);
 const Big = ({ s, from = 0, y, size, color = "#fff", children }) => (
   <div style={{ position: "absolute", left: 0, width: 1080, top: y, textAlign: "center", font: `900 ${size}px/1 ${HEAD}`, color, transform: `scale(${1 + (1 - k(s, from, 0.3)) * 1.4})`, opacity: k(s, from, 0.15), textShadow: "0 10px 40px rgba(0,0,0,.85)" }}>{children}</div>
 );
@@ -22,11 +28,12 @@ const Goals = ({ s, list, y, from = 0.2 }) => (
 );
 export default { hi: ACC, grain: false, scenes: [
   ({ s, d, data }) => (<>
-    <div style={{ position: 'absolute', inset: 0, transform: `translateX(${330 - Math.min(s, 2.6) * 250}px) scale(1.5)` }}><Pitch src="inside" dim={0.74} /></div>
+    <div style={{ position: 'absolute', inset: 0, transform: `translateX(${330 - Math.min(s, 2.6) * 250}px) scale(1.5)` }}><Pitch src="inside" dim={data.tk?.dim ?? 0.74} /></div>
     {s < 1.25 ? (<>
       <Cut fade s={9} src="face_cut.png" x={data.tune?.x ?? 600} h={data.tune?.h ?? 1100} bottom={data.tune ? 1920 - data.tune.top - data.tune.h : 480} tone="saturate(1.05)" />
       <H s={9} y={110} size={120} align="center" x={0} w={1080}>3 GOALS. STILL LOST.</H>
       <Tag big s={9} x={40} y={1270} name="Kylian Mbappé" role="3 goals, 2022 final" accent={ACC} />
+      <Ticker s={s} speed={data.tk?.speed ?? 450} />
       <By data={data} keys={['face', 'inside']} />
     </>) : s < 1.9 ? (
       <AbsoluteFill style={{ background: ACC }}>
@@ -37,6 +44,7 @@ export default { hi: ACC, grain: false, scenes: [
       <Cut fade s={9} src="messi_cut.png" x={data.tune?.x ?? 600 + (1 - k(s, 1.9, 0.35)) * 500} h={data.tune?.h ?? 1000} bottom={data.tune ? 1920 - data.tune.top - data.tune.h : 300} tone="saturate(1.05)" />
       <H s={s} from={1.9} y={170} size={130} align="center" x={0} w={1080}>LOST TO HIM.</H>
       <Tag big s={s} from={2.1} x={40} y={1270} name="Lionel Messi" role="Argentina won the final" accent={BLUE} />
+      <Ticker s={s} speed={data.tk?.speed ?? 450} />
       <By data={data} keys={['messi', 'inside']} />
     </>)}
   </>),
@@ -69,7 +77,8 @@ export default { hi: ACC, grain: false, scenes: [
     <Board s={s} y={320} left="ARG" right="FRA" a={3} b={2} />
     <Layer s={s} d={d} depth={1.6}><Cut fade s={s} from={0.2} src="messi_cut.png" x={540} bottom={0} h={1220} tone="saturate(1.05)" /></Layer>
     <Tag big s={s} from={0.6} x={40} y={1260} name="Lionel Messi" role="puts Argentina ahead again" accent={BLUE} />
-    <By data={data} keys={['messi', 'inside']} />
+    <Ticker s={s} speed={data.tk?.speed ?? 450} />
+      <By data={data} keys={['messi', 'inside']} />
   </>),
   ({ s, d, data }) => (<>
     <Layer s={s} d={d} depth={0.5}><Pitch dim={0.6} /></Layer>
