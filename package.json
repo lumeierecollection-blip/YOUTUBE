@@ -8,9 +8,7 @@
     "script-writer": "node src/skills/script-writer/run.js",
     "thumbnail": "node src/skills/thumbnail-maker/generate.js",
     "sfx": "node src/skills/sfx-sourcing/build-library.js",
-    "tts": "node src/utils/tts.js",
-    "render": "node src/skills/remotion-render/render.js",
-    "publish": "node src/skills/youtube-publish/run.js",
+    "tts": "node src/utils/tts.js",    "publish": "node src/skills/youtube-publish/run.js",
     "pipeline": "node src/utils/pipeline.js",
     "engage": "node src/utils/youtube-engage.js",
     "test-config": "node src/utils/test-config.js"

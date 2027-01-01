@@ -92,7 +92,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-test("exactly one source file can set a video public (run.js processQueue), and only the daily workflow calls it", () => {
+test("exactly one source file can set a video public (run.js processQueue), and no workflow calls it since the render pipeline was removed", () => {
   const writers = [];
   for (const base of ["src", "scripts", ".github"]) {
     for (const f of walk(join(ROOT, base))) {
@@ -104,7 +104,7 @@ test("exactly one source file can set a video public (run.js processQueue), and 
 
   // only .github/workflows is executed by GitHub; .github/workflows-deprecated is inert
   const callers = walk(join(ROOT, ".github/workflows")).filter((f) => /process-queue/.test(readFileSync(f, "utf8"))).map((f) => f.slice(ROOT.length).replace(/\\/g, "/"));
-  assert.deepEqual(callers, [".github/workflows/daily-pipeline-v2.yml"]);
+  assert.deepEqual(callers, []);
 });
 
 test("run.js decides through the guard (no return to the inline fail-open checks)", () => {
