@@ -1,0 +1,42 @@
+name: channel-read
+# Read-only. Reads the eight channels with their stored logins; the result is encrypted before it is stored.
+on:
+  push:
+    branches: [claude/channel-read]
+permissions: { contents: read }
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node channel-read/read.mjs
+        env:
+          HP_ID: ${{ secrets.CHANNEL_01_CLIENT_ID }}
+          HP_SECRET: ${{ secrets.CHANNEL_01_CLIENT_SECRET }}
+          HP_TOKEN: ${{ secrets.CHANNEL_01_REFRESH_TOKEN }}
+          AIT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
+          AIT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
+          AIT_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          TLC_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          TLC_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          TLC_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
+          RL_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          RL_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          RL_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+          MVL_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+          MVL_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+          MVL_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
+          RSF_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
+          RSF_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
+          RSF_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
+          DL_ID: ${{ secrets.DOPAMINE_LOOP_ID }}
+          DL_SECRET: ${{ secrets.DOPAMINE_LOOP_SECRET }}
+          DL_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH }}
+          GM_ID: ${{ secrets.GREY_MATTER_ID }}
+          GM_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+          GM_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
+      - uses: actions/upload-artifact@v4
+        with: { name: channel-read-encrypted, path: out, retention-days: 1 }
