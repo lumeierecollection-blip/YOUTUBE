@@ -68,7 +68,7 @@ export const Film = ({ def, words, cuts, seconds, data }) => {
         <Scene s={s} d={d} data={data} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff", opacity: i === 0 ? 0 : interpolate(s, [0, 0.12], [0.55, 0], clamp) }} />
-      <AbsoluteFill style={{ opacity: 0.22, mixBlendMode: "overlay" }}><svg width="1080" height="1920"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={f % 10} /><feColorMatrix type="saturate" values="0" /></filter><rect width="1080" height="1920" filter="url(#g)" /></svg></AbsoluteFill>
+      <AbsoluteFill style={{ opacity: 0.22, mixBlendMode: "overlay", display: def.grain === false ? "none" : undefined }}><svg width="1080" height="1920"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={f % 10} /><feColorMatrix type="saturate" values="0" /></filter><rect width="1080" height="1920" filter="url(#g)" /></svg></AbsoluteFill>
       <AbsoluteFill style={{ boxShadow: "inset 0 0 220px rgba(0,0,0,.6)" }} />
       {cap && t <= cap[cap.length - 1].end + 0.35 && (
         <div style={{ position: "absolute", top: def.capTop ?? 1440, width: 1080, textAlign: "center" }}>

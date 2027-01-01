@@ -12,7 +12,9 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-ac", "1", "-ar", "
 seconds = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video], check=True, capture_output=True, text=True).stdout)
 from faster_whisper import WhisperModel
 text = " ".join(s.text.strip() for s in WhisperModel("small.en", compute_type="int8").transcribe("build/head.wav")[0])
-res = compute_hook_score(analyze_audio("build/head.wav", seconds), analyze_visual("build/frames", seconds), {"transcript": text}, None)
+audio, visual = analyze_audio("build/head.wav", seconds), analyze_visual("build/frames", seconds)
+res = compute_hook_score(audio, visual, {"transcript": text}, None)
 out = {k: res.get(k) for k in ("hook_score", "grade", "breakdown", "has_face_opening", "first_words", "suggestions")}
+out["opening"] = {"visual": visual[:3], "audio": audio[:3]}
 json.dump(out, open(f"out/{channel}_score.json", "w"), indent=1, default=str)
 print("SCORE", channel, out["hook_score"], out["breakdown"], "face", out["has_face_opening"])
