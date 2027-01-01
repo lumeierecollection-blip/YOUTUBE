@@ -10,7 +10,7 @@ const Big = ({ s, from = 0, y, size, color = "#fff", children }) => (
 );
 const Line = ({ data, keys, y }) => <div style={{ position: 'absolute', left: 30, width: 1020, ...(y ? { top: y } : { bottom: 26 }), textAlign: 'center', font: `400 21px ${SANS}`, color: 'rgba(255,255,255,.75)', textShadow: '0 2px 8px #000' }}>{keys.map((key) => { const c = data.credits?.[key]; return c ? `${key === 'stadium' ? 'Stadium' : 'Photo'}: ${c.author}, ${c.license}` : ''; }).filter(Boolean).join('  ·  ')}</div>;
 // say plainly when a picture of Mbappé is from another match
-const By = (p) => <>{p.keys.some((q) => q.startsWith("mbappe") || q === "face") && <div style={{ position: "absolute", left: 30, width: 1020, bottom: 60, textAlign: "center", font: `600 28px ${SANS}`, color: "#fff", textShadow: "0 2px 8px #000" }}>Mbappé pictured before 2022, not in this final</div>}<Line {...p} /></>;
+const By = (p) => <>{p.keys.some((q) => q.startsWith("mbappe") || q === "face") && <div style={{ position: "absolute", left: 30, width: 1020, bottom: 60, textAlign: "center", font: `600 28px ${SANS}`, color: "#fff", textShadow: "0 2px 8px #000" }}>Photos of Mbappé are not from this final</div>}<Line {...p} /></>;
 const Board = ({ s, y, left, right, a, b, from = 0.2 }) => (
   <div style={{ position: "absolute", left: 60, top: y, width: 960, height: 170, display: "flex", opacity: k(s, from), transform: `translateY(${(1 - k(s, from)) * 80}px)`, boxShadow: "0 25px 60px rgba(0,0,0,.7)" }}>
     {[[left, BLUE], [`${a} - ${b}`, "#0c0c10"], [right, "#0b2a6b"]].map(([v, c], i) => <div key={i} style={{ flex: i === 1 ? 1.1 : 1, background: c, color: "#fff", font: `900 ${i === 1 ? 90 : 52}px/170px ${HEAD}`, textAlign: "center" }}>{v}</div>)}
