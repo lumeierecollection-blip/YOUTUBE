@@ -16,10 +16,10 @@ for (const k in A0) world.style.setProperty("--" + k, A0[k]);
 const Q = (q, t, extra = {}) => cam(t - .3, .75, { x: PW / 2, y: mid(q).y + 40, s: .75, rx: 0, ry: 0, rz: 0, ...extra }, "power3.inOut");
 cam(0, t2, { y: head.y + 60, s: .66, rx: 12, rz: -2 }, "sine.inOut");
 Q("On December 24 and 25, 2026", t2); mark("On December 24 and 25, 2026", wd("b2", "december").start, .9);
-Q("a vulnerability involving an employee credential", t3, { s: .8, rz: -1.5 }); mark("a vulnerability involving an employee credential", wd("b3", "weakness").start, 1.2);
-Q("Gemini 4 Hydrogen and Gemini 4 Carbon", t4, { s: .78 }); mark("obtain copies of code", wd("b4", "copied").start, .6); mark("Gemini 4 Hydrogen and Gemini 4 Carbon", wd("b4", "two").start, 1);
+Q("a vulnerability involving an employee credential", t3, { s: .75, rz: -1 }); mark("a vulnerability involving an employee credential", wd("b3", "weakness").start, 1.2);
+Q("Gemini 4 Hydrogen and Gemini 4 Carbon", t4, { s: .75 }); mark("obtain copies of code", wd("b4", "copied").start, .6); mark("Gemini 4 Hydrogen and Gemini 4 Carbon", wd("b4", "two").start, 1);
 Q("no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data", t5, { s: .75 }); mark("no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data", wd("b5", "sign").start, 1.8);
-Q("a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies", t7, { s: .76, rz: 1 }); mark("a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies", wd("b7", "repeated").start, 2.2);
+Q("a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies", t7, { s: .74, rz: 1 }); mark("a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies", wd("b7", "repeated").start, 2.2);
 cam(t8 - .2, T - t8 + .2, { x: A0.x, y: A0.y, s: A0.s, rx: A0.rx, rz: A0.rz }, "power2.inOut");
 // a clean lower third for captions and source tags
 $(hud, '<div style="position:absolute;left:0;top:1190px;width:1080px;height:730px;background:linear-gradient(to bottom,rgba(255,255,255,0) 0px,#fff 90px,#fff 100%)"></div>');
