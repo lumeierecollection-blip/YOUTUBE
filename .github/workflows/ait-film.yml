@@ -4,19 +4,36 @@ on:
     branches: [claude/ait-film]
 permissions:
   contents: read
-  actions: read
 jobs:
-  recon:
+  stills:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    defaults:
+      run: { working-directory: shorts/ai-tested }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - working-directory: shorts/ai-tested
-        run: |
-          node discover.mjs
-          sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick >/dev/null
-          montage -label '%t' -pointsize 14 -tile 6x -geometry 240x180+4+4 recon/*.jpg recon_sheet.jpg
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq poppler-utils imagemagick >/dev/null
+          pip install -q "rembg[cpu]"
+          npm install --silent --no-audit --no-fund
+          npx playwright install --with-deps chromium >/dev/null
+      - run: node assets.mjs && python cutout.py && node shots.mjs
+      - run: |
+          mkdir -p out/stills
+          node stills.mjs
+          montage -label '%t' -pointsize 18 -tile 6x -geometry 360x640+8+8 -background '#222' -fill white out/stills/*.jpg out/sheet.jpg
       - uses: actions/upload-artifact@v4
-        with: { name: recon, path: "shorts/ai-tested/*_sheet.jpg", retention-days: 14 }
+        if: always()
+        with:
+          name: ait-stills
+          path: |
+            shorts/ai-tested/out
+            shorts/ai-tested/public/credits.json
+            shorts/ai-tested/public/rects.json
+            shorts/ai-tested/public/shot_*.png
+            shorts/ai-tested/public/*.png
+          retention-days: 14
