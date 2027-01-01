@@ -142,7 +142,7 @@ scene("p14", "p15", [300, 20, 1500], [-330, 40, 1250], ba,
 scene("p15", "p15+13", [-360, 30, 1250], [320, 30, 1420], "Reichstag fire, 27 February 1933 · public domain",
   [ph("fire", -420, 60, 760, 840), ph("lubbe", 470, 60, 900, 660), tx("Marinus van der Lubbe, convicted", 470, 455, 40, { appear: "word:Dutchman" })],
   S("the fire", "the event and the open question", "the burning building and the convicted man", "two photographs", "from the flames to the defendant", "name and verdict", "dip"));
-scene("p15+13", "p16", [420, 20, 1350], [-300, 30, 1350], "USHMM; " + ba,
+scene("p15+13", "p16", [420, 20, 1350], [-300, 30, 1350], "Reichstag interior after the fire, February 1933 · public domain",
   [ph("fire1", -330, 60, 700, 840), tx("Suspended:\nspeech\npress\nassembly", 640, 120, 60, { appear: "p15+14" }), tx("In force until 1945", 640, -200, 44, { color: GOLD, appear: "p15+26" })],
   S("the decree", "what was taken away", "the parliament before the fire", "chamber with the list of rights", "from the list to the chamber", "rights removed"));
 scene("p16", "p17", [-400, 0, 1450], [300, 0, 1350], "Election results: USHMM; " + ba,
@@ -193,11 +193,13 @@ for (const s of scenes) {
   for (const e of s.items.filter((q) => q.type === "text" || q.type === "count")) {
     e.size = Math.round(e.size * (e.data ? 1.25 : 1.4));
     if (e.data) continue;
+    const y0 = e.y;
     if (Math.abs(e.y) < 300) e.y = Math.round(e.y * 1.35);
     const over = photos.filter((p) => hit(boxOf(e), p)), h = boxOf(e)[3] - boxOf(e)[1];
     if (over.length) e.y = Math.round(e.y < 0 ? Math.min(...over.map((p) => p[1])) - h / 2 - 12 : Math.max(...over.map((p) => p[3])) + h / 2 + 12);
-    while (placed.some((p) => hit(boxOf(e), p))) e.y += e.y < -300 ? -20 : 20;
-    placed.push(boxOf(e));
+    // stacked labels keep the reading order they were written in: a lower one only ever moves further down
+    let other; while ((other = placed.find((p) => hit(boxOf(e), p.box)))) e.y += y0 < other.y0 ? -10 : 10;
+    placed.push({ box: boxOf(e), y0 });
   }
 }
 scenes.forEach((s, i) => {

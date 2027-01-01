@@ -223,7 +223,7 @@
       "type": "text",
       "text": "Appointed chancellor",
       "x": 700,
-      "y": 749,
+      "y": 419,
       "z": 12,
       "size": 67,
       "style": "plain",
@@ -233,7 +233,7 @@
       "type": "text",
       "text": "Photographed seven weeks later",
       "x": 700,
-      "y": 868,
+      "y": 308,
       "z": 12,
       "size": 45,
       "style": "plain",
@@ -252,26 +252,26 @@
      {
       "at": "start",
       "pos": [
-       114,
-       205,
-       2472
+       125,
+       102,
+       2013
       ],
       "look": [
-       114,
-       205,
+       125,
+       102,
        0
       ]
      },
      {
       "at": "p0+11",
       "pos": [
-       230,
-       205,
-       2271
+       219,
+       102,
+       1850
       ],
       "look": [
-       230,
-       205,
+       219,
+       102,
        0
       ]
      }
@@ -279,7 +279,7 @@
     "backdrop": "potsdam",
     "backdrop_at": [
      172,
-     205
+     102
     ]
    },
    {
@@ -1267,7 +1267,7 @@
      {
       "type": "count",
       "x": 760,
-      "y": 560,
+      "y": 290,
       "z": 12,
       "from": 65,
       "to": 4200000000000,
@@ -1290,12 +1290,12 @@
       "at": "p3",
       "pos": [
        83,
-       135,
+       50,
        1804
       ],
       "look": [
        83,
-       135,
+       50,
        0
       ]
      },
@@ -1303,12 +1303,12 @@
       "at": "p3+15",
       "pos": [
        167,
-       135,
+       50,
        1658
       ],
       "look": [
        167,
-       135,
+       50,
        0
       ]
      }
@@ -1316,7 +1316,7 @@
     "backdrop": "note",
     "backdrop_at": [
      125,
-     135
+     50
     ]
    },
    {
@@ -2213,7 +2213,7 @@
       "type": "text",
       "text": "party members, end of 1931",
       "x": 660,
-      "y": 509,
+      "y": 139,
       "z": 12,
       "size": 56,
       "style": "plain",
@@ -2243,12 +2243,12 @@
       "at": "p8",
       "pos": [
        96,
-       53,
+       7,
        1811
       ],
       "look": [
        96,
-       53,
+       7,
        0
       ]
      },
@@ -2256,12 +2256,12 @@
       "at": "p9",
       "pos": [
        12,
-       53,
+       7,
        1664
       ],
       "look": [
        12,
-       53,
+       7,
        0
       ]
      }
@@ -2269,7 +2269,7 @@
     "backdrop": "spandau",
     "backdrop_at": [
      54,
-     53
+     7
     ]
    },
    {
@@ -3122,7 +3122,7 @@
    },
    {
     "from": "p15+13",
-    "source": "USHMM; Bundesarchiv, CC BY-SA 3.0 de",
+    "source": "Reichstag interior after the fire, February 1933 · public domain",
     "items": [
      {
       "type": "photo",

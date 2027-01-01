@@ -311,7 +311,7 @@ Generated from job.json. Times follow the recorded narration.
 - Transition: cut
 - Graphics and text: rights removed [Suspended: / speech / press / assembly | In force until 1945]
 - On-screen date label: none
-- Source line: USHMM; Bundesarchiv, CC BY-SA 3.0 de
+- Source line: Reichstag interior after the fire, February 1933 · public domain
 - Sound: music bed
 
 ## Scene 27 · 6:47–7:00 (12.6 s)
