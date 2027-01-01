@@ -71,7 +71,7 @@ def state(t, layer="full"):
         glass(t, 1.0)
         for m in ("cortexL", "cortexR"): W.setv(m, "glass", .72); W.setv(m, "w", t)
         W.setv("stem", "glass", .6); W.setv("cereb", "glass", .6); W.setv("flow", "amount", .9); W.setv("flow", "phase", -t * 4.0); W.setv("skin", "rim", .45)
-        k = eio(a, b, t); tg = Vector((0, 6.0, 1.0)); W.look(orbit(tg, math.radians(lerp(205, 165, k)), lerp(1.22, .95, k), lerp(52, 44, eio(a, a + 1.5, t))), tg, 44, 0)
+        k = eio(a, b, t); tg = Vector((0, 2.0, 1.0)); W.look(orbit(tg, math.radians(lerp(205, 165, k)), lerp(1.22, .95, k), lerp(52, 44, eio(a, a + 1.5, t))), tg, 44, 0)
     elif n == "F":
         pov(); k = eio(a, b, t); c = Vector((24, -9, 6)).lerp(Vector((36, -11, 8)), k)
         W.look(c + drift(t, 3), CKT + Vector((0, 0, lerp(15, 13, k))), lerp(25, 29, k), 0); W.set_clock(int(t - a))
@@ -86,5 +86,5 @@ def state(t, layer="full"):
     return out
 
 _E = W.Vector(EYE["R"]); _d = Vector((math.sin(W.DISC_ANG), math.cos(W.DISC_ANG), 0)); _RO = Vector(W.RO)
-ANCH = {"disc": _E + _d * W.ER * .915, "nerve": Vector((-1.6, 3.6, -.25)), "lens": _E + Vector((0, -W.ER * .66, 0)), "rec": _RO + Vector((-4.9, -1.2, 2.3)), "rdisc": _RO + Vector((0, 0, .1)),
+ANCH = {"disc": _E + _d * W.ER * .915, "nerve": Vector((-1.6, 3.6, -.25)), "lens": _E + Vector((0, -W.ER * .66, 0)), "rec": _RO + Vector((-3.7, 2.9, 2.3)), "rdisc": _RO + Vector((0, 0, .1)),
         "v1": V1 + Vector((1.0, .6, .8)), "eyeL": Vector((2.8, -1.5, 0)), "eyeR": Vector((-2.8, -1.5, 0)), "veL": VE("L") + Vector((0, 1.5, 0)), "veR": VE("R") + Vector((0, 1.5, 0))}

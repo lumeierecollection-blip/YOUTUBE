@@ -98,7 +98,7 @@ def frame(f):
         pill(l, 540, 1270, "left eye closed", vis(a + .2, C["closer"] - .1, t), 40, dark=True)
         pill(l, 540, 1270, "bring the phone closer, slowly", vis(C["closer"], b + 1, t), 40)
     elif n == "B2":
-        card(l, 1, "RIGHT", 150, 930); pill(l, 540, 1270, "the dot gone? hold still there", vis(C["vanish"] - .15, b + 1, t), 40)
+        card(l, 1, "RIGHT", 150, 930); pill(l, 540, 1270, "dot gone? hold it right there", vis(C["vanish"] - .15, b + 1, t), 40)
     elif n == "C":
         card(l, 1 - sm(b - .25, b, t), "RIGHT", 150, 930)
         if an:
@@ -111,11 +111,13 @@ def frame(f):
     elif n == "E":
         v = vis(a + .1, b + 1, t); k = sm(C["covers"] - .25, C["covers"] + .45, t); l.box(60, 190, 1020, 640, 40, al(INK, .86 * v)); TEXTBOX.append(("fields", 60, 190, 1020, 640))
         for s, lab, x in ((-1, "LEFT EYE SEES", 300), (1, "RIGHT EYE SEES", 780)):
-            cx = lerp_(x, 540, k); cy = 440; l.dot(cx, cy, 165, al(TEAL, v * .22), al(TEAL, v), 5)
-            l.text(x, 232, lab, M, 27, al(PAPER, v * (1 - k)))
+            cx = lerp_(x, 540, k); l.dot(cx, 440, 165, al((30, 92, 90), v), al(TEAL, v), 5)
+            if v * (1 - k) > .03: l.text(x, 232, lab, M, 27, al(PAPER, v * (1 - k)))
         for s, x in ((-1, 300), (1, 780)):
-            cx = lerp_(x, 540, k); l.dot(cx + s * 62, 440, 34, al((6, 14, 16), v * (1 - sm(.55, 1, k))), al(ORANGE, v * (1 - sm(.55, 1, k))), 4)
-        l.text(540, 232, "BOTH EYES", M, 30, al(TEAL, v * k)); pill(l, 540, 705, "no hole: the gaps don't overlap", vis(C["covers"] + .3, b, t), 40)
+            cx = lerp_(x, 540, k); q = v * (1 - sm(.55, 1, k))
+            if q > .03: l.dot(cx + s * 62, 440, 34, al((6, 14, 16), q), al(ORANGE, q), 4)
+        if v * k > .03: l.text(540, 232, "BOTH EYES", M, 30, al(TEAL, v * k))
+        pill(l, 540, 705, "no hole: the gaps don't overlap", vis(C["covers"] + .3, b, t), 40)
     elif n == "F":
         pill(l, 540, 330, "one eye open", vis(a + .1, b + 1, t), 40, dark=True); pill(l, 540, 440, "filled from what surrounds it", vis(C["fills"], b + 1, t), 40); note(l, "illustration", 520, vis(a + .2, b + 1, t))
     elif n == "G":
