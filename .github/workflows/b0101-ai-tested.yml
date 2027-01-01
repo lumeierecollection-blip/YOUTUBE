@@ -1,0 +1,29 @@
+name: b0101-ai-tested
+# AI Tested Short, batch b0101. Reuses the approved 30 Dec engine (seven/e8-ait). The first word of render.trigger picks the job.
+# No upload anywhere; finished film leaves the runner encrypted.
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: [production/b0101/ai-tested/render.trigger]
+permissions: { contents: read }
+concurrency: { group: b0101-ai-tested, cancel-in-progress: false }
+env: { HYPERFRAMES_NO_TELEMETRY: "1", HYPERFRAMES_SKIP_SKILLS: "1", DO_NOT_TRACK: "1", E: production/b0101/ai-tested }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "production/b0101\nplatform/seven" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - id: mode
+        run: echo "mode=$(head -n1 $E/render.trigger | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i -s playwright && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - if: steps.mode.outputs.mode == 'research'
+        run: cp $E/capture/probe.mjs /tmp/pw/ && (cd /tmp/pw && node probe.mjs "$GITHUB_WORKSPACE/probe" "$GITHUB_WORKSPACE/$E/capture/probe.json")
+      - if: steps.mode.outputs.mode == 'research'
+        uses: actions/upload-artifact@v4
+        with: { name: probe, path: probe, retention-days: 1 }
