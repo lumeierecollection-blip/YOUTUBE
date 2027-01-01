@@ -32,9 +32,7 @@ asset("gazette", "Enabling act of 1933 printed in the Reich Law Gazette.jpg", "d
 asset("sitting", BA + " N 1310 Bild-048, Berlin, Reichstagssitzung.jpg", "archive", 800, 570);
 asset("memorial", "Berlin Holocaust Memorial in snow.jpg", "photo", 1920, 1080);
 
-asset("spd", "SPD 1932 leadership.jpg", "photo", 1439, 1919);
 asset("thaelmann", "Ernst Thälmann 1932.jpg", "photo", 917, 1223);
-asset("portrait", "Adolf Hitler cropped restored 3x4.jpg", "photo", 1727, 2301);
 asset("mic", BA + " Bild 183-1987-0703-506, Adolf Hitler vor Rundfunk-Mikrofon.jpg", "archive", 707, 530);
 asset("fire1", "Reichstagfire1.jpg", "archive", 1282, 1755);
 const GOLD = "#d9a441", PARCH = "#efe6d2";
@@ -90,7 +88,7 @@ scene("p2", "p2+22", [-420, 40, 1200], [300, 20, 1480], "Public domain portrait;
   S("early life", "who he was before politics", "portrait as a young man", "whole portrait with chronology", "from the face to the dates", "chronology", "dip"));
 scene("p2+22", "p3", [300, 20, 1300], [-260, 30, 1450], ba,
   [ph("samarch", -240, 50, 1200, 800), tx("National Socialist German\nWorkers' Party", 650, 200, 48, { appear: "word:National" }), tx("the Nazis", 650, 50, 60, { color: GOLD, appear: "p2+29" }), tx("Party leader by 1921", 650, -110, 44, { appear: "p2+24" })],
-  S("the party is renamed", "show what the party became", "a later march of its stormtroopers (Braunschweig, 1931)", "march photograph with party name", "across the marching column", "party name"), { status: "Photograph from 1931" });
+  S("the party is renamed", "show what the party became", "a later march of its stormtroopers (Braunschweig, 1932)", "march photograph with party name", "across the marching column", "party name"), { status: "Photograph from 1931" });
 scene("p3", "p3+15", [-100, 20, 1200], [420, 40, 1500], "Reichsbank note, 1923 · public domain; " + ba,
   [ph("note", -260, 120, 1200, 600), ph("million", 760, -40, 600, 440), tx("One US dollar in marks", 760, 420, 36, { font: "Body" }),
     { type: "count", x: 760, y: 320, z: 12, from: 65, to: 4200000000000, size: 58, style: "plain", color: GOLD, count_at: "word:dollar", count_dur: 5 }],
@@ -108,7 +106,7 @@ scene("p5", "p5+18", [-420, 20, 1350], [380, 0, 1500], ba,
   [ph("spandau", -260, 60, 1150, 800), tx("SA\nSS\nHitler Youth\nDistrict organisers", 660, 60, 56, { appear: "word:paramilitary" })],
   S("the wilderness years", "the organisation built under his control", "an SA formation", "march photograph with the four arms of the party", "from the marchers to the list", "organisation list", "dip"));
 scene("p5+18", "p6", [-420, 20, 1350], [380, 0, 1500], "Election results: USHMM",
-  [ph("portrait", -520, 60, 600, 800), ...chart(140, -300, ["word:May"])],
+  [ph("young", -520, 60, 600, 800), ...chart(140, -300, ["word:May"])],
   S("a tiny vote", "show how small the party was in 1928", "Hitler and the 1928 result", "whole portrait beside chart", "from the man to the small bar", "2.6 percent bar"));
 scene("p6", "p6+22", [0, 0, 1500], [-430, 30, 1150], ba,
   [ph("soup", -340, 60, 1150, 820), ...timeline(520, 300, [["1929", "Depression", "word:Depression"], ["1930", "Coalition breaks", "word:coalition"], ["1930", "Rule by decree", "word:decree"]])],
@@ -130,8 +128,8 @@ scene("p10", "p11", [360, 0, 1480], [-420, 30, 1300], "Election results: USHMM; 
   [ph("hindenburg", -520, 60, 900, 660), ...chart(140, -300, ["p10+0.5", "p10+2", "p10+12"]), tx("Refused the chancellorship", -520, 455, 44, { appear: "p10+16" })],
   S("1932 elections", "largest party, still refused", "Hindenburg and the July result", "president beside chart", "from the bars to the man who refused", "37 percent"));
 scene("p11", "p12", [330, 20, 1350], [-300, 30, 1350], ba,
-  [ph("spd", -480, 60, 560, 780), ph("papencab", 380, 60, 1000, 700), tag("Prussia taken over, July 1932", 380, 455, { appear: "word:Prussia" })],
-  S("Prussia", "a barrier removed by non-Nazis", "Papen's government", "Social Democrats of Prussia's governing party and Papen's cabinet", "from the cabinet to the opposition", "date tag"));
+  [ph("papencab", 0, 60, 1300, 820), tag("Prussia taken over, July 1932", 0, 500, { appear: "word:Prussia" })],
+  S("Prussia", "a barrier removed by non-Nazis", "Papen's government", "the whole cabinet photograph", "across the men who took Prussia over", "date tag"));
 scene("p12", "p13", [400, 0, 1300], [-200, 20, 1500], "Election results: USHMM; " + ba,
   [ph("thaelmann", -520, 60, 600, 800), ...chart(140, -300, ["p12+0.3", "p12+0.8", "p12+1.3", "p12+4"])],
   S("the setback", "the vote falls in November", "a rival leader and the fall to 33", "Communist leader beside chart", "from the falling bar out", "33 percent", "dip"));
@@ -139,7 +137,7 @@ scene("p13", "p14", [-380, 30, 1250], [420, 30, 1450], ba,
   [ph("papen", -520, 60, 560, 780), ph("hitcab", 330, 60, 1150, 780), tx("Put him in office, and control him", 120, 460, 46, { color: GOLD, appear: "p13+18" })],
   S("the deal", "the conservatives' plan", "Papen and the cabinet of January 1933", "schemer left, resulting cabinet right", "from Papen to the cabinet he built", "the plan in one line", "dip"));
 scene("p14", "p15", [300, 20, 1500], [-330, 40, 1250], ba,
-  [ph("portrait", -300, 60, 640, 840), tx("Crisis\nVoters\nInstitutions\nIndividuals", 680, 60, 58, { appear: "word:argue" }), tx("The appointment was a choice", 120, 465, 44, { color: GOLD, appear: "word:choice" })],
+  [ph("mic", -300, 60, 1000, 760), tx("Crisis\nVoters\nInstitutions\nIndividuals", 680, 60, 58, { appear: "word:argue" }), tx("The appointment was a choice", 120, 465, 44, { color: GOLD, appear: "word:choice" })],
   S("historians disagree", "state the debate and what is not debated", "the appointment's two men", "photograph with the four explanations", "from the list to the handshake", "four factors"));
 scene("p15", "p15+13", [-360, 30, 1250], [320, 30, 1420], "Reichstag fire, 27 February 1933 · public domain",
   [ph("fire", -420, 60, 760, 840), ph("lubbe", 470, 60, 900, 660), tx("Marinus van der Lubbe, convicted", 470, 455, 40, { appear: "word:Dutchman" })],
@@ -169,6 +167,17 @@ scene("p20+12", "end", [330, 20, 1250], [-60, 20, 1550], ba,
   [ph("potsdam", -60, 60, 1200, 840), tx("It was given away", 720, -260, 54, { color: GOLD, appear: "word:given" })],
   S("the answer", "return to the handshake", "the opening photograph again", "the whole photograph, one line", "pulling back from the hands to the whole scene", "closing line"), { transition_out: "dip" });
 
+// ---- every picture from another moment than the narration says so on screen
+for (const s of scenes) {
+  const has = (a) => s.items.some((e) => e.asset === a);
+  if (has("spandau")) s.status = "SA march, Berlin, 1932";
+  if (has("samarch")) s.status = "SA march, Braunschweig, 1932";
+  if (has("posters")) s.status = "Campaign photograph, summer 1932";
+  if (has("sitting")) s.status = "Reichstag, September 1932";
+  if (has("mic")) s.status = "Hitler at a radio microphone, February 1933";
+  if (has("memorial")) s.status = "Memorial in Berlin, photographed 2009";
+  if (has("young")) s.status = "Hitler, early 1920s";
+}
 // ---- resolve into the stage format
 const plus = (at, d) => { const m = String(at).match(/^(.*?)([+-]\d+(?:\.\d+)?)?$/), n = +(m[2] || 0) + d; return m[1] + (n < 0 ? "" : "+") + Math.round(n * 10) / 10; };
 const T20 = Math.tan(20 * Math.PI / 180);

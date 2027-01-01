@@ -82,6 +82,7 @@ class Build:
         for d in ("img", "lib", "fonts", "raw", "v"):
             (root / d).mkdir(parents=True, exist_ok=True)
         self.media, self.prov, self.pages = {"assets": {}, "fonts": {}}, [], []
+        self.sources, self.src = {}, None
 
     # ---- stills and video
     def still(self, name, data, a):
@@ -254,7 +255,14 @@ class Build:
             raise SystemExit(f"{name}: 'type' must be one of {sorted(TYPES)}")
         rec = {"id": name, "type": kind, "context": a.get("context", "")}
         need = lambda: {k: a[k] for k in ("source_url", "licence", "creator")} if all(a.get(k) for k in ("source_url", "licence", "creator")) else (_ for _ in ()).throw(SystemExit(f"{name}: needs source_url, licence and creator"))
-        if "commons" in a:
+        local = self.sources.get(a.get("commons"))
+        if local:   # a copy kept beside the job, with the licence read from Commons: no download during the build
+            data = (self.src / local["file"]).read_bytes()
+            rec.update({k: local[k] for k in ("source_url", "creator", "licence", "date")}, context=a.get("context") or local["context"])
+            if not FREE.match(local["licence"]):
+                raise SystemExit(f"{name}: licence not accepted: {local['licence']!r}")
+            self.still(name, data, a)
+        elif "commons" in a:
             url, is_video, meta = commons(a["commons"], a.get("width", 2560))
             rec.update(meta, context=a.get("context") or meta["context"])
             if is_video:
@@ -316,6 +324,9 @@ def main():
     here = pathlib.Path(__file__).resolve().parent
     subprocess.run([sys.executable, str(here / "direct_check.py"), str(job_path)], check=True)   # a weak plan never renders
     b = Build(pathlib.Path(os.environ["LF_BUILD"]))
+    b.src = job_path.resolve().parent / "sources"
+    meta = b.src / "meta.json"
+    b.sources = json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
     (b.B / "lib" / "three.module.min.js").write_bytes(get(THREE_URL))
     for family, path in job["data"]["fonts"].items():   # family -> path under google/fonts ofl/
         f = f"fonts/{family}.ttf"

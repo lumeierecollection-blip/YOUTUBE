@@ -177,19 +177,9 @@
     "commons": "File:Berlin Holocaust Memorial in snow.jpg",
     "width": 2400
    },
-   "spd": {
-    "type": "photo",
-    "commons": "File:SPD 1932 leadership.jpg",
-    "width": 2400
-   },
    "thaelmann": {
     "type": "photo",
     "commons": "File:Ernst Thälmann 1932.jpg",
-    "width": 2400
-   },
-   "portrait": {
-    "type": "photo",
-    "commons": "File:Adolf Hitler cropped restored 3x4.jpg",
     "width": 2400
    },
    "mic": {
@@ -519,6 +509,7 @@
     "movement": "from the chart back to the posters",
     "graphics": "animated bars with values",
     "transition": "cut",
+    "status": "Campaign photograph, summer 1932",
     "camera": [
      {
       "at": "p0+11",
@@ -1151,6 +1142,7 @@
     "movement": "from the face to the dates",
     "graphics": "chronology",
     "transition": "dip",
+    "status": "Hitler, early 1920s",
     "camera": [
      {
       "at": "p2",
@@ -1241,12 +1233,12 @@
     ],
     "narration": "the party is renamed",
     "purpose": "show what the party became",
-    "subject": "a later march of its stormtroopers (Braunschweig, 1931)",
+    "subject": "a later march of its stormtroopers (Braunschweig, 1932)",
     "composition": "march photograph with party name",
     "movement": "across the marching column",
     "graphics": "party name",
     "transition": "cut",
-    "status": "Photograph from 1931",
+    "status": "SA march, Braunschweig, 1932",
     "camera": [
      {
       "at": "p2+22",
@@ -1672,6 +1664,7 @@
     "movement": "from the marchers to the list",
     "graphics": "organisation list",
     "transition": "dip",
+    "status": "SA march, Berlin, 1932",
     "camera": [
      {
       "at": "p5",
@@ -1720,11 +1713,11 @@
     "items": [
      {
       "type": "photo",
-      "asset": "portrait",
+      "asset": "young",
       "x": -520,
       "y": 60,
-      "w": 600,
-      "h": 799,
+      "w": 519,
+      "h": 800,
       "frame": 14,
       "shadow": true
      },
@@ -1807,16 +1800,17 @@
     "movement": "from the man to the small bar",
     "graphics": "2.6 percent bar",
     "transition": "cut",
+    "status": "Hitler, early 1920s",
     "camera": [
      {
       "at": "p5+18",
       "pos": [
-       -322,
+       -314,
        17,
        1115
       ],
       "look": [
-       -322,
+       -314,
        17,
        0
       ]
@@ -1824,12 +1818,12 @@
      {
       "at": "p5+19.2",
       "pos": [
-       -322,
+       -314,
        17,
        1115
       ],
       "look": [
-       -322,
+       -314,
        17,
        0
       ]
@@ -1837,12 +1831,12 @@
      {
       "at": "p6-2",
       "pos": [
-       -26,
+       -5,
        -3,
-       1393
+       1394
       ],
       "look": [
-       -26,
+       -5,
        -3,
        0
       ]
@@ -2082,6 +2076,7 @@
     "movement": "from the president to the chamber",
     "graphics": "the article named",
     "transition": "cut",
+    "status": "Reichstag, September 1932",
     "camera": [
      {
       "at": "p6+22",
@@ -2269,6 +2264,7 @@
     "movement": "from posters to the new bar",
     "graphics": "bars for 1928 and 1930",
     "transition": "dip",
+    "status": "Campaign photograph, summer 1932",
     "camera": [
      {
       "at": "p7",
@@ -2364,6 +2360,7 @@
     "movement": "out from the ranks to the ban",
     "graphics": "membership and ban date",
     "transition": "cut",
+    "status": "SA march, Berlin, 1932",
     "camera": [
      {
       "at": "p8",
@@ -2726,29 +2723,19 @@
     "items": [
      {
       "type": "photo",
-      "asset": "spd",
-      "x": -480,
-      "y": 60,
-      "w": 560,
-      "h": 747,
-      "frame": 14,
-      "shadow": true
-     },
-     {
-      "type": "photo",
       "asset": "papencab",
-      "x": 380,
+      "x": 0,
       "y": 60,
-      "w": 1000,
-      "h": 640,
+      "w": 1281,
+      "h": 820,
       "frame": 14,
       "shadow": true
      },
      {
       "type": "text",
       "text": "Prussia taken over, July 1932",
-      "x": 380,
-      "y": 455,
+      "x": 0,
+      "y": 500,
       "z": 12,
       "size": 44,
       "style": "paper",
@@ -2758,47 +2745,47 @@
     "narration": "Prussia",
     "purpose": "a barrier removed by non-Nazis",
     "subject": "Papen's government",
-    "composition": "Social Democrats of Prussia's governing party and Papen's cabinet",
-    "movement": "from the cabinet to the opposition",
+    "composition": "the whole cabinet photograph",
+    "movement": "across the men who took Prussia over",
     "graphics": "date tag",
     "transition": "cut",
     "camera": [
      {
       "at": "p11",
       "pos": [
-       60,
-       30,
-       1364
+       0,
+       29,
+       1498
       ],
       "look": [
-       60,
-       30,
+       0,
+       29,
        0
       ]
      },
      {
       "at": "p11+1.2",
       "pos": [
-       60,
-       30,
-       1364
+       0,
+       29,
+       1498
       ],
       "look": [
-       60,
-       30,
+       0,
+       29,
        0
       ]
      },
      {
       "at": "p12-2",
       "pos": [
-       -264,
-       50,
-       1091
+       -110,
+       49,
+       1199
       ],
       "look": [
-       -264,
-       50,
+       -110,
+       49,
        0
       ]
      }
@@ -3156,11 +3143,11 @@
     "items": [
      {
       "type": "photo",
-      "asset": "portrait",
+      "asset": "mic",
       "x": -300,
       "y": 60,
-      "w": 630,
-      "h": 839,
+      "w": 1000,
+      "h": 750,
       "frame": 14,
       "shadow": true
      },
@@ -3193,43 +3180,44 @@
     "movement": "from the list to the handshake",
     "graphics": "four factors",
     "transition": "cut",
+    "status": "Hitler at a radio microphone, February 1933",
     "camera": [
      {
       "at": "p14",
       "pos": [
-       122,
-       8,
-       1456
+       29,
+       33,
+       1383
       ],
       "look": [
-       122,
-       8,
+       29,
+       33,
        0
       ]
      },
      {
       "at": "p14+1.2",
       "pos": [
-       122,
-       8,
-       1456
+       29,
+       33,
+       1383
       ],
       "look": [
-       122,
-       8,
+       29,
+       33,
        0
       ]
      },
      {
       "at": "p15-2",
       "pos": [
-       -131,
-       28,
-       1165
+       -168,
+       53,
+       1106
       ],
       "look": [
-       -131,
-       28,
+       -168,
+       53,
        0
       ]
      }
@@ -3675,6 +3663,7 @@
     "movement": "from the marchers to the last bar",
     "graphics": "44 percent, footnoted",
     "transition": "dip",
+    "status": "Hitler at a radio microphone, February 1933",
     "camera": [
      {
       "at": "p16",
@@ -3845,6 +3834,7 @@
     "movement": "from the chamber into the printed law",
     "graphics": "the one party against",
     "transition": "cut",
+    "status": "Reichstag, September 1932",
     "camera": [
      {
       "at": "p17+18",
@@ -4109,7 +4099,7 @@
     "movement": "slowly across the stones",
     "graphics": "one figure",
     "transition": "dip",
-    "status": "Memorial, present day",
+    "status": "Memorial in Berlin, photographed 2009",
     "camera": [
      {
       "at": "p19",
@@ -4204,6 +4194,7 @@
     "movement": "from hunger to force",
     "graphics": "two causes",
     "transition": "dip",
+    "status": "SA march, Braunschweig, 1932",
     "camera": [
      {
       "at": "p20",
