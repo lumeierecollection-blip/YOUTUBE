@@ -2,18 +2,19 @@
 (() => {
 const F = window.FILM, S = F.shots, T = F.total, tl = gsap.timeline({ paused: true });
 const $ = (p, h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); const e = t.content.firstChild; p.appendChild(e); return e; };
-const world = document.getElementById("world"), hud = document.getElementById("hud"), D = 3, PW = S.w * D;
+const K = 1.17, world = document.getElementById("world"), hud = document.getElementById("hud"), D = 3, PW = S.w * D;
 const wd = (b, tok) => { const k = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, ""); const w = F.words.find((w) => w.beat === b && k(w.text).startsWith(tok)); if (!w) throw new Error(`no word ${b}/${tok}`); return w; };
 const bs = (b) => F.words.find((w) => w.beat === b).start;
-const cam = (t, d, v, ease = "power2.inOut") => { const o = {}; for (const k in v) o["--" + k] = v[k]; tl.to(world, { ...o, duration: d, ease }, t); };
+const cam = (t, d, v, ease = "power2.inOut") => { const o = {}; for (const k in v) o["--" + k] = k === "s" ? v[k] * K : v[k]; tl.to(world, { ...o, duration: d, ease }, t); };
 const set = (t, el, v) => tl.set(el, v, t);
 const page = $(world, `<div class="page" style="left:0;top:0;width:${PW}px;height:${S.h * D}px"><img src="assets/blog.jpg"></div>`);
 const R = (q) => S.find[q], mid = (q) => { const r = R(q); return { x: PW / 2, y: (r[0][1] + r.at(-1)[1] + r.at(-1)[3]) / 2 * D }; };
-const mark = (q, t, d) => R(q).forEach((r, i, a) => { const m = $(page, `<div class="mk" style="left:${r[0] * D - 8}px;top:${r[1] * D - 6}px;width:${r[2] * D + 16}px;height:${r[3] * D + 12}px"></div>`); tl.to(m, { scaleX: 1, duration: d / a.length, ease: "power1.inOut" }, t + i * d / a.length); });
+let lit = [];
+// earlier strokes fade back so only the words being spoken stand out
+const mark = (q, t, d, fresh = true) => { if (fresh && lit.length) { tl.to(lit, { opacity: .09, duration: .35 }, t); lit = []; } R(q).forEach((r, i, a) => { const m = $(page, `<div class="mk" style="left:${r[0] * D - 8}px;top:${r[1] * D - 6}px;width:${r[2] * D + 16}px;height:${r[3] * D + 12}px"></div>`); lit.push(m); tl.to(m, { scaleX: 1, duration: d / a.length, ease: "power1.inOut" }, t + i * d / a.length); }); };
 const [t2, t3, t4, t5, t6, t7, t8] = ["b2", "b3", "b4", "b5", "b6", "b7", "b8"].map(bs);
 const head = mid("Unauthorized exfiltration from a testing environment"), A0 = { x: PW / 2, y: head.y + 150, s: .78, rx: 30, ry: 0, rz: -7, z: 0 };
-for (const k in A0) world.style.setProperty("--" + k, A0[k]);
-// the cards drift too
+for (const k in A0) world.style.setProperty("--" + k, k === "s" ? A0[k] * K : A0[k]);
 
 // each stop: arrive on the words, then keep creeping in until the next move, so the page never sits still
 const Q = (q, t, next, s, rz = 0) => { const y = mid(q).y + 40; cam(t - .3, .75, { x: PW / 2, y, s, rx: 0, ry: 0, rz }, "power3.inOut"); cam(t + .45, Math.max(.2, next - .3 - t - .45), { y: y + 70, s: s + .03, rz: rz + .6 }, "none"); };
