@@ -1,0 +1,17 @@
+name: visual-assets
+on:
+  push:
+    branches: [claude/visual-assets]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python assets-search/search.py
+      - uses: actions/upload-artifact@v4
+        with: { name: sheets, path: "out/*.*", retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: candidates, path: out/c, retention-days: 14 }
