@@ -33,6 +33,7 @@ def main():
             if res["pass"] and (best is None or errs < best[1]):
                 best = (k, errs)
         attempts.append(rec)
+        if r.returncode: print(rec["voice_py_tail"], flush=True)
         print(json.dumps({"attempt": k, "exit": r.returncode, "differences": rec.get("difference_count"),
                           "heard": [x["heard_text"] for x in rec.get("transcript", {}).get("by_recogniser", [])]}), flush=True)
         if best and best[1] == 0:
