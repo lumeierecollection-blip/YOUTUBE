@@ -2,22 +2,22 @@ import json, os, time, urllib.parse, urllib.request, io
 from PIL import Image, ImageDraw
 UA = {"user-agent": "generic-media-fetcher/1.0"}
 Q = {
- "hitler_portrait": "Adolf Hitler portrait Bundesarchiv", "hitler_standing": "Adolf Hitler standing Bundesarchiv 1939", "hitler_desk": "Hitler desk Bundesarchiv Reichskanzlei",
- "brandt": "Karl Brandt doctors trial portrait", "bouhler": "Philipp Bouhler Bundesarchiv", "chancellery": "Neue Reichskanzlei Arbeitszimmer Bundesarchiv",
- "war_start": "Polen September 1939 German troops Bundesarchiv border", "bus": "Aktion T4 grey bus patients", "hadamar": "Hadamar 1941 smoke euthanasia", "hadamar_1945": "Hadamar April 1945",
- "galen": "Clemens August von Galen bishop portrait", "grafeneck": "Grafeneck Schloss", "hartheim": "Schloss Hartheim", "sonnenstein": "Pirna Sonnenstein Schloss", "sobibor": "Sobibor memorial 1943 camp photograph",
+ "hitler": "Adolf Hitler 1938 portrait", "hitler_ba": "Bundesarchiv Adolf Hitler Porträt", "hitler_full": "Hitler Berghof 1936 Bundesarchiv",
+ "hitler_speech": "Bundesarchiv Hitler Reichstag 1939 Rede", "war_start": "Bundesarchiv Polen 1939 Wehrmacht Schlagbaum", "bus": "Gekrat Bus Euthanasie",
+ "hadamar": "Hadamar Rauch 1941", "hadamar_1945": "Hadamar 1945", "galen": "Kardinal von Galen", "grafeneck": "Schloss Grafeneck", "hartheim": "Schloss Hartheim", "sobibor": "Sobibor 1943",
+ "mri": "MRI head sagittal T1", "charite": "Max-Planck-Institut für Bildungsforschung Berlin", "phone_dark": "person using smartphone in dark room night", "age18": "18+ age restriction sign",
 }
 def get(u):
     for i in range(4):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
         except Exception as e:
-            print("retry", e); time.sleep(8 * (i + 1))
+            print("retry", e); time.sleep(30 * (i + 1))
 os.makedirs("out/c", exist_ok=True); meta = {}; tiles = []
 for key, q in Q.items():
-    raw = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 6, "gsrsearch": q + " filetype:bitmap", "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280}))
-    pages = sorted(json.loads(raw).get("query", {}).get("pages", {}).values(), key=lambda p: p["index"]) if raw else []
+    raw = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 6, "gsrsearch": q, "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280}))
+    time.sleep(5); print(key, None if raw is None else raw[:80]); pages = sorted(json.loads(raw).get("query", {}).get("pages", {}).values(), key=lambda p: p["index"]) if raw else []
     for n, p in enumerate(pages):
-        i = p["imageinfo"][0]; m = i.get("extmetadata", {}); data = get(i.get("thumburl") or i["url"]); time.sleep(1.5)
+        i = p["imageinfo"][0]; m = i.get("extmetadata", {}); data = get(i.get("thumburl") or i["url"]); time.sleep(4)
         if not data: continue
         try: im = Image.open(io.BytesIO(data)).convert("RGB")
         except Exception: continue
