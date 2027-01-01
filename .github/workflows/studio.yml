@@ -1,0 +1,72 @@
+name: studio
+on:
+  push:
+    branches: [claude/studio]
+    paths: [build.json, .github/workflows/studio.yml]
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: { channels: "${{ steps.l.outputs.channels }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "channels=$(cat build.json)" >> "$GITHUB_OUTPUT"
+  film:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: { channel: "${{ fromJSON(needs.list.outputs.channels) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: daily/e8-system, path: lib, sparse-checkout: "src/utils\nplatform/longform/v2/audio" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-ebgaramond fonts-dejavu fonts-inter >/dev/null
+          pip install -q pillow "rembg[cpu]" faster-whisper "av==15.1.0"
+          npm install --silent --no-audit --no-fund
+          npm install --silent --no-save playwright && npx playwright install --with-deps chromium >/dev/null
+      - run: python fetch.py ${{ matrix.channel }}
+      - if: matrix.channel == 'tlc' || matrix.channel == 'dl'
+        run: git clone -q https://github.com/Garinmckayl/anima ../anima && git -C ../anima checkout -q 513662a8 && node anima.mjs ../anima
+      - name: voice
+        run: |
+          VOICE=$(node -p "require('./channels.json')['${{ matrix.channel }}'].voice[0]")
+          STYLE=$(node -p "require('./channels.json')['${{ matrix.channel }}'].voice[1]")
+          for i in 1 2 3 4 5; do
+            python lib/src/utils/tts_gemini.py --voice "$VOICE" --style "$STYLE" --file build/narration.txt --mp3 build/voice.mp3 --srt build/voice.srt --words build/words.json && break
+            sleep 60
+          done
+          test -s build/words.json
+        env:
+          TTS_PAUSE_TRIM: "0.3"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+      - run: node mix.mjs ${{ matrix.channel }} lib
+      - name: stills
+        run: |
+          mkdir -p out/stills
+          frames=$(node -e 'const p=require("./props.json");console.log(p.cuts.map((c,i)=>Math.floor((c+((p.cuts[i+1]??p.seconds)-c)*0.8)*30)).join(" "))')
+          i=0; for f in $frames; do i=$((i+1)); npx remotion still src/index.jsx Film out/stills/$(printf %02d $i).jpg --frame=$f --props=props.json --log=error; done
+          ffmpeg -v error -pattern_type glob -i 'out/stills/*.jpg' -vf "scale=360:-1,tile=5x2" -frames:v 1 out/${{ matrix.channel }}_sheet.jpg
+          cp build/credits.json out/${{ matrix.channel }}_credits.json
+      - run: npx remotion render src/index.jsx Film out/${{ matrix.channel }}.mp4 --props=props.json --crf=20 --log=error
+      - name: virality score
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/aarchi4/HOOks ../hooks && git -C ../hooks sparse-checkout set --no-cone '/RGIT/backend/services/' '/RGIT/backend/core/' '/RGIT/backend/models/'
+          pip install -q librosa opencv-python-headless pydantic pydantic-settings python-dotenv soundfile
+          python score.py ../hooks out/${{ matrix.channel }}.mp4 ${{ matrix.channel }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.channel }}-check", path: "out/${{ matrix.channel }}_*", retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.channel }}-film", path: "out/${{ matrix.channel }}.mp4", retention-days: 30 }

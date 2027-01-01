@@ -1,0 +1,20 @@
+{
+ "hp": {
+  "voice": ["Charon", "Read as a serious, controlled documentary narrator. Grave, urgent opening, brisk pace:"], "music": "MUSIC_HISTORY_DOC.mp3",
+  "text": "Why did Hitler sign a death order in 1939? Here's why: to protect the killers. He wrote it on his own notepaper. Doctors could now kill patients judged incurable, and the law would not touch them. Then he backdated it. Signed in October, dated September the first, the day the war began. The targets were disabled people in institutions. By August 1941, the programme's own count was 70,273 dead at six gassing sites. Protests came, and he ordered a halt. The killing went on anyway. Many of the staff moved on to the death camps. All of it, under one short letter.",
+  "cuts": ["He wrote it", "Doctors could", "Then he backdated", "The targets", "By August", "Protests came", "The killing went", "Many of the"],
+  "first": 2.0,
+  "assets": {"order": {"commons": "Erlass von Hitler - Nürnberger Dokument PS-630 - datiert 1. September 1939.jpg"}, "hitler": {"commons": "Adolf Hitler cropped restored.jpg"}, "bouhler": {"commons": "Bundesarchiv Bild 183-H13374, Philipp Bouhler.jpg"}, "brandt": {"commons": "Karl Brandt SS-Arzt.jpg"}, "galen": {"wiki": "Clemens August Graf von Galen"},
+    "study": {"commons": "Bundesarchiv Bild 183-H26034, Berlin, Neue Reichskanzlei, Arbeitszimmer Hitlers.jpg"}, "gallery": {"commons": "Bundesarchiv Bild 183-K1216-501, Berlin, Neue Reichskanzlei, Marmorgalerie.jpg"}, "war": {"commons": "Bundesarchiv Bild 183-51909-0003, Polen, Schlagbaum, deutsche Soldaten.jpg"},
+    "hartheim": {"commons": "Alkoven Schloss Hartheim 2005-08-18 3589.jpg"}, "plaque": {"commons": "20120918020DR Pirna Schloß Sonnenstein Euthanasiegedenkstätte.jpg"}, "cemetery": {"commons": "Hadamar cemetry 1945.jpg"}, "hadamar": {"commons": "Hadamar April 5 1945.jpg"}},
+  "cut": ["hitler", "bouhler", "brandt", "galen"], "extra": ["map"]
+ },
+ "tlc": {
+  "voice": ["Charon", "Read as a calm but gripping investigative narrator. Plain and direct, brisk pace:"], "music": "MUSIC_MYSTERY.mp3",
+  "text": "What if porn changes your brain? In 64 men, more porn went with less grey matter. Scientists in Berlin scanned them, and found it in one part of the reward system. But the study can't say which came first. Maybe those brains were different to begin with, and that's why they watched more. Either way, the difference showed up on the scan. An age gate only asks if you're eighteen. After that, it's just the next video. So who's training who?",
+  "cuts": ["In 64", "Scientists in", "and found it", "But the study", "Either way", "An age gate", "After that", "So who's"],
+  "first": 2.0,
+  "assets": {"laptop": {"openverse": ["laptop dark room night", "https://www.flickr.com/photos/26519208@N04/2498157861"]}, "scanner": {"openverse": ["MRI scanner", "https://www.flickr.com/photos/103189636@N05/24848988506"]}, "mri": {"openverse": ["brain MRI sagittal", "https://commons.wikimedia.org/w/index.php?curid=2719261"], "crop": [0, 0, 1, 0.88]}},
+  "cut": [], "extra": ["anima"]
+ }
+}
