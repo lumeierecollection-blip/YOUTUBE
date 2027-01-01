@@ -22,6 +22,8 @@ A news event at an AI company, days old, with a primary source: Google's own pos
 | 4-7 s (proof) | Google says it happened on December 24th and 25th. | DEC 24-25 | The real post, words highlighted |
 | 7-12 s | The way in was a weakness involving an employee credential. | captions | highlight |
 | 12-17 s | Copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. | model names | two code sheets, tagged as illustration |
+| +6 s | Google says it blocked the attacker ... including unreleased ones. | captions | highlight |
+| +4 s (before the end) | It is working with law enforcement to identify the attacker. | captions | highlight |
 | 17-22 s | No sign customer data or training data was touched. | captions | highlight |
 | 22-26 s | Anthropic says it was targeted too, but was not breached. | NOT BREACHED | Photo of Dario Amodei, tagged "news reports" |
 | 26-33 s | Repeated attempts against AI companies. | captions | highlight |

@@ -23,7 +23,7 @@ def put(name, at, peak, ss=0, d=None, rate=1.0, fade=.03):
     i = int(at * SR); y = y[:max(0, n - i)]; s[i:i + len(y)] += y; log.append({"t": round(at, 2), "file": name, "peak_db": peak})
 WH, PA, IM, CL = "351256_2247456.mp3", "344433_3278936.mp3", "430978_8698658.mp3", "347544_5662401.mp3"
 put(IM, C["walked"], -10, d=1.6, fade=.8)
-for c in ("t2", "t3", "t4", "t5", "t7"): put(WH, C[c] - .3, -21, d=1.1, fade=.5)       # the camera moves down the page
+for c in ("t2", "t3", "t4", "t4b", "t5", "t7", "t7b"): put(WH, C[c] - .3, -21, d=1.1, fade=.5)       # the camera moves down the page
 for c in ("dec", "weak"): put("click_001.wav", C[c], -15)
 for k in ("hyd", "carb"): put(PA, C[k] - .25, -14, d=.6, fade=.2); put("pluck_001.wav", C[k], -15)
 for c in ("t6", "t8"): put(PA, C[c] - .1, -15, d=.5, fade=.2)

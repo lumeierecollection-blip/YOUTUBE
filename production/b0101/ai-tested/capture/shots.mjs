@@ -3,7 +3,7 @@ import { chromium } from "playwright"; import fs from "node:fs";
 const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
 const URL_ = "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/";
 const Q = ["Unauthorized exfiltration from a testing environment", "Dec 29, 2026", "On December 24 and 25, 2026", "a vulnerability involving an employee credential", "obtain copies of code", "Gemini 4 Hydrogen and Gemini 4 Carbon",
-  "no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data", "a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies", "identify the attacker"];
+  "no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data", "a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies", "identify the attacker", "blocked the attacker\u2019s access", "We have seen no indication that the perpetrator accessed our other models", "working with law enforcement"];
 const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 560, height: 1300 }, deviceScaleFactor: 3, locale: "en-US" }); const g = await c.newPage();
 await g.goto(URL_, { waitUntil: "domcontentloaded", timeout: 90000 }); await g.waitForTimeout(6000);
 await g.addStyleTag({ content: "[class*=cookie],[id*=cookie]{display:none!important}" });

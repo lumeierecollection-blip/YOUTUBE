@@ -8,8 +8,8 @@ HERE = pathlib.Path(__file__).resolve().parent; A = HERE.parent
 for d in ("assets", "fonts", "stems"): (out / d).mkdir(parents=True, exist_ok=True)
 SAY = [("b1", "Someone broke into Google| at Christmas| and walked off| with Gemini code."), ("b2", "Google says it happened| on December 24th| and 25th."),
        ("b3", "The way in was a weakness| involving an| employee credential."), ("b4", "The attacker copied code| from two models:| Gemini 4 Hydrogen| and Gemini 4 Carbon."),
-       ("b5", "Google says there is no sign| customer data| or training data| was touched."), ("b6", "Anthropic says| it was targeted too,| but was not breached."),
-       ("b7", "Google says it has seen| repeated attempts| to take AI model code,| from Google and from| other AI companies."), ("b8", "And who did it?| Google has not said.")]
+       ("b4b", "Google says| it blocked the attacker,| and has seen no sign| they reached| its other models,| including unreleased ones."), ("b5", "Google says there is no sign| customer data| or training data| was touched."), ("b6", "Anthropic says| it was targeted too,| but was not breached."),
+       ("b7", "Google says it has seen| repeated attempts| to take AI model code,| from Google and from| other AI companies."), ("b7b", "It is working with| law enforcement| to identify the attacker."), ("b8", "And who did it?| Google has not said.")]
 k = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 toks = [(b, t) for b, s in SAY for t in s.split()]; brk = [t.endswith("|") for _, t in toks]; toks = [(b, t.rstrip("|")) for b, t in toks]
 sm = difflib.SequenceMatcher(None, [k(t) for _, t in toks], [k(w["text"]) for w in wj], autojunk=False); T = [None] * len(toks); hit = 0
