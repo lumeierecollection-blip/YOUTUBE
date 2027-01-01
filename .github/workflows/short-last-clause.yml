@@ -1,0 +1,61 @@
+name: short-last-clause
+on:
+  push:
+    branches: [claude/tlc-film]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: daily/e8-system, path: lib, sparse-checkout: src/utils }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper "av==15.1.0"
+      - run: |
+          mkdir -p build
+          for i in 1 2 3 4; do
+            python lib/src/utils/tts_gemini.py --voice Charon --style "Read as a calm, curious documentary narrator. Plain and direct, brisk pace:" \
+              --file shorts/last-clause/narration.txt --mp3 build/voice.mp3 --srt build/voice.srt --words build/words.json && break
+            sleep 45
+          done
+          test -s build/words.json
+        env:
+          TTS_PAUSE_TRIM: "0.3"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: build, retention-days: 14 }
+  film:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run: { working-directory: shorts/last-clause }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: daily/e8-system, path: lib, sparse-checkout: platform/longform/v2/audio }
+      - uses: actions/checkout@v4
+        with: { ref: seven/dl-gm-library, path: gml, sparse-checkout: platform/seven/gm-library }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: shorts/last-clause/build }
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-ebgaramond fonts-dejavu >/dev/null; npm install --silent --no-audit --no-fund
+      - run: git clone -q https://github.com/Garinmckayl/anima ../../anima && git -C ../../anima checkout -q 688e6b6 && node ../../gml/platform/seven/gm-library/build-page.mjs --anima ../../anima --out src/gen && node mix.mjs ../../lib
+      - name: stills across the film
+        run: |
+          mkdir -p out/stills
+          frames=$(node -e 'const p=require("./props.json");console.log([0.04,0.12,0.22,0.35,0.44,0.52,0.6,0.68,0.76,0.84,0.9,0.985].map(k=>Math.floor(k*p.seconds*30)).join(" "))')
+          i=0; for f in $frames; do i=$((i+1)); npx remotion still src/index.jsx LastClause out/stills/$(printf %02d $i).jpg --frame=$f --props=props.json --scale=0.33 --log=error; done
+          ffmpeg -v error -pattern_type glob -i 'out/stills/*.jpg' -vf tile=6x2 -frames:v 1 out/sheet.jpg
+      - uses: actions/upload-artifact@v4
+        with: { name: tlc-stills, path: shorts/last-clause/out/sheet.jpg, retention-days: 14 }
+      - run: npx remotion render src/index.jsx LastClause out/last-clause.mp4 --props=props.json --crf=19 --log=error
+      - uses: actions/upload-artifact@v4
+        with: { name: tlc-film, path: shorts/last-clause/out/last-clause.mp4, retention-days: 30 }
