@@ -114,8 +114,9 @@ const FaceShot = ({f, who, people, dir}) => {
   return (
     <AbsoluteFill>
       <Env src={p.env} dim={who === 'altman' ? 0.38 : 0.12} blur={1} dx={tw(f, 0, 38, -105 * dir, 105 * dir, Easing.linear)} tint={who === 'pichai' ? 'rgba(255,170,0,.28)' : undefined} />
-      <Head_ src={who + '.png'} size={people[who]} fx={p.fx} fy={p.fy} headH={600} cx={540} cy={850} dx={slide} />
-      <div style={{position: 'absolute', left: 60, top: 1390, background: 'rgba(8,10,14,.92)', borderLeft: `10px solid ${p.col}`, padding: '16px 28px', fontFamily: F, color: PAPER, transform: `translateX(${-slide}px)`}}>
+      <Head_ src={who + '.png'} size={people[who]} fx={p.fx} fy={p.fy} headH={590} cx={540} cy={930} dx={slide} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,10,14,0) 76%, rgba(8,10,14,.95) 91%)'}} />
+      <div style={{position: 'absolute', left: 60, top: 1390, background: 'rgba(8,10,14,.92)', borderLeft: `10px solid ${p.col}`, padding: '16px 28px', fontFamily: F, color: PAPER, transform: `translateX(${Math.abs(slide) * 0.12}px)`}}>
         <div style={{fontWeight: 900, fontSize: 50}}>{p.who}</div>
         <div style={{fontWeight: 700, fontSize: 32, color: p.col}}>{p.role}</div>
       </div>
@@ -138,7 +139,7 @@ const Hook = ({f, d, results: r, credits: c, people, loop}) => {
               {all.slice(0, 140).map((n, i) => <Tile key={i} n={n} w={106} h={106} hidden />)}
             </div>
           </Layer>
-          <Layer z={40}><FourCards f={f} r={r} hidden /></Layer>
+          <Layer z={40}><div style={{position: 'absolute', left: 0, width: 1080, top: 110}}><FourCards f={f} r={r} hidden /></div></Layer>
         </World>
       </>}
       <Head f={shot === 2 ? 99 : f + 8} kicker={loop ? 'YOUR TURN' : 'TESTED: 181 REAL ANSWERS'} size={112}>{loop ? <>Ask yours.<br />Beat me?</> : <>I can guess<br />your AI's<br />number</>}</Head>
@@ -220,9 +221,9 @@ const Company = ({f, d, r, c, env, envPos, person, pScale, name, role, logo, sho
         <div style={{position: 'absolute', left: 60, top: 26, fontFamily: B, fontWeight: 700, fontSize: 32, color: PAPER}}>{model}</div>
         <div style={{position: 'absolute', right: 56, top: 276, fontFamily: B, fontWeight: 500, fontSize: 26, color: 'rgba(245,242,234,.7)'}}>{name}, {role}</div>
         <div style={{position: 'absolute', left: 54, top: 70, fontFamily: F, fontWeight: 900, fontSize: 210, lineHeight: 1, color: COL[num]}}>{num}</div>
-        <div style={{position: 'absolute', left: 360, top: 98, fontFamily: F, fontWeight: 900, fontSize: 88, color: PAPER}}>{Math.round(tw(f, 8, d * 0.55, 0, count))} <span style={{fontSize: 48, color: '#aab3c0'}}>of {m.n}</span></div>
+        <div style={{position: 'absolute', left: 360, top: 98, fontFamily: F, fontWeight: 900, fontSize: 88, color: PAPER}}>{Math.round(tw(f, 4, d * 0.34, 0, count))} <span style={{fontSize: 48, color: '#aab3c0'}}>of {m.n}</span></div>
         <div style={{position: 'absolute', left: 364, top: 222, width: 650, height: 38, background: '#232b38', borderRadius: 19}}>
-          <div style={{width: tw(f, 8, d * 0.55, 0, 650 * count / m.n), height: 38, borderRadius: 19, background: COL[num]}} />
+          <div style={{width: tw(f, 4, d * 0.34, 0, 650 * count / m.n), height: 38, borderRadius: 19, background: COL[num]}} />
         </div>
       </div>
       <div style={{position: 'absolute', left: 64, top: 160, background: PAPER, borderRadius: 18, padding: '22px 34px', transform: `scale(${pop(f, 4)})`, transformOrigin: 'left center'}}>
@@ -234,11 +235,11 @@ const Company = ({f, d, r, c, env, envPos, person, pScale, name, role, logo, sho
 };
 
 const Google = p => (
-  <Company {...p} r={p.results} c={p.credits} env="campus.jpg" envPos="50% 50%" person="pichai.png" pScale={800} name="Sundar Pichai" role="Google CEO"
+  <Company {...p} r={p.results} c={p.credits} env="campus.jpg" envPos="50% 50%" person="pichai.png" pScale={900} name="Sundar Pichai" role="Google CEO"
     logo="google.svg" shot="shot_g35.png" crop={[0, 150, 1080, 1300]} model="Gemini 3.5 Flash-Lite answered" id="models/gemini-3.5-flash-lite" num={42} />
 );
 const OpenAI = p => (
-  <Company {...p} r={p.results} c={p.credits} env="cern.jpg" envPos="40% 50%" person="altman.png" pScale={800} name="Sam Altman" role="OpenAI CEO"
+  <Company {...p} r={p.results} c={p.credits} env="cern.jpg" envPos="40% 50%" person="altman.png" pScale={900} name="Sam Altman" role="OpenAI CEO"
     logo="openai.svg" shot="shot_hf.png" crop={[0, 130, 1080, 1300]} model="OpenAI gpt-oss-120b (open model) answered" id="openai/gpt-oss-120b" num={73} />
 );
 
@@ -281,13 +282,15 @@ const Why = ({f, d, credits: c}) => {
       <World cam={{x: track * 60, ry: track * -4}}>
         <Layer z={-220}><div style={{position: 'absolute', left: 0, width: 1080, top: 470, textAlign: 'center', fontFamily: F, fontWeight: 900, fontSize: 760, lineHeight: 1, color: AMBER, textShadow: '0 30px 60px rgba(0,0,0,.6)', transform: `scale(${pop(f, 10, 18)})`}}>42</div></Layer>
       </World>
-      <Img src={staticFile('adams.png')} style={{position: 'absolute', left: 150 - enter * 800, bottom: 560, height: 860, filter: 'drop-shadow(0 0 44px rgba(0,0,0,.85))'}} />
+      <div style={{position: 'absolute', left: 210 - enter * 900, top: 600, padding: '24px 24px 30px', background: PAPER, transform: 'rotate(-4deg)', boxShadow: '0 50px 90px rgba(0,0,0,.75)'}}>
+        <Img src={staticFile('adams.jpg')} style={{display: 'block', width: 560, height: 649}} />
+      </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 1360, height: 180, background: 'rgba(10,12,16,.96)', borderTop: `6px solid ${AMBER}`, textAlign: 'center'}}>
         <div style={{fontFamily: F, fontWeight: 900, fontSize: 50, color: PAPER, marginTop: 24}}>DOUGLAS ADAMS</div>
         <div style={{fontFamily: B, fontWeight: 500, fontSize: 34, color: '#c3cad5', marginTop: 6}}>The Hitchhiker's Guide to the Galaxy made 42 famous</div>
       </div>
       <Head f={f} kicker="LIKELY REASON · NOT PROVEN" size={104}>They learned<br />from us</Head>
-      <Source>Portrait: {credit(c, 'adams')} (background removed)<br />Photo: {credit(c, 'library')}</Source>
+      <Source>Portrait: {credit(c, 'adams')}<br />Photo: {credit(c, 'library')}</Source>
     </AbsoluteFill>
   );
 };
