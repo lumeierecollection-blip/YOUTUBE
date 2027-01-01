@@ -30,7 +30,7 @@ def faults_at(state):
         elif y1 > cap - 70 and y0 < cap + 40:
             why = "under the captions"
         elif it["line"] < LABEL_MIN:
-            why = f"{it[line]:.0f}px text, unreadable"
+            why = f"{it['line']:.0f}px text, unreadable"
         out[(it["scene"], it["label"])] = why
     return out
 

@@ -1,7 +1,4365 @@
 {
-  "id": "mdoc-hidden-past", "channel": "hidden-past",
-  "fps": 30, "width": 1920, "height": 1080, "chunk_frames": 900, "lead_s": 0.4, "tail_s": 2,
-  "narration": "narration.txt",
-  "voice": { "name": "Charon", "style": "Read as a measured, serious history documentary narrator. Unhurried, clear and grave, never theatrical.", "gap_s": 0.6, "chapter_gap_s": 1.4 },
-  "engine": { "type": "html", "page": "scene/index.html", "workers": 2 }
+ "id": "mdoc-hidden-past",
+ "channel": "hidden-past",
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "chunk_frames": 900,
+ "lead_s": 0.4,
+ "tail_s": 2,
+ "narration": "narration.txt",
+ "voice": {
+  "name": "Charon",
+  "style": "Read as a measured, serious history documentary narrator. Unhurried, clear and grave, never theatrical.",
+  "gap_s": 0.6,
+  "chapter_gap_s": 1.4
+ },
+ "engine": {
+  "type": "html",
+  "page": "scene/index.html",
+  "workers": 2
+ },
+ "prepare": "python longform/shared/docu/fetch.py longform/mdoc/hidden-past/job.json",
+ "hash_paths": [
+  "repo:longform/shared/docu/stage.js"
+ ],
+ "data": {
+  "theme": {
+   "accent": "#d9a441",
+   "caption": "serif",
+   "captionY": 1010,
+   "head": "Head",
+   "body": "Body",
+   "mono": "Mono",
+   "bg": "#14100b",
+   "vignette": 0.4,
+   "grain": 0.05
+  },
+  "fonts": {
+   "Head": "cormorantgaramond/CormorantGaramond[wght].ttf",
+   "Body": "ebgaramond/EBGaramond[wght].ttf",
+   "Mono": "ibmplexmono/IBMPlexMono-Regular.ttf"
+  },
+  "speakers": [],
+  "assets": {
+   "potsdam": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 183-S38324, Tag von Potsdam, Adolf Hitler, Paul v. Hindenburg.jpg",
+    "width": 2400
+   },
+   "republic": {
+    "type": "archive",
+    "commons": "File:Proclamation of Weimar Republic by Philipp Scheidemann, 9 November 1918 (cropped).jpg",
+    "width": 2400
+   },
+   "armistice": {
+    "type": "document",
+    "commons": "File:NYTimes-Page1-11-11-1918.jpg",
+    "width": 2400
+   },
+   "revolt": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 146-1976-067-30A, Revolution in Berlin, Soldaten im Kampf.jpg",
+    "width": 2400
+   },
+   "govt": {
+    "type": "archive",
+    "commons": "File:1919 Weimar government.jpg",
+    "width": 2400
+   },
+   "young": {
+    "type": "photo",
+    "commons": "File:Hitler as young man.jpg",
+    "width": 2400
+   },
+   "unrest": {
+    "type": "document",
+    "commons": "File:February 1919 US News coverage of unrest in Germany.png",
+    "width": 2400
+   },
+   "note": {
+    "type": "document",
+    "commons": "File:GER-127a-Reichsbanknote-500 Billion Mark (1923).jpg",
+    "width": 2400
+   },
+   "million": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 102-00193, Inflation, Ein-Millionen-Markschein.jpg",
+    "width": 2400
+   },
+   "putsch": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 119-1486, Hitler-Putsch, München, Marienplatz.jpg",
+    "width": 2400
+   },
+   "odeon": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 119-1426, Hitler-Putsch, München, Odeonsplatz.jpg",
+    "width": 2400
+   },
+   "trial": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 102-00344A, München, nach Hitler-Ludendorff Prozess.jpg",
+    "width": 2400
+   },
+   "prison": {
+    "type": "photo",
+    "commons": "File:Hitler, Maurice, Kriebel, Hess, Weber, prison de Landsberg en 1924.jpg",
+    "width": 2400
+   },
+   "samarch": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 102-13378, Braunschweig, Hitler bei Marsch der SA.jpg",
+    "width": 2400
+   },
+   "spandau": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv B 145 Bild-P049500, Berlin, Aufmarsch der SA in Spandau.jpg",
+    "width": 2400
+   },
+   "soup": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 183-T0706-501, berlin, Armenspeisung.jpg",
+    "width": 2400
+   },
+   "hindenburg": {
+    "type": "photo",
+    "commons": "File:Bundesarchiv Bild 102-13227, Paul von Hindenburg.jpg",
+    "width": 2400
+   },
+   "posters": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 146-1983-122-01A, Wahlpropaganda der NSDAP.jpg",
+    "width": 2400
+   },
+   "papencab": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 102-13532, Berlin, Kabinett von Papen.jpg",
+    "width": 2400
+   },
+   "papen": {
+    "type": "photo",
+    "commons": "File:Bundesarchiv Bild 183-1988-0113-500, Franz v. Papen (cropped).jpg",
+    "width": 2400
+   },
+   "hitcab": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 102-15348, Reichskabinett Adolf Hitler.jpg",
+    "width": 2400
+   },
+   "fire": {
+    "type": "archive",
+    "commons": "File:Reichstagsbrand.jpg",
+    "width": 2400
+   },
+   "lubbe": {
+    "type": "photo",
+    "commons": "File:MarinusvanderLubbe1933.jpg",
+    "width": 2400
+   },
+   "enabling": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 102-14439, Rede Adolf Hitlers zum Ermächtigungsgesetz.jpg",
+    "width": 2400
+   },
+   "gazette": {
+    "type": "document",
+    "commons": "File:Enabling act of 1933 printed in the Reich Law Gazette.jpg",
+    "width": 2400
+   },
+   "sitting": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv N 1310 Bild-048, Berlin, Reichstagssitzung.jpg",
+    "width": 2400
+   },
+   "memorial": {
+    "type": "photo",
+    "commons": "File:Berlin Holocaust Memorial in snow.jpg",
+    "width": 2400
+   },
+   "spd": {
+    "type": "photo",
+    "commons": "File:SPD 1932 leadership.jpg",
+    "width": 2400
+   },
+   "thaelmann": {
+    "type": "photo",
+    "commons": "File:Ernst Thälmann 1932.jpg",
+    "width": 2400
+   },
+   "portrait": {
+    "type": "photo",
+    "commons": "File:Adolf Hitler cropped restored 3x4.jpg",
+    "width": 2400
+   },
+   "mic": {
+    "type": "archive",
+    "commons": "File:Bundesarchiv Bild 183-1987-0703-506, Adolf Hitler vor Rundfunk-Mikrofon.jpg",
+    "width": 2400
+   },
+   "fire1": {
+    "type": "archive",
+    "commons": "File:Reichstagfire1.jpg",
+    "width": 2400
+   }
+  },
+  "scenes": [
+   {
+    "from": "start",
+    "source": "Potsdam, 21 March 1933 · Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "potsdam",
+      "x": -200,
+      "y": 60,
+      "w": 1097,
+      "h": 800,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "30 January 1933",
+      "x": 700,
+      "y": 220,
+      "z": 12,
+      "size": 72,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:thirtieth"
+     },
+     {
+      "type": "text",
+      "text": "Appointed chancellor",
+      "x": 700,
+      "y": 120,
+      "z": 12,
+      "size": 48,
+      "style": "plain",
+      "appear": "word:chancellor"
+     },
+     {
+      "type": "text",
+      "text": "Photographed seven weeks later",
+      "x": 700,
+      "y": 30,
+      "z": 12,
+      "size": 32,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p0+4"
+     }
+    ],
+    "narration": "appointment",
+    "purpose": "open on the act of appointment",
+    "subject": "Hitler greets President Hindenburg",
+    "composition": "photograph left, date right",
+    "movement": "from the handshake across to the date",
+    "graphics": "date and office",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "start",
+      "pos": [
+       -75,
+       6,
+       1140
+      ],
+      "look": [
+       -75,
+       6,
+       0
+      ]
+     },
+     {
+      "at": "start+1.2",
+      "pos": [
+       -75,
+       6,
+       1140
+      ],
+      "look": [
+       -75,
+       6,
+       0
+      ]
+     },
+     {
+      "at": "p0+9",
+      "pos": [
+       114,
+       -14,
+       1425
+      ],
+      "look": [
+       114,
+       -14,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p0+11",
+    "source": "Election results: USHMM",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "posters",
+      "x": -520,
+      "y": 40,
+      "w": 820,
+      "h": 514,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        30,
+        -300,
+        2
+       ],
+       [
+        860,
+        -300,
+        2
+       ]
+      ],
+      "width": 4,
+      "color": "#efe6d2",
+      "draw_dur": 0.5
+     },
+     {
+      "type": "text",
+      "text": "Nazi share of the national vote, %",
+      "x": 440,
+      "y": 290,
+      "z": 12,
+      "size": 38,
+      "style": "plain",
+      "color": "#efe6d2",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        120,
+        -300,
+        0
+       ],
+       [
+        120,
+        -271.4,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p0+12",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "2.6%",
+      "x": 120,
+      "y": -225.39999999999998,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p0+12",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "May 1928",
+      "x": 120,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p0+12",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        285,
+        -300,
+        0
+       ],
+       [
+        285,
+        -102,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p0+13",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "18%",
+      "x": 285,
+      "y": -56,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p0+13",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Sep 1930",
+      "x": 285,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p0+13",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        450,
+        -300,
+        0
+       ],
+       [
+        450,
+        107,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p0+14.5",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "37%",
+      "x": 450,
+      "y": 153,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p0+14.5",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Jul 1932",
+      "x": 450,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p0+14.5",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        615,
+        -300,
+        0
+       ],
+       [
+        615,
+        63,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#d9a441",
+      "draw_at": "p0+16",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "33%",
+      "x": 615,
+      "y": 109,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p0+16",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Nov 1932",
+      "x": 615,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p0+16",
+      "data": true
+     }
+    ],
+    "narration": "never a majority",
+    "purpose": "show that the vote had just fallen",
+    "subject": "the vote before the appointment",
+    "composition": "posters left, bar chart right",
+    "movement": "from the chart back to the posters",
+    "graphics": "animated bars with values",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p0+11",
+      "pos": [
+       -348,
+       -129,
+       1111
+      ],
+      "look": [
+       -348,
+       -129,
+       0
+      ]
+     },
+     {
+      "at": "p0+12.2",
+      "pos": [
+       -348,
+       -129,
+       1111
+      ],
+      "look": [
+       -348,
+       -129,
+       0
+      ]
+     },
+     {
+      "at": "p0+18",
+      "pos": [
+       -91,
+       -149,
+       1388
+      ],
+      "look": [
+       -91,
+       -149,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p0+20",
+    "source": "Reichsgesetzblatt, 1933 · public domain",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "gazette",
+      "x": -420,
+      "y": 60,
+      "w": 569,
+      "h": 820,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "enabling",
+      "x": 520,
+      "y": 60,
+      "w": 960,
+      "h": 661,
+      "frame": 14,
+      "shadow": true
+     }
+    ],
+    "narration": "within two months",
+    "purpose": "set the question of the film",
+    "subject": "the law and the speech for it",
+    "composition": "gazette page beside speech photograph",
+    "movement": "from the printed law to the men",
+    "graphics": "none",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p0+20",
+      "pos": [
+       148,
+       2,
+       1409
+      ],
+      "look": [
+       148,
+       2,
+       0
+      ]
+     },
+     {
+      "at": "p0+21.2",
+      "pos": [
+       148,
+       2,
+       1409
+      ],
+      "look": [
+       148,
+       2,
+       0
+      ]
+     },
+     {
+      "at": "p1-2",
+      "pos": [
+       -193,
+       22,
+       1127
+      ],
+      "look": [
+       -193,
+       22,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p1",
+    "source": "The New York Times, 11 November 1918 · public domain",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "armistice",
+      "x": -250,
+      "y": 50,
+      "w": 662,
+      "h": 840,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "revolt",
+      "x": 720,
+      "y": 40,
+      "w": 940,
+      "h": 633,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "1918",
+      "x": 300,
+      "y": 420,
+      "z": 12,
+      "size": 44,
+      "style": "paper"
+     }
+    ],
+    "narration": "defeat",
+    "purpose": "date the defeat from a newspaper of the day",
+    "subject": "armistice front page",
+    "composition": "front page, then street fighting",
+    "movement": "from headline to the street",
+    "graphics": "year tag",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p1",
+      "pos": [
+       -28,
+       3,
+       1171
+      ],
+      "look": [
+       -28,
+       3,
+       0
+      ]
+     },
+     {
+      "at": "p1+1.2",
+      "pos": [
+       -28,
+       3,
+       1171
+      ],
+      "look": [
+       -28,
+       3,
+       0
+      ]
+     },
+     {
+      "at": "p1+6",
+      "pos": [
+       305,
+       -17,
+       1463
+      ],
+      "look": [
+       305,
+       -17,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p1+8",
+    "source": "Proclamation of the republic, 9 November 1918 · public domain",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "republic",
+      "x": -280,
+      "y": 60,
+      "w": 1083,
+      "h": 830,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        520,
+        340,
+        4
+       ],
+       [
+        520,
+        0,
+        4
+       ]
+      ],
+      "width": 6,
+      "color": "#d9a441",
+      "draw_dur": 2
+     },
+     {
+      "type": "rect",
+      "x": 520,
+      "y": 300,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "p1+8.5"
+     },
+     {
+      "type": "text",
+      "text": "1918",
+      "x": 710,
+      "y": 326,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p1+8.5",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Empire falls",
+      "x": 820,
+      "y": 268,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p1+8.5",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "rect",
+      "x": 520,
+      "y": 170,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "p1+11"
+     },
+     {
+      "type": "text",
+      "text": "1919",
+      "x": 710,
+      "y": 196,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p1+11",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Constitution",
+      "x": 820,
+      "y": 138,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p1+11",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "rect",
+      "x": 520,
+      "y": 40,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "p1+15"
+     },
+     {
+      "type": "text",
+      "text": "1919",
+      "x": 710,
+      "y": 66,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p1+15",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Free speech",
+      "x": 820,
+      "y": 8,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p1+15",
+      "in": "rise",
+      "data": true
+     }
+    ],
+    "narration": "the republic",
+    "purpose": "the new democracy and its burdens",
+    "subject": "proclamation of the republic",
+    "composition": "crowd photograph with chronology",
+    "movement": "from the crowd to the dates",
+    "graphics": "animated chronology",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p1+8",
+      "pos": [
+       -149,
+       17,
+       1151
+      ],
+      "look": [
+       -149,
+       17,
+       0
+      ]
+     },
+     {
+      "at": "p1+9.2",
+      "pos": [
+       -149,
+       17,
+       1151
+      ],
+      "look": [
+       -149,
+       17,
+       0
+      ]
+     },
+     {
+      "at": "p1+18.5",
+      "pos": [
+       49,
+       -3,
+       1438
+      ],
+      "look": [
+       49,
+       -3,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p1+20.5",
+    "source": "Weimar government, 1919 · public domain",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "govt",
+      "x": -330,
+      "y": 60,
+      "w": 1000,
+      "h": 628,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "unrest",
+      "x": 620,
+      "y": 50,
+      "w": 760,
+      "h": 681,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "A false story: the army was never beaten",
+      "x": 150,
+      "y": 450,
+      "z": 12,
+      "size": 44,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:dangerous"
+     },
+     {
+      "type": "text",
+      "text": "Treaty of Versailles, 1919",
+      "x": 150,
+      "y": -390,
+      "z": 12,
+      "size": 44,
+      "style": "paper",
+      "appear": "word:Versailles"
+     }
+    ],
+    "narration": "the stab in the back lie",
+    "purpose": "name the myth and label it false",
+    "subject": "government and press coverage of unrest",
+    "composition": "two documents of the year",
+    "movement": "from newspaper to government",
+    "graphics": "the claim labelled false",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p1+20.5",
+      "pos": [
+       85,
+       -31,
+       1527
+      ],
+      "look": [
+       85,
+       -31,
+       0
+      ]
+     },
+     {
+      "at": "p1+21.7",
+      "pos": [
+       85,
+       -31,
+       1527
+      ],
+      "look": [
+       85,
+       -31,
+       0
+      ]
+     },
+     {
+      "at": "p2-2",
+      "pos": [
+       -164,
+       -11,
+       1222
+      ],
+      "look": [
+       -164,
+       -11,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p2",
+    "source": "Public domain portrait; date as catalogued",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "young",
+      "x": -460,
+      "y": 50,
+      "w": 545,
+      "h": 840,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        160,
+        340,
+        4
+       ],
+       [
+        160,
+        0,
+        4
+       ]
+      ],
+      "width": 6,
+      "color": "#d9a441",
+      "draw_dur": 2
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 300,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "p2+1"
+     },
+     {
+      "type": "text",
+      "text": "1889",
+      "x": 350,
+      "y": 326,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p2+1",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Born in Austria",
+      "x": 460,
+      "y": 268,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p2+1",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 170,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "p2+6"
+     },
+     {
+      "type": "text",
+      "text": "1914-18",
+      "x": 350,
+      "y": 196,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p2+6",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "German army",
+      "x": 460,
+      "y": 138,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p2+6",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "rect",
+      "x": 160,
+      "y": 40,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "p2+20"
+     },
+     {
+      "type": "text",
+      "text": "1919",
+      "x": 350,
+      "y": 66,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p2+20",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Joins a tiny party",
+      "x": 460,
+      "y": 8,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p2+20",
+      "in": "rise",
+      "data": true
+     }
+    ],
+    "narration": "early life",
+    "purpose": "who he was before politics",
+    "subject": "portrait as a young man",
+    "composition": "whole portrait with chronology",
+    "movement": "from the face to the dates",
+    "graphics": "chronology",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p2",
+      "pos": [
+       -301,
+       12,
+       1149
+      ],
+      "look": [
+       -301,
+       12,
+       0
+      ]
+     },
+     {
+      "at": "p2+1.2",
+      "pos": [
+       -301,
+       12,
+       1149
+      ],
+      "look": [
+       -301,
+       12,
+       0
+      ]
+     },
+     {
+      "at": "p2+20",
+      "pos": [
+       -63,
+       -8,
+       1437
+      ],
+      "look": [
+       -63,
+       -8,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p2+22",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "samarch",
+      "x": -240,
+      "y": 50,
+      "w": 1200,
+      "h": 792,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "National Socialist German\nWorkers' Party",
+      "x": 650,
+      "y": 200,
+      "z": 12,
+      "size": 48,
+      "style": "plain",
+      "appear": "word:National"
+     },
+     {
+      "type": "text",
+      "text": "the Nazis",
+      "x": 650,
+      "y": 50,
+      "z": 12,
+      "size": 60,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p2+29"
+     },
+     {
+      "type": "text",
+      "text": "Party leader by 1921",
+      "x": 650,
+      "y": -110,
+      "z": 12,
+      "size": 44,
+      "style": "plain",
+      "appear": "p2+24"
+     }
+    ],
+    "narration": "the party is renamed",
+    "purpose": "show what the party became",
+    "subject": "a later march of its stormtroopers (Braunschweig, 1931)",
+    "composition": "march photograph with party name",
+    "movement": "across the marching column",
+    "graphics": "party name",
+    "transition": "cut",
+    "status": "Photograph from 1931",
+    "camera": [
+     {
+      "at": "p2+22",
+      "pos": [
+       -124,
+       -24,
+       1178
+      ],
+      "look": [
+       -124,
+       -24,
+       0
+      ]
+     },
+     {
+      "at": "p2+23.2",
+      "pos": [
+       -124,
+       -24,
+       1178
+      ],
+      "look": [
+       -124,
+       -24,
+       0
+      ]
+     },
+     {
+      "at": "p3-2",
+      "pos": [
+       51,
+       -44,
+       1472
+      ],
+      "look": [
+       51,
+       -44,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p3",
+    "source": "Reichsbank note, 1923 · public domain; Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "note",
+      "x": -260,
+      "y": 120,
+      "w": 1200,
+      "h": 593,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "million",
+      "x": 760,
+      "y": -40,
+      "w": 600,
+      "h": 412,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "One US dollar in marks",
+      "x": 760,
+      "y": 420,
+      "z": 12,
+      "size": 36,
+      "style": "plain",
+      "font": "Body"
+     },
+     {
+      "type": "count",
+      "x": 760,
+      "y": 320,
+      "z": 12,
+      "from": 65,
+      "to": 4200000000000,
+      "size": 58,
+      "style": "plain",
+      "color": "#d9a441",
+      "count_at": "word:dollar",
+      "count_dur": 5
+     }
+    ],
+    "narration": "hyperinflation",
+    "purpose": "make the collapse of money visible",
+    "subject": "a 500 billion mark note",
+    "composition": "banknote with a running exchange rate",
+    "movement": "from the note to the rate",
+    "graphics": "counting figure, 1920 to November 1923",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p3",
+      "pos": [
+       100,
+       -88,
+       1584
+      ],
+      "look": [
+       100,
+       -88,
+       0
+      ]
+     },
+     {
+      "at": "p3+1.2",
+      "pos": [
+       100,
+       -88,
+       1584
+      ],
+      "look": [
+       100,
+       -88,
+       0
+      ]
+     },
+     {
+      "at": "p3+13",
+      "pos": [
+       -116,
+       -68,
+       1268
+      ],
+      "look": [
+       -116,
+       -68,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p3+15",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "putsch",
+      "x": -500,
+      "y": 60,
+      "w": 980,
+      "h": 579,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "odeon",
+      "x": 560,
+      "y": 60,
+      "w": 980,
+      "h": 589,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Munich, November 1923",
+      "x": 0,
+      "y": 450,
+      "z": 12,
+      "size": 44,
+      "style": "paper",
+      "appear": "p3+16"
+     }
+    ],
+    "narration": "the coup",
+    "purpose": "the attempt to take power by force",
+    "subject": "the Beer Hall Putsch in the streets",
+    "composition": "two photographs from the day",
+    "movement": "from Marienplatz to Odeonsplatz",
+    "graphics": "place and date",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p3+15",
+      "pos": [
+       -288,
+       -64,
+       1346
+      ],
+      "look": [
+       -288,
+       -64,
+       0
+      ]
+     },
+     {
+      "at": "p3+16.2",
+      "pos": [
+       -288,
+       -64,
+       1346
+      ],
+      "look": [
+       -288,
+       -64,
+       0
+      ]
+     },
+     {
+      "at": "p4-2",
+      "pos": [
+       30,
+       -84,
+       1682
+      ],
+      "look": [
+       30,
+       -84,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p4",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "trial",
+      "x": -340,
+      "y": 60,
+      "w": 1099,
+      "h": 800,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "High treason",
+      "x": 640,
+      "y": 220,
+      "z": 12,
+      "size": 70,
+      "style": "plain",
+      "appear": "word:treason"
+     },
+     {
+      "type": "text",
+      "text": "Sentence: 5 years\nparole possible",
+      "x": 640,
+      "y": 40,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:sentence"
+     },
+     {
+      "type": "text",
+      "text": "Free by December 1924",
+      "x": 640,
+      "y": -150,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "appear": "word:free"
+     }
+    ],
+    "narration": "the trial",
+    "purpose": "show the leniency",
+    "subject": "the defendants after the trial",
+    "composition": "group photograph with verdict facts",
+    "movement": "across the defendants to the sentence",
+    "graphics": "verdict, sentence, release",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p4",
+      "pos": [
+       -207,
+       -5,
+       1167
+      ],
+      "look": [
+       -207,
+       -5,
+       0
+      ]
+     },
+     {
+      "at": "p4+1.2",
+      "pos": [
+       -207,
+       -5,
+       1167
+      ],
+      "look": [
+       -207,
+       -5,
+       0
+      ]
+     },
+     {
+      "at": "p4+9",
+      "pos": [
+       -7,
+       -25,
+       1459
+      ],
+      "look": [
+       -7,
+       -25,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p4+11",
+    "source": "Landsberg prison, 1924 · public domain",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "prison",
+      "x": -360,
+      "y": 60,
+      "w": 1000,
+      "h": 763,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "New method:\ndestroy democracy\nfrom inside it",
+      "x": 620,
+      "y": 110,
+      "z": 12,
+      "size": 58,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:inside"
+     }
+    ],
+    "narration": "the lesson",
+    "purpose": "the change of strategy",
+    "subject": "Hitler and fellow prisoners at Landsberg",
+    "composition": "prison photograph with the new method",
+    "movement": "from the words back to the men",
+    "graphics": "one sentence",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p4+11",
+      "pos": [
+       3,
+       -33,
+       1427
+      ],
+      "look": [
+       3,
+       -33,
+       0
+      ]
+     },
+     {
+      "at": "p4+12.2",
+      "pos": [
+       3,
+       -33,
+       1427
+      ],
+      "look": [
+       3,
+       -33,
+       0
+      ]
+     },
+     {
+      "at": "p5-2",
+      "pos": [
+       -215,
+       -13,
+       1142
+      ],
+      "look": [
+       -215,
+       -13,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p5",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "spandau",
+      "x": -260,
+      "y": 60,
+      "w": 1150,
+      "h": 789,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "SA\nSS\nHitler Youth\nDistrict organisers",
+      "x": 660,
+      "y": 60,
+      "z": 12,
+      "size": 56,
+      "style": "plain",
+      "appear": "word:paramilitary"
+     }
+    ],
+    "narration": "the wilderness years",
+    "purpose": "the organisation built under his control",
+    "subject": "an SA formation",
+    "composition": "march photograph with the four arms of the party",
+    "movement": "from the marchers to the list",
+    "graphics": "organisation list",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p5",
+      "pos": [
+       -138,
+       -9,
+       1163
+      ],
+      "look": [
+       -138,
+       -9,
+       0
+      ]
+     },
+     {
+      "at": "p5+1.2",
+      "pos": [
+       -138,
+       -9,
+       1163
+      ],
+      "look": [
+       -138,
+       -9,
+       0
+      ]
+     },
+     {
+      "at": "p5+16",
+      "pos": [
+       45,
+       -29,
+       1454
+      ],
+      "look": [
+       45,
+       -29,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p5+18",
+    "source": "Election results: USHMM",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "portrait",
+      "x": -520,
+      "y": 60,
+      "w": 600,
+      "h": 799,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        50,
+        -300,
+        2
+       ],
+       [
+        880,
+        -300,
+        2
+       ]
+      ],
+      "width": 4,
+      "color": "#efe6d2",
+      "draw_dur": 0.5
+     },
+     {
+      "type": "text",
+      "text": "Nazi share of the national vote, %",
+      "x": 460,
+      "y": 290,
+      "z": 12,
+      "size": 38,
+      "style": "plain",
+      "color": "#efe6d2",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        140,
+        -300,
+        0
+       ],
+       [
+        140,
+        -271.4,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#d9a441",
+      "draw_at": "word:May",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "2.6%",
+      "x": 140,
+      "y": -225.39999999999998,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "word:May",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "May 1928",
+      "x": 140,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "word:May",
+      "data": true
+     }
+    ],
+    "narration": "a tiny vote",
+    "purpose": "show how small the party was in 1928",
+    "subject": "Hitler and the 1928 result",
+    "composition": "whole portrait beside chart",
+    "movement": "from the man to the small bar",
+    "graphics": "2.6 percent bar",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p5+18",
+      "pos": [
+       -322,
+       17,
+       1115
+      ],
+      "look": [
+       -322,
+       17,
+       0
+      ]
+     },
+     {
+      "at": "p5+19.2",
+      "pos": [
+       -322,
+       17,
+       1115
+      ],
+      "look": [
+       -322,
+       17,
+       0
+      ]
+     },
+     {
+      "at": "p6-2",
+      "pos": [
+       -26,
+       -3,
+       1393
+      ],
+      "look": [
+       -26,
+       -3,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p6",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "soup",
+      "x": -340,
+      "y": 60,
+      "w": 1150,
+      "h": 817,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        520,
+        340,
+        4
+       ],
+       [
+        520,
+        0,
+        4
+       ]
+      ],
+      "width": 6,
+      "color": "#d9a441",
+      "draw_dur": 2
+     },
+     {
+      "type": "rect",
+      "x": 520,
+      "y": 300,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "word:Depression"
+     },
+     {
+      "type": "text",
+      "text": "1929",
+      "x": 710,
+      "y": 326,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:Depression",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Depression",
+      "x": 820,
+      "y": 268,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "word:Depression",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "rect",
+      "x": 520,
+      "y": 170,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "word:coalition"
+     },
+     {
+      "type": "text",
+      "text": "1930",
+      "x": 710,
+      "y": 196,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:coalition",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Coalition breaks",
+      "x": 820,
+      "y": 138,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "word:coalition",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "rect",
+      "x": 520,
+      "y": 40,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "word:decree"
+     },
+     {
+      "type": "text",
+      "text": "1930",
+      "x": 710,
+      "y": 66,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:decree",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Rule by decree",
+      "x": 820,
+      "y": 8,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "word:decree",
+      "in": "rise",
+      "data": true
+     }
+    ],
+    "narration": "the Depression",
+    "purpose": "unemployment and political deadlock",
+    "subject": "a public soup kitchen in Berlin",
+    "composition": "queue photograph with chronology",
+    "movement": "from the dates into the queue",
+    "graphics": "chronology",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p6",
+      "pos": [
+       18,
+       -45,
+       1540
+      ],
+      "look": [
+       18,
+       -45,
+       0
+      ]
+     },
+     {
+      "at": "p6+1.2",
+      "pos": [
+       18,
+       -45,
+       1540
+      ],
+      "look": [
+       18,
+       -45,
+       0
+      ]
+     },
+     {
+      "at": "p6+20",
+      "pos": [
+       -197,
+       -25,
+       1232
+      ],
+      "look": [
+       -197,
+       -25,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p6+22",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "hindenburg",
+      "x": -430,
+      "y": 60,
+      "w": 1000,
+      "h": 714,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "sitting",
+      "x": 620,
+      "y": 60,
+      "w": 898,
+      "h": 640,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Article 48: ruling without parliament",
+      "x": 100,
+      "y": 455,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p6+23"
+     }
+    ],
+    "narration": "Article 48",
+    "purpose": "the habit of decree began before Hitler",
+    "subject": "Hindenburg and the Reichstag",
+    "composition": "president and chamber side by side",
+    "movement": "from the president to the chamber",
+    "graphics": "the article named",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p6+22",
+      "pos": [
+       -230,
+       -46,
+       1319
+      ],
+      "look": [
+       -230,
+       -46,
+       0
+      ]
+     },
+     {
+      "at": "p6+23.2",
+      "pos": [
+       -230,
+       -46,
+       1319
+      ],
+      "look": [
+       -230,
+       -46,
+       0
+      ]
+     },
+     {
+      "at": "p7-2",
+      "pos": [
+       70,
+       -66,
+       1649
+      ],
+      "look": [
+       70,
+       -66,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p7",
+    "source": "Election results: USHMM; Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "posters",
+      "x": -520,
+      "y": 60,
+      "w": 900,
+      "h": 564,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        50,
+        -300,
+        2
+       ],
+       [
+        880,
+        -300,
+        2
+       ]
+      ],
+      "width": 4,
+      "color": "#efe6d2",
+      "draw_dur": 0.5
+     },
+     {
+      "type": "text",
+      "text": "Nazi share of the national vote, %",
+      "x": 460,
+      "y": 290,
+      "z": 12,
+      "size": 38,
+      "style": "plain",
+      "color": "#efe6d2",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        140,
+        -300,
+        0
+       ],
+       [
+        140,
+        -271.4,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p7",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "2.6%",
+      "x": 140,
+      "y": -225.39999999999998,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p7",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "May 1928",
+      "x": 140,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p7",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        305,
+        -300,
+        0
+       ],
+       [
+        305,
+        -102,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#d9a441",
+      "draw_at": "word:eighteen",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "18%",
+      "x": 305,
+      "y": -56,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "word:eighteen",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Sep 1930",
+      "x": 305,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "word:eighteen",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Work. Order. National revival.",
+      "x": -520,
+      "y": 455,
+      "z": 12,
+      "size": 44,
+      "style": "paper",
+      "appear": "p7+11.5"
+     }
+    ],
+    "narration": "breakthrough",
+    "purpose": "the jump to 18 percent and how it was sold",
+    "subject": "campaign posters and the result",
+    "composition": "posters beside chart",
+    "movement": "from posters to the new bar",
+    "graphics": "bars for 1928 and 1930",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p7",
+      "pos": [
+       -352,
+       25,
+       1150
+      ],
+      "look": [
+       -352,
+       25,
+       0
+      ]
+     },
+     {
+      "at": "p7+1.2",
+      "pos": [
+       -352,
+       25,
+       1150
+      ],
+      "look": [
+       -352,
+       25,
+       0
+      ]
+     },
+     {
+      "at": "p8-2",
+      "pos": [
+       -101,
+       5,
+       1437
+      ],
+      "look": [
+       -101,
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p8",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "spandau",
+      "x": -360,
+      "y": 60,
+      "w": 1150,
+      "h": 789,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "800,000+",
+      "x": 660,
+      "y": 240,
+      "z": 12,
+      "size": 96,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:thousand"
+     },
+     {
+      "type": "text",
+      "text": "party members, end of 1931",
+      "x": 660,
+      "y": 140,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "word:thousand"
+     },
+     {
+      "type": "text",
+      "text": "April 1932: SA banned",
+      "x": 660,
+      "y": -80,
+      "z": 12,
+      "size": 52,
+      "style": "plain",
+      "appear": "word:banned"
+     }
+    ],
+    "narration": "mass movement and the ban",
+    "purpose": "the state did try to act",
+    "subject": "SA columns",
+    "composition": "march photograph with figures",
+    "movement": "out from the ranks to the ban",
+    "graphics": "membership and ban date",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p8",
+      "pos": [
+       -3,
+       -58,
+       1539
+      ],
+      "look": [
+       -3,
+       -58,
+       0
+      ]
+     },
+     {
+      "at": "p8+1.2",
+      "pos": [
+       -3,
+       -58,
+       1539
+      ],
+      "look": [
+       -3,
+       -58,
+       0
+      ]
+     },
+     {
+      "at": "p9-2",
+      "pos": [
+       -217,
+       -38,
+       1231
+      ],
+      "look": [
+       -217,
+       -38,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p9",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "papencab",
+      "x": -340,
+      "y": 60,
+      "w": 1150,
+      "h": 736,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "papen",
+      "x": 640,
+      "y": 60,
+      "w": 520,
+      "h": 715,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "The price: lift the ban, call an election",
+      "x": 120,
+      "y": 455,
+      "z": 12,
+      "size": 44,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:price"
+     }
+    ],
+    "narration": "the ban lifted",
+    "purpose": "a deal that served the Nazis",
+    "subject": "Papen and his cabinet",
+    "composition": "cabinet photograph and portrait",
+    "movement": "from the cabinet to Papen",
+    "graphics": "the terms of the deal",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p9",
+      "pos": [
+       -207,
+       3,
+       1199
+      ],
+      "look": [
+       -207,
+       3,
+       0
+      ]
+     },
+     {
+      "at": "p9+1.2",
+      "pos": [
+       -207,
+       3,
+       1199
+      ],
+      "look": [
+       -207,
+       3,
+       0
+      ]
+     },
+     {
+      "at": "p10-2",
+      "pos": [
+       -7,
+       -17,
+       1499
+      ],
+      "look": [
+       -7,
+       -17,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p10",
+    "source": "Election results: USHMM; Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "hindenburg",
+      "x": -520,
+      "y": 60,
+      "w": 900,
+      "h": 642,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        50,
+        -300,
+        2
+       ],
+       [
+        880,
+        -300,
+        2
+       ]
+      ],
+      "width": 4,
+      "color": "#efe6d2",
+      "draw_dur": 0.5
+     },
+     {
+      "type": "text",
+      "text": "Nazi share of the national vote, %",
+      "x": 460,
+      "y": 290,
+      "z": 12,
+      "size": 38,
+      "style": "plain",
+      "color": "#efe6d2",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        140,
+        -300,
+        0
+       ],
+       [
+        140,
+        -271.4,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p10+0.5",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "2.6%",
+      "x": 140,
+      "y": -225.39999999999998,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p10+0.5",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "May 1928",
+      "x": 140,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p10+0.5",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        305,
+        -300,
+        0
+       ],
+       [
+        305,
+        -102,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p10+2",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "18%",
+      "x": 305,
+      "y": -56,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p10+2",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Sep 1930",
+      "x": 305,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p10+2",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        470,
+        -300,
+        0
+       ],
+       [
+        470,
+        107,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#d9a441",
+      "draw_at": "p10+12",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "37%",
+      "x": 470,
+      "y": 153,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p10+12",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Jul 1932",
+      "x": 470,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p10+12",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Refused the chancellorship",
+      "x": -520,
+      "y": 455,
+      "z": 12,
+      "size": 44,
+      "style": "plain",
+      "appear": "p10+16"
+     }
+    ],
+    "narration": "1932 elections",
+    "purpose": "largest party, still refused",
+    "subject": "Hindenburg and the July result",
+    "composition": "president beside chart",
+    "movement": "from the bars to the man who refused",
+    "graphics": "37 percent",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p10",
+      "pos": [
+       -352,
+       25,
+       1150
+      ],
+      "look": [
+       -352,
+       25,
+       0
+      ]
+     },
+     {
+      "at": "p10+1.2",
+      "pos": [
+       -352,
+       25,
+       1150
+      ],
+      "look": [
+       -352,
+       25,
+       0
+      ]
+     },
+     {
+      "at": "p11-2",
+      "pos": [
+       -101,
+       5,
+       1437
+      ],
+      "look": [
+       -101,
+       5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p11",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "spd",
+      "x": -480,
+      "y": 60,
+      "w": 560,
+      "h": 747,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "papencab",
+      "x": 380,
+      "y": 60,
+      "w": 1000,
+      "h": 640,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Prussia taken over, July 1932",
+      "x": 380,
+      "y": 455,
+      "z": 12,
+      "size": 44,
+      "style": "paper",
+      "appear": "word:Prussia"
+     }
+    ],
+    "narration": "Prussia",
+    "purpose": "a barrier removed by non-Nazis",
+    "subject": "Papen's government",
+    "composition": "Social Democrats of Prussia's governing party and Papen's cabinet",
+    "movement": "from the cabinet to the opposition",
+    "graphics": "date tag",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p11",
+      "pos": [
+       60,
+       30,
+       1364
+      ],
+      "look": [
+       60,
+       30,
+       0
+      ]
+     },
+     {
+      "at": "p11+1.2",
+      "pos": [
+       60,
+       30,
+       1364
+      ],
+      "look": [
+       60,
+       30,
+       0
+      ]
+     },
+     {
+      "at": "p12-2",
+      "pos": [
+       -264,
+       50,
+       1091
+      ],
+      "look": [
+       -264,
+       50,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p12",
+    "source": "Election results: USHMM; Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "thaelmann",
+      "x": -520,
+      "y": 60,
+      "w": 600,
+      "h": 800,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        50,
+        -300,
+        2
+       ],
+       [
+        880,
+        -300,
+        2
+       ]
+      ],
+      "width": 4,
+      "color": "#efe6d2",
+      "draw_dur": 0.5
+     },
+     {
+      "type": "text",
+      "text": "Nazi share of the national vote, %",
+      "x": 460,
+      "y": 290,
+      "z": 12,
+      "size": 38,
+      "style": "plain",
+      "color": "#efe6d2",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        140,
+        -300,
+        0
+       ],
+       [
+        140,
+        -271.4,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p12+0.3",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "2.6%",
+      "x": 140,
+      "y": -225.39999999999998,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p12+0.3",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "May 1928",
+      "x": 140,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p12+0.3",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        305,
+        -300,
+        0
+       ],
+       [
+        305,
+        -102,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p12+0.8",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "18%",
+      "x": 305,
+      "y": -56,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p12+0.8",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Sep 1930",
+      "x": 305,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p12+0.8",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        470,
+        -300,
+        0
+       ],
+       [
+        470,
+        107,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p12+1.3",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "37%",
+      "x": 470,
+      "y": 153,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p12+1.3",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Jul 1932",
+      "x": 470,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p12+1.3",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        635,
+        -300,
+        0
+       ],
+       [
+        635,
+        63,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#d9a441",
+      "draw_at": "p12+4",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "33%",
+      "x": 635,
+      "y": 109,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p12+4",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Nov 1932",
+      "x": 635,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p12+4",
+      "data": true
+     }
+    ],
+    "narration": "the setback",
+    "purpose": "the vote falls in November",
+    "subject": "a rival leader and the fall to 33",
+    "composition": "Communist leader beside chart",
+    "movement": "from the falling bar out",
+    "graphics": "33 percent",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p12",
+      "pos": [
+       -322,
+       17,
+       1115
+      ],
+      "look": [
+       -322,
+       17,
+       0
+      ]
+     },
+     {
+      "at": "p12+1.2",
+      "pos": [
+       -322,
+       17,
+       1115
+      ],
+      "look": [
+       -322,
+       17,
+       0
+      ]
+     },
+     {
+      "at": "p13-2",
+      "pos": [
+       -26,
+       -3,
+       1394
+      ],
+      "look": [
+       -26,
+       -3,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p13",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "papen",
+      "x": -520,
+      "y": 60,
+      "w": 560,
+      "h": 770,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "hitcab",
+      "x": 330,
+      "y": 60,
+      "w": 1139,
+      "h": 780,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Put him in office, and control him",
+      "x": 120,
+      "y": 460,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p13+18"
+     }
+    ],
+    "narration": "the deal",
+    "purpose": "the conservatives' plan",
+    "subject": "Papen and the cabinet of January 1933",
+    "composition": "schemer left, resulting cabinet right",
+    "movement": "from Papen to the cabinet he built",
+    "graphics": "the plan in one line",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p13",
+      "pos": [
+       -292,
+       42,
+       1124
+      ],
+      "look": [
+       -292,
+       42,
+       0
+      ]
+     },
+     {
+      "at": "p13+1.2",
+      "pos": [
+       -292,
+       42,
+       1124
+      ],
+      "look": [
+       -292,
+       42,
+       0
+      ]
+     },
+     {
+      "at": "p14-2",
+      "pos": [
+       50,
+       22,
+       1405
+      ],
+      "look": [
+       50,
+       22,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p14",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "portrait",
+      "x": -300,
+      "y": 60,
+      "w": 630,
+      "h": 839,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Crisis\nVoters\nInstitutions\nIndividuals",
+      "x": 680,
+      "y": 60,
+      "z": 12,
+      "size": 58,
+      "style": "plain",
+      "appear": "word:argue"
+     },
+     {
+      "type": "text",
+      "text": "The appointment was a choice",
+      "x": 120,
+      "y": 465,
+      "z": 12,
+      "size": 44,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:choice"
+     }
+    ],
+    "narration": "historians disagree",
+    "purpose": "state the debate and what is not debated",
+    "subject": "the appointment's two men",
+    "composition": "photograph with the four explanations",
+    "movement": "from the list to the handshake",
+    "graphics": "four factors",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p14",
+      "pos": [
+       122,
+       8,
+       1456
+      ],
+      "look": [
+       122,
+       8,
+       0
+      ]
+     },
+     {
+      "at": "p14+1.2",
+      "pos": [
+       122,
+       8,
+       1456
+      ],
+      "look": [
+       122,
+       8,
+       0
+      ]
+     },
+     {
+      "at": "p15-2",
+      "pos": [
+       -131,
+       28,
+       1165
+      ],
+      "look": [
+       -131,
+       28,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p15",
+    "source": "Reichstag fire, 27 February 1933 · public domain",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "fire",
+      "x": -420,
+      "y": 60,
+      "w": 682,
+      "h": 840,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "lubbe",
+      "x": 470,
+      "y": 60,
+      "w": 900,
+      "h": 653,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Marinus van der Lubbe, convicted",
+      "x": 470,
+      "y": 455,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "word:Dutchman"
+     }
+    ],
+    "narration": "the fire",
+    "purpose": "the event and the open question",
+    "subject": "the burning building and the convicted man",
+    "composition": "two photographs",
+    "movement": "from the flames to the defendant",
+    "graphics": "name and verdict",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p15",
+      "pos": [
+       -220,
+       22,
+       1149
+      ],
+      "look": [
+       -220,
+       22,
+       0
+      ]
+     },
+     {
+      "at": "p15+1.2",
+      "pos": [
+       -220,
+       22,
+       1149
+      ],
+      "look": [
+       -220,
+       22,
+       0
+      ]
+     },
+     {
+      "at": "p15+11",
+      "pos": [
+       80,
+       2,
+       1437
+      ],
+      "look": [
+       80,
+       2,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p15+13",
+    "source": "USHMM; Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "fire1",
+      "x": -330,
+      "y": 60,
+      "w": 614,
+      "h": 841,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Suspended:\nspeech\npress\nassembly",
+      "x": 640,
+      "y": 120,
+      "z": 12,
+      "size": 60,
+      "style": "plain",
+      "appear": "p15+14"
+     },
+     {
+      "type": "text",
+      "text": "In force until 1945",
+      "x": 640,
+      "y": -200,
+      "z": 12,
+      "size": 44,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p15+26"
+     }
+    ],
+    "narration": "the decree",
+    "purpose": "what was taken away",
+    "subject": "the parliament before the fire",
+    "composition": "chamber with the list of rights",
+    "movement": "from the list to the chamber",
+    "graphics": "rights removed",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p15+13",
+      "pos": [
+       -157,
+       22,
+       1151
+      ],
+      "look": [
+       -157,
+       22,
+       0
+      ]
+     },
+     {
+      "at": "p15+14.2",
+      "pos": [
+       -157,
+       22,
+       1151
+      ],
+      "look": [
+       -157,
+       22,
+       0
+      ]
+     },
+     {
+      "at": "p16-2",
+      "pos": [
+       104,
+       2,
+       1438
+      ],
+      "look": [
+       104,
+       2,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p16",
+    "source": "Election results: USHMM; Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "mic",
+      "x": -520,
+      "y": 60,
+      "w": 880,
+      "h": 660,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        50,
+        -300,
+        2
+       ],
+       [
+        880,
+        -300,
+        2
+       ]
+      ],
+      "width": 4,
+      "color": "#efe6d2",
+      "draw_dur": 0.5
+     },
+     {
+      "type": "text",
+      "text": "Nazi share of the national vote, %",
+      "x": 460,
+      "y": 290,
+      "z": 12,
+      "size": 38,
+      "style": "plain",
+      "color": "#efe6d2",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        140,
+        -300,
+        0
+       ],
+       [
+        140,
+        -271.4,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p16",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "2.6%",
+      "x": 140,
+      "y": -225.39999999999998,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p16",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "May 1928",
+      "x": 140,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p16",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        305,
+        -300,
+        0
+       ],
+       [
+        305,
+        -102,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p16+0.4",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "18%",
+      "x": 305,
+      "y": -56,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p16+0.4",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Sep 1930",
+      "x": 305,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p16+0.4",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        470,
+        -300,
+        0
+       ],
+       [
+        470,
+        107,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p16+0.8",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "37%",
+      "x": 470,
+      "y": 153,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p16+0.8",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Jul 1932",
+      "x": 470,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p16+0.8",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        635,
+        -300,
+        0
+       ],
+       [
+        635,
+        63,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#8a7a5c",
+      "draw_at": "p16+1.2",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "33%",
+      "x": 635,
+      "y": 109,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p16+1.2",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Nov 1932",
+      "x": 635,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p16+1.2",
+      "data": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        800,
+        -300,
+        0
+       ],
+       [
+        800,
+        184,
+        0
+       ]
+      ],
+      "width": 96,
+      "color": "#d9a441",
+      "draw_at": "p16+6",
+      "draw_dur": 0.9
+     },
+     {
+      "type": "text",
+      "text": "44*",
+      "x": 800,
+      "y": 230,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "p16+6",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Mar 1933",
+      "x": 800,
+      "y": -342,
+      "z": 12,
+      "size": 28,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p16+6",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "* vote held amid arrests and intimidation",
+      "x": 470,
+      "y": 455,
+      "z": 12,
+      "size": 30,
+      "style": "plain",
+      "font": "Body"
+     }
+    ],
+    "narration": "March 1933",
+    "purpose": "even under terror, no majority alone",
+    "subject": "the last multi-party vote",
+    "composition": "march photograph beside full chart",
+    "movement": "from the marchers to the last bar",
+    "graphics": "44 percent, footnoted",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p16",
+      "pos": [
+       -54,
+       -29,
+       1497
+      ],
+      "look": [
+       -54,
+       -29,
+       0
+      ]
+     },
+     {
+      "at": "p16+1.2",
+      "pos": [
+       -54,
+       -29,
+       1497
+      ],
+      "look": [
+       -54,
+       -29,
+       0
+      ]
+     },
+     {
+      "at": "p17-2",
+      "pos": [
+       -333,
+       -9,
+       1198
+      ],
+      "look": [
+       -333,
+       -9,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p17",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "enabling",
+      "x": -320,
+      "y": 60,
+      "w": 1150,
+      "h": 792,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "81 Communists kept away\n26 Social Democrats kept away",
+      "x": 660,
+      "y": 150,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "appear": "word:eighty"
+     },
+     {
+      "type": "text",
+      "text": "SA and SS line the chamber",
+      "x": 660,
+      "y": -60,
+      "z": 12,
+      "size": 40,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:lined"
+     }
+    ],
+    "narration": "the vote",
+    "purpose": "how the majority was manufactured",
+    "subject": "Hitler speaking on the Enabling Act",
+    "composition": "speech photograph with the exclusions",
+    "movement": "out from the podium to the numbers",
+    "graphics": "who was kept away",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p17",
+      "pos": [
+       -183,
+       -28,
+       1211
+      ],
+      "look": [
+       -183,
+       -28,
+       0
+      ]
+     },
+     {
+      "at": "p17+1.2",
+      "pos": [
+       -183,
+       -28,
+       1211
+      ],
+      "look": [
+       -183,
+       -28,
+       0
+      ]
+     },
+     {
+      "at": "p17+16",
+      "pos": [
+       22,
+       -48,
+       1514
+      ],
+      "look": [
+       22,
+       -48,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p17+18",
+    "source": "Reichsgesetzblatt, 24 March 1933 · public domain",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "gazette",
+      "x": -400,
+      "y": 50,
+      "w": 590,
+      "h": 850,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "sitting",
+      "x": 520,
+      "y": 40,
+      "w": 898,
+      "h": 640,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Only the Social Democrats voted no",
+      "x": 300,
+      "y": 455,
+      "z": 12,
+      "size": 44,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p17+19"
+     }
+    ],
+    "narration": "the law",
+    "purpose": "the act itself in print",
+    "subject": "the Enabling Act in the law gazette",
+    "composition": "the page and the chamber",
+    "movement": "from the chamber into the printed law",
+    "graphics": "the one party against",
+    "transition": "cut",
+    "camera": [
+     {
+      "at": "p17+18",
+      "pos": [
+       -185,
+       15,
+       1172
+      ],
+      "look": [
+       -185,
+       15,
+       0
+      ]
+     },
+     {
+      "at": "p17+19.2",
+      "pos": [
+       -185,
+       15,
+       1172
+      ],
+      "look": [
+       -185,
+       15,
+       0
+      ]
+     },
+     {
+      "at": "p18-2",
+      "pos": [
+       137,
+       -5,
+       1465
+      ],
+      "look": [
+       137,
+       -5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p18",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "hitcab",
+      "x": -360,
+      "y": 60,
+      "w": 1100,
+      "h": 754,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        420,
+        340,
+        4
+       ],
+       [
+        420,
+        0,
+        4
+       ]
+      ],
+      "width": 6,
+      "color": "#d9a441",
+      "draw_dur": 2
+     },
+     {
+      "type": "rect",
+      "x": 420,
+      "y": 300,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "p18+1.5"
+     },
+     {
+      "type": "text",
+      "text": "April 1933",
+      "x": 610,
+      "y": 326,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p18+1.5",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Civil service purged",
+      "x": 720,
+      "y": 268,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p18+1.5",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "rect",
+      "x": 420,
+      "y": 170,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "p18+5.5"
+     },
+     {
+      "type": "text",
+      "text": "July 1933",
+      "x": 610,
+      "y": 196,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "p18+5.5",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "One legal party",
+      "x": 720,
+      "y": 138,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "p18+5.5",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "rect",
+      "x": 420,
+      "y": 40,
+      "z": 6,
+      "w": 26,
+      "h": 26,
+      "color": "#d9a441",
+      "appear": "word:August"
+     },
+     {
+      "type": "text",
+      "text": "Aug 1934",
+      "x": 610,
+      "y": 66,
+      "z": 12,
+      "size": 46,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:August",
+      "in": "rise",
+      "data": true
+     },
+     {
+      "type": "text",
+      "text": "Hindenburg dies",
+      "x": 720,
+      "y": 8,
+      "z": 12,
+      "size": 34,
+      "style": "plain",
+      "font": "Body",
+      "appear": "word:August",
+      "in": "rise",
+      "data": true
+     }
+    ],
+    "narration": "no limits",
+    "purpose": "three steps to total power",
+    "subject": "the cabinet",
+    "composition": "cabinet photograph with chronology",
+    "movement": "from the cabinet down the dates",
+    "graphics": "chronology",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p18",
+      "pos": [
+       -14,
+       -56,
+       1481
+      ],
+      "look": [
+       -14,
+       -56,
+       0
+      ]
+     },
+     {
+      "at": "p18+1.2",
+      "pos": [
+       -14,
+       -56,
+       1481
+      ],
+      "look": [
+       -14,
+       -56,
+       0
+      ]
+     },
+     {
+      "at": "p19-2",
+      "pos": [
+       -221,
+       -36,
+       1185
+      ],
+      "look": [
+       -221,
+       -36,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p19",
+    "source": "Memorial to the Murdered Jews of Europe, Berlin · CC BY-SA 3.0",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "memorial",
+      "x": 0,
+      "y": 70,
+      "w": 1458,
+      "h": 820,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "6,000,000 Jews murdered",
+      "x": 0,
+      "y": 470,
+      "z": 12,
+      "size": 56,
+      "style": "plain",
+      "appear": "p19+5"
+     }
+    ],
+    "narration": "consequences",
+    "purpose": "state the crime plainly and with restraint",
+    "subject": "the Berlin memorial",
+    "composition": "the memorial alone, one figure",
+    "movement": "slowly across the stones",
+    "graphics": "one figure",
+    "transition": "dip",
+    "status": "Memorial, present day",
+    "camera": [
+     {
+      "at": "p19",
+      "pos": [
+       -110,
+       46,
+       1161
+      ],
+      "look": [
+       -110,
+       46,
+       0
+      ]
+     },
+     {
+      "at": "p19+1.2",
+      "pos": [
+       -110,
+       46,
+       1161
+      ],
+      "look": [
+       -110,
+       46,
+       0
+      ]
+     },
+     {
+      "at": "p20-2",
+      "pos": [
+       0,
+       26,
+       1451
+      ],
+      "look": [
+       0,
+       26,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p20",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "soup",
+      "x": -520,
+      "y": 60,
+      "w": 960,
+      "h": 682,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "photo",
+      "asset": "samarch",
+      "x": 540,
+      "y": 60,
+      "w": 960,
+      "h": 634,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "Desperation",
+      "x": -520,
+      "y": 455,
+      "z": 12,
+      "size": 44,
+      "style": "paper",
+      "appear": "word:desperate"
+     },
+     {
+      "type": "text",
+      "text": "Violence",
+      "x": 540,
+      "y": 455,
+      "z": 12,
+      "size": 44,
+      "style": "paper",
+      "appear": "p20+8"
+     }
+    ],
+    "narration": "the causes, part one",
+    "purpose": "gather the evidence already seen",
+    "subject": "queue and march",
+    "composition": "the two side by side",
+    "movement": "from hunger to force",
+    "graphics": "two causes",
+    "transition": "dip",
+    "camera": [
+     {
+      "at": "p20",
+      "pos": [
+       -308,
+       -54,
+       1333
+      ],
+      "look": [
+       -308,
+       -54,
+       0
+      ]
+     },
+     {
+      "at": "p20+1.2",
+      "pos": [
+       -308,
+       -54,
+       1333
+      ],
+      "look": [
+       -308,
+       -54,
+       0
+      ]
+     },
+     {
+      "at": "p20+10",
+      "pos": [
+       10,
+       -74,
+       1666
+      ],
+      "look": [
+       10,
+       -74,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "from": "p20+12",
+    "source": "Bundesarchiv, CC BY-SA 3.0 de",
+    "items": [
+     {
+      "type": "photo",
+      "asset": "potsdam",
+      "x": -60,
+      "y": 60,
+      "w": 1152,
+      "h": 840,
+      "frame": 14,
+      "shadow": true
+     },
+     {
+      "type": "text",
+      "text": "It was given away",
+      "x": 720,
+      "y": -260,
+      "z": 12,
+      "size": 54,
+      "style": "plain",
+      "color": "#d9a441",
+      "appear": "word:given"
+     }
+    ],
+    "narration": "the answer",
+    "purpose": "return to the handshake",
+    "subject": "the opening photograph again",
+    "composition": "the whole photograph, one line",
+    "movement": "pulling back from the hands to the whole scene",
+    "graphics": "closing line",
+    "transition": "cut",
+    "transition_out": "dip",
+    "camera": [
+     {
+      "at": "p20+12",
+      "pos": [
+       156,
+       2,
+       1437
+      ],
+      "look": [
+       156,
+       2,
+       0
+      ]
+     },
+     {
+      "at": "p20+13.2",
+      "pos": [
+       156,
+       2,
+       1437
+      ],
+      "look": [
+       156,
+       2,
+       0
+      ]
+     },
+     {
+      "at": "end-2",
+      "pos": [
+       27,
+       22,
+       1149
+      ],
+      "look": [
+       27,
+       22,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "audio": {
+  "target_lufs": -17,
+  "bed_db_under_voice": 13,
+  "duck_db": 2.5,
+  "music": [
+   {
+    "file": "repo:platform/longform/v2/audio/music/MUSIC_HISTORY_DOC.mp3",
+    "from": "start",
+    "to": "end",
+    "offset": 0,
+    "gain_db": 0,
+    "credit": "Documentary Background, Soundrider/Dope, CC BY 3.0 (jamendo.com/track/1670561)"
+   }
+  ],
+  "sfx": [
+   {
+    "at": "p3+15",
+    "synth": "impact",
+    "gain_db": -8,
+    "why": "cut to the streets of the coup"
+   },
+   {
+    "at": "p15",
+    "synth": "boom",
+    "gain_db": -8,
+    "why": "the burning Reichstag appears"
+   },
+   {
+    "at": "word:given",
+    "synth": "impact",
+    "gain_db": -10,
+    "why": "the closing line lands on the photograph"
+   }
+  ]
+ },
+ "thumbnail": {
+  "page": "thumb.html"
+ }
 }

@@ -369,7 +369,7 @@ let grainTile;
 function overlay(sc, t, end) {
   g.clearRect(0, 0, W, H);
   if (TH.vignette) { const gr = g.createRadialGradient(W / 2, H * 0.46, H * 0.28, W / 2, H * 0.5, H * 0.66); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, `rgba(0,0,0,${TH.vignette})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-  if (sc.spec.scrim !== false) { scrim(1260, H, sc.spec.scrim ?? 0.7); }
+  if (sc.spec.scrim !== false) { scrim(H > W ? 1260 : H * 0.7, H, sc.spec.scrim ?? 0.7); }
   const clipNow = (T.inserts || []).findIndex((x) => t >= x.start - 0.1 && t < x.end + 0.15);
   if (clipNow >= 0) {   // the original speaker is visibly not the narrator: identity card and verbatim subtitles
     const id = (SPEC.speakers || [])[clipNow] || {};
@@ -381,7 +381,7 @@ function overlay(sc, t, end) {
     g.restore();
     caption(quoted[clipNow] || [], t, true);
   } else caption(narr, t, false);
-  if (sc.spec.source) { g.save(); g.font = `400 25px ${TH.mono}`; g.textAlign = "left"; g.shadowColor = "#000"; g.shadowBlur = 8; g.fillStyle = "rgba(255,255,255,.82)"; g.fillText(sc.spec.source, 56, 1846, 968); g.restore(); }
+  if (sc.spec.source) { g.save(); g.font = `400 25px ${TH.mono}`; g.textAlign = "left"; g.shadowColor = "#000"; g.shadowBlur = 8; g.fillStyle = "rgba(255,255,255,.82)"; g.fillText(sc.spec.source, 56, H > W ? 1846 : H - 22, W - 112); g.restore(); }
   if (sc.spec.status) {   // observed / reconstruction / simulation / allegation / theory: always said on screen
     g.save(); g.font = `500 28px ${TH.mono}`; const s = sc.spec.status.toUpperCase(), wd = g.measureText(s).width;
     g.fillStyle = "rgba(6,8,12,.8)"; g.fillRect(56, 150, wd + 36, 52); g.fillStyle = TH.accent; g.textAlign = "left"; g.fillText(s, 74, 186); g.restore();

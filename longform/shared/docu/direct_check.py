@@ -42,11 +42,13 @@ def plan(job):
         if cuts and stills and not custom:
             bad.append(f"{tag}: a cut-out figure pasted over a photograph (use footage, the whole photograph, or a built set)")
         grounded = custom or any(e.get("type") in ("video", "map", "doc", "sphere") or e.get("cover") or e.get("w", 1080) >= 900 for e in pics)
+        if job.get("width", 0) > job.get("height", 0):   # landscape: a tall portrait or two pictures side by side fill the frame
+            grounded = grounded or any(e.get("h", 0) >= 640 for e in pics) or sum(e.get("w", 0) for e in pics) >= 1100
         if pics and not grounded:
             bad.append(f"{tag}: only small pictures on a flat colour (floating cards); give the scene a ground")
         if not pics:
             bad.append(f"{tag}: only text and shapes (a slide, not a scene)")
-        words = [e for e in items if e.get("type") == "text"]
+        words = [e for e in items if e.get("type") == "text" and not e.get("data")]   # chart and chronology labels are data
         if sum(e.get("size", 60) >= 70 for e in words) > 2:
             bad.append(f"{tag}: more than 2 headline-sized texts")
         if len(words) > 7:
