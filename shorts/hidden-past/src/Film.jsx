@@ -65,8 +65,8 @@ export const Film = ({ words, seconds, map }) => {
   // camera: [time, focus x, focus y, zoom, travel seconds]; a pair of equal keys is a hold
   const START = [620, 800, 1];
   const moves = [
-    [c.doctors, 620, 800, 1.3, 0.6], [c.back, 620, 2120, 1, 0.6], [c.targets, 2300, 2120, 1, 0.65], [c.by, 1500, 3850, 0.92, 0.7],
-    [c.six, 1420, 3860, 1.08, 1.6], [c.protests, 2900, 800, 1, 0.65], [c.anyway + 0.05, 2900, 2120, 1, 0.04], [c.then, 2250, 3800, 0.82, 0.7], [c.then + 1.5, 2450, 3780, 0.82, 1.0], [c.letter, ...START, 0.9],
+    [c.doctors, 620, 800, 1.1, 0.6], [c.back, 620, 3200, 1, 0.65], [c.targets, 2500, 3300, 1, 0.65], [c.by, 1335, 4000, 1, 0.7],
+    [c.six, 1335, 3990, 1.06, 1.6], [c.protests, 4200, 800, 1, 0.65], [c.anyway + 0.05, 4200, 3300, 1, 0.04], [c.then, 2150, 3850, 0.8, 0.7], [c.then + 1.5, 2300, 3850, 0.76, 1.0], [c.letter, ...START, 0.9],
   ];
   const keys = [[0, ...START]];
   for (const [time, x, y, z, dur] of moves) {
@@ -75,6 +75,8 @@ export const Film = ({ words, seconds, map }) => {
   }
   const [fx, fy, z] = [1, 2, 3].map((i) => interpolate(t, keys.map((k) => k[0]), keys.map((k) => k[i]), { ...clamp, easing: ease }));
   const count = Math.round(70273 * at(c.count - 0.2, 1.4));
+  const mapOn = at(c.by - 0.3, 0.4) - at(c.protests - 0.2, 0.3) + at(c.then - 0.2, 0.4) - at(c.letter - 0.15, 0.3);
+  const camps = t > c.then - 0.3;
   const caps = [];
   let cur = [];
   words.forEach((w, i) => {
@@ -87,6 +89,7 @@ export const Film = ({ words, seconds, map }) => {
   return (
     <AbsoluteFill style={{ background: PAPER, overflow: "hidden" }}>
       <div style={{ position: "absolute", transformOrigin: "0 0", transform: `translate(${540 - fx * z}px, ${860 - fy * z}px) scale(${z})` }}>
+        <div style={{ opacity: 1 - mapOn }}>
         {/* A: the order */}
         <div style={{ position: "absolute", transform: `translateY(${(1 - at(0, 0.4)) * 60}px)` }}>
           <Label x={620} y={270} size={62}>Adolf Hitler, 1939</Label>
@@ -104,20 +107,22 @@ export const Film = ({ words, seconds, map }) => {
           <Label x={620} y={1245} size={52} color={ACC} p={at(c.protect + 0.3)}>“Gnadentod”: a “mercy death”</Label>
         </div>
         {/* B: the date */}
-        <Crop x={620} y={1830} w={900} sx={1225} sy={95} sw={640} sh={100} />
+        <Crop x={620} y={2910} w={900} sx={1225} sy={95} sw={640} sh={100} />
         <Svg>
-          <Stroke p={at(c.back + 0.2, 0.6)} d="M 300 1825 C 330 1730, 930 1720, 945 1830 C 950 1925, 300 1935, 300 1830" />
-          <Stroke p={at(c.oct, 0.3)} color={INK} width={5} d="M 260 2230 L 980 2230" />
-          <Stroke p={at(c.sep, 0.7)} d="M 880 2205 C 780 2040, 450 2040, 370 2200 M 370 2200 l 5 -55 M 370 2200 l 52 -22" />
+          <Stroke p={at(c.back + 0.2, 0.6)} d="M 300 2905 C 330 2810, 930 2800, 945 2910 C 950 3005, 300 3015, 300 2910" />
+          <Stroke p={at(c.oct, 0.3)} color={INK} width={5} d="M 260 3310 L 980 3310" />
+          <Stroke p={at(c.sep, 0.7)} d="M 880 3285 C 780 3120, 450 3120, 370 3280 M 370 3280 l 5 -55 M 370 3280 l 52 -22" />
         </Svg>
-        <Label x={880} y={2300} size={50} p={at(c.oct)}>October: signed</Label>
-        <Label x={360} y={2300} size={50} color={ACC} p={at(c.sep)}>1 Sept: dated</Label>
-        <Label x={620} y={2420} size={40} font={SANS} weight={400} p={at(c.sep + 0.8)}>the day the war began</Label>
+        <Label x={880} y={3380} size={50} p={at(c.oct)}>October: signed</Label>
+        <Label x={360} y={3380} size={50} color={ACC} p={at(c.sep)}>1 Sept: dated</Label>
+        <Label x={620} y={3500} size={40} font={SANS} weight={400} p={at(c.sep + 0.8)}>the day the war began</Label>
         {/* C: Hartheim */}
-        <Photo x={2300} y={2080} w={900} h={1200} src="hartheim.jpg" />
-        <Svg><Stroke p={at(c.targets + 0.6, 0.6)} d="M 2160 2785 L 2440 2785" /></Svg>
-        <Label x={2300} y={2740} size={58}>Hartheim</Label>
-        <Label x={2300} y={2840} size={30} font={SANS} weight={400}>one of six killing sites · photo 2005, CC BY-SA 2.5</Label>
+        <Photo x={2500} y={3100} w={900} h={1080} src="hartheim.jpg" />
+        <Svg><Stroke p={at(c.targets + 0.6, 0.6)} d="M 2360 3755 L 2640 3755" /></Svg>
+        <Label x={2500} y={3710} size={58}>Hartheim</Label>
+        <Label x={2500} y={3790} size={30} font={SANS} weight={400}>one of six killing sites · photo 2005, CC BY-SA 2.5</Label>
+        </div>
+        <div style={{ opacity: mapOn }}>
         {/* D: the map */}
         <Svg>
           {map.map((r, i) => <path key={i} d={"M" + r.map(([a, b]) => geo(a, b).map(Math.round).join(" ")).join(" L") + "Z"} fill="#dbd0b5" stroke="#6f6553" strokeWidth="3" />)}
@@ -126,26 +131,29 @@ export const Film = ({ words, seconds, map }) => {
         {SITES.map(([n, lon, lat], i) => { const [x, y] = geo(lon, lat), p = at(c.by + 0.4 + i * 0.28, 0.25); return (
           <React.Fragment key={n}>
             <At x={x} y={y} w={30 * p} h={30 * p} style={{ borderRadius: 30, background: ACC, border: "4px solid #f3efe4" }} />
-            <Label x={x} y={y + (n === "Brandenburg" ? -44 : 44)} size={36} p={p} w={400}>{n}</Label>
+            <Label x={x} y={y + (n === "Brandenburg" ? -44 : 44)} size={36} p={camps ? 0 : p} w={400}>{n}</Label>
           </React.Fragment>); })}
         {CAMPS.map(([n, lon, lat], i) => { const [x, y] = geo(lon, lat), p = at(c.then + 0.9 + i * 0.35, 0.3); return (
           <React.Fragment key={n}>
             <At x={x} y={y} w={26 * p} h={26 * p} style={{ background: INK, transform: "rotate(45deg)" }} />
             <Label x={x} y={y + (n === "Belzec" ? 46 : -46)} size={40} p={p} w={400}>{n}</Label>
           </React.Fragment>); })}
-        {t < c.then - 0.3 && <Label x={1420} y={3130} size={150} color={ACC} p={at(c.count - 0.2, 0.3)}>{count.toLocaleString("en-US")}</Label>}
-        {t < c.then - 0.3 && <Label x={1420} y={3260} size={40} font={SANS} weight={400} p={at(c.count + 0.3)}>the program’s own count, to August 1941</Label>}
-        <Label x={2000} y={4640} size={30} font={SANS} weight={400}>modern borders</Label>
+        {t < c.then - 0.3 && <Label x={1420} y={3340} size={150} color={ACC} p={at(c.count - 0.2, 0.3)}>{count.toLocaleString("en-US")}</Label>}
+        {t < c.then - 0.3 && <Label x={1420} y={3460} size={40} font={SANS} weight={400} p={at(c.count + 0.3)}>the program’s own count, to August 1941</Label>}
+        <Label x={2000} y={4300} size={30} font={SANS} weight={400}>modern borders</Label>
+        </div>
+        <div style={{ opacity: 1 - mapOn }}>
         {/* E: the halt */}
-        <Label x={2900} y={420} size={84} color={ACC} p={at(c.protests)}>3 August 1941</Label>
-        <Label x={2900} y={545} size={46} p={at(c.protests + 0.25)}>Bishop von Galen preaches against it</Label>
-        <Svg><Stroke p={at(c.protests + 0.6, 0.6)} color={INK} width={5} d="M 2900 640 L 2900 880" /><Stroke p={at(c.anyway - 0.55, 0.4)} width={12} d="M 2640 1080 L 3160 1060" /></Svg>
-        <Label x={2900} y={970} size={84} p={at(c.halt - 0.4)}>Late August</Label>
-        <Label x={2900} y={1070} size={46} p={at(c.halt)}>Hitler orders a halt</Label>
+        <Label x={4200} y={420} size={84} color={ACC} p={at(c.protests)}>3 August 1941</Label>
+        <Label x={4200} y={545} size={46} p={at(c.protests + 0.25)}>Bishop von Galen preaches against it</Label>
+        <Svg><Stroke p={at(c.protests + 0.6, 0.6)} color={INK} width={5} d="M 4200 640 L 4200 880" /><Stroke p={at(c.anyway - 0.55, 0.4)} width={12} d="M 3940 1080 L 4460 1060" /></Svg>
+        <Label x={4200} y={970} size={84} p={at(c.halt - 0.4)}>Late August</Label>
+        <Label x={4200} y={1070} size={46} p={at(c.halt)}>Hitler orders a halt</Label>
         {/* F: Hadamar */}
-        <Photo x={2900} y={2040} w={940} h={1180} src="hadamar.jpg" pos="50% 40%" />
-        <Label x={2900} y={2700} size={44}>Dr Wahlmann and nurse Willig</Label>
-        <Label x={2900} y={2770} size={30} font={SANS} weight={400}>Hadamar, April 1945 · both convicted that year · US Army photo</Label>
+        <Photo x={4200} y={3100} w={940} h={1080} src="hadamar.jpg" pos="50% 40%" />
+        <Label x={4200} y={3710} size={44}>Dr Wahlmann and nurse Willig</Label>
+        <Label x={4200} y={3790} size={30} font={SANS} weight={400}>Hadamar, April 1945 · both convicted that year · US Army photo</Label>
+        </div>
       </div>
       {/* the page itself: printed dots and grain, fixed to the screen */}
       <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(60,45,20,.16) 1.2px, transparent 1.6px)", backgroundSize: "9px 9px", mixBlendMode: "multiply" }} />
