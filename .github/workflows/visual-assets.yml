@@ -5,13 +5,22 @@ on:
 permissions:
   contents: read
 jobs:
-  search:
+  frames:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
+    defaults:
+      run: { working-directory: frames }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pillow && python assets-search/search.py
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq fonts-ebgaramond fonts-dejavu >/dev/null; pip install -q pillow "rembg[cpu]"; npm install --silent --no-audit --no-fund; npm install --silent --no-save playwright; npx playwright install --with-deps chromium >/dev/null
+      - run: python fetch.py
+      - run: git clone -q https://github.com/Garinmckayl/anima ../../anima && git -C ../../anima checkout -q 513662a8 && node anima.mjs ../../anima
+        continue-on-error: true
+      - run: |
+          node -e 'require("fs").writeFileSync("props.json",JSON.stringify({map:require("./public/map.json")}))'
+          for i in 1 2 3 4 5 6 7 8; do node -e "const p=require('./props.json');p.i=$i-1;require('fs').writeFileSync('p.json',JSON.stringify(p))"; npx remotion still src/index.jsx hp$i out/hp$i.jpg --props=p.json --log=error; done
       - uses: actions/upload-artifact@v4
-        with: { name: sheets, path: "out/*.*", retention-days: 14 }
+        with: { name: frames, path: "frames/out/*.*", retention-days: 14 }
       - uses: actions/upload-artifact@v4
-        with: { name: candidates, path: out/c, retention-days: 14 }
+        if: always()
+        with: { name: candidates, path: frames/out/c, retention-days: 14 }
