@@ -1,0 +1,41 @@
+[
+ {
+  "key": "dl",
+  "run": "53177385918",
+  "artifact": "dopamine-loop-sealed",
+  "seal": "dopamine-loop",
+  "file": "dl.mp4",
+  "slot": "dopamine-loop",
+  "expect": "Dopamine Loop",
+  "category": "27",
+  "synthetic": true,
+  "title": "Why Do You Lose Feelings for Someone You Love?",
+  "description": "Why do you lose feelings for someone you still love?\n\nSources:\nhttps://news.umich.edu/seven-year-itch-boredom-can-hurt-a-marriage\nhttps://pubmed.ncbi.nlm.nih.gov/10707334/\n\nNarration is an AI voice. The people are computer-animated."
+ },
+ {
+  "key": "hp",
+  "run": "53184392481",
+  "artifact": "hidden-past-sealed",
+  "seal": "hidden-past",
+  "file": "hp.mp4",
+  "slot": "01",
+  "expect": "Hidden Past",
+  "category": "27",
+  "synthetic": false,
+  "title": "The Broke Man San Francisco Called Emperor",
+  "description": "Emperor Norton of San Francisco.\n\nSource: https://en.wikipedia.org/wiki/Emperor_Norton\nImages: public domain, Wikimedia Commons.\nMap: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. Terrarium elevation tiles.\nMusic: \"On the Passing of Time\" by Kevin MacLeod (incompetech.com), CC BY 3.0, http://creativecommons.org/licenses/by/3.0/\n\nNarration is an AI voice."
+ },
+ {
+  "key": "ait",
+  "run": "53199113224",
+  "artifact": "ai-tested-sealed",
+  "seal": "ai-tested",
+  "file": "ait.mp4",
+  "slot": "02",
+  "expect": "AI Tested",
+  "category": "28",
+  "synthetic": false,
+  "title": "Someone Took Google's Gemini Code at Christmas",
+  "description": "Google says an attacker copied code from two Gemini models.\n\nSource: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/\nThe line about Anthropic rests on news reports.\n\nPhotos (resized and cropped): Sundar Pichai by Lukasz Kobus / European Commission, CC BY 4.0; Dario Amodei by TechCrunch, CC BY 2.0. Wikimedia Commons.\nMusic: \"Cipher\" by Kevin MacLeod (incompetech.com), CC BY 4.0, http://creativecommons.org/licenses/by/4.0/\n\nNarration is an AI voice."
+ }
+]
