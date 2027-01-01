@@ -24,7 +24,7 @@ for (const k of KEYS) {
     const t = await login(k);
     const ch = (await get(`${DATA}/channels?part=snippet,statistics,contentDetails,brandingSettings&mine=true`, t)).items[0];
     const ids = []; let page = "";
-    for (let i = 0; i < 4; i++) {
+    for (;;) {
       const l = await get(`${DATA}/playlistItems?part=contentDetails&maxResults=50&playlistId=${ch.contentDetails.relatedPlaylists.uploads}${page}`, t);
       ids.push(...(l.items || []).map((x) => x.contentDetails.videoId));
       if (!l.nextPageToken) break; page = `&pageToken=${l.nextPageToken}`;
@@ -35,13 +35,13 @@ for (const k of KEYS) {
         privacy: v.status.privacyStatus, duration: v.contentDetails.duration, stats: v.statistics });
     const errors = [];
     const report = async (q) => { try { return await get(`${AN}?ids=channel==MINE&startDate=2025-01-01&endDate=${today}&${q}`, t); } catch (e) { errors.push(e.message); return null; } };
-    const perVideo = (await report("dimensions=video&metrics=views,engagedViews,averageViewDuration,averageViewPercentage,likes,shares,comments,subscribersGained&sort=-views&maxResults=100"))?.rows;
+    const perVideo = (await report("dimensions=video&metrics=views,engagedViews,averageViewDuration,averageViewPercentage,likes,shares,comments,subscribersGained&sort=-views&maxResults=200"))?.rows;
     const traffic = (await report("dimensions=insightTrafficSourceType&metrics=views&sort=-views"))?.rows;
     const search = (await report("dimensions=insightTrafficSourceDetail&filters=insightTrafficSourceType==YT_SEARCH&metrics=views&sort=-views&maxResults=25"))?.rows;
     const ages = (await report("dimensions=ageGroup,gender&metrics=viewerPercentage"))?.rows;
     const countries = (await report("dimensions=country&metrics=views&sort=-views&maxResults=10"))?.rows;
     const curves = {};
-    for (const v of videos.filter((v) => v.privacy === "public").sort((a, b) => b.published.localeCompare(a.published)).slice(0, 25)) {
+    for (const v of videos.filter((v) => v.privacy === "public").sort((a, b) => b.published.localeCompare(a.published))) {
       const c = await report(`filters=video==${v.id}&dimensions=elapsedVideoTimeRatio&metrics=audienceWatchRatio`);
       if (c?.rows?.length) curves[v.id] = c.rows; else if (!c) break;
     }
