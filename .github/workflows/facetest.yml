@@ -2,17 +2,20 @@ name: facetest
 on:
   push:
     branches: [claude/studio-b]
-    paths: [facetest.py, .github/workflows/facetest.yml]
+    paths: [facetest.py, facerender.mjs, .github/workflows/facetest.yml]
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
           pip install -q "opencv-python-headless<5" "rembg[cpu]" pillow numpy
+          npm install --silent --no-audit --no-fund
+          python fetch.py rl
+          node facerender.mjs
           python facetest.py
