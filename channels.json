@@ -132,7 +132,13 @@
   ],
   "assets": {
    "mbappe": {
-    "commons": "Kylian Mbappe celebrating - March 2018.jpg"
+    "commons": "Kylian Mbappe celebrating - March 2018.jpg",
+    "crop": [
+     0.17,
+     0,
+     1,
+     1
+    ]
    },
    "mbappe2": {
     "commons": "Kylian Mbappé (2).jpg"
@@ -151,18 +157,23 @@
    },
    "party": {
     "commons": "Argentina 3-3 Francia - Copa Mundial 2022 - Celebración de victoria.jpg"
+   },
+   "face": {
+    "commons": "Picture with Mbappé (cropped and rotated).jpg"
    }
   },
   "cut": [
+   "face",
    "mbappe",
    "mbappe2",
    "messi"
   ],
   "extra": [],
   "hits": [
-   1.15,
+   1.25,
    1.9
-  ]
+  ],
+  "squash": true
  },
  "rsf": {
   "voice": [

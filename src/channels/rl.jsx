@@ -22,22 +22,22 @@ const Goals = ({ s, list, y, from = 0.2 }) => (
 );
 export default { hi: ACC, scenes: [
   ({ s, d, data }) => (<>
-    {s < 1.15 ? (<>
+    {s < 1.25 ? (<>
       <Layer s={s} d={d} depth={0.6}><Pitch dim={0.35} /></Layer>
-      <Layer s={s * 4} d={d} depth={1.7}><Cut s={9} src="mbappe_cut.png" x={540 + (1 - k(s, 0, 0.9)) * 320} h={1180} bottom={0} tone="saturate(1.05)" /></Layer>
+      <Layer s={s * 5} d={d} depth={2}><Cut s={9} src="face_cut.png" x={600 + (1 - k(s, 0, 1)) * 380} h={1340} bottom={0} tone="saturate(1.05)" /></Layer>
       <H s={9} y={130} size={150}>3 GOALS.<br />STILL LOST.</H>
-      <Tag big s={9} x={40} y={1190} name="Kylian Mbappé" role="3 goals, 2022 final" accent={ACC} />
-      <By data={data} keys={['mbappe', 'stadium']} />
+      <Tag big s={9} x={40} y={1280} name="Kylian Mbappé" role="3 goals, 2022 final" accent={ACC} />
+      <By data={data} keys={['face', 'stadium']} />
     </>) : s < 1.9 ? (
       <AbsoluteFill style={{ background: ACC }}>
-        <Big s={s} from={1.15} y={230} size={900} color="#0c0c10">3</Big>
-        <Big s={s} from={1.3} y={1170} size={190} color="#0c0c10">GOALS</Big>
+        <Big s={s} from={1.25} y={230} size={900} color="#0c0c10">3</Big>
+        <Big s={s} from={1.4} y={1170} size={190} color="#0c0c10">GOALS</Big>
       </AbsoluteFill>
     ) : (<>
       <Layer s={s} d={d} depth={0.6} dir={-1}><Pitch src="inside" dim={0.45} /></Layer>
-      <Layer s={(s - 1.9) * 3} d={d} depth={1.8}><Cut fade s={9} src="messi_cut.png" x={540 - (1 - k(s, 1.9, 0.9)) * 320} h={1500} bottom={-250} tone="saturate(1.05)" /></Layer>
-      <H s={s} from={1.9} y={130} size={150} align="center" x={0} w={1080}>AND LOST.</H>
-      <Tag big s={s} from={2.1} x={40} y={1190} name="Lionel Messi" role="Argentina won the final" accent={BLUE} />
+      <Layer s={(s - 1.9) * 4} d={d} depth={2}><Cut fade s={9} src="messi_cut.png" x={540 - (1 - k(s, 1.9, 1)) * 380} h={2300} bottom={-940} tone="saturate(1.05)" /></Layer>
+      <H s={s} from={1.9} y={130} size={130} align="center" x={0} w={1080}>LOST TO HIM.</H>
+      <Tag big s={s} from={2.1} x={40} y={1250} name="Lionel Messi" role="Argentina won the final" accent={BLUE} />
       <By data={data} keys={['messi', 'inside']} />
     </>)}
   </>),
@@ -75,18 +75,18 @@ export default { hi: ACC, scenes: [
   ({ s, d, data }) => (<>
     <Layer s={s} d={d} depth={0.5}><Pitch dim={0.6} /></Layer>
     <Big s={s} y={150} size={420} color={ACC}>3</Big>
-    <H s={s} from={0.3} y={620} size={84} align="center" x={0} w={1080}>FIRST FINAL HAT-TRICK<br />SINCE 1966</H>
-    <Goals s={s} y={1060} from={0.5} list={[[80, "80’", ACC], [81.5, "81’", ACC], [118, "118’", ACC]]} />
-    <H s={s} from={1.6} y={1230} size={52} align="center" x={0} w={1080}>Geoff Hurst was the last, in 1966</H>
-    <By data={data} keys={['stadium']} />
+    <H s={s} from={0.3} y={580} size={84} align="center" x={0} w={1080}>FIRST FINAL HAT-TRICK<br />SINCE 1966</H>
+    <Goals s={s} y={930} from={0.5} list={[[80, "80’", ACC], [81.5, "81’", ACC], [118, "118’", ACC]]} />
+    <Layer s={s} d={d} depth={1.5}><Cut fade s={s} from={0.4} src="mbappe_cut.png" x={540} bottom={0} h={820} tone="saturate(1.05)" /></Layer>
+    <By data={data} keys={['mbappe', 'stadium']} />
   </>),
   ({ s, d, data }) => (<>
     <Layer s={s} d={d} depth={0.6}><Pitch src="party" dim={0.6} /></Layer>
     <H s={s} y={170} size={100} align="center" x={0} w={1080}>FULL TIME</H>
-    <Board s={s} y={420} left="ARG" right="FRA" a={3} b={3} />
-    <Big s={s} from={0.9} y={720} size={170} color={ACC}>4 - 2</Big>
-    <H s={s} from={1.1} y={930} size={70} align="center" x={0} w={1080}>ARGENTINA, ON PENALTIES</H>
-    <Layer s={s} d={d} depth={1.4}><Print s={s} from={1.2} src="shootout.jpg" x={140} y={1040} w={800} h={340} rot={-2} tag="The winning penalty, 2022 final" tone="saturate(1)" /></Layer>
+    <Board s={s} y={360} left="ARG" right="FRA" a={3} b={3} />
+    <Big s={s} from={0.9} y={590} size={170} color={ACC}>4 - 2</Big>
+    <H s={s} from={1.1} y={795} size={70} align="center" x={0} w={1080}>ARGENTINA, ON PENALTIES</H>
+    <Layer s={s} d={d} depth={1.4}><Print s={s} from={1.2} src="shootout.jpg" x={140} y={930} w={800} h={360} rot={-2} tag="The winning penalty, 2022 final" tone="saturate(1)" /></Layer>
     <By data={data} keys={['shootout', 'party']} />
   </>),
   ({ s, d, data }) => (<>
