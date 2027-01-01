@@ -71,7 +71,7 @@ scene("start", "p0+11", [-60, 20, 1300], [420, 40, 1480], "Potsdam, 21 March 193
   [ph("potsdam", -200, 60, 1100, 800), tx("30 January 1933", 700, 220, 72, { color: GOLD, appear: "word:thirtieth" }), tx("Appointed chancellor", 700, 120, 48, { appear: "word:chancellor" }), tx("Photographed seven weeks later", 700, 30, 32, { font: "Body", appear: "p0+4" })],
   S("appointment", "open on the act of appointment", "Hitler greets President Hindenburg", "photograph left, date right", "from the handshake across to the date", "date and office"));
 scene("p0+11", "p0+20", [300, 0, 1500], [-250, 30, 1350], "Election results: USHMM",
-  [ph("posters", -520, 40, 820, 640), ...chart(120, -300, ["p0+12", "p0+13", "p0+14.5", "p0+16"])],
+  [ph("posters", -620, 40, 1040, 660), ...chart(120, -300, ["p0+12", "p0+13", "p0+14.5", "p0+16"])],
   S("never a majority", "show that the vote had just fallen", "the vote before the appointment", "posters left, bar chart right", "from the chart back to the posters", "animated bars with values", "cut"));
 scene("p0+20", "p1", [-380, 20, 1350], [330, 20, 1350], "Reichsgesetzblatt, 1933 · public domain",
   [ph("gazette", -420, 60, 900, 820), ph("enabling", 520, 60, 960, 700)],
