@@ -213,7 +213,7 @@ jobs:
           import sys,json; sys.path.insert(0,'$E/voice'); import verify_transcript as V
           r=V.check_all('$E/script.json','o/final-audio.wav'); json.dump(r,open('o/final-asr.json','w'),indent=1)
           print('final mix ASR pass', r['pass'], [(x['recogniser'],x['word_error_rate'],x['differences']) for x in r['by_recogniser']])"
-          ffmpeg -y -v error -i o/gm.mp4 -vf "fps=2,scale=216:384,tile=10x8:padding=4:color=white" -frames:v 1 -q:v 3 o/contact-sheet.jpg
+          ffmpeg -y -v error -i o/gm.mp4 -vf "fps=2,scale=216:384,tile=10x10:padding=4:color=white" -frames:v 1 -q:v 3 o/contact-sheet.jpg
           python3 -c "
           import json; C=json.load(open('pre/timing.json'))['cues']
           print(' '.join(f'{x:.2f}' for x in [1.0,C['closer']+.6,C['nerve']+.3,C['nosens']+.4,C['covers']+1.0,C['fills']+.25,C['neurons']+.3,C['H']+1.0]))" > ts
