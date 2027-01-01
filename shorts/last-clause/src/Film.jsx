@@ -50,7 +50,7 @@ export const Film = ({ words, seconds }) => {
   };
   const START = [620, 900, 1];
   const moves = [
-    [c.reward, 520, 1030, 1.35, 0.6], [c.men, 2200, 900, 1, 0.65], [c.does, 2200, 2450, 1, 0.6], [c.maybe, 620, 2450, 1, 0.65],
+    [c.reward, 620, 1000, 1.05, 0.6], [c.men, 2200, 900, 1, 0.65], [c.does, 2200, 2450, 1, 0.6], [c.maybe, 620, 2450, 1, 0.65],
     [c.either, ...START, 0.65], [c.warn, 2200, 3900, 1, 0.65], [c.who, ...START, 0.8],
   ];
   const keys = [[0, ...START]];
@@ -76,8 +76,9 @@ export const Film = ({ words, seconds }) => {
         {/* A: the scan */}
         <Label x={620} y={300} size={70}>What does a scan see?</Label>
         <Brain x={620} y={880} t={t} hot={at(c.more, 0.5)} spot={spot} />
-        <Label x={500} y={1390} size={50} color={ACC} p={spot}>part of the reward system</Label>
-        <Label x={500} y={1460} size={30} font={SANS} weight={400} p={spot}>deep inside · position schematic</Label>
+        <Label x={500} y={1320} size={50} color={ACC} p={spot}>part of the reward system</Label>
+        <Label x={500} y={1382} size={30} font={SANS} weight={400} p={spot}>deep inside · position schematic</Label>
+        <Svg><path d={`M 150 ${480 + 640 * at(0.1, 2.6)} L 1090 ${480 + 640 * at(0.1, 2.6)}`} stroke={ACC} strokeWidth="6" opacity={1 - at(2.7, 0.3)} /></Svg>
         {/* B: who was scanned */}
         <Label x={2200} y={330} size={190} color={ACC} p={at(c.men - 0.5)}>64</Label>
         <Label x={2200} y={500} size={54} p={at(c.men)}>healthy men</Label>

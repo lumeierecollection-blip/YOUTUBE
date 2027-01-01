@@ -2,14 +2,17 @@
 import fs from "fs";
 import { execFileSync } from "child_process";
 const lib = process.argv[2] + "/platform/longform/v2/audio";
-const { words } = JSON.parse(fs.readFileSync("build/words.json"));
-const seconds = +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "build/voice.mp3"]).toString() + 0.4;
+const raw = JSON.parse(fs.readFileSync("build/words.json")).words;
+// speech must start inside 0.5 s and run near 3 words a second: cut the lead-in, then speed the voice (pitch unchanged)
+const LEAD = Math.max(0, raw[0].start - 0.15), TEMPO = Math.min(1.15, Math.max(1, (raw.at(-1).end - LEAD) / (raw.length / 3.05)));
+const words = raw.map((w) => ({ ...w, start: (w.start - LEAD) / TEMPO, end: (w.end - LEAD) / TEMPO }));
+const seconds = +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "build/voice.mp3"]).toString() / TEMPO - LEAD / TEMPO + 0.2;
 const n = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const when = (w) => words.find((x) => n(x.text) === w)?.start;
 const cues = [["SFX_PAPER", 0, 0.5], ...["Because", "healthy", "Maybe", "Either", "warning"].map((w) => ["SFX_PAPER", when(n(w)), 0.25]), ["SFX_PAPER", when("training"), 0.35]].filter((c) => c[1] !== undefined);
 fs.mkdirSync("public", { recursive: true });
 const inputs = ["-i", "build/voice.mp3", "-stream_loop", "-1", "-i", `${lib}/music/MUSIC_HISTORY_DOC.mp3`];
-const chains = ["[0:a]loudnorm=I=-15:TP=-2,aresample=48000[v]", `[1:a]atrim=0:${seconds},loudnorm=I=-28:TP=-8,aresample=48000,afade=t=out:st=${seconds - 1}:d=1[m]`], mix = ["[v]", "[m]"];
+const chains = [`[0:a]atrim=start=${LEAD},asetpts=PTS-STARTPTS,atempo=${TEMPO},loudnorm=I=-15:TP=-2,aresample=48000[v]`, `[1:a]atrim=0:${seconds},loudnorm=I=-28:TP=-8,aresample=48000,afade=t=out:st=${seconds - 1}:d=1[m]`], mix = ["[v]", "[m]"];
 cues.forEach(([name, at, vol], i) => {
   inputs.push("-i", `${lib}/sfx/${name}.mp3`);
   chains.push(`[${i + 2}:a]aresample=48000,atrim=0:1,afade=t=out:st=0.6:d=0.4,volume=${vol},adelay=${Math.max(0, Math.round((at - 0.2) * 1000))}:all=1[s${i}]`);
