@@ -82,3 +82,14 @@ jobs:
           cp "$RUNNER_TEMP/score/score.json" score.json
       - uses: actions/upload-artifact@v4
         with: { name: ait-score, path: score.json, retention-days: 30 }
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd shorts/ai-tested && node rlpick.mjs
+          sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick >/dev/null
+          montage -label '%t' -pointsize 16 -tile 6x -geometry 300x220+4+4 rlpick/*.jpg rlpick.jpg
+      - uses: actions/upload-artifact@v4
+        with: { name: rlpick, path: shorts/ai-tested/rlpick.jpg, retention-days: 7 }

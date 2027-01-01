@@ -38,7 +38,7 @@ const chains = [
 ];
 const mix = ['[v]', '[m]'];
 const at = name => scenes.find(s => s[0] === name)[1] / FPS;
-const cues = [['SFX_IMPACT', 0, 0.35], ['SFX_WHOOSH', 1.27, 0.3], ['SFX_WHOOSH', 2.53, 0.3],
+const cues = [['SFX_IMPACT', 0, 0.35], ['SFX_WHOOSH', 1.2, 0.3], ['SFX_WHOOSH', 2.0, 0.3], ['SFX_WHOOSH', 3.07, 0.3],
   ...scenes.slice(1).map(s => ['SFX_WHOOSH', s[1] / FPS, 0.22]),
   ...[0, 1, 2, 3].map(k => ['SFX_MOUSE_CLICK', at('four') + k * (scenes[1][2] / FPS) / 4.4, 0.5]),
   ['SFX_RISER', at('wall'), 0.14], ['SFX_IMPACT', at('raffle'), 0.25]];

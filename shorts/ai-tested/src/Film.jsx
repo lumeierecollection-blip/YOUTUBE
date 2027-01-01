@@ -108,32 +108,46 @@ const FACES = {
   altman: {fx: 0.31, fy: 0.115, who: 'Sam Altman', role: 'runs OpenAI', env: 'aisle.jpg', col: '#4aa8ff'},
   pichai: {fx: 0.42, fy: 0.112, who: 'Sundar Pichai', role: 'runs Google', env: 'campus.jpg', col: AMBER},
 };
-const FaceShot = ({f, who, people, dir}) => {
+const FaceShot = ({f, who, people, dir, cards}) => {
   const p = FACES[who];
-  const slide = tw(f, 0, 34, 260 * dir, -40 * dir, Easing.out(Easing.quad));
+  const slide = tw(f, 0, 34, 300 * dir, -70 * dir, Easing.out(Easing.quad));
   return (
     <AbsoluteFill>
-      <Env src={p.env} dim={who === 'altman' ? 0.38 : 0.12} blur={1} dx={tw(f, 0, 38, -105 * dir, 105 * dir, Easing.linear)} tint={who === 'pichai' ? 'rgba(255,170,0,.28)' : undefined} />
+      <Env src={p.env} dim={who === 'altman' ? 0.38 : 0.12} blur={1} dx={tw(f, 0, 34, -105 * dir, 105 * dir, Easing.linear)} tint={who === 'pichai' ? 'rgba(255,170,0,.28)' : undefined} />
       <Head_ src={who + '.png'} size={people[who]} fx={p.fx} fy={p.fy} headH={590} cx={540} cy={930} dx={slide} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(8,10,14,0) 76%, rgba(8,10,14,.95) 91%)'}} />
-      <div style={{position: 'absolute', left: 60, top: 1390, background: 'rgba(8,10,14,.92)', borderLeft: `10px solid ${p.col}`, padding: '16px 28px', fontFamily: F, color: PAPER, transform: `translateX(${Math.abs(slide) * 0.12}px)`}}>
+      {cards ? (
+        <div style={{position: 'absolute', left: 78, top: 1290, display: 'flex', gap: 20}}>
+          {NUMS.map((n, k) => <div key={n} style={{width: 216, height: 230, borderRadius: 30, background: COL[n], display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 900, fontSize: 150, color: INK, boxShadow: '0 30px 60px rgba(0,0,0,.7)', transform: `translateY(${(1 - pop(f, k * 3, 10)) * 500}px)`}}>?</div>)}
+        </div>
+      ) : (
+        <div style={{position: 'absolute', left: 60, top: 1390, background: 'rgba(8,10,14,.92)', borderLeft: `10px solid ${p.col}`, padding: '16px 28px', fontFamily: F, color: PAPER, transform: `translateX(${Math.abs(slide) * 0.12}px)`}}>
         <div style={{fontWeight: 900, fontSize: 50}}>{p.who}</div>
         <div style={{fontWeight: 700, fontSize: 32, color: p.col}}>{p.role}</div>
       </div>
+      )}
     </AbsoluteFill>
   );
 };
-const CUT1 = 38, CUT2 = 76;
+const CUT1 = 36, CUT2 = 60, CUT3 = 92;
 const Hook = ({f, d, results: r, credits: c, people, loop}) => {
-  const shot = f < CUT1 ? 0 : f < CUT2 && !loop ? 1 : 2;
+  const shot = f < CUT1 ? 0 : loop ? 3 : f < CUT2 ? 1 : f < CUT3 ? 2 : 3;
   const all = answersOf(r);
   return (
     <AbsoluteFill>
       {shot === 0 && <FaceShot f={f} who="altman" people={people} dir={1} />}
-      {shot === 1 && <FaceShot f={f - CUT1} who="pichai" people={people} dir={-1} />}
-      {shot === 2 && <>
-        <Env src="blue.jpg" dim={0.45} blur={2} dx={tw(f, CUT1, d, 100, -100)} />
-        <World cam={{x: tw(f, CUT1, d, -80, 70), ry: tw(f, CUT1, d, 12, -8)}}>
+      {shot === 1 && (
+        <AbsoluteFill style={{background: AMBER}}>
+          <div style={{position: 'absolute', left: 0, width: 1080, top: 90, transform: `translateX(${tw(f, CUT1, CUT2, 130, -50, Easing.out(Easing.quad))}px)`}}>
+            {NUMS.map((n, k) => <div key={n} style={{position: 'absolute', left: 60 + (k % 2) * 496, top: 500 + Math.floor(k / 2) * 500, width: 464, height: 470, borderRadius: 40, background: PAPER, border: `22px solid ${INK}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 900, fontSize: 300, color: INK, transform: `translateY(${(1 - pop(f, CUT1 + k * 2, 9)) * 600}px)`}}>?</div>)}
+          </div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 570, background: INK}} />
+        </AbsoluteFill>
+      )}
+      {shot === 2 && <FaceShot f={f - CUT2} who="altman" people={people} dir={-1} cards />}
+      {shot === 3 && <>
+        <Env src="blue.jpg" dim={0.45} blur={2} dx={tw(f, loop ? CUT1 : CUT3, d, 100, -100)} />
+        <World cam={{x: tw(f, loop ? CUT1 : CUT3, d, -80, 70), ry: tw(f, loop ? CUT1 : CUT3, d, 12, -8)}}>
           <Layer z={-280}>
             <div style={{position: 'absolute', left: -60, top: 900, width: 1200, display: 'flex', flexWrap: 'wrap', gap: 16, transform: `rotateX(46deg) translateY(${-f * 3}px)`}}>
               {all.slice(0, 140).map((n, i) => <Tile key={i} n={n} w={106} h={106} hidden />)}
@@ -142,8 +156,8 @@ const Hook = ({f, d, results: r, credits: c, people, loop}) => {
           <Layer z={40}><div style={{position: 'absolute', left: 0, width: 1080, top: 110}}><FourCards f={f} r={r} hidden /></div></Layer>
         </World>
       </>}
-      <Head f={shot === 2 ? 99 : f + 8} kicker={loop ? 'YOUR TURN' : 'TESTED: 181 REAL ANSWERS'} size={112}>{loop ? <>Ask yours.<br />Beat me?</> : <>I can guess<br />your AI's<br />number</>}</Head>
-      <Source>Altman: {credit(c, 'altman')} · Pichai: {credit(c, 'pichai')}<br />Photos: {credit(c, 'aisle')} · {credit(c, 'blue')} · Neither man is speaking or endorsing</Source>
+      <Head f={shot === 0 ? f + 8 : 99} kicker={loop ? 'YOUR TURN' : 'TESTED: 181 REAL ANSWERS'} size={112}>{loop ? <>Ask yours.<br />Beat me?</> : <>I can guess<br />your AI's<br />number</>}</Head>
+      <Source>Altman: {credit(c, 'altman')} · Pichai: {credit(c, 'pichai')}<br />Photos: {credit(c, 'aisle')} · {credit(c, 'blue')} · Not speaking or endorsing</Source>
     </AbsoluteFill>
   );
 };
