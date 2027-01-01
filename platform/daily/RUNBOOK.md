@@ -28,7 +28,7 @@ State lives on branch `daily/data` (check it out as `../data`). `P="node platfor
 1. `$P new ../data <CH> <date> <cycle>`. If it exists, `$P next ../data <ID>` says where to resume. After each stage: `$P done ../data <ID> <stage>`.
 2. lessons, analytics: read `../data/lessons/<CH>/lessons.md`. Never copy a metric into the repo.
 3. topic: `.opencode/skills/trend-research`, `deep-research`. Then `$P topic ../data <ID> "<topic>"` (refuses repeats).
-   The channel's identity and script formula are in the spec, part C.
+   Read `platform/daily/channel-direction.md` first: it sets Hidden Past and The Last Clause. Other channels: spec, part C.
 4. research, script: `deep-research`, `script-writer`, `.claude/skills/yt-hook-scripter`, `short-video-scripter`. Nobody is there to confirm
    research: every claim needs a fetched source in `record.sources`, or it is cut.
 5. assessment: score topic familiarity, curiosity, hook, emotion, information, shareability, specificity, progression, relevance, payoff.
