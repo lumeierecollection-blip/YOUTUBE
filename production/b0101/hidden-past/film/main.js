@@ -22,7 +22,7 @@ try {
     carriage: card(A.img.carriage, 520, "“CARRIAGE OF STATE”", "Photograph, 1869"),
     wasp: card(A.img.wasp, 620, "THE WASP, 17 JANUARY 1880", "Cover marking his death"),
     abol: pl("CONGRESS: “ABOLISHED”", 74), ign: pl("IGNORED", 120, true), freed: pl("FREED + APOLOGY", 84, true), br: pl("BAY BRIDGE, 1936", 88, true),
-    crowd: mk("lb", "", { fontSize: "170px" }), sf: mk("lb", "SAN FRANCISCO", { fontSize: "62px" }), q: pl("EMPEROR?", 120, true), cap: mk("", "")
+    crowd: mk("lb", "", { fontSize: "170px" }), q: pl("EMPEROR?", 120, true), cap: mk("", "")
   }; E.cap.id = "cap";
   await Promise.all([...document.images].map(i => i.decode()));
   window.seek = t => {
@@ -32,7 +32,7 @@ try {
     show(E.full, 540, 230, t < c.s2 ? 1 - ss(c.s2 - .14, c.s2, t) : ss(END - .25, END - .02, t), drift(0) * (t > END / 2 ? 1 / drift(0) : 1), .5, 0, -1.2);
     show(E.q, 540, 105, win(t, c.emperor - .05, c.s2), pop(t, c.emperor));
     show(E.close, 540, 300, win(t, c.s2 - .02, c.s3), pop(t, c.s2) * drift(c.s2), .5, 0, 1.4);
-    show(E.proc, 540, 360, win(t, c.declared - .3, c.s4), pop(t, c.declared - .3), .5, 0, -1);
+    show(E.proc, 540, 360, win(t, c.s3, c.s4), pop(t, c.s3), .5, 0, -1);
     show(E.second, 540, 560, win(t, c.s4, c.s5), drift(c.s4), .5, 0, 1);
     show(E.abol, 540, 260, win(t, c.s4 + .2, c.s5), pop(t, c.s4 + .2));
     show(E.ign, 540, 420, win(t, c.ignored, c.s5), pop(t, c.ignored));
@@ -44,9 +44,7 @@ try {
     show(E.wasp, 540, 220, win(t, c.s8 - .02, c.around), drift(c.s8), .5, 0, 1);
     { const n = Math.round(10000 * ss(c.around, c.around + 1.1, t) / 100) * 100; E.crowd.innerHTML = `${n.toLocaleString("en-GB")}<small style="font-size:58px">came to view his body (press count)</small>`; show(E.crowd, 540, 420, win(t, c.around, c.s9), pop(t, c.around)); }
     if (t >= c.s9 && t < END - .25) { show(E.full, 540, 230, win(t, c.s9, END, .2, .001), drift(c.s9), .5, 0, -1.2); }
-    let s = ""; { const p = map.project(-122.4194, 37.7749), o = win(t, c.emperor, c.s2 + .4) ; show(E.sf, p.x, p.y + 130, o > .01 && t < c.s2 + .4 ? o : 0); }
-    sv.innerHTML = s;
-    const cp = D.caps.find(x => t >= x.s - .04 && t < x.e); if (cp) E.cap.innerHTML = cp.w.map(w => `<span class="${t >= w.s - .03 && t < w.n ? "on" : ""}">${w.t}</span>`).join(" "); show(E.cap, 0, 1420, cp ? 1 : 0, 1, 0, .5);
+        const cp = D.caps.find(x => t >= x.s - .04 && t < x.e); if (cp) E.cap.innerHTML = cp.w.map(w => `<span class="${t >= w.s - .03 && t < w.n ? "on" : ""}">${w.t}</span>`).join(" "); show(E.cap, 0, 1420, cp ? 1 : 0, 1, 0, .5);
   };
   window.seek(0); window.READY = true;
 } catch (e) { window.FAIL = e.message + "\n" + e.stack; console.log(window.FAIL); }
