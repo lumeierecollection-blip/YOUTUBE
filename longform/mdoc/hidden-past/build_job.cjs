@@ -186,6 +186,20 @@ const boxOf = (e) => {
   if (e.type === "text" || e.type === "count") { const lines = String(e.type === "count" ? "4,200,000,000,000" : e.text).split("\n"), w = Math.max(...lines.map((l) => l.length)) * e.size * 0.47 + e.size, h = lines.length * e.size * 1.18 + e.size * 0.7; return [e.x - w / 2, e.y - h / 2, e.x + w / 2, e.y + h / 2]; }
   return null;
 };
+// readable type, and no label ever lies on a photograph
+const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+for (const s of scenes) {
+  const photos = s.items.filter((e) => e.type === "photo").map(boxOf), placed = [];
+  for (const e of s.items.filter((q) => q.type === "text" || q.type === "count")) {
+    e.size = Math.round(e.size * (e.data ? 1.25 : 1.4));
+    if (e.data) continue;
+    if (Math.abs(e.y) < 300) e.y = Math.round(e.y * 1.35);
+    const over = photos.filter((p) => hit(boxOf(e), p)), h = boxOf(e)[3] - boxOf(e)[1];
+    if (over.length) e.y = Math.round(e.y < 0 ? Math.min(...over.map((p) => p[1])) - h / 2 - 12 : Math.max(...over.map((p) => p[3])) + h / 2 + 12);
+    while (placed.some((p) => hit(boxOf(e), p))) e.y += e.y < -300 ? -20 : 20;
+    placed.push(boxOf(e));
+  }
+}
 scenes.forEach((s, i) => {
   const boxes = s.items.map(boxOf).filter(Boolean);
   const l = Math.min(...boxes.map((b) => b[0])), b = Math.min(...boxes.map((b) => b[1])), r = Math.max(...boxes.map((b) => b[2])), t = Math.max(...boxes.map((b) => b[3]));
@@ -194,7 +208,7 @@ scenes.forEach((s, i) => {
   const end = s.to === "end" ? "end" : s.to, key = (at, [x, y, dist]) => ({ at, pos: [Math.round(x), Math.round(y), Math.round(dist)], look: [Math.round(x), Math.round(y), 0] });
   if (s.items.some((e) => e.type === "text" || e.type === "count")) {
     // labelled scenes: drift and push between two framings that both hold every label whole
-    s.camera = [key(s.from, [cx + side * 0.07 * hw, cy, d * 1.17]), key(end, [cx - side * 0.07 * hw, cy, d * 1.06])];
+    s.camera = [key(s.from, [cx + side * 0.04 * hw, cy, d * 1.11]), key(end, [cx - side * 0.04 * hw, cy, d * 1.02])];
   } else {
     // pictures only: travel from a close look at the first picture to the whole set, or back
     const first = s.items.find((e) => e.type === "photo");
@@ -202,6 +216,8 @@ scenes.forEach((s, i) => {
     const [from, to] = i % 3 === 2 ? [wide, near] : [near, wide];
     s.camera = [key(s.from, from), key(plus(s.from, 1.2), from), key(plus(end, -2), to)];
   }
+  // the ground of the scene: its own first photograph, out of focus, far behind
+  s.backdrop = s.items.find((e) => e.type === "photo").asset; s.backdrop_at = [Math.round(cx), Math.round(cy)];
   delete s.a; delete s.b; delete s.to;
 });
 const job = {

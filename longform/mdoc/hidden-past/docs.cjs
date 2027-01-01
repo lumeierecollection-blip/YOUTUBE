@@ -1,0 +1,14 @@
+// storyboard.md and source-register.md from job.json, sources/meta.json and the narration timing.  node docs.cjs TIMING.json
+const fs=require("fs"),J=require("./job.json"),M=require("./sources/meta.json"),T=JSON.parse(fs.readFileSync(process.argv[2],"utf8")),d=J.data;
+const n=(w)=>String(w).toLowerCase().replace(/[^\p{L}\p{N}_]/gu,"");
+const at=(v)=>{const m=String(v).match(/^(.*?)([+-]\d+(?:\.\d+)?)?$/),b=m[1],o=+(m[2]||0);let r;if(b==="start")return o;if(b==="end")return T.duration+o;if((r=b.match(/^p(\d+)$/)))return T.paragraphs[+r[1]].start+o;if((r=b.match(/^word:([^#]+)(?:#(\d+))?$/)))return T.words.filter(w=>n(w.text)===n(r[1]))[+(r[2]||1)-1].start+o;throw new Error(v)};
+const t0=d.scenes.map((s,i)=>i?at(s.from):0);t0.push(T.duration);const mm=(t)=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+let out="# Storyboard: How Hitler was handed power\n\nGenerated from job.json. Times follow the recorded narration.\n";
+d.scenes.forEach((s,i)=>{const words=T.sentences.filter(x=>x.start>=t0[i]-0.6&&x.start<t0[i+1]-0.6).map(x=>x.text).join(" ")||"(continues the previous sentence)";
+ const pics=[...new Set(s.items.filter(e=>e.asset).map(e=>e.asset))],text=s.items.filter(e=>e.type==="text").map(e=>e.text.replace(/\n/g," / "));
+ out+=`\n## Scene ${i+1} · ${mm(t0[i])}–${mm(t0[i+1])} (${(t0[i+1]-t0[i]).toFixed(1)} s)\n- Narration: ${words}\n- Visual objective: ${s.purpose}\n- Subject and composition: ${s.subject}; ${s.composition}\n- Assets: ${pics.join(", ")}\n- Camera: ${s.movement}\n- Transition: ${s.transition}\n- Graphics and text: ${s.graphics}${text.length?" ["+text.join(" | ")+"]":""}\n- On-screen date label: ${s.status||"none"}\n- Source line: ${s.source}\n- Sound: music bed`+(J.audio.sfx.filter(f=>{const t=at(f.at);return t>=t0[i]&&t<t0[i+1]}).map(f=>`; ${f.synth} (${f.why})`).join(""))+"\n"});
+fs.writeFileSync("storyboard.md",out);
+let src="# Source register\n\n## Facts\nUnited States Holocaust Memorial Museum, Holocaust Encyclopedia (https://encyclopedia.ushmm.org/content/en/article/<slug>):\n"+["adolf-hitler-early-years-1889-1921","beer-hall-putsch-munich-putsch","the-nazi-rise-to-power","hitler-comes-to-power","the-weimar-republic","the-reichstag-fire","the-enabling-act","nazi-propaganda"].map(x=>"- "+x).join("\n")+"\n\n## Pictures (Wikimedia Commons; none cut out or generated)\n| id | date (catalogue) | creator | licence | page |\n|---|---|---|---|---|\n";
+for(const[id,a]of Object.entries(d.assets)){const m=M[a.commons];src+=`| ${id} | ${m.date.replace(/date QS.*$|date$/,"").slice(0,24)} | ${m.creator.replace(/\|/g,"/").slice(0,50)} | ${m.licence} | ${m.source_url} |\n`}
+src+="\n## Music\n"+J.audio.music.map(m=>"- "+m.credit).join("\n")+"\n\nSound effects are synthesised by the pipeline.\n";
+fs.writeFileSync("source-register.md",src);console.log(d.scenes.length,"scenes documented")

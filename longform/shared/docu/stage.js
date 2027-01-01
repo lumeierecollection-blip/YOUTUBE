@@ -289,6 +289,12 @@ async function buildScene(spec, i) {
   sc.scene.background = new THREE.Color(spec.bg || TH.bg);
   if (spec.fog) sc.scene.fog = new THREE.Fog(spec.bg || TH.bg, spec.fog[0], spec.fog[1]);
   sc.camera = new THREE.PerspectiveCamera(spec.fov || FOV, W / H, 10, 60000);
+  if (spec.backdrop) {   // a defocused, darkened plate far behind: depth and parallax instead of a flat colour
+    const im = await img(`../build/${asset(spec.backdrop).file}`), c = canvas(960, 960 * im.height / im.width), x = c.getContext("2d");
+    x.filter = "blur(12px) brightness(0.34) saturate(0.6)"; x.drawImage(im, -30, -30, c.width + 60, c.height + 60);
+    const w = Math.max(7000, 4400 * im.width / im.height), back = plane(w, w * c.height / c.width, tex(c), { ghost: true });
+    back.position.set(...(spec.backdrop_at || [0, 0]), -700); back.renderOrder = -10; sc.scene.add(back);
+  }
   for (const e of spec.items || []) sc.items.push(await buildElement(e, sc, sc.scene));
   if (sc.lit) {
     sc.scene.add(new THREE.AmbientLight("#ffffff", spec.ambient ?? 0.55));
