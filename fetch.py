@@ -39,6 +39,7 @@ if "map" in cfg["extra"]:
     geo = json.loads(get("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson"))
     keep = {"Germany","Austria","Poland","Czechia","Netherlands","Belgium","France","Switzerland","Italy","Slovenia","Slovakia","Hungary","Denmark","Lithuania","Belarus","Ukraine","Luxembourg"}
     data["map"] = [p[0] for f in geo["features"] if f["properties"]["ADMIN"] in keep for p in ([f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"])]
+data["credits"] = credits
 json.dump(data, open("build/data.json", "w"))
 json.dump(credits, open("build/credits.json", "w"), indent=1, ensure_ascii=False)
 open("build/narration.txt", "w", encoding="utf-8").write(cfg["text"] + "\n")

@@ -121,8 +121,7 @@
   ],
   "music": null,
   "sfx": "SFX_CROWD_GOAL",
-  "first": 2.2,
-  "text": "Did you know a man scored 3 goals in a World Cup final and still lost? Argentina led France two nil with ten minutes left. Then Mbappé scored twice in about ninety seconds. Messi put Argentina ahead again in extra time. Mbappé answered from the spot. The first final hat-trick since 1966. It finished three all, and Argentina won on penalties, four to two. He took home the golden boot, not the cup. So how do you score three and lose?",
+  "text": "Did you know a man scored 3 goals in the 2022 final, and lost? Argentina led France two nil with ten minutes left. Then Mbappé scored twice in about ninety seconds. Messi put Argentina ahead again in extra time. Mbappé answered from the spot. The first final hat-trick since 1966. It finished three all, and Argentina won on penalties, four to two. He took home the golden boot, not the cup. So how do you score three and lose?",
   "cuts": [
    "Argentina led",
    "Then Mbappé",
@@ -133,23 +132,37 @@
   ],
   "assets": {
    "mbappe": {
-    "commons": "Picture with Mbappé (cropped and rotated).jpg"
+    "commons": "Kylian Mbappe celebrating - March 2018.jpg"
    },
-   "action": {
-    "commons": "Messi Neymar Mbappé PSG 2022 (cropped).jpg"
+   "mbappe2": {
+    "commons": "Kylian Mbappé (2).jpg"
    },
    "messi": {
     "commons": "Lionel-Messi-Argentina-2022-FIFA-World-Cup sharpness.jpg"
    },
    "stadium": {
-    "commons": "17 11 2021 - Visita ao Estádio Lusail (51687657758).jpg"
+    "commons": "Aerial view of Lusail Stadium during the daytime.png"
+   },
+   "shootout": {
+    "commons": "Argentina 3-3 Francia - Copa Mundial 2022 - Montiel patea el penal de la victoria.jpg"
+   },
+   "inside": {
+    "commons": "Argentina 3-3 Francia - Copa Mundial 2022 - Messi patea un penal.jpg"
+   },
+   "party": {
+    "commons": "Argentina 3-3 Francia - Copa Mundial 2022 - Celebración de victoria.jpg"
    }
   },
   "cut": [
    "mbappe",
+   "mbappe2",
    "messi"
   ],
-  "extra": []
+  "extra": [],
+  "hits": [
+   1.15,
+   1.9
+  ]
  },
  "rsf": {
   "voice": [

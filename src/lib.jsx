@@ -18,8 +18,9 @@ export const Env = ({ src, pos = "50% 50%", dim = 0.5, blur = 0, tone = "sepia(.
   </div>
 );
 /** background-removed subject, entering from below */
-export const Cut = ({ s, src, x, h, bottom = 0, from = 0, rim = "rgba(239,230,210,.85)", tone = "grayscale(1) sepia(.15)" }) => (
+export const Cut = ({ s, src, x, h, bottom = 0, from = 0, fade, rim = "rgba(239,230,210,.85)", tone = "grayscale(1) sepia(.15)" }) => (
   <Img src={staticFile(src)} style={{ position: "absolute", left: x, bottom: bottom - (1 - k(s, from, 0.55)) * 260, height: h, transform: "translateX(-50%)", opacity: k(s, from, 0.25),
+    ...(fade ? { WebkitMaskImage: "linear-gradient(180deg, #000 76%, transparent 98%)" } : {}),
     filter: `${tone} contrast(1.1) drop-shadow(0 0 3px ${rim}) drop-shadow(-24px 28px 40px rgba(0,0,0,.75))` }} />
 );
 export const Print = ({ s, src, x, y, w, h, rot = 0, pos = "50% 50%", tag, from = 0.2, tone = "grayscale(1) sepia(.2)" }) => {
@@ -34,10 +35,10 @@ export const Print = ({ s, src, x, y, w, h, rot = 0, pos = "50% 50%", tag, from 
 export const T = ({ s = 9, from = 0, x = 60, y, size, color = CREAM, font = SERIF, weight = 700, w = 960, align = "left", children }) => (
   <div style={{ position: "absolute", left: x, top: y + (1 - k(s, from, 0.45)) * 50, width: w, textAlign: align, opacity: k(s, from, 0.3), font: `${weight} ${size}px/1.05 ${font}`, color, textShadow: "0 4px 22px rgba(0,0,0,.9)" }}>{children}</div>
 );
-export const Tag = ({ s = 9, from = 0.3, x, y, name, role, accent }) => (
+export const Tag = ({ s = 9, from = 0.3, x, y, name, role, accent, big }) => (
   <div style={{ position: "absolute", left: x - (1 - k(s, from, 0.4)) * 90, top: y, opacity: k(s, from, 0.25), borderLeft: `10px solid ${accent}`, background: "rgba(16,13,10,.93)", padding: "12px 22px" }}>
-    <div style={{ font: `700 44px ${SERIF}`, color: CREAM, whiteSpace: "nowrap" }}>{name}</div>
-    {role && <div style={{ font: `400 26px ${SANS}`, color: "#cbbf9f", whiteSpace: "nowrap" }}>{role}</div>}
+    <div style={{ font: `700 ${big ? 60 : 44}px ${SERIF}`, color: CREAM, whiteSpace: "nowrap" }}>{name}</div>
+    {role && <div style={{ font: `${big ? "600 36px" : "400 26px"} ${SANS}`, color: "#cbbf9f", whiteSpace: "nowrap" }}>{role}</div>}
   </div>
 );
 export const Credit = ({ children }) => <div style={{ position: "absolute", left: 36, bottom: 26, width: 1010, font: `400 19px ${SANS}`, color: "rgba(239,230,210,.7)" }}>{children}</div>;

@@ -59,8 +59,8 @@ jobs:
         run: |
           mkdir -p out/stills
           frames=$(node -e 'const p=require("./props.json");console.log(p.cuts.map((c,i)=>Math.floor((c+((p.cuts[i+1]??p.seconds)-c)*0.8)*30)).join(" "))')
-          i=0; for f in $frames; do i=$((i+1)); npx remotion still src/index.jsx Film out/stills/$(printf %02d $i).jpg --frame=$f --props=props.json --gl=swangle --log=error; done
-          ffmpeg -v error -pattern_type glob -i 'out/stills/*.jpg' -vf "scale=360:-1,tile=5x2" -frames:v 1 out/${{ matrix.channel }}_sheet.jpg
+          i=0; for f in 12 45 $frames; do i=$((i+1)); npx remotion still src/index.jsx Film out/stills/$(printf %02d $i).jpg --frame=$f --props=props.json --gl=swangle --log=error; done
+          ffmpeg -v error -pattern_type glob -i 'out/stills/*.jpg' -vf "scale=360:-1,tile=5x2:padding=6" -frames:v 1 out/${{ matrix.channel }}_sheet.jpg
           cp build/credits.json out/${{ matrix.channel }}_credits.json
       - run: npx remotion render src/index.jsx Film out/${{ matrix.channel }}.mp4 --props=props.json --crf=20 --gl=swangle --log=error
       - name: virality score
@@ -70,7 +70,7 @@ jobs:
           pip install -q librosa "opencv-python-headless<5" pydantic pydantic-settings python-dotenv soundfile
           python score.py ../hooks out/${{ matrix.channel }}.mp4 ${{ matrix.channel }}
       - uses: actions/upload-artifact@v4
-        with: { name: "${{ matrix.channel }}-check", path: "out/${{ matrix.channel }}_*", retention-days: 14 }
+        with: { name: "${{ matrix.channel }}-check", path: "out/${{ matrix.channel }}_*\nout/stills/*.jpg", retention-days: 14 }
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.channel }}-film", path: "out/${{ matrix.channel }}.mp4", retention-days: 30 }
   pick:

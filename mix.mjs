@@ -25,6 +25,7 @@ const add = (file, filter, loop) => { if (loop) inputs.push("-stream_loop", "-1"
 if (cfg.music) add(`${A}/music/${cfg.music}`, `atrim=0:${seconds},loudnorm=I=-25:TP=-6,aresample=48000,afade=t=out:st=${seconds - 1}:d=1`, true);
 add(`${A}/sfx/SFX_IMPACT.mp3`, "atrim=0:1.4,afade=t=out:st=0.9:d=0.5,volume=0.55");
 if (cfg.sfx) add(`${A}/sfx/${cfg.sfx}.mp3`, "atrim=0:2.5,afade=t=out:st=1.5:d=1,volume=0.3");
+(cfg.hits ?? []).forEach((t) => add(`${A}/sfx/SFX_IMPACT.mp3`, `atrim=0:0.6,afade=t=out:st=0.35:d=0.25,volume=0.5,adelay=${Math.round(t * 1000)}:all=1`));
 cuts.slice(1).forEach((c) => add(`${A}/sfx/SFX_WHOOSH.mp3`, `atrim=0:0.8,afade=t=out:st=0.5:d=0.3,volume=0.28,adelay=${Math.max(0, Math.round((c - 0.15) * 1000))}:all=1`));
 chains.push(`${mix.join("")}amix=inputs=${mix.length}:normalize=0:duration=longest,alimiter=limit=0.89,atrim=0:${seconds}[out]`);
 execFileSync("ffmpeg", ["-v", "error", "-y", ...inputs, "-filter_complex", chains.join(";"), "-map", "[out]", "public/mix.wav"], { stdio: "inherit" });
