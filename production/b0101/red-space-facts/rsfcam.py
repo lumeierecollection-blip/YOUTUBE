@@ -48,13 +48,13 @@ N_ACROSS = int(ang_diam(A_ELEV) / TODAY)                # today's Moons side by 
 def moon_elev(T, t): return A_ELEV if t < T.tB else mix(-2.5, 14.5, eo(t, T.tW - .15, T.tD + .2))
 def moon_az(T, t): return 0. if t < T.tB else mix(-.045, .01, ss(t, T.tW, T.tD))
 def moon_dir(T, t): return unit(el(moon_elev(T, t)) + v3(moon_az(T, t), 0, 0))
-def moon_grow(T, t): return mix(.62, 1., eo(t, -.05, 1.1)) if t < T.tB else 1.
+def moon_grow(T, t): return mix(.75, 1., eo(t, -.05, 1.1)) if t < T.tB else 1.
 def a_moon_t(T, k): a, b = T.L[1] + 0.05, T.L[1] + 1.75; return a + (b - a) * ((k / (N_ACROSS - 1)) ** 0.85)
 def camA(T, t):
     pos = A_CAM0 + v3(0.5 * math.sin(t * .8), 2.4 * t, 0.12 * math.sin(t * 2.1)); pos[2] += 1.5 * eo(t, 0, 3)
-    d0 = unit(el(mix(14.5, 13., eo(t, 0, T.L[1])))); fov0 = mix(48, 43, eo(t, 0, T.L[1]))
+    d0 = unit(el(mix(16.8, 15.4, eo(t, 0, T.L[1])))); fov0 = mix(48, 43, eo(t, 0, T.L[1]))
     k = ss(t, T.L[1] - .35, T.L[1] + .45) * (1 - .35 * ss(t, T.tB - .6, T.tB))
-    d = unit(mix(d0, el(A_ELEV), k)); fov = math.exp(mix(math.log(fov0), math.log(27), k))
+    d = unit(mix(d0, el(A_ELEV + 1.6), k)); fov = math.exp(mix(math.log(fov0), math.log(28.5), k))
     return pos, pos + d * 100, 0., fov
 def camW(T, t):
     u = t - T.tW; pos = A_CAM0 + v3(-1.5 + 0.3 * math.sin(t * .8), 14 + 1.8 * u, 2.6)
@@ -88,13 +88,15 @@ def _keys(K, t):
     dirv = unit(v3(*[ch([k[1][j] / rad[n] for n, k in enumerate(K)]) for j in range(3)])); tg = v3(*[ch([k[2][j] for k in K]) for j in range(3)])
     return dirv * r + tg, tg, math.radians(ch([k[3] for k in K])), ch([k[4] for k in K])
 def camB(T, t):
-    return _keys([(T.tB, v3(-14, -40, 50), v3(0, 0, 1.5), -5, 64), (T.tW, v3(10, -44, 46), v3(0, 0, 1.5), 3, 63)], t)
+    return _keys([(T.tB, v3(-15, -43, 54), v3(0, 0, -2.5), -5, 64), (T.tW, v3(11, -47.5, 50), v3(0, 0, -2.5), 3, 63)], t)
 def camD(T, t):
     return _keys([(T.tD, v3(-16, -58, 22), v3(5.0, 0, -.6), -6, 49), (T.L[5], v3(-2, -60, 13), v3(6.8, 0, -.7), 4, 51), (T.L[6] - .15, v3(-14, -57, 15), v3(6.6, 0, -1.), 7, 51),
-                  (T.L[6] + .9, v3(-4, -42, 56), v3(0, 0, -1.8), 0, 63), (T.t_tear, v3(8, -40, 54), v3(1.0, 0, -1.8), -2, 61), (T.tG, v3(20, -52, 36), v3(0, 0, -1.2), -7, 62)], t)
-def camG(T, t):
-    k = ss(t, T.tG, T.L[9] + .25); back = ei(t, T.total - .5, T.total)
-    d = math.exp(mix(math.log(75), math.log(520), k)); z = mix(4, 192, k)
+                  (T.L[6] + .9, v3(-4, -42, 56), v3(0, 0, -4.8), 0, 64), (T.t_tear, v3(8, -40, 54), v3(1.0, 0, -4.8), -2, 63), (T.tG, v3(20, -52, 36), v3(0, 0, -2.5), -7, 62)], t)
+def camG(T, t):      # starts on the real Moon, draws back until Earth is in the same frame
+    k = ss(t, T.tG + .45, T.L[9] - .1); back = ei(t, T.total - .5, T.total)
+    d = math.exp(mix(math.log(10.5), math.log(560), k)) * (1 + .06 * clamp((t - T.tG) / 1.0))
+    z = D_MOON / 1000 - min(192., mix(.22, .40, k) * d * .577)      # Moon stays below the title while Earth comes into frame
+    z = mix(z, 192., ss(t, T.L[9] - .15, T.L[9] + .45))
     d = math.exp(mix(math.log(d), math.log(40), back)); z = mix(z, 2, back)
     tg = v3(0, 0, z); return tg + v3(0, -d, d * .04), tg, math.radians(mix(-3, 0, k)), 60.
 

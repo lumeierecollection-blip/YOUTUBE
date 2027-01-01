@@ -120,19 +120,25 @@ def draw(i):
         k = R.clamp((t - (T.t_tear + .9)) / .3) * R.clamp((T.tG - t) / .15)
         if k > 0: text(d, (W / 2, 386), "EARTH'S RING", font("SG7", 110), INK, k); text(d, (W / 2, 478), "MADE FROM YOUR MOON", font("JB7", 36), DIM, k)
     if shot == "G":
-        k = R.clamp((t - T.tG - .35) / .3) * R.clamp((T.total - .45 - t) / .2)
+        k = R.clamp((t - T.tG - .1) / .25) * R.clamp((T.total - .45 - t) / .2)
         if k > 0:
-            e = P(i, (0, 0, 0)); m = P(i, (0, 0, R.D_MOON / 1000))
-            rr = max(38, abs(P(i, (0, 0, R.RE))[1] - e[1]) + 14); marker(d, e[0], e[1], rr, INK, k, 4); text(d, (e[0] - rr - 18, e[1]), "EARTH", font("SG7", 44), INK, k, "rm")
-            if 40 < m[1] < H:
-                marker(d, m[0], m[1], 30, ACC, k, 4); text(d, (m[0] - 48, m[1]), "MOON", font("SG7", 44), ACC, k, "rm")
-                y1, y2 = e[1] - rr - 14, m[1] + 44
-                y = y2
-                while y < y1: 
+            mz = R.D_MOON / 1000; e = P(i, (0, 0, 0)); m = P(i, (0, 0, mz))
+            rm = max(30, abs(P(i, (0, 0, mz + R.RM))[1] - m[1]) + 16); marker(d, m[0], m[1], rm, ACC, k, 4)
+            if rm < 120: text(d, (m[0] - rm - 18, m[1]), "MOON", font("SG7", 44), ACC, k, "rm")
+            a = (t * 1.4) % 1.0; ay = m[1] - rm - 14 - 46 * a; d.polygon([(m[0], ay - 24), (m[0] - 18, ay + 6), (m[0] + 18, ay + 6)], fill=al(ACC, k * (1 - a)))
+            if 0 < e[1] < H:
+                rr = max(38, abs(P(i, (0, 0, R.RE))[1] - e[1]) + 14); marker(d, e[0], e[1], rr, INK, k, 4); text(d, (e[0] - rr - 18, e[1]), "EARTH", font("SG7", 44), INK, k, "rm")
+                y1, y2 = e[1] - rr - 14, m[1] + rm + 14; y = y2
+                while y < y1:
                     if not 1290 < y < 1410: d.line([(W / 2, y), (W / 2, min(y + 22, y1))], fill=al(DIM, .8 * k), width=4)
                     y += 40
-                if y1 - y2 > 300: text(d, (W / 2 + 30, (y1 + y2) / 2), "384,400 km", font("SG7", 52), INK, k, "lm")
-                a = (t * 1.4) % 1.0; ay = m[1] - 40 - 46 * a; d.polygon([(m[0], ay - 24), (m[0] - 18, ay + 6), (m[0] + 18, ay + 6)], fill=al(ACC, k * (1 - a)))
+                if y1 - y2 > 500: text(d, (W / 2 + 30, (y1 + y2) / 2), "384,400 km", font("SG7", 52), INK, k, "lm")
+            elif t > L[8] + .5:       # Earth not in frame yet: the line already points back to it
+                ke = k * R.clamp((t - L[8] - .5) / .3); y = m[1] + rm + 14
+                while y < 1270: d.line([(W / 2, y), (W / 2, min(y + 22, 1270))], fill=al(DIM, .8 * ke), width=4); y += 40
+                text(d, (W / 2 + 30, 990), "384,400 km", font("SG7", 52), INK, ke, "lm"); text(d, (W / 2 + 30, 1050), "TO EARTH", font("JB7", 32), DIM, ke, "lm")
+            k1 = k * R.clamp((L[9] - t) / .15)
+            if k1 > 0: text(d, (W / 2, 386), "THE REAL MOON", font("SG7", 104), INK, k1); text(d, (W / 2, 476), "DRIFTING AWAY FROM EARTH", font("JB7", 36), DIM, k1)
             k2 = k * R.clamp((t - L[9]) / .2)
             if k2 > 0: s = max(.02, bez_pop(t, L[9], .3)); text(d, (W * .3, 900), "+3.8 cm", font("SG7", 112 * s), INK, k2); text(d, (W * .3, 986), "EVERY YEAR", font("JB7", 36), DIM, k2)
     status(d, t, [(-1, T.tB, "HYPOTHETICAL", "19,200 km from Earth's centre"), (T.tB, T.tW, "MODEL", "orbit to scale, time-lapse"), (T.tW, T.tD, "MODEL", "same orbit direction as today"),

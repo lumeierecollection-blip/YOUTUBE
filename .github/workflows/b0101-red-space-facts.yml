@@ -84,7 +84,7 @@ jobs:
     if: needs.voice.outputs.stage == 'render'
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    strategy: { fail-fast: true, max-parallel: 16, matrix: { part: "${{ fromJSON(needs.voice.outputs.parts) }}" } }
+    strategy: { fail-fast: true, max-parallel: 18, matrix: { part: "${{ fromJSON(needs.voice.outputs.parts) }}" } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "production/b0101/red-space-facts" }
@@ -142,8 +142,10 @@ jobs:
           from faster_whisper import WhisperModel
           import json
           s,_=WhisperModel("small.en",device="cpu",compute_type="int8").transcribe("o/rsf.mp4",word_timestamps=True)
-          w=[(x.word,round(x.start,2),round(x.end,2)) for g in s for x in g.words];json.dump(w,open("o/asr.json","w"));print(len(w),"words heard")
+          w=[(x.word,round(x.start,2),round(x.end,2)) for g in s for x in g.words];json.dump(w,open("o/asr.json","w"));print(len(w),"words heard");print("ASR:","".join(x[0] for x in w))
           P
+          cat o/ffprobe.json o/levels.json
+          jq -c '[.words[]|[.text,.start]]' o/words.json
           bash production/b0101/shared/seal.sh o sealed rsf
       - uses: actions/upload-artifact@v4
         with: { name: rsf-film-sealed, path: sealed, retention-days: 90 }

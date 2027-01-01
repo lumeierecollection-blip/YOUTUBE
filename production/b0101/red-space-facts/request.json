@@ -1,1 +1,1 @@
-{ "stage": "stills", "mus_ss": 134, "parts": 16, "spp": 36, "take": 1 }
+{ "stage": "render", "mus_ss": 134, "parts": 18, "spp": 36, "take": 1 }
