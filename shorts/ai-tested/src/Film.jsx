@@ -156,7 +156,7 @@ const Hook = ({f, d, results: r, credits: c, people, loop}) => {
         </World>
       </>}
       <Head onLight={shot === 1} f={shot === 0 ? f + 8 : 99} kicker={loop ? 'YOUR TURN' : 'TESTED: 181 REAL ANSWERS'} size={112}>{loop ? <>Ask yours.<br />Beat me?</> : <>I can guess<br />your AI's<br />number</>}</Head>
-      {shot !== 1 && <Source>Altman: {credit(c, 'altman')} · Pichai: {credit(c, 'pichai')}<br />Photos: {credit(c, 'aisle')} · {credit(c, 'blue')} · Not speaking or endorsing</Source>}
+      {shot !== 1 && <Source>Altman: {credit(c, 'altman')}<br />Photos: {credit(c, 'aisle')} · {credit(c, 'blue')} · Not speaking or endorsing</Source>}
     </AbsoluteFill>
   );
 };
