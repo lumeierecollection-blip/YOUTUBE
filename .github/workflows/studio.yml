@@ -72,3 +72,14 @@ jobs:
         with: { name: "${{ matrix.channel }}-check", path: "out/${{ matrix.channel }}_*", retention-days: 14 }
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.channel }}-film", path: "out/${{ matrix.channel }}.mp4", retention-days: 30 }
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node rlpick.mjs
+          sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick >/dev/null
+          montage -label '%t' -pointsize 16 -tile 6x -geometry 300x220+4+4 rlpick/*.jpg rlpick.jpg
+      - uses: actions/upload-artifact@v4
+        with: { name: rlpick, path: rlpick.jpg, retention-days: 7 }
