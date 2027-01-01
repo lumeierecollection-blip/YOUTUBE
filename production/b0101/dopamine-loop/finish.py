@@ -29,7 +29,7 @@ def shots(vd,out):
         for i in range(pos,len(n)):
             if n[i:i+len(seq)]==[norm(x) for x in seq]: pos=i+1; return i
         raise SystemExit(f"anchor {seq} not in narration")
-    anchors={"s2":at("Maybe"),"s3":at("One","study"),"s4":at("The","more"),"s5":at("So","can"),"s6":at("and","crawled"),"s7":at("Others","just"),"s8":at("Seven","minutes"),"s9":at("It's","a"),"s10":at("But","when")}
+    anchors={"s2":at("It","might"),"s3":at("One","study"),"s4":at("The","more"),"s5":at("So","can"),"s6":at("and","crawled"),"s7":at("Others","got"),"s8":at("Seven","minutes"),"s9":at("It's","a"),"s10":at("So","why")}
     S={"s1":0}; 
     for k,i in anchors.items(): S[k]=max(0,round((T[i][0]-.12)*FPS))
     S["end"]=round((T[-1][1]+1.3)*FPS)+1
