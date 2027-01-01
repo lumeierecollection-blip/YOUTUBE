@@ -1,0 +1,102 @@
+# Dopamine Loop "nothing new" (b0101): the approved 30 Dec engine (seven-e8-dl-render) with a new story.
+# voice -> shot cuts from its words -> 3D film (Blender on hosted runners) -> captions, sound, QC -> SEALED artifact.
+# No upload to YouTube, no channel secrets.
+name: b0101-dopamine-loop
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: [production/b0101/dopamine-loop/render.trigger]
+permissions: { contents: read }
+env: { E: production/b0101/dopamine-loop }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs: { mode: "${{ steps.m.outputs.mode }}", m: "${{ steps.m.outputs.m }}", jobs: "${{ steps.m.outputs.jobs }}", resx: "${{ steps.m.outputs.resx }}", spp: "${{ steps.m.outputs.spp }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: m
+        run: python -c "import json;c=json.load(open('$E/render.trigger'));print('m='+json.dumps(list(range(c['jobs']))));[print(f'{k}={c[k]}') for k in('mode','jobs','resx','spp')];print('reads='+c['reads'])" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: c
+        with: { path: takes, key: "b0101-dl-takes-${{ hashFiles('production/b0101/dopamine-loop/narration.txt') }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper numpy
+      - if: steps.c.outputs.cache-hit != 'true'
+        env: { VOICES: Sulafat, READS: "${{ steps.m.outputs.reads }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_1: "${{ secrets.GEMINI_API_KEY_1 }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", GEMINI_API_KEY_4: "${{ secrets.GEMINI_API_KEY_4 }}" }
+        run: |
+          python $E/voice_candidates.py takes
+          test -n "$(ls takes/*.wav)"
+      - run: python $E/finish.py shots takes pre && cat pre/shots.json
+      - uses: actions/upload-artifact@v4
+        with: { name: pre, path: pre, retention-days: 1 }
+  cast:
+    needs: voice
+    if: needs.voice.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: bash $E/setup.sh cast && python $E/film/cast.py cast.blend | tail -3
+      - uses: actions/upload-artifact@v4
+        with: { name: cast, path: cast.blend, retention-days: 1 }
+  frames:
+    needs: [voice, cast]
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { j: "${{ fromJSON(needs.voice.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: bash $E/setup.sh
+      - uses: actions/download-artifact@v4
+        with: { name: cast }
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre }
+      - run: |
+          L=$(python3 -c "import json;e=json.load(open('pre/shots.json'))['end']-1;print(','.join(map(str,list(range(e))[${{ matrix.j }}::${{ needs.voice.outputs.jobs }}])))")
+          SHOTS=$PWD/pre/shots.json python $E/film/film.py cast.blend _lib out ${{ needs.voice.outputs.resx }} ${{ needs.voice.outputs.spp }} "$L" | grep "FRAME "
+          python -c "
+          import glob; from PIL import Image
+          for f in glob.glob('out/*.png'): Image.open(f).convert('RGB').save(f[:-3]+'jpg',quality=95,subsampling=0)"
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.j }}", path: out/*.jpg, retention-days: 1 }
+  finish:
+    needs: [voice, cast, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: all, pattern: "f-*", merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre }
+      - name: Captions, sound, encode, technical QC, seal
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null; pip install -q numpy faster-whisper
+          python3 $E/finish.py mix pre
+          n=$(python3 -c "import json;print(json.load(open('pre/shots.json'))['end']-1)"); test "$(ls all | wc -l)" = "$n"
+          mkdir -p o/frames
+          ffmpeg -v error -y -framerate 24 -i all/f%04d.jpg -i pre/mix.wav -vf "scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,ass=pre/captions.ass,format=yuv420p" -af "loudnorm=I=-18:TP=-1.5:LRA=11,aresample=48000" -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 192k -shortest -movflags +faststart o/dl.mp4
+          ffmpeg -v error -y -i o/dl.mp4 -vf "fps=2,scale=216:-2,tile=10x10" -frames:v 1 -q:v 3 o/contact-sheet.jpg
+          ffmpeg -v error -y -i o/dl.mp4 -vf "fps=1,scale=540:-2" -q:v 3 o/frames/s%02d.jpg
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of json o/dl.mp4 > o/ffprobe.json
+          ffmpeg -hide_banner -nostats -i o/dl.mp4 -vf "blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=0.5" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_|freeze_|I:|Peak:" | tail -20 > o/detect.txt; cat o/detect.txt
+          python3 -c "from faster_whisper import WhisperModel as W;s,_=W('small.en',device='cpu',compute_type='int8').transcribe('o/dl.mp4',language='en',beam_size=5);open('o/asr-final.txt','w').write(' '.join(x.text.strip() for x in s))"; cat o/asr-final.txt
+          cp pre/words.json pre/shots.json pre/captions.ass o/; for s in voice_stem music sfx; do ffmpeg -v error -y -i pre/$s.wav -b:a 128k o/$s.mp3; done
+          bash production/b0101/shared/seal.sh o sealed dopamine-loop
+      - uses: actions/upload-artifact@v4
+        with: { name: dopamine-loop-sealed, path: sealed, retention-days: 90 }
+  cleanup:
+    needs: [voice, cast, frames, finish]
+    if: always() && needs.voice.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name != "dopamine-loop-sealed") | .id' | while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
