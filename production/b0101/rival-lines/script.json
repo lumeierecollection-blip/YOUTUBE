@@ -1,0 +1,19 @@
+{
+ "id": "rl",
+ "channel": "rival-lines",
+ "title": "Was Salah Even a Winger?",
+ "voice": {"engine": "gemini", "name": "Charon"},
+ "beats": [
+  {"id": "hook", "text": "Before you call Salah a winger, look where he scored."},
+  {"id": "record", "text": "In the twenty seventeen eighteen Premier League, he got thirty-two goals, a record for a thirty-eight game season."},
+  {"id": "kane", "text": "Harry Kane, a striker, got thirty."},
+  {"id": "lanes", "text": "Now split the pitch into three lanes."},
+  {"id": "actions", "text": "Almost two thirds of everything Salah did in matches happened in the right one."},
+  {"id": "three", "text": "But only three of his thirty-two goals were scored from there."},
+  {"id": "middle", "text": "Twenty-six came from the middle, where a striker lives."},
+  {"id": "foot", "text": "And twenty-five were struck with his left foot."},
+  {"id": "verdict", "text": "He lived on the wing, and finished in the middle."},
+  {"id": "close", "text": "So was it a winger's season, or a striker's? You pick."}
+ ],
+ "tail_s": 0.55
+}

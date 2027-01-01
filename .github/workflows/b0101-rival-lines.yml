@@ -1,5 +1,6 @@
 name: b0101-rival-lines
-# New Rival Lines Short on the 30 Dec e8-rl engine (run 52811669773, commit 3cb20aa). No upload to YouTube.
+# Rival Lines Short on the 30 Dec e8-rl engine (commit 3cb20aa; narrator from 1b8780b). render.trigger first word: stills | render.
+# Sealed output only. No upload to YouTube. No music.
 on:
   push:
     branches: [claude/modest-wright-b6krlf]
@@ -8,18 +9,68 @@ permissions: { contents: read }
 concurrency: { group: b0101-rival-lines, cancel-in-progress: true }
 env: { E: production/b0101/rival-lines }
 jobs:
-  discover:
+  film:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Open data, free photos, competitor view ratios
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/cache@v4
+        with: { path: "~/.u2net\n~/.cache/huggingface", key: e8-rl-models-1 }
+      - uses: actions/cache@v4
+        with: { path: work/voice, key: "b0101-rl-voice-${{ hashFiles('production/b0101/rival-lines/script.json') }}" }
+      - name: System tools
+        timeout-minutes: 8
+        run: |
+          mkdir -p work/out work/film/fonts
+          echo "MODE=$(cut -d' ' -f1 $E/render.trigger)" >> "$GITHUB_ENV"
+          for i in 1 2 3; do timeout 120 sudo apt-get update -qq && timeout 150 sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng >/dev/null && break; done
+      - name: Narration (Gemini Charon)
+        timeout-minutes: 20
         env:
-          RL_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
-          RL_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
-          RL_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
-        run: python $E/discover.py
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          TTS_GEMINI_PLAIN: "1"
+          TTS_MAX_EXTRA_RATIO: "1.2"
+          TTS_PAUSE_TRIM: "0.45"
+          TTS_ALIGN_MODEL: small.en
+        run: |
+          pip install -q faster-whisper "av==15.1.0" numpy soundfile
+          [ -f work/voice/words.json ] || python $E/voice_gemini.py $E/script.json work/voice
+          cp work/voice/words.json work/film/words.json; cp work/voice/words.json work/voice/voice.wav work/out/
+      - name: Football data, photographs, cut-outs
+        run: |
+          python -m venv work/v2 && work/v2/bin/pip install -q "rembg==2.0.61" onnxruntime pillow opencv-python-headless playwright pymupdf
+          work/v2/bin/python $E/assets.py work/film work/out
+      - name: Renderer
+        run: |
+          (mkdir -p work/n && cd work/n && npm init -y >/dev/null && npm i -s three@0.170.0 @fontsource/oswald @fontsource/inter)
+          N=work/n/node_modules; cp $N/three/build/three.*.js work/film/
+          cp $N/@fontsource/oswald/files/oswald-latin-700-normal.woff2 work/film/fonts/oswald-700.woff2; cp $N/@fontsource/oswald/files/oswald-latin-500-normal.woff2 work/film/fonts/oswald-500.woff2; cp $N/@fontsource/inter/files/inter-latin-600-normal.woff2 work/film/fonts/inter-600.woff2
+          cp $E/film/* work/film/; work/v2/bin/playwright install --with-deps chromium >/dev/null 2>&1
+      - name: Stills
+        if: env.MODE == 'stills'
+        run: |
+          T=$(jq -r '[.beats[]|(.start+0.9), (.end-0.15)]|map(.*100|round/100)|join(",")' work/film/words.json)
+          work/v2/bin/python $E/render.py work/film work/raw.mp4 --times "0.05,$T" --stills work/st
+          mkdir -p work/out/cut; cp work/film/salah.png work/film/salahb.png work/film/kane.png work/film/crowd.jpg work/out/cut/
+          ffmpeg -v error -pattern_type glob -i 'work/st/*.jpg' -vf "scale=360:-2,tile=5x5:padding=6:color=white" -frames:v 1 work/out/sheet.jpg
+      - name: Render, mix (voice and move whooshes only), QC
+        if: env.MODE == 'render'
+        run: |
+          work/v2/bin/python $E/render.py work/film work/raw.mp4 --workers 4
+          curl -sfL -o work/whoosh.wav https://remotion.media/whoosh.wav || true
+          python $E/mix.py work/raw.mp4 work/voice/voice.wav work/mix work/whoosh.wav; cp work/mix/*.mp4 work/mix/levels.json work/raw.events.json work/out/; cp work/whoosh.wav work/out/ || true
+          pip install -q pillow faster-whisper
+          python $E/qc.py work/mix/rl.mp4 work/out > work/out/qc-log.txt || true
+          python -c "from faster_whisper import WhisperModel as W; s,_=W('small.en',compute_type='int8').transcribe('work/mix/rl.mp4'); print(' '.join(x.text.strip() for x in s))" > work/out/asr.txt
+      - name: Seal
+        run: bash production/b0101/shared/seal.sh work/out work/sealed rival-lines
       - uses: actions/upload-artifact@v4
-        with: { name: b0101-rl-discovery, path: work/disc, retention-days: 1 }
+        with: { name: b0101-rival-lines-sealed, path: work/sealed, retention-days: 90 }
