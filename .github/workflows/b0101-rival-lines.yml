@@ -1,0 +1,25 @@
+name: b0101-rival-lines
+# New Rival Lines Short on the 30 Dec e8-rl engine (run 52811669773, commit 3cb20aa). No upload to YouTube.
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: [production/b0101/rival-lines/render.trigger]
+permissions: { contents: read }
+concurrency: { group: b0101-rival-lines, cancel-in-progress: true }
+env: { E: production/b0101/rival-lines }
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Open data, free photos, competitor view ratios
+        env:
+          RL_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          RL_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          RL_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+        run: python $E/discover.py
+      - uses: actions/upload-artifact@v4
+        with: { name: b0101-rl-discovery, path: work/disc, retention-days: 1 }
