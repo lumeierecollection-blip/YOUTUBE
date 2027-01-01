@@ -189,14 +189,19 @@ const boxOf = (e) => {
 scenes.forEach((s, i) => {
   const boxes = s.items.map(boxOf).filter(Boolean);
   const l = Math.min(...boxes.map((b) => b[0])), b = Math.min(...boxes.map((b) => b[1])), r = Math.max(...boxes.map((b) => b[2])), t = Math.max(...boxes.map((b) => b[3]));
-  const hh = Math.max((t - b) / 1.66, (r - l) / (2 * 0.95 * 16 / 9));
-  const wide = [(l + r) / 2, Math.min(t - 0.94 * hh, (t + b) / 2 - 0.1 * hh), hh / T20];
-  const first = s.items.find((e) => e.type === "photo");
-  const near = [first.x * 0.6 + wide[0] * 0.4 + (Math.abs(first.x - wide[0]) < 150 ? (i % 2 ? 110 : -110) : 0), wide[1] + 20, wide[2] * 0.8];
-  const [a, z] = i % 3 === 2 ? [wide, near] : [near, wide];
-  const end = s.to === "end" ? "end" : s.to, key = (at, [x, y, d]) => ({ at, pos: [Math.round(x), Math.round(y), Math.round(d)], look: [Math.round(x), Math.round(y), 0] });
-  // travel takes the first two thirds, then the frame holds to be read
-  s.camera = [key(s.from, a), key(plus(s.from, 1.2), a), key(plus(end, -2), z)];
+  const hh = Math.max((t - b) / 1.56, (r - l) / (2 * 0.95 * 16 / 9)), hw = hh * 16 / 9;
+  const cx = (l + r) / 2, cy = (t + b) / 2 - 0.09 * hh, d = hh / T20, side = i % 2 ? 1 : -1;
+  const end = s.to === "end" ? "end" : s.to, key = (at, [x, y, dist]) => ({ at, pos: [Math.round(x), Math.round(y), Math.round(dist)], look: [Math.round(x), Math.round(y), 0] });
+  if (s.items.some((e) => e.type === "text" || e.type === "count")) {
+    // labelled scenes: drift and push between two framings that both hold every label whole
+    s.camera = [key(s.from, [cx + side * 0.07 * hw, cy, d * 1.17]), key(end, [cx - side * 0.07 * hw, cy, d * 1.06])];
+  } else {
+    // pictures only: travel from a close look at the first picture to the whole set, or back
+    const first = s.items.find((e) => e.type === "photo");
+    const near = [first.x * 0.6 + cx * 0.4 + (Math.abs(first.x - cx) < 150 ? side * 110 : 0), cy + 20, d * 0.86], wide = [cx, cy, d * 1.04];
+    const [from, to] = i % 3 === 2 ? [wide, near] : [near, wide];
+    s.camera = [key(s.from, from), key(plus(s.from, 1.2), from), key(plus(end, -2), to)];
+  }
   delete s.a; delete s.b; delete s.to;
 });
 const job = {

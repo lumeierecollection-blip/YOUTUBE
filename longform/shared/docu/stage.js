@@ -384,7 +384,7 @@ function overlay(sc, t, end) {
   if (sc.spec.source) { g.save(); g.font = `400 25px ${TH.mono}`; g.textAlign = "left"; g.shadowColor = "#000"; g.shadowBlur = 8; g.fillStyle = "rgba(255,255,255,.82)"; g.fillText(sc.spec.source, 56, H > W ? 1846 : H - 22, W - 112); g.restore(); }
   if (sc.spec.status) {   // observed / reconstruction / simulation / allegation / theory: always said on screen
     g.save(); g.font = `500 28px ${TH.mono}`; const s = sc.spec.status.toUpperCase(), wd = g.measureText(s).width;
-    g.fillStyle = "rgba(6,8,12,.8)"; g.fillRect(56, 150, wd + 36, 52); g.fillStyle = TH.accent; g.textAlign = "left"; g.fillText(s, 74, 186); g.restore();
+    g.fillStyle = "rgba(6,8,12,.8)"; const sy = H > W ? 150 : 14; g.fillRect(56, sy, wd + 36, 52); g.fillStyle = TH.accent; g.textAlign = "left"; g.fillText(s, 74, sy + 36); g.restore();
   }
   if (TH.grain) {
     g.save(); g.globalAlpha = TH.grain; const n = Math.floor(t * D.fps);
