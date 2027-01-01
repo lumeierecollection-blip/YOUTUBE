@@ -19,5 +19,6 @@ jobs:
           npm install --silent --no-audit --no-fund
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/aarchi4/HOOks ../hooks && git -C ../hooks sparse-checkout set --no-cone '/RGIT/backend/services/' '/RGIT/backend/core/' '/RGIT/backend/models/'
           python fetch.py rl
+          ffmpeg -v error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t 5 public/mix.wav
           node facerender.mjs
           python facetest.py
