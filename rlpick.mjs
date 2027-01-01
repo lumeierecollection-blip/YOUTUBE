@@ -12,7 +12,8 @@ for (const q of ['Category:Kylian Mbappé', 'Category:Kylian Mbappé in 2022', '
   console.log('== ' + q);
   let c = 0;
   for (const p of Object.values(JSON.parse(t).query?.pages || {}).sort((a, b) => a.index - b.index)) {
-    const i = p.imageinfo[0];
+    const i = p.imageinfo?.[0];
+    if (!i) continue;
     if (i.width < 900 || !/\.(jpe?g|png)$/i.test(p.title)) continue;
     console.log(`#${n} ${p.title} ${i.width}x${i.height} ${i.extmetadata.LicenseShortName?.value}`);
     if (c++ < 20) {

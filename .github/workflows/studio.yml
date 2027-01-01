@@ -28,7 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-ebgaramond fonts-dejavu fonts-inter fonts-oswald >/dev/null || sudo apt-get install -y -qq fonts-inter >/dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null
+          for f in fonts-ebgaramond fonts-dejavu fonts-inter fonts-oswald; do sudo apt-get install -y -qq $f >/dev/null || echo "no package $f"; done
           pip install -q pillow "rembg[cpu]" faster-whisper "av==15.1.0"
           npm install --silent --no-audit --no-fund
           npm install --silent --no-save playwright && npx playwright install --with-deps chromium >/dev/null
