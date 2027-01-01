@@ -1,0 +1,25 @@
+name: lf-mdoc-hidden-past
+# Long-form documentary. Artifacts only; uploads nothing to YouTube.
+on:
+  push:
+    branches: [mdoc/hidden-past]
+    paths: ['longform/mdoc/hidden-past/run.json', '.github/workflows/lf-mdoc-hidden-past.yml']
+permissions: { contents: read, actions: read }
+concurrency: { group: lf-mdoc-hidden-past, cancel-in-progress: false }
+jobs:
+  cfg:
+    runs-on: ubuntu-24.04
+    outputs: { mode: "${{ steps.r.outputs.mode }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { filter: "blob:none", sparse-checkout: "longform/mdoc/hidden-past" }
+      - id: r
+        run: echo "mode=$(jq -r '.mode // "tts"' longform/mdoc/hidden-past/run.json)" >> "$GITHUB_OUTPUT"
+  lf:
+    needs: cfg
+    uses: lumeierecollection-blip/YOUTUBE/.github/workflows/lf-shared.yml@feat/documentary-v2
+    secrets: inherit
+    with:
+      job: longform/mdoc/hidden-past/job.json
+      mode: ${{ needs.cfg.outputs.mode }}
+      sparse: longform/shared/docu

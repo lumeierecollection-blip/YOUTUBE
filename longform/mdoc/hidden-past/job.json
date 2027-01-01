@@ -1,0 +1,7 @@
+{
+  "id": "mdoc-hidden-past", "channel": "hidden-past",
+  "fps": 30, "width": 1920, "height": 1080, "chunk_frames": 900, "lead_s": 0.4, "tail_s": 2,
+  "narration": "narration.txt",
+  "voice": { "name": "Charon", "style": "Read as a measured, serious history documentary narrator. Unhurried, clear and grave, never theatrical.", "gap_s": 0.6, "chapter_gap_s": 1.4 },
+  "engine": { "type": "html", "page": "scene/index.html", "workers": 2 }
+}
