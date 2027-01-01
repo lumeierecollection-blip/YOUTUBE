@@ -42,7 +42,7 @@ def ang_diam(elev):                                     # degrees, seen from the
     e = math.radians(max(elev, 0)); dist = math.sqrt(D_NEW ** 2 - (R_EARTH * math.cos(e)) ** 2) - R_EARTH * math.sin(e)
     return 2 * math.degrees(math.asin(R_MOON / dist))
 TODAY = 2 * math.degrees(math.asin(R_MOON / D_MOON))    # 0.518 deg
-A_ELEV = 19.
+A_ELEV = 16.
 A_V_ = el(A_ELEV)
 N_ACROSS = int(ang_diam(A_ELEV) / TODAY)                # today's Moons side by side across the new one
 def moon_elev(T, t): return A_ELEV if t < T.tB else mix(-2.5, 14.5, eo(t, T.tW - .15, T.tD + .2))
@@ -52,7 +52,7 @@ def moon_grow(T, t): return mix(.75, 1., eo(t, -.05, 1.1)) if t < T.tB else 1.
 def a_moon_t(T, k): a, b = T.L[1] + 0.05, T.L[1] + 1.75; return a + (b - a) * ((k / (N_ACROSS - 1)) ** 0.85)
 def camA(T, t):
     pos = A_CAM0 + v3(0.5 * math.sin(t * .8), 2.4 * t, 0.12 * math.sin(t * 2.1)); pos[2] += 1.5 * eo(t, 0, 3)
-    d0 = unit(el(mix(16.8, 15.4, eo(t, 0, T.L[1])))); fov0 = mix(48, 43, eo(t, 0, T.L[1]))
+    d0 = unit(el(mix(15.0, 14.2, eo(t, 0, T.L[1])))); fov0 = mix(36, 34, eo(t, 0, T.L[1]))
     k = ss(t, T.L[1] - .35, T.L[1] + .45) * (1 - .35 * ss(t, T.tB - .6, T.tB))
     d = unit(mix(d0, el(A_ELEV + 1.6), k)); fov = math.exp(mix(math.log(fov0), math.log(28.5), k))
     return pos, pos + d * 100, 0., fov

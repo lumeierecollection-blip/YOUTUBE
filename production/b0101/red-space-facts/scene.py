@@ -143,10 +143,10 @@ def build_A(fr):        # boat scene: used for the hook (A) and for the moonrise
         big.scale = (R.SKY_D * math.sin(math.radians(R.ang_diam(R.moon_elev(T, t)) / 2)) * R.moon_grow(T, t),) * 3
         big.rotation_euler = (0, 0, math.radians(-90) + .02 * t); key(big, "location", i); key(big, "scale", i); key(big, "rotation_euler", i)
         aim(sn, R.unit(-.55 * R.A_V_ + R.v3(-.75, 0, .35))); key(sn, "rotation_quaternion", i)
-        boat.location = (7.2 - .7 * t, 46 + 1.6 * t, .12 * math.sin(1.7 * t)) if t < T.tB else (3.4 - .6 * (t - T.tW), 62 + 1.8 * (t - T.tW), .12 * math.sin(1.7 * t))
+        boat.location = (9.0 - 1.1 * t, 82 + 1.6 * t, .12 * math.sin(1.7 * t)) if t < T.tB else (3.4 - .6 * (t - T.tW), 62 + 1.8 * (t - T.tW), .12 * math.sin(1.7 * t))
         boat.rotation_euler = (math.radians(1.6) * math.sin(1.9 * t), math.radians(4 + 2.5 * math.sin(1.3 * t)), math.radians(16)); key(boat, "location", i); key(boat, "rotation_euler", i)
         rad = R.SKY_D * math.sin(math.radians(R.TODAY / 2)); sz = rad * (1 - R.ei(t, 1.35, 1.6)) if t < T.tB else 0
-        solo.location = Vector(c[0]) + Vector(R.unit(R.el(R.A_ELEV + 4.2) + R.v3(-.178, 0, 0))) * (R.SKY_D * .9); solo.scale = (max(sz * .9, 1e-4),) * 3; solo.hide_render = sz < 1e-3
+        solo.location = Vector(c[0]) + Vector(R.unit(R.el(R.A_ELEV + 2.6) + R.v3(-.142, 0, 0))) * (R.SKY_D * .9); solo.scale = (max(sz * .9, 1e-4),) * 3; solo.hide_render = sz < 1e-3
         key(solo, "location", i); key(solo, "scale", i); solo.keyframe_insert("hide_render", frame=i)
     return sc
 

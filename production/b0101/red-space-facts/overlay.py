@@ -71,7 +71,7 @@ def draw(i):
     if t > T.total - .24: title(d, R.clamp((t - (T.total - .24)) / .2))
     if shot == "A":
         if t < 1.45:
-            q = c[0] + R.unit(R.el(R.A_ELEV + 4.2) + R.v3(-.178, 0, 0)) * 18000; x, y, _ = R.project(c, q); k = fade(t, -1, 1.45, .1, .2); marker(d, x, y, 26, ACC, k, 4); text(d, (x + 8, y + 52), "today", font("SG5", 34), INK, k)
+            q = c[0] + R.unit(R.el(R.A_ELEV + 2.6) + R.v3(-.142, 0, 0)) * 18000; x, y, _ = R.project(c, q); k = fade(t, -1, 1.45, .1, .2); marker(d, x, y, 26, ACC, k, 4); text(d, (x + 8, y + 52), "today", font("SG5", 34), INK, k)
         n = sum(1 for j in range(R.N_ACROSS) if t >= R.a_moon_t(T, j)); k = fade(t, L[1] + .02, T.tB, .15, .05)
         if k > 0 and n:
             md = R.moon_dir(T, t); side = R.unit(np.cross(md, R.v3(0, 0, 1)))
@@ -120,7 +120,7 @@ def draw(i):
         k = R.clamp((t - (T.t_tear + .9)) / .3) * R.clamp((T.tG - t) / .15)
         if k > 0: text(d, (W / 2, 386), "EARTH'S RING", font("SG7", 110), INK, k); text(d, (W / 2, 478), "MADE FROM YOUR MOON", font("JB7", 36), DIM, k)
     if shot == "G":
-        k = R.clamp((t - T.tG - .1) / .25) * R.clamp((T.total - .04 - t) / .2)
+        k = R.clamp((t - T.tG - .1) / .25) * R.clamp((T.total - .25 - t) / .3)
         if k > 0:
             mz = R.D_MOON / 1000; e = P(i, (0, 0, 0)); m = P(i, (0, 0, mz))
             rm = max(30, abs(P(i, (0, 0, mz + R.RM))[1] - m[1]) + 16); marker(d, m[0], m[1], rm, ACC, k, 4)
@@ -143,7 +143,7 @@ def draw(i):
             if k2 > 0: s = max(.02, bez_pop(t, L[9], .3)); text(d, (W * .3, 900), "+3.8 cm", font("SG7", 112 * s), INK, k2); text(d, (W * .3, 986), "EVERY YEAR", font("JB7", 36), DIM, k2)
     status(d, t, [(-1, T.tB, "HYPOTHETICAL", "19,200 km from Earth's centre"), (T.tB, T.tW, "MODEL", "orbit to scale, time-lapse"), (T.tW, T.tD, "MODEL", "same orbit direction as today"),
                   (T.tD + .02, L[6] + .1, "MODEL", "water bulge exaggerated"), (L[6] + .15, T.t_tear, "MODEL", "solid rock could survive closer"), (T.t_tear, T.tG, "ARTIST'S IMPRESSION", "simplified break-up"),
-                  (T.tG, T.total - .2, "OBSERVED", "laser ranging. Sizes and distance to scale")])
+                  (T.tG, T.total - .25, "OBSERVED", "laser ranging. Sizes and distance to scale")])
     captions(im, d, t)
     return im
 def mix_(a, b, k): return a + (b - a) * k

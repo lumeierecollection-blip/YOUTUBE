@@ -39,7 +39,7 @@ Title: What If the Moon Was 20x Closer? Thumbnail: the giant Moon over the boat,
 |---|---|---|
 | Moon 384,400 km away (centre to centre, mean) | fact sheet semimajor axis 0.3844e6 km | https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html |
 | 20x closer = 19,220 km from Earth's centre ("19,200") | 384,400 / 20 | arithmetic |
-| "over twenty times wider" / "23 of today's Moons across" | radii 1737.4 and 6371 km (fact sheet). Seen 19 deg above the horizon: distance = sqrt(19220^2 - (6371 cos19)^2) - 6371 sin19 = 16,180 km, width 2 asin(1737.4/16180) = 12.3 deg; today 2 asin(1737.4/384400) = 0.518 deg; ratio 23.8. At the horizon 20.9x, overhead 29.6x, so "over twenty" holds wherever it is up | NSSDCA fact sheet + geometry |
+| "over twenty times wider" / "23 of today's Moons across" | radii 1737.4 and 6371 km (fact sheet). Seen 16 deg above the horizon: distance = sqrt(19220^2 - (6371 cos16)^2) - 6371 sin16 = 16,460 km, width 2 asin(1737.4/16460) = 12.1 deg; today 2 asin(1737.4/384400) = 0.518 deg; ratio 23.4. At the horizon 20.9x, overhead 29.6x, so "over twenty" holds wherever it is up | NSSDCA fact sheet + geometry |
 | "circle Earth every seven hours" (07.3 h) | Kepler: 27.32 d x (1/20)^1.5 = 7.33 h; same from T = 2 pi sqrt(a^3/G(M+m)) | period 27.3217 d: NSSDCA fact sheet |
 | "rise in the west" (if it orbits the same way as today; labelled) | 7.3 h is shorter than Earth's day; NASA: Phobos, which orbits faster than Mars turns, rises in the west | https://science.nasa.gov/missions/hubble/nasas-hubble-sees-martian-moon-orbiting-the-red-planet/ |
 | "tidal pull eight thousand times stronger" | tidal force goes as 1/distance^3; 20^3 = 8000 | https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html |
