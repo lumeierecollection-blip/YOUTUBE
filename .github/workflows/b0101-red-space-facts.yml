@@ -1,0 +1,158 @@
+# b0101 Red Space Facts, "What if the Moon came this close?". Engine, voice, sound and mix of the approved 30 Dec film
+# (e8-rsf at 904e6f7). Settings are read from render.trigger (JSON). No upload to YouTube; the film leaves only sealed.
+name: b0101-red-space-facts
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: [production/b0101/red-space-facts/render.trigger]
+permissions: { contents: read }
+concurrency: { group: b0101-red-space-facts, cancel-in-progress: true }
+env: { D: production/b0101/red-space-facts }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      stage: ${{ steps.r.outputs.stage }}
+      parts: ${{ steps.r.outputs.parts }}
+      keep: ${{ steps.r.outputs.keep }}
+      spp: ${{ steps.r.outputs.spp }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: |
+          echo "stage=$(jq -r .stage $D/render.trigger)" >> "$GITHUB_OUTPUT"
+          n=$(jq -r '.parts // 16' $D/render.trigger); echo "parts=$(jq -nc "[range($n)]")" >> "$GITHUB_OUTPUT"
+          echo "keep=$n" >> "$GITHUB_OUTPUT"; echo "spp=$(jq -r '.spp // 36' $D/render.trigger)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: c
+        with: { path: voice, key: "b0101-rsf-voice-${{ hashFiles('production/b0101/red-space-facts/narration.txt') }}" }
+      - if: steps.c.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Gemini Charon (the 30 Dec voice), one read
+        if: steps.c.outputs.cache-hit != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          TTS_GEMINI_PLAIN: "1"
+          TTS_MAX_EXTRA_RATIO: "1.2"
+          TTS_PAUSE_TRIM: "0"
+          TTS_ALIGN_MODEL: small.en
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q faster-whisper "av==15.1.0"
+          mkdir -p voice
+          python src/utils/tts_gemini.py --voice Charon --file $D/narration.txt --mp3 voice/take1.mp3 --srt voice/take1.srt --words voice/take1.json
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: voice, retention-days: 1 }
+  stills:
+    needs: voice
+    if: needs.voice.outputs.stage == 'stills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "production/b0101/red-space-facts" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: voice }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q bpy==5.2.6 numpy pillow opencv-python-headless
+          git clone -q --filter=blob:none --no-checkout https://github.com/ThomasAFink/SOLSYS ../solsys
+          cd ../solsys && B=data/textures/bodies && git checkout -q 839b92499860bc01fd68c44d13f0e1a66be09421 -- $B/earth $B/moon
+      - run: |
+          cp voice/take1.json words.json
+          L=$(python -c "
+          import sys;sys.path.insert(0,'$D');import rsfcam as R
+          T=R.Timeline('words.json');L=T.L;f=lambda t:min(T.n-1,int(t*30))
+          print(' '.join(str(f(t)) for t in [0,1.0,L[1]+2.0,L[2]+1.0,L[3]+1.2,L[4]+.6,L[5]+.9,L[6]+1.6,T.t_tear-.1,T.t_tear+.9,T.t_tear+2.0,L[9]+.6]))")
+          echo frames $L
+          for i in $L; do python $D/scene.py words.json "$PWD/../solsys/data/textures/bodies" frames --frames $i:$((i+1)) --scale 50 --spp 12 > r.log 2>&1 || { tail -40 r.log; exit 1; }; done
+          python $D/overlay.py words.json frames x.mp4 --only $(echo $L | tr ' ' ,) --png s
+          ffmpeg -v error -y -pattern_type glob -i 's/*.png' -vf "scale=360:640,tile=4x3:padding=6:color=white" -frames:v 1 -q:v 3 sheet.jpg
+          cp words.json sheet_words.json
+      - uses: actions/upload-artifact@v4
+        with: { name: rsf-stills, path: "sheet.jpg\nsheet_words.json", retention-days: 1 }
+  frames:
+    needs: voice
+    if: needs.voice.outputs.stage == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: true, max-parallel: 16, matrix: { part: "${{ fromJSON(needs.voice.outputs.parts) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "production/b0101/red-space-facts" }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: voice }
+      - uses: actions/cache@v4
+        id: fc
+        with: { path: frames, key: "b0101-rsf-f-${{ matrix.part }}-${{ needs.voice.outputs.keep }}-${{ needs.voice.outputs.spp }}-${{ hashFiles('production/b0101/red-space-facts/scene.py', 'production/b0101/red-space-facts/rsfcam.py', 'voice/take1.json') }}" }
+      - uses: actions/setup-python@v5
+        if: steps.fc.outputs.cache-hit != 'true'
+        with: { python-version: "3.13" }
+      - name: Blender 5.2 LTS as a module, SOLSYS texture packs only (MIT, pinned)
+        if: steps.fc.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q bpy==5.2.6 numpy opencv-python-headless
+          git clone -q --filter=blob:none --no-checkout https://github.com/ThomasAFink/SOLSYS ../solsys
+          cd ../solsys && B=data/textures/bodies && git checkout -q 839b92499860bc01fd68c44d13f0e1a66be09421 -- $B/earth $B/moon
+      - name: Render this part (consecutive frames)
+        if: steps.fc.outputs.cache-hit != 'true'
+        run: |
+          n=$(python -c "import sys;sys.path.insert(0,'$D');import rsfcam as R;print(R.Timeline('voice/take1.json').n)"); P=${{ needs.voice.outputs.keep }}; p=${{ matrix.part }}
+          mkdir -p frames
+          python $D/scene.py voice/take1.json "$PWD/../solsys/data/textures/bodies" frames --frames $((n*p/P)):$((n*(p+1)/P)) --spp ${{ needs.voice.outputs.spp }} > r.log 2>&1 || { tail -40 r.log; exit 1; }
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.part }}", path: frames, retention-days: 1, compression-level: 0 }
+  film:
+    needs: [voice, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "production/b0101/red-space-facts\nproduction/b0101/shared\nplatform/longform/v2/audio" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "f-*", path: frames, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: voice, path: voice }
+      - name: Grade, labels, captions, sound, mux, checks
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy scipy pillow opencv-python-headless
+          W=voice/take1.json
+          python $D/overlay.py $W frames silent.mp4
+          MUS_SS=$(jq -r .mus_ss $D/render.trigger) python $D/sound.py $W voice/take1.mp3 . au
+          mkdir -p o; ffmpeg -v error -y -i silent.mp4 -i au/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart o/rsf.mp4
+          cp au/levels.json o/; cp $W o/words.json; cp voice/take1.srt o/captions.srt; for s in voice music sfx; do ffmpeg -v error -y -i au/$s.wav -b:a 128k o/$s.mp3; done
+          ffmpeg -v error -y -i o/rsf.mp4 -vf "fps=2,scale=216:-2,tile=9x9" -frames:v 1 o/contact-sheet.jpg
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of json o/rsf.mp4 > o/ffprobe.json
+          ffmpeg -hide_banner -nostats -i o/rsf.mp4 -vf "blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=0.4" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_|freeze_|I:|Peak:" | tail -20 > o/detect.txt; cat o/detect.txt
+          pip install -q faster-whisper "av==15.1.0"
+          python - <<'P'
+          from faster_whisper import WhisperModel
+          import json
+          s,_=WhisperModel("small.en",device="cpu",compute_type="int8").transcribe("o/rsf.mp4",word_timestamps=True)
+          w=[(x.word,round(x.start,2),round(x.end,2)) for g in s for x in g.words];json.dump(w,open("o/asr.json","w"));print(len(w),"words heard")
+          P
+          bash production/b0101/shared/seal.sh o sealed rsf
+      - uses: actions/upload-artifact@v4
+        with: { name: rsf-film-sealed, path: sealed, retention-days: 90 }
+  cleanup:
+    needs: [voice, frames, film]
+    if: always() && needs.voice.outputs.stage == 'render'
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name != "rsf-film-sealed") | .id' | while read id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
