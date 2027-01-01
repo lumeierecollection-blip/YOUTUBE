@@ -1,11 +1,15 @@
 # Daily Shorts: orchestrator runbook
 
+**Rendering is stopped (1 January 2027).** The owner approved removing every visual system outside the Shorts mission. All eight channels
+are "to be built per blueprint" (`docs/SHORTS-SYSTEMS.md`, status in `channels.json`). Do not open a production, render or upload a new film
+until a channel's new system is built and the owner has approved it. Topic, research, script, voice and analytics work may continue.
+
 You orchestrate. Skills do the creative work, GitHub Actions renders, you check the results. One agent, one channel at a time.
 The owner's spec is the authority; this file says how to run it. All times are South African (UTC+2).
 
 ## Never
-Publish or schedule publicly. Push to main or force-push. Change an `seven/e8-*` branch. Commit a token, key or metric (the repo is
-public). Restyle a film. Use a paid API. Re-enable a disabled workflow. Claim audio was listened to.
+Publish or schedule publicly. Push to main or force-push. Change an `seven/e8-*` branch. Render from an old `seven/e8-*` branch. Commit a token, key or metric (the repo is
+public). Use a paid API. Re-enable a disabled workflow. Claim audio was listened to.
 
 ## Uploading (owner, 31 December: "Don't wait for approval do everything and send to privates for all channels")
 Private uploads go without asking, on all eight channels, The Last Clause and Marvel included. After a production renders: on branch
@@ -34,15 +38,10 @@ State lives on branch `daily/data` (check it out as `../data`). `P="node platfor
 5. assessment: score topic familiarity, curiosity, hook, emotion, information, shareability, specificity, progression, relevance, payoff.
    Improve once before rendering. These are judgements, not predicted retention.
 6. scene-plan: `.opencode/skills/scene-director`, `.agents/skills/cinematic-camera` (skip its Instagram intake; 1080x1920).
-7. assets, narration, sound, render: `bash platform/daily/start.sh <CH> <date> <cycle>`, then in that folder rewrite ONLY the topic's
-   files (script, sources, asset list, scene plan, cue words; new scene code only where the story needs it), keeping palette, type, camera
-   language, captions, emotional arc and sound recipe. Read the film's code first. Sound skills: `sfx-sourcing`, `src/skills/music-sourcing`,
-   `rival-lines-audio` (Rival Lines: no music, no ambience). Commit; the channel's own workflow renders. Voice: see `channels.json`.
-   - Rival Lines is data only (proven 31 December, RL-20261231-2): copy `platform/daily/rl/topics/debruyne/` (topic, script, moves, assets),
-     point `platform/daily/rl/make.json` at it and push; `daily-rl-make` voices, checks every claim against the match log, renders and QCs.
-     Research helpers: edit `rl/find.py` (match log) and `rl/queries.json` (Commons photos, sheet on branch `daily/review`). Cut the hero
-     and rival from action photos; set `face` from the first stills; keep camera keys holding each move. New topic each time.
-   - TLC's render downloads assets from a numbered run: run its fetch first and point the render at that run.
+7. assets, narration, sound, render: **to be built per blueprint** (`docs/SHORTS-SYSTEMS.md`). `start.sh` refuses a channel that has no
+   system. The old engines and `start.sh` inputs were removed or retired; restore instructions are in the cleanup report (tags
+   `archive/2027-01-01/<branch>`). Sound skills stay: `sfx-sourcing`, `src/skills/music-sourcing`, `rival-lines-audio` (Rival Lines: no music,
+   no ambience). Voice: see `channels.json`.
 8. qa: `.opencode/skills/video-review`, `mograph-critic`. Look at real frames from the run. A green workflow is not a passed video.
    Write `record.scores` (the eleven categories) and `record.critical`, then `$P gate ../data <ID>`. Fix and re-render, or leave it incomplete.
 9. record: commit `../data` with `[skip ci]` in the message and push to `daily/data`.

@@ -11,7 +11,6 @@
 
 import { readFileSync, existsSync } from "fs";
 import { resolveChannel } from "./lib/channel-lookup.mjs";
-import { strictUngroundableSentences } from "./strict-visual.mjs";
 import { join, dirname, resolve } from "path";
 import { fileURLToPath } from "url";
 
@@ -425,29 +424,6 @@ function main() {
     const { sentences, bare, run } = wordsOnlyShare(sections);
     if (sentences.length >= 6 && (bare.length / sentences.length > 1 / 3 || run >= 3)) {
       majors.push(`SCR-17: ${bare.length}/${sentences.length} sentences name no figure, date or proper noun (longest run ${run}) â€” the renderer allows at most one words-only beat in three: "${bare.slice(0, 3).join('" / "').slice(0, 220)}"`);
-    }
-  }
-
-  // SCR-17 STRICT (config strict_visual channels only: ch-02, ch-48 â€” owner's
-  // frame rule 2026-10-20: "every frame must have a visual asset. No pure
-  // text cards."). SCR-17 above can only warn for every channel; for the
-  // channels the frame review keeps rejecting as TEMPLATE_MONOCULTURE it is
-  // stricter: every sentence should ground a figure (number / chart / date /
-  // place / list / comparison / document / money / cause-effect).
-  //
-  // REVERTED TO ONE TIER (run 39454114003 ch-2): the warning tier assumed the
-  // plan would attach the named entity's real logo/photo, so the render audit
-  // could verify it. It cannot: a small company has no fetched mark, the
-  // ladder falls back to a name plate, and the audit - correctly - refuses
-  // plates as text cards. Seven beats passed on warning and failed the render
-  // with no retry. A sentence that grounds nothing must fail HERE, where the
-  // writer is re-asked and the strict re-pick can change the topic.
-  if (channel.strict_visual) {
-    const bad = strictUngroundableSentences(wordsOnlyShare(sections).sentences);
-    if (bad.length) {
-      blockers.push(
-        `SCR-17 STRICT (strict_visual channel): ${bad.length} sentence(s) ground no figure, date, place, list, comparison, document, money object or cause/sequence — every beat must draw a real visual, and naming an entity is not one (a name plate is a text card). Rewrite each one to state a sourced number, date, place, a list, a comparison or a cause/effect the frame can draw (facts verbatim from the research; invent nothing): "${bad.slice(0, 4).join('" / "').slice(0, 300)}"`
-      );
     }
   }
 
