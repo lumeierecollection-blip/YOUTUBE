@@ -24,7 +24,7 @@ const MapBg = ({ map, cx, cy, z, children }) => (
 );
 const SITES = [["Grafeneck", 9.43, 48.4], ["Brandenburg", 12.56, 52.41], ["Hartheim", 14.12, 48.28], ["Sonnenstein", 13.95, 50.96], ["Bernburg", 11.73, 51.8], ["Hadamar", 8.05, 50.45]];
 
-export default { hi: "#ffcf3f", scenes: [
+export default { hi: "#ffcf3f", punch: [["1939", "#efe6d2", "#14110e"], ["A DEATH\nORDER", "#b81d1d", "#fff"]], scenes: [
   // 0 hook
   ({ s, d }) => (<>
     <Layer s={s} d={d} depth={0.5}><Env src="study.jpg" pos="45% 50%" dim={0.4} /></Layer>

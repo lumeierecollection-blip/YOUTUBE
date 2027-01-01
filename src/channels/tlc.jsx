@@ -19,13 +19,14 @@ const Panel = ({ x, y, w, h, s, from = 0.2, children }) => (
 );
 const Row = ({ y, size = 34, color = "#e8edf3", weight = 600, children }) => <div style={{ position: "absolute", left: 40, right: 40, top: y, font: `${weight} ${size}px ${SANS}`, color }}>{children}</div>;
 
-export default { hi: "#ff6b7a", scenes: [
+export default { hi: "#ff6b7a", punch: [["YOUR\nBRAIN", "#ff3b4e", "#fff"], ["18+", "#f4f1ea", "#0b0b0d"]], scenes: [
   // 0 hook: a real face in the light of a screen
   ({ s, d }) => (<>
     <Layer s={s} d={d} depth={1.2}><Env src="eye.jpg" pos="50% 50%" dim={0.15} tone="saturate(.5) hue-rotate(15deg)" /></Layer>
     <T s={s} y={140} size={112} color="#fff">What if porn<br />changes your brain?</T>
-    <Layer s={s} d={d} depth={2}><Badge x={850} y={1180} r={150} p={k(s, 0.5, 0.35)} /></Layer>
-    <Credit>Photo: comedy_nose, public domain</Credit>
+    <Layer s={s} d={d} depth={1.6}><Img src={staticFile("david_cut.png")} style={{ position: "absolute", left: 40, bottom: 0, height: 1450, filter: "drop-shadow(0 0 4px rgba(255,255,255,.7)) drop-shadow(-20px 30px 50px rgba(0,0,0,.8))" }} /></Layer>
+    <Layer s={s} d={d} depth={2}><Badge x={900} y={1230} r={130} p={k(s, 0.3, 0.3)} /></Layer>
+    <Credit>Michelangelo’s David: photo by Averain, CC BY · eye: comedy_nose, public domain</Credit>
   </>),
   // 1 the finding
   ({ s, d }) => (<>

@@ -1,7 +1,7 @@
 // Dopamine Loop: real people in real rooms, the Cyberball experiment as a labelled illustration, Anima anatomy.
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { k, Layer, Env, Print, T, Tag, Credit, Stroke, Svg, CREAM, SANS } from "../lib.jsx";
+import { k, Layer, Env, Cut, Print, T, Tag, Credit, Stroke, Svg, CREAM, SANS } from "../lib.jsx";
 const ACC = "#ff8a3d", COOL = "#7fb4ff", HEAD = "'Inter','DejaVu Sans',sans-serif";
 const H = (p) => <T font={HEAD} weight={900} color="#fff" align="center" x={0} w={1080} {...p} />;
 const Dark = () => <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #2a1c2e 0%, #08060a 70%)" }} />;
@@ -31,12 +31,13 @@ const Brain = ({ s, glow }) => (
     <div style={{ position: "absolute", left: 340, top: 230, width: 190, height: 110, borderRadius: "50%", background: ACC, opacity: glow * (0.55 + 0.2 * Math.sin(s * 5)), filter: "blur(18px)" }} />
   </div>
 );
-export default { hi: ACC, scenes: [
+export default { hi: ACC, punch: [["LEFT\nOUT", "#ff8a3d", "#0b0610"], ["IT\nHURTS", "#f4f1ea", "#0b0610"]], scenes: [
   ({ s, d }) => (<>
-    <Layer s={s} d={d} depth={1}><Env src="you.jpg" pos="38% 40%" dim={0.08} tone="saturate(.8)" /></Layer>
+    <Dark /><Layer s={s} d={d} depth={1}><Env src="alone.jpg" dim={0.55} tone="saturate(.6)" /></Layer>
+    <Layer s={s} d={d} depth={1.6}><Cut s={9} src="think_cut.png" x={470} h={1300} tone="saturate(1)" /></Layer>
     <H s={s} y={150} size={108}>Why does being<br />left out hurt?</H>
     <Layer s={s} d={d} depth={1.8}><Print s={s} from={0.6} src="friends.jpg" x={560} y={1000} w={460} h={290} rot={4} tone="saturate(.9)" /></Layer>
-    <Credit>Stock photographs: Alyssa L. Miller, CC BY · friends, Wikimedia Commons CC BY-SA 4.0</Credit>
+    <Credit>Stock photographs: Nicolas Alejandro, CC BY · friends, Wikimedia Commons CC BY-SA 4.0</Credit>
   </>),
   ({ s, d }) => (<>
     <Layer s={s} d={d} depth={0.5}><Env src="scanner.jpg" dim={0.4} tone="saturate(.5)" /></Layer>

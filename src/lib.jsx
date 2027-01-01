@@ -69,6 +69,11 @@ export const Film = ({ def, words, cuts, seconds, data }) => {
         <Hook.Provider value={i === 0}><Scene s={s} d={d} data={data} /></Hook.Provider>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff", opacity: i === 0 ? 0 : interpolate(s, [0, 0.12], [0.55, 0], clamp) }} />
+      {(def.punch ?? []).map(([text, bg, fg], n) => (t >= 0.65 + n * 0.85 && t < 0.92 + n * 0.85 ? (
+        <AbsoluteFill key={n} style={{ background: bg, alignItems: "center", justifyContent: "center" }}>
+          <div style={{ whiteSpace: "pre", textAlign: "center", color: fg, font: `900 ${text.length > 5 ? 230 : 330}px/1.02 ${SANS}`, transform: `scale(${1.25 - 0.25 * k(t, 0.65 + n * 0.85, 0.2)})` }}>{text}</div>
+        </AbsoluteFill>
+      ) : null))}
       <AbsoluteFill style={{ opacity: 0.22, mixBlendMode: "overlay" }}><svg width="1080" height="1920"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={f % 10} /><feColorMatrix type="saturate" values="0" /></filter><rect width="1080" height="1920" filter="url(#g)" /></svg></AbsoluteFill>
       <AbsoluteFill style={{ boxShadow: "inset 0 0 220px rgba(0,0,0,.6)" }} />
       {cap && t <= cap[cap.length - 1].end + 0.35 && (

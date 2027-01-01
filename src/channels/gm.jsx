@@ -1,7 +1,7 @@
 // Gray Matter: a real eye, a working blind-spot test, a real retina photograph and Anima's eye cutaway.
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { k, Layer, Env, Print, T, Tag, Credit, Stroke, Svg, CREAM, SANS } from "../lib.jsx";
+import { k, Layer, Env, Cut, Print, T, Tag, Credit, Stroke, Svg, CREAM, SANS } from "../lib.jsx";
 const ACC = "#35d6c3", RED = "#ff4d5a", HEAD = "'Inter','DejaVu Sans',sans-serif";
 const Dark = () => <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 42%, #16333a 0%, #05090b 70%)" }} />;
 const H = (p) => <T font={HEAD} weight={900} color="#fff" align="center" x={0} w={1080} {...p} />;
@@ -17,9 +17,10 @@ const Test = ({ s, ring = 0 }) => (
   </div>
 );
 const Photo = ({ s, src, y, h, w = 1000, from = 0.1, pos }) => <Print s={s} from={from} src={src} x={540 - w / 2 - 14} y={y} w={w} h={h} pos={pos} tone="none" />;
-export default { hi: ACC, scenes: [
+export default { hi: ACC, punch: [["A HOLE", "#35d6c3", "#05090b"], ["RIGHT\nNOW", "#fafaf7", "#05090b"]], scenes: [
   ({ s, d }) => (<>
-    <Layer s={s} d={d} depth={1}><Env src="face.jpg" pos="45% 40%" dim={0.05} tone="saturate(1)" /></Layer>
+    <Dark /><Layer s={s} d={d} depth={1}><Env src="iris.jpg" dim={0.75} blur={10} tone="saturate(.8)" /></Layer>
+    <Layer s={s} d={d} depth={1.6}><Cut s={9} src="face_cut.png" x={540} h={1300} tone="saturate(1.05) brightness(1.15)" /></Layer>
     <H s={s} y={150} size={112}>There’s a hole<br />in your vision</H>
     <H s={s} from={0.6} y={1270} size={70} color={ACC}>close your LEFT eye</H>
     <Credit>Photo: H o l l y., CC BY</Credit>

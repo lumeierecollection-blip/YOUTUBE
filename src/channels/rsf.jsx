@@ -41,7 +41,7 @@ const Earth = ({ cut, spin, fall, tunnel = 0, y = 0, size = 1, dist = 8.6 }) => 
 const H = (p) => <T font={HEAD} weight={900} color="#fff" align="center" x={0} w={1080} {...p} />;
 const Label = ({ s, from, y, children, color = CREAM }) => <T s={s} from={from} x={0} w={1080} y={y} size={40} font={SANS} weight={600} color={color} align="center">{children}</T>;
 const Hyp = () => <Credit>Thought experiment: no such tunnel can be built · Earth texture: NASA Blue Marble</Credit>;
-export default { hi: HOT, scenes: [
+export default { hi: HOT, punch: [["NO\nFLOOR", "#ffb020", "#05060a"], ["38 MIN", "#f4f7ff", "#05060a"]], scenes: [
   ({ s, d }) => (<>
     <Stars s={s} />
     <Earth spin={1 + s * 0.35} y={-0.5} size={1.25 - 0.12 * k(s, 0, 2)} />

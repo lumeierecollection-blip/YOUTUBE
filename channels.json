@@ -116,9 +116,26 @@
      "author": "comedy_nose",
      "page": "https://live.staticflickr.com/3469/3356357188_4be1e144c3_b.jpg"
     }
+   },
+   "david": {
+    "url": "https://live.staticflickr.com/3844/14331090568_c0fcd8f793_b.jpg",
+    "credit": {
+     "title": "Openverse photo",
+     "license": "by",
+     "author": "Averain",
+     "page": "https://live.staticflickr.com/3844/14331090568_c0fcd8f793_b.jpg"
+    },
+    "crop": [
+     0.27,
+     0.1,
+     0.72,
+     0.92
+    ]
    }
   },
-  "cut": [],
+  "cut": [
+   "david"
+  ],
   "extra": [
    "anima"
   ]
@@ -235,7 +252,9 @@
     }
    }
   },
-  "cut": [],
+  "cut": [
+   "face"
+  ],
   "extra": [
    "eye"
   ]
@@ -305,9 +324,26 @@
      "author": "emdot",
      "page": "https://live.staticflickr.com/5/9287499_c95d93fe59.jpg"
     }
+   },
+   "think": {
+    "url": "https://live.staticflickr.com/5332/9577189707_84a8eb7eaf_b.jpg",
+    "credit": {
+     "title": "Openverse photo",
+     "license": "by",
+     "author": "Nicolas Alejandro",
+     "page": "https://live.staticflickr.com/5332/9577189707_84a8eb7eaf_b.jpg"
+    },
+    "crop": [
+     0.18,
+     0,
+     0.85,
+     0.85
+    ]
    }
   },
-  "cut": [],
+  "cut": [
+   "think"
+  ],
   "extra": [
    "anima"
   ]
@@ -347,11 +383,21 @@
      "author": "Enokson",
      "page": "https://www.flickr.com/photos/47823583@N03/4385119699"
     }
+   },
+   "kirbyface": {
+    "wiki": "Jack Kirby",
+    "crop": [
+     0,
+     0,
+     1,
+     0.65
+    ]
    }
   },
   "cut": [
    "stanlee",
-   "kirby"
+   "kirby",
+   "kirbyface"
   ],
   "extra": []
  }
