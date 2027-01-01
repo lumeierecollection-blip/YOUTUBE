@@ -19,9 +19,10 @@ const Test = ({ s, ring = 0 }) => (
 const Photo = ({ s, src, y, h, w = 1000, from = 0.1, pos }) => <Print s={s} from={from} src={src} x={540 - w / 2 - 14} y={y} w={w} h={h} pos={pos} tone="none" />;
 export default { hi: ACC, scenes: [
   ({ s, d }) => (<>
-    <Layer s={s} d={d} depth={1}><Env src="eyes.jpg" pos="50% 0%" dim={0.05} tone="saturate(1.1)" /></Layer>
+    <Layer s={s} d={d} depth={1}><Env src="face.jpg" pos="45% 40%" dim={0.05} tone="saturate(1)" /></Layer>
     <H s={s} y={150} size={112}>There’s a hole<br />in your vision</H>
     <H s={s} from={0.6} y={1270} size={70} color={ACC}>close your LEFT eye</H>
+    <Credit>Photo: H o l l y., CC BY</Credit>
   </>),
   ({ s, d }) => (<>
     <Dark /><H s={s} y={170} size={96}>Right eye only</H>
@@ -58,8 +59,9 @@ export default { hi: ACC, scenes: [
     <H s={s} from={1.8} y={1300} size={62} color={ACC}>your brain fills it in</H>
   </>),
   ({ s, d }) => (<>
-    <Layer s={s} d={d} depth={1}><Env src="eyes.jpg" pos="50% 0%" dim={0.3} tone="saturate(1)" /></Layer>
+    <Layer s={s} d={d} depth={1}><Env src="iris.jpg" pos="50% 50%" dim={0.25} tone="saturate(1)" /></Layer>
     <H s={s} y={170} size={104}>You’re seeing<br />something it<br />made up</H>
+    <Credit>Photo: orangeacid, CC BY</Credit>
   </>),
   ({ s, d }) => (<>
     <Dark /><H s={s} y={170} size={100}>Do it again</H>

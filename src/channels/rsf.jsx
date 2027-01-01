@@ -21,13 +21,14 @@ const Layers = [[1.0, "#6b4a2f"], [0.965, "#b4471f"], [0.72, "#e0671c"], [0.55, 
 /** cut: front half removed to show crust, mantle, outer and inner core; fall: 0..1 capsule along the tunnel */
 const Earth = ({ cut, spin, fall, tunnel = 0, y = 0, size = 1, dist = 8.6 }) => {
   const tex = useTex(), { width, height } = useVideoConfig();
-  const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), []);
+  const TURN = cut ? -0.42 : 0;
+  const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(-Math.sin(TURN), 0, -Math.cos(TURN)), 0), [TURN]);
   if (!tex) return null;
   const x = fall === undefined ? null : Math.cos(Math.PI * fall) * R;
   return (
     <ThreeCanvas width={width} height={height} camera={{ fov: 42, position: [0, 0, dist] }} gl={{ localClippingEnabled: true, antialias: true, alpha: true }} onCreated={({ gl }) => { gl.localClippingEnabled = true; }} style={{ position: "absolute", left: 0, top: 0 }}>
       <ambientLight intensity={0.55} /><directionalLight position={[-4, 3, 6]} intensity={2.2} />
-      <group position={[0, y, 0]} scale={size}>
+      <group position={[0, y + (cut && size === 1 ? 0.25 : 0), 0]} scale={cut && size === 1 ? 0.76 : size} rotation={[0, TURN, 0]}>
         <mesh rotation={[0.15, spin, 0]}><sphereGeometry args={[R, 96, 96]} /><meshStandardMaterial map={tex} roughness={0.9} clippingPlanes={cut ? [plane] : []} side={THREE.DoubleSide} /></mesh>
         {cut && Layers.map(([f, c], i) => <mesh key={i} position={[0, 0, 0.002 * i]}><circleGeometry args={[R * f, 96]} /><meshBasicMaterial color={c} /></mesh>)}
         {tunnel > 0 && <mesh position={[(1 - tunnel) * R, 0, 0.05]}><planeGeometry args={[2 * R * tunnel, 0.16]} /><meshBasicMaterial color="#05060a" /></mesh>}
@@ -44,20 +45,20 @@ export default { hi: HOT, scenes: [
   ({ s, d }) => (<>
     <Stars s={s} />
     <Earth spin={1 + s * 0.35} y={-0.5} size={1.25 - 0.12 * k(s, 0, 2)} />
-    <Layer s={s} d={d} depth={1.6}><Cut s={9} src="astro_cut.png" x={820 + (1 - k(s, 0, 0.6)) * 350} h={860} tone="saturate(1)" rim="rgba(140,190,255,.8)" /></Layer>
+    <Layer s={s} d={d} depth={1.6}><Cut s={9} src="astro_cut.png" x={700 + (1 - k(s, 0, 0.6)) * 350} h={1200} tone="saturate(1)" rim="rgba(140,190,255,.8)" /></Layer>
     <H s={s} y={150} size={118}>Fall through<br />the Earth?</H>
     <Hyp />
   </>),
   ({ s, d }) => (<>
     <Stars s={s + 3} /><Earth cut spin={1.6 + s * 0.05} tunnel={k(s, 0.3, 1.4)} fall={0} />
     <H s={s} y={160} size={92}>One straight tunnel</H>
-    <Label s={s} from={0.6} y={1300}>12,700 km from side to side</Label><Hyp />
+    <Label s={s} from={0.6} y={1385}>12,700 km from side to side</Label><Hyp />
   </>),
   ({ s, d }) => (<>
     <Stars s={s + 6} /><Earth cut spin={1.7} tunnel={1} fall={0.5 * Math.min(1, (s / d) * (s / d))} />
     <H s={s} y={160} size={100}>You speed up</H>
     <Label s={s} from={0.5} y={320} color={HOT}>all the way to the middle</Label>
-    <Label s={s} from={1.2} y={1300}>faster than a satellite in orbit</Label><Hyp />
+    <Label s={s} from={1.2} y={1385}>faster than a satellite in orbit</Label><Hyp />
   </>),
   ({ s, d }) => (<>
     <Stars s={s + 9} /><Earth cut spin={1.75} tunnel={1} fall={0.5 + 0.5 * Math.min(1, 1 - (1 - s / d) ** 2)} />

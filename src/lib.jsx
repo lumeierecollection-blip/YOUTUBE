@@ -8,11 +8,13 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" };
 export const k = (s, a = 0, d = 0.5) => interpolate(s, [a, a + d], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
 
 /** parallax: the camera tracking sideways; near layers (depth>1) move more. Photographs are moved, never scaled. */
-export const Layer = ({ s, d, depth = 1, dir = 1, children }) => (
-  <AbsoluteFill style={{ transform: `translate(${(s / d - 0.5) * -70 * depth * dir}px, ${(s / d - 0.5) * -14 * depth}px)` }}>{children}</AbsoluteFill>
-);
+const Hook = React.createContext(false);
+export const Layer = ({ s, d, depth = 1, dir = 1, children }) => {
+  const track = React.useContext(Hook) && depth <= 1.2 ? 300 : 70 * depth;
+  return <AbsoluteFill style={{ transform: `translate(${(s / d - 0.5) * -track * dir}px, ${(s / d - 0.5) * -14 * depth}px)` }}>{children}</AbsoluteFill>;
+};
 export const Env = ({ src, pos = "50% 50%", dim = 0.5, blur = 0, tone = "sepia(.3) grayscale(1)" }) => (
-  <div style={{ position: "absolute", left: -70, top: -40, width: 1220, height: 2000, overflow: "hidden", background: INK }}>
+  <div style={{ position: "absolute", left: -190, top: -40, width: 1460, height: 2000, overflow: "hidden", background: INK }}>
     <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, filter: `${tone} contrast(1.12) brightness(${1 - dim}) blur(${blur}px)` }} />
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,6,5,.78) 0%, rgba(8,6,5,0) 30%, rgba(8,6,5,0) 60%, rgba(8,6,5,.9) 100%)" }} />
   </div>
@@ -64,7 +66,7 @@ export const Film = ({ def, words, cuts, seconds, data }) => {
   return (
     <AbsoluteFill style={{ background: INK, overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `translateX(${(1 - enter) * 420 * (i % 2 ? 1 : -1)}px)`, filter: enter < 0.98 ? `blur(${(1 - enter) * 22}px)` : "none" }}>
-        <Scene s={s} d={d} data={data} />
+        <Hook.Provider value={i === 0}><Scene s={s} d={d} data={data} /></Hook.Provider>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff", opacity: i === 0 ? 0 : interpolate(s, [0, 0.12], [0.55, 0], clamp) }} />
       <AbsoluteFill style={{ opacity: 0.22, mixBlendMode: "overlay" }}><svg width="1080" height="1920"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={f % 10} /><feColorMatrix type="saturate" values="0" /></filter><rect width="1080" height="1920" filter="url(#g)" /></svg></AbsoluteFill>

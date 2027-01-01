@@ -18,8 +18,8 @@ export default { hi: GREEN, scenes: [
     <Burst color="#3c3f46" s={s} /><Dots op={0.45} />
     <Word s={9} y={330} color="#9aa0a8">HULK</Word>
     <H s={s} y={150} size={104}>He was GREY</H>
-    <Layer s={s} d={d} depth={1.6}><Cut s={9} src="stanlee_cut.png" x={540 + (1 - k(s, 0, 0.6)) * 320} h={950} tone="saturate(.9)" /></Layer>
-    <Tag s={s} from={0.5} x={40} y={1260} name="Stan Lee" role="co-creator, 1962" accent={GREEN} />
+    <Layer s={s} d={d} depth={1.6}><Cut s={9} src="kirby_cut.png" x={600 + (1 - k(s, 0, 0.6)) * 320} h={1200} /></Layer>
+    <Tag s={s} from={0.5} x={40} y={1270} name="Jack Kirby" role="co-creator, 1962" accent={GREEN} />
   </>),
   ({ s, d }) => (<>
     <Burst color="#2c313b" s={s} />

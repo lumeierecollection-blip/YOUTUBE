@@ -22,16 +22,16 @@ const Row = ({ y, size = 34, color = "#e8edf3", weight = 600, children }) => <di
 export default { hi: "#ff6b7a", scenes: [
   // 0 hook: a real face in the light of a screen
   ({ s, d }) => (<>
-    <Layer s={s} d={d} depth={1.2}><Env src="laptop.jpg" pos="44% 45%" dim={0.05} tone="saturate(.8)" /></Layer>
+    <Layer s={s} d={d} depth={1.2}><Env src="eye.jpg" pos="50% 50%" dim={0.15} tone="saturate(.5) hue-rotate(15deg)" /></Layer>
     <T s={s} y={140} size={112} color="#fff">What if porn<br />changes your brain?</T>
     <Layer s={s} d={d} depth={2}><Badge x={850} y={1180} r={150} p={k(s, 0.5, 0.35)} /></Layer>
-    <Credit>Photo: “Hacking” by Johan.V., CC BY (posed stock image, not a study participant)</Credit>
+    <Credit>Photo: comedy_nose, public domain</Credit>
   </>),
   // 1 the finding
   ({ s, d }) => (<>
     <Dark />
     <T s={s} y={120} size={88} color="#fff">More porn,<br />less grey matter</T>
-    <Layer s={s} d={d} depth={0.7}><Anima s={s} y={520} /></Layer>
+    <Layer s={s} d={d} depth={0.7}><Anima s={s} y={430} w={1420} /></Layer>
     <Tag s={s} from={1.2} x={40} y={1270} name="In 64 men" role="an association, not proof of cause" accent={ACC} />
     <Credit>Brain diagram: Anima (MIT), schematic, not to scale</Credit>
   </>),
@@ -49,7 +49,7 @@ export default { hi: "#ff6b7a", scenes: [
   // 3 where
   ({ s, d }) => (<>
     <Dark glow="#2a1f26" />
-    <Layer s={s} d={d} depth={0.6}><Anima s={s} y={430} w={1500} /></Layer>
+    <Layer s={s} d={d} depth={0.6}><Anima s={s} y={370} w={1750} /></Layer>
     <T s={s} y={140} size={92} color="#fff">The reward system</T>
     <Panel s={s} from={0.8} x={60} y={1170} w={960} h={190}><Row y={34} size={44}>Right caudate</Row><Row y={104} size={30} color="#9fb0c2">smaller volume with more hours reported</Row></Panel>
     <Credit>Anima (MIT) schematic: the study’s region is the caudate; this figure shows the reward pathway</Credit>
@@ -74,7 +74,7 @@ export default { hi: "#ff6b7a", scenes: [
   </>),
   // 6 the age gate
   ({ s, d }) => (<>
-    <Layer s={s} d={d} depth={0.4}><Env src="laptop.jpg" pos="44% 45%" dim={0.7} blur={14} tone="saturate(.6)" /></Layer>
+    <Layer s={s} d={d} depth={0.4}><Env src="eye.jpg" pos="50% 50%" dim={0.7} blur={14} tone="saturate(.6)" /></Layer>
     <Layer s={s} d={d} depth={1.2}>
       <Panel s={s} from={0.05} x={90} y={330} w={900} h={1000}>
         <Badge x={450} y={230} r={150} p={k(s, 0.25, 0.3)} />
@@ -91,7 +91,7 @@ export default { hi: "#ff6b7a", scenes: [
     <Dark glow="#1d1216" />
     <Layer s={s} d={d} depth={0.8}>
       {[0, 1, 2].map((i) => (
-        <Panel key={i} s={s} from={0.05 + i * 0.18} x={110} y={330 + i * 340 - k(s, 1.4, 0.7) * 340} w={860} h={310}>
+        <Panel key={i} s={s} from={0.05 + i * 0.18} x={110} y={430 + i * 340} w={860} h={310}>
           <div style={{ position: "absolute", left: 30, top: 30, width: 340, height: 250, borderRadius: 14, background: "linear-gradient(135deg,#3a2430,#11151b)" }} />
           <svg style={{ position: "absolute", left: 150, top: 105 }} width="100" height="100"><path d="M10 5 L90 50 L10 95 Z" fill="#fff" /></svg>
           <div style={{ position: "absolute", left: 400, top: 60, width: 410, height: 26, borderRadius: 13, background: "#3b4452" }} /><div style={{ position: "absolute", left: 400, top: 110, width: 300, height: 26, borderRadius: 13, background: "#2d3541" }} />
@@ -105,9 +105,9 @@ export default { hi: "#ff6b7a", scenes: [
   </>),
   // 8 who's training who
   ({ s, d }) => (<>
-    <Layer s={s} d={d} depth={1}><Env src="laptop.jpg" pos="44% 45%" dim={0.08} tone="saturate(.8)" /></Layer>
+    <Layer s={s} d={d} depth={1}><Env src="eye.jpg" pos="50% 50%" dim={0.15} tone="saturate(.5) hue-rotate(15deg)" /></Layer>
     <T s={s} y={150} size={124} color="#fff">Who’s training<br />who?</T>
     <Layer s={s} d={d} depth={1.8}><Badge x={850} y={1180} r={150} p={k(s, 0.2, 0.3)} /></Layer>
-    <Credit>Photo: “Hacking” by Johan.V., CC BY (posed stock image)</Credit>
+    <Credit>Photo: comedy_nose, public domain</Credit>
   </>),
 ] };

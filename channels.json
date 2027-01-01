@@ -84,15 +84,6 @@
   ],
   "first": 2,
   "assets": {
-   "laptop": {
-    "url": "https://live.staticflickr.com/2078/2498157861_9b347405b0_b.jpg",
-    "credit": {
-     "title": "Hacking",
-     "license": "by",
-     "author": "Johan.V.",
-     "page": "https://www.flickr.com/photos/26519208@N04/2498157861"
-    }
-   },
    "scanner": {
     "url": "https://live.staticflickr.com/1707/24848988506_39ea80f567_b.jpg",
     "credit": {
@@ -116,6 +107,15 @@
      1,
      0.88
     ]
+   },
+   "eye": {
+    "url": "https://live.staticflickr.com/3469/3356357188_4be1e144c3_b.jpg",
+    "credit": {
+     "title": "Openverse photo",
+     "license": "pdm",
+     "author": "comedy_nose",
+     "page": "https://live.staticflickr.com/3469/3356357188_4be1e144c3_b.jpg"
+    }
    }
   },
   "cut": [],
@@ -207,18 +207,6 @@
    "Do it"
   ],
   "assets": {
-   "retina": {
-    "commons": "Yeux et fonds d'œil.png"
-   },
-   "eyes": {
-    "commons": "Yeux et fonds d'œil.png",
-    "crop": [
-     0,
-     0,
-     1,
-     0.37
-    ]
-   },
    "fundus": {
     "commons": "Yeux et fonds d'œil.png",
     "crop": [
@@ -227,6 +215,24 @@
      0.5,
      1
     ]
+   },
+   "face": {
+    "url": "https://live.staticflickr.com/5575/14547579859_9bd6aeae7a_b.jpg",
+    "credit": {
+     "title": "Openverse photo",
+     "license": "by",
+     "author": "H o l l y.",
+     "page": "https://live.staticflickr.com/5575/14547579859_9bd6aeae7a_b.jpg"
+    }
+   },
+   "iris": {
+    "url": "https://live.staticflickr.com/93/249832642_79a7fb8ba0_b.jpg",
+    "credit": {
+     "title": "Openverse photo",
+     "license": "by",
+     "author": "orangeacid",
+     "page": "https://live.staticflickr.com/93/249832642_79a7fb8ba0_b.jpg"
+    }
    }
   },
   "cut": [],
@@ -271,6 +277,33 @@
      "license": "by",
      "author": "Joyce Kaes",
      "page": "https://www.flickr.com/photos/103189636@N05/24848988506"
+    }
+   },
+   "you": {
+    "url": "https://live.staticflickr.com/3654/3687343534_ee8202c200_b.jpg",
+    "credit": {
+     "title": "Openverse photo",
+     "license": "by",
+     "author": "Alyssa L. Miller",
+     "page": "https://live.staticflickr.com/3654/3687343534_ee8202c200_b.jpg"
+    }
+   },
+   "p1": {
+    "url": "https://live.staticflickr.com/2909/14202199100_c1d8c57e35_b.jpg",
+    "credit": {
+     "title": "Openverse photo",
+     "license": "by",
+     "author": "citirecruitment",
+     "page": "https://live.staticflickr.com/2909/14202199100_c1d8c57e35_b.jpg"
+    }
+   },
+   "p2": {
+    "url": "https://live.staticflickr.com/5/9287499_c95d93fe59.jpg",
+    "credit": {
+     "title": "Openverse photo",
+     "license": "by",
+     "author": "emdot",
+     "page": "https://live.staticflickr.com/5/9287499_c95d93fe59.jpg"
     }
    }
   },

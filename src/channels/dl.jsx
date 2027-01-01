@@ -18,9 +18,9 @@ const Game = ({ s, excluded }) => {
   const P = [[250, 640], [830, 640], [540, 1130]], seq = excluded ? [0, 1] : [0, 2, 1, 2];
   const step = 0.7, i = Math.floor(s / step), u = (s / step) % 1, a = P[seq[i % seq.length]], b = P[seq[(i + 1) % seq.length]];
   return (<>
-    <Player x={250} y={640} r={150} src="friends.jpg" pos="20% 45%" label="Player 1" />
-    <Player x={830} y={640} r={150} src="friends.jpg" pos="80% 45%" label="Player 2" />
-    <Player x={540} y={1130} r={150} src="alone.jpg" pos="50% 40%" label="You" dim={excluded ? 0.45 : 0} />
+    <Player x={250} y={640} r={150} src="p1.jpg" pos="50% 40%" label="Player 1" />
+    <Player x={830} y={640} r={150} src="p2.jpg" pos="60% 40%" label="Player 2" />
+    <Player x={540} y={1130} r={150} src="you.jpg" pos="40% 40%" label="You" dim={excluded ? 0.45 : 0} />
     <div style={{ position: "absolute", left: a[0] + (b[0] - a[0]) * u - 40, top: a[1] + (b[1] - a[1]) * u - 40 - Math.sin(Math.PI * u) * 170, width: 80, height: 80, borderRadius: 40, background: "radial-gradient(circle at 35% 30%, #fff, #c9c9c9 60%, #777)", boxShadow: "0 14px 30px rgba(0,0,0,.6)" }} />
   </>);
 };
@@ -33,9 +33,10 @@ const Brain = ({ s, glow }) => (
 );
 export default { hi: ACC, scenes: [
   ({ s, d }) => (<>
-    <Layer s={s} d={d} depth={1}><Env src="alone.jpg" dim={0.1} tone="saturate(.8)" /></Layer>
+    <Layer s={s} d={d} depth={1}><Env src="you.jpg" pos="38% 40%" dim={0.08} tone="saturate(.8)" /></Layer>
     <H s={s} y={150} size={108}>Why does being<br />left out hurt?</H>
     <Layer s={s} d={d} depth={1.8}><Print s={s} from={0.6} src="friends.jpg" x={560} y={1000} w={460} h={290} rot={4} tone="saturate(.9)" /></Layer>
+    <Credit>Stock photographs: Alyssa L. Miller, CC BY · friends, Wikimedia Commons CC BY-SA 4.0</Credit>
   </>),
   ({ s, d }) => (<>
     <Layer s={s} d={d} depth={0.5}><Env src="scanner.jpg" dim={0.4} tone="saturate(.5)" /></Layer>

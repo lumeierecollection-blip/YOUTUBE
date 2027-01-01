@@ -19,7 +19,7 @@ for (const phrase of cfg.cuts) {
 // the opening must cut early: if the first cue is later than cfg.first, pull it forward
 if (cfg.first && cuts[1] > cfg.first + 0.6) cuts[1] = cfg.first;
 const A = lib + "/platform/longform/v2/audio";
-const inputs = ["-i", "build/voice.mp3"], chains = [`[0:a]atrim=start=${LEAD},asetpts=PTS-STARTPTS,atempo=${TEMPO},loudnorm=I=-14:TP=-1.5,aresample=48000[v]`], mix = ["[v]"];
+const inputs = ["-i", "build/voice.mp3"], chains = [`[0:a]atrim=start=${LEAD},asetpts=PTS-STARTPTS,atempo=${TEMPO},acompressor=threshold=-21dB:ratio=3:attack=5:release=90,loudnorm=I=-14:TP=-1.5,aresample=48000[v]`], mix = ["[v]"];
 let idx = 1;
 const add = (file, filter, loop) => { if (loop) inputs.push("-stream_loop", "-1"); inputs.push("-i", file); chains.push(`[${idx}:a]aresample=48000,${filter}[a${idx}]`); mix.push(`[a${idx}]`); idx++; };
 if (cfg.music) add(`${A}/music/${cfg.music}`, `atrim=0:${seconds},loudnorm=I=-25:TP=-6,aresample=48000,afade=t=out:st=${seconds - 1}:d=1`, true);
