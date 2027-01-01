@@ -22,7 +22,7 @@ jobs:
       - uses: actions/cache@v4
         id: c
         with: { path: takes, key: "b0101-dl-takes-${{ hashFiles('production/b0101/dopamine-loop/narration.txt') }}" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper numpy
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper "av==15.1.0" numpy
       - if: steps.c.outputs.cache-hit != 'true'
         env: { VOICES: Sulafat, READS: "${{ steps.m.outputs.reads }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_1: "${{ secrets.GEMINI_API_KEY_1 }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", GEMINI_API_KEY_4: "${{ secrets.GEMINI_API_KEY_4 }}" }
         run: |
@@ -79,7 +79,7 @@ jobs:
         with: { name: pre, path: pre }
       - name: Captions, sound, encode, technical QC, seal
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null; pip install -q numpy faster-whisper
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null; pip install -q numpy faster-whisper "av==15.1.0"
           python3 $E/finish.py mix pre
           n=$(python3 -c "import json;print(json.load(open('pre/shots.json'))['end']-1)"); test "$(ls all | wc -l)" = "$n"
           mkdir -p o/frames
