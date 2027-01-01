@@ -1,0 +1,9 @@
+{
+ "_note": "PLAN ONLY, not run. Timecodes are read from 1 fps / sampled sheets of the official trailer files and must be tightened to shot boundaries before prep_clips.py. Files: betrayed/hd/51210691605-2ccef76/video/hd-1_<v>.mp4 on origin/claude/doom-short-v2-renders.",
+ "thor":     {"v": "a3nrp0hb", "a": 40.0, "b": 41.8, "matte": true, "use": "opening portrait cut-out and loop end"},
+ "three":    {"v": "a3nrp0hb", "a": 35.0, "b": 36.8, "use": "warriors; Scott Lang beat"},
+ "hall":     {"v": "a3nrp0hb", "a": 38.0, "b": 39.8, "use": "all of us put together"},
+ "nyc":      {"v": "a3nrp0hb", "a": 31.0, "b": 34.0, "use": "in my time"},
+ "bolt":     {"v": "l948gwgg", "a": 78.0, "b": 82.0, "use": "Thor with lightning before Doom"},
+ "doom":     {"v": "1m4ncmf7", "a": 83.85, "b": 85.55, "matte": true, "use": "same crop as approved film"}
+}
