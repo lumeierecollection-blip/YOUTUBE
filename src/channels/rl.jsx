@@ -22,9 +22,9 @@ const Goals = ({ s, list, y, from = 0.2 }) => (
 );
 export default { hi: ACC, grain: false, scenes: [
   ({ s, d, data }) => (<>
-    <div style={{ position: 'absolute', inset: 0, transform: `translateX(${220 - s * 150}px) scale(1.5)` }}><Pitch src="inside" dim={0.74} /></div>
+    <div style={{ position: 'absolute', inset: 0, transform: `translateX(${330 - Math.min(s, 2.6) * 250}px) scale(1.5)` }}><Pitch src="inside" dim={0.74} /></div>
     {s < 1.25 ? (<>
-      <Cut fade s={9} src="face_cut.png" x={data.tune?.x ?? 430 + s * 150} h={data.tune?.h ?? 1100} bottom={data.tune ? 1920 - data.tune.top - data.tune.h : 480} tone="saturate(1.05)" />
+      <Cut fade s={9} src="face_cut.png" x={data.tune?.x ?? 600} h={data.tune?.h ?? 1100} bottom={data.tune ? 1920 - data.tune.top - data.tune.h : 480} tone="saturate(1.05)" />
       <H s={9} y={110} size={120} align="center" x={0} w={1080}>3 GOALS. STILL LOST.</H>
       <Tag big s={9} x={40} y={1270} name="Kylian Mbappé" role="3 goals, 2022 final" accent={ACC} />
       <By data={data} keys={['face', 'inside']} />
@@ -34,7 +34,7 @@ export default { hi: ACC, grain: false, scenes: [
         <Big s={s} from={1.4} y={1170} size={190} color="#0c0c10">GOALS</Big>
       </AbsoluteFill>
     ) : (<>
-      <Cut fade s={9} src="messi_cut.png" x={data.tune?.x ?? 460 + Math.min(1, (s - 1.9) / 1.6) * 160} h={data.tune?.h ?? 1600} bottom={data.tune ? 1920 - data.tune.top - data.tune.h : -300} tone="saturate(1.05)" />
+      <Cut fade s={9} src="messi_cut.png" x={data.tune?.x ?? 600 + (1 - k(s, 1.9, 0.35)) * 500} h={data.tune?.h ?? 1000} bottom={data.tune ? 1920 - data.tune.top - data.tune.h : 300} tone="saturate(1.05)" />
       <H s={s} from={1.9} y={170} size={130} align="center" x={0} w={1080}>LOST TO HIM.</H>
       <Tag big s={s} from={2.1} x={40} y={1270} name="Lionel Messi" role="Argentina won the final" accent={BLUE} />
       <By data={data} keys={['messi', 'inside']} />
