@@ -117,8 +117,8 @@ def beat(f,bpm=72):
 # ---------------- props: velcro straps, the pillow, the ball
 orange=St.plain("velcro",(.95,.32,.015),.85,bump=.003,bscale=500); ticking=St.plain("pillow",(.80,.74,.62),.95,bump=.012,bscale=70); red=St.plain("ball",(.55,.03,.02),.35)
 straps=[(St.cyl(f"cufa{i}",(0,0,0),.052,.075,orange),St.cyl(f"cufb{i}",(0,0,0),.052,.075,orange),St.box(f"band{i}",(0,0,0),(1,.045,.022),orange,.006)) for i in range(2)]
-pillow=St.cyl("pillow",(0,0,0),.105,.56,ticking,40,bevel=.085)
-for z_ in(-.2,0,.2): o_=St.cyl("stripe",(0,0,z_),.108,.03,orange,40); o_.parent=pillow
+pillow=St.cyl("pillow",(0,0,0),.105,.80,ticking,40,bevel=.085)
+for z_ in(-.28,-.22,.22,.28): o_=St.cyl("stripe",(0,0,z_),.108,.03,orange,40); o_.parent=pillow
 bpy.ops.mesh.primitive_uv_sphere_add(radius=.13,segments=32,ring_count=16); ball=bpy.context.object; ball.data.materials.append(red); bpy.ops.object.shade_smooth()
 def strap(i,a0,a1,b0,b1):
     A=a0.lerp(a1,.08); B=b0.lerp(b1,.08); ca,cb,bd=straps[i]
@@ -129,7 +129,7 @@ def tie():
     strap(0,W_(wom,'wrist.L'),W_(wom,'lowerarm01.L'),W_(man,'wrist.R'),W_(man,'lowerarm01.R'))
     strap(1,W_(wom,'foot.L'),W_(wom,'lowerleg01.L'),W_(man,'foot.R'),W_(man,'lowerleg01.R'))
 def carry():
-    a=W_(wom,'upperarm01.L'); b=W_(man,'upperarm01.R'); pillow.location=(a+b)/2+V(0,.04,.06); pillow.rotation_euler=(math.pi/2,0,0)
+    a=W_(wom,'upperarm01.L'); b=W_(man,'upperarm01.R'); pillow.location=(a+b)/2+V(0,.16,.15); pillow.rotation_euler=(0,math.pi/2,.06*math.sin(a.y*9))
 # ---------------- MANY: 123 sofas, each with a couple and a warm light on the floor
 def freeze(a,name):
     dg=bpy.context.evaluated_depsgraph_get(); out=[]
@@ -222,10 +222,10 @@ def setup(f):
         pools_upd(f); y=0.
         sit(wom,CX-.40,y-.07,t=t,look=V(CX-.4,-3,1.05),blinkv=bl(f,1),lean=.02); sit(man,CX+.40,y-.07,t=t,look=V(CX+.3,-3,.9),blinkv=bl(f,5),lean=.08); mood(wom,sad=.4); mood(man,sad=.2)
         aim(kl,(CX-2.5,-3.5,3.2),(CX,0,.8),90); aim(fl,(CX+3,-2.5,2.0),(CX,0,.8),40); aim(rim,(CX+1,2.0,2.6),(CX,0,.8),30)
-        e=ease(max(0,u-.06)/.9); R=math.exp(lerp(math.log(4.2),math.log(52.),e)); el=lerp(.07,.86,eo(e)); tg=V(CX,lerp(0,13.5,e),lerp(.9,0,e))
+        e=ease(max(0,u-.06)/.9); R=math.exp(lerp(math.log(4.2),math.log(38.),e)); el=lerp(.07,.88,eo(e)); tg=V(CX,lerp(0,14.5,e),lerp(.9,0,e))
         shoot(tg+V(R*.12*math.sin(e*2.6),-R*math.cos(el),R*math.sin(el))+h,tg,lerp(36,27,e),None)
     elif f<S['s5']:    # S4: the years go by on the same sofa; the light leaves them
-        u=prog('s4','s5'); vis(True,True); cyc=u*5.0; day=max(0,math.sin(2*math.pi*cyc))**1.5*(1-.3*u)
+        u=prog('s4','s5'); vis(True,True); cyc=u*2.5; day=(.5-.5*math.cos(2*math.pi*cyc))*.42*(1-.3*u)
         home_light(t,lerp(1.,.45,ease(u)),day); ROT.default_value=(0,0,math.radians(100+u*30)); SAT.default_value=lerp(1.,.25,ease(u))
         d=ease((u-.1)/.75); xw=lerp(-.33,-.56,d); xm=lerp(.35,.60,d)
         sit(wom,xw,t=t,lean=lerp(.02,.14,d),look=V(xw+.7,-.2,1.05).lerp(V(xw-.9,-1.0,.55),ease((u-.35)/.3)),blinkv=bl(f,2),nk=lerp(0,.18,d))
@@ -239,9 +239,9 @@ def setup(f):
         crawl(wom,xw,y,t,0.,amp=0.,look=V(GX+.5,y-1.6,.2).lerp(V(xm,y-.75,.78),look),blinkv=blink(f,(S['s5']+36,)))
         crawl(man,xm,y,t,0.,amp=0.,look=V(GX-.5,y-1.6,.2).lerp(V(xw,y-.75,.76),look),blinkv=blink(f,(S['s5']+60,)))
         mood(wom,smile=.2+.8*look,wide=.4*look); mood(man,smile=.1+.7*look,wide=.7*(1-look)+.2); tie()
-        w=(W_(wom,'wrist.L')+W_(man,'wrist.R'))/2; e=ease((u-.28)/.5)
-        p=(w+V(.10,-.80,.34)).lerp(V(GX+.05,y-2.75,.98),e); tg=w.lerp(V(GX,y-.35,.52),e)
-        shoot(p+h*.5,tg,lerp(55,40,e),lerp(2.0,3.5,e),tg)
+        w=(W_(wom,'wrist.L')+W_(man,'wrist.R'))/2; e=ease((u-.06)/.6)
+        p=(w+V(.32,-1.05,.50)).lerp(V(GX+.05,y-2.75,.98),e); tg=w.lerp(V(GX,y-.35,.52),e)
+        shoot(p+h*.5,tg,lerp(50,40,e),lerp(2.0,3.5,e),tg)
     elif f<S['s7']:    # S6: across the mats with the pillow between them
         u=prog('s6','s7'); vis(True,True,False,True,True); hall_light()
         k=f-S['s6']; y=1.3-k/FPS*.36; ph=k/FPS*2*math.pi*.85
@@ -278,7 +278,7 @@ def setup(f):
         xw,xm=GX-.40,GX+.40; y=-1.2
         floor_sit(wom,xw,y,.85,t,lean=.24,look=V(xm,y-.35,.86),blinkv=blink(f,(S['s9']+25,))); floor_sit(man,xm,y,-.85,t,lean=.22,look=V(xw,y-.35,.86),blinkv=blink(f,(S['s9']+50,)),seed=2)
         mood(wom,smile=lerp(.9,.35,u),sad=.15*u); mood(man,smile=lerp(.8,.3,u),sad=.1*u)
-        e=ease(u); a=lerp(-.15,.62,e); R=lerp(4.2,5.6,e); tg=V(GX,y,.55); shoot(V(GX+R*math.sin(a),y-R*math.cos(a),lerp(1.25,2.5,e))+h,tg,40,5.,tg)
+        e=ease(u); a=lerp(-.15,.62,e); R=lerp(3.5,4.4,e); tg=V(GX,y,.55); shoot(V(GX+R*math.sin(a),y-R*math.cos(a),lerp(1.15,2.0,e))+h,tg,40,5.,tg)
         heart(wom,.6*beat(f)*(1-.6*u)); heart(man,.6*beat(f+5)*(1-.6*u))
     else:              # S10: home again: is it them, or is nothing new
         u=prog('s10','end'); k=f-S['s10']; vis(True,True); home_light(t,1.)

@@ -103,7 +103,7 @@ def build(lib):
         for d in(-.48,.48): G.append(box("wbp",(GX+x0+d,5.32,1.35),(.07,.10,2.7),dark,.012))
         for z in np.arange(.25,2.7,.17): o=cyl("wbr",(GX+x0,5.30,z),.017,.96,wood2,10); o.rotation_euler=(0,math.pi/2,0); G.append(o)
     G.append(box("foam",(GX,-7.6,.17),(1.7,.42,.34),plain("foam",(.55,.09,.04),.6,bump=.003),.07))
-    G.append(light("gkey",'AREA',(GX-4.5,-3.5,4.2),(1.,.80,.55),520,2.2,(GX,-1,.4)))
+    G.append(light("gkey",'AREA',(GX-4.5,-3.5,4.2),(1.,.80,.55),420,2.2,(GX,-1,.4)))
     G.append(light("gfill",'AREA',(GX+4.5,-4,2.6),(.66,.80,1.),170,3.,(GX,-1,.6)))
     G.append(light("grim",'AREA',(GX+1.5,4.2,3.6),(1.,.70,.42),330,1.6,(GX,-1,.5)))
     # ---------- MANY: a dark floor under 123 sofas
