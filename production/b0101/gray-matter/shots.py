@@ -86,5 +86,5 @@ def state(t, layer="full"):
     return out
 
 _E = W.Vector(EYE["R"]); _d = Vector((math.sin(W.DISC_ANG), math.cos(W.DISC_ANG), 0)); _RO = Vector(W.RO)
-ANCH = {"disc": _E + _d * W.ER * .915, "nerve": Vector((-1.6, 3.6, -.25)), "lens": _E + Vector((0, -W.ER * .66, 0)), "rec": _RO + Vector((-6.5, -2.0, 2.4)), "rdisc": _RO + Vector((0, 0, .1)),
+ANCH = {"disc": _E + _d * W.ER * .915, "nerve": Vector((-1.6, 3.6, -.25)), "lens": _E + Vector((0, -W.ER * .66, 0)), "rec": _RO + Vector((-4.9, -1.2, 2.3)), "rdisc": _RO + Vector((0, 0, .1)),
         "v1": V1 + Vector((1.0, .6, .8)), "eyeL": Vector((2.8, -1.5, 0)), "eyeR": Vector((-2.8, -1.5, 0)), "veL": VE("L") + Vector((0, 1.5, 0)), "veR": VE("R") + Vector((0, 1.5, 0))}

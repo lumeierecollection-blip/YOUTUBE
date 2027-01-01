@@ -102,8 +102,8 @@ def frame(f):
     elif n == "C":
         card(l, 1 - sm(b - .25, b, t), "RIGHT", 150, 930)
         if an:
-            label(l, an, "disc", 300, 1200, "BLIND SPOT", vis(max(C["light"] + .45, a + .9), b, t), ORANGE, 40); label(l, an, "nerve", 760, 600, "OPTIC NERVE", vis(C["nerve"], b, t), ORANGE, 38)
-            label(l, an, "lens", 760, 1270, "LENS", vis(a + 1.1, b, t), TEAL, 32)
+            label(l, an, "disc", 800, 1060, "BLIND SPOT", vis(max(C["light"] + .45, a + .9), b, t), ORANGE, 40); label(l, an, "nerve", 760, 600, "OPTIC NERVE", vis(C["nerve"], b, t), ORANGE, 38)
+            label(l, an, "lens", 260, 1240, "LENS", vis(a + 1.1, b, t), TEAL, 32)
         note(l, "right eye, cut open, seen from above (schematic)", 530, vis(a + .7, b, t))
     elif n == "D":
         label(l, an, "rec", 300, 420, "RODS AND CONES", vis(a + .25, b, t), TEAL, 38); label(l, an, "rdisc", 740, 1230, "OPTIC DISC", vis(a + .8, b, t), ORANGE, 40)

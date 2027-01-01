@@ -294,9 +294,9 @@ def patches():
             q = i / nr
             for j in range(na):
                 a = 2 * math.pi * j / na; V.append(c + np.array([2.15 * q * math.cos(a), -.28 * (1 - q * q) + .55 * q ** 4, 1.62 * q * math.sin(a)]))
-        for j in range(na): F.append([0, 1 + (j + 1) % na, 1 + j, 1 + j])
+        for j in range(na): F.append([0, 1 + (j + 1) % na, 1 + j])
         for i in range(nr - 1):
-            for j in range(na): F.append([1 + i * na + j, 1 + i * na + (j + 1) % na, 1 + (i + 1) * na + (j + 1) % na, 1 + (i + 1) * na + j])
+            for j in range(na): q0, q1, q2, q3 = 1 + i * na + j, 1 + i * na + (j + 1) % na, 1 + (i + 1) * na + (j + 1) % na, 1 + (i + 1) * na + j; F += [[q0, q1, q2], [q0, q2, q3]]
         mesh("patch" + k, V, F, cloth)
         tube("patch" + k + "s1", [(c[0] + s * 1.95, -1.85, .5), (s * 5.9, -.9, 1.3), (s * 7.4, 2.2, 2.0), (s * 7.6, 5.5, 2.2)], lambda q: .11, cloth, ns=8, res=20)
         tube("patch" + k + "s2", [(c[0] - s * 1.6, -2.1, 1.0), (s * .2, -2.75, 2.6), (-s * 2.8, -2.35, 4.3), (-s * 5.8, .2, 5.6)], lambda q: .11, cloth, ns=8, res=20)
@@ -327,7 +327,7 @@ def cut_eye():
     mesh("cut_lens", lens, [[i * 48 + j, i * 48 + (j + 1) % 48, (i + 1) * 48 + (j + 1) % 48, (i + 1) * 48 + j] for i in range(23) for j in range(48)], MAT["lens2"])
     d = np.array([math.sin(DISC_ANG), math.cos(DISC_ANG), 0]); P = E + d * ER * .915; u = np.array([d[1], -d[0], 0]); w = np.array([0, 0, 1.0])
     V = [P] + [P + .30 * (u * math.cos(a) + w * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
-    mesh("cut_disc", V, [[0, 1 + j, 1 + (j + 1) % 40, 1 + (j + 1) % 40] for j in range(40)], simple("disc2", (.98, .82, .52), .4, 0, .2, .7))
+    mesh("cut_disc", V, [[0, 1 + j, 1 + (j + 1) % 40] for j in range(40)], simple("disc2", (.98, .82, .52), .4, 0, .2, .7))
     nodal = E + np.array([0, -ER * .5, 0]); out = nodal - P; out /= np.linalg.norm(out); far = nodal + out * 16
     tube("cut_ray", [tuple(far), tuple((far + nodal) / 2), tuple(nodal), tuple(P)], lambda q: .055, signal_mat("ray", (.30, .85, 1.0), w=.22, strength=9.0), ns=8, res=40)
     tube("cut_nerve", [tuple(E + d * ER * .98), tuple(E + d * ER * 1.6), (-1.6, 3.6, -.25), (-.5, 5.6, -.5)], lambda q: .34 - .08 * q, MAT["nerve"], ns=20, res=30)
