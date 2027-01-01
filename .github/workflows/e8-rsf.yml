@@ -112,7 +112,10 @@ jobs:
         if: steps.fc.outputs.cache-hit != 'true'
         run: |
           n=$(python -c "import sys;sys.path.insert(0,'$D');import rsfcam as R;print(R.Timeline('$D/words.json').n)"); P=${{ needs.voice.outputs.keep }}; p=${{ matrix.part }}
-          python $D/scene.py $D/words.json "$PWD/../solsys/data/textures/bodies" frames --frames $((n*p/P)):$((n*(p+1)/P)) --spp $(jq -r .spp $D/request.json) 2>&1 | grep -E "^frame|rocks|Error|error" ; ls frames | wc -l
+          # a part inside the drawn galaxy shots renders nothing here, which is not a failure
+          mkdir -p frames
+          python $D/scene.py $D/words.json "$PWD/../solsys/data/textures/bodies" frames --frames $((n*p/P)):$((n*(p+1)/P)) --spp $(jq -r .spp $D/request.json) > r.log 2>&1 || { tail -40 r.log; exit 1; }
+          grep -E "^frame|rocks" r.log || true; ls frames | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "f-${{ matrix.part }}", path: frames, retention-days: 1, compression-level: 0 }
   film:
