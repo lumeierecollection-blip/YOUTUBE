@@ -1,0 +1,84 @@
+# Hidden Past "Emperor Norton" (b0101): the 30 Dec map-and-prints engine with a new story. voice -> cues -> frames in 8 parts -> mix, mux, QA -> SEALED artifact. No upload to YouTube, no channel secrets.
+name: b0101-hidden-past
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: [production/b0101/hidden-past/render/request.json]
+permissions: { contents: read }
+env: { D: production/b0101/hidden-past }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs: { frames: "${{ steps.n.outputs.frames }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q faster-whisper "av==15.1.0" pillow requests numpy
+      - uses: actions/cache/restore@v4
+        id: vc
+        with: { path: voice, key: "b0101-hp-voice-${{ hashFiles('production/b0101/hidden-past/script.json', 'production/b0101/hidden-past/render/voice.py') }}" }
+      - name: Narration (Gemini, script text only)
+        if: steps.vc.outputs.cache-hit != 'true'
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_1: "${{ secrets.GEMINI_API_KEY_1 }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", GEMINI_API_KEY_4: "${{ secrets.GEMINI_API_KEY_4 }}" }
+        run: python $D/render/voice.py voice
+      - uses: actions/cache/save@v4
+        if: steps.vc.outputs.cache-hit != 'true'
+        with: { path: voice, key: "b0101-hp-voice-${{ hashFiles('production/b0101/hidden-past/script.json', 'production/b0101/hidden-past/render/voice.py') }}" }
+      - name: Plates, fonts, three, cue times
+        id: n
+        run: |
+          mkdir npm && echo '{}' > npm/package.json && (cd npm && npm i --silent three@0.170.0 @fontsource/barlow-condensed@5 @fontsource/newsreader@5)
+          python $D/render/prep.py site npm/node_modules
+          dur=$(python -c "import json;d=json.load(open('voice/takes.json'))['dur']+0.9;print(round(round(d*30)/30,4))")
+          python $D/film/build_data.py $D/script.json voice/words.json "$dur" site/data.json
+          echo "frames=$(python -c "print(round($dur*30))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: hp-site, path: site, retention-days: 1 }
+      - uses: actions/upload-artifact@v4
+        with: { name: hp-voice, path: voice, retention-days: 1 }
+  frames:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: true, matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: hp-site, path: site }
+      - run: |
+          mkdir r && echo '{}' > r/package.json && (cd r && npm i --silent playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null)
+          cp $D/film/render.mjs r/render.mjs
+          node r/render.mjs site frames 30 ${{ matrix.part }} ${{ needs.build.outputs.frames }} 8
+      - uses: actions/upload-artifact@v4
+        with: { name: "hp-f-${{ matrix.part }}", path: frames, retention-days: 1, compression-level: 0 }
+  film:
+    needs: [build, frames]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: hp-site, path: site }
+      - uses: actions/download-artifact@v4
+        with: { name: hp-voice, path: voice }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "hp-f-*", path: frames, merge-multiple: true }
+      - name: Sound, mux, review sheets, seal
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy
+          test "$(ls frames | wc -l)" = "${{ needs.build.outputs.frames }}"
+          A=platform/longform/v2/audio; mkdir -p o
+          MUSIC_SS=$(jq -r .music_ss $D/render/request.json) python $D/mix.py site/data.json voice/voice.wav $A/music/MUSIC_DOC_PASSING.mp3 $A/sfx/SFX_PAPER.mp3 $A/sfx/SFX_IMPACT.mp3 mix.wav stems
+          ffmpeg -v error -y -framerate 30 -i frames/f%05d.jpg -i mix.wav -map 0:v -map 1:a -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p" -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 256k -shortest -movflags +faststart o/hp.mp4
+          ffmpeg -v error -y -i o/hp.mp4 -vf "fps=2,scale=216:-2,tile=10x10" -frames:v 1 -q:v 3 o/contact-sheet.jpg
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of json o/hp.mp4 > o/ffprobe.json
+          ffmpeg -hide_banner -nostats -i o/hp.mp4 -vf "blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=0.6" -af "silencedetect=n=-45dB:d=0.6,ebur128=peak=true" -f null - 2> det.log
+          grep -E "black_|freeze_|silence_|I:|Peak:" det.log | tail -30 > o/detect.txt; cat o/detect.txt
+          cp site/data.json voice/takes.json o/
+          bash production/b0101/shared/seal.sh o sealed hidden-past
+      - uses: actions/upload-artifact@v4
+        with: { name: hidden-past-sealed, path: sealed, retention-days: 90 }

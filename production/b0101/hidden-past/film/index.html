@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:BC;font-weight:700;src:url(fonts/bc700.woff2)}@font-face{font-family:BC;font-weight:600;src:url(fonts/bc600.woff2)}@font-face{font-family:NR;font-style:italic;font-weight:500;src:url(fonts/nr500i.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#d8c7a6}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#tex{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(48,30,10,.34) 100%)}
+#ov{position:absolute;inset:0;font-family:BC;color:#fff7e8}#ov>*{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.lb{white-space:nowrap;font-weight:700;letter-spacing:.02em;text-shadow:0 2px 0 rgba(35,22,8,.75),0 0 16px rgba(35,22,8,.7);text-align:center;line-height:.95}
+.lb small{display:block;font-family:NR;font-style:italic;font-weight:500;letter-spacing:0}
+.pl{white-space:nowrap;background:#201609;color:#fff7e8;font-weight:700;padding:.16em .42em .18em;line-height:1;letter-spacing:.015em}.pl.a{background:#ffb020;color:#201609}
+.ph{background:#f4ead6;padding:16px 16px 0;box-shadow:0 22px 50px rgba(30,18,4,.55)}.ph img{display:block;filter:sepia(.28) contrast(1.05)}.ph p{font-weight:600;color:#2a1d0c;padding:11px 2px 14px;line-height:1.02}
+.ph p i{font-family:NR;font-weight:500;color:#5b4526;display:block;margin-top:4px}
+#cap{left:0;right:0;width:1080px;text-align:center;font-weight:700;font-size:76px;line-height:1.02;letter-spacing:.005em}#cap span{color:#fff7e8;-webkit-text-stroke:13px #201609;paint-order:stroke fill}#cap span.on{color:#ffb020}
+#note{font-weight:600;font-size:25px;letter-spacing:.05em;color:#fff7e8;text-shadow:0 1px 6px #201609,0 1px 0 #201609}
+svg{position:absolute;inset:0;overflow:visible}
+</style><script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script></head>
+<body><div id="st"><canvas id="m" width="1080" height="1920"></canvas><canvas id="g" width="1080" height="1920"></canvas><div id="tex"></div><svg id="sv" width="1080" height="1920"></svg><div id="ov"></div></div><script type="module" src="main.js"></script></body></html>
