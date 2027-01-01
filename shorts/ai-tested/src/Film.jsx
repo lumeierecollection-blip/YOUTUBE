@@ -40,10 +40,10 @@ const Env = ({src, dim = 0.55, blur = 3, pos = '50% 50%', dx = 0, tint}) => (
 );
 
 /* ---------- type ---------- */
-const Head = ({kicker, children, f, at = 0, size = 112}) => (
+const Head = ({kicker, children, f, at = 0, size = 112, onLight}) => (
   <div style={{position: 'absolute', left: 64, right: 64, top: 150, opacity: tw(f, at, at + 6), transform: `translateY(${tw(f, at, at + 10, 34, 0)}px)`}}>
-    {kicker && <div style={{fontFamily: M, fontWeight: 700, fontSize: 34, letterSpacing: 3, color: AMBER, marginBottom: 14}}>{kicker}</div>}
-    <div style={{fontFamily: F, fontWeight: 900, fontSize: size, lineHeight: 0.98, color: PAPER, textTransform: 'uppercase', textShadow: '0 6px 30px rgba(0,0,0,.8)'}}>{children}</div>
+    {kicker && <div style={{fontFamily: M, fontWeight: 700, fontSize: 34, letterSpacing: 3, color: onLight ? INK : AMBER, marginBottom: 14}}>{kicker}</div>}
+    <div style={{fontFamily: F, fontWeight: 900, fontSize: size, lineHeight: 0.98, color: onLight ? INK : PAPER, textTransform: 'uppercase', textShadow: onLight ? 'none' : '0 6px 30px rgba(0,0,0,.8)'}}>{children}</div>
   </div>
 );
 // Spoken words, in their own band so they never sit on a subject.
@@ -141,7 +141,6 @@ const Hook = ({f, d, results: r, credits: c, people, loop}) => {
           <div style={{position: 'absolute', left: 0, width: 1080, top: 90, transform: `translateX(${tw(f, CUT1, CUT2, 130, -50, Easing.out(Easing.quad))}px)`}}>
             {NUMS.map((n, k) => <div key={n} style={{position: 'absolute', left: 60 + (k % 2) * 496, top: 500 + Math.floor(k / 2) * 500, width: 464, height: 470, borderRadius: 40, background: PAPER, border: `22px solid ${INK}`, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F, fontWeight: 900, fontSize: 300, color: INK, transform: `translateY(${(1 - pop(f, CUT1 + k * 2, 9)) * 600}px)`}}>?</div>)}
           </div>
-          <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 570, background: INK}} />
         </AbsoluteFill>
       )}
       {shot === 2 && <FaceShot f={f - CUT2} who="altman" people={people} dir={-1} cards />}
@@ -156,8 +155,8 @@ const Hook = ({f, d, results: r, credits: c, people, loop}) => {
           <Layer z={40}><div style={{position: 'absolute', left: 0, width: 1080, top: 110}}><FourCards f={f} r={r} hidden /></div></Layer>
         </World>
       </>}
-      <Head f={shot === 0 ? f + 8 : 99} kicker={loop ? 'YOUR TURN' : 'TESTED: 181 REAL ANSWERS'} size={112}>{loop ? <>Ask yours.<br />Beat me?</> : <>I can guess<br />your AI's<br />number</>}</Head>
-      <Source>Altman: {credit(c, 'altman')} · Pichai: {credit(c, 'pichai')}<br />Photos: {credit(c, 'aisle')} · {credit(c, 'blue')} · Not speaking or endorsing</Source>
+      <Head onLight={shot === 1} f={shot === 0 ? f + 8 : 99} kicker={loop ? 'YOUR TURN' : 'TESTED: 181 REAL ANSWERS'} size={112}>{loop ? <>Ask yours.<br />Beat me?</> : <>I can guess<br />your AI's<br />number</>}</Head>
+      {shot !== 1 && <Source>Altman: {credit(c, 'altman')} · Pichai: {credit(c, 'pichai')}<br />Photos: {credit(c, 'aisle')} · {credit(c, 'blue')} · Not speaking or endorsing</Source>}
     </AbsoluteFill>
   );
 };

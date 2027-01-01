@@ -33,8 +33,8 @@ fs.writeFileSync('public/timing.json', JSON.stringify(timing));
 
 const inputs = ['-i', 'build/voice.mp3', '-stream_loop', '-1', '-i', `${lib}/music/MUSIC_MYSTERY.mp3`];
 const chains = [
-  `[0:a]atrim=start=${LEAD},asetpts=PTS-STARTPTS,atempo=${TEMPO},highpass=f=70,acompressor=threshold=-22dB:ratio=4:attack=5:release=120:makeup=3,loudnorm=I=-16:TP=-2,aresample=48000[v]`,
-  `[1:a]atrim=0:${seconds},loudnorm=I=-27:TP=-8,aresample=48000,afade=t=out:st=${seconds - 0.6}:d=0.6[m]`,
+  `[0:a]atrim=start=${LEAD},asetpts=PTS-STARTPTS,atempo=${TEMPO},highpass=f=70,acompressor=threshold=-22dB:ratio=6:attack=4:release=160:makeup=4,loudnorm=I=-16:TP=-2,aresample=48000[v]`,
+  `[1:a]atrim=0:${seconds},loudnorm=I=-27:TP=-8,aresample=48000,volume='if(lt(t,3),1.9,1)':eval=frame,afade=t=out:st=${seconds - 0.6}:d=0.6[m]`,
 ];
 const mix = ['[v]', '[m]'];
 const at = name => scenes.find(s => s[0] === name)[1] / FPS;
