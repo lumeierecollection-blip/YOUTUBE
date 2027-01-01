@@ -13,7 +13,7 @@ b = {s["id"]: s for s in S}
 total = round(S[-1]["end"] + .75, 3)
 C = {"disappear": w("s1", "disappear"), "B": b["s2"]["start"] - .14, "cross": w("s2", "cross"), "closer": w("s3", "slowly"), "B2": b["s4"]["start"] - .10, "vanish": w("s4", "vanishes"),
      "C": b["s5"]["start"] - .12, "light": w("s5", "light"), "nerve": w("s5", "optic"), "D": b["s6"]["start"] - .10, "nosens": w("s6", "no"),
-     "E": b["s7"]["start"] - .10, "both": w("s7", "both"), "covers": w("s7", "covers"), "F": b["s8"]["start"] - .10, "fills": w("s8", "fills"),
+     "E": b["s7"]["start"] - .10, "mariotte": w("s6b", "edme"), "best": w("s6c", "should"), "both": w("s7", "both"), "covers": w("s7", "covers"), "F": b["s8"]["start"] - .10, "fills": w("s8", "fills"),
      "G": b["s9"]["start"] - .10, "neurons": w("s9", "neurons"), "patch": w("s9", "missing"), "H": b["s10"]["start"] - .14}
 C = {k: round(v, 3) for k, v in C.items()}
 json.dump({"total": total, "tempo": tempo, "sentences": S, "words": words, "cues": C}, open(os.path.join(H, "timing.json"), "w"), indent=1); print(total, C)

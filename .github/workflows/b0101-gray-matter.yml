@@ -70,7 +70,7 @@ jobs:
           cp pre/timing.json pre/voice-edit.json "$E/"
           T=$(python3 -c "
           import json; j=json.load(open('pre/timing.json')); C=j['cues']
-          p=[.8,C['B']-.2,C['closer']+.3,C['C']-.2,C['C']+.2,C['D']-.3,C['D']+.3,C['E']-.3,C['E']+1.0,C['F']-.3,C['fills']+.2,C['H']-.3,j['total']-.1]
+          p=[.8,C['B']-.2,C['closer']+.3,C['C']-.2,C['C']+.2,C['D']-.3,C['D']+.3,C['mariotte']+.4,C['best']+.3,C['E']-.3,C['E']+1.0,C['F']-.3,C['fills']+.2,C['H']-.3,j['total']-.1]
           print(','.join(f'{x:.2f}' for x in p))")
           set -o pipefail
           python3 "$E/render.py" --npz parts/parts.npz --out fr --scale .4 --spp 14 --times "$T" 2>&1 | grep -vE "Deprecat|use_nodes|Saved|\| Render|^$"

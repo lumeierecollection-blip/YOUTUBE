@@ -107,7 +107,7 @@ def frame(f):
         note(l, "right eye, cut open, seen from above (schematic)", 530, vis(a + .7, b, t))
     elif n == "D":
         label(l, an, "rec", 300, 420, "RODS AND CONES", vis(a + .25, b, t), TEAL, 38); label(l, an, "rdisc", 740, 1230, "OPTIC DISC", vis(a + .8, b, t), ORANGE, 40)
-        pill(l, 540, 300, "no light sensors here", vis(C["nosens"], b, t), 46); note(l, "retina close-up, schematic, not to scale", 1600, 1)
+        pill(l, 540, 300, "no light sensors here", vis(C["nosens"], C["mariotte"] - .25, t), 46); pill(l, 540, 300, "Edme Mariotte, 1660s", vis(C["mariotte"], C["best"] - .45, t), 46); pill(l, 540, 300, "they expected it to see best", vis(C["best"] - .3, b, t), 44); note(l, "retina close-up, schematic, not to scale", 1600, 1)
     elif n == "E":
         v = vis(a + .1, b + 1, t); k = sm(C["covers"] - .25, C["covers"] + .45, t); l.box(60, 190, 1020, 640, 40, al(INK, .86 * v)); TEXTBOX.append(("fields", 60, 190, 1020, 640))
         for s, lab, x in ((-1, "LEFT EYE SEES", 300), (1, "RIGHT EYE SEES", 780)):

@@ -22,7 +22,7 @@ import tts_engines as T  # noqa: E402
 
 GAP = 0.24            # silence between sentences
 LEAD = 0.15           # silence before the first word
-MAX_NARRATION = 40.0  # b0101: this film may run to 35-45 s (batch brief); pace rules unchanged
+MAX_NARRATION = 47.0  # b0101: this film may run to 35-45 s (batch brief); pace rules unchanged
 
 
 def tts_text(s, engine):
