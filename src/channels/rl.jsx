@@ -34,7 +34,7 @@ export default { hi: ACC, scenes: [
       <Cut s={s} from={0.4} src="messi_cut.png" x={290} bottom={420} h={720} tone="saturate(1)" />
       <Cut s={s} from={0.6} src="mbappe_cut.png" x={800} bottom={420} h={700} tone="saturate(1)" />
     </Layer>
-    <Tag s={s} from={1.0} x={40} y={1270} name="Messi" role="2 goals in the final" accent={BLUE} />
+    <Tag s={s} from={1.0} x={40} y={1270} name="Messi" role="1 goal in the final" accent={BLUE} />
     <Tag s={s} from={1.2} x={700} y={1270} name="Mbappé" role="no goals yet" accent={ACC} />
   </>),
   ({ s, d }) => (<>
