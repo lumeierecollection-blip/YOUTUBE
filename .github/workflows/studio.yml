@@ -28,7 +28,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg fonts-ebgaramond fonts-dejavu fonts-inter fonts-oswald >/dev/null || sudo apt-get install -y -qq fonts-inter >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-ebgaramond fonts-dejavu fonts-inter >/dev/null
+          sudo apt-get install -y -qq fonts-oswald >/dev/null || echo 'no oswald package'
+          command -v ffmpeg
           pip install -q pillow "rembg[cpu]" faster-whisper "av==15.1.0"
           npm install --silent --no-audit --no-fund
           npm install --silent --no-save playwright && npx playwright install --with-deps chromium >/dev/null
@@ -37,7 +40,11 @@ jobs:
         run: git clone -q https://github.com/Garinmckayl/anima ../anima && git -C ../anima checkout -q 513662a8 && node anima.mjs ../anima
       - if: matrix.channel == 'gm'
         run: git clone -q https://github.com/Garinmckayl/anima ../anima && git -C ../anima checkout -q 513662a8 && node anima-eye.mjs ../anima
+      - id: vc
+        uses: actions/cache/restore@v4
+        with: { path: "build/voice.mp3\nbuild/words.json\nbuild/voice.srt", key: "voice-${{ matrix.channel }}-${{ hashFiles('build/narration.txt') }}" }
       - name: voice
+        if: steps.vc.outputs.cache-hit != 'true'
         run: |
           VOICE=$(node -p "require('./channels.json')['${{ matrix.channel }}'].voice[0]")
           STYLE=$(node -p "require('./channels.json')['${{ matrix.channel }}'].voice[1]")
@@ -53,6 +60,9 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+      - if: steps.vc.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: "build/voice.mp3\nbuild/words.json\nbuild/voice.srt", key: "voice-${{ matrix.channel }}-${{ hashFiles('build/narration.txt') }}" }
       - run: node mix.mjs ${{ matrix.channel }} lib
       - name: stills
         run: |
