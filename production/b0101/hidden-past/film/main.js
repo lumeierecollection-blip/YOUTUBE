@@ -24,13 +24,17 @@ try {
     kozuka: card(A.img.kozuka, 500, "KINSHICHI KOZUKA", "His last companion, killed 1972"),
     young2: card(A.img.portrait, 520, "STILL UNDER ORDERS", "1944 photograph"),
     ceremony: card(A.img.ceremony, 760, "THE ORDER OBEYED", "Surrender, March 1974"),
+    hid: card(A.img.island, 520, "WHERE HE KEPT FIGHTING", "Lubang, from the air"),
+    young3: card(A.img.portrait, 560, "HIROO ONODA", "Photograph from 1944"),
+    obey: note("Only one man<br>could order him<br><b style=\"font-size:104px\">TO STOP</b>", "His old commander"),
+    tani: note("Major Yoshimi<br><b style=\"font-size:104px\">TANIGUCHI</b>", "The man who gave Onoda his last instructions"),
     q: pl("UNTIL 1974?", 120, true), never: pl("NEVER", 130, true), trick: pl("“A TRICK”", 110, true), dead: pl("UP TO 30 DEAD", 100, true),
     one: pl("1950: ONE SURRENDERS", 66), two: pl("1954, 1972: TWO KILLED", 66), alone: pl("ALONE", 130, true), found: pl("FOUND: FEBRUARY 1974", 70), no: pl("REFUSED", 120, true),
     major: pl("MAJOR TANIGUCHI", 84), books: pl("NOW A BOOKSELLER", 88, true), years: mk("lb", "", { fontSize: "190px" }), cap: mk("", "")
   }; E.cap.id = "cap";
   await Promise.all([...document.images].map(i => i.decode()));
   window.seek = t => {
-    map.render({ ...P(t), bridge: ss(c.s11 + .2, c.s12 + .6, t) * (1 - ss(c.order + .6, c.order + 1, t)) });
+    map.render({ ...P(t), bridge: ss(c.s11 + .2, c.s12 + .6, t) * (1 - ss(c.order - .9, c.order - .7, t)) });
     const drift = (a) => 1 + .05 * clamp((t - a) / 4);
     const S2 = (e, y, a, b, rot = 0) => show(e, 540, y, win(t, a, b), pop(t, a) * drift(a), .5, 0, rot);
     // frame 0: the payoff photograph
@@ -39,11 +43,14 @@ try {
     S2(E.young, 300, c.s2 - .02, c.island, 1.4); S2(E.island, 250, c.island, c.s3, -1);
     S2(E.orders, 420, c.s3, c.s4, -1); S2(E.never, 1150, c.never, c.s4);
     S2(E.leaf, 380, c.s4, c.s5, 1.2); S2(E.young2, 260, c.s5, c.s6, -1.4); S2(E.trick, 1190, c.trick, c.s6);
-    S2(E.dead, 620, c.thirty, c.s7);
+    S2(E.hid, 260, c.s6, c.s7, 1); S2(E.dead, 1160, c.thirty, c.s7);
     S2(E.brothers, 240, c.s7, c.stayed, 1.2); S2(E.family, 560, c.stayed, c.s8, -1);
-    S2(E.one, 420, c.s8, c.alone); S2(E.two, 560, c.two, c.alone); S2(E.alone, 620, c.alone, c.s9);
-    S2(E.kozuka, 240, c.s9, c.refused, -1.2); S2(E.found, 1130, c.s9 + .2, c.refused); S2(E.no, 620, c.refused, c.s10);
-    S2(E.major, 520, c.commander, c.s11); S2(E.major, 420, c.s11, c.s12); S2(E.books, 640, c.books, c.s12);
+    S2(E.young2, 300, c.s8, c.two, 1.2); S2(E.one, 1160, c.s8 + .1, c.two);
+    S2(E.kozuka, 240, c.two, c.alone, -1.2); S2(E.two, 1160, c.two, c.alone);
+    S2(E.alone, 620, c.alone, c.s9);
+    S2(E.young3, 250, c.s9, c.refused, 1.2); S2(E.found, 1160, c.s9 + .2, c.refused); S2(E.no, 620, c.refused, c.s10);
+    S2(E.obey, 420, c.s10, c.s11, -1); S2(E.major, 1150, c.commander, c.s11);
+    S2(E.tani, 420, c.s11, c.s12, 1); S2(E.books, 1150, c.books, c.s12);
     { const n = Math.round(29 * ss(c.s12 + .1, c.order, t)); E.years.innerHTML = `${n}<small style="font-size:64px">years after the war ended</small>`; show(E.years, 540, 420, win(t, c.s12, c.order), pop(t, c.s12)); }
     S2(E.ceremony, 300, c.order, c.s13, 1);
     if (t >= c.s13 && t < END - .25) show(E.full, 540, 300, win(t, c.s13, END, .2, .001), drift(c.s13), .5, 0, -1.2);
