@@ -1,0 +1,127 @@
+# Long-form documentary production, one channel per trigger file. Sealed output only (public repo).
+# No YouTube credentials, no upload, no schedule. production/longform/<key>/render.trigger holds "stills" or "render".
+name: longform-production
+on:
+  push:
+    branches: [claude/inspiring-feynman-i936oo]
+    paths: [production/longform/*/render.trigger]
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      all: ${{ steps.p.outputs.all }}
+      render: ${{ steps.p.outputs.render }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: p
+        run: |
+          B="${{ github.event.before }}"; git cat-file -e "$B^{commit}" 2>/dev/null || B=HEAD~1
+          A='[]'; R='[]'
+          for f in $(git diff --name-only --diff-filter=AM "$B" HEAD -- 'production/longform/*/render.trigger'); do
+            k=$(basename "$(dirname "$f")"); m=$(head -1 "$f" | cut -d' ' -f1)
+            A=$(jq -c --arg k "$k" '. + [$k]' <<<"$A"); [ "$m" = render ] && R=$(jq -c --arg k "$k" '. + [$k]' <<<"$R")
+          done
+          echo "all=$A" >> "$GITHUB_OUTPUT"; echo "render=$R" >> "$GITHUB_OUTPUT"
+          openssl rand -hex 32 > .lfpass   # per-run key for intermediates; lives only in the (private) Actions cache
+      - uses: actions/cache/save@v4
+        with: { path: .lfpass, key: "longform-pass-${{ github.run_id }}" }
+
+  prepare:
+    needs: plan
+    if: needs.plan.outputs.all != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { key: "${{ fromJson(needs.plan.outputs.all) }}" } }
+    env: { KEY: "${{ matrix.key }}", C: "production/longform/${{ matrix.key }}/.cache" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: .lfpass, key: "longform-pass-${{ github.run_id }}", fail-on-cache-miss: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - run: node production/longform/engine/tools/validate.mjs "$KEY"
+      - run: node production/longform/engine/tools/fetch-assets.mjs "$KEY"
+      - name: Narration (one explicit voice, fail closed)
+        run: |
+          if [ "$(python3 -c "import json;print(json.load(open('production/longform/$KEY/episode.json'))['voice']['engine'])")" = kokoro ]; then
+            pip install -q "kokoro>=0.9" soundfile numpy; else pip install -q edge-tts==7.2.8; fi
+          python3 production/longform/engine/tools/voice.py "$KEY"
+      - run: node production/longform/engine/tools/timeline.mjs "$KEY" && node production/longform/engine/tools/render.mjs "$KEY" thumbnail
+      - run: node production/longform/engine/tools/render.mjs "$KEY" stills all
+      - run: python3 production/longform/engine/tools/mix.py "$KEY"
+      - name: Seal preview
+        run: |
+          mkdir -p pre && cp -r "$C/out/stills" "$C/out/thumbnail.png" "$C/out/timeline.json" "$C/assets.resolved.json" pre/
+          bash production/longform/_shared/seal.sh pre sealed "$KEY-preview"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.key }}-preview", path: sealed, retention-days: 30 }
+      - name: Seal work files for the render jobs
+        run: |
+          mkdir -p w && tar -C production/longform/$KEY -cf w/cache.tar --exclude=out/stills .cache
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:.lfpass -in w/cache.tar -out w/cache.enc && rm w/cache.tar
+      - uses: actions/upload-artifact@v4
+        with: { name: "work-${{ matrix.key }}", path: w/cache.enc, retention-days: 2 }
+
+  frames:
+    needs: [plan, prepare]
+    if: always() && needs.plan.outputs.render != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        key: ${{ fromJson(needs.plan.outputs.render) }}
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env: { KEY: "${{ matrix.key }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: .lfpass, key: "longform-pass-${{ github.run_id }}", fail-on-cache-miss: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - uses: actions/download-artifact@v4
+        with: { name: "work-${{ matrix.key }}", path: w }
+      - run: openssl enc -d -aes-256-cbc -pbkdf2 -pass file:.lfpass -in w/cache.enc | tar -C "production/longform/$KEY" -xf -
+      - run: node production/longform/engine/tools/render.mjs "$KEY" chunk ${{ matrix.part }} 20
+      - run: |
+          mkdir -p c; for f in production/longform/$KEY/.cache/out/chunk-*.mp4; do [ -e "$f" ] && openssl enc -aes-256-cbc -pbkdf2 -pass file:.lfpass -in "$f" -out "c/$(basename $f).enc"; done; true
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.key }}-${{ matrix.part }}", path: c, retention-days: 2, if-no-files-found: ignore }
+
+  finish:
+    needs: [plan, prepare, frames]
+    if: always() && needs.plan.outputs.render != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { key: "${{ fromJson(needs.plan.outputs.render) }}" } }
+    env: { KEY: "${{ matrix.key }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: .lfpass, key: "longform-pass-${{ github.run_id }}", fail-on-cache-miss: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: { name: "work-${{ matrix.key }}", path: w }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-${{ matrix.key }}-*", path: c, merge-multiple: true }
+      - run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass file:.lfpass -in w/cache.enc | tar -C "production/longform/$KEY" -xf -
+          O=production/longform/$KEY/.cache/out
+          for f in c/*.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -pass file:.lfpass -in "$f" -out "$O/$(basename ${f%.enc})"; done
+          # refuse a film with a missing chunk
+          node -e 'const fs=require("fs"),o=process.argv[1];const n=fs.readdirSync(o).filter(f=>/^chunk-.*mp4$/.test(f)).length;if(n!==20){console.error("chunks "+n+"/20");process.exit(1)}' "$O"
+          bash production/longform/engine/tools/finish.sh "$KEY"
+      - run: |
+          O=production/longform/$KEY/.cache/out; rm -rf $O/stills $O/stem-sfx.wav
+          bash production/longform/_shared/seal.sh "$O" sealed "$KEY-film"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.key }}-film", path: sealed, retention-days: 90 }
