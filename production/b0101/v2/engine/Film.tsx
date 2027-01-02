@@ -211,7 +211,7 @@ const Shot: React.FC<{s: Any; t: number; frame: number}> = ({s, t, frame}) => {
     <AbsoluteFill style={{transform: s.t0 > 0 ? slide : 'none', overflow: 'hidden'}}>
       <AbsoluteFill style={cam(0.35)}><Bg b={s.bg} /></AbsoluteFill>
       {(s.layers as Any[]).map((l, i) => (
-        <AbsoluteFill key={i} style={cam(l.d ?? 1)}><Layer l={l} t={t} shot={s} frame={frame} /></AbsoluteFill>
+        <AbsoluteFill key={i} style={cam(l.d ?? (l.type === 'print' ? 0 : 1))}><Layer l={l} t={t} shot={s} frame={frame} /></AbsoluteFill>
       ))}
       {s.source ? <SourceLine frame={999} at={0} text={s.source} onDark top font={FONT.meta} /> : null}
     </AbsoluteFill>

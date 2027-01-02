@@ -1,0 +1,628 @@
+{
+ "images": {
+  "portrait": {
+   "file": "File:Hiroo Onoda young.jpg"
+  },
+  "brothers": {
+   "file": "File:Hiroo and shigeo onoda 1944.jpg"
+  },
+  "ceremony": {
+   "file": "File:Hirō Onoda surrender 1974.jpg"
+  },
+  "kozuka": {
+   "file": "File:Kozuka kinshichi.jpg"
+  },
+  "surrender": {
+   "file": "File:President Marcos and Hiroo Onoda.jpg"
+  },
+  "island": {
+   "file": "File:Lubang Group of Islands, 2023 (02).jpg"
+  },
+  "onoda": {
+   "file": "File:Hiroo Onoda young.jpg",
+   "cut": true
+  }
+ },
+ "shots": [
+  {
+   "from": "s1",
+   "bg": {
+    "type": "photo",
+    "img": "island",
+    "dim": 0.4,
+    "blur": 2
+   },
+   "source": "Lubang islands, 2023: Bahnfrend, CC BY-SA 4.0 · en.wikipedia.org/wiki/Hiroo_Onoda",
+   "layers": [
+    {
+     "type": "head",
+     "text": "STILL AT WAR",
+     "y": 7,
+     "size": 130,
+     "d": 0.6,
+     "enter": "none"
+    },
+    {
+     "type": "head",
+     "text": "IN 1974",
+     "y": 16,
+     "size": 190,
+     "bg": "#F2C230",
+     "color": "#141414",
+     "d": 0.6,
+     "enter": "none"
+    },
+    {
+     "type": "cutout",
+     "img": "onoda",
+     "x": 50,
+     "y": 100,
+     "h": 62,
+     "d": 1.25,
+     "enter": "none"
+    }
+   ]
+  },
+  {
+   "from": "s2",
+   "bg": {
+    "type": "photo",
+    "img": "island",
+    "dim": 0.4,
+    "blur": 2
+   },
+   "source": "Lubang islands, 2023: Bahnfrend, CC BY-SA 4.0 · en.wikipedia.org/wiki/Hiroo_Onoda",
+   "cam": [
+    [
+     50,
+     50,
+     1.0
+    ],
+    [
+     58,
+     46,
+     1.16
+    ]
+   ],
+   "layers": [
+    {
+     "type": "head",
+     "text": "1944",
+     "y": 6,
+     "size": 260,
+     "color": "#F2C230",
+     "d": 0.7
+    },
+    {
+     "type": "head",
+     "text": "LUBANG, PHILIPPINES",
+     "y": 21,
+     "size": 58,
+     "bg": "#C11314",
+     "d": 0.7
+    },
+    {
+     "type": "print",
+     "img": "brothers",
+     "x": 16,
+     "y": 29,
+     "w": 68,
+     "caption": "Hiroo Onoda and his brother, December 1944",
+     "rot": -2
+    }
+   ]
+  },
+  {
+   "from": "s3",
+   "bg": {
+    "type": "dark",
+    "color": "#1b1712"
+   },
+   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
+   "layers": [
+    {
+     "type": "doc",
+     "x": 7,
+     "y": 10,
+     "w": 86,
+     "kicker": "HIS ORDERS · 1944",
+     "title": "Under no circumstances surrender",
+     "lines": [
+      "or take his own life."
+     ],
+     "mark": 0,
+     "markAt": "s3:Never",
+     "size": 64,
+     "d": 0.8,
+     "rot": -1.5
+    },
+    {
+     "type": "cutout",
+     "img": "onoda",
+     "x": 70,
+     "y": 101,
+     "h": 50,
+     "d": 1.3,
+     "enter": "right"
+    }
+   ]
+  },
+  {
+   "from": "s4",
+   "bg": {
+    "type": "field",
+    "color": "#6b5a3a",
+    "dots": "tr"
+   },
+   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
+   "cam": [
+    [
+     50,
+     48,
+     1.04
+    ],
+    [
+     50,
+     52,
+     1.1
+    ]
+   ],
+   "layers": [
+    {
+     "type": "doc",
+     "x": 9,
+     "y": 9,
+     "w": 82,
+     "kicker": "LEAFLETS · FROM OCTOBER 1945",
+     "title": "The war is over",
+     "lines": [
+      "Dropped on the island",
+      "after Japan surrendered."
+     ],
+     "size": 96,
+     "d": 0.7,
+     "rot": 3
+    },
+    {
+     "type": "doc",
+     "x": 16,
+     "y": 40,
+     "w": 68,
+     "kicker": "A SECOND LEAFLET",
+     "title": "Come down",
+     "lines": [
+      "(Summary of the message,",
+      "not its wording.)"
+     ],
+     "size": 60,
+     "d": 1.15,
+     "rot": -5,
+     "in": "s4:leaflets"
+    },
+    {
+     "type": "cutout",
+     "img": "onoda",
+     "x": 24,
+     "y": 101,
+     "h": 36,
+     "d": 1.35,
+     "enter": "left"
+    }
+   ]
+  },
+  {
+   "from": "s5",
+   "bg": {
+    "type": "dark",
+    "color": "#1b1712"
+   },
+   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
+   "layers": [
+    {
+     "type": "head",
+     "text": "A TRICK?",
+     "y": 9,
+     "size": 200,
+     "color": "#F2C230",
+     "d": 0.6
+    },
+    {
+     "type": "doc",
+     "x": 12,
+     "y": 24,
+     "w": 76,
+     "kicker": "WHAT HE SAID LATER",
+     "title": "He concluded they were propaganda",
+     "lines": [
+      "One historian questions",
+      "that he did not know."
+     ],
+     "mark": 1,
+     "d": 0.9
+    },
+    {
+     "type": "cutout",
+     "img": "onoda",
+     "x": 50,
+     "y": 102,
+     "h": 40,
+     "d": 1.3
+    }
+   ]
+  },
+  {
+   "from": "s6",
+   "bg": {
+    "type": "photo",
+    "img": "island",
+    "dim": 0.4,
+    "blur": 2
+   },
+   "source": "Lubang islands, 2023: Bahnfrend, CC BY-SA 4.0 · en.wikipedia.org/wiki/Hiroo_Onoda",
+   "wipe": "up",
+   "layers": [
+    {
+     "type": "head",
+     "text": "HE KEPT RAIDING",
+     "y": 8,
+     "size": 96,
+     "d": 0.6
+    },
+    {
+     "type": "count",
+     "to": 30,
+     "y": 17,
+     "size": 430,
+     "color": "#E2373F",
+     "d": 0.8,
+     "in": "s6:thirty"
+    },
+    {
+     "type": "head",
+     "text": "DEATHS, BY SOME ACCOUNTS",
+     "y": 42,
+     "size": 54,
+     "bg": "#141414",
+     "d": 0.8,
+     "in": "s6:thirty"
+    },
+    {
+     "type": "dots",
+     "n": 30,
+     "hot": 30,
+     "cols": 10,
+     "x": 14,
+     "y": 51,
+     "w": 72,
+     "d": 1.0,
+     "in": "s6:thirty"
+    }
+   ]
+  },
+  {
+   "from": "s7",
+   "bg": {
+    "type": "field",
+    "color": "#3d4a52",
+    "dots": "tr"
+   },
+   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
+   "layers": [
+    {
+     "type": "doc",
+     "x": 8,
+     "y": 8,
+     "w": 56,
+     "kicker": "FEBRUARY 1952",
+     "title": "Family letters",
+     "lines": [
+      "and photographs,",
+      "dropped from the air."
+     ],
+     "size": 58,
+     "d": 0.8,
+     "rot": -4,
+     "in": "s7:letters"
+    },
+    {
+     "type": "print",
+     "img": "brothers",
+     "x": 42,
+     "y": 30,
+     "w": 52,
+     "caption": "A family photograph from 1944",
+     "rot": 5,
+     "in": "s7:photographs"
+    },
+    {
+     "type": "head",
+     "text": "HE STAYED",
+     "y": 60,
+     "size": 130,
+     "bg": "#F2C230",
+     "color": "#141414",
+     "d": 1.2,
+     "in": "s7:stayed"
+    }
+   ]
+  },
+  {
+   "from": "s8",
+   "bg": {
+    "type": "dark",
+    "color": "#1b1712"
+   },
+   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
+   "cam": [
+    [
+     46,
+     50,
+     1.02
+    ],
+    [
+     54,
+     50,
+     1.08
+    ]
+   ],
+   "layers": [
+    {
+     "type": "timeline",
+     "y": 9,
+     "h": 46,
+     "x": 12,
+     "w": 82,
+     "items": [
+      {
+       "year": "1950",
+       "label": "Akatsu surrenders",
+       "in": "s8:surrendered"
+      },
+      {
+       "year": "1954",
+       "label": "Shimada is killed",
+       "in": "s8:Two"
+      },
+      {
+       "year": "1972",
+       "label": "Kozuka is killed",
+       "in": "s8:killed"
+      },
+      {
+       "year": "ALONE",
+       "label": "Onoda, on Lubang",
+       "in": "s8:alone"
+      }
+     ],
+     "d": 0.8
+    },
+    {
+     "type": "print",
+     "img": "kozuka",
+     "x": 58,
+     "y": 50,
+     "w": 34,
+     "caption": "Kozuka",
+     "rot": 4,
+     "in": "s8:Two"
+    }
+   ]
+  },
+  {
+   "from": "s9",
+   "bg": {
+    "type": "photo",
+    "img": "island",
+    "dim": 0.4,
+    "blur": 2
+   },
+   "source": "Lubang islands, 2023: Bahnfrend, CC BY-SA 4.0 · en.wikipedia.org/wiki/Hiroo_Onoda",
+   "layers": [
+    {
+     "type": "head",
+     "text": "FEBRUARY 1974",
+     "y": 7,
+     "size": 104,
+     "d": 0.7
+    },
+    {
+     "type": "doc",
+     "x": 9,
+     "y": 16,
+     "w": 82,
+     "kicker": "20 FEBRUARY 1974",
+     "title": "A traveller named Norio Suzuki finds him",
+     "lines": [
+      "Onoda will not leave."
+     ],
+     "mark": 0,
+     "markAt": "s9:refused",
+     "d": 0.9,
+     "rot": 2
+    },
+    {
+     "type": "cutout",
+     "img": "onoda",
+     "x": 34,
+     "y": 101,
+     "h": 48,
+     "d": 1.3,
+     "enter": "left"
+    }
+   ]
+  },
+  {
+   "from": "s10",
+   "bg": {
+    "type": "dark",
+    "color": "#1b1712"
+   },
+   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
+   "layers": [
+    {
+     "type": "head",
+     "text": "ONLY ONE MAN",
+     "y": 8,
+     "size": 120,
+     "color": "#F2C230",
+     "d": 0.6
+    },
+    {
+     "type": "network",
+     "nodes": [
+      {
+       "id": "a",
+       "x": 25,
+       "y": 34,
+       "img": "portrait",
+       "label": "Onoda",
+       "r": 170
+      },
+      {
+       "id": "b",
+       "x": 75,
+       "y": 34,
+       "text": "MAJOR\nTANIGUCHI",
+       "label": "his commander",
+       "r": 170,
+       "size": 40
+      }
+     ],
+     "links": [
+      [
+       "b",
+       "a"
+      ]
+     ],
+     "d": 0.9
+    },
+    {
+     "type": "head",
+     "text": "ORDERS ONLY FROM HIM",
+     "y": 56,
+     "size": 62,
+     "bg": "#C11314",
+     "d": 1.0,
+     "in": "s10:commander"
+    }
+   ]
+  },
+  {
+   "from": "s11",
+   "bg": {
+    "type": "field",
+    "color": "#7a3b2e",
+    "dots": "tr"
+   },
+   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
+   "layers": [
+    {
+     "type": "head",
+     "text": "BY 1974",
+     "y": 9,
+     "size": 110,
+     "d": 0.6
+    },
+    {
+     "type": "doc",
+     "x": 10,
+     "y": 21,
+     "w": 80,
+     "kicker": "YOSHIMI TANIGUCHI",
+     "title": "Once a major. Now a bookseller.",
+     "lines": [
+      "The war was 29 years over."
+     ],
+     "mark": 0,
+     "markAt": "s11:books",
+     "size": 70,
+     "d": 1.0,
+     "rot": -2
+    }
+   ]
+  },
+  {
+   "from": "s12",
+   "bg": {
+    "type": "photo",
+    "img": "island",
+    "dim": 0.4,
+    "blur": 2
+   },
+   "source": "Lubang islands, 2023: Bahnfrend, CC BY-SA 4.0 · en.wikipedia.org/wiki/Hiroo_Onoda",
+   "layers": [
+    {
+     "type": "head",
+     "text": "9 MARCH 1974",
+     "y": 7,
+     "size": 110,
+     "d": 0.7
+    },
+    {
+     "type": "head",
+     "text": "THE ORDER IS GIVEN",
+     "y": 15,
+     "size": 60,
+     "bg": "#F2C230",
+     "color": "#141414",
+     "d": 0.7,
+     "in": "s12:order"
+    },
+    {
+     "type": "print",
+     "img": "surrender",
+     "x": 7,
+     "y": 23,
+     "w": 86,
+     "caption": "Onoda with President Marcos, March 1974",
+     "rot": -2
+    },
+    {
+     "type": "print",
+     "img": "ceremony",
+     "x": 22,
+     "y": 52,
+     "w": 56,
+     "caption": "The surrender ceremony, 1974",
+     "rot": 3,
+     "in": "s12:gave"
+    }
+   ]
+  },
+  {
+   "from": "s13",
+   "bg": {
+    "type": "dark",
+    "color": "#1b1712"
+   },
+   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
+   "layers": [
+    {
+     "type": "head",
+     "text": "29 YEARS",
+     "y": 8,
+     "size": 190,
+     "color": "#F2C230",
+     "d": 0.6
+    },
+    {
+     "type": "head",
+     "text": "ENDED BY A BOOKSELLER",
+     "y": 20,
+     "size": 60,
+     "bg": "#C11314",
+     "d": 0.6,
+     "in": "s13:bookseller"
+    },
+    {
+     "type": "cutout",
+     "img": "onoda",
+     "x": 50,
+     "y": 101,
+     "h": 58,
+     "d": 1.25
+    }
+   ]
+  }
+ ]
+}
