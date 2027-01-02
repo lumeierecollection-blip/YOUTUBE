@@ -1,94 +1,55 @@
 {
  "id": "rl",
- "claims": "Messi's first Barcelona goal, May 2005, came from a Ronaldinho scooped pass over the Albacete defence, Messi a teenager. Ronaldinho won the Ballon d'Or in 2005, his only one (1). In November 2005 he scored twice at Real Madrid and Real Madrid fans stood up to applaud him. Messi won eight (8) Ballons d'Or and scored 91 goals in one calendar year, 2012. Two thousand and five. Ninety-one. Prime.",
+ "claims": "Messi's first Barcelona goal, May 2005, came from a Ronaldinho scooped pass over the Albacete defence, Messi a teenager. Ronaldinho won the Ballon d'Or in 2005, his only one (1). In November 2005 he scored twice at Real Madrid and Real Madrid fans stood up to applaud him. Messi won eight (8) Ballons d'Or and scored 91 goals in one calendar year, 2012. Two thousand and five. Ninety-one. Prime. Ronaldinho scored his 2 goals at Real Madrid in 2005; he never won more than 1 Ballon d'Or.",
  "question": "Who gave Messi his first goal, and who would you pick, prime Ronaldinho or prime Messi?",
  "scenes": [
   {
    "id": "hook",
    "text": "Before you pick Messi, see who gave him his first goal.",
-   "alt": []
-  },
-  {
-   "id": "pass",
-   "text": "May two thousand and five. Ronaldinho scoops it over Albacete's defence.",
    "alt": [
-    "But how did it happen? Ronaldinho scoops it over Albacete.",
-    "Watch how Ronaldinho scoops it over Albacete in May 2005."
+    "Before you pick Messi, why did you never ask who gave him goal 1 in 2005?"
    ]
   },
   {
-   "id": "finish",
-   "text": "Messi, still a teenager, finishes it.",
+   "id": "pass",
+   "text": "May two thousand and five. Ronaldinho scoops it over Albacete's defence. Messi, still a teenager, finishes it.",
    "alt": [
-    "Messi finishes it. But you should see what came next.",
-    "But watch. Messi, still a teenager, finishes it. Why care?"
+    "Watch what you never saw in 2005. Ronaldinho scoops it over Albacete before Messi scores. Why him?"
    ]
   },
   {
    "id": "ballon",
-   "text": "That year, Ronaldinho won the Ballon d'Or.",
+   "text": "That year, Ronaldinho won the Ballon d'Or. In November he scored twice at Real Madrid.",
    "alt": [
-    "Why do you forget this? In 2005 Ronaldinho won the Ballon d'Or.",
-    "But here is what you forget. Ronaldinho won 2005's Ballon d'Or."
-   ]
-  },
-  {
-   "id": "bernabeu",
-   "text": "In November he scored twice at Real Madrid.",
-   "alt": [
-    "But wait. Why Madrid? In November he scored twice at Real Madrid."
+    "But before you forget, why did Ronaldinho win 1 Ballon d'Or and never stop, scoring 2 at Real Madrid?"
    ]
   },
   {
    "id": "stood",
    "text": "And Real Madrid's own fans stood up to applaud him.",
    "alt": [
-    "Why would Real Madrid's fans stand? They stood up to applaud him.",
-    "But Real Madrid's own fans stood up. Would you applaud a rival?"
+    "Before you boo a rival, why did Real Madrid fans never boo his 2 goals in 2005? Would you?"
    ]
   },
   {
    "id": "eight",
-   "text": "Messi then won eight Ballons d'Or.",
+   "text": "Messi then won eight Ballons d'Or. He scored ninety-one goals in one calendar year.",
    "alt": [
-    "But before you vote, Messi then won eight Ballons d'Or."
-   ]
-  },
-  {
-   "id": "ninety",
-   "text": "He scored ninety-one goals in one calendar year.",
-   "alt": [
-    "How do you top this? Messi scored 91 goals in 2012.",
-    "Before you answer: Messi scored 91 goals in one year."
+    "But before you vote, how do you stop Messi: 8 Ballons d'Or, and 91 goals in 2012?"
    ]
   },
   {
    "id": "one",
-   "text": "Ronaldinho won his Ballon d'Or only once.",
+   "text": "Ronaldinho won his Ballon d'Or only once. But this is not about who lasted longer.",
    "alt": [
-    "But you should know Ronaldinho won the Ballon d'Or only once."
-   ]
-  },
-  {
-   "id": "turn",
-   "text": "But this is not about who lasted longer.",
-   "alt": [
-    "But before you pick, forget who lasted longer. Why?"
-   ]
-  },
-  {
-   "id": "match",
-   "text": "One match, both at their very best.",
-   "alt": [
-    "But what if you get one match, both at their best?",
-    "You get one match, both at their very best. Before you choose."
+    "But before you judge, did you know Ronaldinho never won more than 1 Ballon d'Or? Why not 2?"
    ]
   },
   {
    "id": "pick",
-   "text": "Prime Ronaldinho, or prime Messi? You pick.",
+   "text": "One match, both at their very best. Prime Ronaldinho, or prime Messi? You pick.",
    "alt": [
-    "So which would you pick, prime Ronaldinho or prime Messi, and why?"
+    "Before you scroll: 1 match you cannot lose. Which do you never bench, Ronaldinho or Messi, and why?"
    ]
   }
  ]

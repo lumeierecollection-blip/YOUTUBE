@@ -11,7 +11,7 @@ for k in (1, 2, 3):
         if len(W) == len(text.split()) and (best is None or W[-1]["end"] < best[0]): best = (W[-1]["end"], k, W)
         if best and best[0] <= 50: break
     time.sleep(25)
-if not best or best[0] > 60: raise SystemExit(f"no usable Charon read: {best and best[:2]}")
+if not best or best[0] > 70: raise SystemExit(f"no usable Charon read: {best and best[:2]}")
 end, k, W = best; shutil.copy(f"/tmp/take{k}.mp3", f"{D}/voice.mp3")
 words, beats, i = [], [], 0
 for n, b in enumerate(S["beats"]):

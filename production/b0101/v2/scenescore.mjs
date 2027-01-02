@@ -12,7 +12,8 @@ const rows = [], beats = [];
 for (const s of S.scenes) {
   const ctx = { claims, payoff: `${s.text} ${s.gist || ""}`, central_question: S.question };
   const r = chooseHook([{ text: s.text }, ...(s.alt || []).map((text) => ({ text }))], ctx);
-  const was = r.options[0], best = r.options.slice(1).filter((o) => o.honest && o.score >= was.score + 6).sort((a, b) => b.score - a.score)[0];
+  for (const o of r.options) if (!o.honest) console.log("  rejected", s.id, o.text, "|", o.dishonest_reasons.join("; "));
+  const was = r.options[0], best = r.options.slice(1).filter((o) => o.honest && o.score > was.score).sort((a, b) => b.score - a.score)[0];
   const pick = best || was;
   beats.push({ id: s.id, text: pick.text });
   rows.push([s.id, was.score, pick.score, pick.text]);

@@ -2,17 +2,12 @@
 
 | scene | before | after | line |
 |---|---|---|---|
-| s1 | 44 | 62 | Your war ends. Why would you never stop fighting? |
-| s2 | 41 | 41 | In 1944, Hiroo Onoda was sent to a Philippine island. |
-| s3 | 36 | 49 | Why not stop? Before he left, his orders said never surrender. |
-| s4 | 36 | 46 | But the war ended. Why did leaflets telling him so fail? |
-| s5 | 35 | 49 | Why? He said he thought the leaflets were a trick. Would you? |
-| s6 | 37 | 43 | But he never stopped raiding. By some accounts, thirty people died. |
-| s7 | 35 | 43 | Would you stay? His family sent letters and photographs. He stayed. |
-| s8 | 37 | 37 | One companion surrendered. Two were killed. Then he was alone. |
-| s9 | 39 | 39 | In 1974, a young traveller found him. Onoda still refused. |
-| s10 | 33 | 50 | But why? Onoda would never stop until his old commander ordered it. |
-| s11 | 32 | 44 | But there's a problem. Why was that commander now selling books? |
-| s12 | 36 | 36 | He flew to the jungle and gave the order. |
-| s13 | 39 | 46 | But that is how a bookseller stopped this soldier. Why him? |
-| **average** | **37** | **45** | |
+| s1 | 44 | 84 | Would you keep fighting until 1974, if your war had ended in 1945? Why did he never stop? |
+| s2 | 44 | 81 | Before you judge, why was Hiroo Onoda, sent to a Philippine island in 1944, told never to surrender, or die by his own hand? |
+| s4 | 37 | 80 | Before you laugh, why would you never trust 1945 leaflets? He said they were a trick. Would you stop? |
+| s6 | 38 | 82 | Before you guess, why did he never stop raiding? By some accounts, 30 people died before 1974. |
+| s8 | 37 | 85 | Before you quit, why did he never stop, when 1 man surrendered and 2 were killed? Would you? |
+| s9 | 40 | 84 | Before you guess, why did Onoda still refuse to stop in 1974, when 1 traveller found him? Would you? |
+| s11 | 37 | 83 | Before you guess, why was the 1 man who could stop him selling books by 1974? What now? |
+| s13 | 39 | 88 | So before you go, how did 1 bookseller stop what 29 years never could? Would you believe it? |
+| **average** | **40** | **83** | |

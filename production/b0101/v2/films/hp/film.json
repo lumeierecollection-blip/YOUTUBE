@@ -113,7 +113,7 @@
    ]
   },
   {
-   "from": "s3",
+   "from": "s2:why",
    "bg": {
     "type": "dark",
     "color": "#1b1712"
@@ -131,7 +131,7 @@
       "or take his own life."
      ],
      "mark": 0,
-     "markAt": "s3:Never",
+     "markAt": "s2:surrender",
      "size": 64,
      "d": 0.8,
      "rot": -1.5
@@ -211,7 +211,7 @@
    ]
   },
   {
-   "from": "s5",
+   "from": "s4:He",
    "bg": {
     "type": "dark",
     "color": "#1b1712"
@@ -275,7 +275,7 @@
      "size": 430,
      "color": "#E2373F",
      "d": 0.8,
-     "in": "s6:thirty"
+     "in": "s6:30"
     },
     {
      "type": "head",
@@ -284,7 +284,7 @@
      "size": 54,
      "bg": "#141414",
      "d": 0.8,
-     "in": "s6:thirty"
+     "in": "s6:30"
     },
     {
      "type": "dots",
@@ -295,12 +295,12 @@
      "y": 51,
      "w": 72,
      "d": 1.0,
-     "in": "s6:thirty"
+     "in": "s6:30"
     }
    ]
   },
   {
-   "from": "s7",
+   "from": "s6:By",
    "bg": {
     "type": "field",
     "color": "#3d4a52",
@@ -322,7 +322,7 @@
      "size": 58,
      "d": 0.8,
      "rot": -4,
-     "in": "s7:letters"
+     "in": "s6:some"
     },
     {
      "type": "print",
@@ -332,7 +332,7 @@
      "w": 52,
      "caption": "A family photograph from 1944",
      "rot": 5,
-     "in": "s7:photographs"
+     "in": "s6:accounts"
     },
     {
      "type": "head",
@@ -342,7 +342,7 @@
      "bg": "#F2C230",
      "color": "#141414",
      "d": 1.2,
-     "in": "s7:stayed"
+     "in": "s6:died"
     }
    ]
   },
@@ -381,7 +381,7 @@
       {
        "year": "1954",
        "label": "Shimada is killed",
-       "in": "s8:Two"
+       "in": "s8:2"
       },
       {
        "year": "1972",
@@ -391,7 +391,7 @@
       {
        "year": "ALONE",
        "label": "Onoda, on Lubang",
-       "in": "s8:alone"
+       "in": "s8:Would"
       }
      ],
      "d": 0.8
@@ -404,7 +404,7 @@
      "w": 34,
      "caption": "Kozuka",
      "rot": 4,
-     "in": "s8:Two"
+     "in": "s8:2"
     }
    ]
   },
@@ -436,7 +436,7 @@
       "Onoda will not leave."
      ],
      "mark": 0,
-     "markAt": "s9:refused",
+     "markAt": "s9:refuse",
      "d": 0.9,
      "rot": 2
     },
@@ -452,7 +452,7 @@
    ]
   },
   {
-   "from": "s10",
+   "from": "s9:when",
    "bg": {
     "type": "dark",
     "color": "#1b1712"
@@ -503,7 +503,7 @@
      "size": 62,
      "bg": "#C11314",
      "d": 1.0,
-     "in": "s10:commander"
+     "in": "s9:found"
     }
    ]
   },
@@ -542,7 +542,7 @@
    ]
   },
   {
-   "from": "s12",
+   "from": "s11:What",
    "bg": {
     "type": "photo",
     "img": "island",
@@ -566,7 +566,7 @@
      "bg": "#F2C230",
      "color": "#141414",
      "d": 0.7,
-     "in": "s12:order"
+     "in": "s11:What"
     },
     {
      "type": "print",
@@ -585,7 +585,7 @@
      "w": 56,
      "caption": "The surrender ceremony, 1974",
      "rot": 3,
-     "in": "s12:gave"
+     "in": "s11:now"
     }
    ]
   },

@@ -140,7 +140,7 @@
    ]
   },
   {
-   "from": "finish",
+   "from": "pass:before",
    "bg": {
     "type": "field",
     "color": "#2B6A99",
@@ -229,7 +229,7 @@
      "size": 380,
      "y": 28,
      "d": 0.8,
-     "in": "ballon:won"
+     "in": "ballon:win"
     },
     {
      "type": "cutout",
@@ -242,7 +242,7 @@
    ]
   },
   {
-   "from": "bernabeu",
+   "from": "ballon:never",
    "bg": {
     "type": "photo",
     "img": "bernabeu",
@@ -289,7 +289,7 @@
       }
      ],
      "d": 0.85,
-     "in": "bernabeu:scored"
+     "in": "ballon:scoring"
     },
     {
      "type": "head",
@@ -298,7 +298,7 @@
      "size": 70,
      "bg": "#E2373F",
      "d": 1.0,
-     "in": "bernabeu:twice"
+     "in": "ballon:2"
     },
     {
      "type": "cutout",
@@ -396,7 +396,7 @@
      "color": "#fff",
      "dur": 1.2,
      "d": 0.7,
-     "in": "eight:won"
+     "in": "eight:8"
     },
     {
      "type": "head",
@@ -413,7 +413,7 @@
      "size": 118,
      "y": 45,
      "d": 0.95,
-     "in": "eight:eight"
+     "in": "eight:8"
     },
     {
      "type": "cutout",
@@ -426,7 +426,7 @@
    ]
   },
   {
-   "from": "ninety",
+   "from": "eight:and",
    "bg": {
     "type": "dark"
    },
@@ -551,7 +551,7 @@
    ]
   },
   {
-   "from": "turn",
+   "from": "one:Why",
    "bg": {
     "type": "dark"
    },
@@ -571,7 +571,7 @@
    "layers": [
     {
      "type": "head",
-     "text": "NOT WHO LASTED LONGER",
+     "text": "WHY NOT TWO?",
      "y": 8,
      "size": 72,
      "bg": "#E2373F",
@@ -624,7 +624,7 @@
    ]
   },
   {
-   "from": "match",
+   "from": "pick",
    "bg": {
     "type": "photo",
     "img": "campnou",
@@ -660,7 +660,7 @@
      "bg": "#FFF200",
      "color": "#141414",
      "d": 0.6,
-     "in": "match:both"
+     "in": "pick:match"
     },
     {
      "type": "cutout",
@@ -683,7 +683,7 @@
    ]
   },
   {
-   "from": "pick",
+   "from": "pick:Which",
    "bg": {
     "type": "field",
     "color": "#141414",
@@ -755,7 +755,7 @@
      "bg": "#FFF200",
      "color": "#141414",
      "d": 1.35,
-     "in": "pick:You"
+     "in": "pick:and"
     }
    ]
   }

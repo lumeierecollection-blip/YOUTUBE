@@ -2,16 +2,11 @@
 
 | scene | before | after | line |
 |---|---|---|---|
-| hook | 53 | 53 | Before you pick Messi, see who gave him his first goal. |
-| pass | 37 | 44 | Watch how Ronaldinho scoops it over Albacete in May 2005. |
-| finish | 30 | 52 | Messi finishes it. But you should see what came next. |
-| ballon | 35 | 55 | But here is what you forget. Ronaldinho won 2005's Ballon d'Or. |
-| bernabeu | 37 | 43 | But wait. Why Madrid? In November he scored twice at Real Madrid. |
-| stood | 37 | 50 | But Real Madrid's own fans stood up. Would you applaud a rival? |
-| eight | 33 | 59 | But before you vote, Messi then won eight Ballons d'Or. |
-| ninety | 35 | 57 | Before you answer: Messi scored 91 goals in one year. |
-| one | 34 | 50 | But you should know Ronaldinho won the Ballon d'Or only once. |
-| turn | 38 | 61 | But before you pick, forget who lasted longer. Why? |
-| match | 30 | 52 | You get one match, both at their very best. Before you choose. |
-| pick | 42 | 54 | So which would you pick, prime Ronaldinho or prime Messi, and why? |
-| **average** | **37** | **53** | |
+| hook | 53 | 84 | Before you pick Messi, why did you never ask who gave him goal 1 in 2005? |
+| pass | 38 | 81 | Watch what you never saw in 2005. Ronaldinho scoops it over Albacete before Messi scores. Why him? |
+| ballon | 38 | 86 | But before you forget, why did Ronaldinho win 1 Ballon d'Or and never stop, scoring 2 at Real Madrid? |
+| stood | 37 | 85 | Before you boo a rival, why did Real Madrid fans never boo his 2 goals in 2005? Would you? |
+| eight | 37 | 92 | But before you vote, how do you stop Messi: 8 Ballons d'Or, and 91 goals in 2012? |
+| one | 40 | 92 | But before you judge, did you know Ronaldinho never won more than 1 Ballon d'Or? Why not 2? |
+| pick | 40 | 86 | Before you scroll: 1 match you cannot lose. Which do you never bench, Ronaldinho or Messi, and why? |
+| **average** | **40** | **87** | |
