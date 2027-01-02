@@ -49,7 +49,7 @@ jobs:
       - name: Narration (one explicit voice, fail closed)
         run: |
           if [ "$(python3 -c "import json;print(json.load(open('production/longform/$KEY/episode.json'))['voice']['engine'])")" = kokoro ]; then
-            pip install -q "kokoro>=0.9" soundfile numpy; else pip install -q edge-tts==7.2.8; fi
+            pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro==0.9.4" soundfile numpy; else pip install -q edge-tts==7.2.8; fi
           python3 production/longform/engine/tools/voice.py "$KEY"
       - run: node production/longform/engine/tools/timeline.mjs "$KEY" && node production/longform/engine/tools/render.mjs "$KEY" thumbnail
       - run: node production/longform/engine/tools/render.mjs "$KEY" stills all
