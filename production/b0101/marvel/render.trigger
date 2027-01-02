@@ -1,1 +1,1 @@
-{"stage":"stills"}
+{"stage":"stills","take":2}
