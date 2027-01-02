@@ -28,6 +28,6 @@ for k, a in C["photos"].items():
     cred[k] = f"{v('Artist') or a.get('by', '')}, {v('LicenseShortName')}"
     prov.append({"asset": k, "shows": a["shows"], "source_url": ii["descriptionurl"], "creator": v("Artist"), "licence": v("LicenseShortName"), "licence_url": v("LicenseUrl"), "date": v("DateTimeOriginal"), "retrieved_at": NOW, "changes": a["changes"], "sha256_original": hashlib.sha256(data).hexdigest(), "restrictions": "attribution required; adaptations of BY-SA files keep BY-SA"}); time.sleep(5)
 ph = lambda *k: "Photo: " + "; ".join(dict.fromkeys(cred[x] for x in k)) + ", Wikimedia Commons"
-credits = {"messi": ph("messi"), "ronaldinho": ph("ronaldinho"), "both": ph("messi", "ronaldinho"), "data": "Pitch lines are drawings, not tracking data. " + ph("crowd").replace("Photo", "Crowd")}
+credits = {"messi": ph("messi"), "ronaldinho": ph("ronaldinho"), "both": ph("messi", "ronaldinho"), "data": "Pitch lines are drawings, not tracking data. The crowd is from another match. " + ph("crowd").replace("Photo", "Crowd")}
 (film / "football.json").write_text(json.dumps({"credits": credits}, ensure_ascii=False))
 (rec / "provenance.json").write_text(json.dumps(prov, indent=1, ensure_ascii=False)); print("assets ok")
