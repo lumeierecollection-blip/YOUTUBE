@@ -6,10 +6,11 @@ site = pathlib.Path(sys.argv[1]); nm = pathlib.Path(sys.argv[2]); a = site / "a"
 S = requests.Session(); S.headers["User-Agent"] = "documentary-asset-fetch/1.0"
 def get(u):
     for i in range(5):
-        r = S.get(u, timeout=90)
+        try: r = S.get(u, timeout=90)
+        except requests.exceptions.RequestException as e: print("retry", i, e, flush=True); time.sleep(5 * (i + 1)); continue
         if r.status_code == 200: return r
         time.sleep(3 * (i + 1))
-    raise SystemExit(f"failed {u} {r.status_code}")
+    raise SystemExit(f"failed {u}")
 EOX = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg"
 DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 def tl(lon, lat, z): n = 2 ** z; return int((lon + 180) / 360 * n), int((1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * n)
