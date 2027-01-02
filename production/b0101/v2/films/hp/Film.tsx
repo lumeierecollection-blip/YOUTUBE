@@ -126,7 +126,7 @@ const Layer: React.FC<{cam: {x: number; y: number; z: number; r?: number}; d: nu
 const Cold: React.FC<{t: number}> = ({t}) => {
   const ended = at('s1:ended'), still = at('s1:still');
   const cam = {x: 0, y: mix(0, 40, ease(t / 3.9)), z: mix(1, 1.16, ease(t / 3.9))};
-  const year = Math.round(mix(1945, 1974, ease((t - at('s1:Why')) / (still - at('s1:Why') + 0.5))));
+  const year = Math.round(mix(1945, 1974, ease((t - at('s1:Why') + 0.45) / (still - at('s1:Why') + 0.45))));
   return (
     <AbsoluteFill>
       <Layer cam={cam} d={0.25}>
@@ -166,7 +166,7 @@ const MapSheet: React.FC<{t: number; k: number; draw: number; back?: boolean}> =
         <circle cx={b[0]} cy={b[1]} r={46} fill="none" stroke={C.red} strokeWidth={8} opacity={cl(draw * 4 - 3)} />
         <circle cx={b[0]} cy={b[1]} r={12} fill={C.red} opacity={cl(draw * 4 - 3)} />
         {back ? <circle cx={(1 - draw) * (1 - draw) * a[0] + 2 * (1 - draw) * draw * ((a[0] + b[0]) / 2 + 150) + draw * draw * b[0]} cy={(1 - draw) * (1 - draw) * a[1] + 2 * (1 - draw) * draw * ((a[1] + b[1]) / 2 - 60) + draw * draw * b[1]} r={24} fill={C.ink} stroke={C.paper} strokeWidth={7} /> : null}
-        <text x={b[0] - 60} y={b[1] + 20} textAnchor="end" fontFamily={VOX_FONT.serif} fontWeight={900} fontSize={68} fill={C.ink} opacity={cl(draw * 4 - 3)}>LUBANG</text>
+        <text x={b[0] - 60} y={b[1] + 20} textAnchor="end" fontFamily={VOX_FONT.serif} fontWeight={900} fontSize={68} fill={C.ink} opacity={back ? 0 : cl(draw * 4 - 3)}>LUBANG</text>
         <text x={a[0] - 20} y={a[1] - 30} textAnchor="end" fontFamily={FONT.mono} fontSize={40} fill={C.ink}>JAPAN</text>
       </svg>
     </Sheet>
@@ -266,8 +266,9 @@ const Raids: React.FC<{t: number}> = ({t}) => {
   return (
     <AbsoluteFill>
       <Layer cam={cam} d={0.25}><Table lamp="60% 55%" /></Layer>
+      <Layer cam={cam} d={0.4}><Print t={t} img="amsmap" x={-60} y={1150} w={1200} rot={-3} tone="sepia(.65) contrast(1.35) brightness(.75) saturate(1.5)" cap="Lubang · U.S. Army Map Service" /></Layer>
       <Layer cam={cam} d={0.65}>
-        <Sheet t={t} seed="tal" x={90} y={330} w={900} h={1060} rot={2}>
+        <Sheet t={t} seed="tal" x={90} y={320} w={900} h={920} rot={2}>
           <div style={{textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 92, marginTop: 55}}>THE RAIDS</div>
           <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 34, marginTop: 8}}>killed, by some accounts</div>
           <svg width="900" height="560" style={abs({left: 0, top: 260})}>
@@ -278,10 +279,9 @@ const Raids: React.FC<{t: number}> = ({t}) => {
                 : <path key={i} d={`M${gx - 28},${gy + 115} L${gx + 168},${gy + 32}`} stroke={C.red} strokeWidth={14} strokeLinecap="round" />;
             })}
           </svg>
-          <div style={{position: 'absolute', left: 0, top: 685, width: 900, textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 300, color: C.red}}>{n > 0 ? n : ''}</div>
+          <div style={{position: 'absolute', left: 0, top: 650, width: 900, textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 210, color: C.red}}>{n > 0 ? n : ''}</div>
         </Sheet>
       </Layer>
-      <Layer cam={cam} d={1.15}><Cut img="portrait" x={230 - (1 - out((t - s) / 0.4)) * 600} bottom={1900} h={600} /></Layer>
     </AbsoluteFill>
   );
 };
@@ -337,7 +337,7 @@ const Found: React.FC<{t: number}> = ({t}) => {
   return (
     <AbsoluteFill>
       <Layer cam={cam} d={0.2}><Table tone="#17170F" /></Layer>
-      <Layer cam={cam} d={0.4}><Print t={t} img="amsmap" x={-40} y={340} w={1180} rot={-2} tone="sepia(.65) contrast(1.35) brightness(.8) saturate(1.5)" cap="Lubang · U.S. Army Map Service" /></Layer>
+      <Layer cam={cam} d={0.4}><Print t={t} img="island" x={-40} y={300} w={1160} rot={-2} tone="grayscale(.6) sepia(.5) brightness(.85) contrast(1.15)" cap="Lubang, photographed 2023" /></Layer>
       <Layer cam={cam} d={0.75}><Cut img="portrait" x={330} bottom={1930} h={1000} /></Layer>
       <Layer cam={cam} d={1.1}>
         <div style={abs({left: 0, top: 0, transform: `translateX(${(1 - note) * 800}px)`})}>
@@ -349,7 +349,7 @@ const Found: React.FC<{t: number}> = ({t}) => {
           <Pencil d={loop(780, 478, 150, 45)} p={(t - found) / 0.4} w={9} />
         </div>
         <Stamp t={t} s={at('s9:wouldnt')} x={730} y={1000} size={90}>STAYS</Stamp>
-        {t > ono - 0.05 && t < need ? <Label x={330} y={800} size={40}>ONODA</Label> : null}
+        {t > ono - 0.05 && t < need ? <Label x={330} y={830} size={32}>Onoda, photo of 1944-45</Label> : null}
         {t > need - 0.15 ? (
           <div style={abs({left: 0, top: 0, transform: `translateY(${(1 - form) * 900}px)`})}>
             <Sheet t={t} seed="frm" x={430} y={1080} w={600} h={330} rot={-3}>
@@ -411,7 +411,7 @@ const Order: React.FC<{t: number}> = ({t}) => {
       </AbsoluteFill>
     );
   }
-  const u = pop((t - his) / 0.45), v = pop((t - twenty + 0.1) / 0.45);
+  const u = pop((t - his) / 0.45), v = pop((t - twenty + 0.25) / 0.35);
   return (
     <AbsoluteFill>
       <Layer cam={cam2} d={0.3}><Table lamp="50% 40%" /></Layer>
@@ -426,7 +426,7 @@ const Order: React.FC<{t: number}> = ({t}) => {
             <Print t={t} img="portrait" x={40} y={330} w={470} rot={-4} cap="1944-45" />
             <Print t={t} img="later" x={560} y={360} w={480} rot={4} cap="Los Angeles, 1975" tone="contrast(1.08) sepia(.15)" />
             <Sheet t={t} seed="29" x={130} y={1030} w={820} h={420} rot={-1.5}>
-              <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 240, color: C.red, marginTop: 6, lineHeight: 1.1}}>{Math.round(29 * out((t - twenty) / 0.7))}</div>
+              <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 240, color: C.red, marginTop: 6, lineHeight: 1.1}}>{Math.round(mix(1, 29, out((t - twenty - 0.15) / 0.6)))}</div>
               <div style={{textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 74, letterSpacing: 6}}>YEARS LATE</div>
             </Sheet>
             <Pencil d={loop(540, 1160, 230, 130)} p={(t - late) / 0.5} />
@@ -486,7 +486,7 @@ const Captions: React.FC<{t: number}> = ({t}) => {
 
 /** torn paper drawn across the lens between scenes; it fully covers the frame on the cut */
 const Wipe: React.FC<{t: number; cut: number; dir: number}> = ({t, cut, dir}) => {
-  const p = (t - (cut - 0.16)) / 0.32;
+  const p = (t - (cut - 0.13)) / 0.26;
   if (p <= 0 || p >= 1) return null;
   return (
     <div style={abs({left: mix(1180, -1640, p) * (dir > 0 ? 1 : -1) + (dir > 0 ? 0 : -460), top: -60, width: 1540, height: 2040, transform: `rotate(${dir * 3}deg)`, filter: 'drop-shadow(0 0 40px rgba(0,0,0,.7))'})}>
@@ -505,7 +505,7 @@ export const Film: React.FC = () => {
     <AbsoluteFill style={{background: C.wood, overflow: 'hidden'}}>
       <Scene t={t} />
       <Ruler t={t} />
-      {STARTS.slice(1).map((c, k) => <Wipe key={k} t={t} cut={c} dir={k % 2 ? -1 : 1} />)}
+      {[1, 4, 7].map((k, j) => <Wipe key={k} t={t} cut={STARTS[k]} dir={j % 2 ? -1 : 1} />)}
       <svg width="1080" height="1920" style={abs({left: 0, top: 0, opacity: 0.16, mixBlendMode: 'overlay', pointerEvents: 'none'})}>
         <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed={Math.floor(t * 12) % 9} /></filter>
         <rect width="1080" height="1920" filter="url(#g)" />
