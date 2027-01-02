@@ -42,6 +42,10 @@ for k, prefix in PICK.items():
     ext = ".png" if hit["url"].lower().endswith(".png") else ".jpg"
     assets.append({"id": k, "type": "photo", "url": hit["url"], "page_url": hit["page_url"], "licence": hit["licence"], "author": author,
                    "credit": credit, "file": f"img/{k}{ext}", "title": hit["title"], "description": hit["desc"], "date": hit["date"]})
+# Wikimedia refuses bulk downloads from CI runners, so downscaled copies are committed; url stays for provenance.
+for a in assets:
+    if os.path.exists(f"{H}/local/{a['file']}"):
+        a["local"] = "local/" + a["file"]
 A = "../../../platform/longform/v2/audio"
 for i, (fn, title, page) in enumerate([
     ("MUSIC_DOC_WINTER", "Winter Reflections", "https://commons.wikimedia.org/wiki/File:Winter_Reflections_(ISRC_USUAN1100580).mp3"),
