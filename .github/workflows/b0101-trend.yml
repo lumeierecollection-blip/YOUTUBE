@@ -1,0 +1,19 @@
+# trend-research skill: real YouTube numbers per channel niche. Public data, API key only.
+name: b0101-trend
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: [production/b0101/shared/trend/queries.json]
+permissions: { contents: read }
+jobs:
+  trend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node production/b0101/shared/trend/trend.mjs
+        env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: trends, path: out, retention-days: 14 }
