@@ -1,0 +1,1731 @@
+{
+ "channel": "ai-tested",
+ "title": "Who Is Paying Whom? The Money Loop Behind the AI Boom",
+ "description": "Chip makers and cloud companies are investing in the AI labs that buy from them. The deals, in the companies' own words, and what they do and do not prove.",
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 0.97
+ },
+ "theme": {
+  "bg": "#07090B",
+  "panel": "#11161B",
+  "ink": "#E8EEF2",
+  "dim": "#7E8B96",
+  "green": "#3DDC84",
+  "amber": "#FFB020",
+  "blue": "#4DA3FF",
+  "red": "#FF5A52",
+  "line": "#25303A",
+  "fonts": [
+   {
+    "family": "AT",
+    "asset": "f-400",
+    "weight": "400"
+   },
+   {
+    "family": "AT",
+    "asset": "f-500",
+    "weight": "500"
+   },
+   {
+    "family": "AT",
+    "asset": "f-700",
+    "weight": "700"
+   },
+   {
+    "family": "ATMono",
+    "asset": "f-mono",
+    "weight": "500"
+   }
+  ]
+ },
+ "music": {
+  "cues": [
+   {
+    "asset": "bed-a",
+    "from_scene": "s01",
+    "gain_db": -24
+   },
+   {
+    "asset": "bed-b",
+    "from_scene": "s11",
+    "gain_db": -24
+   },
+   {
+    "asset": "bed-a",
+    "from_scene": "s30",
+    "gain_db": -24
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "chapter": "Cold open",
+   "component": "Big",
+   "narration": "In September 2025, one company said it intended to invest up to one hundred billion dollars in one of its own biggest customers.",
+   "claims": [
+    "loi"
+   ],
+   "sources": [
+    "nv-loi"
+   ],
+   "visual_objective": "The number alone, then what it was for.",
+   "props": {
+    "value": "$100B",
+    "caption": "from a chip maker, into a company that buys its chips",
+    "tag": "22 September 2025",
+    "after": ""
+   },
+   "assets": [],
+   "transition": {
+    "type": "cut"
+   },
+   "cues": {
+    "after": "customers"
+   }
+  },
+  {
+   "id": "s02",
+   "chapter": "Cold open",
+   "component": "Big",
+   "narration": "Five months later, that company's chief executive said it had never been a commitment.",
+   "claims": [
+    "never"
+   ],
+   "sources": [
+    "huang-feb",
+    "huang-mar"
+   ],
+   "visual_objective": "The same number, struck through.",
+   "props": {
+    "value": "$100B",
+    "caption": "“never a commitment”",
+    "tag": "February 2026",
+    "after": "",
+    "strike": true
+   },
+   "assets": [],
+   "transition": {
+    "type": "cut"
+   },
+   "cues": {
+    "strike": "never been"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.55,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "chapter": "Cold open",
+   "component": "Title",
+   "narration": "The money behind artificial intelligence often travels in a loop. A supplier invests in a customer. The customer buys from the supplier. This is a map of that loop, drawn only from what the companies themselves have published, and what it does and does not prove.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "Title over the finished loop, faint.",
+   "props": {
+    "title": "Who Is Paying Whom?",
+    "sub": "The money loop behind the AI boom"
+   },
+   "assets": [],
+   "transition": {
+    "type": "dip"
+   },
+   "cues": {}
+  },
+  {
+   "id": "s04",
+   "chapter": "The idea",
+   "component": "Steps",
+   "narration": "Here is the idea in its simplest form. Imagine a company that makes ovens. A bakery cannot afford one, so the oven maker invests in the bakery. The bakery uses the money to buy ovens. The oven maker books a sale, and also owns part of a customer. If people want the bread, everyone is fine. If they do not, the oven maker loses twice: the investment, and the future orders.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "A plain three-step loop, labelled as an illustration.",
+   "props": {
+    "kicker": "AN ILLUSTRATION, NOT A REAL COMPANY",
+    "steps": [
+     "Oven maker invests in the bakery",
+     "Bakery buys ovens with the money",
+     "Oven maker books a sale"
+    ],
+    "risk": "No demand for bread: lose the investment and the orders"
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "s0": "invests in the bakery",
+    "s1": "uses the money",
+    "s2": "books a sale",
+    "risk": "lose"
+   }
+  },
+  {
+   "id": "s05",
+   "chapter": "Chips",
+   "component": "Chapter",
+   "narration": "Start with the chips.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "Chapter card.",
+   "props": {
+    "n": "1",
+    "title": "Chips",
+    "sub": "September 2025 to March 2026"
+   },
+   "assets": [],
+   "transition": {
+    "type": "dip"
+   },
+   "cues": {},
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.0,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "chapter": "Chips",
+   "component": "Quote",
+   "narration": "On the twenty second of September, 2025, Nvidia and OpenAI announced a letter of intent. OpenAI would deploy at least ten gigawatts of Nvidia systems. And, in their words, Nvidia intends to invest up to one hundred billion dollars in OpenAI progressively as each gigawatt is deployed. Read the verbs. Intends. Up to. Progressively.",
+   "claims": [
+    "loi"
+   ],
+   "sources": [
+    "nv-loi"
+   ],
+   "visual_objective": "The sentence, with the three hedges marked one by one.",
+   "props": {
+    "quote": "NVIDIA intends to invest up to $100 billion in OpenAI progressively as each gigawatt is deployed.",
+    "who": "Joint announcement, published by OpenAI",
+    "date": "22 September 2025",
+    "marks": [
+     "intends",
+     "up to",
+     "progressively"
+    ]
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "m0": "Intends",
+    "m1": "Up to",
+    "m2": "Progressively"
+   }
+  },
+  {
+   "id": "s07",
+   "chapter": "Chips",
+   "component": "Flow",
+   "narration": "On a map, that is two arrows. Money pointing one way, orders pointing back.",
+   "claims": [
+    "loi"
+   ],
+   "sources": [
+    "nv-loi"
+   ],
+   "visual_objective": "First two arrows.",
+   "props": {
+    "title": "Nvidia and OpenAI",
+    "old": [],
+    "new": [
+     [
+      "Nvidia",
+      "OpenAI",
+      "inv",
+      "$30B (was “up to $100B”)",
+      "e0"
+     ],
+     [
+      "OpenAI",
+      "Nvidia",
+      "buy",
+      "10 GW of systems",
+      "e1"
+     ]
+    ],
+    "focus": null
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "e0": "Money pointing",
+    "e1": "orders pointing"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.3,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "chapter": "Chips",
+   "component": "Compare",
+   "narration": "The hundred billion did not happen. In February 2026 Jensen Huang, then Nvidia's chief executive, said it was never a commitment. In March he said an investment that size was probably not in the cards. What did happen: on the twenty seventh of February, OpenAI announced a funding round that included thirty billion dollars from Nvidia.",
+   "claims": [
+    "never",
+    "thirty"
+   ],
+   "sources": [
+    "huang-feb",
+    "huang-mar",
+    "round"
+   ],
+   "visual_objective": "Pledge against what was announced.",
+   "props": {
+    "title": "Nvidia into OpenAI",
+    "left": {
+     "label": "Letter of intent, Sept 2025",
+     "value": 100,
+     "text": "up to $100B"
+    },
+    "right": {
+     "label": "Funding round, Feb 2026",
+     "value": 30,
+     "text": "$30B"
+    },
+    "note": "Then chief executive Jensen Huang, March 2026: $100B “probably not in the cards”"
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "right": "What did happen",
+    "note": "probably not"
+   }
+  },
+  {
+   "id": "s09",
+   "chapter": "Chips",
+   "component": "Quote",
+   "narration": "Two weeks after the Nvidia announcement came a loop that runs the other way. On the sixth of October, OpenAI agreed to deploy six gigawatts of chips from AMD, Nvidia's rival. And AMD issued OpenAI a warrant: the right to acquire up to one hundred and sixty million AMD shares, unlocked in stages as the purchases grow. Here the supplier is not buying into the customer. The supplier is offering the customer part of itself.",
+   "claims": [
+    "amd"
+   ],
+   "sources": [
+    "amd"
+   ],
+   "visual_objective": "The warrant sentence.",
+   "props": {
+    "quote": "AMD has issued OpenAI a warrant for up to 160 million shares of AMD common stock, structured to vest as specific milestones are achieved.",
+    "who": "AMD and OpenAI announcement, published by OpenAI",
+    "date": "6 October 2025",
+    "marks": [
+     "warrant",
+     "up to 160 million shares",
+     "milestones"
+    ]
+   },
+   "assets": [],
+   "transition": {
+    "type": "push-left"
+   },
+   "cues": {
+    "m0": "issued OpenAI a warrant",
+    "m1": "up to one hundred",
+    "m2": "unlocked in stages"
+   }
+  },
+  {
+   "id": "s10",
+   "chapter": "Chips",
+   "component": "Flow",
+   "narration": "So AMD gets an order book, and OpenAI gets a possible stake in its supplier.",
+   "claims": [
+    "amd"
+   ],
+   "sources": [
+    "amd"
+   ],
+   "visual_objective": "Add AMD, shares flowing toward the customer.",
+   "props": {
+    "title": "The loop can run backwards",
+    "old": [
+     [
+      "Nvidia",
+      "OpenAI",
+      "inv",
+      "$30B (was “up to $100B”)"
+     ],
+     [
+      "OpenAI",
+      "Nvidia",
+      "buy",
+      "10 GW of systems"
+     ]
+    ],
+    "new": [
+     [
+      "OpenAI",
+      "AMD",
+      "buy",
+      "6 GW of GPUs",
+      "e0"
+     ],
+     [
+      "AMD",
+      "OpenAI",
+      "share",
+      "warrant: 160M shares",
+      "e1"
+     ]
+    ],
+    "focus": null
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "e0": "order book",
+    "e1": "possible stake"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.3,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "chapter": "Cloud",
+   "component": "Chapter",
+   "narration": "Now the cloud companies, which rent out the computers.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "Chapter card.",
+   "props": {
+    "n": "2",
+    "title": "Cloud",
+    "sub": "Where the computing is rented"
+   },
+   "assets": [],
+   "transition": {
+    "type": "dip"
+   },
+   "cues": {},
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.0,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "chapter": "Cloud",
+   "component": "Quote",
+   "narration": "Microsoft is the oldest of these loops. When OpenAI restructured in October 2025, Microsoft's stake was valued at about one hundred and thirty five billion dollars, roughly twenty seven percent of the company. In the same announcement, OpenAI contracted to buy an additional two hundred and fifty billion dollars of Microsoft's Azure services.",
+   "claims": [
+    "msft"
+   ],
+   "sources": [
+    "msft"
+   ],
+   "visual_objective": "Stake and purchase in one announcement.",
+   "props": {
+    "quote": "OpenAI has contracted to purchase an incremental $250B of Azure services.",
+    "who": "OpenAI on its partnership with Microsoft",
+    "date": "28 October 2025",
+    "marks": [
+     "contracted",
+     "$250B of Azure"
+    ],
+    "side": "Microsoft stake: about $135B, roughly 27%"
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "side": "was valued",
+    "m0": "contracted to buy",
+    "m1": "two hundred and fifty"
+   }
+  },
+  {
+   "id": "s13",
+   "chapter": "Cloud",
+   "component": "Flow",
+   "narration": "An investor, and one of the largest suppliers, in one company.",
+   "claims": [
+    "msft"
+   ],
+   "sources": [
+    "msft"
+   ],
+   "visual_objective": "Add Microsoft.",
+   "props": {
+    "title": "Microsoft and OpenAI",
+    "old": [
+     [
+      "Nvidia",
+      "OpenAI",
+      "inv",
+      "$30B (was “up to $100B”)"
+     ],
+     [
+      "OpenAI",
+      "Nvidia",
+      "buy",
+      "10 GW of systems"
+     ],
+     [
+      "OpenAI",
+      "AMD",
+      "buy",
+      "6 GW of GPUs"
+     ],
+     [
+      "AMD",
+      "OpenAI",
+      "share",
+      "warrant: 160M shares"
+     ]
+    ],
+    "new": [
+     [
+      "Microsoft",
+      "OpenAI",
+      "inv",
+      "~27% stake",
+      "e0"
+     ],
+     [
+      "OpenAI",
+      "Microsoft",
+      "buy",
+      "+$250B Azure",
+      "e1"
+     ]
+    ],
+    "focus": null
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "e0": "An investor",
+    "e1": "suppliers"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.3,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "chapter": "Cloud",
+   "component": "Quote",
+   "narration": "Then Amazon. Alongside that February round, Amazon agreed to invest fifty billion dollars in OpenAI, starting with fifteen, with thirty five more to follow when certain conditions are met. And OpenAI expanded an existing thirty eight billion dollar agreement with Amazon Web Services by another one hundred billion dollars over eight years.",
+   "claims": [
+    "amzn"
+   ],
+   "sources": [
+    "amzn"
+   ],
+   "visual_objective": "Conditions visible.",
+   "props": {
+    "quote": "starting with an initial $15 billion investment and followed by another $35 billion in the coming months when certain conditions are met.",
+    "who": "OpenAI and Amazon announcement",
+    "date": "27 February 2026",
+    "marks": [
+     "$15 billion",
+     "$35 billion",
+     "conditions are met"
+    ],
+    "side": "AWS agreement: $38B, expanded by $100B over 8 years"
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "m0": "fifteen",
+    "m1": "thirty five",
+    "m2": "conditions",
+    "side": "expanded"
+   }
+  },
+  {
+   "id": "s15",
+   "chapter": "Cloud",
+   "component": "Flow",
+   "narration": "Fifty billion in. A much larger bill pointing back.",
+   "claims": [
+    "amzn"
+   ],
+   "sources": [
+    "amzn"
+   ],
+   "visual_objective": "Add Amazon.",
+   "props": {
+    "title": "Amazon and OpenAI",
+    "old": [
+     [
+      "Nvidia",
+      "OpenAI",
+      "inv",
+      "$30B (was “up to $100B”)"
+     ],
+     [
+      "OpenAI",
+      "Nvidia",
+      "buy",
+      "10 GW of systems"
+     ],
+     [
+      "OpenAI",
+      "AMD",
+      "buy",
+      "6 GW of GPUs"
+     ],
+     [
+      "AMD",
+      "OpenAI",
+      "share",
+      "warrant: 160M shares"
+     ],
+     [
+      "Microsoft",
+      "OpenAI",
+      "inv",
+      "~27% stake"
+     ],
+     [
+      "OpenAI",
+      "Microsoft",
+      "buy",
+      "+$250B Azure"
+     ]
+    ],
+    "new": [
+     [
+      "Amazon",
+      "OpenAI",
+      "inv",
+      "$50B",
+      "e0"
+     ],
+     [
+      "OpenAI",
+      "Amazon",
+      "buy",
+      "$38B + $100B",
+      "e1"
+     ]
+    ],
+    "focus": null
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "e0": "Fifty billion",
+    "e1": "pointing back"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.3,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "chapter": "The other lab",
+   "component": "Chapter",
+   "narration": "OpenAI is not alone.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "Chapter card.",
+   "props": {
+    "n": "3",
+    "title": "The other lab",
+    "sub": "Anthropic"
+   },
+   "assets": [],
+   "transition": {
+    "type": "dip"
+   },
+   "cues": {},
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.0,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "chapter": "The other lab",
+   "component": "Capture",
+   "narration": "Anthropic, the maker of Claude, announced its own version in November 2025. It committed to buy thirty billion dollars of Azure capacity. In the same announcement, Nvidia and Microsoft committed to invest up to ten billion and up to five billion dollars in Anthropic.",
+   "claims": [
+    "anth"
+   ],
+   "sources": [
+    "anth"
+   ],
+   "visual_objective": "Anthropic's own page, sentence highlighted.",
+   "props": {
+    "rects": [
+     [
+      0.23118444055944054,
+      0.4840277777777778,
+      0.3122159090909091,
+      0.022222222222222223
+     ]
+    ],
+    "size": [
+     1430,
+     1800
+    ],
+    "date": "18 November 2025",
+    "label": "Anthropic announcement",
+    "url": "www.anthropic.com"
+   },
+   "assets": [
+    "d-anth"
+   ],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "mark": "thirty billion"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.02,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "chapter": "The other lab",
+   "component": "Flow",
+   "narration": "Two suppliers invest. The customer commits to buy.",
+   "claims": [
+    "anth"
+   ],
+   "sources": [
+    "anth"
+   ],
+   "visual_objective": "Anthropic joins the map.",
+   "props": {
+    "title": "The same shape",
+    "old": [
+     [
+      "Nvidia",
+      "OpenAI",
+      "inv",
+      "$30B (was “up to $100B”)"
+     ],
+     [
+      "OpenAI",
+      "Nvidia",
+      "buy",
+      "10 GW of systems"
+     ],
+     [
+      "OpenAI",
+      "AMD",
+      "buy",
+      "6 GW of GPUs"
+     ],
+     [
+      "AMD",
+      "OpenAI",
+      "share",
+      "warrant: 160M shares"
+     ],
+     [
+      "Microsoft",
+      "OpenAI",
+      "inv",
+      "~27% stake"
+     ],
+     [
+      "OpenAI",
+      "Microsoft",
+      "buy",
+      "+$250B Azure"
+     ],
+     [
+      "Amazon",
+      "OpenAI",
+      "inv",
+      "$50B"
+     ],
+     [
+      "OpenAI",
+      "Amazon",
+      "buy",
+      "$38B + $100B"
+     ]
+    ],
+    "new": [
+     [
+      "Nvidia",
+      "Anthropic",
+      "inv",
+      "up to $10B",
+      "e0"
+     ],
+     [
+      "Microsoft",
+      "Anthropic",
+      "inv",
+      "up to $5B",
+      "e1"
+     ],
+     [
+      "Anthropic",
+      "Microsoft",
+      "buy",
+      "$30B Azure",
+      "e2"
+     ],
+     [
+      "Anthropic",
+      "Nvidia",
+      "buy",
+      "up to 1 GW",
+      "e3"
+     ]
+    ],
+    "focus": null
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "e0": "Two suppliers",
+    "e1": "Two suppliers",
+    "e2": "commits",
+    "e3": "commits"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.3,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "chapter": "The other lab",
+   "component": "Capture",
+   "narration": "In April 2026 it went further with Amazon. Anthropic committed more than one hundred billion dollars over ten years to Amazon's technologies. Amazon put in five billion dollars that day, with up to twenty billion more later, on top of eight billion it had already invested.",
+   "claims": [
+    "aws"
+   ],
+   "sources": [
+    "aws"
+   ],
+   "visual_objective": "The ten year commitment, highlighted.",
+   "props": {
+    "rects": [
+     [
+      0.5066215034965036,
+      0.3857638888888889,
+      0.426770104895105,
+      0.022222222222222223
+     ],
+     [
+      0.039860139860139865,
+      0.41375,
+      0.058085664335664346,
+      0.022222222222222223
+     ]
+    ],
+    "size": [
+     1430,
+     1800
+    ],
+    "date": "20 April 2026",
+    "label": "Anthropic announcement",
+    "url": "www.anthropic.com"
+   },
+   "assets": [
+    "d-aws"
+   ],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "mark": "one hundred billion"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.02,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "chapter": "The other lab",
+   "component": "Flow",
+   "narration": "Put it on the map, and both leading labs sit inside the same circle of suppliers.",
+   "claims": [
+    "aws"
+   ],
+   "sources": [
+    "aws"
+   ],
+   "visual_objective": "The complete map.",
+   "props": {
+    "title": "The whole map",
+    "old": [
+     [
+      "Nvidia",
+      "OpenAI",
+      "inv",
+      "$30B (was “up to $100B”)"
+     ],
+     [
+      "OpenAI",
+      "Nvidia",
+      "buy",
+      "10 GW of systems"
+     ],
+     [
+      "OpenAI",
+      "AMD",
+      "buy",
+      "6 GW of GPUs"
+     ],
+     [
+      "AMD",
+      "OpenAI",
+      "share",
+      "warrant: 160M shares"
+     ],
+     [
+      "Microsoft",
+      "OpenAI",
+      "inv",
+      "~27% stake"
+     ],
+     [
+      "OpenAI",
+      "Microsoft",
+      "buy",
+      "+$250B Azure"
+     ],
+     [
+      "Amazon",
+      "OpenAI",
+      "inv",
+      "$50B"
+     ],
+     [
+      "OpenAI",
+      "Amazon",
+      "buy",
+      "$38B + $100B"
+     ],
+     [
+      "Nvidia",
+      "Anthropic",
+      "inv",
+      "up to $10B"
+     ],
+     [
+      "Microsoft",
+      "Anthropic",
+      "inv",
+      "up to $5B"
+     ],
+     [
+      "Anthropic",
+      "Microsoft",
+      "buy",
+      "$30B Azure"
+     ],
+     [
+      "Anthropic",
+      "Nvidia",
+      "buy",
+      "up to 1 GW"
+     ]
+    ],
+    "new": [
+     [
+      "Amazon",
+      "Anthropic",
+      "inv",
+      "$5B + up to $20B",
+      "e0"
+     ],
+     [
+      "Anthropic",
+      "Amazon",
+      "buy",
+      "over $100B",
+      "e1"
+     ]
+    ],
+    "focus": null
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "e0": "Put it",
+    "e1": "same circle"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.3,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "chapter": "The other lab",
+   "component": "Flow",
+   "narration": "Notice the three colours. Green is money invested. Amber is money committed to buy. Blue is shares offered to a customer. The same few names appear on both ends of the arrows.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "Hold and read the map by colour.",
+   "props": {
+    "title": "Green: invested. Amber: committed to buy. Blue: shares",
+    "old": [
+     [
+      "Nvidia",
+      "OpenAI",
+      "inv",
+      "$30B (was “up to $100B”)"
+     ],
+     [
+      "OpenAI",
+      "Nvidia",
+      "buy",
+      "10 GW of systems"
+     ],
+     [
+      "OpenAI",
+      "AMD",
+      "buy",
+      "6 GW of GPUs"
+     ],
+     [
+      "AMD",
+      "OpenAI",
+      "share",
+      "warrant: 160M shares"
+     ],
+     [
+      "Microsoft",
+      "OpenAI",
+      "inv",
+      "~27% stake"
+     ],
+     [
+      "OpenAI",
+      "Microsoft",
+      "buy",
+      "+$250B Azure"
+     ],
+     [
+      "Amazon",
+      "OpenAI",
+      "inv",
+      "$50B"
+     ],
+     [
+      "OpenAI",
+      "Amazon",
+      "buy",
+      "$38B + $100B"
+     ],
+     [
+      "Nvidia",
+      "Anthropic",
+      "inv",
+      "up to $10B"
+     ],
+     [
+      "Microsoft",
+      "Anthropic",
+      "inv",
+      "up to $5B"
+     ],
+     [
+      "Anthropic",
+      "Microsoft",
+      "buy",
+      "$30B Azure"
+     ],
+     [
+      "Anthropic",
+      "Nvidia",
+      "buy",
+      "up to 1 GW"
+     ],
+     [
+      "Amazon",
+      "Anthropic",
+      "inv",
+      "$5B + up to $20B"
+     ],
+     [
+      "Anthropic",
+      "Amazon",
+      "buy",
+      "over $100B"
+     ]
+    ],
+    "new": [],
+    "focus": null
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {}
+  },
+  {
+   "id": "s22",
+   "chapter": "Scale",
+   "component": "Chapter",
+   "narration": "How big is this, next to the money these labs actually earn?",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "Chapter card.",
+   "props": {
+    "n": "4",
+    "title": "Scale",
+    "sub": "What is coming in, what is promised"
+   },
+   "assets": [],
+   "transition": {
+    "type": "dip"
+   },
+   "cues": {},
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.0,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "chapter": "Scale",
+   "component": "Bars",
+   "narration": "Take only two of OpenAI's commitments: the extra Azure services, and the expanded Amazon agreement. Together that is three hundred and eighty eight billion dollars, spread over years. In March 2026 OpenAI said it was generating two billion dollars of revenue a month, which is about twenty four billion dollars a year.",
+   "claims": [
+    "msft",
+    "amzn",
+    "r122"
+   ],
+   "sources": [
+    "amzn",
+    "msft",
+    "r122"
+   ],
+   "visual_objective": "Two commitments against one year of revenue, with the time difference stated.",
+   "props": {
+    "title": "OpenAI: two commitments and one year of revenue",
+    "unit": "$B",
+    "bars": [
+     [
+      "Azure, incremental",
+      250,
+      "amber"
+     ],
+     [
+      "AWS, $38B + $100B",
+      138,
+      "amber"
+     ],
+     [
+      "Revenue at $2B a month",
+      24,
+      "green"
+     ]
+    ],
+    "note": "Commitments run over several years. Revenue is the company's March 2026 monthly figure, times 12."
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "b0": "extra Azure",
+    "b1": "expanded Amazon",
+    "b2": "two billion dollars of revenue"
+   }
+  },
+  {
+   "id": "s24",
+   "chapter": "Scale",
+   "component": "Bars",
+   "narration": "Anthropic said in May 2026 that its revenue was running at more than forty seven billion dollars a year. Its commitments to Amazon and Microsoft named here come to more than one hundred and thirty billion, again spread over years, and they are not its only ones.",
+   "claims": [
+    "seriesh",
+    "aws",
+    "anth"
+   ],
+   "sources": [
+    "anth",
+    "aws",
+    "seriesh"
+   ],
+   "visual_objective": "The same comparison for Anthropic.",
+   "props": {
+    "title": "Anthropic: two commitments and its revenue rate",
+    "unit": "$B",
+    "bars": [
+     [
+      "AWS, over ten years",
+      100,
+      "amber"
+     ],
+     [
+      "Azure",
+      30,
+      "amber"
+     ],
+     [
+      "Run-rate revenue, May 2026",
+      47,
+      "green"
+     ]
+    ],
+    "note": "More than $100B and more than $47B are the company's own figures."
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "b2": "running at",
+    "b0": "commitments",
+    "b1": "Microsoft named"
+   }
+  },
+  {
+   "id": "s25",
+   "chapter": "Scale",
+   "component": "Bars",
+   "narration": "That gap is filled by investors. OpenAI reported one hundred and twenty two billion dollars of committed capital at a valuation of eight hundred and fifty two billion. Anthropic reported a sixty five billion dollar round at nine hundred and sixty five billion, including fifteen billion that the big cloud companies had already promised. So some of the money raised is the suppliers' own.",
+   "claims": [
+    "r122",
+    "seriesh"
+   ],
+   "sources": [
+    "r122",
+    "seriesh"
+   ],
+   "visual_objective": "Rounds, with the part that came from suppliers marked.",
+   "props": {
+    "title": "Two funding rounds",
+    "unit": "$B",
+    "bars": [
+     [
+      "OpenAI, March 2026",
+      122,
+      "green"
+     ],
+     [
+      "Anthropic, May 2026",
+      65,
+      "green"
+     ],
+     [
+      "of which hyperscalers, promised earlier",
+      15,
+      "blue"
+     ]
+    ],
+    "note": "Valuations: OpenAI $852B, Anthropic $965B (post-money, company announcements)."
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "b0": "OpenAI reported",
+    "b1": "Anthropic reported",
+    "b2": "already promised"
+   }
+  },
+  {
+   "id": "s26",
+   "chapter": "On the books",
+   "component": "Chapter",
+   "narration": "The clearest evidence is not in any announcement. It is in Nvidia's accounts.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "Chapter card.",
+   "props": {
+    "n": "5",
+    "title": "On the books",
+    "sub": "Nvidia's own accounts"
+   },
+   "assets": [],
+   "transition": {
+    "type": "dip"
+   },
+   "cues": {},
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.0,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "chapter": "On the books",
+   "component": "Bars",
+   "narration": "At the end of January 2026, Nvidia held about thirty five billion dollars of shares and stakes in other companies, listed and unlisted. Nine months later, at the end of October, the figure was nearly one hundred and ten billion.",
+   "claims": [
+    "eq"
+   ],
+   "sources": [
+    "q3"
+   ],
+   "visual_objective": "Nine months of growth.",
+   "props": {
+    "title": "Nvidia's equity securities",
+    "unit": "$B",
+    "bars": [
+     [
+      "25 January 2026",
+      35.1,
+      "dim"
+     ],
+     [
+      "25 October 2026",
+      109.7,
+      "green"
+     ]
+    ],
+    "note": "Marketable plus non-marketable equity securities. Not all of these are customers."
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "b0": "thirty five",
+    "b1": "one hundred and ten"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.6,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "chapter": "On the books",
+   "component": "Bars",
+   "narration": "In those nine months it bought fifty eight billion dollars of such stakes. In the same period a year earlier, it bought five billion.",
+   "claims": [
+    "buy"
+   ],
+   "sources": [
+    "q3"
+   ],
+   "visual_objective": "Purchases, year on year.",
+   "props": {
+    "title": "Nvidia's purchases of equity securities, first nine months",
+    "unit": "$B",
+    "bars": [
+     [
+      "A year earlier",
+      5,
+      "dim"
+     ],
+     [
+      "2026",
+      58.1,
+      "green"
+     ]
+    ],
+    "note": "From the cash flow statement in Nvidia's third quarter results."
+   },
+   "assets": [],
+   "transition": {
+    "type": "push-left"
+   },
+   "cues": {
+    "b1": "fifty eight",
+    "b0": "five billion"
+   }
+  },
+  {
+   "id": "s29",
+   "chapter": "On the books",
+   "component": "Bars",
+   "narration": "Those holdings also pay off on paper. Over the nine months Nvidia recorded twenty five billion dollars of gains on them. Its net profit for the period was one hundred and eighty three billion, on revenue of two hundred and ninety four billion. So the business of selling chips is still far larger than the gains on its investments. But the gains are no longer small.",
+   "claims": [
+    "gain"
+   ],
+   "sources": [
+    "q3"
+   ],
+   "visual_objective": "Keep proportion honest.",
+   "props": {
+    "title": "Nvidia, nine months to 25 October 2026",
+    "unit": "$B",
+    "bars": [
+     [
+      "Revenue",
+      293.7,
+      "dim"
+     ],
+     [
+      "Net income",
+      183.3,
+      "amber"
+     ],
+     [
+      "Gains on equity securities",
+      25.5,
+      "green"
+     ]
+    ],
+    "note": "Gains are largely changes in value, not cash from selling."
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "b2": "gains",
+    "b1": "net profit",
+    "b0": "revenue"
+   }
+  },
+  {
+   "id": "s30",
+   "chapter": "Bubble or not",
+   "component": "Chapter",
+   "narration": "So is this a problem? That depends on who you ask.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "Chapter card.",
+   "props": {
+    "n": "6",
+    "title": "Bubble or not",
+    "sub": "The argument"
+   },
+   "assets": [],
+   "transition": {
+    "type": "dip"
+   },
+   "cues": {},
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.0,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "chapter": "Bubble or not",
+   "component": "Versus",
+   "narration": "Critics point to Lucent, a telecom equipment maker of the dot com era that lent its customers the money to buy from it. The short seller Jim Chanos is among those who have drawn the comparison. Nvidia answered in November 2025, telling analysts that unlike Lucent, it does not rely on vendor financing to grow its revenue.",
+   "claims": [
+    "memo"
+   ],
+   "sources": [
+    "memo"
+   ],
+   "visual_objective": "Both positions, side by side, equal weight.",
+   "props": {
+    "left": {
+     "h": "The critics",
+     "lines": [
+      "Lucent lent customers money to buy from it",
+      "Jim Chanos: the comparison fits"
+     ]
+    },
+    "right": {
+     "h": "Nvidia's answer",
+     "lines": [
+      "“unlike Lucent, NVIDIA does not rely on vendor financing arrangements to grow revenue”",
+      "Memo to analysts, November 2025"
+     ]
+    }
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "left": "Critics",
+    "right": "Nvidia answered"
+   }
+  },
+  {
+   "id": "s32",
+   "chapter": "Bubble or not",
+   "component": "Capture",
+   "narration": "Then in August 2026 Nvidia announced a plan with six financial firms, Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR, to bring in more than five hundred billion dollars of outside money to finance computing. Outside money, judged by outside lenders, would loosen the loop. But what was announced were memorandums of understanding, not finished deals.",
+   "claims": [
+    "fin"
+   ],
+   "sources": [
+    "fin"
+   ],
+   "visual_objective": "Nvidia's release.",
+   "props": {
+    "rects": [
+     [
+      0.6055655991735537,
+      0.4609027777777778,
+      0.3089919077134986,
+      0.021111111111111112
+     ],
+     [
+      0.020661157024793386,
+      0.4885763888888889,
+      0.09452479338842974,
+      0.021111111111111112
+     ]
+    ],
+    "size": [
+     1452,
+     1800
+    ],
+    "date": "10 August 2026",
+    "label": "NVIDIA press release",
+    "url": "nvidianews.nvidia.com"
+   },
+   "assets": [
+    "d-fin"
+   ],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "mark": "announced a plan"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-click",
+     "at": 0.02,
+     "gain_db": -16
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "chapter": "Bubble or not",
+   "component": "Steps",
+   "narration": "Here is what the published record supports. These deals are real, and large. Some are commitments, some are only intentions, and some are conditional. A loop by itself is not fraud, and it does not show that demand is fake. What it does do is tie the sellers' fortunes to the buyers'. If the buyers' revenue grows fast enough to pay the bills, the loop looks like foresight. If it does not, the same names lose on both ends.",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "What is shown and what is not.",
+   "props": {
+    "kicker": "WHAT THE RECORD SUPPORTS",
+    "steps": [
+     "The deals are real and large",
+     "Some are firm, some intended, some conditional",
+     "A loop is not proof of fake demand",
+     "It does tie sellers to buyers"
+    ],
+    "risk": "It works if the buyers' revenue grows fast enough"
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {
+    "s0": "real, and large",
+    "s1": "Some are commitments",
+    "s2": "by itself",
+    "s3": "tie the sellers",
+    "risk": "fast enough"
+   }
+  },
+  {
+   "id": "s34",
+   "chapter": "What to watch",
+   "component": "Steps",
+   "narration": "So watch three things. First, how much of an announced figure actually gets paid. The hundred billion became thirty. Second, revenue against commitments, because only revenue from outside the loop can close the gap. And third, who else is lending. The more money that comes from outside, the less the circle depends on itself.",
+   "claims": [
+    "never",
+    "thirty"
+   ],
+   "sources": [
+    "huang-feb",
+    "huang-mar",
+    "round"
+   ],
+   "visual_objective": "Three checks the viewer can run.",
+   "props": {
+    "kicker": "THREE THINGS TO WATCH",
+    "steps": [
+     "Announced against actually paid",
+     "Revenue against commitments",
+     "How much money comes from outside the loop"
+    ],
+    "risk": ""
+   },
+   "assets": [],
+   "transition": {
+    "type": "push-left"
+   },
+   "cues": {
+    "s0": "First",
+    "s1": "Second",
+    "s2": "third"
+   }
+  },
+  {
+   "id": "s35",
+   "chapter": "What to watch",
+   "component": "Close",
+   "narration": "Which of these arrows would you most want to see the numbers behind?",
+   "claims": [],
+   "sources": [],
+   "visual_objective": "The map, then the disclosure.",
+   "props": {
+    "question": "Which arrow would you check first?",
+    "old": [
+     [
+      "Nvidia",
+      "OpenAI",
+      "inv",
+      "$30B (was “up to $100B”)"
+     ],
+     [
+      "OpenAI",
+      "Nvidia",
+      "buy",
+      "10 GW of systems"
+     ],
+     [
+      "OpenAI",
+      "AMD",
+      "buy",
+      "6 GW of GPUs"
+     ],
+     [
+      "AMD",
+      "OpenAI",
+      "share",
+      "warrant: 160M shares"
+     ],
+     [
+      "Microsoft",
+      "OpenAI",
+      "inv",
+      "~27% stake"
+     ],
+     [
+      "OpenAI",
+      "Microsoft",
+      "buy",
+      "+$250B Azure"
+     ],
+     [
+      "Amazon",
+      "OpenAI",
+      "inv",
+      "$50B"
+     ],
+     [
+      "OpenAI",
+      "Amazon",
+      "buy",
+      "$38B + $100B"
+     ],
+     [
+      "Nvidia",
+      "Anthropic",
+      "inv",
+      "up to $10B"
+     ],
+     [
+      "Microsoft",
+      "Anthropic",
+      "inv",
+      "up to $5B"
+     ],
+     [
+      "Anthropic",
+      "Microsoft",
+      "buy",
+      "$30B Azure"
+     ],
+     [
+      "Anthropic",
+      "Nvidia",
+      "buy",
+      "up to 1 GW"
+     ],
+     [
+      "Amazon",
+      "Anthropic",
+      "inv",
+      "$5B + up to $20B"
+     ],
+     [
+      "Anthropic",
+      "Amazon",
+      "buy",
+      "over $100B"
+     ]
+    ],
+    "disclosure": "This film was researched and written with an AI made by Anthropic, one of the companies in it. Sources are listed in the description."
+   },
+   "assets": [],
+   "transition": {
+    "type": "fade"
+   },
+   "cues": {}
+  }
+ ]
+}

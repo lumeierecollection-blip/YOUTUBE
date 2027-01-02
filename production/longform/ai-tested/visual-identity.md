@@ -1,0 +1,2 @@
+# Visual identity: the money map
+Near-black with a faint moving grid. Space Grotesk, JetBrains Mono for figures. Colour carries meaning only: green invested, amber committed to buy, blue shares offered, red for a withdrawn figure and the critics. Evidence appears two ways: real screenshots of announcement pages with a highlighter, or typeset quotations labelled "Quoted". No stock footage, no faces, no logos, no generated imagery.

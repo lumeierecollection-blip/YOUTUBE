@@ -1,0 +1,62 @@
+{
+ "d-anth": {
+  "url": "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+  "phrase": "purchase $30 billion of Azure",
+  "size": [
+   1430,
+   1800
+  ],
+  "rects": [
+   [
+    0.23118444055944054,
+    0.4840277777777778,
+    0.3122159090909091,
+    0.022222222222222223
+   ]
+  ]
+ },
+ "d-aws": {
+  "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+  "phrase": "more than $100 billion over the next ten years",
+  "size": [
+   1430,
+   1800
+  ],
+  "rects": [
+   [
+    0.5066215034965036,
+    0.3857638888888889,
+    0.426770104895105,
+    0.022222222222222223
+   ],
+   [
+    0.039860139860139865,
+    0.41375,
+    0.058085664335664346,
+    0.022222222222222223
+   ]
+  ]
+ },
+ "d-fin": {
+  "url": "https://nvidianews.nvidia.com/news/nvidia-partners-with-apollo-blackrock-blackstone-brookfield-goldman-sachs-and-kkr-to-establish-ai-compute-infrastructure-financing-platforms-to-mobilize-over-500-billion-of-third-party-capital",
+  "phrase": "independent compute financing platforms",
+  "size": [
+   1452,
+   1800
+  ],
+  "rects": [
+   [
+    0.6055655991735537,
+    0.4609027777777778,
+    0.3089919077134986,
+    0.021111111111111112
+   ],
+   [
+    0.020661157024793386,
+    0.4885763888888889,
+    0.09452479338842974,
+    0.021111111111111112
+   ]
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "d-anth",
+  "type": "photo",
+  "local": "local/doc/d-anth.png",
+  "file": "doc/d-anth.png",
+  "page_url": "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+  "licence": "Screenshot of a public announcement, quoted for commentary",
+  "author": "www.anthropic.com",
+  "credit": "Screenshot: www.anthropic.com, captured 2027-01-02"
+ },
+ {
+  "id": "d-aws",
+  "type": "photo",
+  "local": "local/doc/d-aws.png",
+  "file": "doc/d-aws.png",
+  "page_url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+  "licence": "Screenshot of a public announcement, quoted for commentary",
+  "author": "www.anthropic.com",
+  "credit": "Screenshot: www.anthropic.com, captured 2027-01-02"
+ },
+ {
+  "id": "d-fin",
+  "type": "photo",
+  "local": "local/doc/d-fin.png",
+  "file": "doc/d-fin.png",
+  "page_url": "https://nvidianews.nvidia.com/news/nvidia-partners-with-apollo-blackrock-blackstone-brookfield-goldman-sachs-and-kkr-to-establish-ai-compute-infrastructure-financing-platforms-to-mobilize-over-500-billion-of-third-party-capital",
+  "licence": "Screenshot of a public announcement, quoted for commentary",
+  "author": "nvidianews.nvidia.com",
+  "credit": "Screenshot: nvidianews.nvidia.com, captured 2027-01-02"
+ },
+ {
+  "id": "bed-a",
+  "type": "audio",
+  "local": "../../../platform/longform/v2/audio/music/MUSIC_MYSTERY.mp3",
+  "file": "audio/MUSIC_MYSTERY.mp3",
+  "page_url": "https://www.jamendo.com/track/2126284",
+  "licence": "CC BY 3.0",
+  "author": "Daniel Bautista",
+  "credit": "\"The Mystery Of Haunted Avenue\" by Daniel Bautista, CC BY 3.0"
+ },
+ {
+  "id": "bed-b",
+  "type": "audio",
+  "local": "../../../platform/longform/v2/audio/music/MUSIC_DOC_PASSING.mp3",
+  "file": "audio/MUSIC_DOC_PASSING.mp3",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_On_the_Passing_of_Time.ogg",
+  "licence": "CC BY 3.0",
+  "author": "Kevin MacLeod",
+  "credit": "\"On the Passing of Time\" by Kevin MacLeod, CC BY 3.0"
+ },
+ {
+  "id": "sfx-click",
+  "type": "audio",
+  "local": "../../../platform/longform/v2/audio/sfx/SFX_MOUSE_CLICK.mp3",
+  "file": "audio/SFX_MOUSE_CLICK.mp3",
+  "page_url": "https://freesound.org/people/Masgame/sounds/347544",
+  "licence": "CC CC0 1.0",
+  "author": "Masgame",
+  "credit": "Mouse click sounds by Masgame, CC CC0 1.0"
+ },
+ {
+  "id": "sfx-low",
+  "type": "audio",
+  "local": "../../../platform/longform/v2/audio/sfx/SFX_IMPACT.mp3",
+  "file": "audio/SFX_IMPACT.mp3",
+  "page_url": "https://freesound.org/people/AudioPapkin/sounds/430978",
+  "licence": "CC0 1.0",
+  "author": "AudioPapkin",
+  "credit": "impact by AudioPapkin, CC0 1.0"
+ },
+ {
+  "id": "f-400",
+  "type": "font",
+  "local": "local/fonts/space-grotesk-latin-400-normal.woff2",
+  "file": "fonts/space-grotesk-latin-400-normal.woff2",
+  "page_url": "https://fontsource.org",
+  "licence": "SIL OFL 1.1",
+  "author": "Space Grotesk",
+  "credit": "Space Grotesk"
+ },
+ {
+  "id": "f-500",
+  "type": "font",
+  "local": "local/fonts/space-grotesk-latin-500-normal.woff2",
+  "file": "fonts/space-grotesk-latin-500-normal.woff2",
+  "page_url": "https://fontsource.org",
+  "licence": "SIL OFL 1.1",
+  "author": "Space Grotesk",
+  "credit": "Space Grotesk"
+ },
+ {
+  "id": "f-700",
+  "type": "font",
+  "local": "local/fonts/space-grotesk-latin-700-normal.woff2",
+  "file": "fonts/space-grotesk-latin-700-normal.woff2",
+  "page_url": "https://fontsource.org",
+  "licence": "SIL OFL 1.1",
+  "author": "Space Grotesk",
+  "credit": "Space Grotesk"
+ },
+ {
+  "id": "f-mono",
+  "type": "font",
+  "local": "local/fonts/jetbrains-mono-latin-500-normal.woff2",
+  "file": "fonts/jetbrains-mono-latin-500-normal.woff2",
+  "page_url": "https://fontsource.org",
+  "licence": "SIL OFL 1.1",
+  "author": "JetBrains Mono",
+  "credit": "JetBrains Mono"
+ }
+]
