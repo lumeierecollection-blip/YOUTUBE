@@ -88,7 +88,7 @@ const Orders: React.FC<{t: number}> = ({t}) => {
   const d = `M${tokyo[0]},${tokyo[1]} Q${mid[0]},${mid[1]} ${lub[0]},${lub[1]}`;
   const draw = ease((t - s - 0.4) / 2);
   const ping = ((t * 1.4) % 1);
-  const order = at('s2:told');
+  const order = at('s2:orders');
   const u = pop((t - order + 0.15) / 0.5);
   const line = (start: number) => ease((t - start) / 0.55);
   return (
@@ -106,7 +106,7 @@ const Orders: React.FC<{t: number}> = ({t}) => {
         <div style={abs({left: 90, top: 760, width: 900, background: C.paper, color: '#17130d', padding: '54px 64px 70px', boxShadow: '0 50px 90px rgba(0,0,0,.75)', transform: `translateY(${(1 - u) * 1200}px) rotate(${mix(9, -2, u)}deg)`})}>
           <div style={{fontFamily: FONT.mono, fontSize: 30, letterSpacing: 8, color: C.red}}>HIS ORDERS · SUMMARY</div>
           <div style={{height: 5, background: '#17130d', margin: '22px 0 34px'}} />
-          {[['NEVER SURRENDER', at('s2:surrender') - 0.2], ['NEVER TAKE YOUR OWN LIFE', at('s2:die')]].map(([label, start]) => (
+          {[['NEVER SURRENDER', at('s2:surrender') - 0.2], ['NEVER TAKE YOUR OWN LIFE', at('s2:take')]].map(([label, start]) => (
             <div key={label as string} style={{position: 'relative', fontFamily: VOX_FONT.serif, fontWeight: 700, fontSize: 47, marginBottom: 34, whiteSpace: 'nowrap', opacity: 0.25 + 0.75 * line((start as number) - 0.15)}}>
               {label}
               <div style={{position: 'absolute', left: 0, bottom: -12, height: 11, width: `${100 * line(start as number)}%`, background: C.red}} />
@@ -133,7 +133,7 @@ const Leaflet: React.FC<{w: number; big?: boolean}> = ({w, big}) => (
 );
 const Leaflets: React.FC<{t: number}> = ({t}) => {
   const s = at('s4');
-  const q = at('s4:trust') - 0.2;
+  const q = at('s4:war') - 0.2;
   const k = out((t - q) / 0.7);
   const trick = at('s4:trick');
   const shake = t > trick && t < trick + 0.3 ? Math.sin(t * 90) * 14 : 0;
@@ -147,20 +147,20 @@ const Leaflets: React.FC<{t: number}> = ({t}) => {
       })}
       <div style={abs({left: 150, top: 330, transformOrigin: '50% 50%', transform: `translate(${(1 - k) * 420}px, ${(1 - k) * -900}px) rotateX(${(1 - k) * 220}deg) rotateZ(${mix(60, -4, k)}deg) scale(${mix(0.2, 1, k)})`, opacity: t < q ? 0 : 1})}><Leaflet w={780} big /></div>
       <Stamp t={t} s={trick} x={540} y={860} size={230}>TRICK</Stamp>
-      {t > at('s4:Would', ) - 0.05 ? <Person img="portrait" x={830} bottom={1920 + (1 - out((t - at('s4:Would')) / 0.35)) * 700} h={800} /> : null}
+      {t > at('s4:later') - 0.05 ? <Person img="portrait" x={830} bottom={1920 + (1 - out((t - at('s4:later')) / 0.35)) * 700} h={800} /> : null}
     </AbsoluteFill>
   );
 };
 
 /* ---------- 4. thirty tally marks cut into the dark, one by one ---------- */
 const Raids: React.FC<{t: number}> = ({t}) => {
-  const s = at('s6'), thirty = at('s6:30');
+  const s = at('s6'), thirty = at('s6:thirty');
   const n = Math.floor(30 * cl((t - s - 0.3) / (thirty - s + 0.2)));
   return (
     <AbsoluteFill style={{background: '#14100C'}}>
       <Person img="portrait" x={860} bottom={1930} h={900} edge={0} dim={0.42} />
       <Txt y={170} size={100}>HE KEPT RAIDING</Txt>
-      <Txt y={300} size={42} color={C.amber} ls={10} font={FONT.mono}>{Math.round(mix(1945, 1974, cl((t - s) / (at('s6:1974') - s))))}</Txt>
+      <Txt y={300} size={42} color={C.amber} ls={10} font={FONT.mono}>{Math.round(mix(1945, 1974, cl((t - s) / (at('s6:died') - s))))}</Txt>
       <svg width="1080" height="1920" style={abs({left: 0, top: 0})}>
         {Array.from({length: n}, (_, i) => {
           const g = Math.floor(i / 5), j = i % 5, gx = 110 + (g % 3) * 320, gy = 420 + Math.floor(g / 3) * 250;
@@ -180,7 +180,7 @@ const Raids: React.FC<{t: number}> = ({t}) => {
 
 /* ---------- 5. four men on Lubang; three leave the board ---------- */
 const Four: React.FC<{t: number}> = ({t}) => {
-  const s = at('s8'), sur = at('s8:surrendered'), two = at('s8:2'), alone = at('s8:Would') - 0.25;
+  const s = at('s8'), sur = at('s8:surrendered'), two = at('s8:two'), alone = at('s8:then') - 0.25;
   const a = ease((t - alone) / 0.5);
   const men = [
     {name: 'AKATSU', img: '', end: 'SURRENDERED · 1950', when: sur, x: 60, y: 300, rot: -3, leave: true},
@@ -219,7 +219,7 @@ const Four: React.FC<{t: number}> = ({t}) => {
 
 /* ---------- 6. a traveller finds him, he will not move ---------- */
 const Found: React.FC<{t: number}> = ({t}) => {
-  const s = at('s9'), refuse = at('s9:refuse'), trav = at('s9:traveller');
+  const s = at('s9'), refuse = at('s9:wouldnt'), trav = at('s9:traveller');
   const u = ease((t - trav + 0.3) / 0.6);
   return (
     <AbsoluteFill style={{background: C.ink}}>
@@ -239,7 +239,7 @@ const Found: React.FC<{t: number}> = ({t}) => {
 
 /* ---------- 7. the only man he will obey is now among books ---------- */
 const Books: React.FC<{t: number}> = ({t}) => {
-  const s = at('s11'), books = at('s11:books'), now = at('s11:What') - 0.1;
+  const s = at('s11'), books = at('s11:books'), now = at('s11:books') + 0.9;
   const n = Math.floor(38 * cl((t - s - 0.4) / (books - s)));
   const a = ease((t - now) / 0.5);
   return (
@@ -266,7 +266,7 @@ const Books: React.FC<{t: number}> = ({t}) => {
 
 /* ---------- 8. 29 years, one order, the real photograph ---------- */
 const Order: React.FC<{t: number}> = ({t}) => {
-  const s = at('s13'), twenty = at('s13:29'), would = at('s13:Would');
+  const s = at('s13'), twenty = at('s13:twenty'), would = at('s13:late');
   const yrs = Math.round(29 * ease((t - s - 0.2) / (twenty - s)));
   const u = pop((t - at('s13:bookseller') + 0.2) / 0.55);
   const v = pop((t - twenty + 0.1) / 0.55);
@@ -322,7 +322,7 @@ export const Film: React.FC = () => {
       <Audio src={staticFile('v2/voice.mp3')} />
       <Audio src={staticFile('v2/music.mp3')} startFrom={8 * fps} volume={0.13} />
       {STARTS.slice(1).map((s, k) => <Sequence key={k} from={Math.max(0, Math.round((s - 0.1) * fps))}><Audio src={staticFile('v2/whoosh.mp3')} volume={0.28} /></Sequence>)}
-      {['s1:ended', 's4:trick', 's8:surrendered', 's8:2', 's9:refuse', 's11:books', 's13:Would'].map((r) => <Sequence key={r} from={Math.round(at(r) * fps)}><Audio src={staticFile('v2/thud.mp3')} volume={0.5} /></Sequence>)}
+      {['s1:ended', 's4:trick', 's8:surrendered', 's8:two', 's9:wouldnt', 's11:books', 's13:late'].map((r) => <Sequence key={r} from={Math.round(at(r) * fps)}><Audio src={staticFile('v2/thud.mp3')} volume={0.5} /></Sequence>)}
     </AbsoluteFill>
   );
 };

@@ -63,7 +63,7 @@ const Flashes: React.FC<{t: number; n?: number}> = ({t, n = 26}) => (
 
 /* 1. the name everyone knows, then the question behind it */
 const Hook: React.FC<{t: number}> = ({t}) => {
-  const why = at('rl:why'.replace('rl', 'hook')), one = at('hook:goal');
+  const why = at('hook:who'), one = at('hook:goal');
   const k = ease((t - why) / 0.35);
   return (
     <AbsoluteFill>
@@ -80,7 +80,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
 
 /* 2. May 2005: the scoop, the finish. A real ball flies from one man to the other. */
 const Pass: React.FC<{t: number}> = ({t}) => {
-  const s = at('pass'), scoop = at('pass:scoops'), alb = at('pass:Albacete'), sc = at('pass:scores'), why = at('pass:Why');
+  const s = at('pass'), scoop = at('pass:scooped'), alb = at('pass:Albacete'), sc = at('pass:finished');
   const k = cl((t - scoop) / (sc - scoop));
   const bx = mix(300, 800, k), by = mix(1500, 720, k) - Math.sin(k * Math.PI) * 820;
   const hit = cl((t - sc) / 0.18);
@@ -97,14 +97,13 @@ const Pass: React.FC<{t: number}> = ({t}) => {
       {t >= sc ? <Ball x={mix(800, 900, hit)} y={mix(720, 610, hit)} r={mix(88, 150, out(hit))} spin={900 + t * 120} /> : null}
       <Slab y={520} size={78} bg={PAPER} k={(t - scoop) / 0.3}>{t < sc ? 'THE SCOOP' : 'THE FINISH'}</Slab>
       <Txt y={420} size={250} color={R.hi} rot={-6} k={(t - sc) / 0.2}>GOAL!</Txt>
-      {t > why ? <Txt y={820} size={200} k={(t - why) / 0.2}>WHY HIM?</Txt> : null}
     </AbsoluteFill>
   );
 };
 
 /* 3. his 2005: one golden ball, then twice at Real Madrid */
 const Year: React.FC<{t: number}> = ({t}) => {
-  const s = at('ballon'), win = at('ballon:win'), nev = at('ballon:never'), two = at('ballon:2'), rm = at('ballon:Real');
+  const s = at('ballon'), win = at('ballon:won'), nev = at('ballon:then'), two = at('ballon:twice'), rm = at('ballon:Real');
   const u = pop((t - win) / 0.55);
   return (
     <AbsoluteFill>
@@ -131,7 +130,7 @@ const Year: React.FC<{t: number}> = ({t}) => {
 
 /* 4. the rival's own ground rises to clap him */
 const Stood: React.FC<{t: number}> = ({t}) => {
-  const s = at('stood'), boo = at('stood:boo', ), fans = at('stood:fans'), would = at('stood:Would');
+  const s = at('stood'), boo = at('stood'), fans = at('stood:fans'), would = at('stood:applaud');
   const rise = ease((t - fans) / 0.9);
   return (
     <AbsoluteFill style={{background: INK}}>
@@ -146,16 +145,16 @@ const Stood: React.FC<{t: number}> = ({t}) => {
         }))}
       </svg>
       <Who img="ronaldinho" x={540} h={1050} bottom={1600 + 40 * (1 - out((t - s) / 0.4))} edge={R.hi} />
-      <Slab y={190} size={110} bg={PAPER} k={(t - boo) / 0.3}>NO BOOS.</Slab>
+      <Slab y={190} size={110} bg={PAPER} k={(t - boo) / 0.3}>AT THE BERNABÉU</Slab>
       <Txt y={360} size={170} color={R.hi} k={(t - fans) / 0.25}>THEY<br />STOOD UP</Txt>
-      <Txt y={820} size={130} k={(t - would) / 0.2}>WOULD YOU?</Txt>
+      <Txt y={820} size={130} k={(t - would) / 0.2}>FOR A RIVAL.</Txt>
     </AbsoluteFill>
   );
 };
 
 /* 5. eight golden balls slam in one by one, then ninety-one balls rain */
 const Eight: React.FC<{t: number}> = ({t}) => {
-  const vote = at('eight'), messi = at('eight:Messi'), n91 = at('eight:91'), and = at('eight:and');
+  const vote = at('eight'), messi = at('eight:Messi'), n91 = at('eight:ninety'), and = at('eight:ninety');
   const span = and - messi;
   const count = Math.floor(91 * ease((t - n91) / 1.1));
   return (
@@ -186,7 +185,7 @@ const Eight: React.FC<{t: number}> = ({t}) => {
 
 /* 6. one against eight */
 const One: React.FC<{t: number}> = ({t}) => {
-  const s = at('one'), never = at('one:never'), why = at('one:Why');
+  const s = at('one'), never = at('one:won'), why = at('one:once');
   const tip = ease((t - never) / 0.7);
   const beamY = 760, dy = 250 * tip;
   return (
@@ -203,14 +202,14 @@ const One: React.FC<{t: number}> = ({t}) => {
       <Txt y={beamY + dy - 440} x={730} w={300} size={200} color={PAPER} k={(t - never) / 0.2}>8</Txt>
       <Who img="ronaldinho" x={250} h={620} edge={R.hi} />
       <Who img="messi" x={830} h={620} edge={M.hi} />
-      <Txt y={1120} size={190} color={R.hi} rot={-4} k={(t - why) / 0.2}>WHY NOT 2?</Txt>
+      <Txt y={1120} size={190} color={R.hi} rot={-4} k={(t - why) / 0.2}>ONCE.</Txt>
     </AbsoluteFill>
   );
 };
 
 /* 7. the duel: a torn split, and the viewer has to choose */
 const Pick: React.FC<{t: number}> = ({t}) => {
-  const s = at('pick'), which = at('pick:Which'), r = at('pick:Ronaldinho'), m = at('pick:Messi'), why = at('pick:why');
+  const s = at('pick'), which = at('pick:match'), r = at('pick:Ronaldinho'), m = at('pick:Messi'), why = at('pick:who');
   const inK = out((t - s) / 0.45);
   const clash = t > s + 0.4 && t < s + 0.75 ? Math.sin(t * 100) * 14 : 0;
   const lift = (a: number, b: number) => (t >= a && t < b ? 1.08 : 1);
@@ -219,7 +218,7 @@ const Pick: React.FC<{t: number}> = ({t}) => {
       <AbsoluteFill style={{clipPath: 'polygon(0 0, 62% 0, 38% 100%, 0 100%)', transform: `translateX(${(inK - 1) * 700}px)`}}><Back t={t} c={R.bg} hi={R.hi} /><div style={{transform: `scale(${lift(r, m)})`, transformOrigin: '25% 90%'}}><Who img="ronaldinho" x={270} h={1050} edge={R.hi} dim={t >= m && t < why ? 0.45 : 1} /></div></AbsoluteFill>
       <AbsoluteFill style={{clipPath: 'polygon(62% 0, 100% 0, 100% 100%, 38% 100%)', transform: `translateX(${(1 - inK) * 700}px)`}}><Back t={-t} c={M.bg} hi={M.hi} /><div style={{transform: `scale(${lift(m, why)})`, transformOrigin: '75% 90%'}}><Who img="messi" x={810} h={1050} edge={PAPER} dim={t >= r && t < m ? 0.45 : 1} /></div></AbsoluteFill>
       <svg width="1080" height="1920" style={abs({left: 0, top: 0})}><path d="M670,0 L600,420 L560,600 L610,780 L520,940 L550,1150 L480,1350 L410,1920" stroke={PAPER} strokeWidth={18} fill="none" pathLength={1} strokeDasharray={`${ease((t - s - 0.3) / 0.4)} 1`} /></svg>
-      <Txt y={130} size={200} k={(t - at('pick:1')) / 0.25}>1 MATCH</Txt>
+      <Txt y={130} size={200} k={(t - at('pick:one')) / 0.25}>1 MATCH</Txt>
       <Slab y={360} size={70} bg={PAPER} k={(t - which) / 0.3}>WHO NEVER SITS?</Slab>
       <Txt y={560} x={0} w={540} size={72} color={R.hi} k={(t - r) / 0.2}>PRIME<br />RONALDINHO</Txt>
       <Txt y={560} x={540} w={540} size={72} color={PAPER} k={(t - m) / 0.2}>PRIME<br />MESSI</Txt>
@@ -263,7 +262,7 @@ export const Film: React.FC = () => {
       <Captions t={t} />
       <Audio src={staticFile('v2/voice.mp3')} />
       {STARTS.slice(1).map((s, k) => <Sequence key={k} from={Math.max(0, Math.round((s - 0.08) * fps))}><Audio src={staticFile('v2/whoosh.mp3')} volume={0.35} /></Sequence>)}
-      {['hook:goal', 'pass:scoops', 'pass:scores', 'ballon:win', 'ballon:2', 'stood:fans', 'eight:91', 'one:never', 'pick:Ronaldinho', 'pick:Messi'].map((r) => <Sequence key={r} from={Math.round(at(r) * fps)}><Audio src={staticFile('v2/thud.mp3')} volume={0.55} /></Sequence>)}
+      {['hook:goal', 'pass:scooped', 'pass:finished', 'ballon:won', 'ballon:twice', 'stood:fans', 'eight:ninety', 'one:won', 'pick:Ronaldinho', 'pick:Messi'].map((r) => <Sequence key={r} from={Math.round(at(r) * fps)}><Audio src={staticFile('v2/thud.mp3')} volume={0.55} /></Sequence>)}
     </AbsoluteFill>
   );
 };
