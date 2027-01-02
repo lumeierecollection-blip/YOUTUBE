@@ -218,7 +218,7 @@ Which of those decisions do you think mattered most?""",[],"End on the question.
 
 ep = {"channel":"hidden-past","title":"How Hitler Rose to Power: The Decisions That Let a Democracy Fall",
  "description":"How Adolf Hitler came to power: defeat, depression, emergency rule, violence and the conservative politicians who thought they could control him. A documentary history.",
- "voice":{"engine":"edge","voice":"en-GB-RyanNeural","rate":"-4%"},
+ "voice":{"engine":"kokoro","voice":"bm_george","speed":0.94},
  "theme":{"bg":"#14110E","paper":"#E9DFC8","ink":"#1D1813","cream":"#F2EADA","dim":"#A79C86","red":"#9E2B25","blue":"#3D5A73",
           "fonts":[{"family":"HPSerif","asset":"font-serif","weight":"500"},{"family":"HPSerif","asset":"font-serif-b","weight":"700"},{"family":"HPSans","asset":"font-sans","weight":"400"}]},
  "music":{"cues":[{"asset":"bed-a","from_scene":"s01","gain_db":-19},{"asset":"bed-b","from_scene":"s17","gain_db":-19},{"asset":"bed-c","from_scene":"s29","gain_db":-20},{"asset":"bed-d","from_scene":"s38","gain_db":-22}]},
