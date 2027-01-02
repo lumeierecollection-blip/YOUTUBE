@@ -5,7 +5,7 @@ import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { clamp } from "./lib.js";
 export const K = 36320, my = lat => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2;
-const OX = (-122.4 + 180) / 360, OY = my(37.8), EX = 2;
+const OX = (120.2 + 180) / 360, OY = my(13.8), EX = 2;
 export const X = lon => ((lon + 180) / 360 - OX) * K, Z = lat => (my(lat) - OY) * K;
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("img " + src)); i.src = src; });
 async function dem(src, z, x0, y0) {
@@ -49,10 +49,10 @@ export async function makeMap(canvas, W, H, A) {
     T.renderOrder = i; S.add(T); layers.push(T);
   }
   const fine = dems[dems.length - 1], height = (lon, lat) => { for (let i = dems.length - 1; i > 0; i--) { const D = dems[i], x = (lon + 180) / 360, y = my(lat); if (x >= D.x0 && x <= D.x0 + D.w && y >= D.y0 && y <= D.y0 + D.h) return D.at(lon, lat) * A.plates[i].ex; } return dems[0].at(lon, lat) * A.plates[0].ex; };
-  // the bridge line: San Francisco - Yerba Buena Island - Oakland
-  const curve = new THREE.CatmullRomCurve3([[-122.3925, 37.7885], [-122.3780, 37.7985], [-122.3655, 37.8105], [-122.3400, 37.8175], [-122.3100, 37.8230]].map(p => new THREE.Vector3(X(p[0]), .35, Z(p[1]))), false, "centripetal");
+  // the order's route: Tokyo to Lubang
+  const curve = new THREE.CatmullRomCurve3([[139.7, 35.7], [133, 30], [126, 22], [121.5, 16], [120.2, 13.8]].map(p => new THREE.Vector3(X(p[0]), 3, Z(p[1]))), false, "centripetal");
   const pts = curve.getSpacedPoints(160), g = new LineGeometry(); g.setPositions(pts.flatMap(p => [p.x, p.y, p.z]));
-  const lm = new LineMaterial({ color: "#ffb020", linewidth: 14, transparent: true, depthTest: false }); lm.resolution.set(W, H); const line = new Line2(g, lm); line.frustumCulled = false; line.renderOrder = 9; S.add(line);
+  const lm = new LineMaterial({ color: "#ffb020", linewidth: 12, transparent: true, depthTest: false }); lm.resolution.set(W, H); const line = new Line2(g, lm); line.frustumCulled = false; line.renderOrder = 9; S.add(line);
   const V = new THREE.Vector3();
   return {
     project(lon, lat, up = 0) { V.set(X(lon), height(lon, lat) + up, Z(lat)).project(C); return { x: (V.x + 1) / 2 * W, y: (1 - V.y) / 2 * H, z: V.z }; },

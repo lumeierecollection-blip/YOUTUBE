@@ -8,7 +8,7 @@ out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 S = json.load(open(os.path.join(here, "..", "script.json"))); R = json.load(open(os.path.join(here, "request.json")))
 text = " ".join(l["text"] for l in S["lines"])
 W = WhisperModel("small.en", device="cpu", compute_type="int8")
-norm = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower().replace("ten thousand", "10 000").replace("10,000", "10 000").replace("eighteen fifty nine", "1859").replace("apologised", "apologized")).split()
+norm = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower().replace("thirty", "30").replace("world war ii", "world war 2").replace("world war two", "world war 2").replace("traveller", "traveler")).split()
 def judge(mp3):
     q = 'Listen to this narration. Reply with JSON only: {"accent":"...","natural_0_10":n,"varied_pitch_0_10":n,"defects":["..."]}'
     b = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mpeg", "data": base64.b64encode(open(mp3, "rb").read()).decode()}}, {"text": q}]}], "generationConfig": {"responseMimeType": "application/json"}}

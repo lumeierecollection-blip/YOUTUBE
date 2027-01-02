@@ -4,46 +4,49 @@ try {
   const [D, A] = await Promise.all([J("data.json"), J("assets.json")]); for (const f of ["700 40px BC", "600 40px BC", "italic 500 40px NR"]) await document.fonts.load(f);
   const c = D.cue, END = D.dur, map = await makeMap($("m"), W, H, A);
   const k = (t, lon, lat, dist, pitch, bear, hold) => ({ t, lon, lat, ld: Math.log(dist), pitch, bear, hold });
-  const P = path([k(-.4, -104, 38, 4200, 30, 0), k(c.emperor, -122.2, 37.7, 150, 45, 14), k(c.s2, -122.41, 37.795, 15, 52, 24), k(c.s3, -122.404, 37.794, 10, 50, -6), k(c.s4 - .2, -122.404, 37.794, 9.5, 48, -20),
-    k(c.s5, -122.41, 37.79, 13, 54, -34), k(c.s6, -122.41, 37.792, 11, 50, 6), k(c.s7 - .2, -122.40, 37.795, 12, 48, 20), k(c.opened, -122.355, 37.806, 17, 50, 18), k(c.s8 + .2, -122.402, 37.793, 12, 46, -10),
-    k(c.around, -122.406, 37.792, 9, 44, -20), k(c.s9, -122.42, 37.79, 40, 45, 0), k(END + .2, -104, 38, 4200, 30, 0)]);
+  const P = path([k(-.4, 122, 18, 900, 40, 8), k(c.s2, 121, 16, 520, 40, 0), k(c.island, 120.2, 13.8, 42, 48, -14), k(c.s3, 120.18, 13.79, 30, 52, -26), k(c.s4, 120.22, 13.8, 55, 45, 4), k(c.s5, 120.2, 13.78, 34, 52, 18),
+    k(c.s6, 120.16, 13.8, 22, 55, -8), k(c.s7, 120.24, 13.82, 44, 48, -30), k(c.s8, 120.2, 13.79, 26, 54, 12), k(c.s9, 120.17, 13.77, 20, 56, 34), k(c.s10, 120.2, 13.8, 70, 44, 0), k(c.s11, 132, 27, 2100, 30, 0), k(c.s12 + .2, 127, 22, 1600, 35, 0),
+    k(c.order, 120.2, 13.8, 36, 50, -12), k(c.s13, 120.2, 13.8, 120, 45, 0), k(END + .2, 122, 18, 900, 40, 8)]);
   const mk = (cls, html, css = {}) => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; Object.assign(e.style, css); ov.appendChild(e); return e; };
   const show = (e, x, y, o, s = 1, ax = .5, ay = 0, rot = 0) => { e.style.display = o > .004 ? "block" : "none"; if (o <= .004) return; e.style.opacity = o; e.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${s}) translate(${-ax * 100}%,${-ay * 100}%)`; };
   const win = (t, a, b, i = .14, o = .12) => ss(a, a + i, t) * (1 - ss(b - o, b, t)), pop = (t, a) => .86 + .14 * outBack((t - a) / .26);
   const card = (img, w, name, sub) => mk("ph", `<img src="${img}" style="width:${w}px"><p style="font-size:46px">${name}<i style="font-size:32px">${sub}</i></p>`);
   const pl = (txt, size, amber) => mk("pl" + (amber ? " a" : ""), txt, { fontSize: size + "px" });
+  const note = (txt, sub) => mk("ph", `<div style="width:840px;padding:40px 34px 24px;font-family:NR;font-style:italic;font-size:78px;line-height:1.18;color:#2a1d0c;text-align:center">${txt}</div><p style="font-size:40px">${sub}</p>`);
   const E = {
-    full: card(A.img.standing, 570, "JOSHUA NORTON", "“Norton I”, photograph by Bradley &amp; Rulofson"),
-    close: card(A.img.portrait, 600, "BANKRUPT, 1856", "Joshua A. Norton"),
-    proc: mk("ph", `<div style="width:820px;padding:34px 30px 20px;font-family:NR;font-style:italic;font-size:54px;line-height:1.24;color:#2a1d0c;text-align:center">“…declare and proclaim myself<br><b style="font-size:84px">Emperor</b><br>of these United States”</div><p style="font-size:40px">HIS PROCLAMATION<i style="font-size:32px">San Francisco, 1859</i></p>`),
-    second: card(A.img.second, 390, "EMPEROR NORTON I", "in uniform"),
-    money: card(A.img.money, 900, "HIS OWN MONEY", "Accepted by some restaurants"),
-    portrait: card(A.img.portrait, 520, "EMPEROR NORTON", "Arrested as insane, 1867"),
-    carriage: card(A.img.carriage, 520, "“CARRIAGE OF STATE”", "Photograph, 1869"),
-    wasp: card(A.img.wasp, 620, "THE WASP, 17 JANUARY 1880", "Cover marking his death"),
-    abol: pl("CONGRESS: “ABOLISHED”", 74), ign: pl("IGNORED", 120, true), freed: pl("FREED + APOLOGY", 84, true), br: pl("BAY BRIDGE, 1936", 88, true),
-    crowd: mk("lb", "", { fontSize: "170px" }), q: pl("EMPEROR?", 120, true), cap: mk("", "")
+    full: card(A.img.surrender, 960, "MANILA, 11 MARCH 1974", "Onoda surrenders his sword to President Marcos"),
+    young: card(A.img.portrait, 600, "HIROO ONODA", "Second lieutenant, Japanese army"),
+    island: card(A.img.island, 520, "LUBANG ISLAND", "Philippines"),
+    orders: note("“Under no circumstances”<br><b style=\"font-size:104px\">SURRENDER</b>", "His orders, 1944"),
+    leaf: note("“The war ended<br>on 15 August.<br>Come down!”", "A note left by islanders, 1945"),
+    brothers: card(A.img.brothers, 520, "DECEMBER 1944", "Onoda and his brother before he left"),
+    family: note("Letters from home,<br>dropped from the air", "February 1952"),
+    kozuka: card(A.img.kozuka, 500, "KINSHICHI KOZUKA", "His last companion, killed 1972"),
+    young2: card(A.img.portrait, 520, "STILL UNDER ORDERS", "1944 photograph"),
+    ceremony: card(A.img.ceremony, 760, "THE ORDER OBEYED", "Surrender, March 1974"),
+    q: pl("UNTIL 1974?", 120, true), never: pl("NEVER", 130, true), trick: pl("“A TRICK”", 110, true), dead: pl("UP TO 30 DEAD", 100, true),
+    one: pl("1950: ONE SURRENDERS", 66), two: pl("1954, 1972: TWO KILLED", 66), alone: pl("ALONE", 130, true), found: pl("FOUND: FEBRUARY 1974", 70), no: pl("REFUSED", 120, true),
+    major: pl("MAJOR TANIGUCHI", 84), books: pl("NOW A BOOKSELLER", 88, true), years: mk("lb", "", { fontSize: "190px" }), cap: mk("", "")
   }; E.cap.id = "cap";
   await Promise.all([...document.images].map(i => i.decode()));
   window.seek = t => {
-    map.render({ ...P(t), bridge: ss(c.s7 + .3, c.opened + .3, t) * (1 - ss(c.s8 - .2, c.s8 + .1, t)) });
-    const drift = (a) => 1 + .035 * clamp((t - a) / 4);
-    // 1 the man is on screen from the first frame
-    show(E.full, 540, 230, t < c.s2 ? 1 - ss(c.s2 - .14, c.s2, t) : ss(END - .25, END - .02, t), drift(0) * (t > END / 2 ? 1 / drift(0) : 1), .5, 0, -1.2);
-    show(E.q, 540, 105, win(t, c.emperor - .05, c.s2), pop(t, c.emperor));
-    show(E.close, 540, 300, win(t, c.s2 - .02, c.s3), pop(t, c.s2) * drift(c.s2), .5, 0, 1.4);
-    show(E.proc, 540, 360, win(t, c.s3, c.s4), pop(t, c.s3), .5, 0, -1);
-    show(E.second, 540, 560, win(t, c.s4, c.s5), drift(c.s4), .5, 0, 1);
-    show(E.abol, 540, 260, win(t, c.s4 + .2, c.s5), pop(t, c.s4 + .2));
-    show(E.ign, 540, 420, win(t, c.ignored, c.s5), pop(t, c.ignored));
-    show(E.money, 540, 420, win(t, c.s5 + .35, c.s6), pop(t, c.s5 + .35) * drift(c.s5), .5, 0, -1.6);
-    show(E.portrait, 540, 270, win(t, c.s6 - .02, c.s7), drift(c.s6), .5, 0, 1.2);
-    show(E.freed, 540, 1220, win(t, c.freed, c.s7), pop(t, c.freed));
-    show(E.carriage, 540, 230, win(t, c.s7 - .02, c.opened - .1), drift(c.s7), .5, 0, -1.4);
-    show(E.br, 540, 380, win(t, c.opened, c.s8), pop(t, c.opened));
-    show(E.wasp, 540, 220, win(t, c.s8 - .02, c.around), drift(c.s8), .5, 0, 1);
-    { const n = Math.round(10000 * ss(c.around, c.around + 1.1, t) / 100) * 100; E.crowd.innerHTML = `${n.toLocaleString("en-GB")}<small style="font-size:58px">came to view his body (press count)</small>`; show(E.crowd, 540, 420, win(t, c.around, c.s9), pop(t, c.around)); }
-    if (t >= c.s9 && t < END - .25) { show(E.full, 540, 230, win(t, c.s9, END, .2, .001), drift(c.s9), .5, 0, -1.2); }
+    map.render({ ...P(t), bridge: ss(c.s11 + .2, c.s12 + .6, t) * (1 - ss(c.order + .6, c.order + 1, t)) });
+    const drift = (a) => 1 + .05 * clamp((t - a) / 4);
+    const S2 = (e, y, a, b, rot = 0) => show(e, 540, y, win(t, a, b), pop(t, a) * drift(a), .5, 0, rot);
+    // frame 0: the payoff photograph
+    show(E.full, 540, 300, t < c.s2 ? 1 - ss(c.s2 - .14, c.s2, t) : ss(END - .25, END - .02, t), t > END / 2 ? 1 : drift(0), .5, 0, -1.2);
+    show(E.q, 540, 150, win(t, c.until - .05, c.s2), pop(t, c.until));
+    S2(E.young, 300, c.s2 - .02, c.island, 1.4); S2(E.island, 250, c.island, c.s3, -1);
+    S2(E.orders, 420, c.s3, c.s4, -1); S2(E.never, 1150, c.never, c.s4);
+    S2(E.leaf, 380, c.s4, c.s5, 1.2); S2(E.young2, 260, c.s5, c.s6, -1.4); S2(E.trick, 1190, c.trick, c.s6);
+    S2(E.dead, 620, c.thirty, c.s7);
+    S2(E.brothers, 240, c.s7, c.stayed, 1.2); S2(E.family, 560, c.stayed, c.s8, -1);
+    S2(E.one, 420, c.s8, c.alone); S2(E.two, 560, c.two, c.alone); S2(E.alone, 620, c.alone, c.s9);
+    S2(E.kozuka, 240, c.s9, c.refused, -1.2); S2(E.found, 1130, c.s9 + .2, c.refused); S2(E.no, 620, c.refused, c.s10);
+    S2(E.major, 520, c.commander, c.s11); S2(E.major, 420, c.s11, c.s12); S2(E.books, 640, c.books, c.s12);
+    { const n = Math.round(29 * ss(c.s12 + .1, c.order, t)); E.years.innerHTML = `${n}<small style="font-size:64px">years after the war ended</small>`; show(E.years, 540, 420, win(t, c.s12, c.order), pop(t, c.s12)); }
+    S2(E.ceremony, 300, c.order, c.s13, 1);
+    if (t >= c.s13 && t < END - .25) show(E.full, 540, 300, win(t, c.s13, END, .2, .001), drift(c.s13), .5, 0, -1.2);
         const cp = D.caps.find(x => t >= x.s - .04 && t < x.e); if (cp) E.cap.innerHTML = cp.w.map(w => `<span class="${t >= w.s - .03 && t < w.n ? "on" : ""}">${w.t}</span>`).join(" "); show(E.cap, 0, 1420, cp ? 1 : 0, 1, 0, .5);
   };
   window.seek(0); window.READY = true;

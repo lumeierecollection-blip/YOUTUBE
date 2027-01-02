@@ -1,4 +1,4 @@
-"""Sound for the Emperor Norton Short. Foley is synthesised here and placed on the picture's own cue times (data.json); paper and impact are the library's CC0 files; music is Kevin MacLeod, "On the Passing of Time" (CC BY 3.0).
+"""Sound for the Onoda Short. Foley is synthesised here and placed on the picture's own cue times (data.json); paper and impact are the library's CC0 files; music is Kevin MacLeod, "On the Passing of Time" (CC BY 3.0).
 mix.py <data.json> <voice> <music> <paper> <impact> <out.wav> <stems-dir>"""
 import sys, json, subprocess, numpy as np, os
 SR = 48000; D = json.load(open(sys.argv[1])); c = D["cue"]; N = int(D["dur"] * SR); rnd = np.random.default_rng(4)
@@ -24,15 +24,14 @@ def thud(f=62, q=.13): t = np.arange(int(.6 * SR)) / SR; return np.sin(2 * np.pi
 def wind(d, pts, lo, hi): return bp(rnd.standard_normal(int(d * SR)), lo, hi) * env(int(d * SR), pts)
 pap = load(sys.argv[4]); pk = int(np.argmax(np.abs(pap))); pap = pap[max(0, pk - 4000):pk + 16000]; pap = pap / (np.abs(pap).max() + 1e-9) * np.exp(-np.linspace(0, 4, len(pap)))
 imp = load(sys.argv[5]); imp = imp / (np.abs(imp).max() + 1e-9)
-put(wind(c["s2"], [(0, 0), (c["s2"] * .5, 1), (c["s2"], 0)], 250, 1500), 0, .35)                                            # the flight in
-for t in (c["s2"], c["declared"] - .3, c["s5"] + .35, c["s6"], c["s7"], c["s8"]): put(pap, t - .05, .42); put(knock(140, .05), t + .02, .3)   # prints laid down
-put(knock(120, .09), c["fortune"], .5); put(imp[:int(1.6 * SR)], c["ignored"], .38)
-for i in range(14): put(coin(), c["money"] - .05 + i * .03 + rnd.uniform(0, .02), .10 * rnd.uniform(.5, 1))
-put(knock(170, .1), c["freed"], .5); put(thud(58, .22), c["opened"], .7); put(thud(62, .2), c["around"], .5)
+put(wind(c["s2"], [(0, 0), (c["s2"] * .5, 1), (c["s2"], 0)], 250, 1500), 0, .35)
+for t in (c["s2"], c["island"], c["s3"], c["s4"], c["s5"], c["s7"], c["stayed"], c["s9"], c["s11"], c["order"]): put(pap, t - .05, .42); put(knock(140, .05), t + .02, .3)   # prints laid down
+put(knock(120, .09), c["never"], .6); put(imp[:int(1.6 * SR)], c["thirty"], .42); put(knock(170, .1), c["refused"], .5); put(thud(58, .22), c["books"], .7); put(thud(62, .2), c["order"], .6)
+put(rustle(1.6, [(0, 0), (.3, 1), (1.6, 0)], 220), c["s6"], .25)
 fx = fx[:N]
 v = load(sys.argv[2]); v = np.pad(v, (0, max(0, N - len(v))))[:N]
 m = load(sys.argv[3], float(os.environ.get("MUSIC_SS", "0")), D["dur"] + .1); m = np.pad(m, (0, max(0, N - len(m))))[:N]
-m *= env(N, [(0, .75), (.6, .85), (c["s2"], .7), (c["s5"], .95), (c["s7"], .9), (c["s8"], .55), (c["s9"], .9), (D["dur"], .5)])
+m *= env(N, [(0, .75), (.6, .85), (c["s2"], .7), (c["s6"], .6), (c["s7"], .9), (c["s9"], .75), (c["s13"], .95), (D["dur"], .5)])
 def lufs(x, name):
     p = f"{sys.argv[7]}/{name}.wav"; subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s16le", p], input=(x * .5).astype(np.float32).tobytes(), check=True)
     e = subprocess.run(["ffmpeg", "-nostats", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(e.rsplit("I:", 1)[1].split()[0]) + 6.02

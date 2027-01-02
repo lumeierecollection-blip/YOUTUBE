@@ -17,10 +17,10 @@ while i < len(toks):
     n = sum(len(toks[q]["t"]) for q in range(i, j)); c = s
     for q in range(i, j): toks[q]["s"] = c; c += (e - s) * len(toks[q]["t"]) / n; toks[q]["e"] = c
     i = j
-def at(l, w): return round([t for t in toks if t["l"] == l and norm(t["t"]) == w][0]["s"], 3)
+def at(l, w): return round([t for t in toks if t["l"] == l and norm(t["t"]).startswith(w)][0]["s"], 3)
 cue = {l["id"]: round([t for t in toks if t["l"] == l["id"]][0]["s"], 3) for l in script["lines"]}
-cue.update(emperor=at("s1", "emperor"), fortune=at("s2", "fortune"), declared=at("s3", "declared"), ignored=at("s4", "ignored"), money=at("s5", "money"),
-           freed=at("s6", "freed"), apologised=at("s6", "apologised"), opened=at("s7", "opened"), around=at("s8", "around"))
+cue.update(until=at("s1", "until"), island=at("s2", "philippine"), never=at("s3", "never"), trick=at("s5", "trick"), thirty=at("s6", "thirty"), stayed=at("s7", "stayed"),
+           two=at("s8", "two"), alone=at("s8", "alone"), refused=at("s9", "refused"), commander=at("s10", "commander"), books=at("s11", "selling"), order=at("s12", "order"))
 caps, cur = [], []
 for i, t in enumerate(toks):
     cur.append(t); L = sum(len(x["t"]) + 1 for x in cur); end = re.search(r"[.,:?!]$", t["t"]); nl = i + 1 == len(toks) or toks[i+1]["l"] != t["l"]

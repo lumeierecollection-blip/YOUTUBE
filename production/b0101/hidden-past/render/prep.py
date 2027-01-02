@@ -20,14 +20,14 @@ def plate(url, box, z, name):
         for y in range(y0, y1 + 1): im.paste(Image.open(io.BytesIO(get(url.format(z=z, x=x, y=y)).content)).convert("RGB"), ((x - x0) * 256, (y - y0) * 256))
     im.save(a / name, quality=88) if name.endswith("jpg") else im.save(a / name); print(name, im.size, flush=True)
     return dict(src="a/" + name, z=z, x0=x0, y0=y0)
-US, BAY, CITY = (-150, -55, 5, 62), (-123.3, -121.4, 36.9, 38.6), (-122.50, -122.33, 37.73, 37.85)
+US, BAY, CITY = (100, 150, 2, 45), (119.0, 122.0, 12.8, 15.4), (119.9, 120.45, 13.6, 14.0)
 plates = [dict(col=plate(EOX, US, 5, "us.jpg"), dem=plate(DEM, US, 4, "us_dem.png"), drop=1.2, ex=9, showBelow=1e9),
           dict(col=plate(EOX, BAY, 11, "bay.jpg"), dem=plate(DEM, BAY, 10, "bay_dem.png"), drop=.08, ex=2.2, showBelow=900),
           dict(col=plate(EOX, CITY, 14, "city.jpg"), dem=plate(DEM, CITY, 13, "city_dem.png"), drop=0, ex=2.2, showBelow=40)]
 img = {}
 (site / "img").mkdir(exist_ok=True)
 for f in sorted((E / "img").glob("*.jpg")): shutil.copy(f, site / "img" / f.name); img[f.stem] = "img/" + f.name
-assert {"portrait", "standing", "second", "money", "carriage", "wasp"} <= set(img), sorted(img)
+assert {"portrait", "brothers", "surrender", "ceremony", "kozuka", "island"} <= set(img), sorted(img)
 for f in (E / "film").iterdir():
     if f.suffix in (".html", ".js"): shutil.copy(f, site / f.name)
 shutil.copytree(nm / "three" / "build", site / "three" / "build", dirs_exist_ok=True); shutil.copytree(nm / "three" / "examples" / "jsm", site / "three" / "examples" / "jsm", dirs_exist_ok=True)
