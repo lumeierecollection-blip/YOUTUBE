@@ -13,13 +13,15 @@ def api(p):
         except Exception as e:  # noqa: BLE001
             print("retry", e, file=sys.stderr)
             time.sleep(20 * (i + 1))
-    return {}
+    return None
 
 
 out = {}
 for q in [x.strip() for x in open(sys.argv[1]) if x.strip()]:
     r = api({"action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 10,
              "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 2400})
+    if r is None:
+        out[q] = "SEARCH FAILED"; print(q, "SEARCH FAILED"); time.sleep(30); continue
     rows = []
     for p in sorted((r.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)):
         ii = p["imageinfo"][0]
@@ -30,5 +32,5 @@ for q in [x.strip() for x in open(sys.argv[1]) if x.strip()]:
                      "date": g("DateTimeOriginal"), "desc": g("ImageDescription"), "credit": g("Credit")})
     out[q] = rows
     print(q, len(rows))
-    time.sleep(3)
+    time.sleep(8)
 json.dump(out, open(sys.argv[2], "w"), indent=1)
