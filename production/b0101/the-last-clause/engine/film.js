@@ -31,9 +31,9 @@ async function build(){
   screen.position.z=-9;scene.add(screen);
   // 54 silhouettes in three groups of 18
   for(let g3=0;g3<3;g3++)for(let n=0;n<18;n++){const i=n%3,j=Math.floor(n/3),g=cutout(P[C.men[(n+g3)%C.men.length]],1.05+rnd()*.14);g.mat.shade.value=1;g.mat.op.value=.94;if(rnd()<.5)g.scale.x=-1;
-    g.a={x:(g3-1)*2.05+(i-1)*.56,z:-3.2-j*1.15,from:(g3<1?-1:1)*(7+rnd()*4),d:rnd()*.4+j*.08,p:rnd()*6,g:g3,n};scene.add(g);men.push(g);}
-  ['ChatGPT','SEARCH','NOTHING'].forEach((name,k)=>{const s=new T.Sprite(new T.SpriteMaterial({map:paper(460,150,(x,w,h)=>{x.fillStyle=k?INK:YEL;x.fillRect(0,0,w,h);x.fillStyle=k?PAPER:INK;x.font='72px AB';x.textAlign='center';x.textBaseline='middle';x.fillText(name,w/2,h/2+4,w-40)})}));s.position.set((k-1)*2.05,2.15,-3.2);scene.add(s);tags.push(s)});
-  headT=paper(1000,1000,(x,w,h)=>drawHead(x,w,h,0,0,''));head=board(headT,4.2,{lift:.7});head.position.z=-7;scene.add(head);
+    g.a={x:(g3-1)*1.28+(i-1)*.36,z:-3.2-j*1.15,from:(g3<1?-1:1)*(7+rnd()*4),d:rnd()*.4+j*.08,p:rnd()*6,g:g3,n};scene.add(g);men.push(g);}
+  ['ChatGPT','SEARCH','NOTHING'].forEach((name,k)=>{const s=new T.Sprite(new T.SpriteMaterial({map:paper(460,150,(x,w,h)=>{x.fillStyle=k?INK:YEL;x.fillRect(0,0,w,h);x.fillStyle=k?PAPER:INK;x.font='72px AB';x.textAlign='center';x.textBaseline='middle';x.fillText(name,w/2,h/2+4,w-40)})}));s.position.set((k-1)*1.28,2.15,-3.2);scene.add(s);tags.push(s)});
+  headT=paper(1000,1000,(x,w,h)=>drawHead(x,w,h,0,0,''));head=board(headT,4.0,{lift:1.45});head.position.z=-7;scene.add(head);
   card=sheet('the one request','QUOTE IT','the essay you just wrote',INK);card.position.z=-7;scene.add(card);
   limits=sheet('how far it goes','1 TASK','small group · unreviewed at release',INK);limits.position.z=-7;scene.add(limits);
   two=[['1','CLOSE IT'],['2','SAY A LINE']].map(([a,b],i)=>{const g=board(paper(700,1000,(x,w,h)=>{x.fillStyle=PAPER;x.fillRect(0,0,w,h);x.textAlign='center';x.textBaseline='middle';x.fillStyle=RED;x.font='320px AB';x.fillText(a,w/2,380);x.fillStyle=INK;x.font='104px AB';x.fillText(b,w/2,720,w-60)}),2.25,{lift:.9});g.position.set(i?1.27:-1.27,0,-8);g.rotation.y=i?-.13:.13;scene.add(g);return g});
@@ -43,12 +43,12 @@ async function setFilm(t){const u=t>=L[13]-.1?t-DUR:t,n=C.film.count,f=Math.min(
 const between=(t,a,b)=>t>=a&&t<b;
 const drop=(t,a)=>(back(seg(t,a,a+.35),1.15)-1)*4;
 function pose(t){
-  screen.visible=t<L[1]+.25||between(t,L[12]-.1,DUR);if(t>=L[12]-.1&&t<L[13]-.1)screen.visible=false;
+  screen.visible=t<L[1]+.25||between(t,L[8]-.05,L[10]-.05)||between(t,L[11]-.05,L[12]-.05)||t>=L[13]-.1;
   const showMen=between(t,L[1],L[3])||between(t,L[5],L[7]);
   men.forEach(g=>{const a=g.a,k=t<L[3]?eo(seg(t,L[1]+a.d,L[1]+a.d+.9)):1;g.visible=showMen&&(t>L[3]||t>L[1]+a.d);g.position.set(lerp(a.from,a.x,k),k<1?Math.abs(Math.sin(t*9+a.p))*.07:0,a.z);g.rotation.z=Math.sin(t*2+a.p)*.012;
     // in the result lines, the ones who had trouble turn red: 15 of 18, then 2 of 18 in each other group
     const red=t>=L[5]&&t<L[7]&&((a.g===0&&a.n<15&&t>L[5]+.3+a.n*.07)||(a.g>0&&a.n<2&&t>L[6]+.5+a.n*.2));g.mat.shade.value=red?0:1;g.mat.red.value=red?1:0});
-  tags.forEach((s,k)=>{const a=L[2]+k*.75,ks=t>=L[5]?1:back(seg(t,a,a+.3));s.visible=(between(t,L[2],L[3])||between(t,L[5],L[7]))&&ks>0;s.scale.set(1.5*ks,.49*ks,1)});
+  tags.forEach((s,k)=>{const a=L[2]+k*.75,ks=t>=L[5]?1:back(seg(t,a,a+.3));s.visible=(between(t,L[2],L[3])||between(t,L[5],L[7]))&&ks>0;s.scale.set(1.16*ks,.38*ks,1)});
   const h1=between(t,L[3],L[4]-.05),h2=between(t,L[7],L[8]-.05);head.visible=h1||h2;
   if(head.visible){headT.redraw((x,w,h)=>drawHead(x,w,h,h1?seg(t,L[3]+.5,L[3]+2):1,h2?eio(seg(t,L[7]+.6,L[7]+1.8)):0,h1?'BRAIN SIGNALS':'ChatGPT GROUP'));head.position.y=drop(t,h1?L[3]:L[7])}
   card.visible=between(t,L[4]-.05,L[5]);if(card.visible)card.position.y=drop(t,L[4]-.05);
@@ -60,7 +60,7 @@ function camera(t){
     [L[1]+.9,0,5.6,5.2, 0,.9,-6,50,.012],[L[2],0,6.4,4.6, 0,.8,-6,50,0],[L[3]-.05,.4,4.2,2.8, 0,1.2,-5.6,48,-.01],
     [L[3],0,2.9,3.6, 0,2.9,-7,50,0],[L[4]-.06,0,2.9,1.8, 0,2.8,-7,50,0],
     [L[4],0,2.8,2.8, 0,3.0,-7,50,.012],[L[5]-.05,0,2.8,1.6, 0,2.9,-7,50,0],
-    [L[5],-1.6,4.4,3.0, -1.6,.9,-5.2,48,0],[L[6]-.05,-1.5,4.0,2.2, -1.5,.9,-5.2,46,0],[L[6]+.5,0,5.8,4.8, 0,.9,-5.6,50,0],[L[7]-.05,0,5.4,4.2, 0,.9,-5.6,50,0],
+    [L[5],-.9,5.0,3.8, -.9,.9,-5.4,50,0],[L[6]-.05,-.8,4.8,3.2, -.8,.9,-5.4,49,0],[L[6]+.5,0,5.8,4.8, 0,.9,-5.6,50,0],[L[7]-.05,0,5.4,4.2, 0,.9,-5.6,50,0],
     [L[7],0,2.9,3.2, 0,2.9,-7,50,0],[L[8]-.06,0,2.9,1.4, 0,2.8,-7,50,.008],
     [L[8],0,3.2,3.6, 0,2.2,-7,52,0],[L[9],0,2.6,1.6, 0,2.1,-7,52,.01],[L[10]-.06,0,2.5,1.0, 0,2.1,-7,52,0],
     [L[10],0,2.8,2.8, 0,3.0,-7,50,0],[L[11]-.05,0,2.9,1.6, 0,3.0,-7,50,.01],
@@ -78,10 +78,10 @@ function overlay(t){
     label('drawn essay',1290,u+1,0,L[1],{f:'PM',fs:30});}
   label('MIT MEDIA LAB',230,t,L[1]+.1,L[2]);big('54',420,300,t,L[1]+1,L[2]);label('PEOPLE · 3 GROUPS',610,t,L[1]+1.2,L[2],{bg:YEL,fg:INK,fs:52});
   big('ONE TOOL EACH',330,118,t,L[2]+.1,L[3]);
-  label('ESSAYS, WITH EEG SENSORS ON',300,t,L[3]+.1,L[4]);label('illustration',1340,t,L[3]+.2,L[4],{f:'PM',fs:30});
+  label('ESSAYS, WITH EEG SENSORS ON',300,t,L[3]+.1,L[4]);label('illustration',420,t,L[3]+.2,L[4],{f:'PM',fs:30});
   big('15 OF 18',330,210,t,L[5]+.1,L[6]-.05,{c:'#ff5a52'});label('ChatGPT: TROUBLE QUOTING',500,t,L[5]+.5,L[6]-.05,{bg:RED,fg:'#fff'});
   big('2 OF 18',330,210,t,L[6]+.2,L[7],{c:YEL});label('SEARCH, AND NOTHING: EACH',500,t,L[6]+.5,L[7]);
-  big('LEAST LINKED',300,130,t,L[7]+.6,L[8],{c:'#ff5a52'});label('illustration, not the study’s data',1340,t,L[7]+.2,L[8],{f:'PM',fs:30});
+  big('LEAST LINKED',300,130,t,L[7]+.6,L[8],{c:'#ff5a52'});label('illustration, not the study’s data',430,t,L[7]+.2,L[8],{f:'PM',fs:30});
   big('IS CHATGPT',340,140,t,L[8]+.05,L[9]);big('ROTTING YOUR BRAIN?',500,110,t,L[8]+.4,L[9],{c:YEL});
   big('CAN’T SAY',520,200,t,L[9]+.3,L[10],{c:'#ff5a52',r:-.08,s:2.2});label('this study did not test that',720,t,L[9]+.6,L[10],{f:'PM',fs:36});
   big('TRY IT TONIGHT',360,120,t,L[11]+.1,L[13]-.1,{c:YEL});
