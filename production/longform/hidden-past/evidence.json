@@ -1,0 +1,317 @@
+[
+ {
+  "claim_id": "myth",
+  "claim": "The Weimar Republic emerged from the November 1918 revolution; the claim that the army was stabbed in the back at home is rejected by historians and was used against the republic.",
+  "source_ids": [
+   "ww1-myth"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "appoint",
+  "claim": "Hindenburg appointed Hitler chancellor on 30 January 1933; Hitler neither won an election to the office nor seized it in a coup.",
+  "source_ids": [
+   "u-appoint",
+   "u-power"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "v-rep",
+  "claim": "The reparations total was set at 132 billion gold marks in 1921, not in the 1919 treaty; the sum Germany was actually required to pay was 50 billion.",
+  "source_ids": [
+   "w-v"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "25pt",
+  "claim": "Hitler presented the 25-point party programme in Munich on 24 February 1920; it called for excluding Jews from citizenship.",
+  "source_ids": [
+   "u-platform",
+   "u-party"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "putsch",
+  "claim": "On 8-9 November 1923 Hitler and Ludendorff attempted a coup in Munich; it failed and the party was banned.",
+  "source_ids": [
+   "t-putsch"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "trial",
+  "claim": "Convicted of high treason in April 1924, Hitler was sentenced to five years and served about nine months at Landsberg, where he began Mein Kampf.",
+  "source_ids": [
+   "w-putsch",
+   "t-putsch",
+   "u-party"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "v28",
+  "claim": "May 1928 Reichstag election: Nazi share 2.6 percent, 12 seats.",
+  "source_ids": [
+   "te-elect"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "unemp",
+  "claim": "Unemployment rose from under 1.3 million in mid-1929 to over 6 million by early 1932; it was about 6 million again at the start of 1933.",
+  "source_ids": [
+   "ox-unemp"
+  ],
+  "quote": "",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "v30",
+  "claim": "September 1930 election: 18.3 percent, 107 seats.",
+  "source_ids": [
+   "te-elect"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "art48",
+  "claim": "President Hindenburg used Article 48 emergency decrees 109 times from 1930 to 1932.",
+  "source_ids": [
+   "w-art48"
+  ],
+  "quote": "",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "sittings",
+  "claim": "The Reichstag met 94 times in 1930 and 13 times in 1932.",
+  "source_ids": [
+   "w-art48"
+  ],
+  "quote": "",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "pres",
+  "claim": "April 1932 presidential run-off: Hindenburg 53 percent, Hitler 36.8 percent, Thaelmann about 10 percent.",
+  "source_ids": [
+   "w-pres"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "saban",
+  "claim": "The SA was banned in April 1932; the ban was lifted in June under Papen.",
+  "source_ids": [
+   "w-potempa"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "prussia",
+  "claim": "On 20 July 1932 Papen's government removed the elected Prussian government by emergency decree.",
+  "source_ids": [
+   "w-pruss"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "v32j",
+  "claim": "July 1932 election: 37.3 percent, 230 seats, the largest party but short of a majority.",
+  "source_ids": [
+   "w-e28",
+   "te-elect"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "potempa",
+  "claim": "In August 1932 SA men killed Konrad Pietrzuch, a Communist miner, at Potempa; Hitler publicly backed the killers, whose death sentences were commuted.",
+  "source_ids": [
+   "w-potempa"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "v32n",
+  "claim": "November 1932 election: the Nazi share fell about four points and the party lost 34 seats, to 196.",
+  "source_ids": [
+   "w-e32n"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "schl",
+  "claim": "Schleicher became chancellor on 3 December 1932 and resigned on 28 January 1933.",
+  "source_ids": [
+   "ah-time"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "deal",
+  "claim": "Papen, helped by Oskar von Hindenburg, persuaded the President to appoint Hitler.",
+  "source_ids": [
+   "w-cabinet"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "three",
+  "claim": "At first only three cabinet members were Nazis: Hitler, Goering and Frick. Conservatives expected to control him.",
+  "source_ids": [
+   "w-cabinet",
+   "u-party"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "turner",
+  "claim": "Henry Ashby Turner argues the appointment was contingent, decided by a few individuals in the final weeks, and not inevitable.",
+  "source_ids": [
+   "turner"
+  ],
+  "quote": "",
+  "status": "disputed"
+ },
+ {
+  "claim_id": "structural",
+  "claim": "Historians dispute how far long-term weaknesses made the outcome likely; Eberhard Kolb argues it was by no means inevitable and that military emergency rule was a possible alternative.",
+  "source_ids": [
+   "kolb",
+   "turner"
+  ],
+  "quote": "",
+  "status": "disputed"
+ },
+ {
+  "claim_id": "voters",
+  "claim": "King and co-authors find the depression split those it hurt; the unemployed turned mainly to the Communists, while working poor such as artisans, shopkeepers and small farmers leaned disproportionately to the Nazis.",
+  "source_ids": [
+   "king"
+  ],
+  "quote": "",
+  "status": "disputed"
+ },
+ {
+  "claim_id": "feb4",
+  "claim": "A 4 February 1933 decree let authorities ban meetings and publications during the campaign.",
+  "source_ids": [
+   "w-decree"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "fire",
+  "claim": "The Reichstag burned on 27 February 1933; the circumstances remain debated but the Nazi leadership exploited it at once.",
+  "source_ids": [
+   "w-decree"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "decree",
+  "claim": "The 28 February 1933 decree suspended personal liberty, expression, press, assembly and privacy of post and telephone, and stayed in force until 1945.",
+  "source_ids": [
+   "w-decree"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "v33",
+  "claim": "March 1933 election: 43.9 percent, 288 of 647 seats.",
+  "source_ids": [
+   "w-e33"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "enable",
+  "claim": "On 23 March 1933 the Enabling Act passed 444 to 94; only the Social Democrats voted against; Communist deputies had been arrested or shut out.",
+  "source_ids": [
+   "bt-enable"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "dachau",
+  "claim": "The SS opened Dachau on 22 March 1933 to imprison political opponents.",
+  "source_ids": [
+   "u-dachau"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "unions",
+  "claim": "On 2 May 1933 the SA and SS occupied the free trade union offices and arrested leaders.",
+  "source_ids": [
+   "hmd"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "oneparty",
+  "claim": "A law of 14 July 1933 made the Nazi Party the only legal party.",
+  "source_ids": [
+   "u-parties"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "purge",
+  "claim": "From 30 June to 2 July 1934 Hitler had SA leaders and others killed; at least 85 deaths are confirmed.",
+  "source_ids": [
+   "u-roehm",
+   "u-1934"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "oath",
+  "claim": "Hindenburg died on 2 August 1934; the offices of president and chancellor were merged and soldiers swore a personal oath to Hitler.",
+  "source_ids": [
+   "u-1934"
+  ],
+  "quote": "",
+  "status": "established"
+ },
+ {
+  "claim_id": "shoah",
+  "claim": "The Nazis and their collaborators murdered six million Jews by 1945, and also persecuted and murdered Roma, Soviet prisoners of war, Poles and others.",
+  "source_ids": [
+   "u-dachau",
+   "u-rise"
+  ],
+  "quote": "",
+  "status": "established"
+ }
+]

@@ -1,0 +1,2429 @@
+{
+ "channel": "red-space-facts",
+ "title": "Voyager 1 Went Silent Four Days Before Its Greatest Milestone",
+ "description": "On 14 November 2026 Voyager 1 stopped sending data. Four days later it became the first human-made object one light-day from Earth. How it got there, how it is kept alive, and how it was brought back.\n\nImages: NASA/JPL-Caltech and partners (no endorsement implied). Music and effects: original synthesis. Narration: synthetic voice.\n\n#Voyager1 #space #astronomy",
+ "voice": {
+  "engine": "edge",
+  "voice": "en-US-GuyNeural",
+  "rate": "-4%"
+ },
+ "theme": {
+  "bg": "#05070B",
+  "ink": "#EDEAE2",
+  "dim": "#8D96A5",
+  "signal": "#E8503A",
+  "amber": "#F0B352",
+  "blue": "#6FA8DC",
+  "panel": "#0E131C",
+  "fonts": [
+   {
+    "family": "SG",
+    "asset": "font-sg5",
+    "weight": "400"
+   },
+   {
+    "family": "SG",
+    "asset": "font-sg7",
+    "weight": "700"
+   },
+   {
+    "family": "JB",
+    "asset": "font-jb",
+    "weight": "700"
+   }
+  ]
+ },
+ "music": {
+  "cues": [
+   {
+    "asset": "bed-silence",
+    "from_scene": "s01",
+    "gain_db": -19
+   },
+   {
+    "asset": "bed-voyage",
+    "from_scene": "s07",
+    "gain_db": -19
+   },
+   {
+    "asset": "bed-far",
+    "from_scene": "s17",
+    "gain_db": -18
+   },
+   {
+    "asset": "bed-silence",
+    "from_scene": "s25",
+    "gain_db": -20
+   },
+   {
+    "asset": "bed-far",
+    "from_scene": "s29",
+    "gain_db": -18
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "chapter": "Silence",
+   "narration": "On the fourteenth of November, 2026, the people who fly Voyager 1 noticed that something was wrong. The most distant machine human beings have ever built had stopped sending its data. There were no science readings and no health reports. There was only a bare radio tone, still arriving from the dark, with nothing written on it.",
+   "claims": [
+    "c-silent"
+   ],
+   "visual_objective": "Show data turning into an empty carrier tone",
+   "component": "Carrier",
+   "props": {
+    "date": "14 NOVEMBER 2026",
+    "title": "VOYAGER 1",
+    "label": "ILLUSTRATION · not real telemetry",
+    "after": "CARRIER ONLY"
+   },
+   "assets": [],
+   "cues": {
+    "stop": "had stopped sending"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "sfx": [
+    {
+     "asset": "sfx-telemetry",
+     "at": 0.02,
+     "gain_db": -18
+    },
+    {
+     "asset": "sfx-low",
+     "at": 0.45,
+     "gain_db": -12
+    }
+   ],
+   "sources": [
+    "s-ld"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "data blocks, flat carrier wave, date stamp",
+   "sound_design": "data chirps stop into a low hit; sparse bed",
+   "camera": {
+    "purpose": "Pull back from the last data bits to show that nothing follows them",
+    "keyframes": [
+     {
+      "x": 700,
+      "y": 540,
+      "zoom": 1.25,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "cue": "only a bare radio tone"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "chapter": "Silence",
+   "narration": "And the timing could hardly have been worse. In four days, this spacecraft was due to cross a line that nothing made by people had ever reached. It was about to be one full light-day from home.",
+   "claims": [
+    "c-silent",
+    "c-ld"
+   ],
+   "visual_objective": "The spacecraft against the stars, milestone approaching",
+   "component": "Plate",
+   "props": {
+    "asset": "art-probe",
+    "stamp": [
+     "ARTIST CONCEPT",
+     "NOVEMBER 2026"
+    ],
+    "title": "4 days to one light-day",
+    "side": "left"
+   },
+   "assets": [
+    "art-probe"
+   ],
+   "cues": {
+    "day": "one full light day"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-ld"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "artist-concept label",
+   "sound_design": "air swell",
+   "camera": {
+    "purpose": "Approach the dish that is still transmitting",
+    "keyframes": [
+     {
+      "x": 1200,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 1150,
+      "y": 480,
+      "zoom": 1.18,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s03",
+   "chapter": "Silence",
+   "narration": "This is the story of how it got there, how it has been kept alive for almost fifty years, and what happened in the weeks when it went quiet.",
+   "claims": [],
+   "visual_objective": "State the promise over the real Pale Blue Dot frame",
+   "component": "Title",
+   "props": {
+    "asset": "pbd",
+    "kicker": "RED SPACE FACTS",
+    "title": "ONE LIGHT-DAY",
+    "sub": "Voyager 1, and the month it went quiet"
+   },
+   "assets": [
+    "pbd"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "dip",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-ping",
+     "at": 0.08,
+     "gain_db": -16
+    }
+   ],
+   "sources": [],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "tracked title",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Settle on the title",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.06,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s04",
+   "chapter": "What is a light-day",
+   "narration": "First, what is a light-day? It is the distance light covers in twenty four hours. Light reaches us from the Moon in a little over one second. From the Sun it takes about eight and a third minutes. Keep going, past every planet, for hour after hour, and only after a full day of travel at the speed of light do you arrive where Voyager 1 is now.",
+   "claims": [
+    "c-moon",
+    "c-sun",
+    "c-ld"
+   ],
+   "visual_objective": "Send a pulse of light along a log scale",
+   "component": "LightRun",
+   "props": {
+    "stops": [
+     {
+      "label": "Moon",
+      "time": "1.3 s",
+      "hours": 0.000356,
+      "cue": "moon"
+     },
+     {
+      "label": "Sun",
+      "time": "8.3 min",
+      "hours": 0.1386,
+      "cue": "sun"
+     },
+     {
+      "label": "Voyager 1 · 1990",
+      "time": "≈ 5.5 h",
+      "hours": 5.5,
+      "cue": "planet"
+     },
+     {
+      "label": "Voyager 1 · now",
+      "time": "24 h",
+      "hours": 24,
+      "cue": "now"
+     }
+    ],
+    "note": "Logarithmic scale · calculated at 299,792 km/s"
+   },
+   "assets": [],
+   "cues": {
+    "moon": "from the moon",
+    "sun": "from the sun",
+    "planet": "past every planet",
+    "now": "where voyager"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-air",
+     "at": 0.1,
+     "gain_db": -20
+    }
+   ],
+   "sources": [
+    "s-earth",
+    "s-ld",
+    "s-moon"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "log axis of light travel time",
+   "sound_design": "rising air with pulse",
+   "camera": {
+    "purpose": "Travel outward with the light pulse",
+    "keyframes": [
+     {
+      "x": 700,
+      "y": 540,
+      "zoom": 1.15,
+      "at": 0
+     },
+     {
+      "x": 1100,
+      "y": 540,
+      "zoom": 1.0,
+      "cue": "past every planet"
+     },
+     {
+      "x": 1500,
+      "y": 540,
+      "zoom": 1.12,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s05",
+   "chapter": "What is a light-day",
+   "narration": "In ordinary units that is about 16.1 billion miles, or 25.9 billion kilometres. The spacecraft crossed that mark on the eighteenth of November at about 38,000 miles an hour. Because its data had stopped, the team confirmed the moment the only way they could, from the bare carrier tone and their own calculations of its path.",
+   "claims": [
+    "c-ld",
+    "c-speed",
+    "c-silent"
+   ],
+   "visual_objective": "Land the three figures as large numerals",
+   "component": "Numbers",
+   "props": {
+    "asset": "crescent",
+    "items": [
+     {
+      "value": "16.1",
+      "unit": "billion miles",
+      "cue": "a"
+     },
+     {
+      "value": "25.9",
+      "unit": "billion kilometres",
+      "cue": "b"
+     },
+     {
+      "value": "38,000",
+      "unit": "miles per hour",
+      "cue": "c"
+     }
+    ],
+    "stamp": "18 NOVEMBER 2026 · 2:16 a.m. PST",
+    "caption": "Crescent Earth and Moon, photographed by Voyager 1 soon after launch"
+   },
+   "assets": [
+    "crescent"
+   ],
+   "cues": {
+    "a": "billion miles",
+    "b": "billion kilometres",
+    "c": "miles an hour"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-ping",
+     "at": 0.15,
+     "gain_db": -18
+    }
+   ],
+   "sources": [
+    "s-ld"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "three numerals",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Lean toward the home planet as the distance is stated",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 1040,
+      "y": 540,
+      "zoom": 1.08,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "chapter": "What is a light-day",
+   "narration": "That distance changes what it means to operate a machine. A command sent today arrives tomorrow. The reply, if there is one, lands the day after. Suzanne Dodd, the project manager at the Jet Propulsion Laboratory, put it mildly. We listen to Voyager 1 every day, she said, and it just takes a little longer to communicate than it used to.",
+   "claims": [
+    "c-round",
+    "c-dodd"
+   ],
+   "visual_objective": "Draw a command going out and a reply coming back",
+   "component": "LightTrip",
+   "props": {
+    "asset": "dsn",
+    "quote": "We listen to Voyager 1 every day and send commands to the spacecraft weekly. It just takes a little longer to communicate than it used to.",
+    "who": "Suzanne Dodd, Voyager project manager, JPL"
+   },
+   "assets": [
+    "dsn"
+   ],
+   "cues": {
+    "out": "a command sent today",
+    "back": "the reply",
+    "q": "suzanne dodd"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-ping",
+     "at": 0.12,
+     "gain_db": -16
+    },
+    {
+     "asset": "sfx-ping",
+     "at": 0.34,
+     "gain_db": -20
+    }
+   ],
+   "sources": [
+    "s-ld"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "two-way signal diagram, quote",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Follow the exchange then settle on the quotation",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "cue": "the reply"
+     },
+     {
+      "x": 960,
+      "y": 760,
+      "zoom": 1.12,
+      "cue": "we listen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s07",
+   "chapter": "1977",
+   "narration": "To understand how anything got that far, you have to go back to a piece of luck. In the late 1970s the outer planets were arranged so that a spacecraft could swing from one to the next, borrowing speed from each. That kind of line-up comes round about once every 175 years. NASA built two spacecraft to use it.",
+   "claims": [
+    "c-align"
+   ],
+   "visual_objective": "Place the alignment inside deep time",
+   "component": "Timeline",
+   "props": {
+    "title": "A window that opens rarely",
+    "events": [
+     {
+      "date": "about 1802",
+      "label": "the previous such line-up (175 years earlier)",
+      "cue": "a"
+     },
+     {
+      "date": "late 1970s",
+      "label": "outer planets aligned",
+      "cue": "b"
+     },
+     {
+      "date": "about 2152",
+      "label": "the next, on the same cycle",
+      "cue": "c"
+     }
+    ],
+    "gap": 640,
+    "note": "Outer dates are arithmetic on the 175-year cycle"
+   },
+   "assets": [],
+   "cues": {
+    "a": "to understand",
+    "b": "outer planets",
+    "c": "once every"
+   },
+   "transition": {
+    "type": "push-left",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-air",
+     "at": 0.0,
+     "gain_db": -20
+    }
+   ],
+   "sources": [
+    "s-grand"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "timeline",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Track along the cycle",
+    "keyframes": [
+     {
+      "x": 760,
+      "y": 540,
+      "zoom": 1.05,
+      "at": 0
+     },
+     {
+      "x": 1160,
+      "y": 540,
+      "zoom": 1.05,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s08",
+   "chapter": "1977",
+   "narration": "Engineers shook and tested them. Each would carry cameras, magnetic field sensors, particle detectors, and a radio dish to point back at home. Voyager 2 left first. Voyager 1 followed sixteen days later, on a faster route that would put it ahead.",
+   "claims": [
+    "c-launch"
+   ],
+   "visual_objective": "Real test photographs from 1976",
+   "component": "Gallery",
+   "props": {
+    "items": [
+     {
+      "asset": "config",
+      "label": "System test configuration, October 1976"
+     },
+     {
+      "asset": "test",
+      "label": "Vibration testing, November 1976"
+     },
+     {
+      "asset": "record-prep",
+      "label": "Fitting the Golden Record, 1977"
+     }
+    ],
+    "heading": "BUILT TO LEAVE"
+   },
+   "assets": [
+    "config",
+    "test",
+    "record-prep"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-launch",
+    "s-pia-launch"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "photo strip with captions",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Walk the workshop bench photo by photo",
+    "keyframes": [
+     {
+      "x": 620,
+      "y": 540,
+      "zoom": 1.05,
+      "at": 0
+     },
+     {
+      "x": 1500,
+      "y": 540,
+      "zoom": 1.05,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s09",
+   "chapter": "1977",
+   "narration": "On the fifth of September, 1977, a Titan Centaur rocket lifted it from Cape Canaveral in Florida. It was a little before nine in the morning. Nobody watching could have expected to still be hearing from it in 2027.",
+   "claims": [
+    "c-launch"
+   ],
+   "visual_objective": "The real launch photograph",
+   "component": "Frame",
+   "props": {
+    "asset": "launch",
+    "date": "5 SEPTEMBER 1977",
+    "heading": "Launch",
+    "facts": [
+     {
+      "v": "Titan IIIE-Centaur",
+      "k": "launch vehicle"
+     },
+     {
+      "v": "8:56 a.m.",
+      "k": "local time, Cape Canaveral"
+     },
+     {
+      "v": "16 days",
+      "k": "after its twin, Voyager 2"
+     }
+    ],
+    "side": "left"
+   },
+   "assets": [
+    "launch"
+   ],
+   "cues": {
+    "a": "titan",
+    "b": "before nine"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.05,
+     "gain_db": -10
+    }
+   ],
+   "sources": [
+    "s-launch",
+    "s-pia-launch"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "fact column",
+   "sound_design": "low launch swell",
+   "camera": {
+    "purpose": "Climb the rocket as it lifts",
+    "keyframes": [
+     {
+      "x": 600,
+      "y": 800,
+      "zoom": 1.22,
+      "at": 0
+     },
+     {
+      "x": 700,
+      "y": 440,
+      "zoom": 1.1,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "chapter": "Jupiter",
+   "narration": "Eighteen months later came Jupiter. The closest approach was on the fifth of March, 1979, about 174,000 miles above the cloud tops. Voyager 1 found a thin ring around the planet, and two moons nobody had catalogued.",
+   "claims": [
+    "c-jup"
+   ],
+   "visual_objective": "A turning Jupiter built from Voyager's own map",
+   "component": "Globe",
+   "props": {
+    "map": "jupmap",
+    "stamp": [
+     "5 MARCH 1979",
+     "≈ 174,000 miles from the cloud tops"
+    ],
+    "title": "Jupiter",
+    "label": "3D MODEL · Voyager cylindrical map on a sphere · polar regions approximate",
+    "trail": true
+   },
+   "assets": [
+    "jupmap"
+   ],
+   "cues": {
+    "ring": "thin ring"
+   },
+   "transition": {
+    "type": "iris",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-air",
+     "at": 0.0,
+     "gain_db": -18
+    }
+   ],
+   "sources": [
+    "s-jup",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "3D globe, flyby arc",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Close on the planet as the spacecraft did",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 0.9,
+      "at": 0
+     },
+     {
+      "x": 1120,
+      "y": 540,
+      "zoom": 1.3,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "chapter": "Jupiter",
+   "narration": "Then a young member of the team at the Jet Propulsion Laboratory, Linda Morabito, noticed a plume rising off the edge of the little moon Io. It was a volcano, erupting. No one had ever seen an active volcano anywhere but Earth.",
+   "claims": [
+    "c-io"
+   ],
+   "visual_objective": "The plume on the limb",
+   "component": "Frame",
+   "props": {
+    "asset": "io-plume",
+    "date": "MARCH 1979",
+    "heading": "Something on the edge of Io",
+    "facts": [
+     {
+      "v": "Linda Morabito",
+      "k": "spotted the first eruption, JPL"
+     },
+     {
+      "v": "First",
+      "k": "active volcanism seen beyond Earth"
+     }
+    ],
+    "side": "right",
+    "pixel": true
+   },
+   "assets": [
+    "io-plume"
+   ],
+   "cues": {
+    "plume": "plume",
+    "first": "no one had ever"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-ping",
+     "at": 0.35,
+     "gain_db": -14
+    }
+   ],
+   "sources": [
+    "s-grand",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "real image, facts",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Find the plume on the limb",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 620,
+      "y": 420,
+      "zoom": 1.5,
+      "cue": "plume rising"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "chapter": "Jupiter",
+   "narration": "And it was not just one. Voyager 1 watched nine eruptions on Io. A little moon that might have been cold and dead turned out to be violently alive.",
+   "claims": [
+    "c-io"
+   ],
+   "visual_objective": "Three Voyager views of Io's volcanoes",
+   "component": "Gallery",
+   "props": {
+    "items": [
+     {
+      "asset": "io-loki",
+      "label": "Loki plume on the bright limb"
+     },
+     {
+      "asset": "io-pele",
+      "label": "Eruption of Pele"
+     },
+     {
+      "asset": "jup-grs",
+      "label": "Jupiter's Great Red Spot"
+     }
+    ],
+    "heading": "NINE ERUPTIONS"
+   },
+   "assets": [
+    "io-loki",
+    "io-pele",
+    "jup-grs"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-grand",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "photo strip",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Compare the eruption sites",
+    "keyframes": [
+     {
+      "x": 700,
+      "y": 540,
+      "zoom": 1.15,
+      "at": 0
+     },
+     {
+      "x": 1300,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "chapter": "Saturn",
+   "narration": "Saturn followed, with its closest approach on the twelfth of November, 1980. But the planners had a hard choice to make. They wanted a close look at Titan, the only moon known to have a thick atmosphere.",
+   "claims": [
+    "c-sat",
+    "c-titan"
+   ],
+   "visual_objective": "Saturn crescent with ring shadows",
+   "component": "Frame",
+   "props": {
+    "asset": "sat",
+    "date": "12 NOVEMBER 1980",
+    "heading": "Saturn",
+    "facts": [
+     {
+      "v": "≈ 4,034 miles",
+      "k": "distance from Titan, 18 hours before Saturn"
+     },
+     {
+      "v": "One chance",
+      "k": "to look at Titan up close"
+     }
+    ],
+    "side": "left"
+   },
+   "assets": [
+    "sat"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "wipe",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-sat",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "fact column",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Move in on the rings",
+    "keyframes": [
+     {
+      "x": 1200,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 1350,
+      "y": 480,
+      "zoom": 1.2,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s14",
+   "chapter": "Saturn",
+   "narration": "Voyager 1 passed within about four thousand miles of it. Orange haze hid the surface completely, but the instruments found an atmosphere made mostly of nitrogen, with methane and other hydrocarbons in it.",
+   "claims": [
+    "c-sat",
+    "c-titan"
+   ],
+   "visual_objective": "Titan's haze layers",
+   "component": "Frame",
+   "props": {
+    "asset": "titan",
+    "date": "TITAN",
+    "heading": "A sky, but no ground",
+    "facts": [
+     {
+      "v": "Mostly nitrogen",
+      "k": "NASA pages give 90 to 95%"
+     },
+     {
+      "v": "Opaque haze",
+      "k": "cameras never saw the surface"
+     }
+    ],
+    "side": "right"
+   },
+   "assets": [
+    "titan"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-sat",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "fact column",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Pull back from the haze layers",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.15,
+      "at": 0
+     },
+     {
+      "x": 700,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s15",
+   "chapter": "Saturn",
+   "narration": "That choice had a price. Swinging past Titan bent the spacecraft up and out of the flat plane in which the planets travel. There would be no more worlds for Voyager 1. Its twin went on to Uranus and Neptune. This one was heading out.",
+   "claims": [
+    "c-bent"
+   ],
+   "visual_objective": "Top view of the route leaving the planets",
+   "component": "Map",
+   "props": {
+    "stage": "bend",
+    "title": "The turn that ended the tour",
+    "labels": true,
+    "note": "Schematic · orbit radii compressed (square-root scale) · path shape illustrative, and it leaves the page: really it climbs out of the plane"
+   },
+   "assets": [],
+   "cues": {
+    "bend": "bent the spacecraft"
+   },
+   "transition": {
+    "type": "push-up",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-air",
+     "at": 0.2,
+     "gain_db": -18
+    }
+   ],
+   "sources": [
+    "s-sat"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "solar system diagram",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Zoom out as the path leaves the planets",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 600,
+      "zoom": 1.35,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 520,
+      "zoom": 0.95,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s16",
+   "chapter": "Looking back",
+   "narration": "Nine years later, before the cameras were switched off for good, Voyager 1 turned around. On the fourteenth of February, 1990, from about 3.7 billion miles away, it took sixty pictures that make up a family portrait of the solar system.",
+   "claims": [
+    "c-pbd"
+   ],
+   "visual_objective": "The real sixty-frame mosaic",
+   "component": "Plate",
+   "props": {
+    "asset": "mosaic",
+    "stamp": [
+     "14 FEBRUARY 1990",
+     "≈ 3.7 billion miles from Earth"
+    ],
+    "title": "The family portrait",
+    "fit": "contain",
+    "side": "left"
+   },
+   "assets": [
+    "mosaic"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "dip",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-pbd",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "mosaic full width",
+   "sound_design": "bed changes to stillness",
+   "camera": {
+    "purpose": "Read across the mosaic from the Sun outward",
+    "keyframes": [
+     {
+      "x": 700,
+      "y": 540,
+      "zoom": 1.5,
+      "at": 0
+     },
+     {
+      "x": 1150,
+      "y": 540,
+      "zoom": 1.05,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s17",
+   "chapter": "Looking back",
+   "narration": "One of those frames holds the Earth. It is a speck, smaller than you expect, caught in a band of scattered sunlight. Every person then alive is somewhere inside it. This picture is called the Pale Blue Dot. Afterwards the cameras were shut down to save power and memory for what lay ahead.",
+   "claims": [
+    "c-pbd"
+   ],
+   "visual_objective": "Find Earth in the frame",
+   "component": "Dot",
+   "props": {
+    "asset": "pbd",
+    "mark": [
+     0.547,
+     0.5
+    ],
+    "stamp": "PALE BLUE DOT · 2020 reprocessing",
+    "label": "EARTH"
+   },
+   "assets": [
+    "pbd"
+   ],
+   "cues": {
+    "speck": "a speck",
+    "name": "pale blue dot"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-ping",
+     "at": 0.3,
+     "gain_db": -12
+    }
+   ],
+   "sources": [
+    "s-pbd",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 1.0,
+   "graphics": "ring marker on Earth",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Push in until the speck is found, then return to show how small it is",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 1013,
+      "y": 540,
+      "zoom": 2.3,
+      "cue": "a speck"
+     },
+     {
+      "x": 1013,
+      "y": 540,
+      "zoom": 2.6,
+      "cue": "pale blue dot"
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s18",
+   "chapter": "Crossing over",
+   "narration": "For two more decades it simply kept going. In 1998 it passed an older probe, Pioneer 10, to become the most distant object people had sent anywhere. And somewhere ahead lay an edge. The Sun blows a stream of charged particles that inflates a vast bubble. Outside it is the gas between the stars.",
+   "claims": [
+    "c-pioneer",
+    "c-helio"
+   ],
+   "visual_objective": "Milestones on the way out",
+   "component": "Timeline",
+   "props": {
+    "title": "Outward",
+    "events": [
+     {
+      "date": "1990",
+      "label": "cameras off after the family portrait",
+      "cue": "a"
+     },
+     {
+      "date": "1998",
+      "label": "passes Pioneer 10 at 69.4 AU",
+      "cue": "b"
+     },
+     {
+      "date": "2012",
+      "label": "leaves the Sun's bubble",
+      "cue": "c"
+     }
+    ],
+    "gap": 640,
+    "note": "1 AU = the Earth-Sun distance"
+   },
+   "assets": [],
+   "cues": {
+    "a": "two more decades",
+    "b": "pioneer",
+    "c": "somewhere ahead"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-inter",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "timeline",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Follow the years outward",
+    "keyframes": [
+     {
+      "x": 760,
+      "y": 540,
+      "zoom": 1.05,
+      "at": 0
+     },
+     {
+      "x": 1500,
+      "y": 540,
+      "zoom": 1.05,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s19",
+   "chapter": "Crossing over",
+   "narration": "The trouble was knowing when you had crossed it. The instrument built to measure that gas directly had stopped working back in 1980. So the team had to wait for the Sun to help.",
+   "claims": [
+    "c-helio",
+    "c-plasma",
+    "c-pls"
+   ],
+   "visual_objective": "The heliosphere and the probe at its edge",
+   "component": "Bubble",
+   "props": {
+    "stage": "edge",
+    "title": "Where does the Sun's bubble end?",
+    "note": "MODEL · not to scale"
+   },
+   "assets": [],
+   "cues": {
+    "cross": "crossed it"
+   },
+   "transition": {
+    "type": "iris",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-howknow",
+    "s-inter"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "bubble diagram",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Move to the boundary being crossed",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 1300,
+      "y": 540,
+      "zoom": 1.3,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s20",
+   "chapter": "Crossing over",
+   "narration": "In March 2012 the Sun threw out a great eruption. Thirteen months later the shock reached Voyager 1 and set the surrounding plasma ringing. The pitch of that ringing gave away its density, which was more than forty times higher than inside the bubble's outer layer.",
+   "claims": [
+    "c-plasma"
+   ],
+   "visual_objective": "A solar wave arriving and the plasma ringing",
+   "component": "Bubble",
+   "props": {
+    "stage": "ring",
+    "title": "The Sun rings the bell",
+    "note": "MODEL · not to scale",
+    "tags": [
+     "March 2012 · eruption",
+     "April 2013 · ringing",
+     "more than 40× denser"
+    ]
+   },
+   "assets": [],
+   "cues": {
+    "go": "threw out",
+    "hit": "set the surrounding",
+    "dens": "forty times"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.08,
+     "gain_db": -14
+    },
+    {
+     "asset": "sfx-ping",
+     "at": 0.5,
+     "gain_db": -14
+    },
+    {
+     "asset": "sfx-ping",
+     "at": 0.62,
+     "gain_db": -20
+    }
+   ],
+   "sources": [
+    "s-howknow",
+    "s-inter"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "expanding wavefront",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Ride the wave from the Sun to the probe",
+    "keyframes": [
+     {
+      "x": 700,
+      "y": 540,
+      "zoom": 1.15,
+      "at": 0
+     },
+     {
+      "x": 1300,
+      "y": 540,
+      "zoom": 1.15,
+      "cue": "thirteen months"
+     },
+     {
+      "x": 1250,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s21",
+   "chapter": "Crossing over",
+   "narration": "Working backwards, they concluded that Voyager 1 had crossed into interstellar space in August 2012. NASA announced it in September 2013. A machine from Earth was, for the first time, between the stars.",
+   "claims": [
+    "c-helio",
+    "c-plasma"
+   ],
+   "visual_objective": "NASA artist concept of the crossing",
+   "component": "Frame",
+   "props": {
+    "asset": "art-inter",
+    "date": "ARTIST CONCEPT",
+    "heading": "25 August 2012",
+    "facts": [
+     {
+      "v": "Announced",
+      "k": "12 September 2013"
+     },
+     {
+      "v": "Interstellar",
+      "k": "the first human-made object there"
+     }
+    ],
+    "side": "left"
+   },
+   "assets": [
+    "art-inter"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-howknow",
+    "s-inter"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "fact column, artist-concept label",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Drift out with the probe",
+    "keyframes": [
+     {
+      "x": 1100,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 1300,
+      "y": 540,
+      "zoom": 1.15,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s22",
+   "chapter": "Keeping it alive",
+   "narration": "Out there the problem is no longer navigation. It is warmth and electricity. Voyager runs on the heat of decaying plutonium, turned into power by three generators. At launch they gave 470 watts. The two spacecraft now lose about four watts every year.",
+   "claims": [
+    "c-rtg",
+    "c-4w",
+    "c-est"
+   ],
+   "visual_objective": "The power budget falling",
+   "component": "Chart",
+   "props": {
+    "kind": "power",
+    "title": "Electricity on board",
+    "series": [
+     [
+      1977,
+      470
+     ],
+     [
+      1987,
+      430
+     ],
+     [
+      1997,
+      390
+     ],
+     [
+      2007,
+      350
+     ],
+     [
+      2017,
+      310
+     ],
+     [
+      2026,
+      274
+     ]
+    ]
+   },
+   "assets": [],
+   "cues": {
+    "w": "four hundred",
+    "l": "four watts"
+   },
+   "transition": {
+    "type": "push-left",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-apr",
+    "s-rtg",
+    "s-rtgw"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "line chart, dashed as estimate",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Move down the line to today's thin margin",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "cue": "at launch"
+     },
+     {
+      "x": 1250,
+      "y": 600,
+      "zoom": 1.25,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s23",
+   "chapter": "Keeping it alive",
+   "narration": "So the team switches things off, one by one. Heaters and instruments are shut down to keep the rest warm enough to work. In April 2026, after an unexpected power drop, they turned off the instrument that counted low energy charged particles. Only a half watt motor on it was left running, in case it can ever be restarted.",
+   "claims": [
+    "c-lecp",
+    "c-4w"
+   ],
+   "visual_objective": "Instrument panel going dark",
+   "component": "Switches",
+   "props": {
+    "rows": [
+     {
+      "name": "Cameras",
+      "state": "off",
+      "when": "1990",
+      "cue": "a"
+     },
+     {
+      "name": "Low-energy charged particles",
+      "state": "off",
+      "when": "17 April 2026",
+      "cue": "b"
+     },
+     {
+      "name": "Plasma waves",
+      "state": "on",
+      "when": "still listening",
+      "cue": "c"
+     },
+     {
+      "name": "Magnetometer",
+      "state": "on",
+      "when": "still measuring",
+      "cue": "c"
+     }
+    ],
+    "title": "What is still switched on"
+   },
+   "assets": [],
+   "cues": {
+    "a": "one by one",
+    "b": "turned off",
+    "c": "half watt"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-low",
+     "at": 0.4,
+     "gain_db": -16
+    }
+   ],
+   "sources": [
+    "s-apr"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "switch panel",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Settle on the whole panel",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.04,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 560,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s24",
+   "chapter": "Keeping it alive",
+   "narration": "That left two science instruments running, one for plasma waves and one for magnetic fields. NASA has also planned a bigger swap, nicknamed the Big Bang, trading several powered parts for thriftier ones, first on Voyager 2. We could not confirm from the sources we found whether it has yet been done on Voyager 1.",
+   "claims": [
+    "c-two",
+    "c-bang"
+   ],
+   "visual_objective": "The two survivors and the open question",
+   "component": "Switches",
+   "props": {
+    "rows": [
+     {
+      "name": "Plasma waves",
+      "state": "on",
+      "when": "operating",
+      "cue": "a"
+     },
+     {
+      "name": "Magnetometer",
+      "state": "on",
+      "when": "operating",
+      "cue": "a"
+     },
+     {
+      "name": "“Big Bang” power swap",
+      "state": "?",
+      "when": "planned; outcome on Voyager 1 not confirmed",
+      "cue": "b"
+     }
+    ],
+    "title": "Two instruments, one open question"
+   },
+   "assets": [],
+   "cues": {
+    "a": "two science",
+    "b": "bigger swap"
+   },
+   "transition": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "sources": [
+    "s-apr"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "switch panel",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Lean into the unresolved line",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 1000,
+      "y": 580,
+      "zoom": 1.1,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s25",
+   "chapter": "Keeping it alive",
+   "narration": "Keeping it alive also means repairing it without touching it. In 2025 engineers revived a set of thrusters that had been written off since 2004. In late 2023 a failed memory chip had turned its messages into nonsense. The team could not replace the chip, so they moved the affected code elsewhere in the computer's memory. By April 2024, it made sense again.",
+   "claims": [
+    "c-thr",
+    "c-chip"
+   ],
+   "visual_objective": "Two earlier rescues",
+   "component": "Repairs",
+   "props": {
+    "asset": "config",
+    "cards": [
+     {
+      "year": "2025",
+      "head": "Thrusters back",
+      "body": "Roll thrusters considered dead since 2004 are revived",
+      "cue": "a"
+     },
+     {
+      "year": "2023 → 2024",
+      "head": "Code moved",
+      "body": "A memory chip fails; engineers relocate the software",
+      "cue": "b"
+     }
+    ]
+   },
+   "assets": [
+    "config"
+   ],
+   "cues": {
+    "a": "revived",
+    "b": "failed memory"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-2024",
+    "s-2024b",
+    "s-thr"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "two cards over test photograph",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Move from the first rescue to the second",
+    "keyframes": [
+     {
+      "x": 760,
+      "y": 540,
+      "zoom": 1.08,
+      "at": 0
+     },
+     {
+      "x": 1200,
+      "y": 540,
+      "zoom": 1.08,
+      "cue": "failed memory"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s26",
+   "chapter": "The quiet weeks",
+   "narration": "Which brings us back to November 2026. On the fourteenth the data stopped. On the eighteenth the spacecraft passed one light-day, mute. The carrier tone said it was still there and still pointing at Earth.",
+   "claims": [
+    "c-silent",
+    "c-ld"
+   ],
+   "visual_objective": "The outage on a timeline",
+   "component": "Timeline",
+   "props": {
+    "title": "Thirty five days",
+    "events": [
+     {
+      "date": "14 Nov",
+      "label": "data stops · carrier continues",
+      "cue": "a"
+     },
+     {
+      "date": "18 Nov",
+      "label": "one light-day from Earth",
+      "cue": "b"
+     },
+     {
+      "date": "8 Dec",
+      "label": "engineering data returns",
+      "cue": "c"
+     },
+     {
+      "date": "19 Dec",
+      "label": "science data returns",
+      "cue": "c"
+     }
+    ],
+    "gap": 470,
+    "note": "2026"
+   },
+   "assets": [],
+   "cues": {
+    "a": "the data stopped",
+    "b": "passed one light",
+    "c": "carrier tone said"
+   },
+   "transition": {
+    "type": "dip",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-telemetry",
+     "at": 0.02,
+     "gain_db": -20
+    }
+   ],
+   "sources": [
+    "s-ld"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "timeline",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Lay out the whole outage",
+    "keyframes": [
+     {
+      "x": 760,
+      "y": 540,
+      "zoom": 1.1,
+      "at": 0
+     },
+     {
+      "x": 1500,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s27",
+   "chapter": "The quiet weeks",
+   "narration": "The suspect was the flight data subsystem, the small computer that packages readings before they are sent. A set of settings inside it, called state vectors, had become wrong. Records from a similar episode in 1981 helped guide the repair. The team reset the computer and put the settings right.",
+   "claims": [
+    "c-fds"
+   ],
+   "visual_objective": "Schematic of the data path and the fix",
+   "component": "Computer",
+   "props": {
+    "steps": [
+     {
+      "name": "Instruments",
+      "sub": "take readings"
+     },
+     {
+      "name": "Flight data subsystem",
+      "sub": "packages the data",
+      "fault": true
+     },
+     {
+      "name": "Radio",
+      "sub": "sends it home"
+     }
+    ],
+    "note": "SCHEMATIC"
+   },
+   "assets": [],
+   "cues": {
+    "fault": "had become wrong",
+    "old": "records from",
+    "fix": "reset the computer"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-ping",
+     "at": 0.75,
+     "gain_db": -12
+    }
+   ],
+   "sources": [
+    "s-dec10",
+    "s-dec22"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "three-box data path",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Enter the faulty box and come out once it is fixed",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 560,
+      "zoom": 1.25,
+      "cue": "state vectors"
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s28",
+   "chapter": "The quiet weeks",
+   "narration": "On the eighth of December, engineering data came home. On the seventeenth the team asked for the science to resume. Two days later, on the nineteenth, the first of it reached the antennas of the Deep Space Network. That gap is no mystery. It is one day for the request to get there, and one day for the answer to come back.",
+   "claims": [
+    "c-fds",
+    "c-sci",
+    "c-round"
+   ],
+   "visual_objective": "The command and reply shown as real dates",
+   "component": "LightTrip",
+   "props": {
+    "asset": "dsn",
+    "outLabel": "17 Dec · command sent",
+    "backLabel": "19 Dec · data arrives"
+   },
+   "assets": [
+    "dsn"
+   ],
+   "cues": {
+    "out": "on the seventeenth",
+    "back": "two days later",
+    "q": "that gap"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-ping",
+     "at": 0.25,
+     "gain_db": -16
+    },
+    {
+     "asset": "sfx-telemetry",
+     "at": 0.55,
+     "gain_db": -18
+    }
+   ],
+   "sources": [
+    "s-dec10",
+    "s-dec22",
+    "s-ld"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "signal diagram with dates",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Follow the round trip to its answer",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 600,
+      "zoom": 1.1,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s29",
+   "chapter": "The quiet weeks",
+   "narration": "It is not quite a clean ending. As of late December, the team was still investigating why those settings went wrong, and expected one of the on-board clocks to be out of step, with a fix planned for early 2027.",
+   "claims": [
+    "c-open"
+   ],
+   "visual_objective": "The signal as radio astronomers saw it",
+   "component": "Plate",
+   "props": {
+    "asset": "signal",
+    "stamp": [
+     "RADIO IMAGE OF VOYAGER 1'S SIGNAL",
+     "February 2013 · NRAO"
+    ],
+    "title": "Cause: not yet known",
+    "fit": "contain",
+    "side": "right"
+   },
+   "assets": [
+    "signal"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-dec10",
+    "s-dec22"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "real radio image",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Close on the point of radio light",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 860,
+      "y": 540,
+      "zoom": 1.35,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s30",
+   "chapter": "What comes next",
+   "narration": "Even the milestone has a twist. Voyager never turns back, but the Earth does circle the Sun at about thirty kilometres a second, faster than Voyager's seventeen. For a few months each year our own motion closes the gap faster than the probe can widen it. That is expected again after late January 2027.",
+   "claims": [
+    "c-dip"
+   ],
+   "visual_objective": "Why the distance from Earth can shrink",
+   "component": "Chart",
+   "props": {
+    "kind": "dip",
+    "title": "Moving away, yet sometimes closer"
+   },
+   "assets": [],
+   "cues": {
+    "dip": "closes the gap"
+   },
+   "transition": {
+    "type": "push-up",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-dip"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "ILLUSTRATIVE curve: trend plus yearly wobble",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Move to the part of the curve that dips",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 1100,
+      "y": 540,
+      "zoom": 1.15,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s31",
+   "chapter": "What comes next",
+   "narration": "The long trend only goes one way. From about 40 times the Earth to Sun distance in 1990, to 69 in 1998, to around 124 in 2013, to about 173 when it completed its first light-day.",
+   "claims": [
+    "c-pbd",
+    "c-pioneer",
+    "c-2013d",
+    "c-ld"
+   ],
+   "visual_objective": "Real published distances plotted",
+   "component": "Chart",
+   "props": {
+    "kind": "distance",
+    "title": "Published distances (AU)",
+    "series": [
+     [
+      1977,
+      1
+     ],
+     [
+      1990,
+      40
+     ],
+     [
+      1998,
+      69.4
+     ],
+     [
+      2013,
+      124
+     ],
+     [
+      2026,
+      173
+     ]
+    ]
+   },
+   "assets": [],
+   "cues": {},
+   "transition": {
+    "type": "cut"
+   },
+   "sfx": [],
+   "sources": [
+    "s-ld",
+    "s-nrao",
+    "s-pbd",
+    "s-v1"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "line chart",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Start at Earth and pull out to the whole climb",
+    "keyframes": [
+     {
+      "x": 760,
+      "y": 640,
+      "zoom": 1.25,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s32",
+   "chapter": "What comes next",
+   "narration": "And it has not left the solar system in every sense. Far beyond the bubble is the Oort cloud, a reservoir of icy bodies still bound to the Sun. Voyager should reach its inner edge in about 300 years, and may need about 30,000 to get out the other side.",
+   "claims": [
+    "c-oort"
+   ],
+   "visual_objective": "The Oort cloud around the Sun",
+   "component": "Bubble",
+   "props": {
+    "stage": "oort",
+    "title": "Still inside the Sun's family",
+    "note": "MODEL · not to scale · the Oort cloud has never been imaged",
+    "tags": [
+     "inner edge: about 300 years",
+     "outer side: about 30,000 years"
+    ]
+   },
+   "assets": [],
+   "cues": {
+    "in": "inner edge",
+    "out": "other side"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-oort"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "particle model",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Pull back until the cloud surrounds everything",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.6,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 0.95,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s33",
+   "chapter": "What comes next",
+   "narration": "In about 40,000 years it will pass within roughly 1.6 light-years of a faint star called Gliese 445. It will not be working by then. Nothing will be reporting back.",
+   "claims": [
+    "c-gl"
+   ],
+   "visual_objective": "The star on the Palomar plate",
+   "component": "Frame",
+   "props": {
+    "asset": "gliese",
+    "date": "PALOMAR OBSERVATORY IMAGE",
+    "heading": "Gliese 445",
+    "facts": [
+     {
+      "v": "≈ 40,000 years",
+      "k": "until the closest pass"
+     },
+     {
+      "v": "≈ 1.6 light-years",
+      "k": "closest distance: not a visit"
+     }
+    ],
+    "side": "right"
+   },
+   "assets": [
+    "gliese"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [
+    "s-hub"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "real survey image",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Close on the star it is heading past",
+    "keyframes": [
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 0
+     },
+     {
+      "x": 640,
+      "y": 540,
+      "zoom": 1.4,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s34",
+   "chapter": "Message",
+   "narration": "But it is carrying something. Bolted to its side is a gold plated record, twelve inches across, with 115 images, natural sounds, music, and greetings in 55 languages, chosen by a committee chaired by Carl Sagan.",
+   "claims": [
+    "c-gr"
+   ],
+   "visual_objective": "The Golden Record itself",
+   "component": "Frame",
+   "props": {
+    "asset": "record",
+    "date": "CARGO",
+    "heading": "The Golden Record",
+    "facts": [
+     {
+      "v": "115",
+      "k": "images (one NASA note says 116)"
+     },
+     {
+      "v": "55",
+      "k": "languages of greeting"
+     },
+     {
+      "v": "12 inches",
+      "k": "gold-plated disc"
+     }
+    ],
+    "side": "left"
+   },
+   "assets": [
+    "record"
+   ],
+   "cues": {
+    "a": "images",
+    "b": "languages"
+   },
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-ping",
+     "at": 0.3,
+     "gain_db": -16
+    }
+   ],
+   "sources": [
+    "s-gr",
+    "s-gr2"
+   ],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "fact column",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Move in on the record's etched cover",
+    "keyframes": [
+     {
+      "x": 1200,
+      "y": 540,
+      "zoom": 1.15,
+      "at": 0
+     },
+     {
+      "x": 1300,
+      "y": 540,
+      "zoom": 1.35,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s35",
+   "chapter": "Message",
+   "narration": "Whether anyone will ever find it is unknown, and the odds are not something anyone can honestly calculate. It is better understood as a letter we wrote mostly to ourselves, about what we thought was worth saying.",
+   "claims": [],
+   "visual_objective": "Quiet view of the departing craft; labelled interpretation",
+   "component": "Plate",
+   "props": {
+    "asset": "art-probe",
+    "stamp": [
+     "ARTIST CONCEPT",
+     "INTERPRETATION, NOT A FINDING"
+    ],
+    "title": "A letter",
+    "side": "left",
+    "flip": true
+   },
+   "assets": [
+    "art-probe"
+   ],
+   "cues": {},
+   "transition": {
+    "type": "fade",
+    "seconds": 0.7
+   },
+   "sfx": [],
+   "sources": [],
+   "lead": 0.3,
+   "tail": 0.5,
+   "graphics": "label as interpretation",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Let the craft recede",
+    "keyframes": [
+     {
+      "x": 700,
+      "y": 480,
+      "zoom": 1.25,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "at": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s36",
+   "chapter": "Message",
+   "narration": "For now, one fact is enough. A machine built in the 1970s, with ageing electronics and shrinking power, went silent a day's light from help, and was talked back by people it will never return to. The next time it goes quiet, the answer may not come. Which would you rather it sent home last: a measurement, or a picture? Tell us in the comments.",
+   "claims": [
+    "c-ld",
+    "c-fds"
+   ],
+   "visual_objective": "Return to the Pale Blue Dot",
+   "component": "Dot",
+   "props": {
+    "asset": "pbd",
+    "mark": [
+     0.547,
+     0.5
+    ],
+    "stamp": "",
+    "label": "HOME",
+    "end": true
+   },
+   "assets": [
+    "pbd"
+   ],
+   "cues": {
+    "q": "which would you"
+   },
+   "transition": {
+    "type": "dip",
+    "seconds": 0.7
+   },
+   "sfx": [
+    {
+     "asset": "sfx-telemetry",
+     "at": 0.6,
+     "gain_db": -22
+    }
+   ],
+   "sources": [
+    "s-dec10",
+    "s-dec22",
+    "s-ld"
+   ],
+   "lead": 0.3,
+   "tail": 2.0,
+   "graphics": "marker, closing question",
+   "sound_design": "",
+   "camera": {
+    "purpose": "Pull away from home, as the spacecraft did",
+    "keyframes": [
+     {
+      "x": 1013,
+      "y": 540,
+      "zoom": 2.4,
+      "at": 0
+     },
+     {
+      "x": 960,
+      "y": 540,
+      "zoom": 1.0,
+      "cue": "next time"
+     }
+    ]
+   }
+  }
+ ]
+}

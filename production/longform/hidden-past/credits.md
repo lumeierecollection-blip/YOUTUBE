@@ -1,0 +1,29 @@
+# Credits
+
+- potsdam: Bundesarchiv, Bild 183-S38324 / Unknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-S38324,_Tag_von_Potsdam,_Adolf_Hitler,_Paul_v._Hindenburg.jpg
+- versailles: William Orpen / Public domain / Wikimedia Commons (Public domain) https://commons.wikimedia.org/wiki/File:Orpen,_William_(Sir)_(RA)_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors,_Versailles,_28th_June_1919_-_Google_Art_Project.jpg
+- hitler_early: Uncredited photographer. No known copyright restrictions. / Public domain / Wikimedia Commons (Public domain) https://commons.wikimedia.org/wiki/File:724053-000000_NSDAP_Reichsparteitag_Luitpoldhain_N%C3%BCrnberg_12-21_August_1927_Nazi_party_congress_Adolf_Wagner,_(Streicher),_R_Hess,_Ulrich_Graf,_F_Pfeffer_v_Salomon,_Gregor_Strasser_etc_Propaganda_postcard_Uncredited_photographer.jpg
+- inflation: Bundesarchiv, Bild 146-1971-109-42 / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1971-109-42,_Inflation,_Schlange_vor_Lebensmittelgesch%C3%A4ft,_Berlin.jpg
+- landsberg: Unknown authorUnknown author / Public domain / Wikimedia Commons (Public domain) https://commons.wikimedia.org/wiki/File:Hitler,_Maurice,_Kriebel,_Hess,_Weber,_prison_de_Landsberg_en_1924.jpg
+- campaign: Bundesarchiv, Bild 102-10313 / UnknownUnknown / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-10313,_Reichstagswahl,_Propagandawagen_des_Zentrums.jpg
+- bruning: Bundesarchiv, Bild 102-12408 / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-12408,_Berlin,_Br%C3%BCning_vor_dem_Reichstag.jpg
+- rally: Bundesarchiv, Bild P046287 / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-P046287,_Berlin,_Lustgarten,_Rede_Goebbels.jpg
+- sa: Bundesarchiv, Bild 102-13377 / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-13377,_Braunschweig,_Aufmarsch_der_SA.jpg
+- sa2: Bundesarchiv, Bild 137-048390 / Heinrich Hoffmann / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_137-048390,_Berlin,_SA-Aufmarsch_am_Brandenburger_Tor.jpg
+- papen: Bundesarchiv, Bild 102-13851 / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-13851,_Franz_von_Papen.jpg
+- schleicher: Bundesarchiv, Bild 183-B0527-0001-020 / UnknownUnknown / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-B0527-0001-020,_Kurt_von_Schleicher.jpg
+- hitler_1932: Bundesarchiv, Bild 102-13774 / Heinrich Hoffmann / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-13774,_Adolf_Hitler.jpg
+- cabinet: Bundesarchiv, Bild 102-15348 / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-15348,_Reichskabinett_Adolf_Hitler.jpg
+- fire: Bundesarchiv, Bild 146-1977-148-19A / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1977-148-19A,_Berlin,_Reichstagsbrand.jpg
+- wels: Bundesarchiv, Bild 102-13201 / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-13201,_Otto_Wels.jpg
+- oath: Bundesarchiv, Bild 102-16107 / Georg Pahl / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-16107,_Vereidigung_von_Reichswehr-Soldaten_auf_Hitler.jpg
+- torch: Bundesarchiv, Bild 102-02982A / Unknown authorUnknown author / CC BY-SA 3.0 de (CC BY-SA 3.0 de) https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-02982A,_Berlin,_Fackelzug_zur_Machtergreifung_Hitlers.jpg
+- bed-a: "Winter Reflections" by Kevin MacLeod (incompetech.com), CC BY 3.0 (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Winter_Reflections_(ISRC_USUAN1100580).mp3
+- bed-b: "On the Passing of Time" by Kevin MacLeod (incompetech.com), CC BY 3.0 (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_On_the_Passing_of_Time.ogg
+- bed-c: "Heart of Nowhere" by Kevin MacLeod (incompetech.com), CC BY 3.0 (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Heart_of_Nowhere_(MacLeod,_Kevin)_(ISRC_USUAN1400045).oga
+- bed-d: "Winter Reflections" by Kevin MacLeod (incompetech.com), CC BY 3.0 (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Winter_Reflections_(ISRC_USUAN1100580).mp3
+- sfx-paper: Eipeiknip, CC0 (CC0 1.0) https://freesound.org/people/Eipeiknip/sounds/344433
+- sfx-boom: AudioPapkin, CC0 (CC0 1.0) https://freesound.org/people/AudioPapkin/sounds/430978
+- font-serif: Cormorant Garamond (SIL OFL 1.1) https://fontsource.org
+- font-serif-b: Cormorant Garamond (SIL OFL 1.1) https://fontsource.org
+- font-sans: Source Sans 3 (SIL OFL 1.1) https://fontsource.org

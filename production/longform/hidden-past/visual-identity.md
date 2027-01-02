@@ -1,0 +1,2 @@
+# Visual identity: the archive desk
+Warm black #14110E, cream paper #E9DFC8, one oxblood #9E2B25. Cormorant Garamond for names, dates and figures; Source Sans 3 for notes. Photographs are whole rectangles with their own surroundings, lightly toned, credited on screen. Documents are typeset and labelled as summaries, never faked as facsimiles. Charts are drawn on the cream paper. No maps, no cutouts, no particles, no generated imagery. Nazi imagery appears only inside dated photographs with a context label; none on the thumbnail.

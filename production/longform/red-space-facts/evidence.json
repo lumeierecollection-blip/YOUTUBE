@@ -1,0 +1,337 @@
+[
+ {
+  "claim_id": "c-silent",
+  "claim": "On 14 November 2026 the team found Voyager 1 had stopped sending science and engineering data; the carrier signal continued.",
+  "source_ids": [
+   "s-ld"
+  ],
+  "quote": "(search summary) On Nov. 14, the Voyager 1 mission team became aware that the spacecraft had stopped sending science and engineering data, though the carrier signal continued.",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-ld",
+  "claim": "Voyager 1 reached one light-day from Earth at 2:16 a.m. PST on 18 November 2026, about 16.1 billion miles (25.9 billion km); confirmed with the carrier signal and trajectory calculations.",
+  "source_ids": [
+   "s-ld"
+  ],
+  "quote": "(search summary) reached one light-day from Earth at 2:16 a.m. PST on November 18; 16.1 billion miles (25.9 billion kilometers)",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-speed",
+  "claim": "Voyager 1 travels about 38,000 mph (61,155 km/h).",
+  "source_ids": [
+   "s-ld"
+  ],
+  "quote": "(search summary) about 38,000 mph (61,155 kph)",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-dodd",
+  "claim": "Suzanne Dodd: the team listens to Voyager 1 every day and sends commands weekly.",
+  "source_ids": [
+   "s-ld"
+  ],
+  "quote": "We listen to Voyager 1 every day and send commands to the spacecraft weekly. It just takes a little longer to communicate than it used to",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-round",
+  "claim": "At one light-day each way, a command and its reply take about two days.",
+  "source_ids": [
+   "s-ld"
+  ],
+  "quote": "Calculated from the light-day definition.",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "c-align",
+  "claim": "The outer planets align in a way that allows a multi-planet tour about every 175 years; Voyager 1 was sent on a faster trajectory than its twin.",
+  "source_ids": [
+   "s-grand"
+  ],
+  "quote": "(search summary) the alignment of the outer planets as recurring about every 175 years",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-launch",
+  "claim": "Voyager 1 launched 5 September 1977 on a Titan IIIE-Centaur from Cape Canaveral, 16 days after Voyager 2.",
+  "source_ids": [
+   "s-launch",
+   "s-pia-launch"
+  ],
+  "quote": "Voyager 1 spacecraft launched atop its Titan/Centaur-6 launch vehicle from the Kennedy Space Center Launch Complex in Florida on September 5, 1977, at 8:56 a.m. local time.",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-jup",
+  "claim": "Closest approach to Jupiter was 5 March 1979, about 174,000 miles from the cloud tops; Voyager 1 also found a thin ring and two moons.",
+  "source_ids": [
+   "s-jup",
+   "s-v1"
+  ],
+  "quote": "(search summary) March 5, 1979, at roughly 174,000 miles from the cloud tops",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-io",
+  "claim": "Voyager 1 saw nine volcanic eruptions on Io, the first active volcanism seen beyond Earth; Linda Morabito of the JPL team found the first.",
+  "source_ids": [
+   "s-v1",
+   "s-grand"
+  ],
+  "quote": "(search summary) Voyager 1 observed nine volcanic eruptions; a young technician named Linda Morabito accidentally discovered the first of nine active volcanoes on Io",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-sat",
+  "claim": "Saturn closest approach 12 November 1980; Titan was passed about 18 hours earlier at about 4,034 miles.",
+  "source_ids": [
+   "s-sat"
+  ],
+  "quote": "(search summary) About 18 hours earlier, it passed within about 4,034 miles of Titan",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-titan",
+  "claim": "Titan's atmosphere is mostly nitrogen and its haze hid the surface from Voyager's cameras.",
+  "source_ids": [
+   "s-v1"
+  ],
+  "quote": "(search summary) atmosphere composed of 90% nitrogen (NASA pages differ: 90 to 95%)",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-bent",
+  "claim": "The Titan flyby bent Voyager 1 out of the plane of the planets, ruling out further planetary encounters.",
+  "source_ids": [
+   "s-sat"
+  ],
+  "quote": "(search summary) The flyby also bent the spacecraft out of the ecliptic, which ruled out further planetary encounters",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-pbd",
+  "claim": "On 14 February 1990, about 3.7 billion miles from Earth, Voyager 1 took a 60-frame family portrait including the Pale Blue Dot; its cameras were then turned off to save power.",
+  "source_ids": [
+   "s-pbd",
+   "s-v1"
+  ],
+  "quote": "(search summary) On February 14, 1990, about 3.7 billion miles from Earth",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-pioneer",
+  "claim": "In February 1998, at 69.4 AU, Voyager 1 passed Pioneer 10 as the most distant human-made object.",
+  "source_ids": [
+   "s-v1"
+  ],
+  "quote": "(search summary) 69.4 AU when Voyager 1 passed Pioneer 10 in February 1998",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-2013d",
+  "claim": "In February 2013 Voyager 1 was 11.5 billion miles away.",
+  "source_ids": [
+   "s-nrao"
+  ],
+  "quote": "At the time, Voyager 1 was 11.5 billion miles (18.5 billion kilometers) away.",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-helio",
+  "claim": "Voyager 1 entered interstellar space on 25 August 2012 (the plasma data resolve it to August 2012).",
+  "source_ids": [
+   "s-inter"
+  ],
+  "quote": "(search summary) the team places entry into interstellar space on Aug. 25, 2012",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-plasma",
+  "claim": "A solar eruption of March 2012 set the plasma around Voyager 1 ringing about 13 months later (April 2013), showing it was more than 40 times denser than in the outer heliosphere; announced September 2013.",
+  "source_ids": [
+   "s-inter",
+   "s-howknow"
+  ],
+  "quote": "(search summary) more than 40 times denser than what they had encountered in the outer layer of the heliosphere",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-pls",
+  "claim": "Voyager 1's plasma science instrument stopped working in 1980.",
+  "source_ids": [
+   "s-howknow"
+  ],
+  "quote": "(search summary) Voyager 1's plasma instrument stopped working in 1980",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-rtg",
+  "claim": "Three radioisotope generators supplied 470 W at launch from plutonium-238.",
+  "source_ids": [
+   "s-rtgw",
+   "s-rtg"
+  ],
+  "quote": "(search summary) three RTGs that together supplied 470 Watts at launch",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-4w",
+  "claim": "Both Voyagers lose about 4 watts of power each year.",
+  "source_ids": [
+   "s-apr"
+  ],
+  "quote": "(search summary) Both probes lose about 4 watts of power each year.",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-est",
+  "claim": "470 W minus about 4 W a year for 49 years is roughly 274 W (straight-line illustration, not a measurement).",
+  "source_ids": [
+   "s-apr",
+   "s-rtgw"
+  ],
+  "quote": "Calculated.",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "c-lecp",
+  "claim": "On 17 April 2026 the low-energy charged particles instrument was switched off after a power drop on 27 February; a 0.5 W motor stays on.",
+  "source_ids": [
+   "s-apr"
+  ],
+  "quote": "(search summary) engineers shut off the Low-energy Charged Particles (LECP) instrument on April 17, 2026",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-two",
+  "claim": "After April 2026 two science instruments run on Voyager 1: plasma waves and magnetic fields.",
+  "source_ids": [
+   "s-apr"
+  ],
+  "quote": "(search summary) two remaining operating science instruments, one that listens to plasma waves and one that measures magnetic fields",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-bang",
+  "claim": "NASA planned a larger power swap, the 'Big Bang', on Voyager 2 first and on Voyager 1 no sooner than July 2026. Its outcome for Voyager 1 was not confirmed by our searches.",
+  "source_ids": [
+   "s-apr"
+  ],
+  "quote": "(search summary) will attempt the same fix on Voyager 1 no sooner than July",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-thr",
+  "claim": "Voyager 1's primary roll thrusters, considered dead since 2004, were revived in May 2025.",
+  "source_ids": [
+   "s-thr"
+  ],
+  "quote": "(search summary) revived a set of thrusters that had been considered inoperable since 2004",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-chip",
+  "claim": "In November 2023 a failed memory chip left Voyager 1 sending unreadable data; engineers moved the affected code and updates returned in April 2024.",
+  "source_ids": [
+   "s-2024",
+   "s-2024b"
+  ],
+  "quote": "(search summary) Unable to repair the chip, the team decided to place the affected code elsewhere in the FDS memory",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-fds",
+  "claim": "Engineering data returned on 8 December 2026 after the team reset the flight data subsystem and corrected misconfigured state vectors; documentation from a 1981 episode helped.",
+  "source_ids": [
+   "s-dec10",
+   "s-dec22"
+  ],
+  "quote": "(search summary) documentation from a similar episode 45 years ago helped guide the fix",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-sci",
+  "claim": "The team commanded science data on 17 December; the first arrived at the Deep Space Network on 19 December.",
+  "source_ids": [
+   "s-dec22"
+  ],
+  "quote": "(search summary) commanded the spacecraft to begin transmitting data from its science instruments on Dec. 17, and the first of that data reached NASA's Deep Space Network on Dec. 19",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-open",
+  "claim": "The cause of the misconfiguration was still under investigation; a clock sync fix is planned for early 2027.",
+  "source_ids": [
+   "s-dec10",
+   "s-dec22"
+  ],
+  "quote": "(search summary) still investigating what caused the state vectors to become misconfigured",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-dip",
+  "claim": "For a few months each year Earth's orbital motion (about 30 km/s, against Voyager's 17 km/s) shrinks the Earth-Voyager distance; a dip is expected after the end of January 2027.",
+  "source_ids": [
+   "s-dip"
+  ],
+  "quote": "(search summary) EarthSky projects the distance will shrink for a couple of months after the end of January 2027",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "c-sun",
+  "claim": "Sunlight takes about 8.3 minutes to reach Earth (149.6 million km).",
+  "source_ids": [
+   "s-earth"
+  ],
+  "quote": "(search summary) semimajor axis 149.598 million km; time calculated at 299,792 km/s",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-moon",
+  "claim": "The Moon is about 384,400 km away, about 1.3 light-seconds.",
+  "source_ids": [
+   "s-moon"
+  ],
+  "quote": "(search summary) Semimajor axis 0.3844 x 10^6 km; time calculated",
+  "status": "established"
+ },
+ {
+  "claim_id": "c-pbdlight",
+  "claim": "3.7 billion miles is about five and a half light-hours.",
+  "source_ids": [
+   "s-pbd"
+  ],
+  "quote": "Calculated.",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "c-oort",
+  "claim": "At its speed Voyager 1 reaches the inner edge of the Oort cloud in about 300 years and may take about 30,000 years to get beyond it.",
+  "source_ids": [
+   "s-oort"
+  ],
+  "quote": "(search summary) about 300 years to reach the inner edge of the Oort Cloud and possibly about 30,000 years to fly beyond it",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "c-gl",
+  "claim": "In about 40,000 years Voyager 1 will pass within about 1.6 light-years of the star Gliese 445.",
+  "source_ids": [
+   "s-hub"
+  ],
+  "quote": "(search summary) within 1.6 light-years of Gliese 445 in about 40,000 years",
+  "status": "estimate"
+ },
+ {
+  "claim_id": "c-gr",
+  "claim": "The Golden Record: a 12-inch gold-plated disc with 115 images, sounds, music and greetings in 55 languages, chosen by a committee chaired by Carl Sagan.",
+  "source_ids": [
+   "s-gr",
+   "s-gr2"
+  ],
+  "quote": "(search summary) selected for NASA by a committee chaired by Carl Sagan; 115 images (another NASA note says 116); 55 languages",
+  "status": "established"
+ }
+]

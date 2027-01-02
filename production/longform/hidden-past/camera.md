@@ -1,0 +1,2 @@
+# Camera movement specification
+Slow, single-purpose moves over a 1920x1080 world. Photograph: one push, pull or lateral track per scene. Desk: start on the photograph, travel to the document on the word that names it. Network: rise toward the person holding the power. Decree: nearly locked while rights are struck out. Timeline: track forward through 1933. Charts: locked or a 3.5% drift. Consequence card: no movement. Per-scene values are in storyboard.md.
