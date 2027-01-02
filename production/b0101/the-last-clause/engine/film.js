@@ -9,19 +9,21 @@ const cam=new T.PerspectiveCamera(50,W/H,.05,900),scene=new T.Scene();scene.back
 let C,L=[],E=0,DUR=0,P={},filmTex,filmImg=new Map(),screen,men=[],tags=[],head,headT,card,quote,limits,two=[];
 function paper(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;t.redraw=d=>{x.clearRect(0,0,w,h);d(x,w,h);t.needsUpdate=true};return t;}
 const img=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error(u));i.src=u});
-// ---------- a drawn head with sensor points and links between them (an illustration, not data)
-const DOTS=[[300,250],[500,190],[700,250],[220,440],[420,380],[580,380],[780,440],[300,610],[500,560],[700,610],[400,760],[600,760]];
-const LINKS=[];for(let i=0;i<DOTS.length;i++)for(let j=i+1;j<DOTS.length;j++){if(Math.hypot(DOTS[i][0]-DOTS[j][0],DOTS[i][1]-DOTS[j][1])<420)LINKS.push([i,j])}
-function drawHead(x,w,h,k,weak,title){x.fillStyle=PAPER;x.fillRect(0,0,w,h);x.strokeStyle=INK;x.lineWidth=16;x.beginPath();x.ellipse(w/2,480,380,400,0,0,6.2832);x.stroke();
-  x.beginPath();x.moveTo(w/2-60,88);x.lineTo(w/2,20);x.lineTo(w/2+60,88);x.stroke();
-  LINKS.forEach(([i,j],n)=>{if(n/LINKS.length>k)return;const dim=weak>0&&(n*7)%10<8*weak;x.strokeStyle=RED;x.globalAlpha=dim?.07:.75;x.lineWidth=lerp(9,6,weak);x.beginPath();x.moveTo(...DOTS[i]);x.lineTo(...DOTS[j]);x.stroke()});
-  x.globalAlpha=1;for(const[a,b]of DOTS){x.fillStyle=INK;x.beginPath();x.arc(a,b,24,0,6.3);x.fill()}
+// ---------- the Anima brain (side view) with links between its named parts (an illustration, not the study's data)
+let brainPic,DOTS=[],LINKS=[];
+function sensors(A){const m=(a,b,k=.5)=>[lerp(A[a][0],A[b][0],k),lerp(A[a][1],A[b][1],k)];
+  DOTS=[A.frontal,A.parietal,A.occipital,A.temporal,A.centralSulcus,m('frontal','temporal'),m('frontal','centralSulcus'),m('parietal','occipital'),m('parietal','temporal'),m('temporal','occipital'),m('frontal','parietal')].map(([x,y])=>[x,y+80]);
+  for(let i=0;i<DOTS.length;i++)for(let j=i+1;j<DOTS.length;j++)if(Math.hypot(DOTS[i][0]-DOTS[j][0],DOTS[i][1]-DOTS[j][1])<470)LINKS.push([i,j]);}
+function drawHead(x,w,h,k,weak,title){x.fillStyle=PAPER;x.fillRect(0,0,w,h);if(!brainPic)return;x.drawImage(brainPic,0,80,1000,840);
+  LINKS.forEach(([i,j],n)=>{if(n/LINKS.length>k)return;const dim=weak>0&&(n*7)%10<8*weak;x.strokeStyle=RED;x.globalAlpha=dim?.08:.8;x.lineWidth=lerp(9,6,weak);x.beginPath();x.moveTo(...DOTS[i]);x.lineTo(...DOTS[j]);x.stroke()});
+  x.globalAlpha=1;for(const[a,b]of DOTS){x.fillStyle=INK;x.beginPath();x.arc(a,b,17,0,6.3);x.fill()}
   x.fillStyle=INK;x.font='68px AB';x.textAlign='center';x.textBaseline='middle';x.fillText(title,w/2,945);}
 const sheet=(a,b,c,col)=>board(paper(1000,760,(x,w,h)=>{x.fillStyle=PAPER;x.fillRect(0,0,w,h);x.fillStyle=col;x.fillRect(70,230,w-140,250);x.fillStyle=PAPER;x.textAlign='center';x.textBaseline='middle';x.font='112px AB';x.fillText(b,w/2,358,w-200);x.fillStyle=INK;x.font='54px PM';x.fillText(a,w/2,130,w-100);x.fillText(c,w/2,610,w-100)}),4.4,{lift:.9});
 async function build(){
   C=await(await fetch('/a/config.json')).json();L=C.lines;E=C.end;DUR=C.dur;
   await document.fonts.load('80px AB');await document.fonts.load('40px PM');
   for(const[k,f]of Object.entries(C.tex))P[k]=await tex('/a/'+f);
+  brainPic=await img('/a/anima-brain.png');sensors(await(await fetch('/a/anima-brain.json')).json());
   const st=C.state;scene.add(photoStreet(P.plate,st.cam,st.box,{con:1.12,bri:.03,fog:'#d9d0bf',fd:[50,220]}));
   filmTex=new T.Texture();filmTex.minFilter=T.LinearFilter;filmTex.generateMipmaps=false;
   screen=new T.Group();const sm=new T.Mesh(new T.PlaneGeometry(5.2,3.77),new T.ShaderMaterial({uniforms:{map:{value:filmTex}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
