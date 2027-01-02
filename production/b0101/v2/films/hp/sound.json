@@ -1,5 +1,6 @@
 {
- "tempo": 1.14,
+ "gap": 0.2,
+ "tempo": 1.12,
  "stops": [
   [
    "s8:alone",
@@ -8,42 +9,14 @@
  ],
  "cues": [
   [
-   "texture",
-   "film projector running",
-   "s1",
-   {
-    "len": 2.6,
-    "min": 3
-   }
-  ],
-  [
-   "impact",
-   "deep cinematic impact",
-   "s1:ended"
-  ],
-  [
-   "whoosh",
-   "soft air whoosh",
-   "s2"
-  ],
-  [
-   "texture",
-   "paper page handling",
-   "s2:orders",
-   {
-    "len": 1.2,
-    "db": 6
-   }
-  ],
-  [
    "pop",
    "camera shutter click",
-   "s4"
+   "s1"
   ],
   [
    "impact",
    "deep cinematic impact",
-   "s4:trick",
+   "s1:ended",
    {
     "db": -2
    }
@@ -51,17 +24,135 @@
   [
    "tick",
    "clock tick single",
-   "s6:thirty"
+   "s1:Why+0.1",
+   {
+    "db": -2
+   }
   ],
   [
    "tick",
    "clock tick single",
-   "s6:thirty+0.25"
+   "s1:Why+0.4",
+   {
+    "db": -2
+   }
   ],
   [
    "tick",
    "clock tick single",
-   "s6:thirty+0.5"
+   "s1:still",
+   {
+    "db": -2
+   }
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "s2-0.1"
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "s2+0.15",
+   {
+    "len": 0.6,
+    "db": 6
+   }
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "s2:island-0.1",
+   {
+    "len": 0.6,
+    "db": 6
+   }
+  ],
+  [
+   "pop",
+   "book put down on table",
+   "s2:His+0.1"
+  ],
+  [
+   "texture",
+   "pencil writing on paper",
+   "s2:surrender",
+   {
+    "len": 0.6,
+    "db": 3
+   }
+  ],
+  [
+   "texture",
+   "pencil writing on paper",
+   "s2:take",
+   {
+    "len": 0.6,
+    "db": 3
+   }
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "s4-0.1"
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "s4+0.3",
+   {
+    "len": 1.6,
+    "db": 4
+   }
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "s4:trick",
+   {
+    "db": -5
+   }
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "s6-0.1"
+  ],
+  [
+   "texture",
+   "pencil writing on paper",
+   "s6:By",
+   {
+    "len": 1.4,
+    "db": 3
+   }
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "s8+0.1",
+   {
+    "len": 0.6,
+    "db": 6
+   }
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "s8:surrendered+0.35",
+   {
+    "len": 0.5,
+    "db": 6
+   }
+  ],
+  [
+   "texture",
+   "pencil writing on paper",
+   "s8:Two",
+   {
+    "len": 0.5,
+    "db": 3
+   }
   ],
   [
    "impact",
@@ -73,37 +164,74 @@
    "paper page handling",
    "s9",
    {
-    "len": 1.0,
+    "len": 0.6,
     "db": 6
-   }
-  ],
-  [
-   "impact",
-   "deep cinematic impact",
-   "s9:wouldnt",
-   {
-    "db": -4
    }
   ],
   [
    "pop",
    "book put down on table",
-   "s11:books"
+   "s9:wouldnt"
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "s9:needed-0.1",
+   {
+    "len": 0.6,
+    "db": 6
+   }
   ],
   [
    "whoosh",
    "soft air whoosh",
-   "s13"
+   "s11-0.1"
+  ],
+  [
+   "texture",
+   "pencil writing on paper",
+   "s11:selling-0.15",
+   {
+    "len": 0.4,
+    "db": 3
+   }
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "s13-0.1"
   ],
   [
    "pop",
    "camera shutter click",
-   "s13:order"
+   "s13:His"
+  ],
+  [
+   "pop",
+   "book put down on table",
+   "s13:His+0.35"
+  ],
+  [
+   "riser",
+   "riser",
+   "s13:twenty"
   ],
   [
    "impact",
    "deep cinematic impact",
-   "s13:late"
+   "s13:twenty",
+   {
+    "db": -3
+   }
+  ],
+  [
+   "texture",
+   "pencil writing on paper",
+   "s13:late",
+   {
+    "len": 0.5,
+    "db": 3
+   }
   ]
  ]
 }
