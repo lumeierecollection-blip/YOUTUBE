@@ -18,7 +18,31 @@ def cfg(d):
     return json.load(open(os.path.join(d, "sound.json")))
 
 
+def tighten(wp, voice, gap):
+    """shorten every pause longer than "gap" seconds to "gap" and move the word times with it"""
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", voice, "-af", "silencedetect=n=-35dB:d=%s" % (gap + 0.05), "-f", "null", "-"],
+                       capture_output=True, text=True, check=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", e)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", e)]
+    cuts = [(a + gap / 2, b - gap / 2) for a, b in zip(starts, ends) if a > 0.1 and b - a > gap]
+    if not cuts:
+        return
+    keep = "*".join("not(between(t,%.3f,%.3f))" % c for c in cuts)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-af", f"asetnsamples=240,aselect='{keep}',asetpts=N/SR/TB",
+                    "-b:a", "192k", voice + ".g.mp3"], check=True)
+    os.replace(voice + ".g.mp3", voice)
+    move = lambda t: round(t - sum(max(0, min(t, b) - a) for a, b in cuts), 3)
+    w = json.load(open(wp))
+    for x in w["words"] + w["beats"]:
+        x["start"] = move(x["start"]); x["end"] = move(x["end"])
+    w["total"] = move(w["total"])
+    json.dump(w, open(wp, "w"))
+    print("pauses tightened", len(cuts), "cut", round(sum(b - a for a, b in cuts), 2), "s")
+
+
 def tempo(d, wp, voice):
+    if cfg(d).get("gap"):
+        tighten(wp, voice, cfg(d)["gap"])
     k = cfg(d).get("tempo")
     if not k:
         return
@@ -50,7 +74,7 @@ def index():
 # a result is only taken when its title says it is the thing asked for
 FITS = {"impact": "impact|hit|boom|kick|thud|drum", "tick": "tick|clock|click", "pop": "pop|shutter|button|click|book|zap|electric|table",
         "whoosh": "whoosh|swoosh|swish|wind|woosh", "riser": "ris|tension|swell|build", "typing": "key|typ",
-        "texture": "paper|page|book|projector|film reel|crowd|stadium|applause|cheer"}
+        "texture": "paper|page|book|pencil|marker|writ|projector|film reel|crowd|stadium|applause|cheer"}
 NOT = "chicken|chomp|noise|voice|fart|burp|scream|laugh|cartoon|8.?bit|animal|dog|cat "
 # Owner's rule: music comes from the YouTube Audio Library and nowhere else. It has no download API, so the owner
 # puts the tracks in v2/music/<film id>.mp3; a film without its track renders with narration and effects only.

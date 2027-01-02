@@ -1,8 +1,10 @@
-// Hidden Past: a noir dossier. Its own scenes (not the shared layer template): every line of the narration is acted out
-// on screen. Map: Natural Earth (public domain) through world-atlas. Photographs: img/provenance.json. Photographs move
-// only as objects on the table; nothing zooms inside one.
+// Hidden Past: archival collage on an evidence table. One identity (dark walnut, aged paper, sepia prints with a torn
+// white edge, red pencil) and a 1944-74 ruler that carries the chronology; each line of narration has its own staging.
+// Camera moves act on the whole layered composition (depth d per layer), never inside a photograph.
+// Composed cards are typographic graphics and say so; none imitates a real document or newspaper.
+// Map: Natural Earth (public domain) through world-atlas. Photographs: provenance.json written by assets.py.
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, random, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {geoMercator, geoPath} from 'd3-geo';
 import {feature} from 'topojson-client';
 import atlas from 'world-atlas/countries-50m.json';
@@ -12,7 +14,7 @@ import words from './words.json';
 type Any = any;
 const W = words as Any;
 export const TOTAL = W.total as number;
-const C = {ink: '#0E0E10', paper: '#EAE9E5', red: '#D83D43', cyan: '#98B7BA', amber: '#C7AD79'};
+const C = {wood: '#1B140F', paper: '#F3EBD6', paper2: '#D8C8A2', ink: '#1E1912', red: '#B5322A', ochre: '#C99A3E', sea: '#BFAF8A'};
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const beat = (id: string) => W.beats.findIndex((b: Any) => b.id === id);
 const at = (ref: string) => {
@@ -26,274 +28,469 @@ const at = (ref: string) => {
 const cl = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
 const out = (x: number) => 1 - Math.pow(1 - cl(x), 3);
-const pop = (x: number) => { const k = cl(x) - 1; return 1 + 2.7 * k * k * k + 1.7 * k * k; };
+const pop = (x: number) => { const k = cl(x) - 1; return 1 + 2.2 * k * k * k + 1.2 * k * k; };
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const abs = (s: React.CSSProperties): React.CSSProperties => ({position: 'absolute', ...s});
+/** stop-motion boil, six poses a second */
+const boil = (t: number, seed: string) => { const f = Math.floor(t * 6); return {x: random(seed + 'x' + f) * 4 - 2, y: random(seed + 'y' + f) * 4 - 2, r: random(seed + 'r' + f) * 0.5 - 0.25}; };
+const src = (n: string, ext = 'jpg') => staticFile(`v2/${n}.${ext}`);
 
-const Txt: React.FC<{y: number; size: number; color?: string; font?: string; ls?: number; x?: number; w?: number; children: React.ReactNode; style?: React.CSSProperties}> = ({y, size, color = C.paper, font, ls = 0, x = 0, w = 1080, children, style}) => (
-  <div style={abs({left: x, top: y, width: w, textAlign: 'center', fontFamily: font ?? VOX_FONT.sans, fontWeight: 800, fontSize: size, lineHeight: 1.05, letterSpacing: ls, color, textShadow: '0 6px 30px rgba(0,0,0,.65)', ...style})}>{children}</div>
-);
-
-/** a rubber stamp that slams down at time s */
-const Stamp: React.FC<{t: number; s: number; x: number; y: number; size: number; rot?: number; children: React.ReactNode}> = ({t, s, x, y, size, rot = -11, children}) => {
-  if (t < s) return null;
-  const k = out((t - s) / 0.16);
-  return (
-    <div style={abs({left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${mix(2.6, 1, k)})`, opacity: k, border: `10px solid ${C.red}`, padding: '6px 34px', color: C.red, fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: size, letterSpacing: 6, whiteSpace: 'nowrap', background: 'rgba(14,14,16,.35)'})}>{children}</div>
-  );
+/** a torn edge: polygon in percent, ragged by "amp" percent */
+const torn = (seed: string, amp = 1.4, n = 14) => {
+  const p: string[] = [];
+  const j = (i: number) => random(seed + i) * amp;
+  for (let i = 0; i <= n; i++) p.push(`${(i / n) * 100}% ${j(i)}%`);
+  for (let i = 1; i <= n; i++) p.push(`${100 - j(100 + i)}% ${(i / n) * 100}%`);
+  for (let i = 1; i <= n; i++) p.push(`${100 - (i / n) * 100}% ${100 - j(200 + i)}%`);
+  for (let i = 1; i < n; i++) p.push(`${j(300 + i)}% ${100 - (i / n) * 100}%`);
+  return `polygon(${p.join(',')})`;
 };
 
-/** a cut-out person with a vermilion edge */
-const Person: React.FC<{img: string; x: number; bottom: number; h: number; edge?: number; dim?: number; style?: React.CSSProperties}> = ({img, x, bottom, h, edge = 1, dim = 1, style}) => (
-  <Img src={staticFile(`v2/${img}.png`)} style={abs({left: x, top: bottom - h, height: h, transform: 'translateX(-50%)', filter: `brightness(${dim}) contrast(1.12) drop-shadow(${6 * edge}px 0 0 ${C.red}) drop-shadow(${-6 * edge}px 0 0 ${C.red}) drop-shadow(0 ${-6 * edge}px 0 ${C.red}) drop-shadow(0 30px 40px rgba(0,0,0,.7))`, ...style})} />
+/** fractal-noise fibres and stains, one static tile per seed */
+const Grain: React.FC<{seed: number; o?: number; f?: number}> = ({seed, o = 0.5, f = 0.012}) => (
+  <svg width="100%" height="100%" style={abs({left: 0, top: 0, mixBlendMode: 'multiply', opacity: o, pointerEvents: 'none'})}>
+    <filter id={`n${seed}-${Math.round(f * 1000)}`}>
+      <feTurbulence type="fractalNoise" baseFrequency={f} numOctaves="5" seed={seed} />
+      <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.18  0 0 0 1.5 -0.55" />
+    </filter>
+    <rect width="100%" height="100%" filter={`url(#n${seed}-${Math.round(f * 1000)})`} />
+  </svg>
 );
 
-const Print: React.FC<{img: string; x: number; y: number; w: number; rot?: number; cap?: string; style?: React.CSSProperties}> = ({img, x, y, w, rot = 0, cap, style}) => (
-  <div style={abs({left: x, top: y, width: w, background: C.paper, padding: 18, boxShadow: '0 30px 60px rgba(0,0,0,.65)', transform: `rotate(${rot}deg)`, ...style})}>
-    <Img src={staticFile(`v2/${img}.jpg`)} style={{width: '100%', display: 'block'}} />
-    {cap ? <div style={{fontFamily: FONT.mono, fontSize: 24, color: '#222', textAlign: 'center', marginTop: 14}}>{cap}</div> : null}
+const Table: React.FC<{tone?: string; lamp?: string}> = ({tone = C.wood, lamp = '50% 38%'}) => (
+  <div style={abs({left: -200, top: -200, width: 1480, height: 2320, background: tone})}>
+    <svg width="1480" height="2320" style={abs({left: 0, top: 0, opacity: 0.55, mixBlendMode: 'overlay'})}>
+      <filter id="wood"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.16" numOctaves="4" seed="11" /><feColorMatrix type="saturate" values="0" /></filter>
+      <rect width="1480" height="2320" filter="url(#wood)" />
+    </svg>
+    <div style={abs({left: 0, top: 0, width: 1480, height: 2320, background: `radial-gradient(ellipse at ${lamp}, rgba(255,214,150,.26), rgba(0,0,0,0) 45%, rgba(0,0,0,.72) 100%)`})} />
   </div>
 );
 
-/* ---------- 1. the question: years run, the war is stamped over, he keeps looking at you ---------- */
-const Cold: React.FC<{t: number}> = ({t}) => {
-  const y = Math.round(mix(1945, 1974, ease((t - 0.3) / 1.7)));
-  const stop = at('s1:Why');
-  const push = ease((t - stop) / 1.2);
+/** a sheet of aged paper with a torn edge */
+const Sheet: React.FC<{x: number; y: number; w: number; h: number; rot?: number; seed: string; color?: string; children?: React.ReactNode; t: number; lift?: number}> = ({x, y, w, h, rot = 0, seed, color = C.paper, children, t, lift = 1}) => {
+  const b = boil(t, seed);
   return (
-    <AbsoluteFill style={{background: C.ink}}>
-      <Txt y={150} size={430} color="rgba(234,233,229,.16)" ls={-8}>{y}</Txt>
-      <svg width="1080" height="1920" style={abs({left: 0, top: 0})}>
-        {[250, 360, 470].map((r, i) => <circle key={r} cx="540" cy="980" r={r} fill="none" stroke={i === 1 ? C.red : C.cyan} strokeWidth={i === 1 ? 5 : 2} strokeDasharray={2 * Math.PI * r} strokeDashoffset={2 * Math.PI * r * (1 - ease(t / (0.9 + i * 0.5)))} opacity={0.65} />)}
-      </svg>
-      <Person img="portrait" x={540} bottom={1920} h={mix(1230, 1420, push) * mix(0.9, 1, pop(t / 0.5))} />
-      <Txt y={170} size={132}>STILL AT WAR</Txt>
-      <div style={abs({left: 0, top: 325, width: 1080, textAlign: 'center'})}><span style={{background: C.amber, color: C.ink, fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 110, padding: '2px 30px'}}>{t < 0.3 ? 'IN 1945' : `IN ${y}`}</span></div>
-      <Stamp t={t} s={at('s1:ended')} x={540} y={640} size={92}>WAR OVER · 1945</Stamp>
-      <Txt y={1300} size={92} color={C.paper} style={{opacity: ease((t - stop) / 0.2)}}>WHY NOT STOP?</Txt>
+    <div style={abs({left: x + b.x, top: y + b.y, width: w, height: h, transform: `rotate(${rot + b.r}deg)`, filter: `drop-shadow(0 ${24 * lift}px ${26 * lift}px rgba(0,0,0,.6))`})}>
+      <div style={abs({left: 0, top: 0, width: w, height: h, background: color, clipPath: torn(seed, 1), overflow: 'hidden', color: C.ink})}>
+        <Img src={src('paper')} style={abs({left: 0, top: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'multiply', opacity: 0.85, transform: `scale(${random(seed + 'f') > 0.5 ? -1.04 : 1.04}, 1.04)`})} />
+        {children}
+      </div>
+    </div>
+  );
+};
+
+/** a photograph as an object: white border, slight sepia, never zoomed inside */
+const Print: React.FC<{img: string; x: number; y: number; w: number; rot?: number; cap?: string; t: number; tone?: string; children?: React.ReactNode}> = ({img, x, y, w, rot = 0, cap, t, tone = 'sepia(.22) contrast(1.08)', children}) => {
+  const b = boil(t, img);
+  return (
+    <div style={abs({left: x + b.x, top: y + b.y, width: w, background: '#F1EBDD', padding: 20, boxSizing: 'border-box', transform: `rotate(${rot + b.r}deg)`, boxShadow: '0 30px 50px rgba(0,0,0,.65)'})}>
+      <div style={{position: 'relative'}}>
+        <Img src={src(img)} style={{width: '100%', display: 'block', filter: tone}} />
+        {children}
+      </div>
+      {cap ? <div style={{fontFamily: FONT.mono, fontSize: 27, color: C.ink, textAlign: 'center', marginTop: 14, lineHeight: 1.3}}>{cap}</div> : null}
+    </div>
+  );
+};
+
+/** a person cut out of the photograph, with a scissor-cut paper edge */
+const Cut: React.FC<{img: string; x: number; bottom: number; h: number; o?: number}> = ({img, x, bottom, h, o = 1}) => (
+  <Img src={src(img, 'png')} style={abs({left: x, top: bottom - h, height: h, opacity: o, transform: 'translateX(-50%)', filter: `sepia(.28) contrast(1.14) drop-shadow(7px 0 0 ${C.paper}) drop-shadow(-7px 0 0 ${C.paper}) drop-shadow(0 -7px 0 ${C.paper}) drop-shadow(14px 28px 30px rgba(0,0,0,.65))`})} />
+);
+
+/** red pencil loop / line drawn along its length */
+const Pencil: React.FC<{d: string; p: number; w?: number; color?: string}> = ({d, p, w = 12, color = C.red}) => (
+  <svg width="1080" height="1920" style={abs({left: 0, top: 0, overflow: 'visible', pointerEvents: 'none'})}>
+    <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={`${cl(p)} 1.2`} opacity={p > 0 ? 0.94 : 0} />
+  </svg>
+);
+const loop = (cx: number, cy: number, rx: number, ry: number) => `M${cx - rx},${cy} C${cx - rx},${cy - ry * 1.3} ${cx + rx * 1.1},${cy - ry * 1.2} ${cx + rx},${cy} C${cx + rx * 0.95},${cy + ry * 1.25} ${cx - rx * 1.05},${cy + ry * 1.2} ${cx - rx * 0.9},${cy - ry * 0.35}`;
+
+const Stamp: React.FC<{t: number; s: number; x: number; y: number; size: number; rot?: number; children: React.ReactNode}> = ({t, s, x, y, size, rot = -8, children}) => {
+  if (t < s) return null;
+  const k = out((t - s) / 0.14);
+  return <div style={abs({left: x, top: y, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${mix(2, 1, k)})`, opacity: k, border: `9px double ${C.red}`, padding: '4px 30px', color: C.red, fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: size, letterSpacing: 4, whiteSpace: 'nowrap', textAlign: 'center', background: 'rgba(233,223,198,.9)'})}>{children}</div>;
+};
+
+const Label: React.FC<{x: number; y: number; size?: number; rot?: number; dark?: boolean; children: React.ReactNode}> = ({x, y, size = 38, rot = -2, dark, children}) => (
+  <div style={abs({left: x, top: y, transform: `translateX(-50%) rotate(${rot}deg)`, background: dark ? C.ink : C.paper, color: dark ? C.paper : C.ink, fontFamily: FONT.mono, fontSize: size, padding: '8px 20px', whiteSpace: 'nowrap', boxShadow: '0 12px 24px rgba(0,0,0,.5)'})}>{children}</div>
+);
+
+/** virtual camera: each layer takes a share "d" of the move, so depths separate */
+const Layer: React.FC<{cam: {x: number; y: number; z: number; r?: number}; d: number; children: React.ReactNode; blur?: number}> = ({cam, d, children, blur}) => (
+  <AbsoluteFill style={{transformOrigin: '50% 45%', transform: `translate(${cam.x * d}px, ${cam.y * d}px) scale(${1 + (cam.z - 1) * d}) rotate(${(cam.r ?? 0) * d}deg)`, filter: blur ? `blur(${blur}px)` : 'none'}}>{children}</AbsoluteFill>
+);
+
+/* ---------- 1. cold open: dolly in on the young officer; the calendar races past the end of his war ---------- */
+const Cold: React.FC<{t: number}> = ({t}) => {
+  const ended = at('s1:ended'), still = at('s1:still');
+  const cam = {x: 0, y: mix(0, 40, ease(t / 3.9)), z: mix(1, 1.16, ease(t / 3.9))};
+  const year = Math.round(mix(1945, 1974, ease((t - at('s1:Why')) / (still - at('s1:Why') + 0.5))));
+  return (
+    <AbsoluteFill>
+      <Layer cam={cam} d={0.25}>
+        <Table lamp="50% 45%" />
+        <Sheet t={t} seed="cal" x={70} y={280} w={940} h={600} rot={-3}>
+          <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 38, letterSpacing: 12, marginTop: 44}}>{year === 1945 ? 'THE WAR ENDS' : 'STILL AT WAR IN'}</div>
+          <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 360, lineHeight: 1.05, color: year === 1945 ? C.ink : C.red}}>{year}</div>
+        </Sheet>
+      </Layer>
+      <Layer cam={cam} d={0.8}>
+        <Cut img="portrait" x={540} bottom={1930} h={1180} />
+      </Layer>
+      <Layer cam={cam} d={1.1}>
+        <Stamp t={t} s={ended} x={640} y={840} size={66}>WAR OVER · 1945</Stamp>
+        <Label x={300} y={1350} size={36} rot={-4}>Hiroo Onoda, 1944-45</Label>
+      </Layer>
     </AbsoluteFill>
   );
 };
 
-/* ---------- 2. the camera flies from Japan to Lubang, then his orders land on the map ---------- */
+/* ---------- 2. slider across the map to the island, then his orders are laid over it ---------- */
 const LAND = (feature(atlas as Any, (atlas as Any).objects.countries) as Any).features;
-const Orders: React.FC<{t: number}> = ({t}) => {
-  const s = at('s2');
-  const k = ease((t - s - 0.5) / (at('s2:island') - s - 0.3));
-  const lon = mix(134, 120.2, k), lat = mix(30, 13.8, k), scale = mix(1150, 7200, k * k);
-  const proj = geoMercator().center([lon, lat]).scale(scale).translate([540, 780]);
+const MapSheet: React.FC<{t: number; k: number; draw: number; back?: boolean}> = ({t, k, draw, back}) => {
+  const proj = geoMercator().center([mix(128, 122, k), mix(25, 16, k)]).scale(mix(1700, 3300, k)).translate([600, 860]);
   const path = geoPath(proj);
   const tokyo = proj([139.7, 35.7]) as number[], lub = proj([120.2, 13.8]) as number[];
-  const mid = [(tokyo[0] + lub[0]) / 2 + 130 * (1 - k * 0.5), (tokyo[1] + lub[1]) / 2 - 90];
-  const d = `M${tokyo[0]},${tokyo[1]} Q${mid[0]},${mid[1]} ${lub[0]},${lub[1]}`;
-  const draw = ease((t - s - 0.4) / 2);
-  const ping = ((t * 1.4) % 1);
-  const order = at('s2:orders');
-  const u = pop((t - order + 0.15) / 0.5);
-  const line = (start: number) => ease((t - start) / 0.55);
+  const [a, b] = [tokyo, lub];
+  const d = `M${a[0]},${a[1]} Q${(a[0] + b[0]) / 2 + 150},${(a[1] + b[1]) / 2 - 60} ${b[0]},${b[1]}`;
   return (
-    <AbsoluteFill style={{background: '#0B1418'}}>
-      <svg width="1080" height="1920" style={abs({left: 0, top: 0})}>
-        {LAND.map((f: Any, i: number) => <path key={i} d={path(f) ?? ''} fill={f.properties.name === 'Philippines' ? '#6d6350' : f.properties.name === 'Japan' ? '#4b4a46' : '#23282a'} stroke={C.cyan} strokeOpacity={0.5} strokeWidth={1.6} />)}
-        <path d={d} fill="none" stroke={C.amber} strokeWidth={8} pathLength={1} strokeDasharray={`${draw} 1`} strokeLinecap="round" />
-        <circle cx={lub[0]} cy={lub[1]} r={18 + ping * 90} fill="none" stroke={C.red} strokeWidth={6} opacity={(1 - ping) * cl(draw * 3 - 2)} />
-        <circle cx={lub[0]} cy={lub[1]} r={16} fill={C.red} opacity={cl(draw * 3 - 2)} />
+    <Sheet t={t} seed="map" x={-60} y={250} w={1200} h={1420} rot={back ? 1.5 : -1.2} color={C.sea}>
+      <svg width="1200" height="1420" viewBox="0 100 1200 1420" style={abs({left: 0, top: 0})}>
+        {Array.from({length: 9}, (_, i) => <g key={i} stroke={C.ink} strokeOpacity={0.14} strokeWidth={2}><line x1={0} x2={1200} y1={i * 190} y2={i * 190} /><line y1={0} y2={1600} x1={i * 160} x2={i * 160} /></g>)}
+        {LAND.map((f: Any, i: number) => <path key={i} d={path(f) ?? ''} fill={f.properties.name === 'Philippines' ? '#D9A650' : C.paper} stroke={C.ink} strokeWidth={2.4} />)}
+        <path d={d} fill="none" stroke={C.red} strokeWidth={9} strokeDasharray="22 16" pathLength={1000} style={{strokeDasharray: 'none'}} opacity={0} />
+        <mask id="rm"><path d={d} fill="none" stroke="#fff" strokeWidth={20} pathLength={1} strokeDasharray={`${draw} 1.2`} /></mask>
+        <path d={d} fill="none" stroke={C.red} strokeWidth={10} strokeDasharray="26 18" mask="url(#rm)" opacity={draw > 0 ? 1 : 0} />
+        <circle cx={b[0]} cy={b[1]} r={46} fill="none" stroke={C.red} strokeWidth={8} opacity={cl(draw * 4 - 3)} />
+        <circle cx={b[0]} cy={b[1]} r={12} fill={C.red} opacity={cl(draw * 4 - 3)} />
+        {back ? <circle cx={(1 - draw) * (1 - draw) * a[0] + 2 * (1 - draw) * draw * ((a[0] + b[0]) / 2 + 150) + draw * draw * b[0]} cy={(1 - draw) * (1 - draw) * a[1] + 2 * (1 - draw) * draw * ((a[1] + b[1]) / 2 - 60) + draw * draw * b[1]} r={24} fill={C.ink} stroke={C.paper} strokeWidth={7} /> : null}
+        <text x={b[0] - 60} y={b[1] + 20} textAnchor="end" fontFamily={VOX_FONT.serif} fontWeight={900} fontSize={68} fill={C.ink} opacity={cl(draw * 4 - 3)}>LUBANG</text>
+        <text x={a[0] - 20} y={a[1] - 30} textAnchor="end" fontFamily={FONT.mono} fontSize={40} fill={C.ink}>JAPAN</text>
       </svg>
-      <Txt y={170} size={250} color={C.amber} ls={4}>{'1944'.slice(0, Math.max(0, Math.floor((t - s) / 0.12)))}</Txt>
-      <Txt y={440} size={64} ls={8} style={{opacity: ease((t - at('s2:Philippine')) / 0.3)}}>LUBANG, PHILIPPINES</Txt>
-      {t < order - 0.15 ? <Print img="portrait" x={70} y={1010} w={300} rot={-6} cap="Hiroo Onoda" style={{transform: `rotate(-6deg) translateY(${(1 - pop((t - at('s2:Hiroo')) / 0.5)) * 900}px)`}} /> : null}
-      {t >= order - 0.15 ? (
-        <div style={abs({left: 90, top: 760, width: 900, background: C.paper, color: '#17130d', padding: '54px 64px 70px', boxShadow: '0 50px 90px rgba(0,0,0,.75)', transform: `translateY(${(1 - u) * 1200}px) rotate(${mix(9, -2, u)}deg)`})}>
-          <div style={{fontFamily: FONT.mono, fontSize: 30, letterSpacing: 8, color: C.red}}>HIS ORDERS · SUMMARY</div>
-          <div style={{height: 5, background: '#17130d', margin: '22px 0 34px'}} />
-          {[['NEVER SURRENDER', at('s2:surrender') - 0.2], ['NEVER TAKE YOUR OWN LIFE', at('s2:take')]].map(([label, start]) => (
-            <div key={label as string} style={{position: 'relative', fontFamily: VOX_FONT.serif, fontWeight: 700, fontSize: 47, marginBottom: 34, whiteSpace: 'nowrap', opacity: 0.25 + 0.75 * line((start as number) - 0.15)}}>
-              {label}
-              <div style={{position: 'absolute', left: 0, bottom: -12, height: 11, width: `${100 * line(start as number)}%`, background: C.red}} />
-            </div>
-          ))}
+    </Sheet>
+  );
+};
+
+const Orders: React.FC<{t: number}> = ({t}) => {
+  const s = at('s2'), sent = at('s2:sent'), isl = at('s2:island'), his = at('s2:His');
+  const k = ease((t - sent) / (isl - sent + 0.3));
+  const cam = {x: mix(-90, 40, ease((t - s) / 3)), y: 0, z: mix(1.06, 1.0, ease((t - s) / 3))};
+  const u = pop((t - his + 0.1) / 0.45);
+  const in1 = at('s2:surrender'), in2 = at('s2:take');
+  const ul = (a: number) => out((t - a) / 0.4);
+  const bro = out((t - s) / 0.4);
+  return (
+    <AbsoluteFill>
+      <Layer cam={cam} d={0.2}><Table /></Layer>
+      <Layer cam={cam} d={0.5}><MapSheet t={t} k={k} draw={ease((t - sent) / (isl - sent + 0.25))} /></Layer>
+      <Layer cam={cam} d={1}>
+        {t > isl - 0.15 && t < his - 0.1 ? (
+          <div style={abs({left: 0, top: 0, transform: `translateX(${(1 - out((t - isl + 0.15) / 0.35)) * 700}px)`})}>
+            <Print t={t} img="amsmap" x={430} y={1060} w={610} rot={3} cap="Lubang · U.S. Army Map Service sheet" tone="sepia(.6) contrast(1.35) brightness(.85) saturate(1.5)" />
+          </div>
+        ) : null}
+        {t < his - 0.1 ? (
+          <div style={abs({left: 0, top: 0, transform: `translateX(${(1 - bro) * -700}px)`})}>
+            <Print t={t} img="brothers" x={40} y={760} w={440} rot={-5} cap="December 1944, with his brother" />
+            <Pencil d={loop(345, 905, 80, 100)} p={(t - at('s2:Onoda')) / 0.4} />
+          </div>
+        ) : null}
+        {t > sent - 0.05 && t < his - 0.1 ? <Label x={770} y={980} size={40} rot={3} dark>sent 26 DEC 1944</Label> : null}
+        {t >= his - 0.1 ? (
+          <div style={abs({left: 0, top: 0, transform: `translateY(${(1 - u) * 1300}px)`})}>
+            <Sheet t={t} seed="ord" x={80} y={560} w={920} h={760} rot={-2}>
+              <div style={{fontFamily: FONT.mono, fontSize: 38, letterSpacing: 7, textAlign: 'center', marginTop: 56, color: C.red}}>HIS ORDERS</div>
+              <div style={{height: 6, background: C.ink, margin: '26px 70px 0'}} />
+              {[['NEVER', 'SURRENDER', in1, 130], ['NEVER TAKE', 'YOUR OWN LIFE', in2, 400]].map(([a, b, start, top]) => (
+                <div key={b as string} style={abs({left: 0, top: (top as number) + 90, width: 920, textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 70, lineHeight: 1.15, opacity: 0.18 + 0.82 * ul((start as number) - 0.5)})}>
+                  {a}<br />{b}
+                  <div style={{height: 14, margin: '8px auto 0', width: 640 * ul(start as number), background: C.red, transform: 'rotate(-1deg)'}} />
+                </div>
+              ))}
+              <div style={abs({left: 0, bottom: 30, width: 920, textAlign: 'center', fontFamily: FONT.mono, fontSize: 26, opacity: 0.75})}>summary graphic, not the original order</div>
+            </Sheet>
+            <Print t={t} img="portrait" x={805} y={400} w={200} rot={8} />
+          </div>
+        ) : null}
+      </Layer>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- 3. push past falling leaflets over the island ---------- */
+const Flyer: React.FC<{w: number}> = ({w}) => <Img src={src('leaflet')} style={{width: w * 1.5, display: 'block', filter: 'sepia(.3)', boxShadow: '0 10px 20px rgba(0,0,0,.5)'}} />;
+const Rain: React.FC<{t: number; s: number; n: number; seed: string; size: [number, number]; speed: number}> = ({t, s, n, seed, size, speed}) => (
+  <>{Array.from({length: n}, (_, i) => {
+    const z = random(seed + 'z' + i), y = ((random(seed + 'y' + i) * 2400 + (t - s) * speed * (0.7 + z)) % 2400) - 360;
+    return <div key={i} style={abs({left: random(seed + 'x' + i) * 1160 - 120 + Math.sin(t * 2 + i) * 40, top: y, transform: `perspective(900px) rotateX(${(t - s) * (80 + 120 * z) + i * 40}deg) rotateZ(${i * 37 + (t - s) * 30}deg)`})}><Flyer w={mix(size[0], size[1], z)} /></div>;
+  })}</>
+);
+const Leaflets: React.FC<{t: number}> = ({t}) => {
+  const s = at('s4'), war = at('s4:war'), later = at('s4:later'), trick = at('s4:trick');
+  const cam = {x: 0, y: mix(60, -30, ease((t - s) / 3.2)), z: mix(1.0, 1.14, ease((t - s) / 3.2))};
+  const q = out((t - s - 0.25) / 0.6);
+  return (
+    <AbsoluteFill>
+      <Layer cam={cam} d={0.2}><Table lamp="50% 30%" /></Layer>
+      <Layer cam={cam} d={0.45}>
+        <Print t={t} img="island" x={-20} y={240} w={1120} rot={1.5} tone="grayscale(.75) sepia(.45) brightness(.55) contrast(1.15)" />
+      </Layer>
+      <Layer cam={cam} d={0.7} blur={2}><Rain t={t} s={s} n={16} seed="a" size={[60, 120]} speed={420} /></Layer>
+      <Layer cam={cam} d={1}>
+        <div style={abs({left: 0, top: 0, transform: `translate(${(1 - q) * 300}px, ${(1 - q) * -1100}px) rotate(${(1 - q) * 40}deg)`})}>
+          <Sheet t={t} seed="lf" x={150} y={345} w={780} h={470} rot={-3}>
+            <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 28, letterSpacing: 4, marginTop: 38}}>LEAFLETS · FROM OCT. 1945</div>
+            <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 120, lineHeight: 1.06, marginTop: 20, opacity: 0.25 + 0.75 * out((t - war + 0.5) / 0.4)}}>THE WAR<br />IS OVER</div>
+            <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 24, marginTop: 14}}>their message, in our words</div>
+          </Sheet>
+          <Print t={t} img="leaflet" x={110} y={830} w={860} rot={2} cap="A real WWII US surrender leaflet (not from Lubang)" />
         </div>
+        {t > later - 0.1 ? <Cut img="portrait" x={860} bottom={1930 + (1 - out((t - later + 0.1) / 0.35)) * 700} h={720} /> : null}
+      </Layer>
+      <Layer cam={cam} d={1.6} blur={9}>
+        <div style={abs({left: 0, top: 0, width: 150, height: 1920, overflow: 'hidden'})}><div style={{transform: 'translateX(-40px)'}}><Rain t={t} s={s} n={3} seed="b" size={[200, 280]} speed={900} /></div></div>
+        <div style={abs({left: 930, top: 0, width: 150, height: 1920, overflow: 'hidden'})}><Rain t={t} s={s} n={9} seed="c" size={[200, 260]} speed={800} /></div>
+      </Layer>
+      <Layer cam={cam} d={1}><Stamp t={t} s={trick} x={500} y={800} size={130} rot={-12}>A TRICK?</Stamp></Layer>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- 4. macro slider along thirty pencil marks ---------- */
+const Raids: React.FC<{t: number}> = ({t}) => {
+  const s = at('s6'), by = at('s6:By'), died = at('s6:died');
+  const n = Math.floor(30 * cl((t - by) / (died - by)) + 0.001);
+  const cam = {x: mix(70, -50, ease((t - s) / 2.9)), y: 0, z: mix(1.12, 1.04, ease((t - s) / 2.9)), r: mix(-1.5, 0.5, ease((t - s) / 2.9))};
+  return (
+    <AbsoluteFill>
+      <Layer cam={cam} d={0.25}><Table lamp="60% 55%" /></Layer>
+      <Layer cam={cam} d={0.65}>
+        <Sheet t={t} seed="tal" x={90} y={330} w={900} h={1060} rot={2}>
+          <div style={{textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 92, marginTop: 55}}>THE RAIDS</div>
+          <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 34, marginTop: 8}}>killed, by some accounts</div>
+          <svg width="900" height="560" style={abs({left: 0, top: 260})}>
+            {Array.from({length: n}, (_, i) => {
+              const g = Math.floor(i / 5), j = i % 5, gx = 95 + (g % 3) * 265, gy = 20 + Math.floor(g / 3) * 210, jit = random('j' + i) * 14 - 7;
+              return j < 4
+                ? <path key={i} d={`M${gx + j * 45 + jit},${gy} L${gx + j * 45 - jit},${gy + 150}`} stroke={C.ink} strokeWidth={13} strokeLinecap="round" />
+                : <path key={i} d={`M${gx - 28},${gy + 115} L${gx + 168},${gy + 32}`} stroke={C.red} strokeWidth={14} strokeLinecap="round" />;
+            })}
+          </svg>
+          <div style={{position: 'absolute', left: 0, top: 685, width: 900, textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 300, color: C.red}}>{n > 0 ? n : ''}</div>
+        </Sheet>
+      </Layer>
+      <Layer cam={cam} d={1.15}><Cut img="portrait" x={230 - (1 - out((t - s) / 0.4)) * 600} bottom={1900} h={600} /></Layer>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- 5. four files; three are taken away; dolly out on the one left ---------- */
+const Four: React.FC<{t: number}> = ({t}) => {
+  const s = at('s8'), sur = at('s8:surrendered'), two = at('s8:Two'), then = at('s8:Then');
+  const iso = ease((t - then) / 0.5);
+  const cam = {x: 0, y: 0, z: mix(mix(1.0, 1.05, cl((t - s) / 2)), 0.9, iso)};
+  const File: React.FC<{name: string; line: string; when: number; x: number; y: number; rot: number; img?: string; gone?: number}> = ({name, line, when, x, y, rot, img, gone = 0}) => {
+    const k = pop((t - s - (x + y) / 5000) / 0.4 + 0.2);
+    return (
+      <div style={abs({left: 0, top: 0, opacity: 1 - iso, transform: `translate(${-gone * 1100}px, ${(1 - k) * 500 + iso * 400}px)`})}>
+        <Sheet t={t} seed={name} x={x} y={y} w={450} h={520} rot={rot + gone * -20}>
+          {img ? <Img src={src(img)} style={abs({left: 95, top: 30, width: 260, height: 330, objectFit: 'cover', filter: t > when ? 'grayscale(1) brightness(.6)' : 'sepia(.3)'})} />
+            : <div style={abs({left: 30, top: 60, width: 390, fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 58, textAlign: 'center', lineHeight: 1.25, marginTop: 40})}>{t > when ? line : 'with him'}</div>}
+          <div style={abs({left: 0, top: 372, width: 450, textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 66})}>{name}</div>
+          <div style={abs({left: 0, top: 446, width: 450, textAlign: 'center', fontFamily: FONT.mono, fontSize: 30, color: C.red, opacity: t > when && img ? 1 : 0})}>{line}</div>
+        </Sheet>
+        <Pencil d={`M${x + 50},${y + 60} L${x + 400},${y + 430} M${x + 400},${y + 60} L${x + 50},${y + 430}`} p={name !== 'AKATSU' ? (t - when) / 0.25 : 0} w={20} />
+      </div>
+    );
+  };
+  return (
+    <AbsoluteFill>
+      <Layer cam={cam} d={0.35}><Table lamp="50% 45%" /></Layer>
+      <Layer cam={cam} d={1}>
+        <File name="AKATSU" line={'gave up 1950'} when={sur} x={70} y={310} rot={-3} gone={ease((t - sur - 0.35) / 0.4)} />
+        <File name="SHIMADA" line={'killed 1954'} when={two} x={560} y={330} rot={3} />
+        <File name="KOZUKA" line="killed 1972" when={two + 0.25} x={70} y={890} rot={2} img="kozuka" />
+        <div style={abs({left: 0, top: 0, opacity: 1 - iso})}>
+          <Sheet t={t} seed="ono" x={560} y={890} w={450} h={520} rot={-2}>
+            <Img src={src('portrait')} style={abs({left: 95, top: 30, width: 260, height: 330, objectFit: 'cover'})} />
+            <div style={abs({left: 0, top: 372, width: 450, textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 66})}>ONODA</div>
+          </Sheet>
+        </div>
+      </Layer>
+      {iso > 0 ? (
+        <Layer cam={cam} d={0.8}>
+          <Cut img="portrait" x={mix(785, 540, iso)} bottom={mix(1300, 1520, iso)} h={mix(330, 900, iso)} />
+          <div style={abs({left: 0, top: 350, width: 1080, textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 200, color: C.paper, letterSpacing: 14, opacity: iso})}>ALONE</div>
+        </Layer>
       ) : null}
     </AbsoluteFill>
   );
 };
 
-/* ---------- 3. leaflets rain on the island; one reaches the camera; he calls it a trick ---------- */
-const Leaflet: React.FC<{w: number; big?: boolean}> = ({w, big}) => (
-  <div style={{width: w, height: w * 1.3, background: big ? '#E6DCC3' : '#CDBF9E', boxShadow: '0 20px 40px rgba(0,0,0,.5)', padding: w * 0.08, boxSizing: 'border-box', textAlign: 'center', color: '#1d170d'}}>
-    {big ? (
-      <>
-        <div style={{fontFamily: FONT.mono, fontSize: 30, letterSpacing: 5}}>LEAFLET · FROM OCT. 1945</div>
-        <div style={{fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 150, lineHeight: 1.02, marginTop: 50}}>THE WAR IS OVER</div>
-        <div style={{height: 6, background: '#1d170d', margin: '40px 60px'}} />
-        <div style={{fontFamily: FONT.mono, fontSize: 28}}>message summarised,<br />not its original wording</div>
-      </>
-    ) : [0.72, 0.9, 0.8, 0.86, 0.6].map((x, i) => <div key={i} style={{height: w * 0.05, width: `${x * 100}%`, background: 'rgba(29,23,13,.55)', margin: `${w * 0.09}px auto 0`}} />)}
-  </div>
-);
-const Leaflets: React.FC<{t: number}> = ({t}) => {
-  const s = at('s4');
-  const q = at('s4:war') - 0.2;
-  const k = out((t - q) / 0.7);
-  const trick = at('s4:trick');
-  const shake = t > trick && t < trick + 0.3 ? Math.sin(t * 90) * 14 : 0;
-  return (
-    <AbsoluteFill style={{background: C.ink, perspective: 1400, transform: `translateX(${shake}px)`}}>
-      <Img src={staticFile('v2/island.jpg')} style={abs({left: 0, top: 0, width: 1080, height: 1920, objectFit: 'cover', filter: 'brightness(.5) saturate(.6)'})} />
-      {Array.from({length: 46}, (_, i) => {
-        const z = random('z' + i), sp = 520 + 620 * z, x = random('x' + i) * 1180 - 100;
-        const y = ((random('y' + i) * 2600 + (t - s) * sp) % 2600) - 420;
-        return <div key={i} style={abs({left: x + Math.sin(t * 2 + i) * 40, top: y, transform: `rotateX(${(t - s) * (90 + 140 * z) + i * 40}deg) rotateZ(${i * 23 + (t - s) * 30}deg)`, opacity: 0.55 + 0.45 * z})}><Leaflet w={70 + 110 * z} /></div>;
-      })}
-      <div style={abs({left: 150, top: 330, transformOrigin: '50% 50%', transform: `translate(${(1 - k) * 420}px, ${(1 - k) * -900}px) rotateX(${(1 - k) * 220}deg) rotateZ(${mix(60, -4, k)}deg) scale(${mix(0.2, 1, k)})`, opacity: t < q ? 0 : 1})}><Leaflet w={780} big /></div>
-      <Stamp t={t} s={trick} x={540} y={860} size={230}>TRICK</Stamp>
-      {t > at('s4:later') - 0.05 ? <Person img="portrait" x={830} bottom={1920 + (1 - out((t - at('s4:later')) / 0.35)) * 700} h={800} /> : null}
-    </AbsoluteFill>
-  );
-};
-
-/* ---------- 4. thirty tally marks cut into the dark, one by one ---------- */
-const Raids: React.FC<{t: number}> = ({t}) => {
-  const s = at('s6'), thirty = at('s6:thirty');
-  const n = Math.floor(30 * cl((t - s - 0.3) / (thirty - s + 0.2)));
-  return (
-    <AbsoluteFill style={{background: '#14100C'}}>
-      <Person img="portrait" x={860} bottom={1930} h={900} edge={0} dim={0.42} />
-      <Txt y={170} size={100}>HE KEPT RAIDING</Txt>
-      <Txt y={300} size={42} color={C.amber} ls={10} font={FONT.mono}>{Math.round(mix(1945, 1974, cl((t - s) / (at('s6:died') - s))))}</Txt>
-      <svg width="1080" height="1920" style={abs({left: 0, top: 0})}>
-        {Array.from({length: n}, (_, i) => {
-          const g = Math.floor(i / 5), j = i % 5, gx = 110 + (g % 3) * 320, gy = 420 + Math.floor(g / 3) * 250;
-          const jit = random('j' + i) * 18 - 9;
-          return j < 4
-            ? <path key={i} d={`M${gx + j * 52 + jit},${gy} L${gx + j * 52 - jit},${gy + 180}`} stroke={C.paper} strokeWidth={16} strokeLinecap="round" />
-            : <path key={i} d={`M${gx - 34},${gy + 140} L${gx + 196},${gy + 36}`} stroke={C.red} strokeWidth={18} strokeLinecap="round" />;
-        })}
-      </svg>
-      <div style={abs({left: 0, opacity: n > 0 ? 1 : 0, top: 960, width: 1080, textAlign: 'center', transform: `scale(${t < thirty ? 1 : 1 + 0.35 * (1 - out((t - thirty) / 0.4))})`})}>
-        <div style={{fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 420, color: C.red, lineHeight: 1}}>{n}</div>
-        <div style={{fontFamily: VOX_FONT.sans, fontWeight: 800, fontSize: 60, color: C.paper}}>KILLED, BY SOME ACCOUNTS</div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-/* ---------- 5. four men on Lubang; three leave the board ---------- */
-const Four: React.FC<{t: number}> = ({t}) => {
-  const s = at('s8'), sur = at('s8:surrendered'), two = at('s8:two'), alone = at('s8:then') - 0.25;
-  const a = ease((t - alone) / 0.5);
-  const men = [
-    {name: 'AKATSU', img: '', end: 'SURRENDERED · 1950', when: sur, x: 60, y: 300, rot: -3, leave: true},
-    {name: 'SHIMADA', img: '', end: 'KILLED · 1954', when: two, x: 560, y: 320, rot: 3, leave: false},
-    {name: 'KOZUKA', img: 'kozuka', end: 'KILLED · 1972', when: two + 0.4, x: 70, y: 900, rot: 2, leave: false},
-    {name: 'ONODA', img: 'portrait', end: '', when: 1e9, x: 550, y: 880, rot: -2, leave: false},
-  ];
-  return (
-    <AbsoluteFill style={{background: '#121416'}}>
-      <Txt y={150} size={78} ls={4} style={{opacity: 1 - a}}>FOUR MEN ON LUBANG</Txt>
-      {men.map((m, i) => {
-        const inK = pop((t - s - i * 0.18) / 0.45);
-        const hit = cl((t - m.when) / 0.25);
-        const gone = m.leave ? ease((t - m.when - 0.35) / 0.45) : 0;
-        const me = m.name === 'ONODA';
-        const x = me ? mix(m.x, 190, a) : m.x, y = me ? mix(m.y, 420, a) : m.y, sc = me ? mix(1, 1.52, a) : 1;
-        if (inK <= 0) return null;
-        return (
-          <div key={m.name} style={abs({left: x - gone * 900, top: y + (1 - inK) * 1300, width: 460, height: 560, background: C.paper, transform: `rotate(${m.rot + gone * -30}deg) scale(${sc})`, transformOrigin: '50% 40%', boxShadow: '0 30px 60px rgba(0,0,0,.6)', opacity: me ? 1 : 1 - a * 0.88})}>
-            <div style={abs({left: 22, top: 22, width: 416, height: 420, background: '#1c1c1f', overflow: 'hidden'})}>
-              {m.img ? <Img src={staticFile(`v2/${m.img}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 20%', filter: hit > 0 ? 'brightness(.45) grayscale(1)' : 'none'}} />
-                : <div style={{fontFamily: FONT.mono, color: C.cyan, fontSize: 30, textAlign: 'center', paddingTop: 150, lineHeight: 1.6}}>FILE {i + 1}<br />NO PHOTOGRAPH<br />IN THIS FILM</div>}
-            </div>
-            <div style={abs({left: 0, top: 462, width: 460, textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 58, color: '#141414'})}>{m.name}</div>
-            {!m.leave && !me && hit > 0 ? (
-              <svg width="460" height="560" style={abs({left: 0, top: 0})}><path d="M30 40 L430 430" stroke={C.red} strokeWidth="26" pathLength={1} strokeDasharray={`${out(hit * 2)} 1`} /><path d="M430 40 L30 430" stroke={C.red} strokeWidth="26" pathLength={1} strokeDasharray={`${out(hit * 2 - 1)} 1`} /></svg>
-            ) : null}
-            {m.end ? <Stamp t={t} s={m.when} x={230} y={240} size={40} rot={-9}>{m.end}</Stamp> : null}
-          </div>
-        );
-      })}
-      <Txt y={1370} size={200} color={C.red} style={{opacity: a}}>ALONE</Txt>
-    </AbsoluteFill>
-  );
-};
-
-/* ---------- 6. a traveller finds him, he will not move ---------- */
+/* ---------- 6. a traveller's field note; Onoda stays put; the missing order ---------- */
 const Found: React.FC<{t: number}> = ({t}) => {
-  const s = at('s9'), refuse = at('s9:wouldnt'), trav = at('s9:traveller');
-  const u = ease((t - trav + 0.3) / 0.6);
+  const s = at('s9'), found = at('s9:found'), ono = at('s9:Onoda'), need = at('s9:needed');
+  const cam = {x: mix(40, -20, ease((t - s) / 3.6)), y: 0, z: mix(1.0, 1.1, ease((t - s) / 3.6))};
+  const note = pop((t - s) / 0.45), form = pop((t - need + 0.15) / 0.45);
   return (
-    <AbsoluteFill style={{background: C.ink}}>
-      <Img src={staticFile('v2/island.jpg')} style={abs({left: 0, top: 0, width: 1080, height: 1920, objectFit: 'cover', filter: 'brightness(.42) saturate(.5)'})} />
-      <Txt y={170} size={170} color={C.amber}>1974</Txt>
-      <Person img="portrait" x={mix(540, 300, u)} bottom={1920} h={980} />
-      <div style={abs({left: 560 + (1 - u) * 700, top: 520, width: 450, background: C.paper, padding: '34px 30px', transform: 'rotate(3deg)', boxShadow: '0 30px 60px rgba(0,0,0,.65)', color: '#17130d', textAlign: 'center'})}>
-        <div style={{fontFamily: FONT.mono, fontSize: 24, letterSpacing: 5, color: C.red}}>20 FEBRUARY 1974</div>
-        <div style={{fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 76, lineHeight: 1.05, marginTop: 20}}>NORIO<br />SUZUKI</div>
-        <div style={{fontFamily: VOX_FONT.serif, fontSize: 38, marginTop: 16}}>a young traveller</div>
-      </div>
-      <Stamp t={t} s={refuse} x={700} y={1040} size={96}>REFUSED</Stamp>
-      <Txt y={420} size={58} ls={6} style={{opacity: ease((t - s) / 0.4) * (t < refuse ? 1 : 0)}}>SOMEONE FINDS HIM</Txt>
+    <AbsoluteFill>
+      <Layer cam={cam} d={0.2}><Table tone="#17170F" /></Layer>
+      <Layer cam={cam} d={0.4}><Print t={t} img="amsmap" x={-40} y={340} w={1180} rot={-2} tone="sepia(.65) contrast(1.35) brightness(.8) saturate(1.5)" cap="Lubang · U.S. Army Map Service" /></Layer>
+      <Layer cam={cam} d={0.75}><Cut img="portrait" x={330} bottom={1930} h={1000} /></Layer>
+      <Layer cam={cam} d={1.1}>
+        <div style={abs({left: 0, top: 0, transform: `translateX(${(1 - note) * 800}px)`})}>
+          <Sheet t={t} seed="suz" x={540} y={430} w={480} h={430} rot={4}>
+            <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 32, color: C.red, marginTop: 44, letterSpacing: 3}}>20 FEB 1974</div>
+            <div style={{textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 92, lineHeight: 1.05, marginTop: 18}}>NORIO<br />SUZUKI</div>
+            <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontSize: 40, marginTop: 12}}>a young traveller</div>
+          </Sheet>
+          <Pencil d={loop(780, 478, 150, 45)} p={(t - found) / 0.4} w={9} />
+        </div>
+        <Stamp t={t} s={at('s9:wouldnt')} x={730} y={1000} size={90}>STAYS</Stamp>
+        {t > ono - 0.05 && t < need ? <Label x={330} y={800} size={40}>ONODA</Label> : null}
+        {t > need - 0.15 ? (
+          <div style={abs({left: 0, top: 0, transform: `translateY(${(1 - form) * 900}px)`})}>
+            <Sheet t={t} seed="frm" x={430} y={1080} w={600} h={330} rot={-3}>
+              <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 68, marginTop: 38}}>AN ORDER</div>
+              <div style={{height: 4, background: C.ink, margin: '80px 60px 14px'}} />
+              <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 30}}>from his commander</div>
+            </Sheet>
+          </div>
+        ) : null}
+      </Layer>
     </AbsoluteFill>
   );
 };
 
-/* ---------- 7. the only man he will obey is now among books ---------- */
+/* ---------- 7. the commander's card: the rank is struck out and a bookshop takes its place ---------- */
 const Books: React.FC<{t: number}> = ({t}) => {
-  const s = at('s11'), books = at('s11:books'), now = at('s11:books') + 0.9;
-  const n = Math.floor(38 * cl((t - s - 0.4) / (books - s)));
-  const a = ease((t - now) / 0.5);
+  const s = at('s11'), sell = at('s11:selling');
+  const cam = {x: 0, y: mix(50, -20, ease((t - s) / 2.2)), z: mix(1.08, 1.0, ease((t - s) / 2.2))};
+  const shelf = 0.7 + 0.3 * out((t - s) / 0.7);
   return (
-    <AbsoluteFill style={{background: '#231712'}}>
-      <Txt y={160} size={44} color={C.amber} ls={4} font={FONT.mono}>THE ONLY MAN HE WILL OBEY</Txt>
-      <div style={abs({left: 90, top: 300, width: 900, textAlign: 'center', transform: `translateY(${(1 - pop((t - s) / 0.5)) * -500}px)`})}>
-        <div style={{fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 118, color: C.paper, lineHeight: 1}}>MAJOR<br />TANIGUCHI</div>
-        <div style={{fontFamily: VOX_FONT.serif, fontSize: 52, color: C.cyan, marginTop: 22}}>his commander in 1944</div>
-      </div>
-      {Array.from({length: n}, (_, i) => {
-        const col = i % 4, row = Math.floor(i / 4);
-        const w = 190 + random('bw' + i) * 55, h = 58;
-        const drop = out((t - s - 0.4 - (i / 38) * (books - s)) / 0.25);
-        return <div key={i} style={abs({left: 70 + col * 245 + random('bx' + i) * 20, top: 1500 - row * 62 - (1 - drop) * 600, width: w, height: h, borderRadius: 6, background: ['#8f3b2e', '#3e5a62', '#b08d52', '#5a4a36', '#d6cbb0'][Math.floor(random('bc' + i) * 5)], borderLeft: '18px solid rgba(0,0,0,.35)', boxShadow: '0 8px 16px rgba(0,0,0,.4)'})} />;
-      })}
-      <Stamp t={t} s={books} x={540} y={780} size={120} rot={-7}>NOW A<br />BOOKSELLER</Stamp>
-      <div style={abs({left: 0, top: 1600 - 900 * a, width: 1080, height: 900 * a + 20, background: '#0B1418', borderTop: `8px solid ${C.amber}`, overflow: 'hidden'})}>
-        <Txt y={90} size={110}>JAPAN → LUBANG</Txt>
-        <svg width="1080" height="700" style={abs({left: 0, top: 220})}><path d="M880 80 Q 820 520 220 520" fill="none" stroke={C.amber} strokeWidth="14" strokeDasharray={`${a * 960} 1200`} strokeLinecap="round" /><circle cx="880" cy="80" r="26" fill={C.paper} /><circle cx="220" cy="520" r="30" fill={C.red} /></svg>
-      </div>
+    <AbsoluteFill>
+      <Layer cam={cam} d={0.35}>
+        <Table tone="#241710" />
+        {[0, 1, 2, 3].map((row) => (
+          <div key={row} style={abs({left: -40, top: 300 + row * 330, width: 1160, height: 290, borderBottom: '26px solid #4a3020', display: 'flex', alignItems: 'flex-end', gap: 5, transform: `translateX(${(1 - shelf) * (row % 2 ? 1200 : -1200)}px)`})}>
+            {Array.from({length: 24}, (_, i) => {
+              const r = random(`${row}b${i}`);
+              return <div key={i} style={{width: 34 + r * 30, height: 190 + random(`${row}h${i}`) * 90, background: ['#6e2c22', '#2f4547', '#8a6c38', '#3e3024', '#b3a37f'][Math.floor(r * 5)], borderTop: '10px solid rgba(255,255,255,.12)', borderBottom: '22px solid rgba(0,0,0,.3)', transform: r > 0.9 ? 'rotate(6deg)' : 'none'}} />;
+            })}
+          </div>
+        ))}
+      </Layer>
+      <Layer cam={cam} d={1}>
+        <Sheet t={t} seed="tani" x={110} y={560} w={860} h={640} rot={-2}>
+          <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 32, letterSpacing: 5, marginTop: 50}}>HIS COMMANDER</div>
+          <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 74, marginTop: 30}}>MAJOR YOSHIMI<br />TANIGUCHI</div>
+          <div style={{height: 5, background: C.ink, margin: '40px 80px'}} />
+          <div style={{textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 106, color: C.red, opacity: out((t - sell) / 0.25)}}>BOOKSELLER</div>
+        </Sheet>
+        <Pencil d="M250,705 L600,690" p={(t - sell + 0.2) / 0.25} w={16} />
+      </Layer>
     </AbsoluteFill>
   );
 };
 
-/* ---------- 8. 29 years, one order, the real photograph ---------- */
+/* ---------- 8. back across the map, then 1944 and 1974 side by side, then the ceremony ---------- */
 const Order: React.FC<{t: number}> = ({t}) => {
-  const s = at('s13'), twenty = at('s13:twenty'), would = at('s13:late');
-  const yrs = Math.round(29 * ease((t - s - 0.2) / (twenty - s)));
-  const u = pop((t - at('s13:bookseller') + 0.2) / 0.55);
-  const v = pop((t - twenty + 0.1) / 0.55);
+  const s = at('s13'), his = at('s13:His'), twenty = at('s13:twenty'), late = at('s13:late');
+  const fly = ease((t - s) / (his - s));
+  const cam1 = {x: 0, y: 0, z: mix(1.06, 1.0, fly)};
+  const b = ease((t - twenty) / (TOTAL - twenty));
+  const cam2 = {x: 0, y: mix(40, 0, b), z: mix(1.14, 1.0, ease((t - his) / (TOTAL - his)))};
+  if (t < his - 0.05) {
+    return (
+      <AbsoluteFill>
+        <Layer cam={cam1} d={0.2}><Table /></Layer>
+        <Layer cam={cam1} d={0.6}><MapSheet t={t} k={0.08 * fly} draw={fly} back /></Layer>
+        <Layer cam={cam1} d={1}><Label x={540} y={1330} size={42} dark>Taniguchi flies to Lubang</Label></Layer>
+      </AbsoluteFill>
+    );
+  }
+  const u = pop((t - his) / 0.45), v = pop((t - twenty + 0.1) / 0.45);
   return (
-    <AbsoluteFill style={{background: C.ink}}>
-      {t < would ? <><Txt y={150} size={300} color={C.amber}>{yrs}</Txt><Txt y={460} size={84} ls={10}>YEARS AT WAR</Txt></> : null}
-      {t > at('s13:bookseller') - 0.2 ? <Print img="surrender" x={70} y={640} w={940} rot={-2} cap="Onoda with President Marcos, March 1974" style={{transform: `translateY(${(1 - u) * 1400}px) rotate(-2deg)`}} /> : <Person img="portrait" x={540} bottom={1920} h={1100} />}
-      {t > twenty - 0.1 ? <Print img="ceremony" x={520} y={1190} w={500} rot={5} style={{transform: `translateX(${(1 - v) * 800}px) rotate(5deg)`}} /> : null}
-      <Stamp t={t} s={would} x={540} y={350} size={80} rot={-6}>ORDER RECEIVED<br />9 MARCH 1974</Stamp>
+    <AbsoluteFill>
+      <Layer cam={cam2} d={0.3}><Table lamp="50% 40%" /></Layer>
+      <Layer cam={cam2} d={1}>
+        {t < twenty - 0.1 ? (
+          <div style={abs({left: 0, top: 0, transform: `translateY(${(1 - u) * 1200}px)`})}>
+            <Print t={t} img="surrender" x={50} y={520} w={980} rot={-2} cap="Onoda with President Marcos, March 1974" />
+            <Stamp t={t} s={his + 0.35} x={540} y={420} size={56}>ORDER · 9 MARCH 1974</Stamp>
+          </div>
+        ) : (
+          <div style={abs({left: 0, top: 0, transform: `translateY(${(1 - v) * 900}px)`})}>
+            <Print t={t} img="portrait" x={40} y={330} w={470} rot={-4} cap="1944-45" />
+            <Print t={t} img="later" x={560} y={360} w={480} rot={4} cap="Los Angeles, 1975" tone="contrast(1.08) sepia(.15)" />
+            <Sheet t={t} seed="29" x={130} y={1030} w={820} h={420} rot={-1.5}>
+              <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 240, color: C.red, marginTop: 6, lineHeight: 1.1}}>{Math.round(29 * out((t - twenty) / 0.7))}</div>
+              <div style={{textAlign: 'center', fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 74, letterSpacing: 6}}>YEARS LATE</div>
+            </Sheet>
+            <Pencil d={loop(540, 1160, 230, 130)} p={(t - late) / 0.5} />
+          </div>
+        )}
+      </Layer>
     </AbsoluteFill>
   );
 };
 
 const SCENES: [string, React.FC<{t: number}>][] = [['s1', Cold], ['s2', Orders], ['s4', Leaflets], ['s6', Raids], ['s8', Four], ['s9', Found], ['s11', Books], ['s13', Order]];
-const STARTS = SCENES.map(([id], i) => (i === 0 ? 0 : at(id) - 0.18));
+const STARTS = SCENES.map(([id], i) => (i === 0 ? 0 : at(id) - 0.14));
+
+/** the chronology: a ruler from 1944 to 1974; the red span grows to the year being told */
+const Ruler: React.FC<{t: number}> = ({t}) => {
+  const keys: [number, number][] = [[0, 1945], [at('s1:Why'), 1945], [at('s1:still') + 0.5, 1974], [at('s2') - 0.1, 1974], [at('s2') + 0.3, 1944], [at('s4'), 1944], [at('s4') + 0.4, 1945],
+    [at('s6'), 1945], [at('s6:died'), 1949], [at('s8:surrendered') - 0.2, 1949], [at('s8:surrendered'), 1950], [at('s8:Two'), 1954], [at('s8:Two') + 0.35, 1972], [at('s9'), 1972], [at('s9') + 0.4, 1974]];
+  let y = keys[0][1];
+  for (let i = 0; i < keys.length - 1; i++) if (t >= keys[i][0]) y = mix(keys[i][1], keys[i + 1][1], ease((t - keys[i][0]) / Math.max(0.01, keys[i + 1][0] - keys[i][0])));
+  if (t >= keys[keys.length - 1][0]) y = 1974;
+  const X = (v: number) => 70 + ((v - 1944) / 30) * 940;
+  return (
+    <div style={abs({left: 0, top: 70, width: 1080, height: 150})}>
+      <div style={abs({left: 30, top: 0, width: 1020, height: 150, background: 'rgba(20,14,10,.86)'})} />
+      <div style={abs({left: 70, top: 98, width: 940, height: 6, background: 'rgba(233,223,198,.35)'})} />
+      <div style={abs({left: 70, top: 98, width: X(y) - 70, height: 6, background: C.red})} />
+      {Array.from({length: 31}, (_, i) => <div key={i} style={abs({left: X(1944 + i), top: i % 10 === 1 ? 82 : 90, width: 3, height: i % 10 === 1 ? 38 : 22, background: C.paper, opacity: 0.6})} />)}
+      <div style={abs({left: X(y) - 13, top: 88, width: 26, height: 26, borderRadius: 13, background: C.red, border: `4px solid ${C.paper}`, boxSizing: 'border-box'})} />
+      <div style={abs({left: Math.max(30, Math.min(850, X(y) - 100)), top: 14, width: 200, textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 60, color: C.paper})}>{Math.round(y)}</div>
+      {[1945, 1974].map((v) => Math.abs(v - y) > 5 ? <div key={v} style={abs({left: X(v) - 60, top: 40, width: 120, textAlign: 'center', fontFamily: FONT.mono, fontSize: 24, color: C.paper, opacity: 0.55})}>{v}</div> : null)}
+    </div>
+  );
+};
 
 const Captions: React.FC<{t: number}> = ({t}) => {
-  const i = W.words.reduce((a: number, w: Any, k: number) => (w.start <= t + 0.02 ? k : a), 0);
-  const b = W.words[i].beat;
-  const inBeat = W.words.filter((w: Any) => w.beat === b);
-  const j = inBeat.indexOf(W.words[i]);
-  const group = inBeat.slice(Math.floor(j / 3) * 3, Math.floor(j / 3) * 3 + 3);
+  const groups: Any[][] = React.useMemo(() => {
+    const o: Any[][] = []; let c: Any[] = [];
+    W.words.forEach((w: Any, i: number) => {
+      const n = W.words[i + 1]; c.push(w);
+      if (/[.?!:]$/.test(w.text) || (/,$/.test(w.text) && c.length >= 2) || c.length >= 3 && !(n && /[.?!,]$/.test(n.text) && c.length < 4) || !n || n.beat !== w.beat) { o.push(c); c = []; }
+    });
+    return o;
+  }, []);
+  const g = [...groups].reverse().find((p) => t >= p[0].start - 0.05);
+  if (!g) return null;
   return (
-    <div style={abs({left: 60, top: 1640, width: 960, display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap'})}>
-      {group.map((w: Any, k: number) => (
-        <span key={k} style={{fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 64, padding: '0 10px', color: w === W.words[i] ? '#111' : '#fff', background: w === W.words[i] ? '#FFD83D' : 'rgba(0,0,0,.62)'}}>{w.text}</span>
-      ))}
+    <div style={abs({left: 60, top: 1530, width: 960, display: 'flex', justifyContent: 'center'})}>
+      <div style={{background: C.paper, padding: '12px 22px 16px', boxShadow: '0 16px 30px rgba(0,0,0,.6)', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 66, lineHeight: 1.2, transform: 'rotate(-.6deg)'}}>
+        {g.map((w, i) => {
+          const on = t >= w.start - 0.03 && t < w.end + 0.06;
+          return <span key={i} style={{color: on ? C.red : C.ink, borderBottom: `7px solid ${on ? C.red : 'transparent'}`}}>{w.text}</span>;
+        })}
+      </div>
+    </div>
+  );
+};
+
+/** torn paper drawn across the lens between scenes; it fully covers the frame on the cut */
+const Wipe: React.FC<{t: number; cut: number; dir: number}> = ({t, cut, dir}) => {
+  const p = (t - (cut - 0.16)) / 0.32;
+  if (p <= 0 || p >= 1) return null;
+  return (
+    <div style={abs({left: mix(1180, -1640, p) * (dir > 0 ? 1 : -1) + (dir > 0 ? 0 : -460), top: -60, width: 1540, height: 2040, transform: `rotate(${dir * 3}deg)`, filter: 'drop-shadow(0 0 40px rgba(0,0,0,.7))'})}>
+      <div style={abs({left: 0, top: 0, width: 1540, height: 2040, background: C.paper2, clipPath: torn('wipe' + dir, 4, 30)})}><Grain seed={5} o={0.7} f={0.006} /></div>
     </div>
   );
 };
@@ -304,20 +501,16 @@ export const Film: React.FC = () => {
   const t = frame / fps;
   const i = STARTS.reduce((a, s, k) => (t >= s ? k : a), 0);
   const Scene = SCENES[i][1];
-  const d = t - STARTS[i];
-  // whip in: the new scene arrives fast from the side and settles
-  const whip = i === 0 ? 0 : 1 - out(d / 0.22);
   return (
-    <AbsoluteFill style={{background: C.ink}}>
-      <AbsoluteFill style={{transform: `translateX(${whip * (i % 2 ? 1080 : -1080)}px) scale(${1 + 0.035 * cl(d / 7)})`, filter: whip > 0.02 ? `blur(${whip * 26}px)` : 'none'}}>
-        <Scene t={t} />
-      </AbsoluteFill>
-      <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%)'}} />
-      <svg width="1080" height="1920" style={abs({left: 0, top: 0, opacity: 0.09, mixBlendMode: 'overlay'})}>
-        <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed={frame % 7} /></filter>
+    <AbsoluteFill style={{background: C.wood, overflow: 'hidden'}}>
+      <Scene t={t} />
+      <Ruler t={t} />
+      {STARTS.slice(1).map((c, k) => <Wipe key={k} t={t} cut={c} dir={k % 2 ? -1 : 1} />)}
+      <svg width="1080" height="1920" style={abs({left: 0, top: 0, opacity: 0.16, mixBlendMode: 'overlay', pointerEvents: 'none'})}>
+        <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed={Math.floor(t * 12) % 9} /></filter>
         <rect width="1080" height="1920" filter="url(#g)" />
       </svg>
-      <div style={abs({left: 40, top: 60, fontFamily: FONT.mono, fontSize: 20, color: 'rgba(234,233,229,.6)', lineHeight: 1.5})}>Source: en.wikipedia.org/wiki/Hiroo_Onoda · Map: Natural Earth<br />Aerial: Bahnfrend, CC BY-SA 4.0</div>
+      <div style={abs({left: 0, top: 30, width: 1080, textAlign: 'center', fontFamily: FONT.mono, fontSize: 18, color: 'rgba(233,223,198,.75)', textShadow: '0 2px 6px #000'})}>Source: Wikipedia, "Hiroo Onoda" · Photos: Wikimedia Commons · Aerial: Bahnfrend, CC BY-SA 4.0 · Leaflet: Jay Galvin, CC BY 2.0 · 1975: C. Maple, LA Times, CC BY 4.0 · Map: Natural Earth</div>
       <Captions t={t} />
       <Audio src={staticFile('v2/voice.mp3')} />
     </AbsoluteFill>
