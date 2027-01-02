@@ -13,9 +13,10 @@ API = "https://en.wikipedia.org/w/api.php"; C = "https://commons.wikimedia.org/w
 for t in R.get("pages", []):
     d = get(API, action="query", prop="extracts|coordinates|images", explaintext=1, redirects=1, imlimit=50, format="json", titles=t).json()["query"]["pages"]
     p = next(iter(d.values())); (O / (t.replace(" ", "_") + ".txt")).write_text(json.dumps(dict(coords=p.get("coordinates"), images=[i["title"] for i in p.get("images", [])])) + "\n" + p.get("extract", ""))
-def info(titles=None, search=None):
+def info(titles=None, search=None, category=None):
     a = dict(action="query", prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=1200, format="json")
     a.update(dict(titles="|".join(titles)) if titles else dict(generator="search", gsrsearch=search, gsrnamespace=6, gsrlimit=12))
+    if category: a = dict(action="query", prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=1200, format="json", generator="categorymembers", gcmtitle="Category:" + category, gcmtype="file", gcmlimit=48)
     return list(get(C, **a).json().get("query", {}).get("pages", {}).values())
 def meta(p):
     i = p["imageinfo"][0]; m = i.get("extmetadata", {}); g = lambda k: (m.get(k, {}).get("value") or "")[:200]
@@ -25,6 +26,9 @@ for q in R.get("search", []):
     for p in info(search=q):
         if "imageinfo" in p and p["title"].lower().endswith((".jpg", ".jpeg", ".png")): cand.append(meta(p))
     time.sleep(2)
+for q in R.get("categories", []):
+    for p in info(category=q):
+        if "imageinfo" in p and p["title"].lower().endswith((".jpg", ".jpeg", ".png")): cand.append(meta(p))
 (O / "search.json").write_text(json.dumps(cand, indent=1))
 thumbs = []
 for n, c in enumerate(cand[:48]):
