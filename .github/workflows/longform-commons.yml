@@ -1,0 +1,22 @@
+# Wikimedia Commons search for long-form research (the research sandbox's IP is rate limited). Read-only.
+name: longform-commons
+on:
+  push:
+    branches: [claude/inspiring-feynman-i936oo]
+    paths: [production/longform/*/commons-queries.txt]
+permissions: { contents: read }
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: |
+          B="${{ github.event.before }}"; git cat-file -e "$B^{commit}" 2>/dev/null || B=HEAD~1
+          mkdir -p o
+          for f in $(git diff --name-only --diff-filter=AM "$B" HEAD -- 'production/longform/*/commons-queries.txt'); do
+            python3 production/longform/engine/tools/commons-search.py "$f" "o/$(basename "$(dirname "$f")").json"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: commons-results, path: o, retention-days: 3 }
