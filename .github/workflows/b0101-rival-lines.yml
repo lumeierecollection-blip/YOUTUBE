@@ -1,5 +1,5 @@
 name: b0101-rival-lines
-# Rival Lines Short on the 30 Dec e8-rl engine (commit 3cb20aa; narrator from 1b8780b). render.trigger first word: stills | render.
+# Rival Lines Short on the 30 Dec e8-rl engine. render.trigger first word: stills | render.
 # Sealed output only. No upload to YouTube. No music.
 on:
   push:
@@ -59,7 +59,7 @@ jobs:
         run: |
           T=$(jq -r '[.beats[]|(.start+0.9), (.end-0.15)]|map(.*100|round/100)|join(",")' work/film/words.json)
           work/v2/bin/python $E/render.py work/film work/raw.mp4 --times "0.05,$T" --stills work/st
-          mkdir -p work/out/cut; cp work/film/salah.png work/film/salahb.png work/film/kane.png work/film/crowd.jpg work/out/cut/
+          mkdir -p work/out/cut; cp work/film/messi.png work/film/ronaldinho.png work/film/crowd.jpg work/out/cut/
           ffmpeg -v error -pattern_type glob -i 'work/st/*.jpg' -vf "scale=360:-2,tile=5x5:padding=6:color=white" -frames:v 1 work/out/sheet.jpg
       - name: Render, mix (voice and move whooshes only), QC
         if: env.MODE == 'render'

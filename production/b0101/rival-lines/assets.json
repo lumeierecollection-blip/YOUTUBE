@@ -1,42 +1,5 @@
-{
- "photos": {
-  "salah": {
-   "title": "File:Mo Salah 2018 (cropped).jpg",
-   "cut": true,
-   "shows": "Mohamed Salah, 2018",
-   "changes": "cropped by the uploader; background removed, scaled"
-  },
-  "salahb": {
-   "title": "File:Mo Salah 2018 (cropped).jpg",
-   "cut": true,
-   "shows": "Mohamed Salah, 2018",
-   "changes": "cropped to head and shoulders, background removed, scaled",
-   "crop": [
-    0,
-    0,
-    1,
-    0.46
-   ]
-  },
-  "kane": {
-   "title": "File:Harry Kane 2018.jpg",
-   "by": "Anton Zaytsev, soccer.ru",
-   "cut": true,
-   "shows": "Harry Kane, World Cup 2018",
-   "changes": "background removed, scaled"
-  },
-  "crowd": {
-   "title": "File:Argentina vs France 2018 World Cup 33.jpg",
-   "by": "Ministry of Sport of Tatarstan",
-   "crop": [
-    0.05,
-    0.0,
-    0.62,
-    0.33
-   ],
-   "maxw": 2048,
-   "shows": "crowd at France v Argentina, Kazan Arena, 30 June 2018",
-   "changes": "cropped, repeated as the stand texture, darkened"
-  }
- }
-}
+{"photos": {
+ "messi": {"title": "File:Lionel Messi, Player of FC Barcelona team.JPG", "cut": true, "shows": "Lionel Messi, FC Barcelona, 2011", "changes": "background removed, scaled"},
+ "ronaldinho": {"title": "File:Ronaldinho 11feb2007.jpg", "cut": true, "shows": "Ronaldinho, FC Barcelona, February 2007", "changes": "background removed, scaled"},
+ "crowd": {"title": "File:Argentina vs France 2018 World Cup 33.jpg", "by": "Ministry of Sport of Tatarstan", "crop": [0.05, 0.0, 0.62, 0.33], "maxw": 2048, "shows": "crowd at France v Argentina, Kazan Arena, 30 June 2018", "changes": "cropped, repeated as the stand texture, darkened"}
+}}

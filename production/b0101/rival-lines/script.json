@@ -1,19 +1,21 @@
 {
  "id": "rl",
  "channel": "rival-lines",
- "title": "Was Salah Even a Winger?",
+ "title": "Who Gave Messi His First Goal?",
  "voice": {"engine": "gemini", "name": "Charon"},
  "beats": [
-  {"id": "hook", "text": "Before you call Salah a winger, look where he scored."},
-  {"id": "record", "text": "In the twenty seventeen eighteen Premier League, he got thirty-two goals, a record for a thirty-eight game season."},
-  {"id": "kane", "text": "Harry Kane, a striker, got thirty."},
-  {"id": "lanes", "text": "Now split the pitch into three lanes."},
-  {"id": "actions", "text": "Almost two thirds of everything Salah did in matches happened in the right one."},
-  {"id": "three", "text": "But only three of his thirty-two goals were scored from there."},
-  {"id": "middle", "text": "Twenty-six came from the middle, where a striker lives."},
-  {"id": "foot", "text": "And twenty-five were struck with his left foot."},
-  {"id": "verdict", "text": "He lived on the wing, and finished in the middle."},
-  {"id": "close", "text": "So was it a winger's season, or a striker's? You pick."}
+  {"id": "hook", "text": "Before you pick Messi, see who gave him his first goal."},
+  {"id": "pass", "text": "May two thousand and five. Ronaldinho scoops it over Albacete's defence."},
+  {"id": "finish", "text": "Messi, still a teenager, finishes it."},
+  {"id": "ballon", "text": "That year, Ronaldinho won the Ballon d'Or."},
+  {"id": "bernabeu", "text": "In November he scored twice at Real Madrid."},
+  {"id": "stood", "text": "And Real Madrid's own fans stood up to applaud him."},
+  {"id": "eight", "text": "Messi then won eight Ballons d'Or."},
+  {"id": "ninety", "text": "He scored ninety-one goals in one calendar year."},
+  {"id": "one", "text": "Ronaldinho won his Ballon d'Or only once."},
+  {"id": "turn", "text": "But this is not about who lasted longer."},
+  {"id": "match", "text": "One match, both at their very best."},
+  {"id": "pick", "text": "Prime Ronaldinho, or prime Messi? You pick."}
  ],
  "tail_s": 0.55
 }

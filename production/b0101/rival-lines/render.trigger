@@ -1,1 +1,1 @@
-render 2
+stills 1
