@@ -20,6 +20,20 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q "rembg[cpu]" pillow requests
+      - run: echo "ID=$(cut -d' ' -f2 $V/render.trigger)" >> $GITHUB_ENV
+      - uses: actions/cache@v4
+        id: vo
+        with: { path: "production/b0101/v2/films/${{ env.ID }}/voice.mp3\nproduction/b0101/v2/films/${{ env.ID }}/words.json", key: "b0101-v2-voice-${{ hashFiles(format('production/b0101/v2/films/{0}/script.json', env.ID)) }}" }
+      - name: Narration for a rewritten script
+        if: steps.vo.outputs.cache-hit != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: |
+          if [ -f $V/films/$ID/script.json ]; then pip install -q faster-whisper "av==15.1.0"; python3 $V/voice.py $V/films/$ID; fi
       - run: |
           read -r MODE ID _ < $V/render.trigger; echo "MODE=$MODE" >> $GITHUB_ENV; echo "ID=$ID" >> $GITHUB_ENV
           git clone -q https://github.com/SousekiL/vox-style-video /tmp/vox && git -C /tmp/vox checkout -q $VOX_COMMIT
@@ -31,7 +45,7 @@ jobs:
       - run: python3 $V/assets.py $V/films/$ID/film.json /tmp/vox/public/v2
       - run: |
           cd /tmp/vox; O=$GITHUB_WORKSPACE/out; mkdir -p $O/stills
-          cp public/v2/provenance.json $O/
+          cp public/v2/provenance.json src/stories/b0101/words.json $O/
           if [ "$MODE" = stills ]; then
             for f in $(python3 -c "
           import json; W=json.load(open('src/stories/b0101/words.json')); F=json.load(open('src/stories/b0101/film.json'))
