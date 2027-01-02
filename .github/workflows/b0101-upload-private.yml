@@ -43,6 +43,9 @@ jobs:
           AIT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
           AIT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
           AIT_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          TLC_ID: ${{ secrets.CHANNEL_03_CLIENT_ID }}
+          TLC_SECRET: ${{ secrets.CHANNEL_03_CLIENT_SECRET }}
+          TLC_TOKEN: ${{ secrets.CHANNEL_03_REFRESH_TOKEN }}
           RSF_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
           RSF_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
           RSF_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
