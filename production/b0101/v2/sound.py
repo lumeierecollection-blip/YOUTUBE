@@ -177,6 +177,8 @@ def mix(d, video, out):
         src = f"{LIB}/sounds/{index()[s]['file']}"
         t = round(at(ref), 2)
         e = {"sound": s, "at": t, "align": align, "gain": round(target - peak_db(src) + o.get("db", 0), 1), "label": f"{query} @ {ref}"}
+        if "src" in o:  # start this far into the file, past its lead-in
+            e["src"] = o["src"]
         if "len" in o:
             e.update(length=min(o["len"], dur - t), fade_in=0.15 if role == "texture" else 0.02, fade_out=0.4)
         ev.append(e)
