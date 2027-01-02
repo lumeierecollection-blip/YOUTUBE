@@ -3,25 +3,23 @@ import sys,json,time,pathlib,urllib.request,urllib.parse,io
 from PIL import Image,ImageDraw
 O=pathlib.Path(sys.argv[1]);(O/'img').mkdir(parents=True,exist_ok=True)
 UA={'User-Agent':'b0101-research/1.0 (GitHub Actions; public repository)'}
-Q={'scanner':'MRI scanner','scanner2':'magnetic resonance imaging machine Siemens 3T','coronal':'coronal T1 MRI brain','mrianim':'brain MRI animation coronal gif',
- 'caudate':'Caudate nucleus animation gif','putamen':'Putamen animation gif','dlpfc':'Dorsolateral prefrontal cortex','berlin':'Berlin Strasse 1930 Bundesarchiv street',
- 'mpib':'Max-Planck-Institut fuer Bildungsforschung Berlin','crowd':'people walking full length street 1910s Bain','man':'man walking full length 1920s street photograph'}
+Q={'scanner':'MRI scanner','scanner2':'3 Tesla MRI machine','putamen':'Putamen coronal sections gif','dlpfc':'Dorsolateral prefrontal cortex','frontal':'Middle frontal gyrus coronal sections gif'}
 def get(url):
-    for k in range(5):
+    for k in range(7):
         try: return urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=60).read()
         except Exception as e: print('retry',k,str(e)[:80]); time.sleep(20*(k+1))
     return None
 meta=[]
 for key,q in Q.items():
     u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',generator='search',gsrsearch=q,gsrnamespace=6,gsrlimit=6,prop='imageinfo',iiprop='url|size|mime|extmetadata',iiurlwidth=1280,format='json'))
-    r=get(u)
+    time.sleep(25);r=get(u)
     if not r: continue
     for n,p in enumerate(sorted(json.loads(r).get('query',{}).get('pages',{}).values(),key=lambda p:p['index'])):
         i=p['imageinfo'][0];em=i.get('extmetadata',{})
         if i['mime'] not in('image/jpeg','image/png','image/gif'): continue
         gif=i['mime']=='image/gif'
         src=i['url'] if gif and i['size']<20e6 else i.get('thumburl',i['url'])
-        b=get(src);time.sleep(2)
+        b=get(src);time.sleep(8)
         if not b: continue
         name=f'{key}{n}.'+('gif' if gif else 'png' if i['mime']=='image/png' else 'jpg')
         (O/'img'/name).write_bytes(b)
