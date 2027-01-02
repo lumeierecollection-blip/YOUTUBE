@@ -1,0 +1,16 @@
+# Research fetch from Wikipedia and Wikimedia Commons (public material only, no secrets).
+name: b0101-fetch
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: [production/b0101/shared/fetch/request.json]
+permissions: { contents: read }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow requests && python production/b0101/shared/fetch/fetch.py
+      - uses: actions/upload-artifact@v4
+        with: { name: fetch, path: out, retention-days: 7 }
