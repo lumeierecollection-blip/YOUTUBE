@@ -3,7 +3,7 @@
 import fs from "node:fs"; import puppeteer from "puppeteer-core";
 const B = await import(process.cwd() + "/" + process.argv[2]); const out = process.argv[3];
 const C = { ev: (v) => (typeof v === "number" ? v : 0), cue: () => 0 };
-const R = B.FIGURES.brain.views.side([40, 40, 920, 760], 0, {}, C);
+const R = B.FIGURES.brain.views.side({ x: 40, y: 40, w: 920, h: 760 }, 0, {}, C);
 const css = `${B.ISO_CSS || ""}${B.EXTRA_CSS || ""}`;
 const b = await puppeteer.launch({ executablePath: process.env.CHROME, args: ["--no-sandbox"] }); const g = await b.newPage();
 await g.setViewport({ width: 1000, height: 840 });
