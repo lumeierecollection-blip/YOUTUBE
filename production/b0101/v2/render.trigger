@@ -1,1 +1,1 @@
-render hp 10
+render rl 6
