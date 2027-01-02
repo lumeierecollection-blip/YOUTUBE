@@ -40,12 +40,48 @@ def tighten(wp, voice, gap):
     print("pauses tightened", len(cuts), "cut", round(sum(b - a for a, b in cuts), 2), "s")
 
 
+def realign(wp, voice):
+    """take every word time from the narration as it will be heard, so captions and scene cues cannot drift"""
+    import difflib
+    from faster_whisper import WhisperModel
+    norm = lambda s: re.sub("[^a-z0-9]", "", s.lower())
+    segs, _ = WhisperModel("small.en", compute_type="int8").transcribe(voice, word_timestamps=True, condition_on_previous_text=False)
+    heard = [(norm(x.word), x.start, x.end) for g in segs for x in g.words]
+    w = json.load(open(wp))
+    words = w["words"]
+    old = [(x["start"], x["end"]) for x in words]
+    hit = {}
+    for i, j, n in difflib.SequenceMatcher(a=[norm(x["text"]) for x in words], b=[h[0] for h in heard], autojunk=False).get_matching_blocks():
+        for k in range(n):
+            hit[i + k] = heard[j + k][1:]
+    print(f"timing: {len(hit)}/{len(words)} words heard")
+    if len(hit) < 0.6 * len(words):
+        sys.exit("too few words recognised to time the captions")
+    # an unrecognised word keeps its place between its recognised neighbours
+    anchors = [(-1, 0.0, 0.0)] + [(i, old[i][0], hit[i][0]) for i in sorted(hit)] + [(len(words), w["total"], w["total"])]
+    for i, x in enumerate(words):
+        if i in hit:
+            x["start"], x["end"] = round(hit[i][0], 3), round(hit[i][1], 3)
+        else:
+            a = [p for p in anchors if p[0] < i][-1]; b = [p for p in anchors if p[0] > i][0]
+            f = (old[i][0] - a[1]) / max(0.01, b[1] - a[1])
+            x["start"] = round(a[2] + f * (b[2] - a[2]), 3)
+            x["end"] = round(x["start"] + old[i][1] - old[i][0], 3)
+    for k, b in enumerate(w["beats"]):
+        mine = [x for x in words if x["beat"] == k]
+        if mine:
+            b["start"], b["end"] = mine[0]["start"], mine[-1]["end"]
+    off = [abs(x["start"] - o[0]) for x, o in zip(words, old)]
+    print(f"timing: words moved by up to {max(off):.2f}s, average {sum(off) / len(off):.2f}s")
+    json.dump(w, open(wp, "w"))
+
+
 def tempo(d, wp, voice):
     if cfg(d).get("gap"):
         tighten(wp, voice, cfg(d)["gap"])
     k = cfg(d).get("tempo")
     if not k:
-        return
+        return realign(wp, voice)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-af", f"atempo={k}", voice + ".t.mp3"], check=True)
     os.replace(voice + ".t.mp3", voice)
     w = json.load(open(wp))
@@ -57,6 +93,7 @@ def tempo(d, wp, voice):
                 b[f] = round(b[f] / k, 3)
     w["total"] = round(w["total"] / k, 3)
     json.dump(w, open(wp, "w"))
+    realign(wp, voice)
 
 
 def run(*a):

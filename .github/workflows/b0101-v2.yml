@@ -49,6 +49,7 @@ jobs:
         run: |
           [ -f $V/films/$ID/sound.json ] || exit 0
           git clone -q https://github.com/Mxx0b10/claude-add-sound-skill /tmp/addsound && git -C /tmp/addsound checkout -q e613679893f0d136620c7e655d920fcf8264f05f
+          pip install -q faster-whisper "av==15.1.0"
           python3 $V/sound.py tempo $V/films/$ID /tmp/vox/src/stories/b0101/words.json /tmp/vox/public/v2/voice.mp3
       - run: python3 $V/assets.py $V/films/$ID/film.json /tmp/vox/public/v2
       - run: |
