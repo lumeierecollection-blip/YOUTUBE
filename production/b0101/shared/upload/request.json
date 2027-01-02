@@ -1,15 +1,15 @@
 [
  {
-  "key": "tlc",
-  "run": "53237040841",
-  "artifact": "tlc-render-sealed",
-  "seal": "tlc",
-  "file": "tlc.mp4",
-  "slot": "03",
-  "expect": "Last Clause",
+  "key": "gm",
+  "run": "53236294206",
+  "artifact": "gray-matter-film",
+  "seal": "gray-matter",
+  "file": "gm.mp4",
+  "slot": "gm",
+  "expect": "Grey Matter",
   "category": "27",
-  "synthetic": false,
-  "title": "Why Would a Brain Scan Care What You Watch?",
-  "description": "Why would a brain scan care what you watch? One 2014 study of 64 men, and what it can and cannot say.\n\nSource: K\u00fchn & Gallinat, JAMA Psychiatry, 2014: https://pubmed.ncbi.nlm.nih.gov/24871202/\nThe study measured each man once, so it cannot say which came first.\n\nPictures (Wikimedia Commons): Max Planck Institute for Human Development by Gunnar Klack, CC BY-SA 4.0; striatum sections by Danielsabinasz, CC BY-SA 4.0 (circles added); 7 Tesla brain MRI by Edlow et al., CC0.\nMusic: \"Dark Fog\" by Kevin MacLeod (incompetech.com), CC BY 4.0. Effects: CC0.\nNarration is an AI voice."
+  "synthetic": true,
+  "title": "Why You Can't See the Hole in Your Own Eye",
+  "description": "Watch a dot disappear: a test of your own blind spot, and why you never notice it.\n\nSources:\nhttps://en.wikipedia.org/wiki/Blind_spot_(vision)\nhttps://en.wikipedia.org/wiki/Filling-in\n\nAnatomy: BodyParts3D, DBCLS, CC BY 4.0\nNarration is an AI voice."
  }
 ]
