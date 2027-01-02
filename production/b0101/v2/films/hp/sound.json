@@ -71,7 +71,10 @@
   [
    "pop",
    "book put down on table",
-   "s2:His+0.1"
+   "s2:His+0.1",
+   {
+    "db": -6
+   }
   ],
   [
    "texture",
@@ -171,7 +174,10 @@
   [
    "pop",
    "book put down on table",
-   "s9:wouldnt"
+   "s9:wouldnt",
+   {
+    "db": -6
+   }
   ],
   [
    "texture",
@@ -209,7 +215,10 @@
   [
    "pop",
    "book put down on table",
-   "s13:His+0.35"
+   "s13:His+0.35",
+   {
+    "db": -6
+   }
   ],
   [
    "riser",
