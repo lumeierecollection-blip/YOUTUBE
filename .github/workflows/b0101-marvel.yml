@@ -1,0 +1,77 @@
+name: b0101-marvel
+# Marvel Short in the approved case-map look. Official trailer footage; the output is sealed, nothing is published.
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: ['production/b0101/marvel/render.trigger']
+permissions: { contents: read, actions: read }
+jobs:
+  cfg:
+    runs-on: ubuntu-latest
+    outputs: { stage: "${{ steps.c.outputs.stage }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: echo "stage=$(jq -r .stage production/b0101/marvel/render.trigger)" >> "$GITHUB_OUTPUT"
+  voice:
+    needs: cfg
+    if: needs.cfg.outputs.stage == 'voice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q faster-whisper "av==15.1.0"
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: |
+          python production/b0101/marvel/voice.py out Charon:a Charon:b
+          bash production/b0101/shared/seal.sh out sealed mvl-voice
+      - uses: actions/upload-artifact@v4
+        with: { name: mvl-voice-sealed, path: sealed, retention-days: 30 }
+  film:
+    needs: cfg
+    if: needs.cfg.outputs.stage == 'stills' || needs.cfg.outputs.stage == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre, run-id: 52862068700, github-token: "${{ github.token }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q pillow numpy "rembg[cpu]==2.0.67" faster-whisper "av==15.1.0"
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p vid built/clips; E=production/b0101/marvel
+          D=betrayed/hd/51210691605-2ccef76/video
+          for e in 1m4ncmf7 a3nrp0hb; do
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$D?ref=claude/doom-short-v2-renders" --jq ".[]|select(.name==\"hd-1_$e.mp4\").sha")
+            gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/git/blobs/$sha" > vid/$e.mp4
+          done
+          python $E/prep_clips.py $E/clips.json vid built/clips
+          python $E/build.py built
+          npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@23 three@0.170.0 @fontsource/anton >/dev/null
+          cp node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2 $E/engine/fonts/
+      - env: { STAGE: "${{ needs.cfg.outputs.stage }}" }
+        run: |
+          export CHROME=$(which google-chrome); E=production/b0101/marvel; mkdir -p out
+          N=$(python -c "import json;print(int(json.load(open('built/config.json'))['dur']*30))")
+          if [ "$STAGE" = stills ]; then
+            node $E/engine/render.mjs built fr --from 0 --to $N --step 33 --stills --scale .5
+            ffmpeg -v error -pattern_type glob -i 'fr/*.jpg' -vf "scale=324:576,tile=6x6:padding=4:color=white" -frames:v 1 -q:v 3 out/sheet.jpg
+          else
+            for p in 0 1 2 3; do node $E/engine/render.mjs built out/part$p.mp4 --from $((p*N/4)) --to $(((p+1)*N/4)) > log$p.txt 2>&1 & done; wait
+            tail -n 2 log*.txt
+            for p in 0 1 2 3; do echo "file 'part$p.mp4'"; done > out/list.txt
+            ffmpeg -v error -f concat -safe 0 -i out/list.txt -c copy out/video.mp4; rm out/part*.mp4 out/list.txt
+            python $E/mix.py pre built out
+          fi
+          bash production/b0101/shared/seal.sh out sealed mvl
+      - uses: actions/upload-artifact@v4
+        with: { name: "mvl-${{ needs.cfg.outputs.stage }}-sealed", path: sealed, retention-days: 30 }
