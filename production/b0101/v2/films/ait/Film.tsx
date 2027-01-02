@@ -84,8 +84,8 @@ const Hook: React.FC<{t: number}> = ({t}) => {
   return (
     <AbsoluteFill>
       <Bg img="metahq" k={k} a={1.05} b={1.2} />
-      <Print img="metasign" y={500} w={980} h={600} k={0.6 + t} label="Meta headquarters, 1 Hacker Way" />
-      <Who img="wang" x={540} h={mix(980, 1060, k)} edge={C.red} />
+      <Print img="metasign" y={450} w={900} h={470} k={0.6 + t} label="Meta headquarters, 1 Hacker Way" />
+      <Who img="wang" x={540} h={mix(880, 940, k)} edge={C.red} />
       <Txt y={130} size={108}>META&apos;S AI CHIEF</Txt>
       <Txt y={290} size={140} color={C.red} k={(t - at('hook:called')) / 0.25}>CALLED YOU...</Txt>
     </AbsoluteFill>
@@ -108,7 +108,7 @@ const Tape: React.FC<{t: number}> = ({t}) => {
     <AbsoluteFill>
       <Grid t={t} />
       <Txt y={150} size={120} k={(t - s) / 0.2}>ALEXANDR WANG</Txt>
-      <Print img="panel" y={420} w={1000} h={800} k={(t - s) / 0.4} rot={1.5} pos="62% 50%" label="At a 2022 event (file photo)" />
+      <Print img="panel" y={420} w={1000} h={800} k={(t - s) / 0.4} rot={1.5} pos="50% 30%" label="At a 2022 event (file photo)" />
       <Chip y={1390} k={(t - s - 0.4) / 0.3}>META&apos;S CHIEF AI OFFICER</Chip>
       <Chip y={1500} k={(t - s - 0.7) / 0.3} bg={C.blue} color="#fff" size={34}>CO-FOUNDER OF SCALE AI</Chip>
     </AbsoluteFill>
@@ -195,13 +195,13 @@ const Pick: React.FC<{t: number}> = ({t}) => {
       <Grid t={t} />
       <Txt y={150} size={90} k={(t - s) / 0.25}>HIS EXPLANATION</Txt>
       <Txt y={330} size={94} color={C.blue} k={(t - ex) / 0.25} style={{fontFamily: VOX_FONT.serif}}>&ldquo;explore provocative scenarios&rdquo;</Txt>
-      <Print img="panel" y={700} w={980} h={740} k={(t - s) / 0.4} pos="62% 50%" label="At a 2022 event (file photo)" />
+      <Print img="panel" y={700} w={980} h={740} k={(t - s) / 0.4} pos="50% 30%" label="At a 2022 event (file photo)" />
     </AbsoluteFill>
   ) : (
     <AbsoluteFill style={{background: C.bg}}>
       <div style={abs({left: 0, top: 0, width: 1080, height: 900, background: '#14274f', transform: `translateY(${(k - 1) * 900}px)`})}><Txt y={200} size={150}>THE POST</Txt><Txt y={450} size={64} style={{fontFamily: VOX_FONT.serif}}>&ldquo;we should not be okay with a handover of society to AI&rdquo;</Txt></div>
       <div style={abs({left: 0, top: 900, width: 1080, height: 1020, background: '#4a1210', transform: `translateY(${(1 - k) * 1020}px)`})}><Txt y={220} size={130}>THE TAPE</Txt></div>
-      <Who img="recorder" x={250} h={430} bottom={300} />
+      <Who img="recorder" x={250} h={360} bottom={270} />
       <Who img="wang" x={740} h={660} />
       <Chip y={850} k={(t - d) / 0.25} bg="#FFD83D" size={66}>DO YOU BELIEVE HIM?</Chip>
     </AbsoluteFill>
@@ -209,7 +209,7 @@ const Pick: React.FC<{t: number}> = ({t}) => {
 };
 /** torn paper edge that sweeps across each cut */
 const Torn: React.FC<{d: number}> = ({d}) => {
-  const k = d / 0.34;
+  const k = d / 0.24;
   if (k >= 1) return null;
   const y = mix(0, -2300, out(k));
   const edge = Array.from({length: 28}, (_, i) => `${i * 40},${1900 + random('torn' + i) * 90}`).join(' ');

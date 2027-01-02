@@ -30,7 +30,8 @@
    "tape:New",
    {
     "len": 1.0,
-    "db": 6
+    "db": 6,
+    "sync": false
    }
   ],
   [
@@ -63,7 +64,8 @@
    "post",
    {
     "len": 0.8,
-    "db": 6
+    "db": 6,
+    "sync": false
    }
   ],
   [
@@ -109,5 +111,6 @@
    "camera shutter click",
    "pick"
   ]
- ]
+ ],
+ "tempo": 1.07
 }
