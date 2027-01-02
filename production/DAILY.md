@@ -33,3 +33,6 @@ Score out of 100; target 85. Report the score honestly.
 
 ## What was learned
 (add dated lines)
+- 2027-01-02, owner: The Last Clause uses the topic of the run "short-last-clause" 53076667343 (branch claude/tlc-film, "Why would a
+  brain scan care how much porn you watch?") and topics like it: what a study or record shows an everyday habit or product doing
+  to your brain, money or behaviour, with the limit of the evidence stated.
