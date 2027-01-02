@@ -1,12 +1,13 @@
 # Gray Matter b0101 Short on the approved 30 Dec engine (seven/e8-gm d2f50f0): locked voice, Blender Cycles frames in parallel,
 # sound mix, QC. Sealed output only. No YouTube credentials, no upload, no schedule.
-# render.trigger holds "stills" (one frame per shot) or "render" (full film).
+# render.trigger holds "stills" (one frame per shot), "render" (full film) or "resume <run-id>" (re-render only the
+# shards that run lost to the time limit, in quarters, and finish with its saved frames).
 name: b0101-gray-matter
 on:
   push:
     branches: [claude/modest-wright-b6krlf]
     paths: [production/b0101/gray-matter/render.trigger]
-permissions: { contents: read }
+permissions: { contents: read, actions: read }
 env:
   E: production/b0101/gray-matter
   GM_VOICE_LOCK: ${{ github.workspace }}/production/b0101/gray-matter/voice-lock.json
@@ -104,8 +105,31 @@ jobs:
         run: python3 "$E/render.py" --npz parts/parts.npz --out "frames${{ matrix.part }}" --part "${{ matrix.part }}/40" --spp 24 2>&1 | grep -vE "Deprecat|use_nodes|Saved|\| Render|^$"
       - uses: actions/cache/save@v4
         with: { path: "frames${{ matrix.part }}", key: "b0101-gm-frames-${{ github.run_id }}-${{ matrix.part }}" }
+  redo:
+    needs: [prep, voice]
+    if: needs.voice.outputs.mode == 'resume'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { p: [2, 9, 39], q: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/cache/restore@v4
+        with: { path: parts, key: "b0101-gm-parts-${{ hashFiles('production/b0101/gray-matter/prep.py') }}", fail-on-cache-miss: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null && pip install -q bpy==5.3.1 numpy
+      - id: o
+        run: echo "src=$(head -1 "$E/render.trigger" | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { name: pre, path: pre, run-id: "${{ steps.o.outputs.src }}", github-token: "${{ github.token }}" }
+      - run: cp pre/timing.json pre/voice-edit.json "$E/"
+      - shell: bash
+        run: python3 "$E/render.py" --npz parts/parts.npz --out "frames${{ matrix.p }}q${{ matrix.q }}" --part "$(( ${{ matrix.p }} * 4 + ${{ matrix.q }} ))/160" --spp 24 2>&1 | grep -vE "Deprecat|use_nodes|Saved|\| Render|^$"
+      - uses: actions/upload-artifact@v4
+        with: { name: "redo-${{ matrix.p }}-${{ matrix.q }}", path: "frames${{ matrix.p }}q${{ matrix.q }}", retention-days: 2, compression-level: 0 }
   finish:
-    needs: frames
+    needs: [voice, frames, redo]
+    if: ${{ !cancelled() && (needs.frames.result == 'success' || needs.redo.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -113,89 +137,100 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q pillow fonttools brotli numpy scipy faster-whisper "av==15.1.0"
+      - id: o
+        run: |
+          read -r m src _ < <(head -1 "$E/render.trigger")
+          if [ "$m" = resume ]; then echo "resume=1" >> "$GITHUB_OUTPUT"; else src=${{ github.run_id }}; fi
+          echo "src=$src" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
-        with: { name: pre, path: pre }
+        with: { name: pre, path: pre, run-id: "${{ steps.o.outputs.src }}", github-token: "${{ github.token }}" }
+      - if: steps.o.outputs.resume == '1'
+        uses: actions/download-artifact@v4
+        with: { pattern: "redo-*", path: fr }
       - run: cp pre/timing.json pre/voice-edit.json "$E/"
       - uses: actions/cache/restore@v4
-        with: { path: frames0, key: "b0101-gm-frames-${{ github.run_id }}-0", fail-on-cache-miss: true }
+        with: { path: frames0, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-0", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames1, key: "b0101-gm-frames-${{ github.run_id }}-1", fail-on-cache-miss: true }
+        with: { path: frames1, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-1", fail-on-cache-miss: true }
+      - if: steps.o.outputs.resume != '1'
+        uses: actions/cache/restore@v4
+        with: { path: frames2, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-2", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames2, key: "b0101-gm-frames-${{ github.run_id }}-2", fail-on-cache-miss: true }
+        with: { path: frames3, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-3", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames3, key: "b0101-gm-frames-${{ github.run_id }}-3", fail-on-cache-miss: true }
+        with: { path: frames4, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-4", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames4, key: "b0101-gm-frames-${{ github.run_id }}-4", fail-on-cache-miss: true }
+        with: { path: frames5, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-5", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames5, key: "b0101-gm-frames-${{ github.run_id }}-5", fail-on-cache-miss: true }
+        with: { path: frames6, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-6", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames6, key: "b0101-gm-frames-${{ github.run_id }}-6", fail-on-cache-miss: true }
+        with: { path: frames7, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-7", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames7, key: "b0101-gm-frames-${{ github.run_id }}-7", fail-on-cache-miss: true }
+        with: { path: frames8, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-8", fail-on-cache-miss: true }
+      - if: steps.o.outputs.resume != '1'
+        uses: actions/cache/restore@v4
+        with: { path: frames9, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-9", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames8, key: "b0101-gm-frames-${{ github.run_id }}-8", fail-on-cache-miss: true }
+        with: { path: frames10, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-10", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames9, key: "b0101-gm-frames-${{ github.run_id }}-9", fail-on-cache-miss: true }
+        with: { path: frames11, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-11", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames10, key: "b0101-gm-frames-${{ github.run_id }}-10", fail-on-cache-miss: true }
+        with: { path: frames12, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-12", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames11, key: "b0101-gm-frames-${{ github.run_id }}-11", fail-on-cache-miss: true }
+        with: { path: frames13, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-13", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames12, key: "b0101-gm-frames-${{ github.run_id }}-12", fail-on-cache-miss: true }
+        with: { path: frames14, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-14", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames13, key: "b0101-gm-frames-${{ github.run_id }}-13", fail-on-cache-miss: true }
+        with: { path: frames15, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-15", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames14, key: "b0101-gm-frames-${{ github.run_id }}-14", fail-on-cache-miss: true }
+        with: { path: frames16, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-16", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames15, key: "b0101-gm-frames-${{ github.run_id }}-15", fail-on-cache-miss: true }
+        with: { path: frames17, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-17", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames16, key: "b0101-gm-frames-${{ github.run_id }}-16", fail-on-cache-miss: true }
+        with: { path: frames18, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-18", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames17, key: "b0101-gm-frames-${{ github.run_id }}-17", fail-on-cache-miss: true }
+        with: { path: frames19, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-19", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames18, key: "b0101-gm-frames-${{ github.run_id }}-18", fail-on-cache-miss: true }
+        with: { path: frames20, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-20", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames19, key: "b0101-gm-frames-${{ github.run_id }}-19", fail-on-cache-miss: true }
+        with: { path: frames21, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-21", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames20, key: "b0101-gm-frames-${{ github.run_id }}-20", fail-on-cache-miss: true }
+        with: { path: frames22, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-22", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames21, key: "b0101-gm-frames-${{ github.run_id }}-21", fail-on-cache-miss: true }
+        with: { path: frames23, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-23", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames22, key: "b0101-gm-frames-${{ github.run_id }}-22", fail-on-cache-miss: true }
+        with: { path: frames24, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-24", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames23, key: "b0101-gm-frames-${{ github.run_id }}-23", fail-on-cache-miss: true }
+        with: { path: frames25, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-25", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames24, key: "b0101-gm-frames-${{ github.run_id }}-24", fail-on-cache-miss: true }
+        with: { path: frames26, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-26", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames25, key: "b0101-gm-frames-${{ github.run_id }}-25", fail-on-cache-miss: true }
+        with: { path: frames27, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-27", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames26, key: "b0101-gm-frames-${{ github.run_id }}-26", fail-on-cache-miss: true }
+        with: { path: frames28, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-28", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames27, key: "b0101-gm-frames-${{ github.run_id }}-27", fail-on-cache-miss: true }
+        with: { path: frames29, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-29", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames28, key: "b0101-gm-frames-${{ github.run_id }}-28", fail-on-cache-miss: true }
+        with: { path: frames30, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-30", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames29, key: "b0101-gm-frames-${{ github.run_id }}-29", fail-on-cache-miss: true }
+        with: { path: frames31, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-31", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames30, key: "b0101-gm-frames-${{ github.run_id }}-30", fail-on-cache-miss: true }
+        with: { path: frames32, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-32", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames31, key: "b0101-gm-frames-${{ github.run_id }}-31", fail-on-cache-miss: true }
+        with: { path: frames33, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-33", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames32, key: "b0101-gm-frames-${{ github.run_id }}-32", fail-on-cache-miss: true }
+        with: { path: frames34, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-34", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames33, key: "b0101-gm-frames-${{ github.run_id }}-33", fail-on-cache-miss: true }
+        with: { path: frames35, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-35", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames34, key: "b0101-gm-frames-${{ github.run_id }}-34", fail-on-cache-miss: true }
+        with: { path: frames36, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-36", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames35, key: "b0101-gm-frames-${{ github.run_id }}-35", fail-on-cache-miss: true }
+        with: { path: frames37, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-37", fail-on-cache-miss: true }
       - uses: actions/cache/restore@v4
-        with: { path: frames36, key: "b0101-gm-frames-${{ github.run_id }}-36", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: frames37, key: "b0101-gm-frames-${{ github.run_id }}-37", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: frames38, key: "b0101-gm-frames-${{ github.run_id }}-38", fail-on-cache-miss: true }
-      - uses: actions/cache/restore@v4
-        with: { path: frames39, key: "b0101-gm-frames-${{ github.run_id }}-39", fail-on-cache-miss: true }
+        with: { path: frames38, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-38", fail-on-cache-miss: true }
+      - if: steps.o.outputs.resume != '1'
+        uses: actions/cache/restore@v4
+        with: { path: frames39, key: "b0101-gm-frames-${{ steps.o.outputs.src }}-39", fail-on-cache-miss: true }
       - name: Interface layer, encode, sound, QC, seal
         run: |
           mkdir -p fr o fonts && mv frames[0-9]* fr/
@@ -227,7 +262,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: gray-matter-film, path: sealed, retention-days: 90 }
   cleanup:
-    needs: [voice, prep, stills, frames, finish]
+    needs: [voice, prep, stills, frames, redo, finish]
     if: always()
     runs-on: ubuntu-latest
     permissions: { actions: write }
