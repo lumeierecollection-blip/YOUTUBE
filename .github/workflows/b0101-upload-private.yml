@@ -49,6 +49,9 @@ jobs:
           RSF_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
           RSF_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
           RSF_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
+          MVL_ID: ${{ secrets.CHANNEL_54_CLIENT_ID }}
+          MVL_SECRET: ${{ secrets.CHANNEL_54_CLIENT_SECRET }}
+          MVL_TOKEN: ${{ secrets.CHANNEL_54_REFRESH_TOKEN }}
       - name: Seal the upload records
         if: always()
         run: mkdir -p rec; bash $U/../seal.sh rec sealed upload-records; rm -rf k v

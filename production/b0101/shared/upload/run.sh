@@ -20,6 +20,7 @@ for i in $(seq 0 $(($(jq length $U/request.json) - 1))); do
       gm) export CH_CLIENT_ID="$GM_ID" CH_CLIENT_SECRET="$GM_SECRET" CH_REFRESH_TOKEN="$GM_TOKEN" ;;
       tlc) export CH_CLIENT_ID="$TLC_ID" CH_CLIENT_SECRET="$TLC_SECRET" CH_REFRESH_TOKEN="$TLC_TOKEN" ;;
       rsf) export CH_CLIENT_ID="$RSF_ID" CH_CLIENT_SECRET="$RSF_SECRET" CH_REFRESH_TOKEN="$RSF_TOKEN" ;;
+      mvl) export CH_CLIENT_ID="$MVL_ID" CH_CLIENT_SECRET="$MVL_SECRET" CH_REFRESH_TOKEN="$MVL_TOKEN" ;;
     esac
     node $U/upload_private.mjs $d "$(g slot)" "$(g expect)" "$(g category)"
     cp $d/upload-record.json rec/$k.json
