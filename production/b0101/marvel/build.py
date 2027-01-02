@@ -4,7 +4,7 @@ D=pathlib.Path(__file__).parent;O=pathlib.Path(sys.argv[1])
 V=json.load(open(D/'voice.json'));W=V['words'];lines=(D/'narration.txt').read_text().strip().split('\n')
 assert len(W)==sum(len(l.split()) for l in lines),(len(W),'word count differs from narration')
 off=max(0,W[0]['start']-.05)
-KEY={'thor','doom','face','spoiler','odinforce','winning','mask','tony','stark','iron','died','hesitated','killed','captain','america','punishment','loki','dead','x-men','prayed'}
+KEY={'thor','doom','face','spoiler','odinforce','winning','mask','tony','stark','iron','died','hesitated','killed','captain','america','punishment','steve','rogers','heart','reality','loki','dead','x-men','prayed'}
 L=[];chunks=[];i=0
 for l in lines:
     ws=[]

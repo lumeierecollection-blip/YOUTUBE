@@ -30,9 +30,9 @@ def synth(kind,d):
         x=y*np.sin(np.pi*np.arange(n)/n)**2
     return np.stack([x,x],1).astype(np.float32)
 put(fx,synth('sub',1.2),0,peak=-11)
-for i in (1,3,4,5,6,7,8,9,10,12,14,16): put(fx,synth('air',.5),L[i]-.28,peak=-20)
-for a in (L[6]+.5,L[8]+.3,L[14]+.6): put(fx,synth('thud',.4),a+.1,peak=-14)
-put(fx,synth('sub',1.6),L[13]+1.1,peak=-8);put(fx,synth('thud',.5),L[13]+1.5,peak=-9)
+for i in (1,3,4,6,7,8,9,10,11,12,14,16,18): put(fx,synth('air',.5),L[i]-.28,peak=-20)
+for a in (L[8]+.5,L[10]+.3,L[16]+.6): put(fx,synth('thud',.4),a+.1,peak=-14)
+put(fx,synth('sub',1.6),L[15]+1.1,peak=-8);put(fx,synth('thud',.5),L[15]+1.5,peak=-9)
 hop=480;e=np.sqrt(np.array([(voice[i:i+hop]**2).mean() for i in range(0,N,hop)]));act=(e>db(-42)).astype(float);g=np.zeros_like(act);s=0.
 for i,v in enumerate(act): s+=(v-s)*(.35 if v>s else .04);g[i]=s
 g=np.interp(np.arange(N),np.arange(len(g))*hop,g)[:,None]

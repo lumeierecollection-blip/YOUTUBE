@@ -37,30 +37,31 @@ async function build(){
  word('BEATEN?',2.6,0,6.4,-1.2);S.bolt=print(clip('bolt',false,0,.8),5,0,3,0);
  word('HIS FACE',2.3,10,6.4,-1.2,INK);S.mask=print(clip('mask',false,L[1]-.2,.6),5,10,3,0);
  word('LOKI',3,20,6.5,-1.4,INK);print(clip('loki',false,L[3]-.2,.5),5,20,3,0,.05);
- word('TOGETHER',2,30,6.4,-1.4);print(clip('team',false,L[4]-.2,.8),5,30,3,0,-.05);
- word('DOOM',3,40,6.5,-1.4,INK);print(clip('arms',false,L[5]-.2,.7),5,40,3,0,.06);
- word('ODIN',3,50,6.5,-1.4);print(clip('pray',false,L[6]-.2,.8),5,49.6,3,0,.06);S.thorc=popup(clip('thor',true,L[6],.6),4.2,52,1.2);
- word('ODINFORCE',1.9,60,6.5,-1.4);print(clip('hammer',false,L[7]-.2,.8),5,60,3,0);
- word('WINNING',2.4,70,6.4,-1.4);print(clip('storm',false,L[8]-.2,.7),5,69.4,3,0,.08);S.doomc=popup(clip('doom',true,L[8],.5),4.3,72,1.3);S.str1=string(V(69.4,3.6,.15),V(72,3.4,1.4));
+ word('WHY?',3,30,6.4,-1.4);print(clip('throne',false,L[4]-.2,.4),5,30,3,0,.05);
+ word('TOGETHER',2,40,6.4,-1.4);print(clip('team',false,L[6]-.2,.8),5,40,3,0,-.05);
+ word('DOOM',3,50,6.5,-1.4,INK);print(clip('arms',false,L[7]-.2,.7),5,50,3,0,.06);
+ word('ODIN',3,60,6.5,-1.4);print(clip('pray',false,L[8]-.2,.8),5,59.6,3,0,.06);S.thorc=popup(clip('thor',true,L[8],.6),4.2,62,1.2);
+ word('ODINFORCE',1.9,70,6.5,-1.4);print(clip('hammer',false,L[9]-.2,.8),5,70,3,0);
+ word('WINNING',2.4,80,6.4,-1.4);print(clip('storm',false,L[10]-.2,.7),5,79.4,3,0,.08);S.doomc=popup(clip('doom',true,L[10],.5),4.3,82,1.3);S.str1=string(V(79.4,3.6,.15),V(82,3.4,1.4));
  const card=cvs(1000,1250,(x,w,h)=>{x.fillStyle='#f9f6ee';x.fillRect(0,0,w,h);x.strokeStyle=INK;x.lineWidth=14;x.strokeRect(40,40,w-80,h-80);x.textAlign='center';x.textBaseline='middle';x.fillStyle=RED;x.font='620px AN';x.fillText('?',w/2,460);x.fillStyle=INK;x.font='170px AN';x.fillText('TONY STARK',w/2,900);x.font='44px PM';x.fillText('not shown in any trailer',w/2,1060);x.fillText('(plot detail from the film)',w/2,1130)});
- S.card=new T.Mesh(new T.PlaneGeometry(4,5),new T.MeshBasicMaterial({map:ctex(card),fog:false}));S.card.position.set(80,3,0);sc.add(S.card);shadow(4,80,0);word('WHO?',3,80,6.6,-1.4,INK);
- word('HESITATES',2,90,6.5,-1.4);S.thorp=print(clip('thor',false,L[12]-.1,.5),5,90,3,0);S.doom2=popup(clip('doom',true,L[13],.6),4.6,92,1.6);
- word('BLAME',3,100,6.5,-1.4);print(clip('throne',false,L[14]-.2,.6),5,99.4,3,0,.07);S.stevec=popup(clip('steve',true,L[14],.6),4.1,102,1.3);S.str2=string(V(99.4,3.7,.15),V(102,3,1.4));
+ S.card=new T.Mesh(new T.PlaneGeometry(4,5),new T.MeshBasicMaterial({map:ctex(card),fog:false}));S.card.position.set(90,3,0);sc.add(S.card);shadow(4,90,0);word('WHO?',3,90,6.6,-1.4,INK);
+ word('HESITATES',2,100,6.5,-1.4);S.thorp=print(clip('thor',false,L[14]-.1,.5),5,100,3,0);S.doom2=popup(clip('doom',true,L[15],.6),4.6,102,1.6);
+ word('BLAME',3,110,6.5,-1.4);print(clip('throne',false,L[16]-.2,.6),5,109.4,3,0,.07);S.stevec=popup(clip('steve',true,L[16],.6),4.1,112,1.3);S.str2=string(V(109.4,3.7,.15),V(112,3,1.4));
  window.ready=true;}
 // ---------- camera: one station per beat
 const ST=(x,z=13.2,y=3.9,tx=x,ty=3.5,roll=0)=>[x,y,z,tx,ty,0,40,roll];
 function camera(t){const k=(a,p)=>[a,...p],mv=.26,near=(x,tx=x)=>ST(x,11,3.5,tx,3.3),far=(x,tx=x)=>ST(x,13,3.8,tx,3.5);
  const beat=(i,j,a,b)=>[k(L[i]+.13,a),k(L[j]-mv,b)];
- const K=[k(0,ST(0,12.2,3.6)),k(L[1]-mv,ST(.15,11.2,3.5)),...beat(1,3,far(10),near(10.1)),...beat(3,4,far(20),near(20)),...beat(4,5,far(30),near(30)),
-  ...beat(5,6,far(40),near(40)),...beat(6,7,ST(51,14,4.2),ST(50.5,12.4,3.9,50.5,3.4)),...beat(7,8,far(60),near(60)),...beat(8,9,ST(70.7,14.4,4.2),ST(71,12.6,4)),
-  ...beat(9,10,ST(10,10.5,3.4,10,3.2,-.015),ST(10,8.2,3.2,10,3.1,.015)),...beat(10,12,far(80),near(80)),...beat(12,13,far(90),ST(90,9.6,3.3,90,3.2,.02)),
-  ...beat(13,14,ST(91,13.4,4.2,91,3.4,-.02),ST(91.3,12.6,4,91.3,3.3)),...beat(14,16,ST(100.7,14.4,4.2),ST(101,11.6,3.7,101,3.3)),
-  k(L[16]+.35,ST(0,14.5,4.6)),k(DUR-1/FPS,ST(0,12.2,3.6))];
+ const K=[k(0,ST(0,12.2,3.6)),k(L[1]-mv,ST(.15,11.2,3.5)),...beat(1,3,far(10),near(10.1)),...beat(3,4,far(20),near(20)),...beat(4,6,far(30),near(30.2)),...beat(6,7,far(40),near(40)),
+  ...beat(7,8,far(50),near(50)),...beat(8,9,ST(61,14,4.2),ST(60.5,12.4,3.9,60.5,3.4)),...beat(9,10,far(70),near(70)),...beat(10,11,ST(80.7,14.4,4.2),ST(81,12.6,4)),
+  ...beat(11,12,ST(10,10.5,3.4,10,3.2,-.015),ST(10,8.2,3.2,10,3.1,.015)),...beat(12,14,far(90),near(90)),...beat(14,15,far(100),ST(100,9.6,3.3,100,3.2,.02)),
+  ...beat(15,16,ST(101,13.4,4.2,101,3.4,-.02),ST(101.3,12.6,4,101.3,3.3)),...beat(16,18,ST(110.7,14.4,4.2),ST(111,11.6,3.7,111,3.3)),
+  k(L[18]+.35,ST(0,14.5,4.6)),k(DUR-1/FPS,ST(0,12.2,3.6))];
  const[x,y,z,tx,ty,tz,fov,roll]=spline(K,t);cam.position.set(x,y,z);cam.fov=fov;cam.updateProjectionMatrix();cam.up.set(0,1,0);cam.lookAt(tx,ty,tz);cam.rotateZ(roll);}
-function pose(t){pop(S.thorc,t,L[6]+.5);pop(S.doomc,t,L[8]+.3);pop(S.stevec,t,L[14]+.6);pop(S.doom2,t,L[13]-.05,.3);
- S.str1.set(eio(seg(t,L[8]+.7,L[8]+1.4)));S.str2.set(eio(seg(t,L[14]+1.1,L[14]+1.9)));
- const kt=L[13]+1.1,fall=eox(seg(t,kt,kt+.5));S.thorp.rotation.x=-fall*1.25;S.thorp.position.y=3-fall*2.2;
- const s=1+.06*Math.max(0,1-Math.abs(t-L[11]-.1)*4);S.card.scale.set(s,s,1);}
+function pose(t){pop(S.thorc,t,L[8]+.5);pop(S.doomc,t,L[10]+.3);pop(S.stevec,t,L[16]+.6);pop(S.doom2,t,L[15]-.05,.3);
+ S.str1.set(eio(seg(t,L[10]+.7,L[10]+1.4)));S.str2.set(eio(seg(t,L[16]+1.1,L[16]+1.9)));
+ const kt=L[15]+1.1,fall=eox(seg(t,kt,kt+.5));S.thorp.rotation.x=-fall*1.25;S.thorp.position.y=3-fall*2.2;
+ const s=1+.06*Math.max(0,1-Math.abs(t-L[13]-.1)*4);S.card.scale.set(s,s,1);}
 // ---------- overlay
 function tag(txt,y,t,t0,t1,o={}){const a=seg(t,t0,t0+.16),b=1-seg(t,t1-.12,t1);if(a<=0||b<=0)return;const fs=o.fs||50;X.save();X.globalAlpha=a*b;X.font=`${fs}px ${o.f||'AB'}`;const w=X.measureText(txt).width,k=Math.min(1,920/(w+fs*1.4));X.translate(W/2-(1-eo(a))*60,y);X.scale(k,k);
  X.fillStyle=o.bg||'#f9f6ee';X.shadowColor='rgba(0,0,0,.35)';X.shadowBlur=14;X.fillRect(-w/2-fs*.6,-fs*.8,w+fs*1.2,fs*1.6);X.shadowBlur=0;X.fillStyle=RED;X.fillRect(-w/2-fs*.6,-fs*.8,14,fs*1.6);X.fillStyle=o.fg||INK;X.textAlign='center';X.textBaseline='middle';X.fillText(txt,6,fs*.05);X.restore()}
@@ -68,14 +69,14 @@ function captions(t){const c=C.chunks.find(c=>t>=c.start&&t<c.end);if(!c)return;
  X.translate(W/2,1500+(1-eo(a))*16);X.scale(k,k);X.fillStyle='rgba(28,26,23,.94)';X.fillRect(-tot/2-30,-fs*.8,tot+60,fs*1.6);X.textBaseline='middle';let x=-tot/2;c.words.forEach((w,i)=>{X.fillStyle=t>=w.s-.03?(w.k?YEL:'#f9f6ee'):'#8f897c';X.fillText(w.d,x,fs*.05);x+=ws[i]+sp});X.restore()}
 function overlay(t){
  tag('⚠ DOOMSDAY SPOILERS',190,t,-1,L[1]-.1,{bg:RED,fg:'#fff'});tag('DOOMSDAY SPOILERS',190,t,L[1],DUR+1,{fs:34});
- const G=[['THOR ALMOST BEAT DOOM',-1,1,{fs:60}],['THEN HE SAW THIS FACE',1,2,{fs:56}],['BIG SPOILER',2,3,{fs:76,bg:INK,fg:'#fff'}],['LOKI IS DEAD',3,4,{fs:64}],['THOR AND STEVE ATTACK',4,5],['X-MEN FALL',5,6,{fs:64}],
-  ['HE PRAYS TO HIS FATHER',6,7],['THE ODINFORCE',7,8,{fs:64}],['THOR IS WINNING',8,9,{fs:60}],['HE PULLS OFF THE MASK',9,10],['THE FACE LOOKS LIKE...',10,11],['IRON MAN, WHO DIED',11,12,{fs:58}],
-  ['ONE SECOND OF DOUBT',12,13],['DOOM KILLS THOR',13,14,{fs:66,bg:INK,fg:'#fff'}],['DOOM BLAMES CAPTAIN AMERICA',14,15],['“A SPECIAL PUNISHMENT”',15,16,{fs:58}],['WOULD YOU HAVE HESITATED?',16,0,{bg:YEL}]];
+ const G=[['THOR ALMOST BEAT DOOM',-1,1,{fs:60}],['THEN HE SAW THIS FACE',1,2,{fs:56}],['BIG SPOILER',2,3,{fs:76,bg:INK,fg:'#fff'}],['LOKI IS DEAD',3,4,{fs:64}],['DOOM STARTED IT',4,6],['THOR AND STEVE ATTACK',6,7],['X-MEN FALL',7,8,{fs:64}],
+  ['HE PRAYS TO HIS FATHER',8,9],['THE ODINFORCE',9,10,{fs:64}],['THOR IS WINNING',10,11,{fs:60}],['HE PULLS OFF THE MASK',11,12],['THE FACE LOOKS LIKE...',12,13],['IRON MAN, WHO DIED',13,14,{fs:58}],
+  ['ONE SECOND OF DOUBT',14,15],['DOOM KILLS THOR',15,16,{fs:66,bg:INK,fg:'#fff'}],['DOOM BLAMES STEVE ROGERS',16,17],['“A SPECIAL PUNISHMENT”',17,18,{fs:58}],['WOULD YOU HAVE HESITATED?',18,0,{bg:YEL}]];
  for(const[txt,i,j,o]of G)tag(txt,320,t,i<0?-1:L[i]+.15,j?L[j]-.1:DUR-.4,o);
  tag('trailer footage · not the scene described',1625,t,-1,DUR+1,{f:'PM',fs:28});
- const fl=t-L[13]-1.1;if(fl>0&&fl<.25){X.fillStyle=`rgba(217,48,26,${.55*(1-fl/.25)})`;X.fillRect(0,0,W,H)}
+ const fl=t-L[15]-1.1;if(fl>0&&fl<.25){X.fillStyle=`rgba(217,48,26,${.55*(1-fl/.25)})`;X.fillRect(0,0,W,H)}
  captions(t)}
-window.frame=async(i)=>{const t=i/FPS,u=t>=L[16]+.2?t-DUR:t;camera(t);
+window.frame=async(i)=>{const t=i/FPS,u=t>=L[18]+.2?t-DUR:t;camera(t);
  for(const c of clips){if(c.mesh&&Math.abs(c.mesh.position.x-cam.position.x)>13)continue;await c.at(c.k==='bolt'?Math.max(0,u+1.2):t)}
  pose(t);R.render(sc,cam);X.drawImage(R.domElement,0,0);overlay(t);return cv.toDataURL('image/jpeg',.93)};
 build().catch(e=>{window.failed=String(e.stack||e)});
