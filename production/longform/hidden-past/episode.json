@@ -79,6 +79,7 @@
     "type": "cut"
    },
    "sources": [
+    "h-power",
     "u-appoint",
     "u-power"
    ],
@@ -129,6 +130,7 @@
     "type": "dip"
    },
    "sources": [
+    "h-power",
     "u-1934",
     "u-appoint",
     "u-power"
@@ -313,6 +315,7 @@
     "type": "fade"
    },
    "sources": [
+    "h-platform",
     "u-party",
     "u-platform"
    ],
@@ -355,6 +358,7 @@
     "type": "wipe"
    },
    "sources": [
+    "h-putsch",
     "t-putsch"
    ],
    "camera": {
@@ -776,6 +780,7 @@
     "type": "cut"
    },
    "sources": [
+    "h-power",
     "w-potempa"
    ],
    "camera": {
@@ -833,6 +838,7 @@
     "type": "push-left"
    },
    "sources": [
+    "h-power",
     "w-pruss"
    ],
    "camera": {
@@ -895,6 +901,7 @@
     "type": "cut"
    },
    "sources": [
+    "h-power",
     "te-elect",
     "w-e28"
    ]
@@ -1029,6 +1036,7 @@
     "type": "cut"
    },
    "sources": [
+    "h-power",
     "w-e32n"
    ]
   },
@@ -1055,6 +1063,7 @@
    },
    "sources": [
     "ah-time",
+    "h-power",
     "u-appoint",
     "u-power"
    ],
@@ -1126,6 +1135,7 @@
     "type": "fade"
    },
    "sources": [
+    "h-power",
     "u-party",
     "w-cabinet"
    ],
@@ -1238,6 +1248,7 @@
     "type": "push-up"
    },
    "sources": [
+    "h-power",
     "u-party",
     "w-cabinet"
    ],
@@ -1384,6 +1395,7 @@
     "type": "cut"
    },
    "sources": [
+    "h-power",
     "u-appoint",
     "u-power",
     "w-decree"
@@ -1410,14 +1422,14 @@
    "id": "s31",
    "chapter": "5. Dictatorship",
    "component": "Photo",
-   "narration": "On the twenty seventh of February, the Reichstag building burned. Historians still debate exactly how it happened. There is no debate about what the government did with it. It blamed the Communists and called the fire the start of an uprising.",
+   "narration": "On the twenty seventh of February, the Reichstag building burned. A young Dutch militant, Marinus van der Lubbe, had set it alight. What matters is what the government did with it. It blamed the Communists and called the fire the start of an uprising.",
    "claims": [
     "fire"
    ],
    "visual_objective": "The burning building.",
    "props": {
     "date": "February 1933",
-    "note": "The Reichstag after the fire. Responsibility remains debated"
+    "note": "The Reichstag after the fire set by Marinus van der Lubbe"
    },
    "assets": [
     "fire"
@@ -1427,6 +1439,7 @@
     "type": "fade"
    },
    "sources": [
+    "h-fire",
     "w-decree"
    ],
    "camera": {
@@ -1482,6 +1495,7 @@
     "type": "wipe"
    },
    "sources": [
+    "h-fire",
     "w-decree"
    ],
    "camera": {
@@ -1537,6 +1551,7 @@
     "type": "cut"
    },
    "sources": [
+    "h-fire",
     "w-decree",
     "w-e33"
    ]
@@ -1566,7 +1581,8 @@
     "type": "fade"
    },
    "sources": [
-    "bt-enable"
+    "bt-enable",
+    "h-act"
    ],
    "camera": {
     "purpose": "stay on the man who said no",
@@ -1642,6 +1658,7 @@
     "type": "push-left"
    },
    "sources": [
+    "h-dachau",
     "hmd",
     "u-dachau",
     "u-parties"
@@ -1690,6 +1707,7 @@
     "type": "dip"
    },
    "sources": [
+    "h-purge",
     "u-1934",
     "u-roehm"
    ]
@@ -1759,6 +1777,7 @@
     "type": "dip"
    },
    "sources": [
+    "h-numbers",
     "u-dachau",
     "u-rise"
    ],

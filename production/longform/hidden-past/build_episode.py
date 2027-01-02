@@ -64,7 +64,7 @@ CL = {
  "structural": ("Historians dispute how far long-term weaknesses made the outcome likely; Eberhard Kolb argues it was by no means inevitable and that military emergency rule was a possible alternative.", ["kolb","turner"], "disputed"),
  "voters": ("King and co-authors find the depression split those it hurt; the unemployed turned mainly to the Communists, while working poor such as artisans, shopkeepers and small farmers leaned disproportionately to the Nazis.", ["king"], "disputed"),
  "feb4": ("A 4 February 1933 decree let authorities ban meetings and publications during the campaign.", ["w-decree"], "established"),
- "fire": ("The Reichstag burned on 27 February 1933; the circumstances remain debated but the Nazi leadership exploited it at once.", ["w-decree"], "established"),
+ "fire": ("The Reichstag burned on 27 February 1933; Marinus van der Lubbe set the fire, and the government falsely presented it as a Communist plot.", ["w-decree"], "established"),
  "decree": ("The 28 February 1933 decree suspended personal liberty, expression, press, assembly and privacy of post and telephone, and stayed in force until 1945.", ["w-decree"], "established"),
  "v33": ("March 1933 election: 43.9 percent, 288 of 647 seats.", ["w-e33"], "established"),
  "enable": ("On 23 March 1933 the Enabling Act passed 444 to 94; only the Social Democrats voted against; Communist deputies had been arrested or shut out.", ["bt-enable"], "established"),
@@ -76,6 +76,22 @@ CL = {
  "shoah": ("The Nazis and their collaborators murdered six million Jews by 1945, and also persecuted and murdered Roma, Soviet prisoners of war, Poles and others.", ["u-dachau","u-rise"], "established"),
 }
 S = []
+# United States Holocaust Memorial Museum articles, full text read; each is attached only to claims it states.
+USH = "https://encyclopedia.ushmm.org/content/en/article/"
+def _ush(sid, slug, title, *starts):
+    SRC[sid] = (USH + slug, title, "United States Holocaust Memorial Museum", "A", "page")
+    for k, v in CL.items():
+        if v[0].startswith(starts) and sid not in v[1]:
+            v[1].append(sid)
+_ush("h-power", "hitler-comes-to-power", "Hitler Comes to Power", "Hindenburg appointed", "Papen, helped", "July 1932 election", "November 1932 election", "On 20 July 1932", "The SA was banned")
+_ush("h-fire", "reichstag-fire-decree", "Reichstag Fire Decree", "The Reichstag burned", "The 28 February")
+_ush("h-act", "the-enabling-act", "The Enabling Act", "On 23 March 1933")
+_ush("h-dachau", "dachau", "Dachau", "The SS opened Dachau")
+_ush("h-purge", "roehm-purge", "Roehm Purge", "From 30 June")
+_ush("h-platform", "nazi-party-platform", "Nazi Party Platform", "Hitler presented the 25-point")
+_ush("h-putsch", "beer-hall-putsch-munich-putsch", "Beer Hall Putsch", "On 8-9 November")
+_ush("h-numbers", "documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution", "Documenting Numbers of Victims", "The Nazis and their collaborators")
+
 def sc(id, ch, comp, narration, claims, obj, props=None, assets=None, trans="cut", cues=None, cam=None):
     d = {"id": id, "chapter": ch, "component": comp, "narration": " ".join(narration.split()), "claims": claims, "visual_objective": obj,
          "props": props or {}, "assets": assets or [], "cues": cues or {}, "transition": {"type": trans},
@@ -183,9 +199,9 @@ sc("s29b","5. Dictatorship","Photo","""The conservatives expected to manage him 
  "The new cabinet at the table.",{"date":"30 January 1933","note":"Hitler with members of his first cabinet"},["cabinet"],cam=PUSH("push toward the seated man the others thought they had contained",1.0,1.16,960,540,960,600))
 sc("s30","5. Dictatorship","Photo","""On the night of his appointment, supporters marched by torchlight through Berlin. The images were meant to look like a nation rising. Four days later a decree allowed the authorities to ban meetings and newspapers in the middle of an election campaign.""",["appoint","feb4"],
  "The torch march, labelled as staged celebration.",{"date":"30 January 1933","note":"Torchlight procession in Berlin (archive caption)","tag":"ORGANISED BY THE MOVEMENT"},["torch"],cam=PUSH("ride into the light of the march",1.0,1.16))
-sc("s31","5. Dictatorship","Photo","""On the twenty seventh of February, the Reichstag building burned. Historians still debate exactly how it happened. There is no debate about what the government did with it.
+sc("s31","5. Dictatorship","Photo","""On the twenty seventh of February, the Reichstag building burned. A young Dutch militant, Marinus van der Lubbe, had set it alight. What matters is what the government did with it.
 It blamed the Communists and called the fire the start of an uprising.""",["fire"],
- "The burning building.",{"date":"February 1933","note":"The Reichstag after the fire. Responsibility remains debated"},["fire"],"fade",cam=move("rise from the crowd to the dome",(0,960,700,1.3),(1,960,420,1.3)))
+ "The burning building.",{"date":"February 1933","note":"The Reichstag after the fire set by Marinus van der Lubbe"},["fire"],"fade",cam=move("rise from the crowd to the dome",(0,960,700,1.3),(1,960,420,1.3)))
 sc("s32","5. Dictatorship","Decree","""The next day the President signed a decree for the protection of people and state. It suspended personal liberty. Free expression. A free press. Freedom of assembly and association.
 The privacy of letters and telephone calls. It was presented as temporary. It stayed in force until 1945. This single page is where the police state begins in law.""",["decree"],
  "The suspended rights struck out one by one.",{"title":"Decree of the Reich President for the Protection of People and State","date":"28 February 1933","rights":["Personal liberty","Freedom of expression","Freedom of the press","Freedom of assembly","Freedom of association","Privacy of post and telephone"]},[],"wipe",

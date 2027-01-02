@@ -13,7 +13,8 @@
   "claim": "Hindenburg appointed Hitler chancellor on 30 January 1933; Hitler neither won an election to the office nor seized it in a coup.",
   "source_ids": [
    "u-appoint",
-   "u-power"
+   "u-power",
+   "h-power"
   ],
   "quote": "",
   "status": "established"
@@ -32,7 +33,8 @@
   "claim": "Hitler presented the 25-point party programme in Munich on 24 February 1920; it called for excluding Jews from citizenship.",
   "source_ids": [
    "u-platform",
-   "u-party"
+   "u-party",
+   "h-platform"
   ],
   "quote": "",
   "status": "established"
@@ -41,7 +43,8 @@
   "claim_id": "putsch",
   "claim": "On 8-9 November 1923 Hitler and Ludendorff attempted a coup in Munich; it failed and the party was banned.",
   "source_ids": [
-   "t-putsch"
+   "t-putsch",
+   "h-putsch"
   ],
   "quote": "",
   "status": "established"
@@ -115,7 +118,8 @@
   "claim_id": "saban",
   "claim": "The SA was banned in April 1932; the ban was lifted in June under Papen.",
   "source_ids": [
-   "w-potempa"
+   "w-potempa",
+   "h-power"
   ],
   "quote": "",
   "status": "established"
@@ -124,7 +128,8 @@
   "claim_id": "prussia",
   "claim": "On 20 July 1932 Papen's government removed the elected Prussian government by emergency decree.",
   "source_ids": [
-   "w-pruss"
+   "w-pruss",
+   "h-power"
   ],
   "quote": "",
   "status": "established"
@@ -134,7 +139,8 @@
   "claim": "July 1932 election: 37.3 percent, 230 seats, the largest party but short of a majority.",
   "source_ids": [
    "w-e28",
-   "te-elect"
+   "te-elect",
+   "h-power"
   ],
   "quote": "",
   "status": "established"
@@ -152,7 +158,8 @@
   "claim_id": "v32n",
   "claim": "November 1932 election: the Nazi share fell about four points and the party lost 34 seats, to 196.",
   "source_ids": [
-   "w-e32n"
+   "w-e32n",
+   "h-power"
   ],
   "quote": "",
   "status": "established"
@@ -170,7 +177,8 @@
   "claim_id": "deal",
   "claim": "Papen, helped by Oskar von Hindenburg, persuaded the President to appoint Hitler.",
   "source_ids": [
-   "w-cabinet"
+   "w-cabinet",
+   "h-power"
   ],
   "quote": "",
   "status": "established"
@@ -224,9 +232,10 @@
  },
  {
   "claim_id": "fire",
-  "claim": "The Reichstag burned on 27 February 1933; the circumstances remain debated but the Nazi leadership exploited it at once.",
+  "claim": "The Reichstag burned on 27 February 1933; Marinus van der Lubbe set the fire, and the government falsely presented it as a Communist plot.",
   "source_ids": [
-   "w-decree"
+   "w-decree",
+   "h-fire"
   ],
   "quote": "",
   "status": "established"
@@ -235,7 +244,8 @@
   "claim_id": "decree",
   "claim": "The 28 February 1933 decree suspended personal liberty, expression, press, assembly and privacy of post and telephone, and stayed in force until 1945.",
   "source_ids": [
-   "w-decree"
+   "w-decree",
+   "h-fire"
   ],
   "quote": "",
   "status": "established"
@@ -253,7 +263,8 @@
   "claim_id": "enable",
   "claim": "On 23 March 1933 the Enabling Act passed 444 to 94; only the Social Democrats voted against; Communist deputies had been arrested or shut out.",
   "source_ids": [
-   "bt-enable"
+   "bt-enable",
+   "h-act"
   ],
   "quote": "",
   "status": "established"
@@ -262,7 +273,8 @@
   "claim_id": "dachau",
   "claim": "The SS opened Dachau on 22 March 1933 to imprison political opponents.",
   "source_ids": [
-   "u-dachau"
+   "u-dachau",
+   "h-dachau"
   ],
   "quote": "",
   "status": "established"
@@ -290,7 +302,8 @@
   "claim": "From 30 June to 2 July 1934 Hitler had SA leaders and others killed; at least 85 deaths are confirmed.",
   "source_ids": [
    "u-roehm",
-   "u-1934"
+   "u-1934",
+   "h-purge"
   ],
   "quote": "",
   "status": "established"
@@ -309,7 +322,8 @@
   "claim": "The Nazis and their collaborators murdered six million Jews by 1945, and also persecuted and murdered Roma, Soviet prisoners of war, Poles and others.",
   "source_ids": [
    "u-dachau",
-   "u-rise"
+   "u-rise",
+   "h-numbers"
   ],
   "quote": "",
   "status": "established"
