@@ -52,9 +52,9 @@ FITS = {"impact": "impact|hit|boom|kick|thud|drum", "tick": "tick|clock|click", 
         "whoosh": "whoosh|swoosh|swish|wind|woosh", "riser": "ris|tension|swell|build", "typing": "key|typ",
         "texture": "paper|page|book|projector|film reel|crowd|stadium|applause|cheer"}
 NOT = "chicken|chomp|noise|voice|fart|burp|scream|laugh|cartoon|8.?bit|animal|dog|cat "
-# music already in the repo with a licence verified at source (config/longform-audio-library.json); the credit must go in the description
-BEDS = {"MUSIC_HISTORY_DOC": '"Documentary Background" by Soundrider/Dope, CC BY 3.0, jamendo.com/track/1670561',
-        "MUSIC_MYSTERY": '"The Mystery Of Haunted Avenue" by Daniel Bautista, CC BY 3.0, jamendo.com/track/2126284'}
+# Owner's rule: music comes from the YouTube Audio Library and nowhere else. It has no download API, so the owner
+# puts the tracks in v2/music/<film id>.mp3; a film without its track renders with narration and effects only.
+MUSIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music")
 
 
 def find(role, query, min_dur, max_dur):
@@ -103,8 +103,6 @@ def mean_db(path):
 
 def mix(d, video, out):
     c, fid = cfg(d), os.path.basename(d.rstrip("/"))
-    if fid == "rl" and c.get("music"):
-        sys.exit("Rival Lines has no background music")
     W = json.load(open(os.path.join(out, "words.json")))
     beats = [b["id"] for b in W["beats"]]
     norm = lambda s: re.sub("[^a-z0-9]", "", s.lower())
@@ -122,15 +120,15 @@ def mix(d, video, out):
 
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
     ev = [{"sound": os.path.abspath(video), "bus": "dialog", "at": 0, "label": "narration"}]
-    if c.get("music"):
-        s = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../platform/longform/v2/audio/music", c["music"] + ".mp3"))
+    s = os.path.join(MUSIC, f"{fid}.mp3")
+    if fid != "rl" and os.path.exists(s):
         gain = -36 - mean_db(s)
         # the music is cut to silence before the lines listed in "stops"
         cuts = sorted((at(r) - n, at(r)) for r, n in c.get("stops", []))
         start = 0.0
         for a, b in cuts + [(dur, dur)]:
             if a - start > 0.3:
-                ev.append({"sound": s, "bus": "music", "at": round(start, 2), "src": round(8 + start, 2), "length": round(a - start, 2),
+                ev.append({"sound": s, "bus": "music", "at": round(start, 2), "src": round(start, 2), "length": round(a - start, 2),
                            "gain": round(gain, 1), "fade_in": 0.6 if start == 0 else 0.25, "fade_out": 0.08 if a < dur else 1.0, "label": "music"})
             start = b
     for role, query, ref, *rest in c["cues"]:
@@ -151,9 +149,6 @@ def mix(d, video, out):
     report += run("finish", "--video", video, "--mix", wav, "--cues", cues, "--out", done, "--lufs", "-14", "--tp", "-1")
     open(os.path.join(out, "sound-report.txt"), "w").write(report)
     os.replace(done, video)
-    if c.get("music"):
-        with open(done.rsplit(".", 1)[0] + "-CREDITS.md", "a") as f:
-            f.write(f"\nMusic (paste into the description): {BEDS[c['music']]}\n")
     for f in os.listdir(out):
         if f.endswith(".wav"):
             os.remove(os.path.join(out, f))

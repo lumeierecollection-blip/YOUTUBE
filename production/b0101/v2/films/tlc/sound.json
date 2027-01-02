@@ -1,6 +1,5 @@
 {
  "tempo": 1.08,
- "music": "MUSIC_MYSTERY",
  "stops": [
   [
    "ask:Quote",
@@ -85,7 +84,7 @@
   ],
   [
    "riser",
-   "short tension riser",
+   "riser",
    "brain:least"
   ],
   [
