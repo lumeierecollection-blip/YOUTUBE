@@ -86,6 +86,7 @@ const Statement = ({p, cue, theme}) => {
   return (
     <AbsoluteFill style={{background: theme.bg, justifyContent: 'center', alignItems: 'flex-start', paddingLeft: 220}}>
       {p.kicker ? <div style={{font: `400 40px ${SANS}`, color: theme.dim, letterSpacing: 4, marginBottom: 40, ...rise(show(6))}}>{p.kicker}</div> : null}
+      {(p.pre || []).map((l, i) => <div key={l} style={{font: `500 60px ${SERIF}`, color: theme.cream, marginBottom: 14, ...rise(show(cue(`p${i + 1}`)))}}>{l}</div>)}
       {p.lines.map((l, i) => <div key={i} style={{font: `700 132px ${SERIF}`, color: theme.cream, lineHeight: 1.12, ...rise(show(cue(`l${i + 1}`)))}}>{l}</div>)}
       <div style={{marginTop: 46, paddingTop: 30, borderTop: `5px solid ${theme.red}`, font: `500 58px ${SERIF}`, color: theme.dim, ...rise(show(cue('after')))}}>{p.after}</div>
     </AbsoluteFill>
@@ -195,6 +196,7 @@ const Network = ({p, dur, a, cue, theme, camera}) => {
 
 const Cabinet = ({p, cue, theme}) => {
   const f = useCurrentFrame(), n = cue('nazi');
+  const named = {Papen: cue('papen'), Hugenberg: cue('hugenberg')};
   return (
     <AbsoluteFill style={{background: theme.bg, fontFamily: SANS}}>
       <div style={{position: 'absolute', left: 150, top: 70, font: `700 64px ${SERIF}`, color: theme.cream}}>The first Hitler cabinet, 30 January 1933</div>
@@ -205,6 +207,7 @@ const Cabinet = ({p, cue, theme}) => {
           <div key={name} style={{position: 'absolute', left: 150 + (i % 4) * 410, top: 220 + Math.floor(i / 4) * 230, width: 380, height: 200, ...rise(inP)}}>
             <div style={{position: 'absolute', inset: 0, background: theme.paper, opacity: 1 - hi}} />
             <div style={{position: 'absolute', inset: 0, background: theme.red, opacity: hi}} />
+            {name in named ? <div style={{position: 'absolute', inset: -10, border: `6px solid ${theme.red}`, opacity: interpolate(f, [named[name], named[name] + 14], [0, 1], clamp)}} /> : null}
             <div style={{position: 'relative', padding: '40px 26px', color: hi > 0.5 ? theme.cream : theme.ink}}>
               <div style={{font: `700 42px ${SERIF}`, lineHeight: 1}}>{name}</div>
               <div style={{fontSize: 22, marginTop: 12}}>{role}</div>
@@ -287,10 +290,11 @@ const Timeline = ({p, dur, cue, theme, camera}) => {
   );
 };
 
-const Still = ({p}) => (
+const Still = ({p, cue}) => (
   <AbsoluteFill style={{background: '#000', justifyContent: 'center', alignItems: 'center'}}>
     <div style={{font: `500 190px ${SERIF}`, color: '#F2EADA', opacity: useIn(20, 40)}}>{p.lines[0]}</div>
     <div style={{font: `400 36px ${SANS}`, color: '#F2EADA', opacity: useIn(50, 40)}}>{p.lines[1]}</div>
+    <div style={{font: `400 32px ${SANS}`, color: '#A79C86', marginTop: 90, opacity: interpolate(useCurrentFrame(), [cue('also'), cue('also') + 30], [0, 1], clamp)}}>{p.also}</div>
   </AbsoluteFill>
 );
 
@@ -350,3 +354,13 @@ const Close = ({p, scene, dur, a, theme, camera}) => {
 };
 
 export const components = {Photo, Desk, Statement, Title, Chapter, Votes, Jobs, Ledger, Network, Cabinet, Debate, Decree, Timeline, Still, Ledger2, Close};
+
+const drift = (C) => (props) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: props.theme.bg}}>
+      <AbsoluteFill style={{transform: `scale(${interpolate(f, [0, props.dur], [1, 1.045], clamp)})`}}><C {...props} /></AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+for (const k of ['Statement', 'Jobs', 'Ledger', 'Cabinet', 'Debate', 'Votes', 'Ledger2']) if (components[k]) components[k] = drift(components[k]);

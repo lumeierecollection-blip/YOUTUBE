@@ -83,7 +83,7 @@ def sc(id, ch, comp, narration, claims, obj, props=None, assets=None, trans="cut
     if cam: d["camera"] = cam
     S.append(d)
 def move(purpose, *k):
-    return {"purpose": purpose, "keyframes": [dict(zip(("at","x","y","zoom"), q)) if not isinstance(q[0], str) else dict(zip(("cue","x","y","zoom"), q)) for q in k]}
+    return {"purpose": purpose, "keyframes": [q if isinstance(q, dict) else dict(zip(("at","x","y","zoom"), q)) if not isinstance(q[0], str) else dict(zip(("cue","x","y","zoom"), q)) for q in k]}
 PUSH = lambda why, z0=1.0, z1=1.12, x=960, y=540, x1=None, y1=None: move(why, (0, x, y, z0), (1, x1 or x, y1 or y, z1))
 
 # ---------------------------------------------------------------- COLD OPEN
@@ -101,12 +101,12 @@ This is the story of both.""",[],"Title card and central question.",{"title":"Ho
 sc("s04","1. Defeat","Chapter","""Begin with defeat.""",[],"Chapter card.",{"n":"I","title":"Defeat","years":"1918 to 1923"},[],"dip")
 sc("s05","1. Defeat","Statement","""In November 1918 the German Empire collapsed and a republic was proclaimed. Its founders inherited a lost war. Many Germans had been told that their army was winning,
 and some came to believe a poisonous story: that soldiers had not been beaten at the front but betrayed at home. It was false. It was politically useful.""",["myth"],
- "The myth named and rejected in type.",{"kicker":"NOVEMBER 1918: THE EMPIRE COLLAPSES","lines":["“Betrayed","at home.”"],"after":"The stab-in-the-back story was false."},[],"fade",
- {"l1":"poisonous story","l2":"betrayed at home","after":"It was false"})
+ "The myth named and rejected in type.",{"kicker":"NOVEMBER 1918: THE EMPIRE COLLAPSES","pre":["A republic is proclaimed.","It inherits a lost war."],"lines":["“Betrayed","at home.”"],"after":"The stab-in-the-back story was false."},[],"fade",
+ {"p1":"republic was proclaimed","p2":"inherited a lost war","l1":"poisonous story","l2":"betrayed at home","after":"It was false"})
 sc("s06","1. Defeat","Desk","""The peace signed at Versailles in 1919 took territory, limited the army and made Germany liable for reparations. The treaty did not even name a total.
 That came in 1921: 132 billion gold marks on paper, of which Germany was actually required to pay 50 billion. The headline number was the one people remembered.""",["v-rep"],
  "William Orpen's painting of the signing beside the two figures.",{"heading":"Reparations, London Schedule 1921","rows":[["Headline total","132 bn gold marks"],["Actually to be paid","50 bn gold marks"]],"source":"Wikipedia, World War I reparations"},["versailles"],"push-left",
- {"fig":"That came in"},move("travel from the signing to the sums it led to",(0,960,540,1.05),("That came in",1640,500,1.14),(1,1670,500,1.15)))
+ {"fig":"That came in"},move("travel from the signing to the sums it led to",(0,960,540,1.05),{"cue":"That came in","offset":-0.4,"x":960,"y":540,"zoom":1.07},{"cue":"That came in","offset":1.4,"x":1640,"y":500,"zoom":1.14},(1,1670,500,1.15)))
 sc("s07","1. Defeat","Photo","""In Munich, a small nationalist party found a speaker. Adolf Hitler, born in Austria, had served in the German army in the war. In February 1920 he set out the party's programme in twenty five points.
 It demanded that the treaty be torn up, and that Jews be excluded from citizenship. That hatred was not a later addition. It was there from the beginning.""",["25pt"],
  "Show the young agitator, with the programme's core named.",{"date":"August 1927","note":"Nazi party congress, Nuremberg","side":"Antisemitism was written into the 1920 programme"},["hitler_early"],"fade",cam=PUSH("close in as the programme is described",1.0,1.14))
@@ -116,7 +116,7 @@ Hitler and General Erich Ludendorff tried to seize power by force in Munich. The
 sc("s09","1. Defeat","Desk","""It could have ended there. Instead the court gave him a platform. Convicted of high treason, Hitler received five years and served about nine months.
 In prison he began a book, Mein Kampf. And he drew a lesson: the next attempt on the state would go through the ballot box, and hollow it out from inside.""",["trial"],
  "Putsch participants at Landsberg beside the sentence.",{"heading":"Munich, April 1924","rows":[["Charge","High treason"],["Sentence","5 years"],["Served","about 9 months"]],"source":"Wikipedia, Beer Hall Putsch trial; The Holocaust Explained"},["landsberg"],
- cues={"fig":"received five years"},cam=move("from the defendants to the sentence they received",(0,960,540,1.08),("received five years",1640,500,1.14),(1,1670,500,1.15)))
+ cues={"fig":"received five years"},cam=move("from the defendants to the sentence they received",(0,960,540,1.08),{"cue":"received five years","offset":-0.4,"x":960,"y":540,"zoom":1.07},{"cue":"received five years","offset":1.4,"x":1640,"y":500,"zoom":1.14},(1,1670,500,1.15)))
 
 # ---------------------------------------------------------------- 2 CRISIS
 sc("s10","2. Crisis","Chapter","""For several years, it looked as if the moment had passed.""",[],"Chapter card.",{"n":"II","title":"Crisis","years":"1924 to 1932"},[],"dip")
@@ -148,13 +148,13 @@ In June, a new chancellor, Franz von Papen, lifted the ban, hoping to win Nazi t
  "The paramilitaries.",{"date":"April 1932","note":"An SA column marching in Braunschweig","tag":"PARTY PARAMILITARY"},["sa"],cam=move("track along the column",(0,700,540,1.25),(1,1250,540,1.25)))
 sc("s20","3. The machine","Desk","""In July, Papen used an emergency decree to remove the elected government of Prussia, by far the largest German state. A defender of democracy had been pushed aside by decree, and there was no effective resistance.""",["prussia"],
  "Papen beside the decree.",{"heading":"20 July 1932","rows":[["Removed","Elected government of Prussia"],["Method","Emergency decree, Article 48"],["Installed","Papen as Reich Commissioner"]],"source":"Wikipedia, 1932 Prussian coup d'état"},["papen"],"push-left",
- {"fig":"to remove"},move("from the chancellor to what he did",(0,960,540,1.05),("to remove",1640,500,1.14),(1,1670,500,1.15)))
+ {"fig":"to remove"},move("from the chancellor to what he did",(0,960,540,1.05),{"cue":"to remove","offset":-0.4,"x":960,"y":540,"zoom":1.07},{"cue":"to remove","offset":1.4,"x":1640,"y":500,"zoom":1.14},(1,1670,500,1.15)))
 sc("s21","3. The machine","Votes","""Eleven days later the Nazis took 37.3 percent and 230 seats. They were now by far the largest party. It was the best result they would win in a free national election. It was still not a majority.""",["v32j"],
  "The peak of the free vote.",{"upto":3,"line":True},[],cues={"b2":"took"})
 sc("s22","3. The machine","Desk","""In August, SA men broke into a house in the village of Potempa and killed Konrad Pietrzuch, a Communist miner. A court sentenced them to death. Hitler publicly took the side of the killers.
 The sentences were later commuted. Anyone who wanted to know what his movement meant by justice had been told.""",["potempa"],
  "The crime and the response.",{"heading":"Potempa, August 1932","rows":[["Victim","Konrad Pietrzuch, miner"],["Killers","SA men, sentenced to death"],["Hitler","Publicly backed them"],["Outcome","Sentences commuted"]],"source":"Wikipedia, Potempa murder of 1932"},["sa"],
- cues={"fig":"killed"},cam=move("from the uniformed men to the named victim",(0,960,540,1.1),("killed",1640,500,1.14),(1,1670,500,1.15)))
+ cues={"fig":"killed"},cam=move("from the uniformed men to the named victim",(0,960,540,1.1),{"cue":"killed","offset":-0.4,"x":960,"y":540,"zoom":1.07},{"cue":"killed","offset":1.4,"x":1640,"y":500,"zoom":1.14},(1,1670,500,1.15)))
 
 # ---------------------------------------------------------------- 4 THE DEAL
 sc("s23","4. The deal","Chapter","""Then the tide turned.""",[],"Chapter card.",{"n":"IV","title":"The deal","years":"November 1932 to January 1933"},[],"dip")
@@ -165,12 +165,12 @@ sc("s25","4. The deal","Photo","""Hitler wanted the chancellorship or nothing. H
 sc("s26","4. The deal","Network","""Now the man Schleicher had helped to displace saw a way back. Franz von Papen negotiated with Hitler in private. Helped by the President's son, Oskar,
 he persuaded the old man that a Nazi chancellor could be boxed in by conservative ministers.""",["deal","three"],
  "Who persuaded whom.",{"nodes":{"hind":["Paul von Hindenburg","President (pictured March 1933)","potsdam","88% 30%"],"papen":["Franz von Papen","Former chancellor","papen"],"oskar":["Oskar von Hindenburg","The President's son",None],"hitler":["Adolf Hitler","Party leader (studio pose, 1927)","hitler_1932"]}},["potsdam","papen","hitler_1932"],"fade",
- {"papen":"Franz von Papen","hitler":"with Hitler","oskar":"Helped by","hind":"persuaded the old man"},
+ {"papen":0.02,"hitler":"with Hitler","oskar":"Helped by","hind":"persuaded the old man"},
  move("move from the intermediaries to the man with the signature",(0,960,640,1.0),("persuaded the old man",960,540,1.0),(1,960,520,1.04)))
 sc("s27","4. The deal","Cabinet","""Look at the arithmetic that reassured them. In the new cabinet only three members were Nazis: Hitler himself, Hermann Göring and Wilhelm Frick. Papen was Vice Chancellor.
 The nationalist leader Alfred Hugenberg took the economic ministries. The conservatives believed they had hired a crowd and kept the controls.""",["three","deal"],
  "Twelve seats, three coloured.",{"seats":[["Hitler","Chancellor",1],["Papen","Vice Chancellor",0],["Göring","Without portfolio",1],["Frick","Interior",1],["Neurath","Foreign",0],["Hugenberg","Economy and agriculture",0],["Schwerin von Krosigk","Finance",0],["Gürtner","Justice",0],["Eltz-Rübenach","Post and transport",0],["Blomberg","Defence",0],["Seldte","Labour",0],["Gereke","Employment commissioner",0]],"source":"Wikipedia, Hitler cabinet"},[],"push-up",
- {"nazi":"only three"})
+ {"nazi":"only three","papen":"Papen was Vice","hugenberg":"Alfred Hugenberg"})
 sc("s28","4. The deal","Debate","""Was this inevitable? Historians disagree about how much weight to put on deep causes. Some stress a weak democratic culture, the slump and the army's hostility to the republic.
 Others, such as Henry Ashby Turner, argue that in January 1933 the outcome turned on a handful of people, and that it could have gone differently.
 Both can be true. Conditions made it possible. People made it happen.""",["turner","structural"],
@@ -208,7 +208,7 @@ sc("s37","5. Dictatorship","Photo","""On the second of August, Hindenburg died. 
 # ---------------------------------------------------------------- CONSEQUENCE
 sc("s38","What it led to","Still","""What followed was persecution, war across Europe, and genocide. By 1945 the Nazis and their collaborators had murdered six million Jewish men, women and children.
 They murdered Roma, Soviet prisoners of war, Poles, disabled people and many others.""",["shoah"],
- "Black. Type only. No music swell.",{"lines":["6,000,000","Jewish men, women and children murdered"]},[],"dip")
+ "Black. Type only. No music swell.",{"lines":["6,000,000","Jewish men, women and children murdered"],"also":"Also murdered: Roma, Soviet prisoners of war, Poles, disabled people and many others."},[],"dip",{"also":"They murdered Roma"})
 sc("s39","What it led to","Ledger2","""So how did it happen? A lost war and a story about betrayal. Economic ruin. Parties that could not govern together. Emergency rule that became normal.
 Violence that courts and ministers tolerated. Conservatives who thought they were the clever ones. And at the decisive moments, a signature, a vote, a silence.""",[],
  "The whole mechanism, assembled from the film.",{"items":[["Defeat","and a myth of betrayal","a"],["Slump","and mass unemployment","b"],["Deadlock","no working majority","c"],["Decree rule","made normal","d"],["Violence","tolerated","e"],["Elites","who thought they could steer him","f"]]},[],"fade",

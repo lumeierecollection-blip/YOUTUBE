@@ -192,6 +192,10 @@
    "visual_objective": "The myth named and rejected in type.",
    "props": {
     "kicker": "NOVEMBER 1918: THE EMPIRE COLLAPSES",
+    "pre": [
+     "A republic is proclaimed.",
+     "It inherits a lost war."
+    ],
     "lines": [
      "“Betrayed",
      "at home.”"
@@ -200,6 +204,8 @@
    },
    "assets": [],
    "cues": {
+    "p1": "republic was proclaimed",
+    "p2": "inherited a lost war",
     "l1": "poisonous story",
     "l2": "betrayed at home",
     "after": "It was false"
@@ -257,6 +263,14 @@
      },
      {
       "cue": "That came in",
+      "offset": -0.4,
+      "x": 960,
+      "y": 540,
+      "zoom": 1.07
+     },
+     {
+      "cue": "That came in",
+      "offset": 1.4,
       "x": 1640,
       "y": 500,
       "zoom": 1.14
@@ -413,6 +427,14 @@
      },
      {
       "cue": "received five years",
+      "offset": -0.4,
+      "x": 960,
+      "y": 540,
+      "zoom": 1.07
+     },
+     {
+      "cue": "received five years",
+      "offset": 1.4,
       "x": 1640,
       "y": 500,
       "zoom": 1.14
@@ -824,6 +846,14 @@
      },
      {
       "cue": "to remove",
+      "offset": -0.4,
+      "x": 960,
+      "y": 540,
+      "zoom": 1.07
+     },
+     {
+      "cue": "to remove",
+      "offset": 1.4,
       "x": 1640,
       "y": 500,
       "zoom": 1.14
@@ -923,6 +953,14 @@
      },
      {
       "cue": "killed",
+      "offset": -0.4,
+      "x": 960,
+      "y": 540,
+      "zoom": 1.07
+     },
+     {
+      "cue": "killed",
+      "offset": 1.4,
       "x": 1640,
       "y": 500,
       "zoom": 1.14
@@ -1079,7 +1117,7 @@
     "hitler_1932"
    ],
    "cues": {
-    "papen": "Franz von Papen",
+    "papen": 0.02,
     "hitler": "with Hitler",
     "oskar": "Helped by",
     "hind": "persuaded the old man"
@@ -1192,7 +1230,9 @@
    },
    "assets": [],
    "cues": {
-    "nazi": "only three"
+    "nazi": "only three",
+    "papen": "Papen was Vice",
+    "hugenberg": "Alfred Hugenberg"
    },
    "transition": {
     "type": "push-up"
@@ -1708,10 +1748,13 @@
     "lines": [
      "6,000,000",
      "Jewish men, women and children murdered"
-    ]
+    ],
+    "also": "Also murdered: Roma, Soviet prisoners of war, Poles, disabled people and many others."
    },
    "assets": [],
-   "cues": {},
+   "cues": {
+    "also": "They murdered Roma"
+   },
    "transition": {
     "type": "dip"
    },

@@ -26,7 +26,8 @@ export function buildTimeline(key) {
       return Math.round(spoken[i].at * fps);
     };
     const cueFrames = Object.fromEntries(Object.entries(s.cues || {}).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v * frames) : find(v)]));
-    const keyframes = (s.camera?.keyframes || []).map((k) => (k.cue ? {...k, at: find(k.cue) / frames} : k));
+    // offset (seconds) shifts a cue-anchored keyframe, e.g. to hold a framing until just before a phrase
+    const keyframes = (s.camera?.keyframes || []).map((k) => (k.cue ? {...k, at: Math.min(1, Math.max(0, (find(k.cue) + (k.offset || 0) * fps) / frames))} : k));
     const transitionFrames = Math.round((s.transition?.type && s.transition.type !== 'cut' ? s.transition.seconds ?? 0.6 : 0) * fps);
     const r = {...s, from, frames, transitionFrames, cueFrames, camera: {...s.camera, keyframes}};
     from += frames;

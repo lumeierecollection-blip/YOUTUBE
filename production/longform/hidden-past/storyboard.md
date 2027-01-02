@@ -52,7 +52,7 @@ Storyboard generated from episode.json. Times are ESTIMATED (no narration yet). 
 - Assets: typeset graphic only
 - Camera: locked; movement is inside the graphic
 - Transition: fade
-- Graphics: {"kicker":"NOVEMBER 1918: THE EMPIRE COLLAPSES","lines":["“Betrayed","at home.”"],"after":"The stab-in-the-back story was false."}
+- Graphics: {"kicker":"NOVEMBER 1918: THE EMPIRE COLLAPSES","pre":["A republic is proclaimed.","It inherits a lost war."],"lines":["“Betrayed","at home.”"],"after":"The stab-in-the-back story was false."}
 - Sound: narration and music bed
 - Sources: ww1-myth
 
@@ -60,7 +60,7 @@ Storyboard generated from episode.json. Times are ESTIMATED (no narration yet). 
 - Narration: The peace signed at Versailles in 1919 took territory, limited the army and made Germany liable for reparations. The treaty did not even name a total. That came in 1921: 132 billion gold marks on paper, of which Germany was actually required to pay 50 billion. The headline number was the one people remembered.
 - Visual objective: William Orpen's painting of the signing beside the two figures.
 - Assets: versailles
-- Camera: travel from the signing to the sums it led to. (960,540) x1.05 to (1640,500) x1.14 to (1670,500) x1.15
+- Camera: travel from the signing to the sums it led to. (960,540) x1.05 to (960,540) x1.07 to (1640,500) x1.14 to (1670,500) x1.15
 - Transition: push-left
 - Graphics: {"heading":"Reparations, London Schedule 1921","rows":[["Headline total","132 bn gold marks"],["Actually to be paid","50 bn gold marks"]],"source":"Wikipedia, World War I reparations"}
 - Sound: sfx-paper
@@ -90,7 +90,7 @@ Storyboard generated from episode.json. Times are ESTIMATED (no narration yet). 
 - Narration: It could have ended there. Instead the court gave him a platform. Convicted of high treason, Hitler received five years and served about nine months. In prison he began a book, Mein Kampf. And he drew a lesson: the next attempt on the state would go through the ballot box, and hollow it out from inside.
 - Visual objective: Putsch participants at Landsberg beside the sentence.
 - Assets: landsberg
-- Camera: from the defendants to the sentence they received. (960,540) x1.08 to (1640,500) x1.14 to (1670,500) x1.15
+- Camera: from the defendants to the sentence they received. (960,540) x1.08 to (960,540) x1.07 to (1640,500) x1.14 to (1670,500) x1.15
 - Transition: cut
 - Graphics: {"heading":"Munich, April 1924","rows":[["Charge","High treason"],["Sentence","5 years"],["Served","about 9 months"]],"source":"Wikipedia, Beer Hall Putsch trial; The Holocaust Explained"}
 - Sound: sfx-paper
@@ -204,7 +204,7 @@ Storyboard generated from episode.json. Times are ESTIMATED (no narration yet). 
 - Narration: In July, Papen used an emergency decree to remove the elected government of Prussia, by far the largest German state. A defender of democracy had been pushed aside by decree, and there was no effective resistance.
 - Visual objective: Papen beside the decree.
 - Assets: papen
-- Camera: from the chancellor to what he did. (960,540) x1.05 to (1640,500) x1.14 to (1670,500) x1.15
+- Camera: from the chancellor to what he did. (960,540) x1.05 to (960,540) x1.07 to (1640,500) x1.14 to (1670,500) x1.15
 - Transition: push-left
 - Graphics: {"heading":"20 July 1932","rows":[["Removed","Elected government of Prussia"],["Method","Emergency decree, Article 48"],["Installed","Papen as Reich Commissioner"]],"source":"Wikipedia, 1932 Prussian coup d'état"}
 - Sound: sfx-paper
@@ -224,7 +224,7 @@ Storyboard generated from episode.json. Times are ESTIMATED (no narration yet). 
 - Narration: In August, SA men broke into a house in the village of Potempa and killed Konrad Pietrzuch, a Communist miner. A court sentenced them to death. Hitler publicly took the side of the killers. The sentences were later commuted. Anyone who wanted to know what his movement meant by justice had been told.
 - Visual objective: The crime and the response.
 - Assets: sa
-- Camera: from the uniformed men to the named victim. (960,540) x1.1 to (1640,500) x1.14 to (1670,500) x1.15
+- Camera: from the uniformed men to the named victim. (960,540) x1.1 to (960,540) x1.07 to (1640,500) x1.14 to (1670,500) x1.15
 - Transition: cut
 - Graphics: {"heading":"Potempa, August 1932","rows":[["Victim","Konrad Pietrzuch, miner"],["Killers","SA men, sentenced to death"],["Hitler","Publicly backed them"],["Outcome","Sentences commuted"]],"source":"Wikipedia, Potempa murder of 1932"}
 - Sound: sfx-paper
@@ -402,7 +402,7 @@ Storyboard generated from episode.json. Times are ESTIMATED (no narration yet). 
 - Assets: typeset graphic only
 - Camera: locked; movement is inside the graphic
 - Transition: dip
-- Graphics: {"lines":["6,000,000","Jewish men, women and children murdered"]}
+- Graphics: {"lines":["6,000,000","Jewish men, women and children murdered"],"also":"Also murdered: Roma, Soviet prisoners of war, Poles, disabled people and many others."}
 - Sound: narration and music bed
 - Sources: u-dachau, u-rise
 
