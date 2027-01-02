@@ -1,1 +1,1 @@
-render hp 5
+render hp 6

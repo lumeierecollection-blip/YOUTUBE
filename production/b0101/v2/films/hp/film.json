@@ -296,53 +296,15 @@
      "w": 72,
      "d": 1.0,
      "in": "s6:30"
-    }
-   ]
-  },
-  {
-   "from": "s6:By",
-   "bg": {
-    "type": "field",
-    "color": "#3d4a52",
-    "dots": "tr"
-   },
-   "source": "Source: en.wikipedia.org/wiki/Hiroo_Onoda · public-domain photographs",
-   "layers": [
-    {
-     "type": "doc",
-     "x": 8,
-     "y": 8,
-     "w": 56,
-     "kicker": "FEBRUARY 1952",
-     "title": "Family letters",
-     "lines": [
-      "and photographs,",
-      "dropped from the air."
-     ],
-     "size": 58,
-     "d": 0.8,
-     "rot": -4,
-     "in": "s6:some"
     },
     {
-     "type": "print",
-     "img": "brothers",
-     "x": 42,
-     "y": 30,
-     "w": 52,
-     "caption": "A family photograph from 1944",
-     "rot": 5,
-     "in": "s6:accounts"
-    },
-    {
-     "type": "head",
-     "text": "HE STAYED",
-     "y": 60,
-     "size": 130,
-     "bg": "#F2C230",
-     "color": "#141414",
-     "d": 1.2,
-     "in": "s6:died"
+     "type": "cutout",
+     "img": "onoda",
+     "x": 78,
+     "y": 101,
+     "h": 30,
+     "d": 1.3,
+     "enter": "right"
     }
    ]
   },
@@ -376,17 +338,17 @@
       {
        "year": "1950",
        "label": "Akatsu surrenders",
-       "in": "s8:surrendered"
+       "in": "s8:quit"
       },
       {
        "year": "1954",
        "label": "Shimada is killed",
-       "in": "s8:2"
+       "in": "s8:stop"
       },
       {
        "year": "1972",
        "label": "Kozuka is killed",
-       "in": "s8:killed"
+       "in": "s8:2"
       },
       {
        "year": "ALONE",
@@ -404,7 +366,7 @@
      "w": 34,
      "caption": "Kozuka",
      "rot": 4,
-     "in": "s8:2"
+     "in": "s8:surrendered"
     }
    ]
   },
