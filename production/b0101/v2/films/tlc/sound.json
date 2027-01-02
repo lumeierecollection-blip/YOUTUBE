@@ -1,111 +1,27 @@
 {
  "tempo": 1.08,
- "stops": [
-  [
-   "ask:Quote",
-   0.55
-  ]
- ],
+ "stops": [["ask:Quote", 0.55]],
  "cues": [
-  [
-   "typing",
-   "keyboard typing",
-   "hook",
-   {
-    "len": 2.2,
-    "min": 3
-   }
-  ],
-  [
-   "impact",
-   "deep cinematic impact",
-   "hook:quoting",
-   {
-    "db": -2
-   }
-  ],
-  [
-   "whoosh",
-   "soft air whoosh",
-   "split"
-  ],
-  [
-   "tick",
-   "clock tick single",
-   "split:three"
-  ],
-  [
-   "pop",
-   "soft interface pop",
-   "three:ChatGPT"
-  ],
-  [
-   "pop",
-   "soft interface pop",
-   "three:search"
-  ],
-  [
-   "pop",
-   "soft interface pop",
-   "three:nothing"
-  ],
-  [
-   "impact",
-   "deep cinematic impact",
-   "ask:Quote"
-  ],
-  [
-   "tick",
-   "clock tick single",
-   "result:Fifteen"
-  ],
-  [
-   "tick",
-   "clock tick single",
-   "result:Fifteen+0.4"
-  ],
-  [
-   "tick",
-   "clock tick single",
-   "result:Fifteen+0.8"
-  ],
-  [
-   "pop",
-   "soft interface pop",
-   "result:other"
-  ],
-  [
-   "pop",
-   "electric pulse zap short",
-   "brain:brain",
-   {
-    "db": -3
-   }
-  ],
-  [
-   "riser",
-   "riser",
-   "brain:least"
-  ],
-  [
-   "impact",
-   "deep cinematic impact",
-   "limit:cant"
-  ],
-  [
-   "tick",
-   "clock tick single",
-   "limit:small"
-  ],
-  [
-   "tick",
-   "clock tick single",
-   "limit:unreviewed"
-  ],
-  [
-   "whoosh",
-   "soft air whoosh",
-   "test:Close"
-  ]
+  ["typing", "keyboard typing", "hook", {"len": 1.8, "min": 3}],
+  ["pop", "book put down on table", "hook:quoting"],
+  ["impact", "deep cinematic impact", "hook:quoting+0.35", {"db": -3}],
+  ["whoosh", "soft air whoosh", "split"],
+  ["tick", "clock tick single", "split:three"],
+  ["whoosh", "soft air whoosh", "three:ChatGPT-0.1", {"db": -4}],
+  ["whoosh", "soft air whoosh", "three:search-0.1", {"db": -4}],
+  ["whoosh", "soft air whoosh", "three:nothing-0.1", {"db": -4}],
+  ["texture", "paper page handling", "ask", {"len": 1.0}],
+  ["impact", "deep cinematic impact", "ask:Quote"],
+  ["tick", "clock tick single", "result:Fifteen"],
+  ["tick", "clock tick single", "result:Fifteen+0.35"],
+  ["tick", "clock tick single", "result:Fifteen+0.7"],
+  ["tick", "clock tick single", "result:Fifteen+1.05"],
+  ["pop", "soft interface pop", "result:other"],
+  ["pop", "electric pulse zap short", "brain:brain", {"db": -4}],
+  ["riser", "riser", "brain:least"],
+  ["impact", "deep cinematic impact", "limit:cant", {"db": -3}],
+  ["tick", "clock tick single", "limit:small"],
+  ["texture", "paper page handling", "limit:unreviewed", {"len": 0.9}],
+  ["pop", "book put down on table", "test:Close+0.3"]
  ]
 }
