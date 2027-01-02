@@ -44,14 +44,14 @@ async function build(){
   card=board(paper(1000,760,(x,w,h)=>{x.fillStyle=PAPER;x.fillRect(0,0,w,h);x.fillStyle=INK;x.fillRect(90,250,w-180,230);x.fillStyle=PAPER;x.font='92px AB';x.textAlign='center';x.textBaseline='middle';x.fillText('IMAGES SHOWN',w/2,366);x.fillStyle=INK;x.font='46px PM';x.fillText('in the scanner',w/2,590)}),4.4,{lift:.9});card.position.z=-7;scene.add(card);
   two=[['WATCHING','BRAIN'],['BRAIN','WATCHING']].map(([a,b],i)=>{const g=board(paper(700,1000,(x,w,h)=>arrowCard(x,w,h,a,b)),2.25,{lift:.9});g.position.set(i?1.27:-1.27,0,-8);g.rotation.y=i?-.13:.13;scene.add(g);return g});
   window.ready=true;}
-async function setFilm(t){const f=Math.floor(((t>=L[13]-.1?t-DUR:t)*18+C.film.count*40))%C.film.count;let im=filmImg.get(f);
+async function setFilm(t){const u=t>=L[13]-.1?t-DUR:t,n=C.film.count,f=Math.round(n*(.5+.13*Math.sin(u*1.6)));let im=filmImg.get(f);
   if(!im){im=await img(`/a/film/${String(f+1).padStart(4,'0')}.jpg`);filmImg.set(f,im);if(filmImg.size>12)filmImg.delete(filmImg.keys().next().value)}filmTex.image=im;filmTex.needsUpdate=true;}
 const between=(t,a,b)=>t>=a&&t<b;
 function pose(t){
   screen.visible=t<L[1]+.25||t>=L[13]-.1;
   const showMen=between(t,L[1],L[3]+.3)||between(t,L[9]-.1,L[11]);
   men.forEach((g,i)=>{const a=g.a,k=t<L[3]+.3?eo(seg(t,L[1]+a.d,L[1]+a.d+.9)):1;g.visible=showMen&&(t>L[3]||t>L[1]+a.d);g.position.set(lerp(a.from,a.x,k),k<1?Math.abs(Math.sin(t*9+a.p))*.07:0,a.z);g.rotation.z=Math.sin(t*2+a.p)*.012;
-    const s=tags[i],ks=back(seg(t,L[2]+(i%8)*.05+Math.floor(i/8)*.07,L[2]+(i%8)*.05+Math.floor(i/8)*.07+.3));s.visible=between(t,L[2],L[3]+.3)&&ks>0;s.scale.set(.42*ks,.23*ks,1)});
+    const s=tags[i],ks=back(seg(t,L[2]+(i%8)*.05+Math.floor(i/8)*.07,L[2]+(i%8)*.05+Math.floor(i/8)*.07+.3));s.visible=between(t,L[2],L[3]+.3)&&ks>0&&(i%8+Math.floor(i/8))%3===0;s.scale.set(.42*ks,.23*ks,1)});
   const b1=between(t,L[3]+.3,L[5]),b2=between(t,L[6],L[7]);brain.visible=b1||b2;
   if(brain.visible){const k1=b1?seg(t,L[4]-.1,L[4]+.5):1,k2=b2?seg(t,L[6]+.2,L[6]+.7):0,dim=b2?eio(seg(t,L[6]+1,L[6]+2)):0;brainT.redraw((x,w,h)=>drawBrain(x,w,h,k1,k2,dim));brain.position.y=(back(seg(t,b1?L[3]+.3:L[6],(b1?L[3]+.3:L[6])+.35),1.1)-1)*3}
   card.visible=between(t,L[5],L[6]);if(card.visible)card.position.y=(back(seg(t,L[5],L[5]+.35),1.2)-1)*5;
