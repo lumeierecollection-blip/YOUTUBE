@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Runner: fetch every photograph a film names from Wikimedia Commons (licence read and recorded), cut backgrounds with
+rembg where asked. usage: assets.py films/<id>/film.json OUTDIR"""
+import io, json, pathlib, re, sys, time, requests
+from PIL import Image
+F = json.load(open(sys.argv[1])); O = pathlib.Path(sys.argv[2]); O.mkdir(parents=True, exist_ok=True)
+S = requests.Session(); S.headers["User-Agent"] = "documentary-asset-fetch/1.0"
+def get(u, **p):
+    for i in range(7):
+        r = S.get(u, params=p or None, timeout=90)
+        if r.status_code == 200: return r
+        time.sleep(6 * (i + 1))
+    raise SystemExit(f"{u} {r.status_code}")
+prov = {}
+for name, c in F["images"].items():
+    p = next(iter(get("https://commons.wikimedia.org/w/api.php", action="query", prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=1600, format="json", titles=c["file"]).json()["query"]["pages"].values()))
+    i = p["imageinfo"][0]; m = i.get("extmetadata", {}); g = lambda k: re.sub("<[^>]+>", "", m.get(k, {}).get("value") or "").strip()[:160]
+    lic = g("LicenseShortName")
+    if not re.match(r"(public domain|pd|cc0|cc by(-sa)? ?[\d.]*|no restrictions|attribution)", lic, re.I): raise SystemExit(f"{name}: licence not free: {lic!r}")
+    im = Image.open(io.BytesIO(get(i.get("thumburl") or i["url"]).content))
+    if c.get("crop"):
+        x0, y0, x1, y1 = c["crop"]; im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
+    if c.get("cut"):
+        from rembg import remove
+        im = remove(im.convert("RGBA")); im = im.crop(im.getbbox()); im.thumbnail((1400, 1600)); im.save(O / f"{name}.png")
+    else:
+        im = im.convert("RGB"); im.thumbnail((1600, 1600)); im.save(O / f"{name}.jpg", quality=92)
+    prov[name] = dict(file=p["title"], licence=lic, artist=g("Artist"), source=i["descriptionurl"], cut=bool(c.get("cut")))
+    time.sleep(3)
+(O / "provenance.json").write_text(json.dumps(prov, indent=1, ensure_ascii=False)); print("assets ok", list(prov))
