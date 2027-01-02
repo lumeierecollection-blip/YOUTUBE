@@ -60,6 +60,12 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q pillow numpy "rembg[cpu]==2.0.67" faster-whisper "av==15.1.0"
       - run: python production/b0101/the-last-clause/build.py assets - built
       - run: npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@23 three@0.170.0 >/dev/null
+      - name: Anima brain figure (pinned Anima kit, cloned on the runner)
+        run: |
+          git clone -q https://github.com/Garinmckayl/anima /tmp/anima && git -C /tmp/anima checkout -q 688e6b6
+          A=production/b0101/the-last-clause/anima
+          node $A/build-page.mjs --anima /tmp/anima --out bun
+          CHROME=$(which google-chrome) node $A/make-brain.mjs bun/bundle.mjs built
       - env: { STAGE: "${{ needs.cfg.outputs.stage }}" }
         run: |
           export CHROME=$(which google-chrome); E=production/b0101/the-last-clause/engine; mkdir -p out
