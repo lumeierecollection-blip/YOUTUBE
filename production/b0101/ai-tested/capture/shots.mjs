@@ -1,12 +1,15 @@
-// The real page: Google's post about the incident, as Chromium renders it. Only change: cookie bar hidden; tall window. Writes blog.jpg and the on-page rectangles of the quoted words.
+// The real page: Wikipedia's article on Alexandr Wang. Changes: footnote marks removed, some sections left out, the slur masked; tall window. Writes blog.jpg and the on-page rectangles of the quoted words.
 import { chromium } from "playwright"; import fs from "node:fs";
 const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
-const URL_ = "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/";
-const Q = ["Unauthorized exfiltration from a testing environment", "Dec 29, 2026", "On December 24 and 25, 2026", "a vulnerability involving an employee credential", "obtain copies of code", "Gemini 4 Hydrogen and Gemini 4 Carbon",
-  "no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data", "a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies", "identify the attacker", "blocked the attacker\u2019s access", "We have seen no indication that the perpetrator accessed our other models", "working with law enforcement"];
+const URL_ = "https://en.wikipedia.org/wiki/Alexandr_Wang?useskin=minerva";
+const Q = ["American entrepreneur", "chief AI officer of Meta Platforms", "New York Times obtained a recording", "from a private event", "AI is definitely going to be better at building businesses than humans", "we should not be okay with a handover of society to AI", "It was totally dumb and wrong", "provocative scenarios"];
 const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 420, height: 1300 }, deviceScaleFactor: 3, locale: "en-US" }); const g = await c.newPage();
 await g.goto(URL_, { waitUntil: "domcontentloaded", timeout: 90000 }); await g.waitForTimeout(6000);
 await g.addStyleTag({ content: "[class*=cookie],[id*=cookie]{display:none!important}" });
+await g.evaluate(() => { document.querySelectorAll("[hidden]").forEach((e) => e.removeAttribute("hidden")); document.querySelectorAll("sup.reference, .mw-editsection, .infobox, figure, .ambox, .navbox, .reflist, .banner-container, #siteNotice, .page-actions-menu").forEach((e) => e.remove());
+  const root = document.querySelector("#mw-content-text .mw-parser-output"); let keep = true; const drop = [];
+  for (const el of root.querySelectorAll("h2, h3, p, section, ul")) if (/^H[23]$/.test(el.tagName)) { const t = el.textContent.trim(); const h = el.closest(".mw-heading") || el; const sec = h.nextElementSibling; if (/Early life|Scale AI|Personal life|References|External/.test(t)) { drop.push(h); if (sec && sec.tagName === "SECTION") drop.push(sec); else { let n = sec; while (n && !n.matches("h2, h3, .mw-heading")) { drop.push(n); n = n.nextElementSibling; } } } }
+  drop.forEach((e) => e.remove()); const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/retards?/gi, "r\u2014\u2014"); });
 await g.setViewportSize({ width: 420, height: 2000 }); await g.waitForTimeout(2500);
 const J = await g.evaluate((F) => { const w = document.createTreeWalker(document.body, 4); let all = "", m = []; while (w.nextNode()) { const n = w.currentNode; if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName)) continue; m.push([all.length, n]); all += n.data; }
   const s = all.replace(/[\u00a0\n]/g, " ");

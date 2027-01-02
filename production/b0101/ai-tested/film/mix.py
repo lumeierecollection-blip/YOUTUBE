@@ -14,7 +14,7 @@ db = lambda x: 10 ** (x / 20); rms = lambda x: np.sqrt(np.mean(x ** 2))
 act = v[np.abs(v) > .01]; v *= db(-19) / rms(act)
 m = rd(A / "cipher-excerpt.mp3")[:n]; m = np.pad(m, (0, n - len(m)))
 lev = np.sqrt(ma(m ** 2, SR)) + 1e-5
-goal = np.interp(t, [0, 3, 9, C["t4"], C["t5"], C["t7"], T - 2, T], [-35, -34, -32, -29, -31, -28, -30, -34]); m *= db(goal) / np.median(lev) * (np.median(lev) / lev) ** .75  # follows the wanted arc, keeps most of its own movement
+goal = np.interp(t, [0, 3, 9, C["tape"] + 4, C["strange"], C["turn"], T - 2, T], [-35, -34, -32, -29, -31, -28, -30, -34]); m *= db(goal) / np.median(lev) * (np.median(lev) / lev) ** .75  # follows the wanted arc, keeps most of its own movement
 env = np.sqrt(ma(v ** 2, SR // 8)); m *= 1 - .38 * np.clip(env / db(-24), 0, 1)
 m *= np.clip(t / .25, 0, 1) * np.clip((T - t) / .25, 0, 1)
 s = np.zeros(n); log = []
@@ -22,12 +22,11 @@ def put(name, at, peak, ss=0, d=None, rate=1.0, fade=.03):
     y = rd(A / name, ss, d, rate); th = np.abs(y).max() * .06; i0 = int(np.argmax(np.abs(y) > th)); y = y[i0:]; y *= db(peak) / np.abs(y).max(); f = min(len(y), int(fade * SR)); y[-f:] *= np.linspace(1, 0, f)
     i = int(at * SR); y = y[:max(0, n - i)]; s[i:i + len(y)] += y; log.append({"t": round(at, 2), "file": name, "peak_db": peak})
 WH, PA, IM, CL = "351256_2247456.mp3", "344433_3278936.mp3", "430978_8698658.mp3", "347544_5662401.mp3"
-put(IM, C["walked"], -10, d=1.6, fade=.8)
-for c in ("t2", "t3", "t4", "t4b", "t5", "t7", "t7b"): put(WH, C[c] - .3, -21, d=1.1, fade=.5)       # the camera moves down the page
-for c in ("dec", "weak"): put("click_001.wav", C[c], -15)
-for k in ("hyd", "carb"): put(PA, C[k] - .25, -14, d=.6, fade=.2); put("pluck_001.wav", C[k], -15)
-for c in ("t6", "t8"): put(PA, C[c] - .1, -15, d=.5, fade=.2)
-put("confirmation_001.wav", C["breach"] - .2, -17); put(IM, C["said"] - .2, -11, d=1.2, fade=.6)
+put(IM, C["stupid"], -10, d=1.6, fade=.8)
+for at in C["moves"]: put(WH, at - .3, -21, d=1.1, fade=.5)       # the camera moves down the page
+for c in ("tape", "sorry"): put("click_001.wav", C[c], -15)
+put(PA, C["strange"] - .25, -14, d=.6, fade=.2); put("pluck_001.wav", C["strange"], -15)
+put(PA, C["turn"] - .1, -15, d=.5, fade=.2); put(IM, C["you"] - .2, -11, d=1.2, fade=.6)
 x = v + m + s; pk = np.abs(x).max(); x = np.tanh(x / .9) * .9 if pk > .9 else x
 (hf / "stems/mix.f32").write_bytes(x.astype(np.float32).tobytes()); raw = ["-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", str(hf / "stems/mix.f32")]
 e = subprocess.run(["ffmpeg", "-hide_banner", *raw, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; j = json.loads(re.findall(r"\{[^{}]*input_i[^{}]*\}", e)[-1])

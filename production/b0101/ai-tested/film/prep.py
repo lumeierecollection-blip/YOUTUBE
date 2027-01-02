@@ -6,10 +6,10 @@ SR, KEEP, LEAD, TAIL = 48000, 0.34, 0.10, 0.55
 vw, wj, shots, out = sys.argv[1], json.load(open(sys.argv[2])), pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4])
 HERE = pathlib.Path(__file__).resolve().parent; A = HERE.parent
 for d in ("assets", "fonts", "stems"): (out / d).mkdir(parents=True, exist_ok=True)
-SAY = [("b1", "Someone broke into Google| at Christmas| and walked off| with Gemini code."), ("b2", "Google says it happened| on December 24th| and 25th."),
-       ("b3", "The way in was a weakness| involving an| employee credential."), ("b4", "The attacker copied code| from two models:| Gemini 4 Hydrogen| and Gemini 4 Carbon."),
-       ("b4b", "Google says| it blocked the attacker,| and has seen no sign| they reached| its other models,| including unreleased ones."), ("b5", "Google says there is no sign| customer data| or training data| was touched."), ("b6", "Anthropic says| it was targeted too,| but was not breached."),
-       ("b7", "Google says it has seen| repeated attempts| to take AI model code,| from Google and from| other AI companies."), ("b7b", "It is working with| law enforcement| to identify the attacker."), ("b8", "And who did it?| Google has not said.")]
+SAY = [("b1", "Before you trust AI,| hear what Meta's| AI chief| called you."), ("b2", "Stupid.| And then| he used a slur."), ("b3", "His name is| Alexandr Wang,| and it was recorded."),
+       ("b4", "The New York Times| got audio| from a private event."), ("b5", "He was talking with| startup founders| last summer."), ("b6", "He said AI will| definitely build| businesses better| than humans."),
+       ("b7", "Here is| the strange part."), ("b8", "In November,| the same man| published a warning."), ("b9", "We should not be okay| with a handover| of society to AI."),
+       ("b10", "Weeks later,| the recording came out."), ("b11", "He apologised.| It was totally| dumb and wrong,| he wrote."), ("b12", "He says| he was asked to explore| provocative scenarios."), ("b13", "So what does he| really think| of you?")]
 k = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 toks = [(b, t) for b, s in SAY for t in s.split()]; brk = [t.endswith("|") for _, t in toks]; toks = [(b, t.rstrip("|")) for b, t in toks]
 sm = difflib.SequenceMatcher(None, [k(t) for _, t in toks], [k(w["text"]) for w in wj], autojunk=False); T = [None] * len(toks); hit = 0
@@ -52,7 +52,7 @@ for p in (A / "img").glob("*.jpg"): shutil.copy(p, out / "assets" / p.name)
 shutil.copy(A / "vendor/gsap-3.15.0.min.js", out / "assets/gsap.min.js")
 for p in (A / "vendor/fonts").glob("*.woff2"): shutil.copy(p, out / "fonts" / p.name)
 JS = (HERE / "film.js").read_text(); P = json.load(open(A / "img/provenance.json"))
-for key, tok in (("pichai", "%PICHAI%"), ("amodei", "%AMODEI%")):
+for key, tok in (("wang", "%WANG%"),):
     assert P[key]["licence"], key
     JS = JS.replace(tok, f"Photo: {P[key]['artist'][:40]} · {P[key]['licence']}".replace('"', "'").replace("`", "'"))
 (out / "index.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
