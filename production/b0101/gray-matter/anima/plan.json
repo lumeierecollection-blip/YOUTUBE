@@ -1,0 +1,416 @@
+{
+ "production_id": "B0101-GM2",
+ "slug": "name-your-fear",
+ "script": "script.json",
+ "status": {
+  "chip": "EMERGING",
+  "source": "en.wikipedia.org/wiki/Affect_labeling"
+ },
+ "scenes": [
+  {
+   "sentences": [
+    "s1"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Name your fear?",
+   "fig": "Fig 1",
+   "cardTitle": "What your body does",
+   "readout": "",
+   "figure": {
+    "name": "study",
+    "view": "spider",
+    "word": {
+     "ramp": [
+      "@p0.15",
+      "@p0.35"
+     ]
+    },
+    "trace": {
+     "ramp": [
+      "@u0",
+      "@p0.95"
+     ]
+    }
+   },
+   "labels": [],
+   "hint": "DRAWING OF THE DIRECTION, NOT DATA"
+  },
+  {
+   "sentences": [
+    "s2"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "You'd expect worse",
+   "fig": "Fig 2",
+   "cardTitle": "The prediction",
+   "readout": "People predict more distress",
+   "figure": {
+    "name": "study",
+    "view": "spider",
+    "word": 1,
+    "say": "“Worse?”",
+    "size": 1.25
+   },
+   "labels": [],
+   "hint": "SCHEMATIC · NOT TO SCALE"
+  },
+  {
+   "sentences": [
+    "s3"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "The tarantula test",
+   "fig": "Fig 3",
+   "cardTitle": "Spider-fearful volunteers",
+   "readout": "Two days, one tarantula",
+   "figure": {
+    "name": "study",
+    "view": "spider",
+    "size": 0.75
+   },
+   "labels": [],
+   "hint": "SCHEMATIC · NOT TO SCALE"
+  },
+  {
+   "sentences": [
+    "s4"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Say what you feel",
+   "fig": "Fig 4",
+   "cardTitle": "While facing it",
+   "readout": "One group put it in words",
+   "figure": {
+    "name": "study",
+    "view": "spider",
+    "size": 0.9,
+    "word": {
+     "ramp": [
+      "@p0.2",
+      "@p0.5"
+     ]
+    }
+   },
+   "labels": [],
+   "hint": "SCHEMATIC · NOT TO SCALE"
+  },
+  {
+   "sentences": [
+    "s5"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "The skin answered",
+   "fig": "Fig 5",
+   "cardTitle": "Skin conductance",
+   "readout": "Lower in the naming group",
+   "figure": {
+    "name": "study",
+    "view": "bars",
+    "grow": {
+     "ramp": [
+      "@u0",
+      "@p0.5"
+     ]
+    }
+   },
+   "labels": [],
+   "hint": "BAR HEIGHTS SHOW DIRECTION ONLY, NOT DATA"
+  },
+  {
+   "sentences": [
+    "s6"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "They didn't feel it",
+   "fig": "Fig 6",
+   "cardTitle": "Self-reported fear",
+   "readout": "Same ratings across groups",
+   "figure": {
+    "name": "study",
+    "view": "feel",
+    "grow": {
+     "ramp": [
+      "@u0",
+      "@p0.5"
+     ]
+    },
+    "same": {
+     "ramp": [
+      "@p0.55",
+      "@p0.75"
+     ]
+    }
+   },
+   "labels": [],
+   "hint": "NEEDLES ARE A DRAWING, NOT DATA"
+  },
+  {
+   "sentences": [
+    "s7"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Body and mind split",
+   "fig": "Fig 7",
+   "cardTitle": "Two measures",
+   "readout": "Skin: lower. Rating: same.",
+   "figure": {
+    "name": "study",
+    "view": "spider",
+    "trace": {
+     "ramp": [
+      "@u0",
+      "@p0.8"
+     ]
+    },
+    "word": 1
+   },
+   "labels": [],
+   "hint": "DRAWING OF THE DIRECTION, NOT DATA"
+  },
+  {
+   "sentences": [
+    "s8"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Why might that be?",
+   "fig": "Fig 8",
+   "cardTitle": "Right hemisphere",
+   "readout": "A second kind of study",
+   "figure": {
+    "name": "brain",
+    "view": "side",
+    "mirror": true,
+    "amyg": {
+     "ramp": [
+      "@p0.3",
+      "@p0.9"
+     ]
+    }
+   },
+   "labels": [],
+   "hint": "SCHEMATIC · NOT TO SCALE",
+   "status": {
+    "chip": "EMERGING",
+    "source": "Lieberman et al. 2007, Psychological Science"
+   }
+  },
+  {
+   "sentences": [
+    "s9"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Faces in a scanner",
+   "fig": "Fig 9",
+   "cardTitle": "Two ways to label",
+   "readout": "30 people · UCLA",
+   "figure": {
+    "name": "study",
+    "view": "face",
+    "emotion": {
+     "ramp": [
+      "@u0.2",
+      "@p0.4"
+     ]
+    },
+    "gender": {
+     "ramp": [
+      "@p0.5",
+      "@p0.8"
+     ]
+    }
+   },
+   "labels": [],
+   "hint": "DRAWN FACE, NOT A STUDY IMAGE",
+   "status": {
+    "chip": "EMERGING",
+    "source": "Lieberman et al. 2007, Psychological Science"
+   }
+  },
+  {
+   "sentences": [
+    "s10"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Less alarm",
+   "fig": "Fig 10",
+   "cardTitle": "Amygdala",
+   "readout": "Compared with other labelling",
+   "figure": {
+    "name": "brain",
+    "view": "side",
+    "mirror": true,
+    "amyg": {
+     "from": 1,
+     "to": 0.15,
+     "ramp": [
+      "@p0.3",
+      "@p0.8"
+     ]
+    }
+   },
+   "labels": [
+    {
+     "anchor": "amygdala",
+     "x": 100,
+     "y": 1180,
+     "text": "AMYGDALA",
+     "align": "start",
+     "size": 30,
+     "hot": true
+    }
+   ],
+   "hint": "SCHEMATIC · NOT TO SCALE",
+   "status": {
+    "chip": "EMERGING",
+    "source": "Lieberman et al. 2007, Psychological Science"
+   }
+  },
+  {
+   "sentences": [
+    "s11"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Another area rose",
+   "fig": "Fig 11",
+   "cardTitle": "Right ventrolateral prefrontal",
+   "readout": "Busier while naming",
+   "figure": {
+    "name": "brain",
+    "view": "side",
+    "mirror": true,
+    "amyg": 0.15,
+    "vlpfc": {
+     "ramp": [
+      "@u0.1",
+      "@p0.6"
+     ]
+    }
+   },
+   "labels": [
+    {
+     "anchor": "vlpfc",
+     "x": 980,
+     "y": 1180,
+     "text": "PREFRONTAL AREA",
+     "align": "end",
+     "size": 30,
+     "hot": true
+    },
+    {
+     "anchor": "amygdala",
+     "x": 100,
+     "y": 1180,
+     "text": "AMYGDALA",
+     "align": "start",
+     "size": 30,
+     "hot": true
+    }
+   ],
+   "hint": "SCHEMATIC · NOT TO SCALE",
+   "status": {
+    "chip": "EMERGING",
+    "source": "Lieberman et al. 2007, Psychological Science"
+   }
+  },
+  {
+   "sentences": [
+    "s12"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Not a cure",
+   "fig": "Fig 12",
+   "cardTitle": "What this is not",
+   "readout": "Small lab studies",
+   "figure": {
+    "name": "brain",
+    "view": "side",
+    "mirror": true,
+    "amyg": 0.15,
+    "vlpfc": 0.6
+   },
+   "labels": [],
+   "hint": "SCHEMATIC · NOT TO SCALE",
+   "status": {
+    "chip": "EMERGING",
+    "source": "Lieberman et al. 2007, Psychological Science"
+   }
+  },
+  {
+   "sentences": [
+    "s13"
+   ],
+   "kicker": "GRAY MATTER · FEAR",
+   "title": "Name it exactly",
+   "fig": "Fig 13",
+   "cardTitle": "Try it once",
+   "readout": "scared · nervous · disgusted",
+   "figure": {
+    "name": "study",
+    "view": "spider",
+    "word": {
+     "ramp": [
+      "@p0.4",
+      "@p0.6"
+     ]
+    },
+    "trace": {
+     "ramp": [
+      "@p0.3",
+      "@u9"
+     ]
+    }
+   },
+   "labels": [],
+   "hint": "DRAWING OF THE DIRECTION, NOT DATA"
+  }
+ ],
+ "thumbnail": {
+  "wide": {
+   "figures": [
+    {
+     "name": "study",
+     "view": "spider",
+     "box": [
+      700,
+      40,
+      540,
+      640
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "text": "NAME YOUR FEAR",
+     "x": 60,
+     "y": 330,
+     "size": 70,
+     "id": "t1"
+    }
+   ]
+  },
+  "vertical": {
+   "figures": [
+    {
+     "name": "study",
+     "view": "spider",
+     "box": [
+      90,
+      560,
+      900,
+      880
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "text": "NAME YOUR FEAR",
+     "x": 540,
+     "y": 320,
+     "size": 100,
+     "align": "middle",
+     "id": "v1"
+    }
+   ]
+  }
+ }
+}

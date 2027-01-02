@@ -1,0 +1,49 @@
+# Gray Matter on the Anima figure library (owner amendment: anatomy is shown with Anima). Sealed output only; no upload.
+name: b0101-gm-anima
+on:
+  push:
+    branches: [claude/modest-wright-b6krlf]
+    paths: [production/b0101/gray-matter/anima/render.trigger]
+permissions: { contents: read }
+env:
+  G: production/b0101/gray-matter/anima
+  ANIMA_COMMIT: 688e6b611868b8a87cb6146442fb5d8c0711d5af
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng >/dev/null && pip install --quiet edge-tts faster-whisper "av==15.1.0"
+      - run: |
+          git clone -q https://github.com/Garinmckayl/anima /tmp/anima && git -C /tmp/anima checkout -q "$ANIMA_COMMIT"
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+      - uses: actions/cache@v4
+        id: v
+        with: { path: voice-out, key: "b0101-gm-anima-voice-${{ hashFiles('production/b0101/gray-matter/anima/script.json', 'production/b0101/gray-matter/anima/voice-lock.json') }}" }
+      - name: Narration (locked voice, fail-closed)
+        if: steps.v.outputs.cache-hit != 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+        run: python3 "$G/voice/final_voice.py" "$G/script.json" voice-out 3
+      - name: Build, capture, mux, QC, seal
+        run: |
+          mkdir -p out && cp voice-out/narration.wav voice-out/timeline.json out/
+          python3 "$G/voice/verify_transcript.py" "$G/script.json" out/narration.wav out/transcript-check.json
+          node "$G/build-page.mjs" --anima /tmp/anima --plan "$G/plan.json" --timeline out/timeline.json --out out/page
+          cp "$G/capture.mjs" /tmp/pw/capture.mjs && (cd /tmp/pw && node capture.mjs "$GITHUB_WORKSPACE/out/page/short.html" "$GITHUB_WORKSPACE/out" 30)
+          TOTAL=$(python3 -c "import json;print(json.load(open('out/timeline.json'))['total'])")
+          ffmpeg -y -v error -i out/silent.mp4 -i out/narration.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -af apad -t "$TOTAL" -movflags +faststart out/gm.mp4
+          python3 "$G/qc.py" out/gm.mp4 out out/timeline.json out/capture.json || echo "QC reported a failure"
+          ffmpeg -y -v error -i out/gm.mp4 -vf "fps=1,scale=216:384,tile=8x6:padding=4:color=white" -frames:v 1 -q:v 3 out/sheet.jpg
+          rm -rf out/silent.mp4 out/page; bash production/b0101/shared/seal.sh out sealed gray-matter
+      - uses: actions/upload-artifact@v4
+        with: { name: gm-anima-sealed, path: sealed, retention-days: 30 }

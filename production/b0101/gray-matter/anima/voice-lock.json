@@ -1,0 +1,14 @@
+{
+ "status": "OWNER'S PICK 2026-12-27: Gemini Rasalgethi (audition clip I), then 'Plain, as it reads' (04:06 SAST). Audio unverified beyond the owner's listening of clips I, J, K.",
+ "engine": "gemini",
+ "voice": "Rasalgethi",
+ "model": "gemini-3.8-flash-tts",
+ "mode": "passage",
+ "style": "",
+ "wpm_window": [
+  170,
+  215
+ ],
+ "why": "gemini-3.8-flash-tts reads any style note aloud and refuses systemInstruction, so the text goes plain (bench runs 52040279536, 52040646068). Plain Rasalgethi measured 186 and 205 wpm on the full GM-S1 script (runs 52041030538, 52041417153); the 170-215 window brackets that and fails anything far outside it. The 33.4 s narration limit still applies. One fixed model and voice, no fallback; voice.py fails if more words are spoken than the script holds. Same Gemini keys the pipeline holds for Red Space Facts.",
+ "style_format": "plain"
+}
