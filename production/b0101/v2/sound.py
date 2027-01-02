@@ -53,10 +53,15 @@ def find(role, query, min_dur, max_dur):
     if key in memo and memo[key] in index():
         return memo[key]
     ids = []
-    for lic in ("cc0", "cc0,by,pdm" if role == "music" else "cc0,pdm"):
-        out = run("search", "--query", query, "--kind", "music" if role == "music" else "sfx", "--license", lic,
-                  "--page", "1", "--max-dur", str(max_dur), "--min-dur", str(min_dur))
-        ids = [m.group(1) for m in re.finditer(r"^([0-9a-f-]{36})\s", out, re.M)]
+    words = query.split()
+    # the library needs every word to match, so shorten the wording until something comes back
+    for n in range(len(words), 0, -1):
+        for lic in ("cc0", "cc0,by,pdm" if role == "music" else "cc0,pdm"):
+            out = run("search", "--query", " ".join(words[:n]), "--kind", "music" if role == "music" else "sfx",
+                      "--license", lic, "--page", "1", "--max-dur", str(max_dur), "--min-dur", str(min_dur))
+            ids = [m.group(1) for m in re.finditer(r"^([0-9a-f-]{36})\s", out, re.M)]
+            if ids:
+                break
         if ids:
             break
     if not ids:
