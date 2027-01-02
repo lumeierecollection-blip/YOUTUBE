@@ -11,7 +11,7 @@ for i in $(seq 0 $(($(jq length $U/request.json) - 1))); do
     gh run download "$(g run)" -n "$(g artifact)" -D $d/a
     openssl enc -d -aes-256-cbc -pbkdf2 -pass file:k/$k -in $d/a/"$(g seal)".tar.enc | tar -C $d/o --no-same-owner -xf -
     mv $d/o/"$(g file)" $d/episode.mp4
-    jq ".[$i] | {title, description, synthetic, tags: []}" $U/request.json > $d/episode-meta.json
+    jq ".[$i] | {title, description, synthetic, tags: (.tags // [])}" $U/request.json > $d/episode-meta.json
     case $k in
       dl) export CH_CLIENT_ID="$DL_ID" CH_CLIENT_SECRET="$DL_SECRET" CH_REFRESH_TOKEN="$DL_TOKEN" ;;
       hp) export CH_CLIENT_ID="$HP_ID" CH_CLIENT_SECRET="$HP_SECRET" CH_REFRESH_TOKEN="$HP_TOKEN" ;;
