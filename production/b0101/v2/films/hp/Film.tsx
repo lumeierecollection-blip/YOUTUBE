@@ -188,7 +188,7 @@ const Orders: React.FC<{t: number}> = ({t}) => {
       <Layer cam={cam} d={1}>
         {t > isl - 0.15 && t < his - 0.1 ? (
           <div style={abs({left: 0, top: 0, transform: `translateX(${(1 - out((t - isl + 0.15) / 0.35)) * 700}px)`})}>
-            <Print t={t} img="amsmap" x={430} y={1060} w={610} rot={3} cap="Lubang · U.S. Army Map Service sheet" tone="sepia(.35) contrast(1.6) brightness(.95)" />
+            <Print t={t} img="amsmap" x={430} y={1060} w={610} rot={3} cap="Lubang · U.S. Army Map Service sheet" tone="sepia(.6) contrast(1.35) brightness(.85) saturate(1.5)" />
           </div>
         ) : null}
         {t < his - 0.1 ? (
@@ -245,7 +245,7 @@ const Leaflets: React.FC<{t: number}> = ({t}) => {
             <div style={{textAlign: 'center', fontFamily: VOX_FONT.serif, fontWeight: 900, fontSize: 120, lineHeight: 1.06, marginTop: 20, opacity: 0.25 + 0.75 * out((t - war + 0.5) / 0.4)}}>THE WAR<br />IS OVER</div>
             <div style={{textAlign: 'center', fontFamily: FONT.mono, fontSize: 24, marginTop: 14}}>their message, in our words</div>
           </Sheet>
-          <Print t={t} img="leaflet" x={90} y={870} w={900} rot={2} cap="A real WWII US surrender leaflet (not from Lubang)" />
+          <Print t={t} img="leaflet" x={110} y={830} w={860} rot={2} cap="A real WWII US surrender leaflet (not from Lubang)" />
         </div>
         {t > later - 0.1 ? <Cut img="portrait" x={860} bottom={1930 + (1 - out((t - later + 0.1) / 0.35)) * 700} h={720} /> : null}
       </Layer>
@@ -337,7 +337,7 @@ const Found: React.FC<{t: number}> = ({t}) => {
   return (
     <AbsoluteFill>
       <Layer cam={cam} d={0.2}><Table tone="#17170F" /></Layer>
-      <Layer cam={cam} d={0.4}><Print t={t} img="amsmap" x={-40} y={340} w={1180} rot={-2} tone="sepia(.5) contrast(1.6) brightness(.93)" cap="Lubang · U.S. Army Map Service" /></Layer>
+      <Layer cam={cam} d={0.4}><Print t={t} img="amsmap" x={-40} y={340} w={1180} rot={-2} tone="sepia(.65) contrast(1.35) brightness(.8) saturate(1.5)" cap="Lubang · U.S. Army Map Service" /></Layer>
       <Layer cam={cam} d={0.75}><Cut img="portrait" x={330} bottom={1930} h={1000} /></Layer>
       <Layer cam={cam} d={1.1}>
         <div style={abs({left: 0, top: 0, transform: `translateX(${(1 - note) * 800}px)`})}>
