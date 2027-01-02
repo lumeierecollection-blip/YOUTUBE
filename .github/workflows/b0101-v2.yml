@@ -50,13 +50,14 @@ jobs:
           cd /tmp/vox; O=$GITHUB_WORKSPACE/out; mkdir -p $O/stills
           cp public/v2/provenance.json src/stories/b0101/words.json $O/
           if [ "$MODE" = stills ]; then
-            for f in $(python3 -c "
+            ST=$GITHUB_WORKSPACE/$V/films/$ID/stills.txt
+            for f in $(if [ -f $ST ]; then python3 -c "import sys; print(' '.join(str(int(30*float(x))) for x in open(sys.argv[1]).read().split()))" $ST; else python3 -c "
           import json; W=json.load(open('src/stories/b0101/words.json')); F=json.load(open('src/stories/b0101/film.json'))
           B={b['id']:b for b in W['beats']}; st=[0]+[B[s['from'].split(':')[0]]['start'] for s in F['shots'][1:]]+[W['total']]
-          print(' '.join(str(int(30*(a+(b-a)*k))) for a,b in zip(st,st[1:]) for k in (.45,.92)))"); do
+          print(' '.join(str(int(30*(a+(b-a)*k))) for a,b in zip(st,st[1:]) for k in (.45,.92)))"; fi); do
               npx remotion still src/stories/b0101/Root.tsx Film $O/stills/$(printf %05d $f).png --frame=$f --scale=0.5 --log=error
             done
-            ffmpeg -v error -y -pattern_type glob -i "$O/stills/*.png" -vf "scale=324:576,tile=6x5:padding=6:color=white" -frames:v 1 -q:v 3 $O/sheet.jpg
+            ffmpeg -v error -y -pattern_type glob -i "$O/stills/*.png" -vf "scale=324:576,tile=6x8:padding=6:color=white" -frames:v 1 -q:v 3 $O/sheet.jpg
           else
             npx remotion render src/stories/b0101/Root.tsx Film $O/raw.mp4 --crf=18 --log=error
             ffmpeg -v error -y -i $O/raw.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart $O/$ID.mp4 && rm $O/raw.mp4

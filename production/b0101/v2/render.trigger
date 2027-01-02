@@ -1,1 +1,1 @@
-render hp 8
+stills rl 4
