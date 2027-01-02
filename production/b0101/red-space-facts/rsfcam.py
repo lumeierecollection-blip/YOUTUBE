@@ -18,7 +18,7 @@ def ei(t, a, b): x = clamp((t - a) / (b - a)); return x ** 3
 mix = lambda a, b, k: a + (b - a) * k
 
 SEG = ["What if your Moon were twenty times closer", "It would look over twenty times wider", "It would circle Earth every seven hours",
-       "so it would rise in the west", "And its tidal pull", "Eight thousand times stronger", "The catch That's right at the edge",
+       "so it would rise in the west", "And its tidal pull", "Eight thousand times stronger pulling on every ocean on your planet", "The catch That's right at the edge",
        "A little closer and Earth could tear it into a ring", "Luckily your real Moon is drifting away", "about four centimetres a year"]
 
 class Timeline:

@@ -28,7 +28,7 @@ def status(d, t, items):      # what kind of picture this is: observed / model /
 DISP = {"twenty": "20"}
 def chunks():
     brk = [["What", "if", "your", "Moon"], ["were", "20", "times", "closer?"], ["It", "would", "look"], ["over", "20", "times", "wider."], ["It", "would", "circle", "Earth"], ["every", "seven", "hours,"],
-           ["so", "it", "would", "rise"], ["in", "the", "west."], ["And", "its", "tidal", "pull?"], ["Eight", "thousand"], ["times", "stronger."], ["The", "catch?"], ["That's", "right", "at", "the", "edge."],
+           ["so", "it", "would", "rise"], ["in", "the", "west."], ["And", "its", "tidal", "pull?"], ["Eight", "thousand"], ["times", "stronger,"], ["pulling", "on", "every", "ocean"], ["on", "your", "planet."], ["The", "catch?"], ["That's", "right", "at", "the", "edge."],
            ["A", "little", "closer,"], ["and", "Earth", "could"], ["tear", "it", "into", "a", "ring."], ["Luckily,", "your", "real", "Moon"], ["is", "drifting", "away,"], ["about", "four"], ["centimetres", "a", "year."]]
     out, i = [], 0
     for b in brk:

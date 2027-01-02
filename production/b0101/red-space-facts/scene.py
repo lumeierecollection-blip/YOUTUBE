@@ -10,7 +10,7 @@ ap.add_argument("--hook", type=int, default=0, help="render N cold-open frames o
 a = ap.parse_args(); TEX = os.path.abspath(a.tex); os.makedirs(a.out, exist_ok=True)
 T = R.Timeline(a.words)
 f0, f1 = [int(x) for x in a.frames.split(":")]; frames = list(range(f0, min(f1, a.hook or T.n), a.step))
-H0, H1 = T.t_tear + .6, T.tG - .08
+H0, H1 = T.tG - .95, T.tG - .06
 def TM(i): return H0 + (H1 - H0) * i / max(1, a.hook - 1) if a.hook else i / R.FPS
 def camera(i):
     if not a.hook: return R.cam(T, i)
