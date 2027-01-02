@@ -47,6 +47,16 @@ def index():
     return json.load(open(p)) if os.path.exists(p) else {}
 
 
+# a result is only taken when its title says it is the thing asked for
+FITS = {"impact": "impact|hit|boom|kick|thud|drum", "tick": "tick|clock|click", "pop": "pop|shutter|button|click|book|zap|electric|table",
+        "whoosh": "whoosh|swoosh|swish|wind|woosh", "riser": "ris|tension|swell|build", "typing": "key|typ",
+        "texture": "paper|page|book|projector|film reel|crowd|stadium|applause|cheer"}
+NOT = "chicken|chomp|noise|voice|fart|burp|scream|laugh|cartoon|8.?bit|animal|dog|cat "
+# music already in the repo with a licence verified at source (config/longform-audio-library.json); the credit must go in the description
+BEDS = {"MUSIC_HISTORY_DOC": '"Documentary Background" by Soundrider/Dope, CC BY 3.0, jamendo.com/track/1670561',
+        "MUSIC_MYSTERY": '"The Mystery Of Haunted Avenue" by Daniel Bautista, CC BY 3.0, jamendo.com/track/2126284'}
+
+
 def find(role, query, min_dur, max_dur):
     """search, fetch a few, keep the one whose sound starts soonest (music: the first long enough)"""
     key = f"{role}|{query}"
@@ -61,7 +71,8 @@ def find(role, query, min_dur, max_dur):
         for lic in ("cc0", "cc0,by,pdm" if role == "music" else "cc0,pdm"):
             out = run("search", "--query", " ".join(words[:n]), "--kind", "music" if role == "music" else "sfx",
                       "--license", lic, "--page", "1", "--max-dur", str(max_dur), "--min-dur", str(min_dur))
-            ids = [m.group(1) for m in re.finditer(r"^([0-9a-f-]{36})\s", out, re.M)]
+            ids = [m.group(1) for m in re.finditer(r"^([0-9a-f-]{36})\s+\S+\s+[\d.]+s\s.*$", out, re.M)
+                   if re.search(FITS[role], m.group(0)[60:], re.I) and not re.search(NOT, m.group(0)[60:], re.I)]
             if ids:
                 break
         if ids:
@@ -83,6 +94,11 @@ def find(role, query, min_dur, max_dur):
 def peak_db(path):
     e = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
     return float(re.search(r"max_volume: (-?[\d.]+)", e).group(1))
+
+
+def mean_db(path):
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.search(r"mean_volume: (-?[\d.]+)", e).group(1))
 
 
 def mix(d, video, out):
@@ -107,9 +123,8 @@ def mix(d, video, out):
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
     ev = [{"sound": os.path.abspath(video), "bus": "dialog", "at": 0, "label": "narration"}]
     if c.get("music"):
-        s = find("music", c["music"], 45, 400)
-        e = index()[s]
-        gain = -36 - e["analysis"]["rms_db"]
+        s = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../platform/longform/v2/audio/music", c["music"] + ".mp3"))
+        gain = -36 - mean_db(s)
         # the music is cut to silence before the lines listed in "stops"
         cuts = sorted((at(r) - n, at(r)) for r, n in c.get("stops", []))
         start = 0.0
@@ -136,6 +151,9 @@ def mix(d, video, out):
     report += run("finish", "--video", video, "--mix", wav, "--cues", cues, "--out", done, "--lufs", "-14", "--tp", "-1")
     open(os.path.join(out, "sound-report.txt"), "w").write(report)
     os.replace(done, video)
+    if c.get("music"):
+        with open(done.rsplit(".", 1)[0] + "-CREDITS.md", "a") as f:
+            f.write(f"\nMusic (paste into the description): {BEDS[c['music']]}\n")
     for f in os.listdir(out):
         if f.endswith(".wav"):
             os.remove(os.path.join(out, f))
@@ -148,8 +166,7 @@ def library():
     missing = []
     for f in films:
         c = cfg(f"{here}/films/{f}")
-        want = [("music", c["music"], 45, 400)] if c.get("music") else []
-        want += [(r, q, (rest[0] if rest else {}).get("min", 0), KIND[r][2]) for r, q, _, *rest in c["cues"]]
+        want = [(r, q, (rest[0] if rest else {}).get("min", 0), KIND[r][2]) for r, q, _, *rest in c["cues"]]
         for w in want:
             try:
                 find(*w)
