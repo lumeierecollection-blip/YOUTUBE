@@ -438,5 +438,101 @@
    "checked": "2027-01-02 17:54"
   },
   "added": "2027-01-02 17:54"
+ },
+ "freesound-561207": {
+  "file": "freesound-561207.mp3",
+  "roles": [
+   "riser"
+  ],
+  "kind": "sfx",
+  "title": "Riser",
+  "creator": "Rizzard",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing_url": "https://freesound.org/people/Rizzard/sounds/561207",
+  "source": "freesound",
+  "openverse_id": "96a9062b-be8d-42ae-aacc-f64d3a34294a",
+  "tags": [
+   "FX",
+   "abstract",
+   "effect",
+   "fx",
+   "movement",
+   "riser",
+   "sfx",
+   "sound",
+   "sound-effect",
+   "soundeffect",
+   "transition",
+   "uplift"
+  ],
+  "analysis": {
+   "dur": 2.0,
+   "peak_db": -2.6,
+   "peak_t": 1.98,
+   "onset_t": 0.69,
+   "rms_db": -20.4,
+   "centroid_hz": 863,
+   "pitch": null
+  },
+  "license_check": {
+   "status": "ok",
+   "note": "",
+   "checked": "2027-01-02 17:57"
+  },
+  "added": "2027-01-02 17:57"
+ },
+ "freesound-338220": {
+  "file": "freesound-338220.mp3",
+  "roles": [
+   "pop"
+  ],
+  "kind": "sfx",
+  "title": "Camera shutter analogue film SLR 1/4 01",
+  "creator": "cabled_mess",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing_url": "https://freesound.org/people/cabled_mess/sounds/338220",
+  "source": "freesound",
+  "openverse_id": "c6cdcb56-e1e8-4621-ae40-4fa1f472e4f4",
+  "tags": [
+   "35mm",
+   "60s",
+   "70s",
+   "80s",
+   "SLR",
+   "analog",
+   "analogue",
+   "cam",
+   "camera",
+   "clack",
+   "click",
+   "curtain",
+   "film",
+   "foley",
+   "historic",
+   "mirror",
+   "noise",
+   "photo",
+   "photography",
+   "recording"
+  ],
+  "analysis": {
+   "dur": 0.672,
+   "peak_db": 2.8,
+   "peak_t": 0.4,
+   "onset_t": 0.0,
+   "rms_db": -24.6,
+   "centroid_hz": 4710,
+   "pitch": null
+  },
+  "license_check": {
+   "status": "ok",
+   "note": "",
+   "checked": "2027-01-02 17:58"
+  },
+  "added": "2027-01-02 17:58"
  }
 }

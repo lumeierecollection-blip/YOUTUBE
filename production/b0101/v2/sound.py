@@ -101,6 +101,16 @@ def mean_db(path):
     return float(re.search(r"mean_volume: (-?[\d.]+)", e).group(1))
 
 
+def stored(role, query):
+    """at render time nothing is searched: the committed pick, else another library sound of the same kind, else nothing"""
+    memo = json.load(open(f"{LIB}/picks.json"))
+    if f"{role}|{query}" in memo:
+        return memo[f"{role}|{query}"]
+    # a crowd or a projector cannot be stood in for by a different sound
+    same = [] if role == "texture" else [v for k, v in memo.items() if k.startswith(role + "|") and "recorder" not in k and "shutter" not in k]
+    return same[0] if same else None
+
+
 def mix(d, video, out):
     c, fid = cfg(d), os.path.basename(d.rstrip("/"))
     W = json.load(open(os.path.join(out, "words.json")))
@@ -131,10 +141,15 @@ def mix(d, video, out):
                 ev.append({"sound": s, "bus": "music", "at": round(start, 2), "src": round(start, 2), "length": round(a - start, 2),
                            "gain": round(gain, 1), "fade_in": 0.6 if start == 0 else 0.25, "fade_out": 0.08 if a < dur else 1.0, "label": "music"})
             start = b
+    skipped = []
     for role, query, ref, *rest in c["cues"]:
         target, align, longest = KIND[role]
         o = rest[0] if rest else {}
-        s = find(role, query, o.get("min", 0), longest)
+        s = stored(role, query)
+        if not s:
+            print(f"left out (no such sound yet): {query} @ {ref}")
+            skipped.append(f"{query} @ {ref}")
+            continue
         src = f"{LIB}/sounds/{index()[s]['file']}"
         t = round(at(ref), 2)
         e = {"sound": s, "at": t, "align": align, "gain": round(target - peak_db(src) + o.get("db", 0), 1), "label": f"{query} @ {ref}"}
@@ -147,7 +162,7 @@ def mix(d, video, out):
     report = run("mix", cues, wav)
     done = os.path.join(out, f"{fid}-sound.mp4")
     report += run("finish", "--video", video, "--mix", wav, "--cues", cues, "--out", done, "--lufs", "-14", "--tp", "-1")
-    open(os.path.join(out, "sound-report.txt"), "w").write(report)
+    open(os.path.join(out, "sound-report.txt"), "w").write(report + "\nLEFT OUT: " + "; ".join(skipped) + "\n")
     os.replace(done, video)
     for f in os.listdir(out):
         if f.endswith(".wav"):
