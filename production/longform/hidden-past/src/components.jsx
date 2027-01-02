@@ -359,7 +359,7 @@ const drift = (C) => (props) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: props.theme.bg}}>
-      <AbsoluteFill style={{transform: `scale(${interpolate(f, [0, props.dur], [1, 1.045], clamp)})`}}><C {...props} /></AbsoluteFill>
+      <AbsoluteFill style={{transform: `scale(${interpolate(f, [0, props.dur], [1, 1.022], clamp)})`}}><C {...props} /></AbsoluteFill>
     </AbsoluteFill>
   );
 };

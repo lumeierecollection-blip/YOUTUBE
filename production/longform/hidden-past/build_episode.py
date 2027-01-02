@@ -116,7 +116,7 @@ Hitler and General Erich Ludendorff tried to seize power by force in Munich. The
 sc("s09","1. Defeat","Desk","""It could have ended there. Instead the court gave him a platform. Convicted of high treason, Hitler received five years and served about nine months.
 In prison he began a book, Mein Kampf. And he drew a lesson: the next attempt on the state would go through the ballot box, and hollow it out from inside.""",["trial"],
  "Putsch participants at Landsberg beside the sentence.",{"heading":"Munich, April 1924","rows":[["Charge","High treason"],["Sentence","5 years"],["Served","about 9 months"]],"source":"Wikipedia, Beer Hall Putsch trial; The Holocaust Explained"},["landsberg"],
- cues={"fig":"received five years"},cam=move("from the defendants to the sentence they received",(0,960,540,1.08),{"cue":"received five years","offset":-0.4,"x":960,"y":540,"zoom":1.07},{"cue":"received five years","offset":1.4,"x":1640,"y":500,"zoom":1.14},(1,1670,500,1.15)))
+ cues={"fig":"received five years"},cam=move("from the defendants to the sentence they received",(0,960,540,1.08),{"cue":"received five years","offset":-0.4,"x":960,"y":540,"zoom":1.07},{"cue":"received five years","offset":1.4,"x":1450,"y":540,"zoom":0.9},(1,1450,540,0.9)))
 
 # ---------------------------------------------------------------- 2 CRISIS
 sc("s10","2. Crisis","Chapter","""For several years, it looked as if the moment had passed.""",[],"Chapter card.",{"n":"II","title":"Crisis","years":"1924 to 1932"},[],"dip")

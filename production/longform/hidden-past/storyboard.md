@@ -90,7 +90,7 @@ Storyboard generated from episode.json. Times are ESTIMATED (no narration yet). 
 - Narration: It could have ended there. Instead the court gave him a platform. Convicted of high treason, Hitler received five years and served about nine months. In prison he began a book, Mein Kampf. And he drew a lesson: the next attempt on the state would go through the ballot box, and hollow it out from inside.
 - Visual objective: Putsch participants at Landsberg beside the sentence.
 - Assets: landsberg
-- Camera: from the defendants to the sentence they received. (960,540) x1.08 to (960,540) x1.07 to (1640,500) x1.14 to (1670,500) x1.15
+- Camera: from the defendants to the sentence they received. (960,540) x1.08 to (960,540) x1.07 to (1450,540) x0.9 to (1450,540) x0.9
 - Transition: cut
 - Graphics: {"heading":"Munich, April 1924","rows":[["Charge","High treason"],["Sentence","5 years"],["Served","about 9 months"]],"source":"Wikipedia, Beer Hall Putsch trial; The Holocaust Explained"}
 - Sound: sfx-paper

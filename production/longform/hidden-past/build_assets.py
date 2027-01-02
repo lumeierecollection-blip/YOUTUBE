@@ -35,7 +35,7 @@ for k, prefix in PICK.items():
     hit = next((r for r in rows if prefix and r["title"][5:].startswith(prefix)), None)
     if not hit:
         missing.append(k); continue
-    author = html.unescape(hit["author"]).split("\n")[0][:60] or "Unknown author"
+    author = re.sub(r"(Unknown author)+", "Unknown author", html.unescape(hit["author"]).split("\n")[0])[:60] or "Unknown author"
     src = "Bundesarchiv" if "Bundesarchiv" in hit["title"] else "Wikimedia Commons"
     num = re.search(r"Bild[- ]([\w-]+)", hit["title"])
     credit = f"Bundesarchiv, Bild {num.group(1)} / {author} / {hit['licence']}" if src == "Bundesarchiv" and num else f"{author} / {hit['licence']} / Wikimedia Commons"
