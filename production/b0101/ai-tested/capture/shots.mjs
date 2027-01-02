@@ -1,4 +1,4 @@
-// The real page: Wikipedia's article on Alexandr Wang. Changes: footnote marks removed, some sections left out, the slur masked; tall window. Writes blog.jpg and the on-page rectangles of the quoted words.
+// The real page: Wikipedia's article on Alexandr Wang. Changes: footnote marks removed, some sections and the 'supports a ban' sentences left out, the slur masked; tall window. Writes blog.jpg and the on-page rectangles of the quoted words.
 import { chromium } from "playwright"; import fs from "node:fs";
 const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
 const URL_ = "https://en.wikipedia.org/wiki/Alexandr_Wang?useskin=minerva";
@@ -9,7 +9,10 @@ await g.addStyleTag({ content: "[class*=cookie],[id*=cookie]{display:none!import
 await g.evaluate(() => { document.querySelectorAll("[hidden]").forEach((e) => e.removeAttribute("hidden")); document.querySelectorAll("sup.reference, .mw-editsection, .infobox, figure, .ambox, .navbox, .reflist, .banner-container, #siteNotice, .page-actions-menu").forEach((e) => e.remove());
   const root = document.querySelector("#mw-content-text .mw-parser-output"); let keep = true; const drop = [];
   for (const el of root.querySelectorAll("h2, h3, p, section, ul")) if (/^H[23]$/.test(el.tagName)) { const t = el.textContent.trim(); const h = el.closest(".mw-heading") || el; const sec = h.nextElementSibling; if (/Early life|Scale AI|Personal life|References|External/.test(t)) { drop.push(h); if (sec && sec.tagName === "SECTION") drop.push(sec); else { let n = sec; while (n && !n.matches("h2, h3, .mw-heading")) { drop.push(n); n = n.nextElementSibling; } } } }
-  drop.forEach((e) => e.remove()); const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/retards?/gi, "r\u2014\u2014"); });
+  drop.forEach((e) => e.remove());
+  for (const p of root.querySelectorAll("p")) { const a = p.textContent.indexOf("He supports"); if (a < 0) continue; const b = p.textContent.indexOf("The New York Times", a);
+    const at = (i) => { const t = document.createTreeWalker(p, 4); let n, k = 0; while ((n = t.nextNode())) { if (k + n.data.length >= i) return [n, i - k]; k += n.data.length; } };
+    const R = document.createRange(); R.setStart(...at(a)); R.setEnd(...at(b < 0 ? p.textContent.length : b)); R.deleteContents(); } const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/retards?/gi, "r\u2014\u2014"); });
 await g.setViewportSize({ width: 420, height: 2000 }); await g.waitForTimeout(2500);
 const J = await g.evaluate((F) => { const w = document.createTreeWalker(document.body, 4); let all = "", m = []; while (w.nextNode()) { const n = w.currentNode; if (/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentElement.tagName)) continue; m.push([all.length, n]); all += n.data; }
   const s = all.replace(/[\u00a0\n]/g, " ");

@@ -47,7 +47,7 @@ stamp(wd("b13", "think").start - .1, T, 1060, "OF YOU?");
 F.caps.forEach((c, i) => { const e = $(hud, `<div class="cap"${i ? "" : ` style="visibility:visible"`}><div>${c.text}</div></div>`); if (!i) { set(c.end, e, { visibility: "hidden" }); return; } set(c.start, e, { visibility: "visible" }); set(c.end, e, { visibility: "hidden" }); tl.fromTo(e.firstChild, { y: 16, scale: .97 }, { y: 0, scale: 1, duration: .14, ease: "power2.out" }, c.start); });
 const tag = (a, b, s) => { const e = $(hud, `<div class="tag"><div>${s}</div></div>`); set(a, e, { visibility: "visible" }); set(b, e, { visibility: "hidden" }); tl.fromTo(e, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: .25 }, a); };
 const W = "Wikipedia (shortened, slur masked)", N = "According to news reports";
-tag(t3, t5 - .2, W); tag(t5, t6 - .2, N); tag(t6, t7 - .2, W); tag(t8, t10 - .2, "His post, 22 November 2026, quoted on Wikipedia"); tag(t10, t12 - .2, W); tag(t12, t13 - .1, W);
+tag(.05, t3 - .2, N); tag(t3, t5 - .2, W); tag(t5, t6 - .2, N); tag(t6, t7 - .2, W); tag(t8, t10 - .2, "His post, 22 November 2026, quoted on Wikipedia"); tag(t10, t12 - .2, W); tag(t12, t13 - .1, W);
 tl.set({}, {}, T); window.__timelines = window.__timelines || {}; window.__timelines.main = tl; tl.seek(0);
 window.CUES = { T, stupid: wd("b2", "stupid").start, tape: wd("b3", "recorded").start, strange: wd("b7", "strange").start, turn: t10, sorry: t11, you: wd("b13", "think").start, moves: [t3, t4, t6, t8, t10, t12, t13] };
 })();
