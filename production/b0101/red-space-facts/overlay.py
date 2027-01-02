@@ -5,7 +5,8 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import rsfcam as R
 HERE = os.path.dirname(os.path.abspath(__file__)); W, H = R.W, R.H
-ap = argparse.ArgumentParser(); ap.add_argument("words"); ap.add_argument("frames"); ap.add_argument("out"); ap.add_argument("--only"); ap.add_argument("--png"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("words"); ap.add_argument("frames"); ap.add_argument("out"); ap.add_argument("--only"); ap.add_argument("--png"); ap.add_argument("--hook"); ap.add_argument("--hframes"); a = ap.parse_args()
+HK = json.load(open(a.hook)); HN = HK["h"]
 T = R.Timeline(a.words); L = T.L
 F = lambda n, s: ImageFont.truetype(f"{HERE}/fonts/{n}.ttf", s)
 fonts = {}
@@ -68,7 +69,7 @@ def draw(i):
     t = i / R.FPS; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); shot = T.shot(i); c = R.cam(T, i); cp = c[0]
     k = R.clamp((L[1] - .25 - t) / .2)
     if k > 0: title(d, k)
-    if t > T.total - .24: title(d, R.clamp((t - (T.total - .24)) / .2))
+    if t > T.total - .24: hook_title(d, R.clamp((t - (T.total - .24)) / .2))
     if shot == "A":
         if t < 1.45:
             q = c[0] + R.unit(R.el(R.A_ELEV + 2.6) + R.v3(-.142, 0, 0)) * 18000; x, y, _ = R.project(c, q); k = fade(t, -1, 1.45, .1, .2); marker(d, x, y, 26, ACC, k, 4); text(d, (x + 8, y + 52), "today", font("SG5", 34), INK, k)
@@ -148,14 +149,38 @@ def draw(i):
     return im
 def mix_(a, b, k): return a + (b - a) * k
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .30 * np.clip((((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H * .62)) ** 2), 0, 1.3) ** 1.4)[..., None]
-def load(i):
-    im = cv2.imread(f"{a.frames}/{i:05d}.png"); im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC) if im.shape[0] != H else im; f = im.astype(np.float32) / 255
+def load(i, src=None):
+    im = cv2.imread(f"{src or a.frames}/{i:05d}.png"); im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC) if im.shape[0] != H else im; f = im.astype(np.float32) / 255
     s = cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hi = np.clip(s - .62, 0, 1); bl = cv2.GaussianBlur(hi, (0, 0), 7) * .5 + cv2.GaussianBlur(hi, (0, 0), 26) * .45; f = f + cv2.resize(bl, (W, H), interpolation=cv2.INTER_LINEAR)
     g = np.random.default_rng(i).normal(0, .009, (H, W, 1)).astype(np.float32); return np.clip(f * vig + g, 0, 1)
-def comp(i):
-    f = load(i); XF = 24
-    if i >= T.n - XF: k = (i - (T.n - XF) + 1) / (XF + 1); f = f * (1 - k) + load(0) * k
-    o = np.asarray(draw(i)); al_ = o[..., 3:].astype(np.float32) / 255; rgb = o[..., 2::-1].astype(np.float32) / 255
+def hook_title(d, k):
+    text(d, (W / 2, 370), "THIS WAS", font("SG7", 128), INK, k); text(d, (W / 2, 506), "YOUR MOON", font("SG7", 150), ACC, k)
+def hook_draw(i):
+    t = i / R.FPS; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); hook_title(d, 1.)
+    status(d, t, [(-1, HK["D"] + 1, "ARTIST'S IMPRESSION", "what if: your Moon comes too close")])
+    ws = HK["words"]; groups, g = [], []
+    for w in ws:
+        g.append(w)
+        if w["text"][-1] in ".?!" or len(g) == 4: groups.append(g); g = []
+    if g: groups.append(g)
+    for n, c in enumerate(groups):
+        end = groups[n + 1][0]["start"] - .031 if n + 1 < len(groups) else c[-1]["end"] + .45
+        if not (c[0]["start"] - .03 <= t < end): continue
+        f = font("SG7", 74); sp = 20; wd = [d.textlength(w["text"], font=f) for w in c]; tot = sum(wd) + sp * (len(c) - 1); s = min(1, 800 / tot)
+        if s < 1: f = font("SG7", 74 * s); wd = [d.textlength(w["text"], font=f) for w in c]; tot = sum(wd) + sp * (len(c) - 1)
+        x = W / 2 - tot / 2
+        for w, l in zip(c, wd):
+            on = t >= w["start"] - .02; d.text((x, 1352), w["text"], font=f, fill=al(INK, 1 if on else .42), anchor="lm", stroke_width=5, stroke_fill=(6, 8, 14, 235 if on else 90)); x += l + sp
+    return im
+def load_hook(i): return load(i, a.hframes)
+def comp(j):
+    XF = 24; i = j - HN
+    if j < HN: f = load_hook(j); o = np.asarray(hook_draw(j))
+    else:
+        f = load(i)
+        if i >= T.n - XF: k = (i - (T.n - XF) + 1) / (XF + 1); f = f * (1 - k) + load_hook(0) * k
+        o = np.asarray(draw(i))
+    al_ = o[..., 3:].astype(np.float32) / 255; rgb = o[..., 2::-1].astype(np.float32) / 255
     sh = cv2.GaussianBlur(al_[..., 0], (0, 0), 9)[..., None] * .55; f = f * (1 - sh); return ((f * (1 - al_) + rgb * al_) * 255 + .5).astype(np.uint8)
 if a.only:
     os.makedirs(a.png, exist_ok=True)
@@ -164,5 +189,5 @@ else:
     from multiprocessing import Pool
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(R.FPS), "-i", "-", "-c:v", "libx264", "-crf", "15", "-preset", "slow", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
     with Pool() as pool:
-        for fr in pool.imap(comp, range(T.n), 4): p.stdin.write(fr.tobytes())
+        for fr in pool.imap(comp, range(HN + T.n), 4): p.stdin.write(fr.tobytes())
     p.stdin.close(); assert p.wait() == 0

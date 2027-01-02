@@ -6,10 +6,15 @@ import bpy, numpy as np
 from mathutils import Matrix, Vector, noise
 import rsfcam as R
 ap = argparse.ArgumentParser(); ap.add_argument("words"); ap.add_argument("tex"); ap.add_argument("out"); ap.add_argument("--frames", required=True)
-ap.add_argument("--step", type=int, default=1); ap.add_argument("--scale", type=int, default=100); ap.add_argument("--spp", type=int, default=40)
+ap.add_argument("--hook", type=int, default=0, help="render N cold-open frames of the ring"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--scale", type=int, default=100); ap.add_argument("--spp", type=int, default=40)
 a = ap.parse_args(); TEX = os.path.abspath(a.tex); os.makedirs(a.out, exist_ok=True)
 T = R.Timeline(a.words)
-f0, f1 = [int(x) for x in a.frames.split(":")]; frames = list(range(f0, min(f1, T.n), a.step))
+f0, f1 = [int(x) for x in a.frames.split(":")]; frames = list(range(f0, min(f1, a.hook or T.n), a.step))
+H0, H1 = T.t_tear + .6, T.tG - .08
+def TM(i): return H0 + (H1 - H0) * i / max(1, a.hook - 1) if a.hook else i / R.FPS
+def camera(i):
+    if not a.hook: return R.cam(T, i)
+    pos, tgt, roll, fov = R.camD(T, TM(i)); k = i / max(1, a.hook - 1); return tgt + (pos - tgt) * (.92 - .24 * k), tgt, roll + .10 * (k - .5), fov
 D = bpy.data; rng = np.random.default_rng(7)
 
 class M:   # tiny node helper
@@ -184,7 +189,7 @@ def build_S(fr):        # space: orbit (B), tides, Roche edge and break-up (D), 
     for k in range(N):
         o = D.objects.new("f", meshes[k % 7]); sc.collection.objects.link(o); o.hide_render = True; o.rotation_euler = spin[k]; rocks.append(o)
     def debris(i):      # set per frame just before rendering (3,600 bodies: not keyframed, so no motion blur on them)
-        t = i / R.FPS; on = T.t_tear <= t < T.tG
+        t = TM(i); on = T.t_tear <= t < T.tG
         for o in rocks: o.hide_render = not on
         if not on: return
         c = R.moon_pos(T, t); a = R.moon_theta(T, t); r0 = R.moon_r(T, t)
@@ -195,7 +200,7 @@ def build_S(fr):        # space: orbit (B), tides, Roche edge and break-up (D), 
             z = P0[k][2] * (1 - .82 * g)
             o.location = (rr * math.cos(th), rr * math.sin(th), z); o.scale = (size[k] * (1.5 - .5 * g),) * 3
     for i in fr:
-        t = i / R.FPS; put_cam(cam, R.cam(T, i), i)
+        t = TM(i); put_cam(cam, camera(i), i)
         rot = 1.9 + .10 * t + R.ss(t, T.tB - .3, T.tW + .3) * math.radians(360 * R.PERIOD_H / 23.93)
         for o, x in ((earth, 0), (clouds, .03 * t)): o.rotation_euler = (math.radians(10), math.radians(-20), rot + x); key(o, "rotation_euler", i)
         b = R.bulge(T, t); ocean.scale = (1.004 + b, 1.004, 1.004); key(ocean, "scale", i); ov.outputs[0].default_value = R.clamp(b / .02) * .95; ov.outputs[0].keyframe_insert("default_value", frame=i)
@@ -208,11 +213,11 @@ def build_S(fr):        # space: orbit (B), tides, Roche edge and break-up (D), 
 
 HOOK = {}
 BUILD = {"A": build_A, "W": build_A, "B": build_S, "D": build_S, "G": build_S}
-for shot in "ABWDG":
-    todo = [i for i in frames if T.shot(i) == shot]
+for shot in ("D" if a.hook else "ABWDG"):
+    todo = frames if a.hook else [i for i in frames if T.shot(i) == shot]
     if not todo: continue
     if hasattr(put_cam, "q"): del put_cam.q
-    HOOK.clear(); lo, hi = T.cuts[shot]; near = sorted({j for i in todo for j in (i - 1, i, i + 1) if lo <= j < hi})
+    HOOK.clear(); lo, hi = (0, a.hook) if a.hook else T.cuts[shot]; near = sorted({j for i in todo for j in (i - 1, i, i + 1) if lo <= j < hi})
     sc = BUILD[shot](near)
     for i in todo:
         sc.frame_set(i)

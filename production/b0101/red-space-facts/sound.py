@@ -70,8 +70,17 @@ g = np.interp(tt, [0, .25, T.tB, L[4], L[5] - .1, L[5], L[6], L[7], T.t_tear - .
 bt = L[4]; j = 0      # a soft heartbeat under the tide and the edge, growing until the break-up
 while bt < T.t_tear - .1:
     p_ = swp(74, 42, .30, .5) * env(int(.30 * SR), .004, .07); i0 = int(bt * SR); mus[i0:i0 + len(p_)] += p_[:, None] * (.05 + .13 * R.ss(bt, L[4], T.t_tear)) * (1 if j % 2 == 0 else .55); bt += .425; j += 1
-voice = dec(vfile, -T.lead)[:N]; voice = np.vstack([voice, np.zeros((max(0, N - len(voice)), 2))]).mean(1, keepdims=True).repeat(2, 1)
+HK = json.load(open(os.environ["HOOK_JSON"])); HD = HK["D"]; HS = int(HD * SR)
+voice = dec(vfile, -T.lead + HD)[:N]; voice = np.vstack([voice, np.zeros((max(0, N - len(voice)), 2))]).mean(1, keepdims=True).repeat(2, 1)
 voice = filt(voice, 65)
+# cold open: a deep hit on frame 0, the rumble of the ring, rock chips, then a rise into the film
+body_fx, body_mus = fx, mus; fx = np.zeros((HS + SR * 6, 2)); boom(0.0, .95, "cold open: hit on the ring", 46)
+x = filt(noise(HD), 35, 170) * np.minimum(np.arange(HS)[:HS] / (.05 * SR), 1)[:HS]; put(np.stack([x, np.roll(x, 2000)], 1), 0, .2, why="rumble of the ring")
+for j in range(60):
+    put(verb(ping(rng.uniform(900, 4200), .08, (1, .7, .5)), .8, .3), HD * rng.random(), rng.uniform(.03, .11), rng.uniform(-1, 1))
+rise(HD - 1.1, HD, .5, "into the film"); fx = np.vstack([fx[:HS], body_fx])
+hm = dec(f"{repo}/platform/longform/v2/audio/music/MUSIC_DOC_HEART.mp3", float(os.environ.get("MUS_SS", "134")) - HD, HD + .1)[:HS]; mus = np.vstack([hm, body_mus])
+voice = np.vstack([dec(vfile, -T.lead, HD)[:HS].mean(1, keepdims=True).repeat(2, 1), voice])
 import wave
 def lufs(x):
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128=peak=true", "-f", "null", "-"], input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode()[-900:]

@@ -67,15 +67,17 @@ jobs:
           git clone -q --filter=blob:none --no-checkout https://github.com/ThomasAFink/SOLSYS ../solsys
           cd ../solsys && B=data/textures/bodies && git checkout -q 839b92499860bc01fd68c44d13f0e1a66be09421 -- $B/earth $B/moon
       - run: |
-          cp voice/take1.json words.json
+          python $D/split.py voice/take1.json $D/hook.txt words.json hook.json
           L=$(python -c "
           import sys;sys.path.insert(0,'$D');import rsfcam as R
           T=R.Timeline('words.json');L=T.L;f=lambda t:min(T.n-1,int(t*30))
           print(' '.join(str(f(t)) for t in [0,1.0,L[1]+2.0,L[2]+1.0,L[3]+1.2,L[4]+.6,L[5]+.9,L[6]+1.6,T.t_tear-.1,T.t_tear+.9,T.t_tear+2.0,L[9]+.6]))")
           echo frames $L
           for i in $L; do python $D/scene.py words.json "$PWD/../solsys/data/textures/bodies" frames --frames $i:$((i+1)) --scale 50 --spp 12 > r.log 2>&1 || { tail -40 r.log; exit 1; }; done
-          python $D/overlay.py words.json frames x.mp4 --only $(echo $L | tr ' ' ,) --png s
-          ffmpeg -v error -y -pattern_type glob -i 's/*.png' -vf "scale=360:640,tile=4x3:padding=6:color=white" -frames:v 1 -q:v 3 sheet.jpg
+          HN=$(jq .h hook.json)
+          for k in 0 $((HN/2)) $((HN-1)); do python $D/scene.py words.json "$PWD/../solsys/data/textures/bodies" hframes --hook $HN --frames $k:$((k+1)) --scale 50 --spp 12 > r.log 2>&1 || { tail -40 r.log; exit 1; }; done
+          python $D/overlay.py words.json frames x.mp4 --hook hook.json --hframes hframes --only 0,$((HN/2)),$((HN-1)),$(python -c "print(','.join(str(int(x)+$HN) for x in '$L'.split()))") --png s
+          ffmpeg -v error -y -pattern_type glob -i 's/*.png' -vf "scale=360:640,tile=5x3:padding=6:color=white" -frames:v 1 -q:v 3 sheet.jpg
           cp words.json sheet_words.json
       - uses: actions/upload-artifact@v4
         with: { name: rsf-stills, path: "sheet.jpg\nsheet_words.json", retention-days: 1 }
@@ -92,7 +94,7 @@ jobs:
         with: { name: voice, path: voice }
       - uses: actions/cache@v4
         id: fc
-        with: { path: frames, key: "b0101-rsf-f-${{ matrix.part }}-${{ needs.voice.outputs.keep }}-${{ needs.voice.outputs.spp }}-${{ hashFiles('production/b0101/red-space-facts/scene.py', 'production/b0101/red-space-facts/rsfcam.py', 'voice/take1.json') }}" }
+        with: { path: "frames\nhframes", key: "b0101-rsf-f2-${{ matrix.part }}-${{ needs.voice.outputs.keep }}-${{ needs.voice.outputs.spp }}-${{ hashFiles('production/b0101/red-space-facts/scene.py', 'production/b0101/red-space-facts/rsfcam.py', 'voice/take1.json', 'production/b0101/red-space-facts/hook.txt') }}" }
       - uses: actions/setup-python@v5
         if: steps.fc.outputs.cache-hit != 'true'
         with: { python-version: "3.13" }
@@ -106,12 +108,14 @@ jobs:
       - name: Render this part (consecutive frames)
         if: steps.fc.outputs.cache-hit != 'true'
         run: |
-          n=$(python -c "import sys;sys.path.insert(0,'$D');import rsfcam as R;print(R.Timeline('voice/take1.json').n)"); P=${{ needs.voice.outputs.keep }}; p=${{ matrix.part }}
-          mkdir -p frames
-          python $D/scene.py voice/take1.json "$PWD/../solsys/data/textures/bodies" frames --frames $((n*p/P)):$((n*(p+1)/P)) --spp ${{ needs.voice.outputs.spp }} > r.log 2>&1 || { tail -40 r.log; exit 1; }
+          python $D/split.py voice/take1.json $D/hook.txt words.json hook.json; HN=$(jq .h hook.json)
+          n=$(python -c "import sys;sys.path.insert(0,'$D');import rsfcam as R;print(R.Timeline('words.json').n)"); P=${{ needs.voice.outputs.keep }}; p=${{ matrix.part }}
+          mkdir -p frames hframes
+          python $D/scene.py words.json "$PWD/../solsys/data/textures/bodies" hframes --hook $HN --frames $((HN*p/P)):$((HN*(p+1)/P)) --spp ${{ needs.voice.outputs.spp }} > h.log 2>&1 || { tail -40 h.log; exit 1; }
+          python $D/scene.py words.json "$PWD/../solsys/data/textures/bodies" frames --frames $((n*p/P)):$((n*(p+1)/P)) --spp ${{ needs.voice.outputs.spp }} > r.log 2>&1 || { tail -40 r.log; exit 1; }
           ls frames | wc -l
       - uses: actions/upload-artifact@v4
-        with: { name: "f-${{ matrix.part }}", path: frames, retention-days: 1, compression-level: 0 }
+        with: { name: "f-${{ matrix.part }}", path: "frames\nhframes", retention-days: 1, compression-level: 0 }
   film:
     needs: [voice, frames]
     runs-on: ubuntu-latest
@@ -122,18 +126,19 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/download-artifact@v4
-        with: { pattern: "f-*", path: frames, merge-multiple: true }
+        with: { pattern: "f-*", path: ".", merge-multiple: true }
       - uses: actions/download-artifact@v4
         with: { name: voice, path: voice }
       - name: Grade, labels, captions, sound, mux, checks
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q numpy scipy pillow opencv-python-headless
-          W=voice/take1.json
-          python $D/overlay.py $W frames silent.mp4
-          MUS_SS=$(jq -r .mus_ss $D/render.trigger) python $D/sound.py $W voice/take1.mp3 . au
+          W=words.json
+          python $D/split.py voice/take1.json $D/hook.txt words.json hook.json
+          python $D/overlay.py $W frames silent.mp4 --hook hook.json --hframes hframes
+          MUS_SS=$(jq -r .mus_ss $D/render.trigger) HOOK_JSON=hook.json python $D/sound.py $W voice/take1.mp3 . au
           mkdir -p o; ffmpeg -v error -y -i silent.mp4 -i au/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart o/rsf.mp4
-          cp au/levels.json o/; cp $W o/words.json; cp voice/take1.srt o/captions.srt; for s in voice music sfx; do ffmpeg -v error -y -i au/$s.wav -b:a 128k o/$s.mp3; done
+          cp au/levels.json o/; cp voice/take1.json o/words.json; cp voice/take1.srt o/captions.srt; for s in voice music sfx; do ffmpeg -v error -y -i au/$s.wav -b:a 128k o/$s.mp3; done
           ffmpeg -v error -y -i o/rsf.mp4 -vf "fps=2,scale=216:-2,tile=9x9" -frames:v 1 o/contact-sheet.jpg
           ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of json o/rsf.mp4 > o/ffprobe.json
           ffmpeg -hide_banner -nostats -i o/rsf.mp4 -vf "blackdetect=d=0.1:pix_th=0.05,freezedetect=n=0.0005:d=0.4" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_|freeze_|I:|Peak:" | tail -20 > o/detect.txt; cat o/detect.txt
