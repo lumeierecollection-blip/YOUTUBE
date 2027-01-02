@@ -87,7 +87,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
       <Print img="metasign" y={450} w={900} h={470} k={0.6 + t} label="Meta headquarters, 1 Hacker Way" />
       <Who img="wang" x={540} h={mix(880, 940, k)} edge={C.red} />
       <Txt y={130} size={108}>META&apos;S AI CHIEF</Txt>
-      <Txt y={290} size={140} color={C.red} k={(t - at('hook:called')) / 0.25}>CALLED YOU...</Txt>
+      <Txt y={290} size={112} color={C.red} k={(t - at('hook:called')) / 0.25}>CALLED YOU...</Txt>
     </AbsoluteFill>
   );
 };
@@ -143,7 +143,7 @@ const Claim: React.FC<{t: number}> = ({t}) => {
     <AbsoluteFill>
       <Bg img="servers" k={cl((t - s) / (end - s + 1))} a={1.05} b={1.35} f="brightness(.34) saturate(.6)" />
       <Txt y={130} size={56} color={C.green} k={(t - s) / 0.25}>WHAT HE SAID</Txt>
-      <Txt y={240} size={80} style={{fontFamily: VOX_FONT.serif}}>&ldquo;<Typed t={t} s={q} e={end} text="AI is definitely going to be better at building businesses than humans." />&rdquo;</Txt>
+      <Txt y={240} size={70} k={(t - q) / 0.15} style={{fontFamily: VOX_FONT.serif, left: 90, width: 900}}>&ldquo;<Typed t={t} s={q} e={end} text="AI is definitely going to be better at building businesses than humans." />&rdquo;</Txt>
       <svg width="1080" height="1920" style={abs({left: 0, top: 0})}>
         <g opacity={cl((t - q) / 0.3)}>
           <rect x={90} y={760} width={360} height={360} rx={40} fill={C.green} />
