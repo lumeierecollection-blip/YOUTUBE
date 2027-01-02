@@ -7,8 +7,11 @@ F = json.load(open(sys.argv[1])); O = pathlib.Path(sys.argv[2]); O.mkdir(parents
 S = requests.Session(); S.headers["User-Agent"] = "documentary-asset-fetch/1.0"
 def get(u, **p):
     for i in range(7):
-        r = S.get(u, params=p or None, timeout=90)
-        if r.status_code == 200: return r
+        try:
+            r = S.get(u, params=p or None, timeout=90)
+            if r.status_code == 200: return r
+        except requests.RequestException as e:  # dropped connection: try again
+            r = type("R", (), {"status_code": type(e).__name__})
         time.sleep(6 * (i + 1))
     raise SystemExit(f"{u} {r.status_code}")
 prov = {}
