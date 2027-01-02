@@ -43,6 +43,9 @@ jobs:
           AIT_ID: ${{ secrets.CHANNEL_02_CLIENT_ID }}
           AIT_SECRET: ${{ secrets.CHANNEL_02_CLIENT_SECRET }}
           AIT_TOKEN: ${{ secrets.CHANNEL_02_REFRESH_TOKEN }}
+          RSF_ID: ${{ secrets.RED_SPACE_FACTS_CLIENT_ID }}
+          RSF_SECRET: ${{ secrets.RED_SPACE_FACTS_CLIENT_SECRET }}
+          RSF_TOKEN: ${{ secrets.RED_SPACE_FACTS_REFRESH_TOKEN }}
       - name: Seal the upload records
         if: always()
         run: mkdir -p rec; bash $U/../seal.sh rec sealed upload-records; rm -rf k v
