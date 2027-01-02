@@ -41,7 +41,7 @@ jobs:
         run: |
           mkdir -p vid built/clips; E=production/b0101/marvel
           D=betrayed/hd/51210691605-2ccef76/video
-          for e in 1m4ncmf7 a3nrp0hb; do
+          for e in 1m4ncmf7 a3nrp0hb l948gwgg; do
             sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/$D?ref=claude/doom-short-v2-renders" --jq ".[]|select(.name==\"hd-1_$e.mp4\").sha")
             gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/git/blobs/$sha" > vid/$e.mp4
           done
@@ -54,7 +54,7 @@ jobs:
           export CHROME=$(which google-chrome); E=production/b0101/marvel; mkdir -p out
           N=$(python -c "import json;print(int(json.load(open('built/config.json'))['dur']*30))")
           if [ "$STAGE" = stills ]; then
-            node $E/engine/render.mjs built fr --from 0 --to $N --step 33 --stills --scale .5
+            node $E/engine/render.mjs built fr --from 0 --to $N --step 34 --stills --scale .5
             ffmpeg -v error -pattern_type glob -i 'fr/*.jpg' -vf "scale=324:576,tile=6x6:padding=4:color=white" -frames:v 1 -q:v 3 out/sheet.jpg
           else
             for p in 0 1 2 3; do node $E/engine/render.mjs built out/part$p.mp4 --from $((p*N/4)) --to $(((p+1)*N/4)) > log$p.txt 2>&1 & done; wait
