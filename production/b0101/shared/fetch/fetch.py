@@ -17,7 +17,11 @@ def info(titles=None, search=None, category=None):
     a = dict(action="query", prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=1200, format="json")
     a.update(dict(titles="|".join(titles)) if titles else dict(generator="search", gsrsearch=search, gsrnamespace=6, gsrlimit=12))
     if category: a = dict(action="query", prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=1200, format="json", generator="categorymembers", gcmtitle="Category:" + category, gcmtype="file", gcmlimit=48)
-    return list(get(C, **a).json().get("query", {}).get("pages", {}).values())
+    for k in range(5):
+        j = get(C, **a).json()
+        if "error" not in j: return list(j.get("query", {}).get("pages", {}).values())
+        print("commons", j["error"].get("code"), flush=True); time.sleep(20 * (k + 1))
+    return []
 def meta(p):
     i = p["imageinfo"][0]; m = i.get("extmetadata", {}); g = lambda k: (m.get(k, {}).get("value") or "")[:200]
     return dict(title=p["title"], url=i.get("thumburl") or i["url"], source=i["descriptionurl"], licence=g("LicenseShortName"), date=g("DateTimeOriginal"), artist=g("Artist"), desc=g("ImageDescription"))
