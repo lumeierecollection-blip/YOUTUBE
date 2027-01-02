@@ -6,7 +6,9 @@ Every cue is tied to a visible event, named as beat:word. Checked by measurement
 import json, os, re, subprocess, sys
 
 SKILL = os.environ.get("ADD_SOUND", "/tmp/addsound") + "/scripts/run"
-LIB = os.path.expanduser("~/Music/ClaudeSoundLibrary")
+# the fetched sounds are committed here, so a render never depends on the library's rate limit
+LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "soundlib")
+os.environ["SOUND_LIBRARY"] = LIB
 # role: fetch role, peak target in dBFS (voice peaks near -2), alignment, longest file accepted (s)
 KIND = {"impact": (-8, "onset", 4), "tick": (-17, "onset", 1.5), "pop": (-15, "onset", 1.5), "whoosh": (-15, "peak", 3),
         "riser": (-15, "end", 8), "typing": (-19, "start", 40), "texture": (-22, "start", 90), "pluck": (-15, "onset", 3)}
@@ -50,7 +52,7 @@ def find(role, query, min_dur, max_dur):
     key = f"{role}|{query}"
     memo_p = f"{LIB}/picks.json"
     memo = json.load(open(memo_p)) if os.path.exists(memo_p) else {}
-    if key in memo and memo[key] in index():
+    if key in memo and memo[key] in index() and os.path.exists(f"{LIB}/sounds/{index()[memo[key]]['file']}"):
         return memo[key]
     ids = []
     words = query.split()
@@ -139,5 +141,22 @@ def mix(d, video, out):
             os.remove(os.path.join(out, f))
 
 
+def library():
+    """fetch every sound the films ask for; stops cleanly at the rate limit so a second run can finish"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    films = sorted(f for f in os.listdir(f"{here}/films") if os.path.exists(f"{here}/films/{f}/sound.json"))
+    missing = []
+    for f in films:
+        c = cfg(f"{here}/films/{f}")
+        want = [("music", c["music"], 45, 400)] if c.get("music") else []
+        want += [(r, q, (rest[0] if rest else {}).get("min", 0), KIND[r][2]) for r, q, _, *rest in c["cues"]]
+        for w in want:
+            try:
+                find(*w)
+            except (SystemExit, subprocess.CalledProcessError) as e:
+                missing.append(f"{f}: {w[0]} {w[1]}: {e}")
+    print("MISSING:", *missing, sep="\n")
+
+
 if __name__ == "__main__":
-    {"tempo": tempo, "mix": mix}[sys.argv[1]](*sys.argv[2:])
+    {"library": library, "tempo": tempo, "mix": mix}[sys.argv[1]](*sys.argv[2:])

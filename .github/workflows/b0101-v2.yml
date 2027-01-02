@@ -45,8 +45,6 @@ jobs:
           cp "$GITHUB_WORKSPACE/production/b0101/gray-matter/sfx/thud_medium.mp3" public/v2/thud.mp3 2>/dev/null || { mkdir -p public/v2; cp "$GITHUB_WORKSPACE/production/b0101/gray-matter/sfx/thud_medium.mp3" public/v2/thud.mp3; }
           cp "$GITHUB_WORKSPACE/$V/films/$ID/voice.mp3" public/v2/voice.mp3
           cp "$GITHUB_WORKSPACE/production/b0101/gray-matter/sfx/whoosh_swipe.mp3" public/v2/whoosh.mp3
-      - uses: actions/cache@v4
-        with: { path: ~/Music/ClaudeSoundLibrary, key: "b0101-v2-sounds-${{ env.ID }}-${{ hashFiles(format('production/b0101/v2/films/{0}/sound.json', env.ID)) }}" }
       - name: Narration tempo and the sound skill
         run: |
           [ -f $V/films/$ID/sound.json ] || exit 0
