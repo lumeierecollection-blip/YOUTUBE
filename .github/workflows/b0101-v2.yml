@@ -45,6 +45,13 @@ jobs:
           cp "$GITHUB_WORKSPACE/production/b0101/gray-matter/sfx/thud_medium.mp3" public/v2/thud.mp3 2>/dev/null || { mkdir -p public/v2; cp "$GITHUB_WORKSPACE/production/b0101/gray-matter/sfx/thud_medium.mp3" public/v2/thud.mp3; }
           cp "$GITHUB_WORKSPACE/$V/films/$ID/voice.mp3" public/v2/voice.mp3
           cp "$GITHUB_WORKSPACE/production/b0101/gray-matter/sfx/whoosh_swipe.mp3" public/v2/whoosh.mp3
+      - uses: actions/cache@v4
+        with: { path: ~/Music/ClaudeSoundLibrary, key: "b0101-v2-sounds-${{ env.ID }}-${{ hashFiles(format('production/b0101/v2/films/{0}/sound.json', env.ID)) }}" }
+      - name: Narration tempo and the sound skill
+        run: |
+          [ -f $V/films/$ID/sound.json ] || exit 0
+          git clone -q https://github.com/Mxx0b10/claude-add-sound-skill /tmp/addsound && git -C /tmp/addsound checkout -q e613679893f0d136620c7e655d920fcf8264f05f
+          python3 $V/sound.py tempo $V/films/$ID /tmp/vox/src/stories/b0101/words.json /tmp/vox/public/v2/voice.mp3
       - run: python3 $V/assets.py $V/films/$ID/film.json /tmp/vox/public/v2
       - run: |
           cd /tmp/vox; O=$GITHUB_WORKSPACE/out; mkdir -p $O/stills
@@ -61,6 +68,7 @@ jobs:
           else
             npx remotion render src/stories/b0101/Root.tsx Film $O/raw.mp4 --crf=18 --log=error
             ffmpeg -v error -y -i $O/raw.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart $O/$ID.mp4 && rm $O/raw.mp4
+            if [ -f $GITHUB_WORKSPACE/$V/films/$ID/sound.json ]; then python3 $GITHUB_WORKSPACE/$V/sound.py mix $GITHUB_WORKSPACE/$V/films/$ID $O/$ID.mp4 $O; fi
             ffmpeg -v error -y -i $O/$ID.mp4 -vf "fps=1,scale=216:384,tile=8x8:padding=4:color=white" -frames:v 1 -q:v 3 $O/sheet.jpg
             ffprobe -v error -show_entries stream=width,height,r_frame_rate:format=duration -of json $O/$ID.mp4 > $O/probe.json
             ffmpeg -hide_banner -nostats -i $O/$ID.mp4 -vf "blackdetect=d=0.2:pix_th=0.10,freezedetect=n=0.003:d=2" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_|freeze_|I:|Peak:" | tail -12 > $O/detect.txt

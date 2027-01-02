@@ -262,8 +262,6 @@ export const Film: React.FC = () => {
       <div style={abs({left: 30, top: 50, fontFamily: FONT.mono, fontSize: 19, color: 'rgba(255,255,255,.6)'})}>Source: Wikipedia · Photos: Wikimedia Commons (credits in description)</div>
       <Captions t={t} />
       <Audio src={staticFile('v2/voice.mp3')} />
-      {STARTS.slice(1).map((s, k) => <Sequence key={k} from={Math.max(0, Math.round((s - 0.08) * fps))}><Audio src={staticFile('v2/whoosh.mp3')} volume={0.35} /></Sequence>)}
-      {['hook:goal', 'pass:scooped', 'pass:finished', 'ballon:won', 'ballon:twice', 'stood:fans', 'eight:ninety', 'one:won', 'pick:Ronaldinho', 'pick:Messi'].map((r) => <Sequence key={r} from={Math.round(at(r) * fps)}><Audio src={staticFile('v2/thud.mp3')} volume={0.55} /></Sequence>)}
     </AbsoluteFill>
   );
 };

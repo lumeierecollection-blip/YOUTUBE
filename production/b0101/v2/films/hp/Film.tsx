@@ -320,9 +320,6 @@ export const Film: React.FC = () => {
       <div style={abs({left: 40, top: 60, fontFamily: FONT.mono, fontSize: 20, color: 'rgba(234,233,229,.6)', lineHeight: 1.5})}>Source: en.wikipedia.org/wiki/Hiroo_Onoda · Map: Natural Earth<br />Aerial: Bahnfrend, CC BY-SA 4.0</div>
       <Captions t={t} />
       <Audio src={staticFile('v2/voice.mp3')} />
-      <Audio src={staticFile('v2/music.mp3')} startFrom={8 * fps} volume={0.13} />
-      {STARTS.slice(1).map((s, k) => <Sequence key={k} from={Math.max(0, Math.round((s - 0.1) * fps))}><Audio src={staticFile('v2/whoosh.mp3')} volume={0.28} /></Sequence>)}
-      {['s1:ended', 's4:trick', 's8:surrendered', 's8:two', 's9:wouldnt', 's11:books', 's13:late'].map((r) => <Sequence key={r} from={Math.round(at(r) * fps)}><Audio src={staticFile('v2/thud.mp3')} volume={0.5} /></Sequence>)}
     </AbsoluteFill>
   );
 };

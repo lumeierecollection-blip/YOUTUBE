@@ -1,0 +1,138 @@
+"""Sound pass on a rendered film: the add-sound skill (github.com/Mxx0b10/claude-add-sound-skill) driven from films/<id>/sound.json.
+Every cue is tied to a visible event, named as beat:word. Checked by measurement only; nobody has listened.
+  sound.py tempo <filmdir> <words.json> <voice.mp3>   speeds the narration when sound.json has "tempo"
+  sound.py mix <filmdir> <film.mp4> <outdir>          film.mp4 carries the voice only; it is replaced in place
+"""
+import json, os, re, subprocess, sys
+
+SKILL = os.environ.get("ADD_SOUND", "/tmp/addsound") + "/scripts/run"
+LIB = os.path.expanduser("~/Music/ClaudeSoundLibrary")
+# role: fetch role, peak target in dBFS (voice peaks near -2), alignment, longest file accepted (s)
+KIND = {"impact": (-8, "onset", 4), "tick": (-17, "onset", 1.5), "pop": (-15, "onset", 1.5), "whoosh": (-15, "peak", 3),
+        "riser": (-15, "end", 8), "typing": (-19, "start", 40), "texture": (-22, "start", 90), "pluck": (-15, "onset", 3)}
+
+
+def cfg(d):
+    return json.load(open(os.path.join(d, "sound.json")))
+
+
+def tempo(d, wp, voice):
+    k = cfg(d).get("tempo")
+    if not k:
+        return
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voice, "-af", f"atempo={k}", voice + ".t.mp3"], check=True)
+    os.replace(voice + ".t.mp3", voice)
+    w = json.load(open(wp))
+    for x in w["words"]:
+        x["start"] = round(x["start"] / k, 3); x["end"] = round(x["end"] / k, 3)
+    for b in w["beats"]:
+        for f in ("start", "end"):
+            if f in b:
+                b[f] = round(b[f] / k, 3)
+    w["total"] = round(w["total"] / k, 3)
+    json.dump(w, open(wp, "w"))
+
+
+def run(*a):
+    r = subprocess.run([SKILL, *a], capture_output=True, text=True)
+    print(r.stdout, r.stderr, sep="\n")
+    r.check_returncode()
+    return r.stdout
+
+
+def index():
+    p = f"{LIB}/index.json"
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+def find(role, query, min_dur, max_dur):
+    """search, fetch a few, keep the one whose sound starts soonest (music: the first long enough)"""
+    key = f"{role}|{query}"
+    memo_p = f"{LIB}/picks.json"
+    memo = json.load(open(memo_p)) if os.path.exists(memo_p) else {}
+    if key in memo and memo[key] in index():
+        return memo[key]
+    ids = []
+    for lic in ("cc0", "cc0,by,pdm" if role == "music" else "cc0,pdm"):
+        out = run("search", "--query", query, "--kind", "music" if role == "music" else "sfx", "--license", lic,
+                  "--page", "1", "--max-dur", str(max_dur), "--min-dur", str(min_dur))
+        ids = [m.group(1) for m in re.finditer(r"^([0-9a-f-]{36})\s", out, re.M)]
+        if ids:
+            break
+    if not ids:
+        sys.exit(f"no sound found for {role}: {query}")
+    before = set(index())
+    got = run("fetch", "--role", role, *ids[:3])
+    idx = index()
+    mine = [s for s in idx if s not in before] or [s for s, e in idx.items() if s in got]
+    if not mine:
+        sys.exit(f"nothing usable for {role}: {query}")
+    pick = mine[0] if role in ("music", "texture", "typing", "riser") else min(mine, key=lambda s: idx[s]["analysis"]["onset_t"])
+    memo[key] = pick
+    json.dump(memo, open(memo_p, "w"))
+    return pick
+
+
+def peak_db(path):
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", path, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.search(r"max_volume: (-?[\d.]+)", e).group(1))
+
+
+def mix(d, video, out):
+    c, fid = cfg(d), os.path.basename(d.rstrip("/"))
+    if fid == "rl" and c.get("music"):
+        sys.exit("Rival Lines has no background music")
+    W = json.load(open(os.path.join(out, "words.json")))
+    beats = [b["id"] for b in W["beats"]]
+    norm = lambda s: re.sub("[^a-z0-9]", "", s.lower())
+
+    def at(ref):
+        m = re.match(r"([a-z0-9]+)(?::([A-Za-z0-9]+))?([+-][\d.]+)?$", ref)
+        beat, word, off = m.group(1), m.group(2), float(m.group(3) or 0)
+        bi = beats.index(beat)
+        if not word:
+            return max(0, W["beats"][bi]["start"] + off)
+        for x in W["words"]:
+            if x["beat"] == bi and norm(x["text"]).startswith(norm(word)):
+                return max(0, x["start"] + off)
+        sys.exit(f"cue word not spoken: {ref}")
+
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
+    ev = [{"sound": os.path.abspath(video), "bus": "dialog", "at": 0, "label": "narration"}]
+    if c.get("music"):
+        s = find("music", c["music"], 45, 400)
+        e = index()[s]
+        gain = -36 - e["analysis"]["rms_db"]
+        # the music is cut to silence before the lines listed in "stops"
+        cuts = sorted((at(r) - n, at(r)) for r, n in c.get("stops", []))
+        start = 0.0
+        for a, b in cuts + [(dur, dur)]:
+            if a - start > 0.3:
+                ev.append({"sound": s, "bus": "music", "at": round(start, 2), "src": round(8 + start, 2), "length": round(a - start, 2),
+                           "gain": round(gain, 1), "fade_in": 0.6 if start == 0 else 0.25, "fade_out": 0.08 if a < dur else 1.0, "label": "music"})
+            start = b
+    for role, query, ref, *rest in c["cues"]:
+        target, align, longest = KIND[role]
+        o = rest[0] if rest else {}
+        s = find(role, query, o.get("min", 0), longest)
+        src = f"{LIB}/sounds/{index()[s]['file']}"
+        t = round(at(ref), 2)
+        e = {"sound": s, "at": t, "align": align, "gain": round(target - peak_db(src) + o.get("db", 0), 1), "label": f"{query} @ {ref}"}
+        if "len" in o:
+            e.update(length=min(o["len"], dur - t), fade_in=0.15 if role == "texture" else 0.02, fade_out=0.4)
+        ev.append(e)
+    cues = os.path.join(out, "cues.json")
+    json.dump({"video": os.path.abspath(video), "duration": round(dur, 3), "music_gain_db": 0, "events": ev}, open(cues, "w"), indent=1)
+    wav = os.path.join(out, "mix_raw.wav")
+    report = run("mix", cues, wav)
+    done = os.path.join(out, f"{fid}-sound.mp4")
+    report += run("finish", "--video", video, "--mix", wav, "--cues", cues, "--out", done, "--lufs", "-14", "--tp", "-1")
+    open(os.path.join(out, "sound-report.txt"), "w").write(report)
+    os.replace(done, video)
+    for f in os.listdir(out):
+        if f.endswith(".wav"):
+            os.remove(os.path.join(out, f))
+
+
+if __name__ == "__main__":
+    {"tempo": tempo, "mix": mix}[sys.argv[1]](*sys.argv[2:])

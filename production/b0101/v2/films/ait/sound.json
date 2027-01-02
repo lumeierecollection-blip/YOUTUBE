@@ -1,0 +1,100 @@
+{
+ "music": "minimal electronic ambient technology",
+ "stops": [
+  [
+   "slur",
+   0.4
+  ]
+ ],
+ "cues": [
+  [
+   "impact",
+   "deep cinematic impact",
+   "hook:called"
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "slur",
+   {
+    "db": 1
+   }
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "tape"
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "tape:New",
+   {
+    "len": 1.0,
+    "db": 6
+   }
+  ],
+  [
+   "pop",
+   "tape recorder button",
+   "tape:audio"
+  ],
+  [
+   "pop",
+   "soft interface pop",
+   "talk:founders"
+  ],
+  [
+   "typing",
+   "keyboard typing",
+   "claim:AI",
+   {
+    "len": 2.4,
+    "min": 3
+   }
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "claim:better"
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "post"
+  ],
+  [
+   "typing",
+   "keyboard typing",
+   "post:we",
+   {
+    "len": 2.2,
+    "min": 3
+   }
+  ],
+  [
+   "riser",
+   "short tension riser",
+   "sorry:apologised"
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "sorry:apologised"
+  ],
+  [
+   "typing",
+   "keyboard typing",
+   "sorry:Totally",
+   {
+    "len": 1.4,
+    "min": 3
+   }
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "pick:Do"
+  ]
+ ]
+}

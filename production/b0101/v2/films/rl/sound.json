@@ -1,0 +1,89 @@
+{
+ "music": null,
+ "cues": [
+  [
+   "impact",
+   "punchy hit",
+   "hook:goal"
+  ],
+  [
+   "whoosh",
+   "fast swish",
+   "pass"
+  ],
+  [
+   "impact",
+   "football kick",
+   "pass:scooped"
+  ],
+  [
+   "texture",
+   "stadium crowd goal cheer",
+   "pass:finished",
+   {
+    "len": 1.6,
+    "min": 2,
+    "db": -4
+   }
+  ],
+  [
+   "pop",
+   "soft interface pop",
+   "ballon:won"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "ballon:twice"
+  ],
+  [
+   "whoosh",
+   "fast swish",
+   "stood"
+  ],
+  [
+   "texture",
+   "stadium applause crowd",
+   "stood:fans",
+   {
+    "len": 2.6,
+    "min": 3
+   }
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "eight:eight"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "eight:eight+0.18"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "eight:eight+0.36"
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "eight:ninety"
+  ],
+  [
+   "pop",
+   "soft interface pop",
+   "one:once"
+  ],
+  [
+   "whoosh",
+   "fast swish",
+   "pick"
+  ],
+  [
+   "impact",
+   "punchy hit",
+   "pick:Who"
+  ]
+ ]
+}

@@ -188,9 +188,6 @@ export const Film: React.FC = () => {
       <div style={abs({left: 30, top: 50, fontFamily: FONT.mono, fontSize: 19, color: 'rgba(255,255,255,.65)'})}>Source: MIT Media Lab, "Your Brain on ChatGPT" (preprint, not peer reviewed)</div>
       <Captions t={t} />
       <Audio src={staticFile('v2/voice.mp3')} />
-      <Audio src={staticFile('v2/music.mp3')} startFrom={8 * fps} volume={0.13} />
-      {STARTS.slice(1).map((s, k) => <Sequence key={k} from={Math.max(0, Math.round((s - 0.08) * fps))}><Audio src={staticFile('v2/whoosh.mp3')} volume={0.3} /></Sequence>)}
-      {['hook:quoting', 'ask:Quote', 'result', 'brain:least', 'limit:cant', 'test:Close'].map((r) => <Sequence key={r} from={Math.round(at(r) * fps)}><Audio src={staticFile('v2/thud.mp3')} volume={0.55} /></Sequence>)}
     </AbsoluteFill>
   );
 };

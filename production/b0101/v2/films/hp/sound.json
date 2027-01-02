@@ -1,0 +1,110 @@
+{
+ "tempo": 1.14,
+ "music": "documentary piano ambient sad",
+ "stops": [
+  [
+   "s8:alone",
+   0.6
+  ]
+ ],
+ "cues": [
+  [
+   "texture",
+   "film projector running",
+   "s1",
+   {
+    "len": 2.6,
+    "min": 3
+   }
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "s1:ended"
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "s2"
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "s2:orders",
+   {
+    "len": 1.2,
+    "db": 6
+   }
+  ],
+  [
+   "pop",
+   "camera shutter click",
+   "s4"
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "s4:trick",
+   {
+    "db": -2
+   }
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "s6:thirty"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "s6:thirty+0.25"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "s6:thirty+0.5"
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "s8:alone"
+  ],
+  [
+   "texture",
+   "paper page handling",
+   "s9",
+   {
+    "len": 1.0,
+    "db": 6
+   }
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "s9:wouldnt",
+   {
+    "db": -4
+   }
+  ],
+  [
+   "pop",
+   "book put down on table",
+   "s11:books"
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "s13"
+  ],
+  [
+   "pop",
+   "camera shutter click",
+   "s13:order"
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "s13:late"
+  ]
+ ]
+}

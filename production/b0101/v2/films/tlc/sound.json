@@ -1,0 +1,112 @@
+{
+ "tempo": 1.08,
+ "music": "dark ambient drone minimal",
+ "stops": [
+  [
+   "ask:Quote",
+   0.55
+  ]
+ ],
+ "cues": [
+  [
+   "typing",
+   "keyboard typing",
+   "hook",
+   {
+    "len": 2.2,
+    "min": 3
+   }
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "hook:quoting",
+   {
+    "db": -2
+   }
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "split"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "split:three"
+  ],
+  [
+   "pop",
+   "soft interface pop",
+   "three:ChatGPT"
+  ],
+  [
+   "pop",
+   "soft interface pop",
+   "three:search"
+  ],
+  [
+   "pop",
+   "soft interface pop",
+   "three:nothing"
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "ask:Quote"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "result:Fifteen"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "result:Fifteen+0.4"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "result:Fifteen+0.8"
+  ],
+  [
+   "pop",
+   "soft interface pop",
+   "result:other"
+  ],
+  [
+   "pop",
+   "electric pulse zap short",
+   "brain:brain",
+   {
+    "db": -3
+   }
+  ],
+  [
+   "riser",
+   "short tension riser",
+   "brain:least"
+  ],
+  [
+   "impact",
+   "deep cinematic impact",
+   "limit:cant"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "limit:small"
+  ],
+  [
+   "tick",
+   "clock tick single",
+   "limit:unreviewed"
+  ],
+  [
+   "whoosh",
+   "soft air whoosh",
+   "test:Close"
+  ]
+ ]
+}
