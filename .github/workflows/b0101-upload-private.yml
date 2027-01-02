@@ -28,6 +28,12 @@ jobs:
       - name: Upload as private
         run: bash $U/run.sh
         env:
+          RL_ID: ${{ secrets.CHANNEL_04_CLIENT_ID }}
+          RL_SECRET: ${{ secrets.CHANNEL_04_CLIENT_SECRET }}
+          RL_TOKEN: ${{ secrets.CHANNEL_04_REFRESH_TOKEN }}
+          GM_ID: ${{ secrets.GREY_MATTER_ID }}
+          GM_SECRET: ${{ secrets.GREY_MATTER_SECRET }}
+          GM_TOKEN: ${{ secrets.GREY_MATTER_REFRESH }}
           DL_ID: ${{ secrets.DOPAMINE_LOOP_ID }}
           DL_SECRET: ${{ secrets.DOPAMINE_LOOP_SECRET }}
           DL_TOKEN: ${{ secrets.DOPAMINE_LOOP_REFRESH }}
