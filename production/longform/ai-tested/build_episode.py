@@ -53,7 +53,7 @@ def sc(i, ch, comp, text, claims=(), obj="", props=None, assets=(), trans="cut",
     scenes.append(s)
 
 def capture(i, ch, aid, text, claims, obj, cue, date, label):
-    sc(i, ch, "Capture", text, claims, obj, {"rects": CAP[aid]["rects"], "size": CAP[aid]["size"], "date": date, "label": label, "url": CAP[aid]["url"].split("//")[1].split("/")[0]},
+    sc(i, ch, "Capture", text, claims, obj, {"rects": CAP[aid]["rects"], "size": CAP[aid]["size"], "date": date, "label": label, "url": CAP[aid]["url"].split("//")[1].split("/")[0].removeprefix("www.")},
        [aid], "fade", {"mark": cue}, [("sfx-click", 0.02)])
 
 # the loop: who invests in whom (inv), who buys from whom (buy), who hands shares to whom (share)

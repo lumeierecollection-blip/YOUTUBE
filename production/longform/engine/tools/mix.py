@@ -56,6 +56,6 @@ subprocess.run(FF + ["-i", vo, "-i", mu, "-i", fx, "-filter_complex",
 r = subprocess.run(["ffmpeg", "-hide_banner", "-i", mix, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
 j = json.loads(re.findall(r"\{[^{}]+\}", r)[-1])
 af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
-      f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000")
+      f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=192000,alimiter=limit=0.75:level=false:attack=2:release=60,aresample=48000")
 subprocess.run(FF + ["-i", mix, "-af", af, os.path.join(out, "mix.wav")], check=True)
 print("mixed", round(total, 1), "s")

@@ -128,10 +128,10 @@ const Capture = ({p, scene, dur, a, cue, theme}) => {
           return <div key={i} style={{position: 'absolute', left: r[0] * W - 3, top: r[1] * H - 2, width: (r[2] * W + 6) * t, height: r[3] * H + 4, background: theme.amber, mixBlendMode: 'multiply', opacity: 0.8}} />;
         })}
       </div>
-      <div style={{position: 'absolute', left: 30, top: 46, width: 250, overflowWrap: 'anywhere', background: theme.bg, border: `2px solid ${theme.line}`, padding: '18px 26px', color: theme.ink, ...rise(at(f, 6))}}>
+      <div style={{position: 'absolute', left: 30, top: 46, width: 226, background: theme.bg, border: `2px solid ${theme.line}`, padding: '18px 26px', color: theme.ink, ...rise(at(f, 6))}}>
         <div style={{font: `500 22px ${M}`, color: theme.green, letterSpacing: 3}}>SOURCE PAGE</div>
-        <div style={{font: `700 30px ${F}`, marginTop: 6}}>{p.label}</div>
-        <div style={{font: `400 24px ${F}`, color: theme.dim}}>{p.date} · {p.url}</div>
+        <div style={{font: `700 28px ${F}`, marginTop: 6}}>{p.label}</div>
+        <div style={{font: `400 21px ${F}`, color: theme.dim}}>{p.date} · {p.url}</div>
       </div>
     </AbsoluteFill>
   );
@@ -232,11 +232,12 @@ const Bars = ({p, dur, cue, theme}) => {
         const t = at(f, cue(`b${i}`), 30), color = c === 'dim' ? theme.dim : theme[c];
         const shown = (v * t).toFixed(Number.isInteger(v) ? 0 : 1);
         return (
-          <div key={label} style={{position: 'absolute', left: 150, top: 240 + i * h, width: 1620, opacity: Math.min(1, t * 4)}}>
+          <div key={label} style={{position: 'absolute', left: 150, top: 240 + i * h, width: 1620, opacity: 0.28 + 0.72 * Math.min(1, t * 4)}}>
             <div style={{font: `400 34px ${F}`, color: theme.dim, marginBottom: 14}}>{label}</div>
             <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
               <div style={{width: Math.max(8, 1300 * (v / max) * t), height: 86, background: color}} />
-              <div style={{font: `700 72px ${F}`, color}}>${shown}B</div>
+              <div style={{position: 'absolute', left: 0, bottom: 0, width: 1300, height: 86, background: theme.line, opacity: 0.35 * (1 - t)}} />
+              <div style={{font: `700 72px ${F}`, color, opacity: t > 0 ? 1 : 0}}>${shown}B</div>
             </div>
           </div>
         );
@@ -267,8 +268,8 @@ const Close = ({p, dur, theme}) => {
   return (
     <Stage theme={theme} dur={dur} zoom={0.05}>
       <Map_ theme={theme} edges={p.old} frame={f} newStart={() => 1} faded={0.22} labels={false} />
-      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', textAlign: 'center'}}>
-        <div style={{font: `700 92px ${F}`, maxWidth: 1400, textShadow: `0 0 40px ${theme.bg}`, ...rise(at(f, 10, 24))}}>{p.question}</div>
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'flex-start', paddingTop: 680, textAlign: 'center'}}>
+        <div style={{font: `700 76px ${F}`, whiteSpace: 'nowrap', textShadow: `0 0 40px ${theme.bg}`, ...rise(at(f, 10, 24))}}>{p.question}</div>
       </AbsoluteFill>
       <div style={{position: 'absolute', left: 150, right: 150, bottom: 60, textAlign: 'center', font: `400 30px ${F}`, color: theme.ink, ...rise(at(f, 40))}}>{p.disclosure}</div>
     </Stage>
