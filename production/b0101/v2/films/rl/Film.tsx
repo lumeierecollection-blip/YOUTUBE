@@ -70,10 +70,10 @@ const Hook: React.FC<{t: number}> = ({t}) => {
       <Back t={t} c={M.bg} hi={M.hi} />
       <Txt y={130} size={310} color={PAPER} k={t / 0.25}>MESSI</Txt>
       <Who img="messi" x={mix(540, 730, k)} h={mix(1380, 1180, k) * mix(0.92, 1, pop(t / 0.45))} />
-      {t > why - 0.1 ? <Who img="ronaldinho" x={mix(-400, 250, out((t - why) / 0.4))} h={1050} edge={R.hi} dim={t < one ? 0.08 : 1} /> : null}
+      {t > one - 0.15 ? <Who img="ronaldinho" x={mix(-400, 250, out((t - one + 0.15) / 0.4))} h={1050} edge={R.hi} /> : null}
       <Slab y={470} size={92} bg={R.hi} k={(t - why) / 0.3}>WHO GAVE HIM</Slab>
       <Slab y={600} size={130} bg={PAPER} rot={2} k={(t - one) / 0.3}>GOAL NO. 1?</Slab>
-      {t > one ? null : t > why ? <Txt y={1000} x={40} w={430} size={330} color={R.hi} k={(t - why - 0.2) / 0.25}>?</Txt> : null}
+      {t > why && t < one - 0.15 ? <Txt y={1000} x={40} w={430} size={330} color={R.hi} k={(t - why - 0.2) / 0.25}>?</Txt> : null}
     </AbsoluteFill>
   );
 };
@@ -154,16 +154,16 @@ const Stood: React.FC<{t: number}> = ({t}) => {
 
 /* 5. eight golden balls slam in one by one, then ninety-one balls rain */
 const Eight: React.FC<{t: number}> = ({t}) => {
-  const vote = at('eight'), messi = at('eight:Messi'), n91 = at('eight:ninety'), and = at('eight:ninety');
+  const vote = at('eight'), messi = at('eight:teenager'), n91 = at('eight:ninety'), and = at('eight:ninety');
   const span = and - messi;
   const count = Math.floor(91 * ease((t - n91) / 1.1));
   return (
     <AbsoluteFill>
       <Back t={t} c={M.bg} hi={M.hi} />
       <Txt y={120} size={190} k={(t - vote) / 0.25}>MESSI</Txt>
-      <Who img="messi" x={t < and ? 540 : 800} h={t < and ? 980 : 850} />
       {t < and ? (
         <>
+          <Who img="messi" x={540} h={980} />
           {Array.from({length: 8}, (_, i) => {
             const s = messi + (i / 8) * (span - 0.35);
             if (t < s) return null;
@@ -174,7 +174,8 @@ const Eight: React.FC<{t: number}> = ({t}) => {
         </>
       ) : (
         <>
-          {Array.from({length: count}, (_, i) => <Ball key={i} x={70 + (i % 13) * 78 + random('jx' + i) * 10} y={1500 - Math.floor(i / 13) * 78} r={38} spin={i * 37} />)}
+          {Array.from({length: count}, (_, i) => <Ball key={i} x={70 + (i % 13) * 78 + random('jx' + i) * 10} y={1560 - Math.floor(i / 13) * 78} r={34} spin={i * 37} />)}
+          <Who img="messi" x={780} h={900} />
           <Txt y={320} size={520} color={R.hi} k={(t - and) / 0.2}>{Math.max(count, 0)}</Txt>
           <Slab y={800} size={78} bg={PAPER} k={(t - at('eight:goals')) / 0.3}>GOALS IN 2012</Slab>
         </>
