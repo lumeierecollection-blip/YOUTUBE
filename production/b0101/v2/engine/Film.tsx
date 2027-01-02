@@ -118,8 +118,8 @@ const Layer: React.FC<{l: Any; t: number; shot: Any; frame: number}> = ({l, t, s
               <div key={i} style={{position: 'absolute', top: y - 44, left: 0, display: 'flex', alignItems: 'center', gap: 26}}>
                 <div style={{width: 44, height: 44, borderRadius: 22, background: '#fff', border: '9px solid #F2C230', boxSizing: 'border-box'}} />
                 <div style={{background: 'rgba(8,12,16,.86)', padding: '10px 22px', textAlign: 'left'}}>
-                  <div style={{fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 52, color: '#F2C230'}}>{it.year}</div>
-                  <div style={{fontFamily: VOX_FONT.sans, fontWeight: 700, fontSize: 34, color: '#fff'}}>{it.label}</div>
+                  <div style={{fontFamily: VOX_FONT.sans, fontWeight: 900, fontSize: 70, color: "#F2C230"}}>{it.year}</div>
+                  <div style={{fontFamily: VOX_FONT.sans, fontWeight: 700, fontSize: 44, color: "#fff"}}>{it.label}</div>
                 </div>
               </div>
             ) : null;
