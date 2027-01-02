@@ -36,3 +36,6 @@ Score out of 100; target 85. Report the score honestly.
 - 2027-01-02, owner: The Last Clause uses the topic of the run "short-last-clause" 53076667343 (branch claude/tlc-film, "Why would a
   brain scan care how much porn you watch?") and topics like it: what a study or record shows an everyday habit or product doing
   to your brain, money or behaviour, with the limit of the evidence stated.
+- 2027-01-02, owner: "send videos that aren't already on public to public", then narrowed to "only the ones made today by you".
+  A one-off for that batch; uploads stay private. Older private uploads (about 490, many repeats) were left alone.
+  The stored logins for Gray Matter and Red Space Facts cannot change visibility (403), so the owner must do those in Studio.
