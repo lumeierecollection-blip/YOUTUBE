@@ -58,7 +58,7 @@ const Slur: React.FC<{t: number}> = ({t}) => {
   const shake = t < s + 0.4 ? Math.sin(t * 90) * 16 : 0;
   return (
     <AbsoluteFill style={{background: C.red, transform: `translateX(${shake}px)`}}>
-      <Txt y={620} size={270} color="#0b0b0b" k={(t - s) / 0.15} style={{textShadow: 'none'}}>STUPID.</Txt>
+      <Txt y={620} size={225} color="#0b0b0b" k={(t - s) / 0.15} style={{textShadow: 'none'}}>STUPID.</Txt>
       {t > sl ? <div style={abs({left: 140, top: 1060, width: 800, height: 170, background: '#0b0b0b', transform: `scaleX(${out((t - sl) / 0.3)})`, transformOrigin: 'left', ...H, fontSize: 70, color: C.paper, lineHeight: '170px'})}>SLUR NOT REPEATED</div> : null}
     </AbsoluteFill>
   );
@@ -142,7 +142,7 @@ const Pick: React.FC<{t: number}> = ({t}) => {
       {t < d - 0.2 ? <><Grid t={t} /><Who img="wang2" x={540} h={1150} /><Txt y={170} size={90} k={(t - s) / 0.25}>HIS EXPLANATION</Txt><Txt y={340} size={100} color={C.blue} k={(t - ex) / 0.25} style={{fontFamily: VOX_FONT.serif}}>asked to explore<br />provocative scenarios</Txt></> : (
         <>
           <div style={abs({left: 0, top: 0, width: 1080, height: 960, background: '#14274f', transform: `translateY(${(k - 1) * 960}px)`})}><Txt y={330} size={170}>THE POST</Txt><Txt y={560} size={60} color={C.blue}>&ldquo;we should not be okay&rdquo;</Txt></div>
-          <div style={abs({left: 0, top: 960, width: 1080, height: 960, background: '#4a1210', transform: `translateY(${(1 - k) * 960}px)`})}><Wave t={t} y={120} h={260} color={C.red} /><Txt y={420} size={170}>THE TAPE</Txt></div>
+          <div style={abs({left: 0, top: 960, width: 1080, height: 960, background: '#4a1210', transform: `translateY(${(1 - k) * 960}px)`})}><Wave t={t} y={150} h={200} color={C.red} /><Txt y={20} size={130}>THE TAPE</Txt></div>
           <Who img="wang" x={540} h={640} edge={C.paper} />
           <Txt y={850} size={120} color="#FFD83D" k={(t - d) / 0.2}>WHICH IS REAL?</Txt>
         </>
